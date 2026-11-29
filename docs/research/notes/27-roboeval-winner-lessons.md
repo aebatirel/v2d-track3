@@ -150,19 +150,85 @@ one episode. That gap is the main lesson.
 - **Falsifier:** any public episode drops > 0.02, or the held-out half gains < half of the tuning half.
 - **Cost:** CPU only, $0.
 
-## 4. Suggested order (needs the owner's go-ahead before any rental)
-1. CPU, $0: the perturbed-start patch (3.1/3.3 share it, inert unless set) and a soup tool for the safetensors
-   checkpoints (3.2), both tested on CPU like the drop-start patch.
-2. One box, ≈ $2–4: run 3.1 on the 20 H5 checkpoints against the pre-registered rule; on the same box, score soups
-   for evals 1, 14, 25, 30.
-3. If 3.1 passes: official 10-draw confirmation of the soups it prefers, ≈ $1–2.
-4. ≈ $12–16: perturbed-training A/B (3.3) on the public twins.
-5. ≈ $5–7: plan-in-buffer (3.5) on ep11.
-6. CPU, any time: 3.7 trigger tuning on public episodes.
+## 4. Cost view (owner, 2026-11-29: "This is not about the leaderboard this is about having a better cheaper pipeline")
+Goal: less money per video and no hand-applied fixes, at equal or better accuracy. Sections 1–3 stay as written;
+this section re-ranks them by cost.
 
-Total ≈ $25–35 [E]. The order puts the cheap, falsifiable enabler first.
+### 4.1 Where the money goes today
+- $376 over 135 boxes and 246 GPU-hours [M, briefing].
+- **Trainings ≈ 63 % of GPU-hours [E].** 69 full 250M runs at ≈ 1.65 GPU-h each (two per GPU) ≈ 114 GPU-h, plus 89
+  fine-tunes of 40–130M ≈ 41 GPU-h.
+- **The remaining ≈ 37 % [E]** is box setup (image pull, environment), perception, evaluation draws and idle time.
+  Box setup alone may be 12–21 % at 15–25 min per box [E]. The store's box logs would measure it; not done yet.
+- **Trainings per video:** 158 trainings over 40 episodes ≈ 4 per video [M]. The reasons: seeds 42 + 43, two learners
+  below the 0.9 gate, and retrains after forensics. One video in production costs ≈ $5–13 in trainings alone [E].
+- **Perception is cheap:** the eval depth job is ≈ $2–4 for 20 videos [E]. It matters for accuracy (≈ half the
+  error), not for cost.
 
-## 5. Timing caveat
-Our records say the leaderboard froze on 4 Nov 2026 and winners were named at CoRL on 12 Nov. The repository has no
-entries after 30 Oct. These steps therefore serve a re-run at validation, the sponsor's held-out evaluation, the
-technical report or a later round; the owner should say which.
+### 4.2 Shorter trainings alone save little (measured on existing data)
+- **Data:** `docs/research/work/checkpoint-sweeps-2026-10-22.json`: 111 rows (29 distinct runs), sim_vs_ref at
+  100 / 150 / 200M, plus the best checkpoint. These are single draws of the 21–22 Oct recipe [M].
+- **Replay of "stop at step S, keep the best checkpoint so far":**
+
+  | stop at | steps saved | mean loss, 111 rows | mean loss, 29 distinct | loss > 0.05 (distinct) |
+  |---|---|---|---|---|
+  | 200M | 20 % | 0.009 | 0.019 | 14 % |
+  | 150M | 40 % | 0.025 | 0.046 | 28 % |
+  | 100M | 60 % | 0.044 | 0.078 | 45 % |
+
+- The best checkpoint is the 250M one in 41–43 %. This agrees with note 23: a blind cut is not safe.
+- A per-run plateau signal from 3.1 could do better than a fixed cut, but not by much.
+- **The big multipliers are the number of trainings per video and their length from scratch.**
+
+### 4.3 Re-ranked by saving per video
+1. **One training per video instead of ≈ 4 (saves up to ≈ 75 % of training [E]).**
+   - What it needs:
+     - (a) the in-box stand-in from 3.1, validated against H5, to pick checkpoints and to kill a failing run early;
+     - (b) robustness, so one seed is enough: 3.2 weight averaging and 3.3 millimetre noise;
+     - (c) a default learner from the object-type rule that already exists (grasp lock for rigid graspables and the
+       spoon, standard learner for tools and boards). The second learner is trained only when the stand-in says the
+       first one failed.
+   - The paper's matching lessons: "exploration and tuning in one go" (the same rollouts serve as data and as trials)
+     and "none of them was set by hand".
+   - **Falsifier:** on the 20 public episodes, one training per episode (default learner, one seed, stand-in
+     selection) scores more than 0.02 below today's best-of-≈ 4 against mocap.
+2. **Warm starts from earlier policies (saves up to ≈ 75 % of steps per training [H]; never tested).**
+   - History: proposed on 4 Oct (note 09 K3b: Pan_Solo ep41 → ep44 at 25 % budget) and set aside on 22–23 Oct.
+   - The paper starts from pretrained pi0.5 weights [P]. The dexterous-tracking literature uses the same pattern:
+     ManipTrans (CVPR 2025, arXiv 2503.21860) pre-trains a generalist hand-motion imitator, then fine-tunes a residual
+     per skill. DexTrack (ICLR 2025, arXiv 2502.09614) trains one generalist controller from per-sequence RL
+     demonstrations through a data flywheel.
+   - **Mechanics:** FlashCHORD resumes from `state_<step>` files (`training.resume=true training.checkpoint_path=...`,
+     runbook). A warm start onto a new reference needs a small patch that resets the step counter and the curriculum
+     stage while keeping the weights, and an observation layout that matches (same object count).
+   - **Test pair:** ep39 → ep40 (Dustpan_Solo, one object). ep39 already has a trained standard-learner policy
+     (0.80), so no parent run is needed. Child: warm start at 25 % of the step budget vs scratch at 100 %, 2 seeds
+     each, against mocap.
+   - **Falsifier:** warm-start AUC more than one seed sd below scratch (note 09's kill rule).
+   - **Cost:** ≈ 4 GPU-h ≈ $6–9 [E]. If it holds, the next step is a cross-task parent, then a generalist tracker
+     trained on all our references.
+3. **Fewer, longer-lived boxes (saves part of the ≈ 37 % overhead [E]; not from the paper).**
+   - The paper ran one continuous collector. We paid setup on each of 135 boxes.
+   - A box could take jobs from a queue until the queue is empty and then destroy itself. The rule "destroy when the
+     work ends" still holds.
+   - **First step:** measure setup minutes per box from the store logs (CPU, $0).
+4. **Automatic triggers in place of hand-switched fixes (3.7).**
+   - Saves the forensics rounds that preceded most retrains, and lets the pipeline run unattended on new videos.
+   - CPU, $0.
+5. **Early stop on a per-run plateau** (≈ 20 % of steps at ≈ 0.01–0.02 [M, single draws, old recipe]).
+   - Only worth it once 3.1 exists. Low priority.
+
+## 5. Suggested order (needs the owner's go-ahead before any rental)
+1. CPU, $0:
+   - the perturbed-start / evaluator-condition patch (3.1 and 3.3 share it; inert unless set);
+   - the soup tool (3.2);
+   - the warm-start patch (4.3-2);
+   - measure box setup minutes from the store logs (4.3-3);
+   - trigger tuning on public episodes (3.7).
+2. One box, ≈ $2–4: validate the stand-in against H5 (3.1); score soups on the same box.
+3. ≈ $6–9: warm-start test ep39 → ep40 (4.3-2).
+4. ≈ $12–16: millimetre-noise training A/B (3.3). This tests whether one seed is enough.
+5. If 2–4 pass: one public end-to-end run at one training per episode (4.3-1) against today's numbers. ≈ $50 for
+   20 episodes at full length [E], less with warm starts.
+
+Steps 2–4 total ≈ $20–29 [E]. Eval 10's plan-in-buffer test (3.5) is optional for this goal.

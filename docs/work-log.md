@@ -5404,3 +5404,13 @@ arm and a no-policy replay floor to stage B.
   falsifier and a cost. The cheapest is a perturbed many-world stand-in for official draws, checked against H5's
   existing 10-draw data (≈ $2–4).
 - **Status:** nothing rented, no pipeline code changed. Waiting for the owner's go-ahead.
+- **Later the same day, owner:** "This is not about the leaderboard this is about having a better cheaper pipeline."
+  Recorded in `docs/context-and-decisions.md`. Note 27 §4 re-ranks the proposals for cost.
+- **Replay of the 22 Oct checkpoint sweeps (CPU):**
+  - In that file, the step-less row is the best checkpoint, not the 250M one. My first replay misread it and was
+    discarded.
+  - Stopping at 200 / 150 / 100M saves 20 / 40 / 60 % of steps. Mean loss on the 29 distinct runs: 0.019 / 0.046 /
+    0.078 (single draws, old recipe) [M].
+- **Conclusions:**
+  - The cost multiplier is trainings per video (≈ 4) and training from scratch.
+  - Warm starts were proposed on 4 Oct (note 09 K3b) and never run. ep39 → ep40 is a ready pair.

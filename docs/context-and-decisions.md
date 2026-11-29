@@ -106,3 +106,6 @@ the answers that matter for future work. Dates are 2026.
 
 - 2026-10-27: the owner manages the leaderboard-freeze deadline; agents should not trade quality for the date or raise
   it as a planning constraint.
+- 2026-11-29 (owner): "This is not about the leaderboard this is about having a better cheaper pipeline." Future work
+  aims at lower cost per video and fewer hand-applied fixes, at equal or better accuracy, not at Kaggle placement.
+  Spending rules are unchanged (plan and cost before each rental batch).

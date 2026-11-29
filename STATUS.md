@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-11-29: RoboEval 2026 winner reviewed for lessons (research only, $0, nothing rented)
+## 2026-11-29: RoboEval 2026 winner reviewed; goal is now a cheaper pipeline (research only, $0, nothing rented)
 Note: `docs/research/notes/27-roboeval-winner-lessons.md`. The owner shared the winner's video. It could not be watched
 here, so the paper behind it (arXiv 2611.11464) was read instead.
 - Their policy varies ≈ ±0.005 between evaluation runs; ours swings 0.26–0.92 on evals 1 / 30 (H5). That is the
@@ -14,8 +14,13 @@ here, so the paper behind it (arXiv 2611.11464) was read instead.
   4. starts branched from failing draws;
   5. plan transitions in the replay buffer for eval 10;
   6. GT-free triggers tuned on public episodes in place of hand-switched fixes.
-- ≈ $25–35 in total [E]. Needs the owner's go-ahead and an answer on what the work now serves: the leaderboard froze
-  on 4 Nov.
+- **Owner, same day:** "not about the leaderboard, about a better cheaper pipeline". Note 27 §4 re-ranks for cost.
+  - Trainings take ≈ 63 % of GPU-hours [E], at ≈ 4 trainings per video [M].
+  - Blind shorter runs save little: replayed on the 22 Oct sweeps, stopping at 200M saves 20 % for ≈ −0.01 to −0.02
+    [M].
+  - The levers: one training per video, warm starts (never tested; pair ep39 → ep40), fewer long-lived boxes, and
+    automatic triggers.
+- **Next:** CPU patches ($0), then three boxes ≈ $20–29 [E]. Waiting for the owner's go-ahead.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
