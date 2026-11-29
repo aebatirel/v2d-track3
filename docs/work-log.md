@@ -5414,3 +5414,14 @@ arm and a no-policy replay floor to stage B.
 - **Conclusions:**
   - The cost multiplier is trainings per video (≈ 4) and training from scratch.
   - Warm starts were proposed on 4 Oct (note 09 K3b) and never run. ep39 → ep40 is a ready pair.
+
+### 2026-11-29 — grasp type, force and placement (owner question; CPU / web only, $0)
+- **Owner:** "How can we understand the grasp type from the video or the hand position like the taxonomy and try to
+  predict where it adds force and place the mnaupulator according to that".
+- **Sources re-read:** `approach3-grasp-taxonomy.md` (25 Oct: classifier failure, P1 portfolio result) and the work log
+  of 23–25 Oct (force-design results, ep39 template seed).
+- **New:** a short web check (Hands23 grasp and contact labels; Ehsani CVPR 2020 force inference from video;
+  PressureVision; HOGraspFlow, SynManDex, FunGrasp).
+- **Found:** HaMeR / WiLoR were never tried (work log 20 Oct lists them as not yet tried). The public data has no hand
+  ground truth.
+- **Result:** note 28, design "family prior, physics decides", with experiments G1–G5. Nothing run or rented.

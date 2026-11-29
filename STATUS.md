@@ -1,5 +1,24 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-11-29: grasp type → force → hand placement design (note 28; research only, $0)
+- **Owner's question:** read the grasp type from the video, predict where force goes, and place the hand
+  accordingly.
+- **Measured before (25 Oct):**
+  - fine types from our 3-D hand fail: the thumb is seen in 3–36 % of frames on thin objects, and 2 cm of noise flips
+    half the labels;
+  - a correct type as a seed lost to copy + search on ep39 (0.373 vs 0.877);
+  - minimal-force design was too light (0.309 vs 0.658).
+- **Proposed design:**
+  - read a coarse family (wrap, pinch, lateral, hook, platform, push) from object geometry, palm contact, motion and an
+    image reader;
+  - compute forces from the object's motion with the existing LP plus a preload;
+  - place the hand with the contact solver;
+  - simulation picks among 2–3 candidates plus the copy.
+- **Tests G1–G5 with falsifiers:**
+  - G1–G3 are CPU (G1 needs ≈ 30 min of owner labels on public holds and ≈ $1 of VLM calls);
+  - G4 is the never-run portfolio A/B (≈ $8–12);
+  - G5 is HaMeR/WiLoR hands (≈ $1–2).
+
 ## 2026-11-29: RoboEval 2026 winner reviewed; goal is now a cheaper pipeline (research only, $0, nothing rented)
 Note: `docs/research/notes/27-roboeval-winner-lessons.md`. The owner shared the winner's video. It could not be watched
 here, so the paper behind it (arXiv 2611.11464) was read instead.
