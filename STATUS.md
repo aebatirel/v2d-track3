@@ -1,5 +1,22 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-11-29: RoboEval 2026 winner reviewed for lessons (research only, $0, nothing rented)
+Note: `docs/research/notes/27-roboeval-winner-lessons.md`. The owner shared the winner's video. It could not be watched
+here, so the paper behind it (arXiv 2611.11464) was read instead.
+- Their policy varies ≈ ±0.005 between evaluation runs; ours swings 0.26–0.92 on evals 1 / 30 (H5). That is the
+  main lesson.
+- Not transferable: their VLA, their inference knobs (our evaluator plays tanh(mean) from frame 0), and best-of-N
+  official draws.
+- Proposed, in order, each with a pre-stated falsifier:
+  1. a perturbed many-world stand-in for official draws, validated against H5;
+  2. checkpoint weight averaging;
+  3. millimetre-scale training noise;
+  4. starts branched from failing draws;
+  5. plan transitions in the replay buffer for eval 10;
+  6. GT-free triggers tuned on public episodes in place of hand-switched fixes.
+- ≈ $25–35 in total [E]. Needs the owner's go-ahead and an answer on what the work now serves: the leaderboard froze
+  on 4 Nov.
+
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
 - Five generators were run on our crops and posed views; 104 one-shot scan scorings. Mean CD-O over 10 objects:

@@ -5389,3 +5389,18 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+
+### 2026-11-29 — RoboEval 2026 winner reviewed (session `claude/trusting-cori-m7qk4m`, CPU only, $0)
+- **Ask (owner):** look at https://www.youtube.com/watch?v=LhbqENZuh1o and see how to improve the perception-to-policy
+  pipeline.
+- **Reading the video failed:**
+  - the YouTube watch page redirected to a bot check;
+  - `yt-dlp` (subtitles) was blocked by the session's permission classifier;
+  - only oEmbed was read: "I Won a Robotics Competition at CoRL: RoboEval 1st Place Solution", Ilia Larchenko.
+- **Source used instead:** arXiv 2611.11464 (HTML v2, 24 Nov 2026), read in full through a fetch agent. Code at
+  github.com/IliaLarchenko/RoboEvalSolution.
+- **Result:** `docs/research/notes/27-roboeval-winner-lessons.md`. Six proposals, each with a hypothesis, a
+  falsifier and a cost. The cheapest is a perturbed many-world stand-in for official draws, checked against H5's
+  existing 10-draw data (≈ $2–4).
+- **Status:** nothing rented, no pipeline code changed. Waiting for the owner's go-ahead.
