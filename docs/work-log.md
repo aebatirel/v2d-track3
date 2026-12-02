@@ -5630,3 +5630,12 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
     - Untested idea: stop the grasp descent on an encoder "held up" signal and look again.
 - **Next:** clips (lid 15100, pour 16000, slot 17000), README section 5, the Claude Docs report section, then ask
   Roman what "pick and place in vertical position" means.
+- **Write-up and clips (same night):**
+  - so101-viz README section 5 (d11aa28).
+  - Report section with a stills grid; summary bullet and file-table row added to Claude Docs 9gbrQZ4R3ueAVZFAkC9SBP.
+  - Clips rendered from code 710e30e with `--videos` on this container's CPU: pour 16000, lid 15100, slot 17000 and
+    the slot failure 17046.
+    - Each re-run gave the same outcome and metrics as in its 100-trial batch.
+    - Joined with `make_reel_tasks.py` (86 s); stills by `make_stills.py`.
+    - Both scripts are in so101-viz 750c549. The videos are not in git; they were sent to the owner.
+  - Open question for Roman: what "pick and place in vertical position" means.

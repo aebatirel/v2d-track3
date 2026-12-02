@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`; sims done, write-up next)
+## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`; done)
 - **Ask (Roman, via the owner):** videos of two or more different manipulations from the NVIDIA episodes, something
   easy that shows utility; also "pick and place in vertical position" (meaning unclear: ask Roman).
 - **Skills from the videos** (`extract_skills.py`, so101-viz 9de38f9; tracks from run 20261025-cups-46b8389):
@@ -44,7 +44,15 @@
   - Fresh seeds 17000–17099 (code c596add): **99/100** (Wilson 0.95–1.00). Crossing error median 0.6°, max 2.3°.
     The one failure (17046) is a first look 10.5 mm off: the pad landed on B and knocked it over.
     Results: so101-viz 710e30e.
-- **Not yet in the report** (Claude Docs 9gbrQZ4R3ueAVZFAkC9SBP) or the README.
+- **Written up:**
+  - README section 5 (so101-viz d11aa28);
+  - report section "Three more manipulations from the NVIDIA videos" (Claude Docs 9gbrQZ4R3ueAVZFAkC9SBP), with a
+    stills grid;
+  - reel and stills scripts (`make_reel_tasks.py`, `make_stills.py`, so101-viz 750c549).
+- **Clips:** pour 16000, lid 15100, slot 17000, slot failure 17046, plus an 86 s reel. Sent to the owner, not in git.
+  Re-rendering reproduced each batch result.
+- **Open:** ask Roman what "pick and place in vertical position" means: a side grasp, or upright or tall objects?
+  A side grasp is reachable only high and far from the base.
 
 ## 2026-12-02: Nestlé demo for Roman: video → one demo → SO-101 pick and place in MuJoCo (repo aebatirel/so101-viz)
 - Work lives in `aebatirel/so101-viz`, branch `claude/sharp-hawking-6an1uy`, folder `v2d_demo/`.
