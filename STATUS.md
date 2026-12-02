@@ -38,6 +38,12 @@
     follow the edits (progress at 90 % height 37 → 0 %; set-down share 65 → 41 %).
   - Both modes fail on the same two low-friction cups (8041, 8046). The higher-acceleration hypothesis is refuted;
     the cause is open.
+- **Explainer video for Roman** (3 min 12 s, sent to the owner; not in git; scratchpad `videos/explainer_v3.mp4`).
+  - Built by `v2d_demo/make_explainer.py` (so101-viz b4c76a2).
+  - Steps: human video; the 3-D reconstruction drawn on the head-camera video and in 3-D; the motion-capture check
+    graph; the rules and motion model; then robot clips (learned vs planner, copy, edited demos, retry, conveyor);
+    results; an honest summary.
+  - The new robot clips (seed 8000 ×5, copy 8004) reproduce the batch results exactly.
 - **Open:**
   - a second *real* demonstration (episodes 12/13 are a different task);
   - hypothesis: an "upright in the gripper" check after the lift would turn the 7042-type failure into a retry

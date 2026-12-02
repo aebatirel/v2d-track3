@@ -5506,3 +5506,23 @@ arm and a no-policy replay floor to stage B.
   - `v2d_demo/results/carry_*`, `demo_edits/`, `carry_traces*/`;
   - `carry_comparison.{md,json}` and `fig_carry_modes.png`, `fig_demo_edits.png`;
   - README section 4.
+
+## 2026-12-02 (evening): step-by-step explainer video (so101-viz b4c76a2)
+- **Owner asked** for a step-by-step video covering the simulation, the options (conveyor and so on), the
+  video's 3-D reconstruction and the alignment graphs.
+- **Robot clips:** rendered with `python -m sim.run_trials --carry <mode> [--demo <edit>] --n 1 --seed0 <s> --videos
+  <s>` for:
+  - planner / learned / copy, seed 8000;
+  - copy, seed 8004;
+  - learned with the straight and fast set-down edits, seed 8000.
+  Outcomes, placement errors and times are identical to the batch runs. CPU, ~6 min for 6 clips on 4 cores.
+- **Reconstruction overlay** (`explainer_parts.py`):
+  - inputs: `data/ep11_video_outputs.npz`, the run's `poses.npz` (world_T_cam) and `hands_refined.npz` (Ka, Da,
+    T_rect_a, a_offset = 1);
+  - projection world → rect-left(f) → cam a (inv T_rect_a) → distorted pixels. It matches the hand detections to
+    13 px median, close to the stored refinement rms of 12 px.
+  - The cup rims and hand skeletons land on the real cup and hand.
+- **Mocap check graph:** cup height and horizontal distance over time, video vs mocap (diagnostic, read after
+  inference).
+- **Video:** `make_explainer.py`, 1280×720, 30 fps, 192 s, 19.8 MB, three versions (layout fixes only). Sent to the
+  owner; kept out of git.
