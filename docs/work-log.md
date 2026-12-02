@@ -5543,3 +5543,52 @@ arm and a no-policy replay floor to stage B.
   proposed on 21 Oct (`docs/forensics-2026-10-21.md`, idea E2), never built, organiser question never answered. It
   would not have removed GPU training (the rule is about a trained FlashSAC/PPO checkpoint). Pack 6 sim_vs_ref mean
   0.916 (15/20 episodes ≥ 0.89), so much of the board gap was reconstruction error.
+
+## 2026-12-02 (night): three more manipulations from the videos: skills, lid task, pouring started
+- **Owner forwarded Roman:** videos of more manipulations from the NVIDIA episodes. Chosen from our tracked
+  episodes:
+  - pouring: ep21, with ep22 as a check;
+  - lid off / lid on: ep2;
+  - slot assembly: ep24 (ep23's track shows no assembly).
+- **Skill extraction:** `v2d_demo/extract_skills.py --meshes <v2d-track3>/meshes/library_v2` reads the copied
+  `data/epN_object_tracks.npz` (store `runs/20261025-cups-46b8389/perc2m/epN/poses_world_vo.npz`, sha256 in
+  `data/skills_provenance.json`) and writes `skill_{pour,lid,slot}.json`. It reads no mocap.
+- **Lid task** (`sim/lid.py`). Commands: `MUJOCO_GL=egl python sim/run_trials.py --task lid --n 100 --seed0 S
+  --workers 3 --out results/lid/<dir>`; cloud container CPU; $0.
+  - **v1** (so101-viz 9de38f9):
+    - dev 5000–5039: 40/40 after the fixes listed below;
+    - fresh 15000–15099: 90/100 (Wilson 0.826–0.945); failures: 7 pot_moved (the fixed pad shoved the pot
+      10–13 mm while the moving jaw closed), 2 not_seated, 1 not_removed.
+  - **v2** (d46f1ea; centring close: the arm moves the fixed pad in by the clearance while the jaw closes):
+    - dev 40/40, pot shift ≤ 0.1 mm;
+    - fresh 15100–15199: 98/100 (Wilson 0.930–0.995); failures: 15155 unreachable (knob 7.3 mm off), 15189 not
+      seated (rim 7.9 mm off, 6.5 mm seat offset);
+    - successes: seat offset median 2.0 / p95 2.9 mm, aside error median 8.2 mm; 114 s wall for 100 trials.
+  - Not tuned on fresh results. Results committed in so101-viz f237494.
+  - Fixes during dev (v1):
+    - the in-hand knob offset comes from the measured jaw gap (the moving jaw pushed the knob about 6 mm);
+    - a 20° skirt taper;
+    - relaxed orientation for transport moves;
+    - radial-closing azimuths first;
+    - a gap check after the lift and a retry with swapped jaws.
+- **Pouring** (`sim/pour.py`, uncommitted):
+  - **Reachability maps:**
+    - a horizontal side grasp is not reachable near the table;
+    - an outward pour is not reachable;
+    - an inward pitch pour (mouth towards the base, about the jaws' closing axis) reaches 90–105° only with the
+      lip 20–23 cm from the base.
+  - **Beads exploded** (beads at 27–380 m after 0.8 s). Bisection: only dt = 1 ms helped; wall condim, cone,
+    bead mass and the static ring did not.
+    - Root cause: bead bodies had `explicitinertial` without `ipos`, and MjSpec put the inertial origin 5–10 cm off
+      (body_ipos = [0, 0, 0.1] for a body at z = 0.1).
+    - With `ipos = [0,0,0]` all eight solver variants are stable (max bead radius 16 mm inside a 21.5 mm cup).
+    - Other explicit-inertial bodies (pot, lid, cups) set ipos. The conveyor belt does not, but it is on a slide
+      joint, where it has no effect.
+  - **Plan IK error 250 mm:** the arm (home pose, 19 cm tall, near the base) was segmented as the taller cup.
+    Detection now keeps only clusters more than 9 cm from the base, at most 12 cm tall and round.
+    - Rim radius bias: the circle fit runs mid-wall, 1.2–1.4 mm inside the outer radius on 4 seeds. The 95th
+      percentile of the top band matches the outer radius within 0.3 mm (`rim()['outer']`).
+  - **Wrist pitch limit:** −95° caps the tilt at about 97° near the pour spot (seed 6001). The planner steps the peak
+    down 100 → 92° until the plan is reachable.
+  - Seed 6001: success, 44/44 beads poured, peak 98°, 5 s compute.
+  - Dev batch 6000–6039 (geometry peak) started.

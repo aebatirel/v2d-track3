@@ -1,5 +1,29 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`, in progress)
+- **Ask (Roman, via the owner):** videos of two or more different manipulations from the NVIDIA episodes, something
+  easy that shows utility; also "pick and place in vertical position" (meaning unclear: ask Roman).
+- **Skills from the videos** (`extract_skills.py`, so101-viz 9de38f9; tracks from run 20261025-cups-46b8389):
+  - pouring, ep21 (Water_Can_Blue_Cup; ep22 check): peak tilt 81.2° (ep22: 83.5°), tilt up 1.4 s, hold 0.85 s,
+    back 1.1 s, lip 1.3 cup radii above the rim;
+  - lid off / lid on, ep2 (Pot_with_lid): path shapes, set-aside 1.31 pot diameters away, hover 2.5 cm, final
+    descent 3.8 cm/s;
+  - slot assembly, ep24 (Planter_Stand): crossing angle 88.3°, align at 1.24 board widths, last 5 cm in 0.55 s.
+    ep23 has no assembly in its track.
+- **Lid off / lid on: done.** Depth-only knob and rim detection, centring knob grasp, retry with swapped jaws,
+  video path shapes.
+  - v1 (9de38f9), fresh seeds 15000–15099: 90/100 (Wilson 0.83–0.94); 7 failures pushed the pot during the grasp.
+  - v2 (d46f1ea), fresh seeds 15100–15199: **98/100** (Wilson 0.93–0.99). Seat offset median 2.0 mm, p95 2.9 mm.
+    The 2 failures are calibration-error tails (knob or rim detected 7–8 mm off). Results: so101-viz f237494.
+- **Pouring: working, dev seeds running.**
+  - 30–45 beads stand in for the liquid. They exploded at first: MjSpec put a body's centre of mass at its frame
+    offset when `ipos` was left unset. Fixed by setting `ipos` explicitly.
+  - The arm itself was detected as a cup; detection now keeps only cup-shaped clusters.
+  - The wrist pitch reaches about 97–100° near the pour spot. The planner lowers the peak in 2° steps (floor 92°).
+  - Seed 6001: 44/44 beads poured, peak 98°.
+- **Slot assembly:** not started.
+- **Not yet in the report** (Claude Docs 9gbrQZ4R3ueAVZFAkC9SBP) or the README.
+
 ## 2026-12-02: Nestlé demo for Roman: video → one demo → SO-101 pick and place in MuJoCo (repo aebatirel/so101-viz)
 - Work lives in `aebatirel/so101-viz`, branch `claude/sharp-hawking-6an1uy`, folder `v2d_demo/`.
 - **Video → demo:** public ep11 (Cup_Stack) tracks from run 20261025-cups-46b8389 become object-relative keyframes.
