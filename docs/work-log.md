@@ -5389,3 +5389,10 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+### 2 Dec 2026 ~20:35 UTC — new project started in a separate repository (no change to Track 3 work)
+- Owner started a new project: estimate a held cylinder's friction from actuator feedback only, in simulation
+  (LeRobot SO-101-style arm or Sharpa hand). It lives in its own private repository `aebatirel/friction-probe`, not here.
+- It reuses this repo's working rules, the Vast tooling (`ops/`, ported at f34da0e with the FlashCHORD/Track 3 parts
+  removed) and a lessons digest (`docs/lessons-from-v2d-track3.md` there). Nothing in this repository changed besides
+  this entry. The cloud session could not create the GitHub repository (HTTP 403 for the integration); the owner creates it.
