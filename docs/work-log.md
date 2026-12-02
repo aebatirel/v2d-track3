@@ -5592,3 +5592,41 @@ arm and a no-policy replay floor to stage B.
     down 100 → 92° until the plan is reachable.
   - Seed 6001: success, 44/44 beads poured, peak 98°, 5 s compute.
   - Dev batch 6000–6039 (geometry peak) started.
+
+### 2026-12-02 (night, later): pouring and slot assembly finished (so101-viz `v2d_demo/`)
+All runs: cloud-session container CPU, no rental, $0. Commands and per-run tables in so101-viz
+`v2d_demo/results/pour/README.md` and `v2d_demo/results/slot/README.md`.
+- **Pouring** (`sim/pour.py`, commit a344293):
+  - **Dev runs a–i on seeds 6000–6039:** 25 → 40/40.
+  - **Fixes:** cup-shaped clusters; outer rim radius; lip 0.6 R out, 2.5 cm above the rim; raise only over the
+    target; whole-cup and hand clearance on 121 steps; carry ≤ 8 cm/s; encoder grasp check with retry.
+  - **Run j, the video's 81° peak:** 0/40 poured. The beads stay in a straight cup below 90°, so we keep the
+    geometric peak.
+  - **Fresh seeds 16000–16099:** `python -m sim.run_trials --task pour --n 100 --seed0 16000 --workers 4 --out
+    results/pour/fresh_16000` gave **100/100** (Wilson 0.963–1.000), spilled max 0, peak tilt median 98°, 113.6 s
+    wall. Committed 100fb38.
+- **Slot assembly** (`sim/slot.py`, commit c596add):
+  - **Run a:** 23/30 on dev seeds 7500–7529.
+  - **Run b:** added view-ranked options and the along-B correction: 18/30, 10 twisted.
+  - **Twist traces:** a per-0.5 s trace of seed 7506 shows that B seated square (cross 89.9°) and then turned 13°
+    during the release. The relax (command = encoder reading every tick) let the arm sag 6 mm.
+  - **Run c:** a one-off relax at the commanded height gave 27/30.
+  - **Seed 7529:** a false 4 mm gap in B's edge was read as a slot. A is now the board with the widest gap, with a
+    6 mm minimum.
+  - **Seed 7519:** the across error was 6.2 mm, more than the 6 mm pad clearance. The clearance is now 9 mm.
+  - **Run d:** 30/30.
+  - **New dev seeds 7530–7599:** 64/70.
+    - 2 perception failures: B merged with the arm's cluster. Fix: cluster only points below 7.5 cm.
+    - 2 twists: the integral term was still wound up against the parts at release. Fix: restore its free-air value.
+  - **Along-B bias:** the second-look error was +1.1/+1.2 mm (sd 0.7) in both dev sets. The first-look length
+    uses the 2–98 percentiles of the whole edge, while the far end is the 98th percentile of the far half only.
+    Matching it to the 96th percentile cut the bias to +0.5 mm.
+  - **Run e:** 30/30 and 69/70. The remaining 7560 failure is B pivoting 4.8° in the grasp, final crossing error
+    5.3°.
+  - **Fresh seeds 17000–17099:** `python -m sim.run_trials --task slot --n 100 --seed0 17000 --workers 4 --out
+    results/slot/fresh_17000` gave **99/100** (Wilson 0.946–0.998), crossing error median 0.6°, max 2.3°, slot
+    offset max 1.1 mm, 71.9 s wall. Committed 710e30e.
+    - The one failure, 17046: the first look was 10.5 mm off at B, the pad came down on B's edge and knocked it over.
+    - Untested idea: stop the grasp descent on an encoder "held up" signal and look again.
+- **Next:** clips (lid 15100, pour 16000, slot 17000), README section 5, the Claude Docs report section, then ask
+  Roman what "pick and place in vertical position" means.

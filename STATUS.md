@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`, in progress)
+## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`; sims done, write-up next)
 - **Ask (Roman, via the owner):** videos of two or more different manipulations from the NVIDIA episodes, something
   easy that shows utility; also "pick and place in vertical position" (meaning unclear: ask Roman).
 - **Skills from the videos** (`extract_skills.py`, so101-viz 9de38f9; tracks from run 20261025-cups-46b8389):
@@ -15,13 +15,35 @@
   - v1 (9de38f9), fresh seeds 15000–15099: 90/100 (Wilson 0.83–0.94); 7 failures pushed the pot during the grasp.
   - v2 (d46f1ea), fresh seeds 15100–15199: **98/100** (Wilson 0.93–0.99). Seat offset median 2.0 mm, p95 2.9 mm.
     The 2 failures are calibration-error tails (knob or rim detected 7–8 mm off). Results: so101-viz f237494.
-- **Pouring: working, dev seeds running.**
-  - 30–45 beads stand in for the liquid. They exploded at first: MjSpec put a body's centre of mass at its frame
-    offset when `ipos` was left unset. Fixed by setting `ipos` explicitly.
-  - The arm itself was detected as a cup; detection now keeps only cup-shaped clusters.
-  - The wrist pitch reaches about 97–100° near the pour spot. The planner lowers the peak in 2° steps (floor 92°).
-  - Seed 6001: 44/44 beads poured, peak 98°.
-- **Slot assembly:** not started.
+- **Pouring: done.** 30–45 frictionless beads stand in for the liquid.
+  - Fixes on dev seeds 6000–6039 (runs a–i, so101-viz `results/pour/README.md`):
+    - bead explosion: MjSpec `ipos` was unset;
+    - the arm was detected as a cup: keep only cup-shaped clusters;
+    - spills: lip 0.6 R out and 2.5 cm above the rim;
+    - knocked targets: whole-cup and hand clearance, carry ≤ 8 cm/s;
+    - bad grasps: encoder check and retry.
+  - The video's 81° peak pours nothing in sim (dev run j: 0/40): the beads stay in a straight cup below 90°. We use
+    the geometric peak, 92–100°.
+  - Fresh seeds 16000–16099 (code a344293): **100/100** (Wilson 0.96–1.00), spilled max 0. Results: so101-viz 100fb38.
+- **Slot assembly: done.** Cross-lap joint: board B (slotted from below) goes down onto board A (slotted from
+  above). Clearance 1 mm per side, 3 mm lead-ins.
+  - Pipeline:
+    - depth-only detection;
+    - centring grasp;
+    - wrist roll while carrying;
+    - second look: measures B against A's slot in the same image, so most of the calibration error cancels;
+    - video descent profile with horizontal admittance;
+    - release.
+  - Dev runs a–e (so101-viz `results/slot/README.md`):
+    - the release twisted the seated B. Following the encoders every tick let the arm sag 6 mm; the integral term
+      also kept pushing. Fix: relax once and restore the free-air integral term;
+    - a false gap in B's edge was read as A's slot: A = the board with the widest gap;
+    - B merged with the arm's depth cluster: only points below 7.5 cm are clustered;
+    - along-B bias of +1.1 mm: far-end percentile matched (98 → 96).
+    - Dev result: 30/30 + 69/70.
+  - Fresh seeds 17000–17099 (code c596add): **99/100** (Wilson 0.95–1.00). Crossing error median 0.6°, max 2.3°.
+    The one failure (17046) is a first look 10.5 mm off: the pad landed on B and knocked it over.
+    Results: so101-viz 710e30e.
 - **Not yet in the report** (Claude Docs 9gbrQZ4R3ueAVZFAkC9SBP) or the README.
 
 ## 2026-12-02: Nestlé demo for Roman: video → one demo → SO-101 pick and place in MuJoCo (repo aebatirel/so101-viz)
