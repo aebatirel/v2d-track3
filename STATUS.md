@@ -1,5 +1,23 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-02: Nestlé demo for Roman: video → one demo → SO-101 pick and place in MuJoCo (repo aebatirel/so101-viz)
+- Work lives in `aebatirel/so101-viz`, branch `claude/sharp-hawking-6an1uy`, folder `v2d_demo/`.
+- **Video → demo:** public ep11 (Cup_Stack) tracks from run 20261025-cups-46b8389 become object-relative keyframes.
+  Checked against mocap (diagnostic): lift peak exact, heights within 3 mm, events within 0.05 s, set-down 0.45 s
+  late.
+- **Simulation:**
+  - arm: official SO-101 MJCF (12 V STS3215 model) with jaw pads;
+  - perception: depth-only cup detection with a table-plane fit;
+  - grasp: clear of the handle, wrist-roll limits respected;
+  - carry: Roman's `plan_reference` (FMM + DS), constants scaled to a table top;
+  - checks: jaw and camera, with retries.
+- **Results** (fresh seeds, code bea5402, CPU only, $0):
+  - default: 299/300 (Wilson 98.1–99.9 %); placement error median 4.0 mm, p95 7.5 mm;
+  - retries off: 98/100;
+  - doubled calibration error: 90/100.
+- **Limits:** the SO-101 keeps the gripper vertical only up to a gripper height of ≈ 9–10 cm, so cups are ≤ 7 cm tall.
+- **Conveyor (objective 5):** in progress, 1/3 in the first test.
+
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
 - Five generators were run on our crops and posed views; 104 one-shot scan scorings. Mean CD-O over 10 objects:

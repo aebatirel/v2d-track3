@@ -5389,3 +5389,33 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+
+### 2026-12-02 — Nestlé demo for Roman Klis (aebatirel/so101-viz, branch claude/sharp-hawking-6an1uy)
+- **Owner's asks:**
+  - analyse the Brooks, RoboEval and Machenta transcripts against our moat (answered in chat);
+  - Roman's five demo objectives: arm sim, known camera, pick a cup seen by the camera, one demonstration,
+    robustness incl. a conveyor;
+  - "go with mujoco", "something to do with transferring video to data like our challenge"; our servos are 12 V.
+- **Video → demo.** `v2d_demo/extract_demo.py` reads `data/ep11_video_outputs.npz`: cup tracks and 3-D hands from
+  run 20261025-cups-46b8389, commit 46b8389, no mocap. It writes `demo_ep11.json`:
+  - grasp at the rim (1.07 H);
+  - lift until the cup bottom clears the container rim by 0.227 H;
+  - set down centred;
+  - close 0.40 s, lower 2.1 s, release wait 0.45 s.
+- **Check against mocap** (`check_vs_mocap.py`, diagnostic, after extraction): lift 0.206 vs 0.206 m, nested
+  height 0.027 vs 0.030, pick-to-place distance 0.175 vs 0.174, set-down 3.95 vs 3.50 s.
+- **Simulation (`v2d_demo/sim/`), measured findings:**
+  - Lifting 1.19 H tilted the gripper by 41°: the SO-101 holds a vertical gripper only up to a gripper height of
+    ≈ 9–10 cm, 10–22 cm from the base. We switched to the demo's rim-clearance rule.
+  - A basket 0.14 m from the base made the inverse kinematics fail by 3 cm.
+  - The wrist roll stops at ±160°, so the grasp angle may move up to 45° off.
+  - The fixed-jaw clearance had to grow to 6 mm because of the 3–6 mm detection error under calibration error.
+  - Bug fixed: a full SVD over the table points ran out of memory.
+- **Evaluation on fresh seeds** (code bea5402, 4 CPU workers):
+  - `results/static_default`: 299/300, placement error 4.0 / 7.5 / 15.4 mm (median / p95 / max), handle
+    1.1 / 3.5°;
+  - `results/static_no_retry`: 98/100;
+  - `results/static_cal_x2`: 90/100.
+  - Development seeds: 0–39 and 1000–1059.
+- **Next:** conveyor (`sim/conveyor.py`, first test 1/3), demo videos for Roman.
