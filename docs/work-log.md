@@ -5419,3 +5419,24 @@ arm and a no-policy replay floor to stage B.
   - `results/static_cal_x2`: 90/100.
   - Development seeds: 0–39 and 1000–1059.
 - **Next:** conveyor (`sim/conveyor.py`, first test 1/3), demo videos for Roman.
+
+### 2026-12-02 (afternoon) — conveyor done
+- **Development** (seeds 0–11):
+  - first version 1/3: the velocity was fitted over 0.6 s and extrapolated over a ~6 s wait, so the grasp landed
+    off-centre on the pad edge and the cup slipped;
+  - fix: keep tracking until the arm must start moving (fit over ~4 s, prediction over ~2 s); 12/12 after.
+- **Refactor:** `pick_place.py` now shares `place_pose` and `carry_and_place` with `conveyor.py`. Static seeds 5000,
+  5001, 5002 and 5066 reproduce the batch exactly. Code 4bb934e.
+- **Evaluation:** command `MUJOCO_GL=egl python -m sim.run_trials --task conveyor --n 100 --seed0 7000 --out
+  results/conveyor --workers 4`. Cloud session container, 4 CPUs, 759 s wall, $0.
+  - 99/100 (Wilson 94.5–99.8 %), no retries used;
+  - placement error 4.3 / 8.3 / 13.0 mm and handle error 0.7 / 3.0 / 8.3° (median / p95 / max);
+  - velocity error 0.76 / 1.37 / 1.52 mm/s; cycle time 15.9 s median (sim time);
+  - failure: seed 7042, cup 69 mm tall, dropped during the carry. The worst carry tracking error was 8.9 mm, but
+    successful trials reached 15–19 mm, so tracking error alone does not explain the drop. A clip is being rendered.
+  - Results in so101-viz `v2d_demo/results/conveyor/` (commit fbe9fbe).
+- **Owner's question:** how does the robot handle unseen cups, and how does the past learning help?
+  - Answered in chat: the rules are object-relative, every cup is measured by the camera, and nothing is learned
+    across trials.
+  - The demo contributes about six numbers; the pretrained models are in the video pipeline, not the robot.
+  - Offered an ablation: copy the hand vs demo rules vs engineer defaults, on the same seeds.

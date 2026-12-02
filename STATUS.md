@@ -16,7 +16,12 @@
   - retries off: 98/100;
   - doubled calibration error: 90/100.
 - **Limits:** the SO-101 keeps the gripper vertical only up to a gripper height of ≈ 9–10 cm, so cups are ≤ 7 cm tall.
-- **Conveyor (objective 5):** in progress, 1/3 in the first test.
+- **Conveyor (objective 5):** done. The belt runs at 2–5 cm/s, unknown to the robot; the camera tracks the cup and
+  fits its velocity; the arm intercepts it and follows the belt while grasping.
+  - 99/100 on fresh seeds 7000–7099 (code 4bb934e, Wilson 94.5–99.8 %); placement error median 4.3 mm, p95 8.3 mm;
+    velocity error median 0.8 mm/s.
+  - 1 failure: seed 7042 (69 mm cup) dropped during the carry.
+- **Next:** demo clips for Roman (rendering; kept out of git); final report to the owner.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
