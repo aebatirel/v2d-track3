@@ -5440,3 +5440,16 @@ arm and a no-policy replay floor to stage B.
     across trials.
   - The demo contributes about six numbers; the pretrained models are in the video pipeline, not the robot.
   - Offered an ablation: copy the hand vs demo rules vs engineer defaults, on the same seeds.
+- **Failure 7042, diagnosed from the clip** (no code change; evaluation seeds are not tuned on):
+  - the camera's centre estimate was 5.5 mm off and its radius 1.3 mm small, which used up the fixed finger's
+    6 mm clearance; the finger came down on the rim at 7.5 s and tipped the cup;
+  - the gripper closed on the tilted cup (gap 42.1 mm, so the jaw check passed);
+  - the lift check at 9.37 s passed because the cup still hung in the gripper; it slipped out at ≈ 9.7 s and landed
+    upright on the belt.
+  - Same mechanism as the static grasp misses under doubled calibration error. Seed 5066 (static, 3 attempts) also
+    had a ~6 mm centre error; its first two grasps were caught by the camera lift check.
+- **Clips:** rendered seeds 5000, 5066, 7000 and 7042 (4 parallel processes, ~10 min); outcomes match the batch
+  exactly. Reel `roman_highlights.mp4`, 76 s, 14.5 MB, built by `v2d_demo/make_reel.py` (so101-viz a48d6f6).
+  - Order: title, ep11 human video (CC-BY-4.0 credit), extraction plot and rules, static success, retry at 2×,
+    conveyor, results card ("simulation only").
+  - Sent to the owner; not in git.
