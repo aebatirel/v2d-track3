@@ -5526,3 +5526,20 @@ arm and a no-policy replay floor to stage B.
   inference).
 - **Video:** `make_explainer.py`, 1280×720, 30 fps, 192 s, 19.8 MB, three versions (layout fixes only). Sent to the
   owner; kept out of git.
+
+## 2026-12-02 (late evening): written report for the owner and Roman (Claude Docs)
+- **Owner asked** for a report of what we did: the video, the code, the simulation, the results.
+- **Report:** a private Claude Docs document, "Cup-moving robot demo: what we built and how it works"
+  (https://claude.ai/artifact/9gbrQZ4R3ueAVZFAkC9SBP). Sections: summary, Roman's five objectives, the human video
+  and what the pipeline extracts, the simulation, the code (diagram), learning the motion from one video, robustness
+  tests, the explainer video step by step, honest assessment, relation to the V2D challenge (GPU training, gripper
+  question), where everything is.
+- Content comes from so101-viz b4c76a2 (`v2d_demo/README.md`, results) and this repo's challenge record. No new runs;
+  no new numbers. Estimates are labelled: perfect-robot upper bound ≈ 0.88 board AUC (0.0836 sim_vs_ref gap ×
+  transfer 0.74–0.78); eval-10 gripper gain ≤ +0.02, a hypothesis.
+- **Images:** seven figures uploaded to the document: five stills from explainer_v3.mp4 (reconstruction overlay, mocap
+  check, motion model, static trial 8000, conveyor trial 7000) and `fig_carry_modes.png`, `fig_demo_edits.png`.
+- **Gripper question (owner, same evening):** the FAQ allowed other embodiments; a floating parallel-jaw gripper was
+  proposed on 21 Oct (`docs/forensics-2026-10-21.md`, idea E2), never built, organiser question never answered. It
+  would not have removed GPU training (the rule is about a trained FlashSAC/PPO checkpoint). Pack 6 sim_vs_ref mean
+  0.916 (15/20 episodes ≥ 0.89), so much of the board gap was reconstruction error.
