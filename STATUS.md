@@ -25,8 +25,21 @@
 - **Clips** (sent to the owner; kept out of git; scratchpad `videos/`): reel `roman_highlights.mp4` (76 s) and
   seeds 5000, 5066, 7000, 7042. Rebuild with `v2d_demo/make_reel.py` (so101-viz a48d6f6). Each clip reproduced its
   batch result exactly.
+- **Objective 4 (learning from the video), done.**
+  - Method: a motion model (DMP-style ridge fit, 25 Gaussians) learned from the cup's path in the video drives the
+    lift, carry and lowering. The route comes from Roman's planner, heights are rim-relative, the barrier is
+    Roman's CBF, and speed is capped at 0.2 m/s.
+  - Code: so101-viz 6918773 (sim), ccd030d (evaluation, figures, README section 4).
+  - Same 100 fresh cups (seeds 8000–8099), run once:
+    - planner 98/100;
+    - learned 98/100 (placement 3.6 mm median, cycle 15.6 vs 12.1 s);
+    - copy of the human's path 21/100 (unreachable 21 cm lift; ends where the human's container was).
+  - Edited demos (synthetic: straight up-across-down; 3× faster set-down): 30/30 each. The robot's shape and timing
+    follow the edits (progress at 90 % height 37 → 0 %; set-down share 65 → 41 %).
+  - Both modes fail on the same two low-friction cups (8041, 8046). The higher-acceleration hypothesis is refuted;
+    the cause is open.
 - **Open:**
-  - offered the owner an ablation (copy the hand vs demo rules vs engineer defaults);
+  - a second *real* demonstration (episodes 12/13 are a different task);
   - hypothesis: an "upright in the gripper" check after the lift would turn the 7042-type failure into a retry
     (test on new fresh seeds);
   - `so101_model.py` TAU_MAX is set for 6 V;

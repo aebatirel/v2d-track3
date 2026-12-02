@@ -5453,3 +5453,56 @@ arm and a no-policy replay floor to stage B.
   - Order: title, ep11 human video (CC-BY-4.0 credit), extraction plot and rules, static success, retry at 2×,
     conveyor, results card ("simulation only").
   - Sent to the owner; not in git.
+
+## 2026-12-02 (afternoon): objective 4 — motion learned from the video, measured (so101-viz)
+- **Owner's request:** make it real learning from the video:
+  - fit a motion model to the cup's path;
+  - have the robot follow it, with Roman's barrier;
+  - measure it against the planner and a copy of the hand on the same 100 cups;
+  - edit the demonstration and show that the robot's motion changes.
+- **Code:** `v2d_demo/sim/demo_motion.py`, so101-viz 6918773.
+  - Profiles over a time-uniform phase: progress, drift and height (ridge, 25 Gaussians; residual 0.5–0.8 mm).
+  - Horizontal path along Roman's FMM route; drift dropped (it pushed cups into the base in development).
+  - Heights rim-relative (clears the rim by 0.227 H, as the human did).
+  - Rolled out as a DS with phase stopping, Roman's CBF per obstacle, speed cap 0.2 m/s.
+  - Wrist-turn direction follows the joint motion (development fix: 34/40 → 39/40).
+  - Development seeds: 0–39 and 1000–1099.
+- **Evaluation:** `MUJOCO_GL=egl python -m sim.run_trials --carry {planner,learned,copy} --n 100 --seed0 8000 --out
+  results/carry_<mode> --workers 4`. Cloud container, 4 CPUs, 118 / 123 / 187 s wall, $0.
+
+  | mode | placed | failures | placement median / p95 | cycle |
+  |---|---|---|---|---|
+  | planner | 98/100 | 1 grasp miss, 1 tipped | 3.7 / 6.0 mm | 12.1 s |
+  | learned | 98/100 | 2 dropped | 3.6 / 7.3 mm | 15.6 s |
+  | copy | 21/100 | 21 dropped, 17 tipped, 41 outside the basket | 41.5 / 51.5 mm | 14.5 s |
+
+  - Copy fails for two reasons. The human's 21 cm lift is out of reach with the gripper vertical: IK tilts the
+    gripper, and the cup turned 108° on seed 8000. And the path ends 17.5 cm out: all successes started 17–24 cm
+    from the basket centre.
+  - Shape, from the true cup paths (`trace_carry.py`, diagnostic, seeds 8000–8019; outcomes identical to the batch):
+
+    | | learned | planner | human |
+    |---|---|---|---|
+    | progress at 90 % height | 37 % | 44 % | 27 % |
+    | time to 90 % height | 22 % | 39 % | 20 % |
+    | set-down share | 65 % | 52 % | 59 % |
+
+  - Carry tracking error median: learned 1.8 mm, planner 9.1 mm.
+- **Edited demos:** `make_edited_demos.py`, synthetic. Run with `--carry learned --demo demos_edited/<f> --n 30
+  --seed0 8000`.
+
+  | demo | placed | progress at 90 % height (demo / robot) | time to top | set-down share |
+  |---|---|---|---|---|
+  | straight | 30/30 | 0 % / 0 % | 18 % / 19 % | 31 % / 42 % |
+  | fast set-down | 30/30 | 27 % / 32 % | 39 % / 42 % | 39 % / 41 % |
+
+  The robot's total time does not shrink: the uniform speed cap is set by the demo's fastest moment.
+- **Failures 8041 and 8046** (friction at the 12th and 3rd percentile) fail in both modes.
+  - Planner: grasp miss ×3, and tipped onto the wall.
+  - Learned: slipped out during the carry.
+  - Hypothesis "learned accelerates harder" refuted (traces: peak speed 0.18 vs 0.26 m/s, p99 horizontal
+    acceleration 0.67 vs 1.02 m/s²). Cause open.
+- **Outputs:** so101-viz ccd030d:
+  - `v2d_demo/results/carry_*`, `demo_edits/`, `carry_traces*/`;
+  - `carry_comparison.{md,json}` and `fig_carry_modes.png`, `fig_demo_edits.png`;
+  - README section 4.
