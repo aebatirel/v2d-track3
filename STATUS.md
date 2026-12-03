@@ -43,6 +43,9 @@
   - scripts: `render_clean.py`, `export_overlays.py`, `export_graphics.py` (so101-viz 6c78097);
   - delivered: `v2d_promo_kit.zip` (316 MB), sent to the owner; backup in the HF store at
     `media/promo/v2d_promo_kit_20261203.zip`. Details in the work log, 2026-12-03 morning.
+- **Slide deck** for Roman's contact (evening): https://claude.ai/artifact/QSTsAFcA8kJ217VUDFSvep (private, 19 slides,
+  clean light look). Placeholders for the owner: company, team bios (ETHZ twice), final contest rank, video link and
+  contact. Details in the work log.
 - **Open:**
   - other arms / embodiments, due by the end of the week;
   - the real SO-101;

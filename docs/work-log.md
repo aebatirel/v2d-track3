@@ -5743,3 +5743,31 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - Sent to the owner.
   - Backup in the HF store: `media/promo/v2d_promo_kit_20261203.zip`, commit 77ce8eb, size checked.
   - `06_code/COMMIT.txt` points to so101-viz b91f0fa, which adds the kit's run commands to the README.
+
+## 2026-12-03 (evening): slide deck for Roman's contact (Artifact, Slides type)
+- **Ask:** Roman, forwarded by the owner: a deck he can attach to a follow-up message at 08:30 the next morning.
+  - The short video's content, at the same technical level.
+  - About imitation.tech: who we are, with each person's background in one sentence. ETHZ must appear twice.
+  - The NVIDIA contest and our placement.
+  - Anything else worth adding.
+- **Owner's answers:**
+  - placeholders for the team bios;
+  - the final contest rank differs from the 7th recorded here and was not given, so it is a placeholder;
+  - a clean light look; the brand design system is added in another session.
+- **Deck:** https://claude.ai/artifact/QSTsAFcA8kJ217VUDFSvep, private, 19 slides.
+  - Slides: cover, summary, pipeline, human video in 3-D, learned motion, robot cup, edited demos, pour, lid, slot,
+    CPU latency, under the hood, scale, company, team, contest, next steps, shown / not yet, close.
+  - Every number comes from the kit's `CLAIMS_AND_SOURCES.md` and `results/latency.json`.
+  - The charts were redrawn light from the kit CSVs.
+  - Contest bars: our 7 uploads, 0.575 to 0.8146 ADD-AUC, 24-30 Oct.
+- **Placeholders left for the owner:**
+  - company sentence and facts;
+  - team roles and backgrounds (ETHZ twice);
+  - final contest placement and any award;
+  - video link and contact.
+- **Checks:** an offline layout preview (pictures not loaded) found one heading collision and a chart label overlap.
+  Long headings were shortened and the 9.3 ms label moved inside its bar.
+- **Open (owner's call):** Roman asked whether he can post it on LinkedIn. Before that:
+  - check the FoundationPose/FoundationStereo non-commercial licences for the overlays;
+  - keep the V2D CC-BY credit;
+  - say the voice is synthetic.
