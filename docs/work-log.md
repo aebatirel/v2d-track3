@@ -5639,3 +5639,41 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
     - Joined with `make_reel_tasks.py` (86 s); stills by `make_stills.py`.
     - Both scripts are in so101-viz 750c549. The videos are not in git; they were sent to the owner.
   - Open question for Roman: what "pick and place in vertical position" means.
+
+## 2026-12-03 — short narrated video and CPU timing (so101-viz `v2d_demo/`, container CPU, $0)
+- **Ask (Roman, via the owner):** the explainer is too much of "our kitchen" for an outside contact (Alessandro).
+  He wants a shorter, marketing-style video with narration:
+  - single presentation, strong points, replicable on a real robot;
+  - CPU only, end to end, guided from an external camera, one demonstration;
+  - latency information;
+  - learned trajectories ahead of "Roman's method".
+  Other arms come by the end of the week; SO-101 only now. The owner asked for the new episodes next to the
+  head-camera video each was learned from.
+- **CPU timing:** `MUJOCO_GL=egl python measure_latency.py --seeds 5 --out results/latency.json` (committed d7eabd2), code at 750c549
+  plus the script, this container's 4-core Intel Xeon 2.1 GHz CPU, single process.
+  - Method: wraps `mj_step` and the camera render (excluded), the perception functions (timed) and `Robot.tick`.
+    An interval with a render counts as a camera look; one over 10 ms without a render counts as a planning pause.
+  - Runs: 20/20 trials succeeded, 72 s wall.
+  - Control step median 0.07–0.24 ms, p99 0.3–4.8 ms, max 9.3 ms (lid). 0 of 38 190 steps over 10 ms.
+  - Camera look median 61 ms (cups) to 232 ms (pour). Planning pauses up to 873 ms. Computation 5.3–10.9 % of
+    simulated task time.
+  - Not measured: camera capture, servo bus, OS jitter.
+  - First version mixed perception into the planning pauses; fixed by timing the perception functions separately.
+- **Narration:** `promo_narration.json` (22 lines, every number measured), voiced by `make_narration.py` with
+  Kokoro-82M v1.0 ONNX (kokoro-onnx 0.6.1, voice af_heart, local CPU, 34 s for 118 s of speech).
+- **Video:** `make_promo.py`, plus `promo_parts.py`, which draws the pipeline's object meshes, hands and object path
+  over the head-camera video from poses.npz and hands_refined.npz.
+  - Inputs: run 20261025-cups-46b8389 (perc2m ep2/21/24 and ep11), meshes library_v2, earlier clips (seed 8000 and
+    the edits), task clips pour 16000, lid 15100, slot 17000.
+  - Preview v1 (2 min 42 s) check:
+    - the "three skills" card ran off the right edge;
+    - the camera callout sat on the floor, with poor contrast;
+    - a CPU tile label overflowed;
+    - the subtitles overlapped the robot clip.
+    All four were fixed in v2, which also normalises the audio loudness (-16 LUFS).
+  - Render time about 6 min on this CPU. Output 1080p H.264 + AAC, plus an .srt file and the narration WAV. Not in
+    git; sent to the owner.
+- **Honesty notes** (the first and last are also in the video):
+  - "CPU" means the robot side. The 3-D reconstruction of the human video ran once, offline, on a GPU.
+  - In learned mode the horizontal route around obstacles is still Roman's planner.
+  - Hardware latency is not measured. The other arms and the real robot appear as next steps only.

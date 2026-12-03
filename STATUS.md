@@ -1,5 +1,33 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-03: short narrated video for Roman's contact (so101-viz `v2d_demo/`; video done, other arms open)
+- **Ask (Roman, via the owner):** a shorter, marketing-style version of the explainer, with narration:
+  - highlight the method's strong points: one video, an external camera, CPU, end to end, latency;
+  - put the trajectories learned from the video first, not Roman's planner;
+  - show the new episodes next to the head-camera videos they were learned from.
+  - Later this week: 2–3 more arms doing the same tasks (SO-101 only for now), then a real SO-101 real2sim2real
+    video.
+- **CPU timing** (`measure_latency.py`, so101-viz README section 5). Runs 5 trials per task on this container's
+  4-core 2.1 GHz CPU, timing the robot-side computation between control ticks, without physics or camera render.
+  - Control step: median 0.07–0.24 ms; max 9.3 ms; none over the 10 ms tick in 38 190 steps.
+  - Camera look: median 61–232 ms.
+  - Planning pause: up to 0.87 s.
+  - Computation: 5–11 % of task time.
+  - Not measured: camera capture, servo bus, OS jitter (no hardware). The reconstruction runs once per video,
+    offline, on a GPU.
+- **Video** (`make_promo.py`, `promo_parts.py`, `promo_narration.json`, `make_narration.py`; so101-viz d7eabd2):
+  - 2 min 42 s, 1080p, burned-in subtitles plus an .srt file, voiced locally with Kokoro-82M (Apache-2.0);
+  - sections: pipeline strip, ep11 with the reconstruction and the learned motion model, cup task, edited demos, then
+    pour / lid / slot each beside its head-camera video (ep21 / ep2 / ep24) with the reconstruction drawn on it,
+    results, CPU timing, next steps;
+  - sent to the owner, not in git.
+- **Open:**
+  - other arms / embodiments, due by the end of the week;
+  - the real SO-101;
+  - hardware latency;
+  - gripper contact sensing (Roman's ultrasound idea, not started);
+  - Roman's "vertical" question.
+
 ## 2026-12-02 (night): three more manipulations from the NVIDIA videos (so101-viz `v2d_demo/`; done)
 - **Ask (Roman, via the owner):** videos of two or more different manipulations from the NVIDIA episodes, something
   easy that shows utility; also "pick and place in vertical position" (meaning unclear: ask Roman).
