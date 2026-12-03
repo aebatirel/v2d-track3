@@ -5494,3 +5494,18 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - Uses mocap positions after inference, as diagnostics only. Parquet frame k pairs with colour frame k + 1.
   - The pre-registered P3 needs the LP minimum on predicted contacts, so it waits for the MANO stage.
   - Tested on random predictions: AUROC 0.45 / 0.56.
+- 22:44 UTC: stage `soma` (v1, commit 7819f8a) **ran but is invalid**: in every episode both hands are ≥ 0.5 m from
+  the object (the clip value).
+  - Diagnosis on the box (episodes 3, 16, 25; joints of the v1 output, plus Track 2 object poses and ground planes):
+    SOMA-X outputs a Y-up body, while the objects and ground planes are in the OpenCV world frame (Y down).
+  - The fix is a 180° rotation about X (diag(1, −1, −1)):
+    - feet sit +0.044 to +0.050 m above the ground plane (the dataset's own foot statistic: median 0.03 m);
+    - wrist–object distance p10 0.14–0.15 m.
+  - Without the fix, feet are +2.7 m off and hands 5.2–6.4 m away. Other axis swaps tried: feet 0.4–4.7 m off.
+  - Fix in commit da8425b (`--body-to-world flipyz`, default). It was fetched onto the running box and started as
+    **v2** → `results/gcp_p1/soma_t2_v2/`. v1 is kept in `soma_t2/`.
+  - The first v2 launch died when the exec call timed out (the exec server waits on its pipe). It was relaunched
+    detached (subshell + setsid).
+  - SOMA-X mid LOD: 2,847 hand vertices per hand out of 18,056. Identity and scale are constant within every episode
+    (spread 0).
+  - The EgoTac stage started at 22:44.
