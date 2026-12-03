@@ -5424,3 +5424,8 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - Hypotheses C1–C3, T1, G1–G3, P1–P3 pre-registered in README §6.
   - Costs [E]: P1 pilot $6–9, P2 training $20–40, P3 integration $10–20.
   Nothing rented; waiting for the owner's decisions (README §8).
+- ~21:45 UTC: owner: "look at the public data sets we can use possibly". Two background agents verify the practical
+  facts per dataset (host / id, access route, exact licence, download size and smallest subset, egocentric or not,
+  labels, object overlap with our kitchen objects): `datasets-hoi.md` (hand–object pose / contact) and
+  `datasets-grasp-tactile.md` (grasp type, pressure / force). Merged catalogue and shortlist to follow in
+  `datasets.md`. CPU / web only, $0.
