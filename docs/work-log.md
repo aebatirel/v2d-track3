@@ -5444,7 +5444,7 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - training wave 1 ≈ 150–170 GB plus the unknown sizes.
   Almost everything is non-commercial and needs MANO. The owner actions are listed in `datasets.md` §7. $0, nothing
   rented.
-- ~22:30 UTC: owner: "go ahead". Read as the go-ahead for the P1 zero-shot pilot (README §7, about $6–9), including
+- ~21:50 UTC (estimated; corrected from the box clock below): owner: "go ahead". Read as the go-ahead for the P1 zero-shot pilot (README §7, about $6–9), including
   permission to run the third-party models (WiLoR, HACO, Hands23, EgoTac, SOMA-X) **on the rented box**. Not in this
   container.
   - MANO is still missing: the HF store `weights/` holds only FoundationPose and FoundationStereo [M].
@@ -5453,7 +5453,7 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - WiLoR mesh and HACO contact (C1–C3) wait for the owner's MANO files in `weights/mano/`.
   - Risk: the box GitHub PAT was set to expire around 2026-11-30, so a box may fail to clone. Check before the real
     box.
-- ~23:20 UTC: **P1 pilot box (MANO-free part) launched.**
+- 22:07 UTC (instance start time from the Vast API): **P1 pilot box (MANO-free part) launched.**
   - Instance 63960821, offer 62371032: RTX 4090, the Netherlands, $0.464/h all-in, $4/TB download. Run
     `20261203-gcpP1-7819f8a`, commit 7819f8a, `SETUP=none DISK=80 ops/vast.sh create … 'bash ops/jobs/gcp_p1.sh'`.
   - Vast credit before the launch: $10.59.
@@ -5469,7 +5469,7 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
     known.
   - Local test of the distance code, on the mug scan, synthetic offsets along the normals: median error 0.03 mm,
     p95 3 mm, sign correct for 97 % of points beyond 2 mm. The mesh is not watertight, so "inside" is approximate.
-- ~23:35 UTC: **T1 scoring fixed before any SOMA-X result** (`scripts/score_t1.py`, docstring = definitions).
+- ~22:09 UTC: **T1 scoring fixed before any SOMA-X result** (`scripts/score_t1.py`, docstring = definitions).
   - Regions:
     - thumb = Thumb2/3/End;
     - fingers = Index–Pinky 2/3/4/End;
