@@ -5469,3 +5469,19 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
     known.
   - Local test of the distance code, on the mug scan, synthetic offsets along the normals: median error 0.03 mm,
     p95 3 mm, sign correct for 97 % of points beyond 2 mm. The mesh is not watertight, so "inside" is approximate.
+- ~23:35 UTC: **T1 scoring fixed before any SOMA-X result** (`scripts/score_t1.py`, docstring = definitions).
+  - Regions:
+    - thumb = Thumb2/3/End;
+    - fingers = Index–Pinky 2/3/4/End;
+    - palm = Hand + Thumb1 + the four finger metacarpals.
+  - Contact: ≤ 10 mm.
+  - Carry frame: object speed > 5 cm/s (5-frame median).
+  - Hold: ≥ 15 carry frames, with gaps ≤ 5 frames bridged.
+  - Lifted hold: object ≥ 5 cm above its first-frame height (relative to the ground plane) in ≥ 50 % of the hold.
+  - Foot-push episodes 13 and 29 are excluded from the primary numbers.
+  - INVALID if the median closest-hand distance during carry exceeds 30 mm (frame misalignment).
+  - Tested on synthetic distances over real episodes 3 and 13.
+  - Also fixed now, descriptive with no threshold: EgoTac and Hands23 frame-level hand–object contact on the Track 2
+    exo video, scored against the SOMA-X 10 mm contact per hand.
+  - Caveat on the earlier `t2_finger_activity` check: for index–pinky its "joints 1–3" were the metacarpal, proximal
+    and middle phalanges. Joint 4 (distal) was not included. The thumb's 1–3 are the full chain.
