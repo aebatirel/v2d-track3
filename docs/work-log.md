@@ -5692,4 +5692,10 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
     - slot offset ≤ 1.1 mm in 99/100 fresh;
     - belt speed within 2 mm/s, 99/100;
     - 0.09 ms median-of-medians control step, worst 9.3 ms.
+- **Final render v3** (so101-viz 0818762, this container's CPU, 6 min 35 s): 3 min 37 s, 1080p H.264 + AAC
+  (-16 LUFS), 56 MB, plus an .srt file. Frame check:
+  - the three-skills card, the robot callout and the subtitles fit;
+  - the latency label is clear of the 10 ms line;
+  - the point-cloud panel shows the two boards.
+  Sent to the owner; not in git.
 

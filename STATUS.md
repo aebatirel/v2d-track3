@@ -28,7 +28,7 @@
     - slot second look;
     - conveyor;
     - control-step timing;
-    then "2,050 randomised trials · 4 skills · 1 video per skill · 0 GPUs on the robot". Total about 3 min 35 s;
+    then "2,050 randomised trials · 4 skills · 1 video per skill · 0 GPUs on the robot". Total 3 min 37 s (render v3);
   - sent to the owner, not in git.
 - **Open:**
   - other arms / embodiments, due by the end of the week;
