@@ -5485,3 +5485,12 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
     exo video, scored against the SOMA-X 10 mm contact per hand.
   - Caveat on the earlier `t2_finger_activity` check: for index–pinky its "joints 1–3" were the metacarpal, proximal
     and middle phalanges. Joint 4 (distal) was not included. The thumb's 1–3 are the full chain.
+- 22:14 UTC: the box cloned from GitHub (`.git` present, no fallback message), so the box PAT still works. The
+  job started at 22:14; the data stage started at 22:14.
+- ~22:25 UTC: **Track 3 EgoTac scorer fixed before results** (`scripts/score_t3_egotac.py`; descriptive, no
+  threshold).
+  - Scored: AUROC of EgoTac total force and of max contact probability for moving frames (any object > 5 cm/s) vs
+    rest frames (all < 1 cm/s), and the per-episode Spearman ρ of force vs object speed while moving.
+  - Uses mocap positions after inference, as diagnostics only. Parquet frame k pairs with colour frame k + 1.
+  - The pre-registered P3 needs the LP minimum on predicted contacts, so it waits for the MANO stage.
+  - Tested on random predictions: AUROC 0.45 / 0.56.
