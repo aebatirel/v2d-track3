@@ -5453,3 +5453,19 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - WiLoR mesh and HACO contact (C1–C3) wait for the owner's MANO files in `weights/mano/`.
   - Risk: the box GitHub PAT was set to expire around 2026-11-30, so a box may fail to clone. Check before the real
     box.
+- ~23:20 UTC: **P1 pilot box (MANO-free part) launched.**
+  - Instance 63960821, offer 62371032: RTX 4090, the Netherlands, $0.464/h all-in, $4/TB download. Run
+    `20261203-gcpP1-7819f8a`, commit 7819f8a, `SETUP=none DISK=80 ops/vast.sh create … 'bash ops/jobs/gcp_p1.sh'`.
+  - Vast credit before the launch: $10.59.
+  - Stages: data → env_soma (py-soma-x 0.3.6, py3.11) → env_egotac (EgoTac 87ba705, torch 2.7.1 cu128, py3.10, h4
+    weights sha256-checked) → soma (Track 2 hand–object distances, T1) → egotac (Track 3 public colour + Track 2 exo)
+    → env_hands23 (detectron2 247691a built on the image's torch 2.11) → hands23 (Track 3 every 6th frame, Track 2
+    every 3rd).
+  - Outputs: HF store `runs/20261203-gcpP1-7819f8a/results/gcp_p1/`.
+  - Why a 4090 rather than the planned PRO 6000: none of these models needs 96 GB. Expected about 2–3 h, about
+    $1–1.5 [E].
+  - New: `ops/code_to_store.sh` puts `code/<sha>.tar.gz` in the store, and `onstart.sh` falls back to it if the
+    GitHub clone fails. The box PAT was set to expire around 2026-11-30, and whether it has been renewed is not
+    known.
+  - Local test of the distance code, on the mug scan, synthetic offsets along the normals: median error 0.03 mm,
+    p95 3 mm, sign correct for 97 % of points beyond 2 mm. The mesh is not watertight, so "inside" is approximate.
