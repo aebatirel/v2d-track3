@@ -5444,3 +5444,12 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - training wave 1 ≈ 150–170 GB plus the unknown sizes.
   Almost everything is non-commercial and needs MANO. The owner actions are listed in `datasets.md` §7. $0, nothing
   rented.
+- ~22:30 UTC: owner: "go ahead". Read as the go-ahead for the P1 zero-shot pilot (README §7, about $6–9), including
+  permission to run the third-party models (WiLoR, HACO, Hands23, EgoTac, SOMA-X) **on the rented box**. Not in this
+  container.
+  - MANO is still missing: the HF store `weights/` holds only FoundationPose and FoundationStereo [M].
+  - So the box runs the MANO-free stages first: SOMA-X contacts on Track 2 (T1), hand detection, and EgoTac if it
+    runs without MANO.
+  - WiLoR mesh and HACO contact (C1–C3) wait for the owner's MANO files in `weights/mano/`.
+  - Risk: the box GitHub PAT was set to expire around 2026-11-30, so a box may fail to clone. Check before the real
+    box.
