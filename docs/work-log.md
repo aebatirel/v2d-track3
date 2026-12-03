@@ -5509,3 +5509,17 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - SOMA-X mid LOD: 2,847 hand vertices per hand out of 18,056. Identity and scale are constant within every episode
     (spread 0).
   - The EgoTac stage started at 22:44.
+- 23:47 UTC: box status.
+  - EgoTac has done all 20 Track 3 public videos and 28 of 30 Track 2 videos, at about 5 frames/s (batch 1, the
+    checkpoint is reloaded per video).
+  - SOMA v2: 22 of 30 episodes, 2 min each (CPU contention with EgoTac).
+  - HOLD extended to 01:17 UTC. It only keeps the box once the job ends; it cannot cut a running job.
+  - Scorers fetched onto the box (from commit da8425b) and run there: downloads through this session's proxy run at
+    about 100 kB/s.
+- **Track 3 EgoTac, descriptive** (`results/gcp_p1/scores/t3_egotac.json`; mocap read only after inference):
+  - 4,236 scored frames (2,312 moving, 1,924 rest), pooled.
+  - Contact signal: **AUROC 0.833** for moving vs rest. Per episode 0.50 (ep44 pot) to 0.99.
+  - Total force: **AUROC 0.771**.
+  - Force vs object speed while moving: median per-episode Spearman **ρ 0.05** (range −0.61 to 0.60).
+  - Reading [I]: zero-shot EgoTac tells "holding something" from "hands off" fairly well, but its force level
+    does not follow the motion. This is consistent with the literature, where temporal force tracking is weak.
