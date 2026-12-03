@@ -5429,3 +5429,18 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   labels, object overlap with our kitchen objects): `datasets-hoi.md` (hand–object pose / contact) and
   `datasets-grasp-tactile.md` (grasp type, pressure / force). Merged catalogue and shortlist to follow in
   `datasets.md`. CPU / web only, $0.
+- ~22:15 UTC: dataset catalogue done. Both agents' tables merged into `datasets.md`; full tables in `datasets-hoi.md`
+  and `datasets-grasp-tactile.md`. HF API spot-checks [M]:
+  - EPIC-Contact, HRDexDB, TACO and HOT3D clips are ungated.
+  - HRDexDB `human/` lists 94 objects, including grey_pot, brass_pot, saucepan, 2 frying pans, wood_dish_rack, brushes
+    and watering cans.
+  - The HACO checkpoints are an HF dataset repo tagged CC BY-NC-SA 4.0. `lit-contact.md` said CC BY-NC.
+  Shortlist:
+  - contact: EPIC-Contact > HOT3D Aria clips > TACO ego > HRDexDB;
+  - grasp: Hands23 > HOGraspNet (form) > OpenTouch (no licence yet) > Yale (form) / MeganePro;
+  - force: EgoTac weights > EgoTactile > TouchScale (gate); ManipulationKinodynamics has a dead link (ask the authors).
+  Sizes [E]:
+  - pilot downloads ≈ 8–12 GB, mostly weights;
+  - training wave 1 ≈ 150–170 GB plus the unknown sizes.
+  Almost everything is non-commercial and needs MANO. The owner actions are listed in `datasets.md` §7. $0, nothing
+  rented.

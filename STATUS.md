@@ -28,6 +28,13 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
   - dataset forms;
   - 300–500 labelled crops;
   - object masses.
+- **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
+  `docs/research/grasp-vision-2026-12-03/datasets.md`.
+  - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).
+  - Grasp: Hands23, HOGraspNet (form), Yale / MeganePro.
+  - Force: EgoTac weights, EgoTactile, TouchScale.
+  - Sizes: pilot ≈ 8–12 GB; wave 1 ≈ 150–170 GB.
+  - Owner actions in its §7.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
