@@ -5389,3 +5389,28 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+### 2026-12-03 ~20:30 UTC — new direction (owner): a pretrained vision model of grasp type + contact + pressure
+Session `claude/great-faraday-xvbdpm`. Owner: "create a pretrained model of grasp types and the potential contact and
+pressure points of that grasp from the camera info … look at GRASP taxonomy, some stuff must be in the data, and the
+literature on detecting the grasp or pressure strength from visual". CPU only so far, $0, nothing rented.
+- Folder: `docs/research/grasp-vision-2026-12-03/`. Three literature reviews running in background agents
+  (grasp-type recognition, hand–object contact, pressure/force from vision).
+- **What the challenge data holds [M]:**
+  - Track 3 public: ego video + object mocap + scans only. No hand mocap, no contact, no pressure, no grasp labels.
+  - Track 1: video and frame indexes only.
+  - Track 2 tier 1 (30 episodes, 22,990 frames, 30 fps, exo RGB, no camera calibration): full SOMA-X body with 25
+    finger joints per hand + one tracked object with a textured scan per episode (29 objects: mug by the handle,
+    spray bottle, iron, cane, bat, squeegee, bottle hand-overs …). SOMA-X is Apache-2.0 on HF (`nvidia/SOMA-X`,
+    includes a MANO wrap), so hand meshes and finger–object contact can be computed from it.
+- **Track 2 finger check** (`scripts/t2_finger_activity.py`, data-only, results `results/t2_finger_activity.json`)
+  [M]:
+  - fingers are articulated: per-finger flexion spread (5–95 %) median 0.29 / 0.42 / 0.52 / 0.56 rad (index, middle,
+    ring, pinky), up to 1.3;
+  - total flexion correlates with object speed in most grasp episodes (median r 0.43; > 0.4 in 35 of 60 hands); the
+    foot-push control (ep 29) stays at 0.03–0.10;
+  - **the thumb barely moves**: median spread 0.07 rad, max 0.21 [M]. Reading [I]: the capture resolves finger
+    closure (power / hook / wrap) but probably not thumb opposition, so Track 2 is weak for pad/side grasp types.
+- **Blocked:** running SOMA-X itself (third-party model code + TorchScript) in this container was denied by the
+  sandbox, as earlier third-party model code was. Hand meshes and contacts from Track 2 need a rented box (or an
+  explicit permission here) — goes into the plan for the owner's go-ahead.
