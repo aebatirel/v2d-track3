@@ -7,7 +7,11 @@ Per episode:
   1. SOMA-X body (identity_model_type "mhr", lod --lod) from identity_coeffs (45), scale_params (68),
      bone_length_flexibles (6, MHR kwargs), pose (77 local rotation vectors), translation (Hips, metres).
      prepare_identity + pose run per chunk of --chunk frames, with the per-frame identity values (constant in practice;
-     the spread is logged).
+     the spread is logged). SOMA-X outputs a Y-up body; the objects and ground planes are in the OpenCV world frame
+     (Y down). --body-to-world flipyz (default) rotates the body 180 deg about X. Evidence (run 20261203-gcpP1-7819f8a,
+     episodes 3, 16, 25): feet joints then sit +0.044..+0.050 m above the episode ground plane (the dataset's own foot
+     statistic: median 0.03 m) and wrist-object distances p10 0.14-0.15 m; without it, feet +2.7 m and hands 5+ m away
+     (v1 output of that run: every hand >= 0.5 m from its object).
   2. Hand vertices = vertices whose public skinning weight on {Left,Right}Hand* joints is >= 0.5; each is labelled
      with its dominant hand joint (Hand = palm, Thumb1..3, Index1..4, ...).
   3. Object: mesh/<name>/<name>.glb at world_T_object = observation.object.pose [x y z qw qx qy qz] (OpenCV world frame,
@@ -69,6 +73,7 @@ def main():
     ap.add_argument('--lod', default='mid')
     ap.add_argument('--mode', default='warp')
     ap.add_argument('--chunk', type=int, default=128)
+    ap.add_argument('--body-to-world', choices=('flipyz', 'none'), default='flipyz')
     a = ap.parse_args()
     from soma import SOMALayer  # third-party (py-soma-x); imported here so --help works without it
 
@@ -133,8 +138,9 @@ def main():
                 layer.prepare_identity(g(idc), g(scl), kwargs={'bone_length_flexibles': g(blf)})
                 o = layer.pose(g(P), transl=g(tr))
             n = min(B, T - s)
-            V = o['vertices'][:n].float().cpu().numpy()
-            joints[s:s + n] = o['joints'][:n].float().cpu().numpy()
+            flip = np.array([1.0, -1.0, -1.0], np.float32) if a.body_to_world == 'flipyz' else np.ones(3, np.float32)
+            V = o['vertices'][:n].float().cpu().numpy() * flip
+            joints[s:s + n] = o['joints'][:n].float().cpu().numpy() * flip
             for k in range(n):
                 f = s + k
                 if not vis[f]:
@@ -146,7 +152,7 @@ def main():
                 dist[f] = np.clip(sgn * d, -CLIP, CLIP).astype(np.float16)
         np.savez_compressed(out / f't2_{key}.npz', dist=dist, joints=joints, visible=vis, hand_vid=hand_vid,
                             hand_side=hand_side, hand_joint=hand_joint)
-        rec = {'object': obj, 'frames': T, 'visible_share': round(float(vis.mean()), 3), 'mesh': minfo,
+        rec = {'object': obj, 'frames': T, 'body_to_world': a.body_to_world, 'visible_share': round(float(vis.mean()), 3), 'mesh': minfo,
                'identity_spread': round(float(np.ptp(idc, 0).max()), 6), 'scale_spread': round(float(np.ptp(scl, 0).max()), 6),
                'seconds': round(time.time() - t0, 1)}
         for side_i, side in enumerate(('Left', 'Right')):
