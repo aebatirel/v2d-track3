@@ -5699,3 +5699,37 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - the point-cloud panel shows the two boards.
   Sent to the owner; not in git.
 
+
+## 2026-12-03 (morning): re-edit kit for the short video (so101-viz 6c78097)
+- **Ask (owner):** a zip with the video and everything behind it (clips etc.), to rebuild the cut in another
+  session with the brand style and new voice-overs.
+- **New scripts** (so101-viz `v2d_demo/`, commit 6c78097):
+  - `render_clean.py`: re-renders the seeded trials used in the cut without labels, timer or inset. Each clip gives:
+    - a 1920 x 1080 scene view;
+    - the robot camera's live RGB (1280 x 960) and depth (640 x 480, turbo, 0.35-0.85 m);
+    - one PNG per look with its detections, plus `looks.json` and `result.json`.
+  - `export_overlays.py`: writes the reconstruction as fill + matte layers on each raw head-camera video (difference
+    matting: draw on black and on white), plus a 1440 x 1080 burned-in preview and the ep11 3-D view.
+  - `export_graphics.py`: writes the charts as PNG with their data (CSV / JSON), the depth look, the point cloud
+    (PLY) and stills.
+- **Runs** (this container, 4-core CPU):
+  - `export_overlays.py`, 7 min 45 s. All 13 layers match their raw video's size, 20 fps and frame count:
+    ep11 137, ep21 186, ep2 343 and ep24 275 frames.
+    - The first run wrote 2032-px-wide frames (imageio's default macro_block_size=8); it was killed and re-run with 2.
+  - `render_clean.py`:
+    - Clean clips: slot_17000, cup_learned_8000, cup_edit_straight_8000 and cup_edit_fast_lower_8000 finished.
+      - Each `result.json` matches its batch record for the same seed (`results/**/trials.jsonl`).
+      - Example: slot 17000 gives success, slot error 0.5 mm, crossing error 2.3°, 20.33 s.
+    - The background job running conveyor_7000, pour_16000 and lid_15100 hit the session's 30 min limit about
+      13 min in and was stopped. The partial outputs were moved aside, and the three clips were re-run with a 2 h
+      limit.
+- **Kit contents:**
+  - the final cut, its .srt and the temp voice (full track and per line);
+  - the script with a shot list and timecodes, plus narration timing;
+  - claims with their sources and the limits to keep;
+  - the as-used clips and the clean clips;
+  - the raw head-camera videos (V2D, CC-BY-4.0) and the reconstruction layers;
+  - graphics with their data;
+  - style notes and contact sheets;
+  - the code, with `COMMIT.txt`.
+  The licence caveat is in the kit README: FoundationPose/FoundationStereo are non-commercial.

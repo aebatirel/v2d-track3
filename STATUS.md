@@ -30,6 +30,18 @@
     - control-step timing;
     then "2,050 randomised trials · 4 skills · 1 video per skill · 0 GPUs on the robot". Total 3 min 37 s (render v3);
   - sent to the owner, not in git.
+- **Re-edit kit** (owner: zip with all the material, to rebuild the cut with the brand style and voice-overs):
+  - contents:
+    - the cut, .srt and temp voice;
+    - the script, shot list and timing;
+    - claims with sources;
+    - clips as used, plus clean 1080p re-renders of the same seeds with robot-camera RGB and depth;
+    - raw head-camera videos with the reconstruction as fill + matte layers;
+    - graphics with CSV / JSON data and a PLY point cloud;
+    - style notes;
+    - code.
+  - scripts: `render_clean.py`, `export_overlays.py`, `export_graphics.py` (so101-viz 6c78097);
+  - details in the work log, 2026-12-03 morning.
 - **Open:**
   - other arms / embodiments, due by the end of the week;
   - the real SO-101;
