@@ -5722,7 +5722,12 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
       - Example: slot 17000 gives success, slot error 0.5 mm, crossing error 2.3°, 20.33 s.
     - The background job running conveyor_7000, pour_16000 and lid_15100 hit the session's 30 min limit about
       13 min in and was stopped. The partial outputs were moved aside, and the three clips were re-run with a 2 h
-      limit.
+      limit: 18 min 38 s, 3 workers.
+    - All seven clean clips match their batch record (success, errors, simulated time):
+      - conveyor 7000: belt 0.041 m/s, place error 5.0 mm;
+      - pour 16000: 96°, nothing spilled;
+      - lid 15100: seat offset 2.6 mm.
+    - Frame counts: view, camera RGB and depth are equal per clip (451-656 frames, 30 fps).
 - **Kit contents:**
   - the final cut, its .srt and the temp voice (full track and per line);
   - the script with a shot list and timecodes, plus narration timing;
@@ -5733,3 +5738,8 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - style notes and contact sheets;
   - the code, with `COMMIT.txt`.
   The licence caveat is in the kit README: FoundationPose/FoundationStereo are non-commercial.
+- **Delivered:** `v2d_promo_kit.zip`, 316 MB (stored, `unzip -t` clean), 174 files listed with sizes in
+  `MANIFEST.txt`.
+  - Sent to the owner.
+  - Backup in the HF store: `media/promo/v2d_promo_kit_20261203.zip`, commit 77ce8eb, size checked.
+  - `06_code/COMMIT.txt` points to so101-viz b91f0fa, which adds the kit's run commands to the README.

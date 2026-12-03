@@ -41,7 +41,8 @@
     - style notes;
     - code.
   - scripts: `render_clean.py`, `export_overlays.py`, `export_graphics.py` (so101-viz 6c78097);
-  - details in the work log, 2026-12-03 morning.
+  - delivered: `v2d_promo_kit.zip` (316 MB), sent to the owner; backup in the HF store at
+    `media/promo/v2d_promo_kit_20261203.zip`. Details in the work log, 2026-12-03 morning.
 - **Open:**
   - other arms / embodiments, due by the end of the week;
   - the real SO-101;
