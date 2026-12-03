@@ -5414,3 +5414,13 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
 - **Blocked:** running SOMA-X itself (third-party model code + TorchScript) in this container was denied by the
   sandbox, as earlier third-party model code was. Hand meshes and contacts from Track 2 need a rented box (or an
   explicit permission here) — goes into the plan for the owner's go-ahead.
+- ~21:30 UTC: the three reviews returned (lit-grasp-type.md, lit-contact.md, lit-pressure.md; feix_taxonomy.csv from
+  Feix 2016 Figs. 4–5, the 17 prototypes reproduce Feix's 75.8 % / 83.4 % coverage; #18 VF conflict and #23 VF1
+  flagged). Plan written in README.md:
+  - Stage A, contact: Hands23 / WiLoR + stereo wrist fix → HACO → ContactOpt-style fit to our tracked mesh.
+  - Stage B, grasp: factorised heads (contact state, power class, opposition, thumb, Feix-17, hook).
+  - Stage C, force: friction LP bound + margin k fitted on ManipulationKinodynamics + EgoTac prior via Pham
+    projection.
+  - Hypotheses C1–C3, T1, G1–G3, P1–P3 pre-registered in README §6.
+  - Costs [E]: P1 pilot $6–9, P2 training $20–40, P3 integration $10–20.
+  Nothing rented; waiting for the owner's decisions (README §8).

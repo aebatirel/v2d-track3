@@ -1,5 +1,34 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-03 ~21:30 UTC: new direction (owner): a vision model for grasp type, contact and pressure — PLAN, $0
+Plan: `docs/research/grasp-vision-2026-12-03/README.md` (+ three literature reviews and `feix_taxonomy.csv` there).
+Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
+- **Data [M]:**
+  - no grasp, contact or pressure labels anywhere in the challenge data;
+  - Track 3 has no hand data;
+  - **Track 2 tier 1** has SOMA-X bodies with 25 finger joints per hand plus a tracked, scanned object in each of 30
+    episodes. Fingers are articulated and close with object motion (median r 0.43); the thumb barely moves (median
+    spread 0.07 rad).
+- **Literature [L]:**
+  - contact: HACO-type per-vertex classifiers reach F1 0.56–0.67 on held-out egocentric data;
+  - grasp type: no egocentric Feix labels at scale. Hands23 is coarse (7 classes, 56 % in the wild); HOGraspNet has 28
+    instructed classes;
+  - pressure: no metric bare-hand labels on real objects; learned force tracks real force at r 0.3–0.5; physics with
+    known mass gives 1–2 N.
+- **Proposed model:**
+  - Stage A, contact: HACO, then a fit to our tracked mesh;
+  - Stage B, grasp: factorised heads, with Feix-17 and a hook label;
+  - Stage C, force: friction LP lower bound × human margin, with an EgoTac prior for the split between fingers.
+  - Ten pre-registered tests.
+- **Owner decisions pending:**
+  - licence use (almost all inputs are non-commercial);
+  - MANO registration;
+  - P1 zero-shot pilot go-ahead, about $6–9, including permission to run third-party model code on the box (the
+    sandbox here refused SOMA-X);
+  - dataset forms;
+  - 300–500 labelled crops;
+  - object masses.
+
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
 - Five generators were run on our crops and posed views; 104 one-shot scan scorings. Mean CD-O over 10 objects:
