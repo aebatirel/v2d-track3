@@ -5677,3 +5677,19 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - "CPU" means the robot side. The 3-D reconstruction of the human video ran once, offline, on a GPU.
   - In learned mode the horizontal route around obstacles is still Roman's planner.
   - Hardware latency is not measured. The other arms and the real robot appear as next steps only.
+- **Technical close (owner, same day: "In the end lets flex technical prowess"):**
+  - "Under the hood" segment: six live panels lit in turn with seven narration lines.
+    - Panels: ep11 overlay; motion-model fit; a depth image and the two boards segmented from the point cloud;
+      slot second look and insertion; conveyor; control-step timing against the 10 ms tick.
+    - The depth panel comes from `capture_look.py --seed 17000`: the first look of fresh trial 17000 (3,384 points,
+      3 clusters; the trial succeeded).
+  - "At scale" counters:
+    - 2,050 randomised trials: the `trials.jsonl` lines under `results/`, counted by the script;
+    - 4 skills, 1 video each;
+    - 0 GPUs on the robot.
+  - Claims checked against the results:
+    - cup motion within 3 mm of mocap (ep11 diagnostic);
+    - slot offset ≤ 1.1 mm in 99/100 fresh;
+    - belt speed within 2 mm/s, 99/100;
+    - 0.09 ms median-of-medians control step, worst 9.3 ms.
+

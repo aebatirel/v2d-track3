@@ -16,10 +16,19 @@
   - Not measured: camera capture, servo bus, OS jitter (no hardware). The reconstruction runs once per video,
     offline, on a GPU.
 - **Video** (`make_promo.py`, `promo_parts.py`, `promo_narration.json`, `make_narration.py`; so101-viz d7eabd2):
-  - 2 min 42 s, 1080p, burned-in subtitles plus an .srt file, voiced locally with Kokoro-82M (Apache-2.0);
+  - 1080p, burned-in subtitles plus an .srt file, voiced locally with Kokoro-82M (Apache-2.0);
   - sections: pipeline strip, ep11 with the reconstruction and the learned motion model, cup task, edited demos, then
     pour / lid / slot each beside its head-camera video (ep21 / ep2 / ep24) with the reconstruction drawn on it,
     results, CPU timing, next steps;
+  - closing "under the hood" grid (owner: "flex technical prowess"), six live panels lit in turn with the
+    narration:
+    - reconstruction;
+    - motion model;
+    - depth image and segmented point cloud;
+    - slot second look;
+    - conveyor;
+    - control-step timing;
+    then "2,050 randomised trials · 4 skills · 1 video per skill · 0 GPUs on the robot". Total about 3 min 35 s;
   - sent to the owner, not in git.
 - **Open:**
   - other arms / embodiments, due by the end of the week;
