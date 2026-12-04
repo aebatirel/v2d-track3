@@ -5907,3 +5907,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - object masses;
     - labelled crops.
   - CPU now: the articulated stereo-anchored hand fit, built on dev episodes only.
+- 19:5x UTC: **owner: "go ahead with the $1–2 GPU run and the hand fit".**
+- 20:10 UTC: **fresh-split GPU job written and pushed** (commit 4b37922; code tarball `code/4b37922….tar.gz` in the
+  store).
+  - `ops/jobs/gcp_refs_fresh.sh`: references (variant "mc": perc2m tracks, library_v2 assets, `--wrist_cost 3.0`,
+    as the October perc2mc references of episodes 12 and 27) for public episodes 0 11 13 22 23 26 40–45.
+  - Nothing is perceived again. The object / camera tracks and MediaPipe hands of run `20261025-g1-022fece` (mesh v5
+    G1) are reused, so only mkref runs; it needs the GPU (flash_chord + warp).
+  - `ops/box/fetch_env.sh` (new): the 16.3 GB env snapshot by 16 parallel 32 MB range requests with a speed floor,
+    sha256-checked per part, then extracted. Range requests on the store's CDN URL tested from here (206). Falls
+    back to `store.sh restore-env`.
+  - `ops/box/store.sh push-run` no longer aborts on a box without `.git` (code-tarball fallback).
+  - Plan: one RTX 4090, offer 62371023 (NL, $0.484/h all-in, 32 CPUs, 126 GB). Expected 1–1.5 h ≈ $0.5–0.8 [E].
+    Vast credit before: $8.566.
