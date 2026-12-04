@@ -52,6 +52,16 @@ P1 pilot, added on the side (zero-shot, rented GPU, outputs in the HF store):
 
 All P1 outputs live in the private HF store; MANO-derived arrays never go to git.
 
+**Commercial use (owner asked 2026-12-04, evening; checked the same day; not legal advice).**
+- **Non-commercial, so a product cannot ship them as they are:** FoundationStereo and FoundationPose (NVIDIA
+  non-commercial), MANO, WiLoR (CC-BY-NC-ND + MANO + Ultralytics AGPL detector), HACO (CC BY-NC 4.0 + MANO), Hands23
+  data and weights (CC BY-NC 4.0).
+- **Commercial use allowed:** MediaPipe, OWLv2, SAM2, DINOv2, Grounding DINO (Apache-2.0); the Track 3 dataset (its
+  Hugging Face card says cc-by-4.0, so attribution is required); video_to_data / FlashCHORD (Apache-2.0); our own code.
+- So our physics and pressure-map code is ours, but today's depth, object tracking and fitted MANO hand rest on
+  non-commercial parts. A commercial chain would need licensed versions or swaps: for example a commercially
+  licensed stereo network and pose tracker, and an own hand model in place of MANO. Not done; not costed.
+
 ## 3. Where the chain loses accuracy (measured)
 
 1. **Hand placement in 3-D.** WiLoR alone puts the hand at the wrong depth (C3). Our stereo wrist fixes most of

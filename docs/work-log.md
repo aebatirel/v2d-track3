@@ -6035,3 +6035,29 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - D: hand–object locking in holds;
     - E: required friction μ_min, which needs no mass. Mass is not identifiable from motion; parked behind H-mass-sim.
   - Quick literature search: no source measures tracker degradation against mesh error directly.
+- 21:55 UTC: owner: "how novel is our current fitted hand now? … the reason I am focused on understanding the grasp is
+  to know where to put pressure on the object … with any embodiment". Go-ahead for steps 1–4 of
+  `tracking-physics-ideas.md`, including the GPU steps 2 + 3 at the stated $1.3–2.3.
+  - Novelty answer (chat) [L]: the fitting recipe (MANO, 2-D keypoints, contact, penetration, temporal terms) is
+    standard (RHO/MOW, HOMAN, OmniHOI, C2Dex, CHOIR, TacHOI). Close recent work: CARD (arXiv 2610.36539: per-link
+    pressure centre, push direction and force, retargeted to several hands; forces synthesised, no code found) and
+    EgoCPT (2610.17572: object trajectory as the goal, Newton–Euler wrench with mass, QP allocation). What is less
+    common in ours: stereo-anchored metric hand, an object-centric pressure map checked against mocap, and forces per
+    kg with no mass. Not a claim of novelty; no full search.
+- Evening: owner: "can we use this commercially?" Answered in chat (not legal advice); recorded in
+  `components.md` §2 "Commercial use". Depth, tracking and the MANO hand rest on non-commercial parts; the dataset is
+  cc-by-4.0 (HF card, checked today); our code and the Apache-2.0 detectors are fine.
+- 22:10 UTC: **step 1 built** (CPU, $0): `scripts/pressure_map.py`. Per lifted frame and object, from our mesh
+  (library_v2), our track and our reference: contact patches by hand part, inward normals, minimum normal force per kg
+  at μ 1 and 0.5 (friction LP), load share, essential parts, μ_min. Plus the object-free hand gap (H-hd).
+  - **Dev episode 39** (5.8 min): feasible at μ 1 0.89; μ_min ≤ 1 in 0.89 of frames; ours vs [D] (true object, scan
+    normals, mocap wrench) agree on feasibility in 0.976 of frames, Spearman ρ of Fmin 0.82; minimum force median
+    32.7 N/kg (p10 24.4, p90 43.3); scan-fit feasibility 0.902; hand gap 0.1 mm on both tracked holds; load shares
+    r_thumb 0.22, r_index 0.21, l_index 0.12.
+  - Pre-registered in `step1_prereg.md` (H-hd AUROC ≥ 0.90; H-mu ≥ 90 %, weak; H-pm agreement ≥ 85 % and ρ ≥ 0.5,
+    thresholds set after dev 39). Dev 18 and 24 still running at commit time.
+- 22:15 UTC: **step 3 prepared** (no rental yet): `scripts/mesh_variants.py` (v5mix and obb arms, colours from
+  library_v2; built into `meshes/variants_20261204/`, 2.3 MB), `scripts/video_fit.py` (GT-free fit-to-video score;
+  numpy z-buffer, synthetic test passed), `ops/box/fetch_file.sh` (parallel ranged fetch with sha256; tested here),
+  `ops/jobs/meshtrack.sh` (20 episodes × 3 arms, then mkref references for episodes 0 and 11 on the v2 tracks).
+  Pre-registered in `step3_prereg.md` (H-mt1, H-mt2). Vast credit $7.76 at 22:12.

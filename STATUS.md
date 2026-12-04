@@ -1,5 +1,16 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-04 ~22:15 UTC: steps 1–4 under way (owner go-ahead ~21:55, GPU steps $1.3–2.3)
+Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
+- **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
+  Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
+  then the 12 fresh episodes.
+- **Steps 2 + 3 (GPU, next):** `ops/jobs/meshtrack.sh`: re-track 20 public episodes with 3 template meshes (v2, v5mix,
+  obb box control), GT-free fit-to-video score, then references for episodes 0 and 11. Pre-registered in
+  `step3_prereg.md`. Credit $7.76.
+- **Step 4 (CPU):** hand–object locking during holds, after step 3.
+- Commercial-use check recorded in `components.md` §2.
+
 ## 2026-12-04 ~21:30 UTC: hand fit tested on a fresh split: H-fit falsified on physics only; H-prox holds (owner: challenge over, pipeline only)
 Owner, 21:1x UTC: "the challenge is gone this is just to improve the pipeline". Goal: better hand poses, contacts and
 references, measured on public episodes against mocap. Branch `claude/great-faraday-xvbdpm`.
