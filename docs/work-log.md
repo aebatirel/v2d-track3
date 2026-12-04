@@ -6122,3 +6122,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 22:43 UTC: owner, on the PRO 6000 rerun of step 3 (options: full ~$3.5–4.5, reduced ~$2.5–3, refs only ~$1):
   "whatever that is needed". Taken as the go-ahead for the full pre-registered run. `meshtrack.sh` now reuses v2 tracks
   for v5mix on the 9 episodes without a v5 object (byte-identical meshes); dated note in `step3_prereg.md`.
+- 22:45 UTC: **box 64148986 created** (step 3 rerun): run `20261204-meshtrack2-3c18f06`, offer 64138451 (RTX PRO 6000
+  Max-Q, AU, $1.170/h), `ops/vast.sh V2D_COMMIT=3c18f06… SETUP=none DISK=80 create 64138451 20261204-meshtrack2-3c18f06
+  'bash ops/jobs/meshtrack.sh'`. Expected about 2.5–3.5 h ≈ $3–4 [E]. Credit before: $7.517.
