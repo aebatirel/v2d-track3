@@ -5970,3 +5970,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Both stay within 0.02 of v1; v2 has the higher plausible share.
   - Every dev setting passes H-fit and H-prox on dev (dev shaped the fit, so this is no evidence).
   - **Pre-registration made binding:** `fit_prereg.md` with the frozen setting, verdict() in `score_fit.py`.
+- 20:51–20:58 UTC: **depth inputs slow.**
+  - The 12 depth files are 1.6–2.4 GB each (≈ 24 GB). After 14 min, 15 GB had arrived.
+  - Single connections ran at 13–117 KB/s for episodes 11, 23, 40 and 44.
+  - 20:57: `fastpull2_refsfresh.sh` switched the unfinished files to 32 MB parallel ranges. **Bug:** stopping
+    `fastpull.sh` also stopped its per-file subshells, so a finished single fetch would never be renamed.
+  - 20:58: replaced by `fastpull3_refsfresh.sh`. It reuses finished chunks, waits for single fetches ≥ 85 % done and
+    renames them, chunks the rest, then checks every depth file against the store's sha256 before the job moves on.
