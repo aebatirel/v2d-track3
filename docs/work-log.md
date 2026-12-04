@@ -5954,3 +5954,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     plausible share, provided its dev feasibility and plausible share are each within 0.02 of v1's. If neither
     qualifies, v1 with `tcap_mm` 50.
 - 20:33 UTC: box data stage slow (1.4 / 1.47 GB after 12 min, read timeouts resumed by the client).
+- 20:41 UTC: **box input stage stuck.** After 7 min, the first of 36 store downloads (`store.sh pull-run` / `pull-depth`
+  = `hf download --include`) had fetched nothing: the CLI lists the whole store repo per call (the same stall as on
+  2026-12-04 16:3x).
+- 20:42 UTC: **hand fix on the box:** `scripts/box/fastpull_refsfresh.sh` started on box 64131240 (via
+  `ops/vast.sh exec`).
+  - It fetches the exact 48 files (poses, hands, hands_refined, depth for 12 episodes) by parallel plain HTTPS into
+    the places the job expects.
+  - It then stops the job's slow `hf download` calls, so the job's loop moves on. Each skipped call logs
+    "pull-run FAILED" / "no cached depth" in `job.log`, with the files already in place.
+  - The job itself is unchanged.
