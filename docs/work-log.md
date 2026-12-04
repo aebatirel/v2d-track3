@@ -5749,3 +5749,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **P3 falsified:** median ρ −0.248 (HACO), −0.107 (MediaPipe), 6 holds.
   - Per README §7, C1 and C2 failing means P2 as designed does not go ahead. Redesign hypotheses (H-gate,
     H-domain) are written down, not run. This needs the owner's decision.
+- 17:50 UTC: **owner accepted the unverified Hands23 download** ("I accept"). Prepared the Hands23 stage of P1 under
+  the existing P1 go-ahead (spent so far $0.88 + $0.80 of about $6–9).
+  - Job `ops/jobs/gcp_p1_hands23.sh`.
+    - data: public cam_a and Track 2 exo videos only, 1.25 GB, plain HTTP;
+    - env: detectron2 247691a on the image's torch, as in `gcp_p1.sh`;
+    - weights, then Hands23 on every 6th Track 3 frame and every 3rd Track 2 frame.
+  - Weights handling (`scripts/box/h23_weights.py`):
+    - a verified download is tried first;
+    - certificate checking is off only on a certificate error (curl exit 60), for that one URL;
+    - sha256, headers and the server certificate are recorded;
+    - the file is opened only with `torch.load(weights_only=True)`. The single fallback allows numpy's array
+      reconstructors, still weights-only;
+    - every parameter name and shape must match the Hands23 model built from the repo config;
+    - demo.py loads a tensors-only copy;
+    - if the check passes, the file and a provenance note go to the store's `weights/`.
+    - Tested here (torch 2.15 CPU, stand-in demo / detectron2): a matching file passes, a numpy-array file passes via
+      the fallback, a wrong-shape file is refused (exit 1).
+  - Scoring fixed before results: `scripts/score_t3_hands23.py` (README §6 note).
+    - Tested on fake output. Fixed a bug the test found: references name the hand 'left' / 'right', not 'l' / 'r'.
+  - Expected 1–1.5 h on one 4090-class box, about $0.5–0.8 [E].

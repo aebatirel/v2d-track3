@@ -289,6 +289,12 @@ docstring holds every definition). Clarifications of the table:
 - **P3** (same script, `--egotac`): per hold, Spearman ρ over lifted frames where HACO's LP is feasible (≥ 10
   frames). It compares the LP's minimum total normal force with EgoTac's total force. Falsified if the median ρ ≤
   0.3. The MediaPipe-contact minimum is reported alongside.
+- **Hands23 on Track 3** (`scripts/score_t3_hands23.py`, fixed 2026-12-04 before any Hands23 output; descriptive, no
+  threshold). Two parts:
+  - frame contact vs object motion on all 20 public episodes (the EgoTac Track 3 definitions);
+  - on the same 8 holds and far hands as C1: the holding hand's contact share and grasp classes, and the false-contact
+    rate on hands more than 10 cm from every object (HACO: 0.74).
+  - Hands23 on Track 2 is scored by the existing `score_t2_vision.py` (fixed 2026-12-03).
 
 ### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
 - **T1:**
