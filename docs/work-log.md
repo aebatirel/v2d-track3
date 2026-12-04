@@ -6119,3 +6119,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - geometry contacts.
   - On NC training data: unsettled law. Contracts such as MANO and ARCTIC terms are the bigger risk, and MANO is loaded
     at run time by WiLoR and HACO.
+- 22:43 UTC: owner, on the PRO 6000 rerun of step 3 (options: full ~$3.5–4.5, reduced ~$2.5–3, refs only ~$1):
+  "whatever that is needed". Taken as the go-ahead for the full pre-registered run. `meshtrack.sh` now reuses v2 tracks
+  for v5mix on the 9 episodes without a v5 object (byte-identical meshes); dated note in `step3_prereg.md`.

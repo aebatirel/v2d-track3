@@ -19,6 +19,7 @@ P=$REPO_DIR/pipeline; J=/content/job.log; O=/content/results/meshtrack; mkdir -p
 GS=$REPO_DIR/docs/research/grasp-vision-2026-12-03/scripts
 EPS=${EPS:-"0 11 2 12 13 18 21 22 23 24 26 27 31 39 40 41 42 43 44 45"}
 ARMS=${ARMS:-"v2:$REPO_DIR/meshes/library_v2 v5mix:$REPO_DIR/meshes/variants_20261204/v5mix obb:$REPO_DIR/meshes/variants_20261204/obb"}
+V5EPS=${V5EPS:-"11 12 13 18 21 22 26 27 31 39 40"}   # episodes with a v5 object (blue / beige cup, pan, sweeper, rack, pitcher)
 REF_EPS=${REF_EPS:-"0 11"}; SRC=${SRC:-20261025-g1-022fece}; SNAP=${SNAP:-pt2.11-cu130-py313-20261020}
 export HF_HUB_DISABLE_XET=1 HF_HUB_DISABLE_PROGRESS_BARS=1
 t0=$(date +%s); el() { echo "$(( ($(date +%s) - t0) / 60 )) min"; }
@@ -55,6 +56,11 @@ for ep in $EPS; do
   [ -s $DEP ] || log "meshtrack ep$ep: no stored depth (perc2 computes it, slower)" >> $J
   for a in $ARMS; do
     arm=${a%%:*}; M=${a#*:}; D=$O/$arm/ep$ep; mkdir -p $D
+    if [ $arm = v5mix ] && [[ " $V5EPS " != *" $ep "* ]] && [ -s $O/v2/ep$ep/poses.npz ]; then
+      # no v5 object here: v5mix's meshes are byte-identical copies of library_v2 (checked 2026-12-04), so reuse v2
+      cp -r $O/v2/ep$ep/. $D/ && echo "reused v2 (identical meshes)" > $D/SAME_AS_V2
+      log "meshtrack ep$ep v5mix = v2 (identical meshes, not re-tracked)" >> $J; continue
+    fi
     [ -s $DEP ] && ln -sf $DEP $D/depths_fs0.5.npy
     label "meshtrack ep$ep $arm"
     s=$(date +%s)

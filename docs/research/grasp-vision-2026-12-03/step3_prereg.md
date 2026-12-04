@@ -67,3 +67,15 @@ Go-ahead for the rental at about 21:55 UTC ("you can go ahead with your steps"; 
 - A mesh fused along our own track can fit our depth well while track and mesh are wrong together. The mocap path error
   is there to catch exactly that.
 - GPU nondeterminism: October saw ±0.002 AUC between identical runs. A 1 mm margin is well above that.
+
+## Note, 2026-12-04 22:45 UTC (before any usable track; the first box produced none)
+- **Box:**
+  - the first box, an RTX 4090, could not run perc2: the env is compiled for sm_120 only, and perc2 needs more than
+    24 GB of GPU memory;
+  - the run moves to an RTX PRO 6000, as in the October G1 run. Owner, 22:43: "whatever that is needed".
+- **Efficiency change, no change to any comparison:**
+  - on the 9 episodes without a v5 object (0, 2, 23, 24, 41–45), the v5mix meshes are byte-identical to library_v2
+    (`cmp`);
+  - so the v5mix arm reuses the v2 track there instead of re-tracking (marker file `SAME_AS_V2`);
+  - those pairs do not enter H-mt1, which uses the six v5 objects only. For H-mt2 they count as a v2 / v5mix tie, which
+    the scorer resolves to v2 (the first arm). Hits are unaffected because the two paths are identical.
