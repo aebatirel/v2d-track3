@@ -5850,7 +5850,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Background: a literature agent is reviewing modification routes per component (object-conditioned contact
   refinement, HACO fine-tuning, multi-view hand recovery, grasp-type fine-tuning, force from vision + physics). Its
   output goes to the scratchpad first.
-- 19:16–19:50 UTC: **H-gate scored on the test split** (`score_gate.py` at 8865505, scratchpad venv, CPU):
+- 19:14–19:19 UTC: **H-gate scored on the test split** (`score_gate.py` at 8865505, scratchpad venv, CPU):
   `score_gate.py --box …/wilor_haco --test gate/inputs_test.json --dev mano/inputs.json --gt t3/track_3/public
   --meshes t3mesh/track_3/public/mesh --out gate_score.json`.
   - Test: 10 holds, all registered (residual ≤ 20 mm); 608 lifted frames.
