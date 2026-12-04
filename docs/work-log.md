@@ -5721,3 +5721,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - HACO contact on 49% of the detected hands; median contact vertices per hand 0.
 - 16:45:47 UTC: **wilor_haco started** on all 20 public cam_a videos (5246 frames).
   - Expected about 45 min at about 0.5 s per frame [E].
+- 16:57 UTC: episodes 0, 2, 11, 12, 13, 18 done (0.44 s per frame; GPU about 13% busy, so the run is limited by
+  decode and cropping on the CPU). Pushed the partial outputs to the store by hand (`store.sh push-run`, 35 MB).
+- 17:00 UTC: **code check of the pre-registered C1 scorer on the real ep18 output** (scratchpad only). No definition
+  or threshold was changed; this is not the result. ep18 (3 of the 8 holds):
+  - HACO thumb share 0.99–1.0, against MediaPipe 0.03–0.19.
+  - Placement-B fit within 10 mm of the mocap-posed scan: 0.42–0.58 (pooled 0.505); A_fit 0.15. Registration
+    residuals 3–6 mm.
+  - **Red flag (far-hands diagnostic):** HACO marks contact on 146 of 167 hands far from every object (0.87), and the
+    thumb on 145 of them (0.87).
+  - So HACO's "thumb in contact" barely tells contact from no contact on this footage, and C1(i) may pass for the
+    wrong reason. This will be reported next to the C1 verdict, as the pre-registration intended.
