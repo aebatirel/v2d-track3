@@ -5715,3 +5715,9 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - restart_job's hold refresher keeps the box only while logs change, then releases it. The watchdog then pushes
     and destroys.
   - Smoke started at 16:45:01.
+- 16:45:46 UTC: **smoke OK** (ep12, first 40 frames, 21 s including warm-up; measured).
+  - Both models load; HACO `load_state_dict`: all keys matched; threshold 0.52; box expand 2.0.
+  - 80 detections (41 left), a hand in all 40 frames.
+  - HACO contact on 49% of the detected hands; median contact vertices per hand 0.
+- 16:45:47 UTC: **wilor_haco started** on all 20 public cam_a videos (5246 frames).
+  - Expected about 45 min at about 0.5 s per frame [E].
