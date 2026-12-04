@@ -1,0 +1,345 @@
+{
+ "definitions": "EgoTac zero-shot on the 20 Track 3 PUBLIC episodes: does predicted force / contact rise while an object moves?\nDescriptive (fixed 2026-12-03 before results; no pass/fail threshold). The pre-registered P3 needs the physics\nminimum on predicted contacts (MANO stage), so it is not scored here.\n\nGround truth use: object mocap positions from the public parquets are read ONLY here, after inference, as diagnostics\n(repo rule). EgoTac saw only the colour video.\n- Object speed: visible mocap positions, 20.25 fps nominal (timestamps used), central difference, 5-frame median.\n- Moving frame: any visible object faster than 5 cm/s. Rest frame: every visible object slower than 1 cm/s.\n- Frame alignment: parquet frame k <-> colour frame k + 1 (A_OFFSET, pipeline/hands_mp.py).\n- EgoTac per frame: total force = sum over all 1556 vertices (both hands); contact = max vertex probability.\nReported: AUROC (moving vs rest) of total force and of max contact probability, pooled over episodes and per\nepisode; Spearman rho between total force and the fastest object's speed over moving frames, per episode.\n",
+ "episodes": {
+  "ep0": {
+   "objects": [
+    "white_pot",
+    "white_pot_lid"
+   ],
+   "frames": 373,
+   "colour_frames": 373,
+   "moving": 144,
+   "rest": 182,
+   "auroc_force": 0.739,
+   "auroc_contact": 0.923,
+   "force_p50_moving_rest": [
+    -91.3,
+    -166.44
+   ],
+   "rho_force_speed_moving": 0.064
+  },
+  "ep2": {
+   "objects": [
+    "white_pot",
+    "white_pot_lid"
+   ],
+   "frames": 343,
+   "colour_frames": 343,
+   "moving": 145,
+   "rest": 149,
+   "auroc_force": 0.712,
+   "auroc_contact": 0.856,
+   "force_p50_moving_rest": [
+    -102.84,
+    -128.53
+   ],
+   "rho_force_speed_moving": -0.122
+  },
+  "ep11": {
+   "objects": [
+    "blue_cup",
+    "beige_cup"
+   ],
+   "frames": 137,
+   "colour_frames": 137,
+   "moving": 47,
+   "rest": 76,
+   "auroc_force": 0.93,
+   "auroc_contact": 0.907,
+   "force_p50_moving_rest": [
+    -105.05,
+    -297.68
+   ],
+   "rho_force_speed_moving": 0.569
+  },
+  "ep12": {
+   "objects": [
+    "blue_cup",
+    "plastic_dish_rack"
+   ],
+   "frames": 181,
+   "colour_frames": 181,
+   "moving": 82,
+   "rest": 51,
+   "auroc_force": 0.898,
+   "auroc_contact": 0.92,
+   "force_p50_moving_rest": [
+    -205.32,
+    -334.75
+   ],
+   "rho_force_speed_moving": 0.027
+  },
+  "ep13": {
+   "objects": [
+    "blue_cup",
+    "plastic_dish_rack"
+   ],
+   "frames": 190,
+   "colour_frames": 190,
+   "moving": 75,
+   "rest": 72,
+   "auroc_force": 0.729,
+   "auroc_contact": 0.896,
+   "force_p50_moving_rest": [
+    -233.85,
+    -276.55
+   ],
+   "rho_force_speed_moving": 0.052
+  },
+  "ep18": {
+   "objects": [
+    "mini_sweeper",
+    "mini_dust_pan"
+   ],
+   "frames": 353,
+   "colour_frames": 353,
+   "moving": 155,
+   "rest": 130,
+   "auroc_force": 1.0,
+   "auroc_contact": 0.986,
+   "force_p50_moving_rest": [
+    -203.15,
+    -374.36
+   ],
+   "rho_force_speed_moving": -0.152
+  },
+  "ep21": {
+   "objects": [
+    "blue_cup",
+    "water_pitcher"
+   ],
+   "frames": 186,
+   "colour_frames": 186,
+   "moving": 76,
+   "rest": 70,
+   "auroc_force": 0.859,
+   "auroc_contact": 0.9,
+   "force_p50_moving_rest": [
+    -90.45,
+    -213.96
+   ],
+   "rho_force_speed_moving": -0.069
+  },
+  "ep22": {
+   "objects": [
+    "blue_cup",
+    "water_pitcher"
+   ],
+   "frames": 189,
+   "colour_frames": 189,
+   "moving": 74,
+   "rest": 89,
+   "auroc_force": 0.868,
+   "auroc_contact": 0.882,
+   "force_p50_moving_rest": [
+    -57.47,
+    -248.45
+   ],
+   "rho_force_speed_moving": -0.24
+  },
+  "ep23": {
+   "objects": [
+    "wooden_piece_1",
+    "wooden_piece_2"
+   ],
+   "frames": 325,
+   "colour_frames": 325,
+   "moving": 105,
+   "rest": 126,
+   "auroc_force": 0.712,
+   "auroc_contact": 0.763,
+   "force_p50_moving_rest": [
+    -115.05,
+    -186.07
+   ],
+   "rho_force_speed_moving": 0.33
+  },
+  "ep24": {
+   "objects": [
+    "wooden_piece_1",
+    "wooden_piece_2"
+   ],
+   "frames": 275,
+   "colour_frames": 275,
+   "moving": 135,
+   "rest": 84,
+   "auroc_force": 0.793,
+   "auroc_contact": 0.678,
+   "force_p50_moving_rest": [
+    -118.49,
+    -204.86
+   ],
+   "rho_force_speed_moving": 0.226
+  },
+  "ep26": {
+   "objects": [
+    "plastic_dish_rack",
+    "white_pot"
+   ],
+   "frames": 158,
+   "colour_frames": 158,
+   "moving": 42,
+   "rest": 97,
+   "auroc_force": 0.91,
+   "auroc_contact": 0.982,
+   "force_p50_moving_rest": [
+    -18.58,
+    -261.46
+   ],
+   "rho_force_speed_moving": 0.164
+  },
+  "ep27": {
+   "objects": [
+    "plastic_dish_rack",
+    "white_pot"
+   ],
+   "frames": 246,
+   "colour_frames": 246,
+   "moving": 118,
+   "rest": 68,
+   "auroc_force": 0.881,
+   "auroc_contact": 0.921,
+   "force_p50_moving_rest": [
+    -149.6,
+    -263.04
+   ],
+   "rho_force_speed_moving": 0.6
+  },
+  "ep31": {
+   "objects": [
+    "mini_sweeper",
+    "plastic_dish_rack"
+   ],
+   "frames": 290,
+   "colour_frames": 290,
+   "moving": 139,
+   "rest": 96,
+   "auroc_force": 0.859,
+   "auroc_contact": 0.61,
+   "force_p50_moving_rest": [
+    -14.16,
+    -60.49
+   ],
+   "rho_force_speed_moving": 0.228
+  },
+  "ep39": {
+   "objects": [
+    "mini_dust_pan"
+   ],
+   "frames": 319,
+   "colour_frames": 319,
+   "moving": 206,
+   "rest": 78,
+   "auroc_force": 0.867,
+   "auroc_contact": 0.967,
+   "force_p50_moving_rest": [
+    -236.67,
+    -348.05
+   ],
+   "rho_force_speed_moving": -0.298
+  },
+  "ep40": {
+   "objects": [
+    "mini_dust_pan"
+   ],
+   "frames": 260,
+   "colour_frames": 260,
+   "moving": 112,
+   "rest": 86,
+   "auroc_force": 0.769,
+   "auroc_contact": 0.993,
+   "force_p50_moving_rest": [
+    -136.28,
+    -314.07
+   ],
+   "rho_force_speed_moving": -0.232
+  },
+  "ep41": {
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 299,
+   "colour_frames": 299,
+   "moving": 133,
+   "rest": 85,
+   "auroc_force": 0.789,
+   "auroc_contact": 0.818,
+   "force_p50_moving_rest": [
+    -42.85,
+    -343.5
+   ],
+   "rho_force_speed_moving": 0.042
+  },
+  "ep42": {
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 257,
+   "colour_frames": 257,
+   "moving": 144,
+   "rest": 82,
+   "auroc_force": 0.84,
+   "auroc_contact": 0.837,
+   "force_p50_moving_rest": [
+    -1.25,
+    -319.41
+   ],
+   "rho_force_speed_moving": 0.126
+  },
+  "ep43": {
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 326,
+   "colour_frames": 326,
+   "moving": 177,
+   "rest": 79,
+   "auroc_force": 0.78,
+   "auroc_contact": 0.816,
+   "force_p50_moving_rest": [
+    -1.29,
+    -183.3
+   ],
+   "rho_force_speed_moving": 0.035
+  },
+  "ep44": {
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 249,
+   "colour_frames": 249,
+   "moving": 61,
+   "rest": 134,
+   "auroc_force": 0.534,
+   "auroc_contact": 0.498,
+   "force_p50_moving_rest": [
+    -162.31,
+    -175.62
+   ],
+   "rho_force_speed_moving": -0.605
+  },
+  "ep45": {
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 290,
+   "colour_frames": 290,
+   "moving": 142,
+   "rest": 90,
+   "auroc_force": 0.593,
+   "auroc_contact": 0.72,
+   "force_p50_moving_rest": [
+    -57.53,
+    -61.89
+   ],
+   "rho_force_speed_moving": 0.088
+  }
+ },
+ "pooled": {
+  "frames": 4236,
+  "moving": 2312,
+  "auroc_force": 0.771,
+  "auroc_contact": 0.833,
+  "median_episode_rho_force_speed": 0.047
+ }
+}

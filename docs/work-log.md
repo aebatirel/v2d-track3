@@ -5576,3 +5576,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   weights_only=True), or ask the authors for a mirror.
 
 **Cost:** box from 22:07 to about 00:02 UTC, about 2 h × $0.462 ≈ **$0.9** [E; the Vast invoice is final].
+- 00:00 UTC 2026-12-04: box 63960821 **destroyed by its watchdog** after the final push (verified: 0 instances).
+  - Store holds `egotac/`, `logs/`, `scores/`, `soma_t2/` (v1, invalid), `soma_t2_v2/`.
+  - The `.done_hands23` marker there is false (stage bug, see above).
+  - **Measured cost: Vast credit $10.593 → $9.710 = $0.88.**
+  - Score JSONs and the v2 SOMA summary copied into git: `results/p1-20261203-gcpP1-7819f8a/`.

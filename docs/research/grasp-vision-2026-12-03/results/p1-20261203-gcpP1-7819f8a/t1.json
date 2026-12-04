@@ -1,0 +1,1653 @@
+{
+ "definitions": "Score hypothesis T1 (README \u00a76) from the box output of soma_t2_contact.py. CPU only; reads Track 2 data (a public\ntraining dataset; its object poses are that dataset's labels, not Track 3 ground truth).\n\nDefinitions, fixed on 2026-12-03 before any SOMA-X result was seen:\n- Region of a hand vertex = its dominant public skinning joint:\n    thumb = Thumb2, Thumb3, ThumbEnd; fingers = Index/Middle/Ring/Pinky 2, 3, 4, End; palm = Hand, Thumb1, the four\n    finger metacarpals (*1).\n- Region contact in a frame: min |distance| over the region's vertices <= 10 mm (20 mm reported too).\n- Object speed: visible positions, 30 fps, central difference, then a 5-frame running median.\n- Carry frame: object visible and speed > 0.05 m/s.\n- Hold: a run of carry frames (gaps <= 5 frames bridged) lasting >= 15 frames (0.5 s). Holding hand: finger or palm\n  contact in >= 50 % of the hold's frames. Thumb touches in a hold: a holding hand has thumb contact in >= 50 % of the\n  hold's frames.\n- Lifted hold: the object's height above the episode's ground plane exceeds its height in the first visible frame by\n  >= 5 cm in >= 50 % of the hold's frames.\n- Foot-task episodes (13 snack box pushed by foot, 29 luggage pushed by foot) are excluded from the primary numbers\n  and reported separately.\n- Alignment sanity check: if the median over carry frames of the closest hand's min distance exceeds 30 mm, the\n  frames are probably misaligned and T1 is reported as INVALID, not as passed or failed.\nT1 falsified if: pooled finger/palm contact share over carry frames < 0.50 (finger use falsified), or thumb touches in\n>= 80 % of lifted holds (thumb doubt falsified).\n",
+ "episodes": {
+  "ep0": {
+   "object": "tall_bar_stool",
+   "frames": 778,
+   "visible": 778,
+   "carry": 269,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.431,
+    "L_fingers": 0.799,
+    "L_thumb": 0.74,
+    "R_palm": 0.885,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.717,
+    "L_fingers": 0.81,
+    "L_thumb": 0.784,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "deepest_penetration_mm": -40.9,
+   "holds": [
+    {
+     "frames": [
+      277,
+      332
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      339,
+      373
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      385,
+      425
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      482,
+      622
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep1": {
+   "object": "vacuum",
+   "frames": 747,
+   "visible": 747,
+   "carry": 490,
+   "closest_min_dist_carry_p50_mm": 0.3,
+   "finger_or_palm_contact_share_carry": 0.973,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.833,
+    "L_fingers": 0.929,
+    "L_thumb": 0.898,
+    "R_palm": 0.0,
+    "R_fingers": 0.078,
+    "R_thumb": 0.016
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.951,
+    "L_fingers": 0.98,
+    "L_thumb": 0.947,
+    "R_palm": 0.0,
+    "R_fingers": 0.08,
+    "R_thumb": 0.061
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      123,
+      613
+     ],
+     "holding": [
+      "L"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep2": {
+   "object": "blue_easter_basket",
+   "frames": 980,
+   "visible": 980,
+   "carry": 496,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.597,
+    "L_fingers": 0.798,
+    "L_thumb": 0.685,
+    "R_palm": 0.109,
+    "R_fingers": 0.202,
+    "R_thumb": 0.125
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.754,
+    "L_fingers": 0.798,
+    "L_thumb": 0.79,
+    "R_palm": 0.181,
+    "R_fingers": 0.202,
+    "R_thumb": 0.157
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      124,
+      224
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      434,
+      833
+     ],
+     "holding": [
+      "L"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep3": {
+   "object": "contigo_coffee_mug",
+   "frames": 781,
+   "visible": 781,
+   "carry": 354,
+   "closest_min_dist_carry_p50_mm": 0.1,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.534,
+    "R_fingers": 1.0,
+    "R_thumb": 0.684
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.658,
+    "R_fingers": 1.0,
+    "R_thumb": 0.924
+   },
+   "deepest_penetration_mm": -32.6,
+   "holds": [
+    {
+     "frames": [
+      131,
+      214
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      272,
+      346
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      402,
+      478
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      529,
+      604
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": true
+    },
+    {
+     "frames": [
+      640,
+      689
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": true
+    }
+   ]
+  },
+  "ep4": {
+   "object": "baseball_bat",
+   "frames": 803,
+   "visible": 803,
+   "carry": 588,
+   "closest_min_dist_carry_p50_mm": 0.1,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.328,
+    "L_fingers": 0.791,
+    "L_thumb": 0.575,
+    "R_palm": 0.408,
+    "R_fingers": 0.92,
+    "R_thumb": 0.764
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.507,
+    "L_fingers": 0.847,
+    "L_thumb": 0.685,
+    "R_palm": 0.65,
+    "R_fingers": 0.939,
+    "R_thumb": 0.864
+   },
+   "deepest_penetration_mm": -43.3,
+   "holds": [
+    {
+     "frames": [
+      113,
+      701
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep5": {
+   "object": "big_black_box",
+   "frames": 1003,
+   "visible": 1003,
+   "carry": 343,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.703,
+    "L_fingers": 0.921,
+    "L_thumb": 0.901,
+    "R_palm": 0.697,
+    "R_fingers": 0.956,
+    "R_thumb": 0.857
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.907,
+    "L_fingers": 0.933,
+    "L_thumb": 0.956,
+    "R_palm": 0.88,
+    "R_fingers": 0.962,
+    "R_thumb": 0.965
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      165,
+      224
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      232,
+      303
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      462,
+      477
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      484,
+      542
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      780,
+      903
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep6": {
+   "object": "monitor",
+   "frames": 546,
+   "visible": 546,
+   "carry": 158,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.842,
+    "L_fingers": 1.0,
+    "L_thumb": 1.0,
+    "R_palm": 0.778,
+    "R_fingers": 1.0,
+    "R_thumb": 0.975
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 1.0,
+    "L_fingers": 1.0,
+    "L_thumb": 1.0,
+    "R_palm": 0.854,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "deepest_penetration_mm": -370.4,
+   "holds": [
+    {
+     "frames": [
+      228,
+      253
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      265,
+      393
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep7": {
+   "object": "iron",
+   "frames": 896,
+   "visible": 896,
+   "carry": 462,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.989,
+    "R_fingers": 1.0,
+    "R_thumb": 0.996
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "deepest_penetration_mm": -27.4,
+   "holds": [
+    {
+     "frames": [
+      154,
+      218
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      247,
+      384
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      404,
+      570
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      594,
+      629
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      703,
+      773
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep8": {
+   "object": "skinny_wood_chair",
+   "frames": 708,
+   "visible": 708,
+   "carry": 164,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 1.0,
+    "L_fingers": 1.0,
+    "L_thumb": 0.915,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 1.0,
+    "L_fingers": 1.0,
+    "L_thumb": 1.0,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "deepest_penetration_mm": -370.1,
+   "holds": [
+    {
+     "frames": [
+      417,
+      586
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep9": {
+   "object": "big_red_bowl",
+   "frames": 870,
+   "visible": 870,
+   "carry": 535,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.725,
+    "L_fingers": 0.989,
+    "L_thumb": 0.684,
+    "R_palm": 0.8,
+    "R_fingers": 1.0,
+    "R_thumb": 0.236
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.821,
+    "L_fingers": 1.0,
+    "L_thumb": 0.759,
+    "R_palm": 0.845,
+    "R_fingers": 1.0,
+    "R_thumb": 0.574
+   },
+   "deepest_penetration_mm": -85.8,
+   "holds": [
+    {
+     "frames": [
+      189,
+      677
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      709,
+      761
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  },
+  "ep10": {
+   "object": "white_desk",
+   "frames": 794,
+   "visible": 794,
+   "carry": 189,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.27,
+    "L_fingers": 0.741,
+    "L_thumb": 0.683,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.683
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.471,
+    "L_fingers": 0.868,
+    "L_thumb": 0.746,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.974
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      276,
+      319
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      401,
+      522
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep11": {
+   "object": "light_blue_book",
+   "frames": 901,
+   "visible": 900,
+   "carry": 548,
+   "closest_min_dist_carry_p50_mm": 0.1,
+   "finger_or_palm_contact_share_carry": 0.996,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.766,
+    "L_fingers": 0.951,
+    "L_thumb": 0.969,
+    "R_palm": 0.721,
+    "R_fingers": 0.991,
+    "R_thumb": 0.985
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.854,
+    "L_fingers": 0.996,
+    "L_thumb": 0.993,
+    "R_palm": 0.925,
+    "R_fingers": 0.993,
+    "R_thumb": 0.991
+   },
+   "deepest_penetration_mm": -28.9,
+   "holds": [
+    {
+     "frames": [
+      86,
+      211
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      302,
+      402
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      465,
+      647
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      748,
+      846
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      867,
+      900
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep12": {
+   "object": "black_platform",
+   "frames": 700,
+   "visible": 700,
+   "carry": 257,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.708,
+    "L_fingers": 0.996,
+    "L_thumb": 0.914,
+    "R_palm": 0.319,
+    "R_fingers": 0.813,
+    "R_thumb": 0.49
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.911,
+    "L_fingers": 1.0,
+    "L_thumb": 0.949,
+    "R_palm": 0.471,
+    "R_fingers": 0.837,
+    "R_thumb": 0.677
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      204,
+      272
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      281,
+      308
+     ],
+     "holding": [
+      "L"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      329,
+      370
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      419,
+      444
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      486,
+      580
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep13": {
+   "object": "snack_box",
+   "frames": 922,
+   "visible": 922,
+   "carry": 366,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 0.76,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.519,
+    "L_fingers": 0.76,
+    "L_thumb": 0.628,
+    "R_palm": 0.317,
+    "R_fingers": 0.735,
+    "R_thumb": 0.735
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.653,
+    "L_fingers": 0.76,
+    "L_thumb": 0.732,
+    "R_palm": 0.541,
+    "R_fingers": 0.743,
+    "R_thumb": 0.743
+   },
+   "deepest_penetration_mm": -69.7,
+   "holds": [
+    {
+     "frames": [
+      144,
+      311
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      387,
+      449
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      457,
+      483
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      703,
+      814
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep14": {
+   "object": "round_table",
+   "frames": 993,
+   "visible": 993,
+   "carry": 568,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.81,
+    "L_fingers": 0.951,
+    "L_thumb": 0.928,
+    "R_palm": 0.845,
+    "R_fingers": 0.94,
+    "R_thumb": 0.836
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.91,
+    "L_fingers": 0.956,
+    "L_thumb": 0.94,
+    "R_palm": 0.907,
+    "R_fingers": 0.951,
+    "R_thumb": 0.954
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      137,
+      152
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      175,
+      314
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      389,
+      518
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      585,
+      672
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      679,
+      894
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep15": {
+   "object": "wet_floor_sign",
+   "frames": 715,
+   "visible": 715,
+   "carry": 430,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.451,
+    "R_fingers": 1.0,
+    "R_thumb": 0.626
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.842,
+    "R_fingers": 1.0,
+    "R_thumb": 0.909
+   },
+   "deepest_penetration_mm": -51.3,
+   "holds": [
+    {
+     "frames": [
+      164,
+      594
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep16": {
+   "object": "spray_bottle",
+   "frames": 477,
+   "visible": 477,
+   "carry": 258,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 0.988,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.008,
+    "L_fingers": 0.988,
+    "L_thumb": 0.403,
+    "R_palm": 0.0,
+    "R_fingers": 0.0,
+    "R_thumb": 0.0
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.291,
+    "L_fingers": 1.0,
+    "L_thumb": 0.64,
+    "R_palm": 0.0,
+    "R_fingers": 0.0,
+    "R_thumb": 0.0
+   },
+   "deepest_penetration_mm": -14.1,
+   "holds": [
+    {
+     "frames": [
+      120,
+      378
+     ],
+     "holding": [
+      "L"
+     ],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  },
+  "ep17": {
+   "object": "traffic_cone",
+   "frames": 440,
+   "visible": 440,
+   "carry": 202,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.079,
+    "L_fingers": 1.0,
+    "L_thumb": 0.906,
+    "R_palm": 0.035,
+    "R_fingers": 1.0,
+    "R_thumb": 0.847
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.144,
+    "L_fingers": 1.0,
+    "L_thumb": 0.995,
+    "R_palm": 0.099,
+    "R_fingers": 1.0,
+    "R_thumb": 0.98
+   },
+   "deepest_penetration_mm": -214.7,
+   "holds": [
+    {
+     "frames": [
+      121,
+      323
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep18": {
+   "object": "blue_trash_can",
+   "frames": 858,
+   "visible": 858,
+   "carry": 240,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.425,
+    "L_fingers": 1.0,
+    "L_thumb": 0.904,
+    "R_palm": 0.583,
+    "R_fingers": 1.0,
+    "R_thumb": 0.842
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.654,
+    "L_fingers": 1.0,
+    "L_thumb": 0.996,
+    "R_palm": 0.892,
+    "R_fingers": 1.0,
+    "R_thumb": 0.979
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      274,
+      461
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      666,
+      719
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep19": {
+   "object": "cane",
+   "frames": 886,
+   "visible": 886,
+   "carry": 661,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.48,
+    "L_fingers": 0.576,
+    "L_thumb": 0.56,
+    "R_palm": 0.351,
+    "R_fingers": 0.451,
+    "R_thumb": 0.366
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.56,
+    "L_fingers": 0.578,
+    "L_thumb": 0.576,
+    "R_palm": 0.439,
+    "R_fingers": 0.452,
+    "R_thumb": 0.433
+   },
+   "deepest_penetration_mm": -65.5,
+   "holds": [
+    {
+     "frames": [
+      113,
+      774
+     ],
+     "holding": [
+      "L"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep20": {
+   "object": "rice_cooker",
+   "frames": 553,
+   "visible": 553,
+   "carry": 0,
+   "closest_min_dist_carry_p50_mm": null,
+   "finger_or_palm_contact_share_carry": null,
+   "region_contact_share_carry_10mm": null,
+   "region_contact_share_carry_20mm": null,
+   "deepest_penetration_mm": -15.8,
+   "holds": []
+  },
+  "ep21": {
+   "object": "tall_bar_stool",
+   "frames": 678,
+   "visible": 678,
+   "carry": 366,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.997,
+    "L_fingers": 1.0,
+    "L_thumb": 0.948,
+    "R_palm": 0.896,
+    "R_fingers": 1.0,
+    "R_thumb": 0.869
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 1.0,
+    "L_fingers": 1.0,
+    "L_thumb": 0.997,
+    "R_palm": 0.984,
+    "R_fingers": 1.0,
+    "R_thumb": 0.992
+   },
+   "deepest_penetration_mm": -213.7,
+   "holds": [
+    {
+     "frames": [
+      122,
+      315
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      377,
+      482
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    },
+    {
+     "frames": [
+      510,
+      581
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep22": {
+   "object": "step_ladder",
+   "frames": 719,
+   "visible": 719,
+   "carry": 361,
+   "closest_min_dist_carry_p50_mm": 0.3,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.042
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.299
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      201,
+      562
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  },
+  "ep23": {
+   "object": "toy_stroller",
+   "frames": 946,
+   "visible": 946,
+   "carry": 744,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.902,
+    "L_fingers": 1.0,
+    "L_thumb": 1.0,
+    "R_palm": 0.964,
+    "R_fingers": 1.0,
+    "R_thumb": 0.992
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 1.0,
+    "L_fingers": 1.0,
+    "L_thumb": 1.0,
+    "R_palm": 1.0,
+    "R_fingers": 1.0,
+    "R_thumb": 1.0
+   },
+   "deepest_penetration_mm": -12.4,
+   "holds": [
+    {
+     "frames": [
+      125,
+      876
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep24": {
+   "object": "watering_can",
+   "frames": 748,
+   "visible": 748,
+   "carry": 190,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.253,
+    "R_fingers": 1.0,
+    "R_thumb": 0.589
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.405,
+    "R_fingers": 1.0,
+    "R_thumb": 0.884
+   },
+   "deepest_penetration_mm": -29.1,
+   "holds": [
+    {
+     "frames": [
+      139,
+      212
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": true
+    },
+    {
+     "frames": [
+      456,
+      476
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      499,
+      539
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    },
+    {
+     "frames": [
+      546,
+      591
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  },
+  "ep25": {
+   "object": "cyan_water_bottle",
+   "frames": 859,
+   "visible": 859,
+   "carry": 666,
+   "closest_min_dist_carry_p50_mm": 0.1,
+   "finger_or_palm_contact_share_carry": 0.983,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.348,
+    "L_fingers": 0.509,
+    "L_thumb": 0.491,
+    "R_palm": 0.456,
+    "R_fingers": 0.659,
+    "R_thumb": 0.623
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.459,
+    "L_fingers": 0.538,
+    "L_thumb": 0.512,
+    "R_palm": 0.596,
+    "R_fingers": 0.667,
+    "R_thumb": 0.638
+   },
+   "deepest_penetration_mm": -43.9,
+   "holds": [
+    {
+     "frames": [
+      112,
+      778
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": true
+    }
+   ]
+  },
+  "ep26": {
+   "object": "skateboard",
+   "frames": 669,
+   "visible": 669,
+   "carry": 85,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 1.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 1.0,
+    "L_thumb": 0.047,
+    "R_palm": 0.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.435
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.306,
+    "L_fingers": 1.0,
+    "L_thumb": 0.918,
+    "R_palm": 0.0,
+    "R_fingers": 1.0,
+    "R_thumb": 0.694
+   },
+   "deepest_penetration_mm": -6.4,
+   "holds": [
+    {
+     "frames": [
+      291,
+      326
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": true,
+     "lifted": false
+    }
+   ]
+  },
+  "ep27": {
+   "object": "woven_basket",
+   "frames": 565,
+   "visible": 565,
+   "carry": 309,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 0.951,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.162,
+    "L_fingers": 0.951,
+    "L_thumb": 0.006,
+    "R_palm": 0.123,
+    "R_fingers": 0.935,
+    "R_thumb": 0.0
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.204,
+    "L_fingers": 0.951,
+    "L_thumb": 0.214,
+    "R_palm": 0.194,
+    "R_fingers": 0.945,
+    "R_thumb": 0.029
+   },
+   "deepest_penetration_mm": -40.0,
+   "holds": [
+    {
+     "frames": [
+      146,
+      449
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": false,
+     "lifted": true
+    }
+   ]
+  },
+  "ep28": {
+   "object": "squeegee",
+   "frames": 988,
+   "visible": 988,
+   "carry": 754,
+   "closest_min_dist_carry_p50_mm": 0.2,
+   "finger_or_palm_contact_share_carry": 0.96,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.02,
+    "L_fingers": 0.63,
+    "L_thumb": 0.447,
+    "R_palm": 0.728,
+    "R_fingers": 0.924,
+    "R_thumb": 0.427
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.077,
+    "L_fingers": 0.82,
+    "L_thumb": 0.706,
+    "R_palm": 0.777,
+    "R_fingers": 0.967,
+    "R_thumb": 0.666
+   },
+   "deepest_penetration_mm": -500.0,
+   "holds": [
+    {
+     "frames": [
+      117,
+      833
+     ],
+     "holding": [
+      "L",
+      "R"
+     ],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      845,
+      863
+     ],
+     "holding": [
+      "R"
+     ],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      898,
+      922
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  },
+  "ep29": {
+   "object": "rolling_luggage",
+   "frames": 467,
+   "visible": 467,
+   "carry": 112,
+   "closest_min_dist_carry_p50_mm": 342.5,
+   "finger_or_palm_contact_share_carry": 0.0,
+   "region_contact_share_carry_10mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.0,
+    "R_fingers": 0.0,
+    "R_thumb": 0.0
+   },
+   "region_contact_share_carry_20mm": {
+    "L_palm": 0.0,
+    "L_fingers": 0.0,
+    "L_thumb": 0.0,
+    "R_palm": 0.0,
+    "R_fingers": 0.0,
+    "R_thumb": 0.0
+   },
+   "deepest_penetration_mm": 187.7,
+   "holds": [
+    {
+     "frames": [
+      98,
+      136
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      217,
+      254
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    },
+    {
+     "frames": [
+      338,
+      375
+     ],
+     "holding": [],
+     "thumb": false,
+     "lifted": false
+    }
+   ]
+  }
+ },
+ "main": {
+  "carry_frames": 10687,
+  "finger_or_palm_share": 0.993,
+  "holds": 66,
+  "lifted_holds": 26,
+  "lifted_holds_with_hand": 26,
+  "thumb_share_lifted_holds_with_hand": 0.846
+ },
+ "foot": {
+  "carry_frames": 478,
+  "finger_or_palm_share": 0.582,
+  "holds": 7,
+  "lifted_holds": 0,
+  "lifted_holds_with_hand": 0,
+  "thumb_share_lifted_holds_with_hand": null
+ },
+ "alignment_median_of_episode_p50_mm": 0.2,
+ "T1": "falsified: thumb doubt"
+}
