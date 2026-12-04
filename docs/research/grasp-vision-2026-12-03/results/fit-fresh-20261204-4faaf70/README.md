@@ -96,3 +96,15 @@ PY=python BOX=WILOR_HACO_DIR GT=T3_PUBLIC MESHES=MESH_ROOT \
   bash docs/research/grasp-vision-2026-12-03/scripts/fresh_run.sh WORKDIR 0 11 13 22 23 26 40 41 42 43 44 45
 python docs/research/grasp-vision-2026-12-03/scripts/merge_fresh.py fit_fresh_summary.json WORKDIR/fit_fresh_ep*.json
 ```
+
+## Correction (2026-12-04 21:47 UTC, after the verdict)
+
+Item 4 of the reading is wrong in part. A check with the mesh frame factored out (`../trackdiag-20261204/README.md`)
+shows that **3 episodes failed, not 4**: episode 0's lid, both cups of episode 11, and the boards of episode 23. That
+is 8 holds, not 11.
+- The **episode 0 pot** was tracked correctly. The scorer's single shared world alignment was dragged off by the wrong
+  lid track.
+- The **episode 13 cup** was tracked correctly too. Its track is turned 117° about the cup's own axis.
+
+Those 3 holds left only the (b) pool. (a), and with it both verdicts, is unchanged. Where frame 0 is right, the path
+error is 2.6–4.5 mm median.

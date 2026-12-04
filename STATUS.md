@@ -28,7 +28,18 @@ references, measured on public episodes against mocap. Branch `claude/great-fara
   - **H-fit falsified on physics only:** LP feasibility +0.030 (needed +0.05; translation-only was already 0.916).
   - Geometry passes widely: plausible grasp 0.565 → 0.872, penetration 28 % → 6 %, image 52 → 18 px.
   - **H-prox holds:** fitted-hand contacts 0.946 vs MediaPipe 0.733 (pitcher handle the exception).
-  - Tracking fails on 4 of 12 fresh episodes (58–284 mm).
+  - Tracking fails on 3 of 12 fresh episodes: 0 lid, 11 cups, 23 boards, all at frame 0.
+    - Corrected 21:47: the "4 of 12" counted two scorer artefacts.
+    - Elsewhere the path error is 3–5 mm (`docs/research/grasp-vision-2026-12-03/results/trackdiag-20261204/`).
+- **Owner, about 21:35:** judge meshes by tracking, not only by shape; what can the hand tell us about the object's
+  physics?
+  - Answer and plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`
+    - A: a path metric (done);
+    - B: mesh-by-tracking test, GPU ≈ $1–2, needs the owner's OK;
+    - C: hand-gap detector;
+    - D: hand–object locking;
+    - E: required friction μ_min. Mass cannot be recovered from motion alone.
+  - Steps C and E run first, on CPU, $0.
 - **Next (pipeline), owner's call:**
   - (1) build references from fitted-hand contacts and compare `qa_ref` / contact_retarget stats on these 12 episodes;
   - (2) look at the pitcher-handle failure;

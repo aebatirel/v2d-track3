@@ -378,6 +378,9 @@ docstring holds every definition). Clarifications of the table:
   - **H-prox not falsified:** fitted-hand contacts 0.946 vs MediaPipe 0.733 on the physics.
   - Exception: the water pitcher (MediaPipe 53 / 57 feasible, fit 11 / 57).
   - Object tracking failed on 4 of the 12 episodes (58–284 mm).
+    - Corrected 21:47 UTC: 3 episodes (0 lid, 11 cups, 23 boards), all frame-0 detection or identity errors; the
+      episode 0 pot and the episode 13 cup were scorer artefacts. Elsewhere the path error is 3–5 mm
+      (`results/trackdiag-20261204/`).
 
 ## 7. Plan and cost [E]
 

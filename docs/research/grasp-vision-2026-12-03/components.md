@@ -103,6 +103,8 @@ would falsify it.
   0.733. The pitcher handle is the exception.
 - **Rank 7, object tracking: 4 of the 12 fresh episodes are 58–284 mm off.** It is now the larger error source on this
   split.
+  - **Corrected 21:47 UTC:** 3 episodes, all frame-0 detection or identity errors; two have October fixes. Where frame 0
+    is right, the path error is 3–5 mm. See `results/trackdiag-20261204/` and `tracking-physics-ideas.md`.
 
 **What a fair test needs.** Episodes 2, 12, 21, 27 and 31 have been looked at, and 18, 24 and 39 too. To test ranks 1–4
 honestly, our perception (objects, stereo hands, references) must run on the 12 public episodes without references

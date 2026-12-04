@@ -6016,3 +6016,22 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - the episode 0 lid hold fit is 164 px off.
   - Results: `results/fit-fresh-20261204-4faaf70/`. Per-frame records in the store at
     `runs/cpu-20261204-fit-fresh-4faaf70/`. README §6.1 and components.md updated.
+- 21:47 UTC: owner: "we only checked the meshes for mesh accuracy but not for the object tracking … maybe since we have
+  better hand tracking we can know about the physics of the object".
+  - **Diagnostic [D], CPU, $0:** `scripts/traj_decomp.py` on the 12 fresh G1 tracks (library_v2 templates; mocap and
+    scans read only here). Path error with one world alignment and one constant body offset per object (ADD and ADD-S).
+    - 13 of 18 objects: **2.6–4.5 mm median** (p90 4–9). Mesh-frame offsets are 1–4° and up to 11 mm, constant.
+    - Real failures: ep0 lid, ep11 both cups, ep23 both boards. All frame-0 detection or identity errors; ep0 and ep11
+      have October fixes that the fresh references did not use.
+  - **Correction:** the fresh write-up's "tracking fails on 4 of 12" counted two scorer artefacts:
+    - the ep0 pot, whose shared alignment the wrong lid dragged;
+    - the ep13 cup, turned 117° about its own axis.
+    Real: 3 episodes, 8 holds. Verdicts unchanged ((a) never used the label). Dated correction notes added; the original
+    text is kept.
+  - Ideas note `tracking-physics-ideas.md`:
+    - A: a path metric;
+    - B: mesh chosen by tracking (owner's idea) and a GT-free fit-to-video score, GPU ≈ $1–2, needs the OK;
+    - C: the hand gap flags wrong detections;
+    - D: hand–object locking in holds;
+    - E: required friction μ_min, which needs no mass. Mass is not identifiable from motion; parked behind H-mass-sim.
+  - Quick literature search: no source measures tracker degradation against mesh error directly.
