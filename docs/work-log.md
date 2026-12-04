@@ -5774,3 +5774,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Run `20261204-gcpP1h23-24ffba0`, commit 24ffba0:
     `SETUP=none DISK=80 ops/vast.sh create 58067853 20261204-gcpP1h23-24ffba0 'bash ops/jobs/gcp_p1_hands23.sh'`.
   - Code tarball `code/24ffba0….tar.gz` is in the store. Vast credit before: $8.912.
+- 17:52–18:06 UTC: Hands23 box stages:
+  - data OK in 10 min: 20 Track 3 cam_a + 30 Track 2 exo videos. Plain HTTP, one read timeout resumed.
+  - env OK in 2.7 min: detectron2 0.6 on torch 2.11.0+cu130, 32 cores.
+  - **weights OK:**
+    - **Verified download first:** refused, curl exit 60 ("unable to get local issuer certificate").
+    - **Server certificate:** `CN=all.eecs.umich.edu`, issuer InCommon RSA Server CA 2, valid 2024-05-08 to
+      2025-05-08, SHA-256 fingerprint 16:A4:76:B7:…:2C:AF. It is expired, as found on 2026-12-03.
+    - **Unverified download** (owner-accepted, this URL only): 467,798,701 bytes, sha256
+      `b3d2ff966d8a19b991a3ce170e2d8f86040f614ef2edf4a55423288b278f723c`.
+    - **Weights-only load** worked on the first try (no numpy fallback). Top-level keys: model, iteration, trainer.
+    - **Architecture check:** 586 / 586 tensors match the model built from the repo config; none missing, none
+      unexpected, no shape mismatch; 116.9 M parameters.
+    - The tensors-only copy was written for demo.py.
+    - The downloaded file and its provenance went to the store: `weights/model_hands23.pth`,
+      `weights/model_hands23.provenance.txt`.
+  - The hash is now pinned in `ops/jobs/gcp_p1_hands23.sh` for later runs, which load from the store.
+  - The Hands23 stage started at 18:06:07.

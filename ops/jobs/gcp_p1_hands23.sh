@@ -26,6 +26,9 @@ HANDS23_SHA=1bc0f919ffa7a9f375e7e8042e1d26f3743d5819
 D2_SHA=247691a1c292654867deb35cabb27f18d75a1363
 H23_URL=https://fouheylab.eecs.umich.edu/~dandans/projects/hands23/model_weights/model_hands23.pth
 H=/content/hands23; HW=$OUT/hands23_weights
+# Pinned from the first (owner-accepted, unverified-TLS) download, run 20261204-gcpP1h23-24ffba0: 467,798,701 bytes;
+# weights-only load and the architecture check passed (586 / 586 tensors). The store copy must match it.
+H23_SHA256=b3d2ff966d8a19b991a3ce170e2d8f86040f614ef2edf4a55423288b278f723c
 
 stage() {  # stage <name> <timeout_min> <command...>: logs to $OUT/logs/<name>.log, marker in job.log (as gcp_p1.sh)
   local n=$1 tm=$2; shift 2
@@ -76,6 +79,7 @@ stage weights 30 "
   mkdir -p /content/h23w
   if hf download \$HF_STORE weights/model_hands23.pth --repo-type dataset --local-dir /content/h23w > /dev/null 2>&1; then
     mv /content/h23w/weights/model_hands23.pth /content/h23w/raw.pth; echo 'source: HF store weights/model_hands23.pth' | tee $HW/source.txt
+    echo '$H23_SHA256  /content/h23w/raw.pth' | sha256sum -c
   else
     rc=0; curl -sS --fail -o /content/h23w/raw.pth '$H23_URL' 2> $HW/verified_attempt.txt || rc=\$?
     echo \"verified download exit code \$rc\" >> $HW/verified_attempt.txt; cat $HW/verified_attempt.txt
