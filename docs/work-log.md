@@ -5617,3 +5617,9 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Plan: one RTX 4090-class box, `SETUP=none DISK=80`, stages data → env → weights (about 9 GB) → smoke (40 frames)
     → all 20 videos. Expected about 1–1.5 h, about $0.5–1 [E], within the P1 go-ahead. Vast credit $9.71.
   - Hands23 not included: no owner decision yet, and no weights in the store.
+- 15:28 UTC: **P1 MANO-stage box launched.**
+  - Instance 64093373, offer 62318004: RTX 3090, California, $0.222/h; 20 cores, 63 GB RAM.
+  - Run `20261204-gcpP1mano-717e879`, commit 717e879:
+    `SETUP=none DISK=80 ops/vast.sh create 62318004 20261204-gcpP1mano-717e879 'bash ops/jobs/gcp_p1_mano.sh'`.
+  - The code tarball `code/717e879….tar.gz` is in the store, as the clone fallback.
+  - Vast credit before: $9.71.
