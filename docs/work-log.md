@@ -5831,3 +5831,22 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - README §6.1 and STATUS updated.
   - Reading: Hands23 gives the first usable zero-shot contact signal on Track 2's third-person video. It does not
     address C1's failure (vertex placement), so the P2 redesign remains the owner's decision.
+
+## 2026-12-04 (evening): step 1 of the redesign, H-gate (owner: "go ahead ... step 1"; CPU only, $0)
+- 18:40–19:13 UTC: **pre-registration, before any run**: `docs/research/grasp-vision-2026-12-03/scripts/score_gate.py`
+  (definitions in its docstring; summary in README §6).
+  - Test split: public episodes 2, 12, 21, 27, 31. They are the only public episodes besides 18 / 24 / 39 with our
+    perceived references in the store:
+    - `20261024-e3-e49e83d` perc2mck/ep2 + perc2/ep2;
+    - `20261024-e2-e49e83d` perc2mck/ep21, ep31 + perc2;
+    - `20261024-w2-37cc551` perc2mc/ep12, ep27 + perc2m.
+  - Holds from our references (≥ 15 frames, any object): 10 holds. Pot, lid, cup, pitcher, sweeper; counted from our
+    references only, no ground truth read.
+  - HACO / WiLoR outputs for all 20 public episodes are in the store run `20261204-gcpP1mano2-717e879`.
+  - Public scans of the five extra objects downloaded to the scratchpad (white_pot, white_pot_lid, blue_cup,
+    plastic_dish_rack, water_pitcher).
+  - Primary: gate10. Verdict needs (a) LP feasibility > MediaPipe, (b) ≥ 50 % within 10 mm of mocap, (c) thumb margin
+    ≥ 0.20. Control: prox10. Exploratory variants are labelled.
+- Background: a literature agent is reviewing modification routes per component (object-conditioned contact
+  refinement, HACO fine-tuning, multi-view hand recovery, grasp-type fine-tuning, force from vision + physics). Its
+  output goes to the scratchpad first.

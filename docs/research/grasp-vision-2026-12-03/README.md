@@ -296,6 +296,19 @@ docstring holds every definition). Clarifications of the table:
     rate on hands more than 10 cm from every object (HACO: 0.74).
   - Hands23 on Track 2 is scored by the existing `score_t2_vision.py` (fixed 2026-12-03).
 
+- **Step 1 of the redesign, H-gate** (`scripts/score_gate.py`; owner go-ahead 2026-12-04; fixed and committed before
+  it ran on any episode; CPU only):
+  - the hypothesis: keeping only HACO contact vertices within 10 mm of our tracked object surface after the fit
+    ("gate10") puts the contacts on the true surface and beats MediaPipe contacts on the physics;
+  - test split: public episodes 2, 12, 21, 27, 31 (the only other public episodes with our references), every hold of
+    >= 15 frames on any object. Episodes 18, 24, 39 are reported as dev, without a verdict;
+  - H-gate is not falsified only if (a) LP feasibility of gate10 > MediaPipe's, (b) >= 50 % of gate10 vertices lie
+    within 10 mm of the mocap-posed scan, and (c) gate10's median thumb share beats MediaPipe's by >= 0.20.
+    (b) is partly true by construction; (a) decides;
+  - control fixed in advance: prox10 (every fitted-hand vertex within 10 mm of our surface, no HACO labels). If it is
+    at least as good on (a) and (c), HACO's labels add nothing measurable;
+  - exploratory, labelled, no verdict: other gate distances, HACO probability thresholds, a rigid (ICP) fit.
+
 ### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
 - **T1:**
   - finger use confirmed: finger or palm ≤ 10 mm in 99.3 % of 10,687 carry frames;
