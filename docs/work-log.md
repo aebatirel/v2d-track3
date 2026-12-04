@@ -5984,3 +5984,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     `x-linked-etag` ("edea") in front of the hash.
   - A corrected check (`cut` after the colon, quotes removed) is running on the box. The job moves on meanwhile; any
     episode that fails the check will be redone.
+- 21:03 UTC: **corrected check: all 12 depth files sha256 OK** against the store. Every episode has poses, hands,
+  hands_refined and depth ("inputs ready", 51 min after the job start; of that, ≈ 30 min was the input fetch). mkref
+  started at 21:03, two episodes at a time.
