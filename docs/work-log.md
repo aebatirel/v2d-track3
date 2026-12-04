@@ -5699,3 +5699,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Only on WEIGHTS-MANUAL-OK: kills the stalled listing (pid 5872) and resumes the paused stage (pid 5871).
   - The stage then logs STAGE-weights-FAIL (its `hf download` was killed), and the job goes on to smoke. Smoke checks
     only that `wilor_final.ckpt` is in place, which the manual step has done.
+- 16:43 UTC: weights in place (manual stage: WEIGHTS-MANUAL-OK, all four sha256 OK; HACO's base_data already carries
+  both MANO files and `V_regressor_{84,336}.npy`). The stage logged FAIL (rc 143, killed listing), as planned.
+- 16:43:37 UTC: **smoke FAILED**: `ModuleNotFoundError: No module named 'dill'` loading WiLoR's `detector.pt`.
+  - The YOLO checkpoint is dill-pickled, and WiLoR's requirements do not list dill.
+  - Ultralytics auto-installed dill 0.4.1, but with the first `pip` on PATH: the base image's `/venv/main`, not our
+    venv. The running process could not use it in any case.
+  - The wilor_haco stage then exited 3 (no smoke marker). The job ended rc 0 at 16:43:38 and went on hold.
+- 16:44 UTC: **fix**: `pip install dill==0.4.1` into `/content/hmvenv`.
+  - `YOLO('pretrained_models/detector.pt')` now loads (classes {0: left, 1: right}).
+  - Added `dill==0.4.1` to `scripts/box/wilor_haco_requirements.txt` for future runs.
+- 16:45 UTC: **job restarted in place**, same commit 717e879:
+  `bash ops/box/restart_job.sh 717e879… "bash ops/jobs/gcp_p1_mano.sh"`.
+  - Before that: touched `.done_data` and `.done_weights`, with a note in `logs/manual_steps.txt`.
+  - restart_job's hold refresher keeps the box only while logs change, then releases it. The watchdog then pushes
+    and destroys.
+  - Smoke started at 16:45:01.
