@@ -16,7 +16,10 @@ driven by HACO's mask), exactly as `scripts/score_gate.py`.
 
 - Built and tuned only on dev episodes 18, 24 and 39 (work log 2026-12-04, 20:15–20:45 UTC).
 - Dev variants tried: v0 defaults, v1 `w2d` 4, v2 v1 + `tcap_mm` 30, v3 v2 + `w3d` 1.0.
-- **Frozen setting: FROZEN_CFG_PLACEHOLDER**, chosen by the rule logged at 20:33 UTC before the v2 / v3 results.
+- **Frozen setting: `{"w2d": 4.0, "tcap_mm": 30}` (v2) on top of `DEFAULTS` in `hand_fit.py` at this commit**, chosen
+  by the rule logged at 20:33 UTC before the v2 / v3 results.
+  - v2 and v3 both stay within 0.02 of v1 on feasibility and plausible share.
+  - v2 has the higher plausible share: 0.946 against 0.933 for v3.
 - The scorer `scripts/score_fit.py` runs with `--cfg` set to exactly this setting.
 
 ## Split
@@ -52,6 +55,22 @@ rank 3). Not falsified only if LP feasibility of prox10_A > that of MP.
 
 **INVALID** (no verdict) if the split has fewer than 100 lifted frames or fewer than 3 registered holds.
 
+## Dev numbers (episodes 18 / 24 / 39; 8 holds, 5 registered, 571 lifted frames)
+
+| setting | feasibility prox10 A (T 0.774, MP 0.813) | plausible A (T 0.628) | thumb A (T 0.666, MP 0.298) | image px A (T 38.2) |
+|---|---|---|---|---|
+| v0 defaults | 0.926 | 0.890 | 0.894 | 24.1 |
+| v1 `w2d` 4 | 0.925 | 0.934 | 0.979 | 15.4 |
+| **v2 v1 + `tcap_mm` 30 (frozen)** | **0.935** | **0.946** | **0.971** | **15.5** |
+| v3 v2 + `w3d` 1.0 | 0.939 | 0.933 | 0.946 | 15.4 |
+
+On dev, every setting passes both H-fit and H-prox. The dev split shaped the fit, so this is not evidence.
+
+**Fallback frames still move far.** Where our stereo hand has no depth, the start is WiLoR's monocular placement, and
+the cap does not apply. There the fit moves the hand by more than 50 mm in 29 % of episode 39's second hold and 14 % of
+episode 24's first hold. That is the intended correction of monocular depth (components.md rank 2), but it is
+unchecked.
+
 ## Changed from the draft in components.md (before any fresh-split result)
 
 The draft rule there was: within-10 mm placement of proximity contacts rises ≥ 0.10 over translation-only, and LP
@@ -84,7 +103,7 @@ with a margin of 0.05 so that noise cannot pass it.
 
 ```bash
 python docs/research/grasp-vision-2026-12-03/scripts/score_fit.py --box WILOR_HACO_DIR --split fresh.json \
-  --gt T3_PUBLIC --meshes MESH_ROOT --out fit_fresh.json --cfg 'FROZEN_CFG_PLACEHOLDER'
+  --gt T3_PUBLIC --meshes MESH_ROOT --out fit_fresh.json --cfg '{"w2d": 4.0, "tcap_mm": 30}'
 ```
 
 `fresh.json` maps each episode to its reference parquet, `hands.npz` and `poses.npz`, as in step 1.
