@@ -5,6 +5,11 @@ Goal (owner): know where to put pressure on the object, for any embodiment. Plan
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
   then the 12 fresh episodes.
+- **23:20 UTC, step 1 RESULT** (`docs/research/grasp-vision-2026-12-03/results/pm-fresh-20261204-a9dda7f/`):
+  - the pressure map holds (feasibility agreement with the true object 0.98, ρ 0.93; about 19 N/kg grip median);
+  - the hand-gap detector fails: AUROC 0.57, with 5 of 8 failures being identity swaps and centimetre-level hand
+    placement.
+  - Step 3 is running on box 64148986 (RTX PRO 6000, $1.17/h, about 3.5–4 h).
 - **22:38 UTC update:**
   - Step 4 FALSIFIED: locking the object to the hand raises p90 by 16 %; the hand track is about 5× worse than the
     object track.

@@ -6129,3 +6129,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   Grounding DINO download. Fit-to-video: pot 0.815, lid 0.970. v5mix reused v2 as planned.
   - At about 4–5 min per track, the 51 tracks plus 2 references take about 3.5–4 h ≈ $4–5 [E]. That is above the
     stated $3.5–4.5 by up to $0.5 (owner: "whatever that is needed").
+- 23:17 UTC: **step 1 RESULT** (fresh split, CPU, $0; `results/pm-fresh-20261204-a9dda7f/`):
+  - **H-pm NOT FALSIFIED:** the GT-free pressure map agrees with the true-object check, feasibility 0.979 and Spearman
+    ρ 0.927 (1177 frames).
+  - **H-mu not falsified** (0.977; a weak test).
+  - **H-hd FALSIFIED** (AUROC 0.57). **H-hd-b FALSIFIED** (0.54).
+    - Five of the 8 failed holds are identity swaps: episode 11's cups and episode 23's boards.
+    - The 20 / 50 mm displacement control gives AUROC 0.50 / 0.60: the object-free hand's placement error is centimetres.
+  - Minimum grip force median 19.2 N/kg (p10 7.8, p90 40.9).
+  - Pitcher feasible in only 0.32 of frames (thumb + palm on the handle).
+  - Scan vs our mesh for contacts: 0.966 vs 0.977.
+  - Per-frame records and contact dumps: store `runs/cpu-20261204-pm-fresh-a9dda7f/` (store commit f67febad).
