@@ -325,7 +325,23 @@ docstring holds every definition). Clarifications of the table:
   - **Consequence (§7 rule):** C1 and C2 both fail, so P2 as designed does not go ahead unchanged.
     - Hypotheses for a redesign are in the results README: gate HACO by distance to the tracked surface; check the
       domain gap. Neither is tested.
-- **Not yet run:** Hands23 (the weights host's certificate expired in May 2025; owner decision).
+- **Hands23, zero-shot** (run `20261204-gcpP1h23-24ffba0`, 2026-12-04, $0.30; descriptive, no threshold). Details:
+  `results/p1h23-20261204-gcpP1h23-24ffba0/README.md`.
+  - Weights: the owner accepted the unverified download (expired certificate). The file loaded weights-only, all 586
+    tensors match the model, and its sha256 is pinned.
+  - **Track 2 third-person video:** vs the SOMA-X 10 mm reference: precision 0.78, recall 0.68, F1 0.72, accuracy
+    0.74.
+    - κ 0.48 (post-hoc); "always contact" scores F1 0.67.
+    - Hands detected on 75 % of visible hand-frames.
+    - Per-episode κ ranges from 0.08 to 0.94.
+    - It is the first model here with a usable zero-shot contact signal on Track 2.
+  - **Track 3 egocentric:**
+    - motion proxy: recall 0.96, precision 0.63 (κ 0.28, post-hoc);
+    - in the 8 C1 holds, the holding hand is in contact in every frame, mostly Pre-Pris;
+    - far hands 0.72 in contact, mostly on the table.
+  - Grasp classes are unchecked: there are no grasp-type labels.
+  - It does not change the consequence above: Hands23 gives frame-level contact, and C1 failed on where the contact
+    vertices lie.
 
 ## 7. Plan and cost [E]
 

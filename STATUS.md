@@ -35,7 +35,7 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
   - **EgoTac zero-shot:**
     - Track 3: contact AUROC 0.83 (moving vs rest); force does not follow motion (ρ 0.05);
     - Track 2 third-person video: chance level.
-  - **Hands23 blocked:** the official weights host has an expired certificate; owner decision.
+  - **Hands23:** at first blocked by the weights host's expired certificate; run later (see below).
   - **Bug found and fixed:** SOMA-X bodies are Y-up and need a 180° rotation about X into the Track 2 OpenCV world.
   - **Next:** the MANO stage (WiLoR + HACO on Track 3, C1–C3).
     - MANO files are in the store (`weights/MANO_*.pkl`, owner, 2026-12-04).
@@ -53,8 +53,18 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
       - **P3 falsified:** median ρ −0.25.
       - Per README §7, P2 as designed does not go ahead. The redesign needs the owner's call.
       - The job file now includes the hand fixes this run needed (commit c43b9a7).
-  - **Hands23** still waits on the owner: say "accept" (unverified download), or upload `model_hands23.pth` to the
-    store's `weights/`.
+  - **Hands23 done (2026-12-04 18:26 UTC; box destroyed, 0 instances; $0.30; credit $8.61).** Run
+    `20261204-gcpP1h23-24ffba0`. Results: `results/p1h23-20261204-gcpP1h23-24ffba0/README.md`.
+    - Weights: the owner accepted the unverified download. The verified attempt was refused (expired UMich cert). The
+      file loaded weights-only, and all 586 tensors match the model. sha256 b3d2ff96…f723c is pinned. The file is in
+      the store's `weights/`.
+    - **Track 2 third-person video:** contact vs the SOMA-X 10 mm reference: F1 0.72, accuracy 0.74, κ 0.48
+      (post-hoc). "Always contact" scores F1 0.67, and EgoTac is at chance. This is the first usable zero-shot contact
+      signal on Track 2. Per-episode κ ranges from 0.08 to 0.94.
+    - **Track 3 egocentric:** recall 0.96 and precision 0.63 against the motion proxy (κ 0.28). In the 8 C1 holds the
+      holding hand is in contact in every frame, mostly Pre-Pris.
+    - It does not change the MANO-stage conclusion: C1 failed on vertex placement, which Hands23 does not give.
+    - P1 total: about $1.98, against the $6–9 estimate. **The P2 redesign is the owner's decision.**
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).

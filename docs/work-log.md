@@ -5806,3 +5806,28 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - So the 74 % was mostly hands on the table. The claim "HACO over-predicts contact" is withdrawn; the evidence is
     weak (9 / 20).
   - Corrected in the MANO results README, README §6.1 and STATUS. C1, C2, C3 and P3 do not depend on this check.
+- 18:26 UTC: **Hands23 box finished and destroyed itself** (`ops/vast.sh show`: 0 instances at 18:26:29).
+  - Track 2: 7,675 frames, 13,306 hands, 15.4 min at about 8 frames/s.
+  - Vast credit $8.912 → $8.609: **$0.30 [M]** for this run (17:47–18:26). P1 total about $1.98 against the $6–9
+    estimate.
+  - Outputs and provenance in the store under `runs/20261204-gcpP1h23-24ffba0/results/gcp_p1_hands23/`.
+- 18:28 UTC: **Hands23 on Track 2 scored** with the pre-registered `score_t2_vision.py` (fixed 2026-12-03).
+  - Reference: SOMA-X hand within 10 mm of the object scan; visible frames, every 3rd frame. 15,348 hand-frames, 50.1 %
+    in contact.
+  - Precision 0.775, recall 0.677, F1 0.723, accuracy 0.740; detection rate 0.754.
+  - Detected hands only: F1 0.829.
+  - EgoTac in the same run of the scorer: AUROC 0.48 (0.57 swapped), unchanged.
+- 18:29 UTC: **post-hoc baseline check**, `scripts/diag_t2_hands23_baselines.py` (written after the result):
+  - "always contact" scores F1 0.668, so F1 flatters. Cohen's κ 0.48; with the sides swapped, κ 0.18 (the side mapping
+    holds up).
+  - Hand-agnostic per frame: F1 0.85 vs 0.79, κ 0.57.
+  - Per-episode κ: median 0.42, range 0.08–0.94 over 29 episodes.
+  - Foot-task episode 29 has no reference hand contact, yet Hands23 says object contact in 37.8 % of its hand-frames.
+    Possibly furniture, which the reference does not count; untested.
+  - Track 3 κ from the pooled counts: 0.28 (precision 0.626 vs base rate 0.548).
+- 18:31 UTC: results folder `docs/research/grasp-vision-2026-12-03/results/p1h23-20261204-gcpP1h23-24ffba0/` written:
+  - scores, logs, weights provenance, README, `fetch_score.sh`;
+  - the `result.json` files (3 MB and 21 MB) stay in the store.
+  - README §6.1 and STATUS updated.
+  - Reading: Hands23 gives the first usable zero-shot contact signal on Track 2's third-person video. It does not
+    address C1's failure (vertex placement), so the P2 redesign remains the owner's decision.
