@@ -40,8 +40,16 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
   - **Next:** the MANO stage (WiLoR + HACO on Track 3, C1–C3).
     - MANO files are in the store (`weights/MANO_*.pkl`, owner, 2026-12-04).
     - Job `ops/jobs/gcp_p1_mano.sh` and scorer `scripts/score_c1_mano.py` are written and code-tested on fake data.
-    - C1 / C3 are pre-registered on 8 public thin-object holds (README §6).
-    - Launching on one 4090-class box (about $0.5–1).
+    - C1 / C3 are pre-registered on 8 public thin-object holds (README §6); C2 (contact LP) and P3 (EgoTac force rank)
+      too, in `scripts/score_c2_lp.py`.
+    - **Running (2026-12-04 16:42 UTC):** box 64097161 (RTX 4090, $0.456/h), run `20261204-gcpP1mano2-717e879`.
+      - `/content/HOLD` is set until about 18:34 UTC. Remove it once the run is under way; the watchdog destroys at
+        expiry after the job ends.
+      - Slow Hugging Face downloads on this host were worked around by hand (work log 16:33–16:41): parallel prefetch
+        and a manual weights stage.
+      - The first box (64093373) never started: stuck pulling the image; $0.04.
+    - After it: `scratchpad grasp/mano/fetch_score.sh <RUN_ID> <tag>` fetches ep18/24/39 + mano_aux (never git) and
+      scores C1–C3 and P3.
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).
