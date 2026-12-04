@@ -8,6 +8,9 @@
 # (2) mkref references (variant mc, as gcp_refs_fresh.sh) for public episodes 0 and 11 on the v2 arm's new tracks, with
 #     the G1 MediaPipe hands reused (hands do not depend on the object track).
 # Launch with SETUP=none:  ops/vast.sh SETUP=none create <offer> <run> 'bash ops/jobs/meshtrack.sh'
+# NEEDS AN RTX PRO 6000 (96 GB, sm_120). Box 64145216, an RTX 4090, failed on 2026-12-04 for two reasons. The env
+# snapshot is compiled with TORCH_CUDA_ARCH_LIST=12.0 only (nvdiffrast CUDA error 209; rebuilt by hand on the box with
+# CPATH=.../site-packages/nvidia/cu13/include). After that rebuild, perc2 ran out of GPU memory on 24 GB (episode 0).
 # Outputs: /content/results/meshtrack/<arm>/ep<N>/ (poses.npz, poses_world_vo.npz, log.txt, video_fit.json; depth and
 # detection dumps removed) and /content/refs/perc2mc/ep{0,11}/ -> HF store runs/<run_id>/.
 . /content/v2d-track3/ops/box/lib.sh

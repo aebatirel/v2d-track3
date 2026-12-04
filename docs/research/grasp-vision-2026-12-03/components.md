@@ -58,7 +58,7 @@ All P1 outputs live in the private HF store; MANO-derived arrays never go to git
   data and weights (CC BY-NC 4.0).
 - **Commercial use allowed:** MediaPipe, OWLv2, SAM2, DINOv2, Grounding DINO (Apache-2.0); the Track 3 dataset (its
   Hugging Face card says cc-by-4.0, so attribution is required); video_to_data / FlashCHORD (Apache-2.0); our own code.
-- So our physics and pressure-map code is ours, but today's depth, object tracking and fitted MANO hand rest on
+- Replacements: `commercial-licences.md` (2026-12-04). So our physics and pressure-map code is ours, but today's depth, object tracking and fitted MANO hand rest on
   non-commercial parts. A commercial chain would need licensed versions or swaps: for example a commercially
   licensed stereo network and pose tracker, and an own hand model in place of MANO. Not done; not costed.
 

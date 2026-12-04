@@ -5,6 +5,13 @@ Goal (owner): know where to put pressure on the object, for any embodiment. Plan
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
   then the 12 fresh episodes.
+- **22:38 UTC update:**
+  - Step 4 FALSIFIED: locking the object to the hand raises p90 by 16 %; the hand track is about 5× worse than the
+    object track.
+  - Step 3's 4090 box failed: sm_120-only env build, then out of GPU memory. Destroyed; cost $0.25. A PRO 6000 run
+    (~$3.5–4.5 full) is waiting for the owner's OK.
+  - Step 1 fresh run is on CPU.
+  - Commercial replacements: `docs/research/grasp-vision-2026-12-03/commercial-licences.md`.
 - **Steps 2 + 3 (GPU, next):** `ops/jobs/meshtrack.sh`: re-track 20 public episodes with 3 template meshes (v2, v5mix,
   obb box control), GT-free fit-to-video score, then references for episodes 0 and 11. Pre-registered in
   `step3_prereg.md`. Credit $7.76.

@@ -6088,3 +6088,34 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Cause: the grip transform wanders by a median 38 mm within a hold, as our palm frame sees it.
   - Dev had already shown +30 %.
   - Results: `docs/research/grasp-vision-2026-12-03/results/lock-20261204/`.
+- 22:28–22:38 UTC: **box 64145216 (RTX 4090) failed; destroyed at 22:38, cost $0.25** (credit $7.764 → $7.517).
+  - First, perc2 on episode 0 hit nvdiffrast CUDA error 209 ("no kernel image").
+    - Cause: the env snapshot `pt2.11-cu130-py313-20261020` was compiled with `TORCH_CUDA_ARCH_LIST=12.0`
+      (`pipeline/setup.sh`), i.e. for the RTX PRO 6000 only. The 4090 refs box earlier today never used nvdiffrast.
+    - Rebuilt nvdiffrast on the box for 8.9 + 12.0. The "mini" image lacks the CUDA headers; this worked with
+      `CPATH=/venv/main/lib/python3.13/site-packages/nvidia/cu13/include`.
+  - The next track then ran out of GPU memory: perc2 needs more than 24 GB on episode 0. The G1 run used a 96 GB RTX PRO
+    6000 at about 2–2.5 min per episode.
+  - Logs in the store at `runs/20261204-meshtrack-df35f50/`. No usable tracks.
+  - A PRO 6000 costs $1.26–1.44/h. The full step 3 would be about $3.5–4.5, above the approved $1.3–2.3, so the owner is
+    asked before renting again.
+  - `meshtrack.sh` header notes the requirement.
+- 22:31 UTC: **step 1 fresh-split run started** (CPU, 3 workers, commit 5222ad1 code = amendment a9dda7f; `--scan_fit
+  --dump`). Before that, the amended dev rerun (18 / 24 / 39) gave:
+  - H-hd-b INVALID on dev: no misplaced hold; episode 24's three holds are swaps.
+  - Penetration-aware gap: tracked 3.8–8.4 mm, swapped 5.7–8.7 mm.
+  - **The positive control fails on dev.** Moving our object by 20 or 50 mm gives AUROC 0.58 or 0.67 against the
+    undisplaced holds, so the object-free hand cannot see displacements of that size. Its own placement error is
+    centimetres; compare step 4's 24–38 mm grip wander.
+  - Nothing changed after this, as pre-registered.
+- 22:35 UTC: owner: "Is there replacements that we can use to make this model useable commercially … so what if they
+  are trained on cc by nc data".
+  - A research subagent read licences, model cards and rulings; two points were re-checked by hand: MHR and Isaac ROS
+    pose estimation are Apache-2.0.
+  - Written up in `docs/research/grasp-vision-2026-12-03/commercial-licences.md`. Proposed chain:
+    - TAO FoundationStereo or C-Fast-FoundationStereo (NVIDIA open model licences, commercial use allowed);
+    - Isaac ROS FoundationPose (NVIDIA EULA, commercial, NVIDIA GPU only);
+    - Meta MHR hand model (Apache-2.0) with SAM 3D Body and MediaPipe;
+    - geometry contacts.
+  - On NC training data: unsettled law. Contracts such as MANO and ARCTIC terms are the bigger risk, and MANO is loaded
+    at run time by WiLoR and HACO.
