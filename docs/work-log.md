@@ -5907,7 +5907,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - object masses;
     - labelled crops.
   - CPU now: the articulated stereo-anchored hand fit, built on dev episodes only.
-- 19:5x UTC: **owner: "go ahead with the $1–2 GPU run and the hand fit".**
+- Between 19:30 and 20:08 UTC: **owner: "go ahead with the $1–2 GPU run and the hand fit".**
 - 20:10 UTC: **fresh-split GPU job written and pushed** (commit 4b37922; code tarball `code/4b37922….tar.gz` in the
   store).
   - `ops/jobs/gcp_refs_fresh.sh`: references (variant "mc": perc2m tracks, library_v2 assets, `--wrist_cost 3.0`,
