@@ -5623,3 +5623,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     `SETUP=none DISK=80 ops/vast.sh create 62318004 20261204-gcpP1mano-717e879 'bash ops/jobs/gcp_p1_mano.sh'`.
   - The code tarball `code/717e879….tar.gz` is in the store, as the clone fallback.
   - Vast credit before: $9.71.
+- 15:40 UTC: **C2 scoring pre-registered** (`scripts/score_c2_lp.py`, README §6 note); no WiLoR or HACO output exists
+  yet.
+  - Mocap z is up in Track 3: objects start at table height, about 0.60–0.62 m, and rise when lifted.
+  - Scans: winding is consistent; centroids are at the scan origin; library_v3 centroids are within 5 mm.
+  - `score_c1_mano.py --dump` now writes the fitted placement-B contacts for C2.
+  - Code test on the fake box output passed; it says nothing about HACO. MediaPipe slots are already LP-feasible in
+    most lifted frames: ep18 pan 65/74, sweeper 78/90; ep39 pan 153/193; ep24 boards 93/139, 75/75. So C2 is a high
+    bar.

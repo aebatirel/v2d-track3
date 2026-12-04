@@ -101,7 +101,7 @@ def mano_regions(aux):
     return thumb, thumb_plus
 
 
-def episode(ep, spec, box, aux, gt_root, mesh_root, scans):
+def episode(ep, spec, box, aux, gt_root, mesh_root, scans, dump=None):
     from common import load_ref, hold_list  # approach-3 loaders (our references only)
     thumb, thumb_plus = mano_regions(aux)
     Z = np.load(box / f'ep{ep}.npz')
@@ -170,6 +170,7 @@ def episode(ep, spec, box, aux, gt_root, mesh_root, scans):
         return V + tA, False
 
     out = {'episode': ep, 'G_rest_frames': rest, 'holds': []}
+    D = {'hold': [], 'k': [], 'side': [], 'object': [], 'n': [], 'pts': []}   # fitted B contacts, for C2
     for ph in hold_list(spec['ref']):
         if ph['end'] - ph['start'] < 15 or ph['object'] not in THIN:
             continue
@@ -209,6 +210,9 @@ def episode(ep, spec, box, aux, gt_root, mesh_root, scans):
                         delta *= 0.03 / nd
                 dfit, _ = scans[obj].dist(Vo[m & thumb] + delta) if (m & thumb).any() else (np.array([np.inf]), None)
                 geo_thumb[v] += int((dfit <= 0.010).any())
+                if v == 'B':
+                    D['hold'].append(len(out['holds'])); D['k'].append(k); D['side'].append(side)
+                    D['object'].append(obj); D['n'].append(int(m.sum())); D['pts'].append(Vo[m] + delta)
                 Vg = apply(to_gt, Va)
                 Vg_fit = apply(to_gt @ np.linalg.inv(to_obj), Vo + delta)   # fitted hand, back through cam_a
                 within[v, False].append(scans[obj].dist(Vg[m])[0] <= 0.010)
@@ -243,6 +247,10 @@ def episode(ep, spec, box, aux, gt_root, mesh_root, scans):
             far['any'] += int(mask[i].any())
             far['thumb'] += int((mask[i] & thumb).any())
     out['far_hands'] = far
+    if dump is not None and D['n']:
+        np.savez_compressed(Path(dump) / f'c1_contacts_ep{ep}.npz', hold=np.array(D['hold']), k=np.array(D['k']),
+                            side=np.array(D['side']), object=np.array(D['object']), n=np.array(D['n']),
+                            pts=np.concatenate(D['pts']).astype(np.float32))
     return out
 
 
@@ -253,13 +261,16 @@ def main():
     ap.add_argument('--gt', required=True)
     ap.add_argument('--meshes', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--dump', help='directory for the fitted placement-B contacts in our object frame (C2 input)')
     a = ap.parse_args()
     box = Path(a.box)
+    if a.dump:
+        Path(a.dump).mkdir(parents=True, exist_ok=True)
     aux = np.load(box / 'mano_aux.npz')
     spec = json.load(open(a.inputs))
     scans, eps = {}, []
     for ep, sp in sorted(spec.items(), key=lambda x: int(x[0])):
-        eps.append(episode(int(ep), sp, box, aux, a.gt, a.meshes, scans))
+        eps.append(episode(int(ep), sp, box, aux, a.gt, a.meshes, scans, a.dump))
         print(json.dumps({k: v for k, v in eps[-1].items() if k != 'holds'}), flush=True)
         for h in eps[-1]['holds']:
             print(' ', {k: v for k, v in h.items() if not k.startswith('_')}, flush=True)

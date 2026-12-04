@@ -278,6 +278,14 @@ docstring holds every definition). Clarifications of the table:
 - **C3** compares placement A (WiLoR monocular with the real camera) and B (stereo joints). HACO's labels do not
   depend on the placement, so the thumb share used for C3 is the geometry-confirmed one (a thumb contact vertex within
   10 mm of our tracked surface).
+- **C2** (`scripts/score_c2_lp.py`, fixed the same day, before results):
+  - frames: hold frames in which mocap shows the object lifted ≥ 2 cm off its rest height, so no table support;
+  - required force per unit mass from the mocap motion, with zero torque about the centroid;
+  - friction μ 1.0, 8-edge inscribed pyramid;
+  - HACO contacts merged per 1 cm, pushing along the inward scan normal; MediaPipe contacts are the reference's slots;
+  - without a force cap, feasibility does not depend on mass, so the "mass band" drops out;
+  - falsified if HACO's pooled feasibility rate is not higher than MediaPipe's. Episode 24 is also reported
+    separately.
 
 ### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
 - **T1:**
