@@ -5865,3 +5865,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     0.81). Within 10 mm 0.459; thumb 0.964 (margin +0.13).
   - Exploratory: gate20 thumb 0.827, feasibility 0.868, within 10 mm 0.63; rigid_gate10 0.865 / 0.87 / 0.549.
   - Dev episodes still running.
+- 19:22 UTC: **H-gate dev episodes done** (18, 24, 39; reported only, no verdict).
+  - Reproduces the earlier pre-registered numbers exactly: HACO within 10 mm 0.492, thumb 0.99, LP feasibility 0.772.
+  - gate10 on dev: feasibility 0.771 vs MediaPipe 0.813 (fails (a)); within 10 mm 0.839; thumb 0.661 vs 0.298.
+  - All hand-mesh variants on dev: 0.77 feasibility, the same as HACO. On test: 0.82–0.88 vs MediaPipe 0.75.
+    The physics comparison depends on the objects.
+  - Placement B fell back to WiLoR's monocular placement on many hold frames where our hand had no depth, e.g. 51 of
+    70 frames of the episode 2 lid hold.
+- 19:25 UTC: the literature sub-agent's review saved as `lit-modify.md`, with a provenance note: written by the
+  sub-agent, sources not re-opened by the main session. Shortlist:
+  - H1 oracle diagnostic;
+  - H2 normal gate;
+  - H3 / H5 articulated stereo-anchored fit to the scan;
+  - FAH zero-shot (GPU, non-commercial weights, SAM licence);
+  - physics force × grip / load ratio;
+  - Hands23 grasp-head refit.
+- 19:27 UTC: post-hoc diagnostic `scripts/diag_gate_posthoc.py` (Q1: pose or vertex choice? Q2: why is the thumb
+  lost?) started on both splits.
+- 19:30 UTC: **H7 pre-registered** in `scripts/score_h7_egotac_load.py`, before running: within each lift run of ≥ 20
+  frames on the 20 public episodes, Spearman ρ of EgoTac total force vs the load |a − g|. Falsified if the median ρ
+  ≤ 0.3.
