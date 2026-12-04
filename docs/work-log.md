@@ -5637,3 +5637,9 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Uses lifted frames where the LP is feasible, ≥ 10 per hold.
   - Falsified if the median ρ ≤ 0.3.
   - Code test on the fake data passed.
+- 15:58 UTC: instance 64093373 (RTX 3090, California) **stuck pulling the Docker image for 30 min**
+  ("Pulling from vastai/pytorch"); nothing ran.
+  - Destroyed (verified: 0 instances).
+  - Cost: credit $9.710 → $9.667 = **$0.04**.
+- 16:00 UTC: **relaunched** on instance 64097161 (offer 38381388): RTX 4090, the Netherlands, $0.456/h.
+  - Run `20261204-gcpP1mano2-717e879`, same commit 717e879 (`V2D_COMMIT` pinned; the code tarball is in the store).
