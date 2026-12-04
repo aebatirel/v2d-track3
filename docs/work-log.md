@@ -5769,3 +5769,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Scoring fixed before results: `scripts/score_t3_hands23.py` (README §6 note).
     - Tested on fake output. Fixed a bug the test found: references name the hand 'left' / 'right', not 'l' / 'r'.
   - Expected 1–1.5 h on one 4090-class box, about $0.5–0.8 [E].
+- 17:47 UTC: **Hands23 box launched.**
+  - Instance 64111977, offer 58067853: RTX 4090, the Netherlands, $0.470/h; 32 cores, 126 GB RAM, CUDA 13.2.
+  - Run `20261204-gcpP1h23-24ffba0`, commit 24ffba0:
+    `SETUP=none DISK=80 ops/vast.sh create 58067853 20261204-gcpP1h23-24ffba0 'bash ops/jobs/gcp_p1_hands23.sh'`.
+  - Code tarball `code/24ffba0….tar.gz` is in the store. Vast credit before: $8.912.
