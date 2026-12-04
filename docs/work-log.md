@@ -6078,3 +6078,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     AUROC ≥ 0.90;
   - a synthetic displaced-object control (20 and 50 mm), descriptive.
   - Dev rerun with the amended code started at 22:19 (3 workers).
+- 22:23 UTC: **step 4 (hand–object locking, CPU, $0): H-lock FALSIFIED** (pre-registered `step4_prereg.md`,
+  commit 628521d).
+  - Fresh split: 25 holds, 2645 held frames on tracked objects.
+    - Fusing our object track with the MediaPipe-hand-locked pose: p90 8.63 → 10.04 mm (+16 %; needed −20 %), median
+      4.41 → 5.38 mm.
+    - Hand-only lock: 24 mm median.
+    - Smoothing alone: −2 %.
+  - Cause: the grip transform wanders by a median 38 mm within a hold, as our palm frame sees it.
+  - Dev had already shown +30 %.
+  - Results: `docs/research/grasp-vision-2026-12-03/results/lock-20261204/`.

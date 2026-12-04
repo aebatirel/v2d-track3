@@ -1,4 +1,4 @@
-# Pre-registration: hand–object locking during holds (step 4; 2026-12-04 about 22:30 UTC, before any fresh-split run)
+# Pre-registration: hand–object locking during holds (step 4; 2026-12-04 about 22:23 UTC, before any fresh-split run)
 
 **Hypothesis, as written in `tracking-physics-ideas.md` D before any data:**
 > **[H-lock]** In a stable hold the object pose equals the hand pose times a constant grip transform. Fusing the two
