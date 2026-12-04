@@ -5964,7 +5964,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - It then stops the job's slow `hf download` calls, so the job's loop moves on. Each skipped call logs
     "pull-run FAILED" / "no cached depth" in `job.log`, with the files already in place.
   - The job itself is unchanged.
-- 20:44 UTC: **dev v2 / v3 done; v2 frozen by the rule** (`w2d` 4, `tcap_mm` 30).
+- 20:43 UTC: **dev v2 / v3 done; v2 frozen by the rule** (`w2d` 4, `tcap_mm` 30).
   - v2: feasibility 0.935, plausible 0.946, thumb 0.971, image 15.5 px.
   - v3: 0.939 / 0.933 / 0.946 / 15.4 px.
   - Both stay within 0.02 of v1; v2 has the higher plausible share.
