@@ -64,10 +64,36 @@ All P1 outputs live in the private HF store; MANO-derived arrays never go to git
 5. **Grasp type has no labels in our data**, so no grasp classifier can be scored here yet.
 6. **Object tracking fails on some episodes** (episode 24), and every contact method inherits that.
 
-## 4. Step 1: gating HACO by our tracked surface
+## 4. Step 1: gating HACO by our tracked surface (done, CPU, $0)
 
-(filled in from `scripts/score_gate.py` once it has run; see `results/gate-20261204/README.md`)
+Details: `results/gate-20261204-8865505/README.md`. On 5 fresh public episodes (10 holds):
+- **Gating works for placement.** 84 % of contacts are within 10 mm of the true surface, against 46 % ungated.
+- **It beats MediaPipe on the physics.** LP feasibility is 0.86 vs 0.75.
+- **It does not beat MediaPipe on the thumb,** so H-gate is falsified as pre-registered.
+- **HACO's labels add nothing measurable.** Plain proximity of the same placed MANO hand does as well.
+- **The remaining error is the hand's pose and placement.**
+  - An oracle choosing the best vertices on the same hand reaches only 0.57–0.67.
+  - The worst holds are those where our stereo hand had no depth and placement fell back to monocular.
+- **EgoTac's force does not follow the load** (H7 falsified, median ρ 0.08).
 
 ## 5. How each part could be modified
 
-(filled in after the focused literature review; see `lit-modify.md`)
+Ranked by expected value for our purpose and by cost. Sources: `lit-modify.md` (literature, written by a
+sub-agent), the earlier reviews, and our measurements. Each modification is a hypothesis [H] with the experiment that
+would falsify it.
+
+| rank | component | modification | why (evidence) | falsified if | cost [E] |
+|---|---|---|---|---|---|
+| 1 | 5 + 7 + 13: hand placement | **One articulated hand fit per frame, anchored to both views.** MANO pose + shape + global pose, starting from WiLoR, fitted to: our stereo 3-D joints and the 2-D keypoints of cam_a; signed distance to the tracked scan (no penetration beyond 2 mm, contact pull within ±2 mm); smoothness over time. A CPU optimiser; ContactOpt / MEgoVista / CHOIR recipes [L, lit-modify §1, §3] | the oracle ceiling shows that the pose limits [M]; MEgoVista reports PA-MPJPE 4.3 mm with a stereo wrist-depth term [L]; ContactOpt articulates where we only translate [L] | on a fresh pre-registered split: within-10 mm placement of proximity contacts rises < 0.10 over translation-only, or LP feasibility does not rise | build ~1 day; CPU |
+| 2 | 5: stereo hand depth | **Fill the frames where our stereo hand has no depth** (the monocular fallback) by triangulating MediaPipe or WiLoR 2-D keypoints across the stereo pair, instead of depth lookup only | the three worst holds are the fallback holds [M] | the fallback share drops but those holds' placement does not rise by ≥ 0.10 | CPU (MediaPipe runs on CPU); needs the stereo videos downloaded [E] |
+| 3 | 6: contact definition | **Replace "MediaPipe contacts" by proximity on the fitted MANO surface** (prox at 10–15 mm), with the gate distance chosen on dev, not test | prox10 ≥ MediaPipe on physics on the test split, ties on thumb when pooled over frames [M, post-hoc] | on a fresh split, LP feasibility not above MediaPipe's | CPU, once rank 1 exists |
+| 4 | 8 → FAH: contact head | **Try FAH zero-shot** in place of HACO (dense hand surface points, contact flags; HOT3D F1 0.80 vs HACO 0.58 in its own paper) | HACO's labels added nothing over geometry [M]; FAH trained on HOT3D, which is egocentric [L] | on the fresh split, FAH-gated contacts do not beat prox contacts on (a) or the thumb | ~1 GPU-h, $0.5–1; licence: non-commercial weights + SAM 3D Body (owner) |
+| 5 | 12: force | **Physics force with a human margin:** F_grip ≈ k · LP minimum, k in the Flanagan & Wing band 2.3–3.1, with object masses | EgoTac failed three times (P3, speed, H7) [M]; humans scale grip with load at 2–3 [L] | no measured force exists for our objects, so it can only be checked against published grip ranges; owner masses needed | CPU; masses from the owner |
+| 6 | 9: grasp type | **Refit Hands23's grasp head** on frozen features with 300–500 labelled crops from our videos + Track 2 weak labels (power / hook / wrap) | Hands23 detects hands and contact well (κ 0.48 on Track 2, recall 0.96 on Track 3) [M]; its 7-class accuracy in the wild is 56 % [L] | power-class accuracy on held-out episodes of our crops rises < 10 points over zero-shot | < 1 GPU-h; a few hours of labelling (owner / labeller) |
+| 7 | 3: object tracking | Fix the episodes where tracking fails (episode 24: 15–18 cm off) | every contact method inherits it [M] | — | separate workstream (perception) |
+| 8 | 8: HACO fine-tune | Fine-tune HACO on Track 2 SOMA-X labels (needs a SOMA→MANO vertex map; none is published) | domain gap and imposed contact make it risky [L, M] | held-out Track 2 vertex F1 rises < 0.05 or Track 3 placement falls | 3–10 GPU-h, $2–5 |
+
+**What a fair test needs.** Episodes 2, 12, 21, 27 and 31 have been looked at, and 18, 24 and 39 too. To test ranks 1–4
+honestly, our perception (objects, stereo hands, references) must run on the 12 public episodes without references
+(0, 11, 13, 22, 23, 26, 40–45). That is a GPU job. Estimate: 10–20 min per episode on one RTX 4090, so about 2–4 h,
+**$1–2** [E]. It needs the owner's go-ahead.

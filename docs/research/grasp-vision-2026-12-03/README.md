@@ -356,6 +356,20 @@ docstring holds every definition). Clarifications of the table:
   - It does not change the consequence above: Hands23 gives frame-level contact, and C1 failed on where the contact
     vertices lie.
 
+- **Step 1 of the redesign (H-gate; 2026-12-04, CPU, $0).** Details: `results/gate-20261204-8865505/README.md`.
+  Test split: public episodes 2, 12, 21, 27, 31; 10 holds.
+  - **Falsified on (c), the thumb.**
+    - gate10: placement 0.84 within 10 mm; LP feasibility 0.86 vs MediaPipe 0.75.
+    - Thumb hold median 0.51 vs MediaPipe 0.83.
+  - **The control (prox10) is at least as good:** HACO's labels add nothing measurable over the placed hand's geometry.
+  - **Post-hoc:**
+    - an oracle vertex choice on the same hand reaches only 0.57–0.67, so the hand pose and placement limit;
+    - the worst holds are the monocular-fallback ones.
+  - **H7 falsified:** EgoTac force vs load, median ρ 0.08 over 28 lifts.
+  - Next modifications, ranked, with costs: `components.md` §5.
+    - A fair test needs our perception on the 12 public episodes without references: GPU, about $1–2 [E], owner
+      go-ahead.
+
 ## 7. Plan and cost [E]
 
 Price anchor: RTX PRO 6000 96 GB on Vast, about $1.04–1.18/h on demand (`docs/gpu-rental/report.md`). Every box

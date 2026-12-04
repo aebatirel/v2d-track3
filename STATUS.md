@@ -65,8 +65,21 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
       holding hand is in contact in every frame, mostly Pre-Pris.
     - It does not change the MANO-stage conclusion: C1 failed on vertex placement, which Hands23 does not give.
     - P1 total: about $1.98, against the $6–9 estimate. **The P2 redesign is the owner's decision.**
-  - **Step 1 of the redesign (owner go-ahead 2026-12-04 evening, CPU, $0): H-gate pre-registered** in
-    `scripts/score_gate.py` (README §6) on the unused public episodes 2, 12, 21, 27, 31. Running next.
+  - **Step 1 of the redesign done (2026-12-04 ~19:27 UTC, CPU, $0).** Results:
+    `results/gate-20261204-8865505/README.md`. Breakdown and ranked modifications: `components.md`.
+    - **H-gate falsified on the thumb** (test episodes 2, 12, 21, 27, 31).
+      - Gated contacts: 0.84 on the surface; physics 0.86 vs MediaPipe 0.75.
+      - Thumb hold median 0.51 vs 0.83.
+      - Plain proximity of the placed MANO hand does as well: **HACO's labels add nothing measurable**.
+    - Post-hoc: the hand pose / placement limits (oracle 0.57–0.67), worst where our stereo hand had no depth.
+    - **H7 falsified:** EgoTac force does not follow load (ρ 0.08). Force must come from physics + masses.
+    - **Next (owner):**
+      - (1) GPU go-ahead, about $1–2 [E], for our perception on the 12 public episodes without references, to get a
+        fresh test split;
+      - (2) the CPU articulated stereo-anchored hand fit, built on dev episodes only;
+      - (3) FAH zero-shot: licence decision;
+      - (4) object masses for the force estimate;
+      - (5) labelled crops for grasp type.
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).

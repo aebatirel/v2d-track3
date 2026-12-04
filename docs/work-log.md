@@ -5885,3 +5885,25 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 19:23 UTC: **H7 pre-registered** in `scripts/score_h7_egotac_load.py`, before running: within each lift run of ≥ 20
   frames on the 20 public episodes, Spearman ρ of EgoTac total force vs the load |a − g|. Falsified if the median ρ
   ≤ 0.3.
+- 19:24 UTC: **H7 falsified** (`score_h7_egotac_load.py` at 0b0d0f0).
+  - 28 lift runs on the 20 public episodes: median ρ 0.076 (IQR −0.09 to 0.19); 14 % of runs above 0.3; best lag ±3,
+    exploratory: 0.18.
+  - Caveat: the load varies only about ±15 % around g in these lifts.
+  - EgoTac is not used for force (rule fixed in advance).
+- 19:24 UTC: post-hoc diagnostic done (`diag_gate_posthoc.py`, written after the verdict).
+  - Oracle (HACO's count of vertices nearest the mocap surface on the same hand): 0.665 test / 0.568 dev, against
+    HACO 0.459 / 0.492. So the pose / placement limits, and HACO's choice costs another 0.08–0.21.
+  - The placed hand's thumb is within 10 mm of the true surface in 71 % (test) / 63 % (dev) of hold frames.
+  - Pooled over frames (statistic chosen after the result): gate10 thumb 0.635 vs MediaPipe 0.637 on test.
+  - The three worst holds are those with the most monocular fallback: 51/70, 35/68, 33/52 frames.
+- 19:27 UTC: results written:
+  - `results/gate-20261204-8865505/` (README, summary JSONs, logs);
+  - the full per-frame score in the HF store at `runs/cpu-20261204-gate-8865505/gate_score.json`;
+  - `components.md` §4–§5: step 1 and the ranked modifications with costs;
+  - README §6.1 and STATUS.
+  - Next steps need the owner:
+    - GPU about $1–2 [E] for perception on the 12 public episodes without references (fresh split);
+    - FAH licence;
+    - object masses;
+    - labelled crops.
+  - CPU now: the articulated stereo-anchored hand fit, built on dev episodes only.

@@ -1,0 +1,632 @@
+{
+ "definitions": "H7 (lit-modify.md \u00a75): does EgoTac's predicted force follow the load the hands must carry? CPU only.\n\nPRE-REGISTERED: written and committed on 2026-12-04 before this script ran. Earlier results on the same EgoTac outputs:\nforce vs object speed rho 0.05 (score_t3_egotac.py), and force vs the LP minimum on HACO contacts, median rho -0.25\nover 6 holds (P3). H7 asks the simplest form: within a lift, total grip force should rise and fall with the load\n|m (a - g)| (Flanagan & Wing 1997: grip tracks load, cross-correlation 0.76-0.90 in humans).\n\nData: the 20 Track 3 PUBLIC episodes; EgoTac outputs of run 20261203-gcpP1-7819f8a (`egotac/t3/ep{N}.npz`, force\n(T, 1556) for the colour frames). Mocap object poses are read only here, after inference.\n- Lift: per object, frames where its mocap origin is >= 2 cm above its rest height (median z of the episode's first\n  10 frames; mocap z is up), as score_c2_lp.py. A lift run = a maximal run of consecutive lifted frames; runs of\n  >= 20 frames count (about 1 s).\n- Load per unit mass: |a - g|, a from the mocap positions (Savitzky-Golay window 9, order 2, 20.25 fps), g = (0, 0,\n  -9.81). The mass is constant within a run, so ranks do not depend on it.\n- EgoTac: total force = sum over all 1556 vertices (both hands), colour frame k + 1 for parquet frame k (A_OFFSET).\n- Per run: Spearman rho(total force, |a - g|). Also reported: rho with lag, EgoTac shifted by -3..+3 frames (best\n  lag; exploratory).\nH7 is falsified if the median rho over runs <= 0.3. Then EgoTac is not used for force magnitude or timing.\n",
+ "runs": [
+  {
+   "ep": 0,
+   "object": "white_pot",
+   "frames": [
+    114,
+    199
+   ],
+   "rho": 0.097,
+   "rho_by_lag": {
+    "-3": 0.35,
+    "-2": 0.313,
+    "-1": 0.223,
+    "0": 0.097,
+    "1": -0.034,
+    "2": -0.164,
+    "3": -0.264
+   },
+   "load_range_m_s2": [
+    7.07,
+    11.53
+   ]
+  },
+  {
+   "ep": 2,
+   "object": "white_pot",
+   "frames": [
+    118,
+    200
+   ],
+   "rho": 0.0,
+   "rho_by_lag": {
+    "-3": -0.021,
+    "-2": -0.009,
+    "-1": -0.004,
+    "0": 0.0,
+    "1": 0.052,
+    "2": 0.107,
+    "3": 0.188
+   },
+   "load_range_m_s2": [
+    8.52,
+    11.05
+   ]
+  },
+  {
+   "ep": 11,
+   "object": "beige_cup",
+   "frames": [
+    26,
+    133
+   ],
+   "rho": -0.131,
+   "rho_by_lag": {
+    "-3": -0.255,
+    "-2": -0.223,
+    "-1": -0.179,
+    "0": -0.131,
+    "1": -0.087,
+    "2": -0.043,
+    "3": -0.003
+   },
+   "load_range_m_s2": [
+    8.37,
+    11.51
+   ]
+  },
+  {
+   "ep": 12,
+   "object": "blue_cup",
+   "frames": [
+    36,
+    125
+   ],
+   "rho": 0.315,
+   "rho_by_lag": {
+    "-3": 0.411,
+    "-2": 0.386,
+    "-1": 0.355,
+    "0": 0.315,
+    "1": 0.265,
+    "2": 0.184,
+    "3": 0.077
+   },
+   "load_range_m_s2": [
+    8.84,
+    10.95
+   ]
+  },
+  {
+   "ep": 13,
+   "object": "blue_cup",
+   "frames": [
+    26,
+    118
+   ],
+   "rho": -0.0,
+   "rho_by_lag": {
+    "-3": 0.026,
+    "-2": 0.036,
+    "-1": 0.026,
+    "0": -0.0,
+    "1": -0.029,
+    "2": -0.057,
+    "3": -0.074
+   },
+   "load_range_m_s2": [
+    8.24,
+    11.03
+   ]
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "frames": [
+    115,
+    185
+   ],
+   "rho": 0.031,
+   "rho_by_lag": {
+    "-3": 0.087,
+    "-2": 0.089,
+    "-1": 0.07,
+    "0": 0.031,
+    "1": -0.013,
+    "2": -0.06,
+    "3": -0.099
+   },
+   "load_range_m_s2": [
+    8.09,
+    10.2
+   ]
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "frames": [
+    20,
+    44
+   ],
+   "rho": 0.272,
+   "rho_by_lag": {
+    "-3": 0.361,
+    "-2": 0.269,
+    "-1": 0.212,
+    "0": 0.272,
+    "1": 0.377,
+    "2": 0.493,
+    "3": 0.505
+   },
+   "load_range_m_s2": [
+    9.4,
+    9.87
+   ]
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "frames": [
+    116,
+    166
+   ],
+   "rho": 0.146,
+   "rho_by_lag": {
+    "-3": 0.387,
+    "-2": 0.345,
+    "-1": 0.265,
+    "0": 0.146,
+    "1": 0.047,
+    "2": -0.087,
+    "3": -0.265
+   },
+   "load_range_m_s2": [
+    7.86,
+    11.87
+   ]
+  },
+  {
+   "ep": 21,
+   "object": "blue_cup",
+   "frames": [
+    39,
+    137
+   ],
+   "rho": -0.291,
+   "rho_by_lag": {
+    "-3": -0.293,
+    "-2": -0.308,
+    "-1": -0.311,
+    "0": -0.291,
+    "1": -0.257,
+    "2": -0.221,
+    "3": -0.2
+   },
+   "load_range_m_s2": [
+    9.23,
+    10.17
+   ]
+  },
+  {
+   "ep": 21,
+   "object": "water_pitcher",
+   "frames": [
+    42,
+    105
+   ],
+   "rho": 0.442,
+   "rho_by_lag": {
+    "-3": 0.476,
+    "-2": 0.467,
+    "-1": 0.457,
+    "0": 0.442,
+    "1": 0.443,
+    "2": 0.436,
+    "3": 0.409
+   },
+   "load_range_m_s2": [
+    8.55,
+    11.49
+   ]
+  },
+  {
+   "ep": 22,
+   "object": "blue_cup",
+   "frames": [
+    46,
+    114
+   ],
+   "rho": -0.1,
+   "rho_by_lag": {
+    "-3": 0.083,
+    "-2": 0.013,
+    "-1": -0.038,
+    "0": -0.1,
+    "1": -0.13,
+    "2": -0.174,
+    "3": -0.188
+   },
+   "load_range_m_s2": [
+    8.65,
+    10.14
+   ]
+  },
+  {
+   "ep": 22,
+   "object": "water_pitcher",
+   "frames": [
+    43,
+    100
+   ],
+   "rho": 0.534,
+   "rho_by_lag": {
+    "-3": 0.481,
+    "-2": 0.505,
+    "-1": 0.52,
+    "0": 0.534,
+    "1": 0.54,
+    "2": 0.515,
+    "3": 0.469
+   },
+   "load_range_m_s2": [
+    8.74,
+    10.95
+   ]
+  },
+  {
+   "ep": 23,
+   "object": "wooden_piece_1",
+   "frames": [
+    35,
+    321
+   ],
+   "rho": 0.158,
+   "rho_by_lag": {
+    "-3": 0.07,
+    "-2": 0.1,
+    "-1": 0.134,
+    "0": 0.158,
+    "1": 0.167,
+    "2": 0.171,
+    "3": 0.14
+   },
+   "load_range_m_s2": [
+    8.35,
+    11.16
+   ]
+  },
+  {
+   "ep": 23,
+   "object": "wooden_piece_2",
+   "frames": [
+    140,
+    321
+   ],
+   "rho": -0.009,
+   "rho_by_lag": {
+    "-3": -0.031,
+    "-2": -0.026,
+    "-1": -0.019,
+    "0": -0.009,
+    "1": -0.005,
+    "2": 0.004,
+    "3": 0.03
+   },
+   "load_range_m_s2": [
+    7.83,
+    11.54
+   ]
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "frames": [
+    20,
+    271
+   ],
+   "rho": 0.121,
+   "rho_by_lag": {
+    "-3": 0.184,
+    "-2": 0.179,
+    "-1": 0.154,
+    "0": 0.121,
+    "1": 0.096,
+    "2": 0.092,
+    "3": 0.087
+   },
+   "load_range_m_s2": [
+    8.41,
+    11.29
+   ]
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "frames": [
+    127,
+    271
+   ],
+   "rho": -0.085,
+   "rho_by_lag": {
+    "-3": -0.026,
+    "-2": -0.026,
+    "-1": -0.041,
+    "0": -0.085,
+    "1": -0.131,
+    "2": -0.18,
+    "3": -0.217
+   },
+   "load_range_m_s2": [
+    7.9,
+    11.86
+   ]
+  },
+  {
+   "ep": 26,
+   "object": "white_pot",
+   "frames": [
+    53,
+    81
+   ],
+   "rho": 0.08,
+   "rho_by_lag": {
+    "-3": 0.415,
+    "-2": 0.333,
+    "-1": 0.221,
+    "0": 0.08,
+    "1": -0.022,
+    "2": -0.146,
+    "3": -0.275
+   },
+   "load_range_m_s2": [
+    8.27,
+    11.27
+   ]
+  },
+  {
+   "ep": 27,
+   "object": "white_pot",
+   "frames": [
+    49,
+    242
+   ],
+   "rho": -0.164,
+   "rho_by_lag": {
+    "-3": -0.18,
+    "-2": -0.179,
+    "-1": -0.172,
+    "0": -0.164,
+    "1": -0.156,
+    "2": -0.159,
+    "3": -0.166
+   },
+   "load_range_m_s2": [
+    8.7,
+    10.97
+   ]
+  },
+  {
+   "ep": 31,
+   "object": "mini_sweeper",
+   "frames": [
+    49,
+    77
+   ],
+   "rho": 0.547,
+   "rho_by_lag": {
+    "-3": 0.456,
+    "-2": 0.452,
+    "-1": 0.491,
+    "0": 0.547,
+    "1": 0.552,
+    "2": 0.55,
+    "3": 0.441
+   },
+   "load_range_m_s2": [
+    8.76,
+    10.42
+   ]
+  },
+  {
+   "ep": 31,
+   "object": "mini_sweeper",
+   "frames": [
+    184,
+    222
+   ],
+   "rho": -0.442,
+   "rho_by_lag": {
+    "-3": -0.253,
+    "-2": -0.352,
+    "-1": -0.419,
+    "0": -0.442,
+    "1": -0.474,
+    "2": -0.51,
+    "3": -0.544
+   },
+   "load_range_m_s2": [
+    8.89,
+    10.55
+   ]
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "frames": [
+    52,
+    151
+   ],
+   "rho": 0.122,
+   "rho_by_lag": {
+    "-3": 0.182,
+    "-2": 0.185,
+    "-1": 0.158,
+    "0": 0.122,
+    "1": 0.072,
+    "2": 0.03,
+    "3": 0.004
+   },
+   "load_range_m_s2": [
+    8.55,
+    11.45
+   ]
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "frames": [
+    171,
+    265
+   ],
+   "rho": -0.086,
+   "rho_by_lag": {
+    "-3": -0.017,
+    "-2": -0.058,
+    "-1": -0.081,
+    "0": -0.086,
+    "1": -0.07,
+    "2": -0.043,
+    "3": -0.009
+   },
+   "load_range_m_s2": [
+    8.26,
+    10.97
+   ]
+  },
+  {
+   "ep": 40,
+   "object": "mini_dust_pan",
+   "frames": [
+    42,
+    199
+   ],
+   "rho": 0.17,
+   "rho_by_lag": {
+    "-3": 0.065,
+    "-2": 0.106,
+    "-1": 0.147,
+    "0": 0.17,
+    "1": 0.173,
+    "2": 0.151,
+    "3": 0.108
+   },
+   "load_range_m_s2": [
+    8.83,
+    10.79
+   ]
+  },
+  {
+   "ep": 41,
+   "object": "white_pot",
+   "frames": [
+    33,
+    227
+   ],
+   "rho": 0.278,
+   "rho_by_lag": {
+    "-3": 0.201,
+    "-2": 0.233,
+    "-1": 0.263,
+    "0": 0.278,
+    "1": 0.272,
+    "2": 0.244,
+    "3": 0.198
+   },
+   "load_range_m_s2": [
+    9.04,
+    10.55
+   ]
+  },
+  {
+   "ep": 42,
+   "object": "white_pot",
+   "frames": [
+    65,
+    195
+   ],
+   "rho": -0.116,
+   "rho_by_lag": {
+    "-3": 0.261,
+    "-2": 0.135,
+    "-1": 0.012,
+    "0": -0.116,
+    "1": -0.257,
+    "2": -0.392,
+    "3": -0.504
+   },
+   "load_range_m_s2": [
+    7.82,
+    11.55
+   ]
+  },
+  {
+   "ep": 43,
+   "object": "white_pot",
+   "frames": [
+    31,
+    243
+   ],
+   "rho": 0.072,
+   "rho_by_lag": {
+    "-3": 0.012,
+    "-2": 0.035,
+    "-1": 0.061,
+    "0": 0.072,
+    "1": 0.076,
+    "2": 0.063,
+    "3": 0.046
+   },
+   "load_range_m_s2": [
+    8.79,
+    10.9
+   ]
+  },
+  {
+   "ep": 44,
+   "object": "white_pot",
+   "frames": [
+    78,
+    171
+   ],
+   "rho": 0.23,
+   "rho_by_lag": {
+    "-3": 0.479,
+    "-2": 0.403,
+    "-1": 0.311,
+    "0": 0.23,
+    "1": 0.18,
+    "2": 0.138,
+    "3": 0.125
+   },
+   "load_range_m_s2": [
+    8.86,
+    10.64
+   ]
+  },
+  {
+   "ep": 45,
+   "object": "white_pot",
+   "frames": [
+    52,
+    231
+   ],
+   "rho": -0.189,
+   "rho_by_lag": {
+    "-3": -0.262,
+    "-2": -0.243,
+    "-1": -0.22,
+    "0": -0.189,
+    "1": -0.156,
+    "2": -0.124,
+    "3": -0.098
+   },
+   "load_range_m_s2": [
+    8.38,
+    11.27
+   ]
+  }
+ ],
+ "summary": {
+  "runs": 28,
+  "median_rho": 0.076,
+  "rho_p25_p75": [
+   -0.089,
+   0.185
+  ],
+  "share_rho_above_0.3": 0.143,
+  "median_best_lag_rho_exploratory": 0.178,
+  "H7": "falsified"
+ }
+}

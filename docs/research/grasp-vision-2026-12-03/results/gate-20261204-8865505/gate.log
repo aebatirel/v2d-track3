@@ -1,0 +1,208 @@
+test 2 holds 4 lifted frames 109
+test 12 holds 2 lifted frames 89
+test 21 holds 2 lifted frames 161
+test 27 holds 1 lifted frames 172
+test 31 holds 1 lifted frames 77
+test {
+ "summary": {
+  "holds": 10,
+  "holds_registered": 10,
+  "lifted_frames": 608,
+  "lifted_frames_registered": 608,
+  "mp": {
+   "feasibility": 0.75,
+   "feasibility_registered": 0.75,
+   "median_thumb_share": 0.833,
+   "contacts_per_frame_p50": 8.0
+  },
+  "haco": {
+   "feasibility": 0.882,
+   "feasibility_registered": 0.882,
+   "within10_registered": 0.459,
+   "median_thumb_share": 0.964,
+   "contacts_per_frame_p50": 73.0
+  },
+  "gate5": {
+   "feasibility": 0.824,
+   "feasibility_registered": 0.824,
+   "within10_registered": 0.935,
+   "median_thumb_share": 0.438,
+   "contacts_per_frame_p50": 27.0
+  },
+  "gate10": {
+   "feasibility": 0.862,
+   "feasibility_registered": 0.862,
+   "within10_registered": 0.84,
+   "median_thumb_share": 0.505,
+   "contacts_per_frame_p50": 43.0
+  },
+  "gate15": {
+   "feasibility": 0.868,
+   "feasibility_registered": 0.868,
+   "within10_registered": 0.719,
+   "median_thumb_share": 0.71,
+   "contacts_per_frame_p50": 53.0
+  },
+  "gate20": {
+   "feasibility": 0.868,
+   "feasibility_registered": 0.868,
+   "within10_registered": 0.63,
+   "median_thumb_share": 0.827,
+   "contacts_per_frame_p50": 60.0
+  },
+  "prox5": {
+   "feasibility": 0.854,
+   "feasibility_registered": 0.854,
+   "within10_registered": 0.918,
+   "median_thumb_share": 0.546,
+   "contacts_per_frame_p50": 46.0
+  },
+  "prox10": {
+   "feasibility": 0.88,
+   "feasibility_registered": 0.88,
+   "within10_registered": 0.814,
+   "median_thumb_share": 0.553,
+   "contacts_per_frame_p50": 78.0
+  },
+  "prox15": {
+   "feasibility": 0.882,
+   "feasibility_registered": 0.882,
+   "within10_registered": 0.674,
+   "median_thumb_share": 0.72,
+   "contacts_per_frame_p50": 116.0
+  },
+  "prox20": {
+   "feasibility": 0.882,
+   "feasibility_registered": 0.882,
+   "within10_registered": 0.556,
+   "median_thumb_share": 0.857,
+   "contacts_per_frame_p50": 153.0
+  },
+  "p03gate10": {
+   "feasibility": 0.877,
+   "feasibility_registered": 0.877,
+   "within10_registered": 0.834,
+   "median_thumb_share": 0.553,
+   "contacts_per_frame_p50": 50.0
+  },
+  "p07gate10": {
+   "feasibility": 0.859,
+   "feasibility_registered": 0.859,
+   "within10_registered": 0.845,
+   "median_thumb_share": 0.553,
+   "contacts_per_frame_p50": 36.0
+  },
+  "rigid_gate10": {
+   "feasibility": 0.865,
+   "feasibility_registered": 0.865,
+   "within10_registered": 0.87,
+   "median_thumb_share": 0.549,
+   "contacts_per_frame_p50": 49.0
+  }
+ },
+ "verdict_gate10": "falsified: (c) thumb margin < 0.20",
+ "control_prox10_at_least_as_good": true
+}
+dev 18 holds 3 lifted frames 164
+dev 24 holds 3 lifted frames 214
+dev 39 holds 2 lifted frames 193
+dev {
+ "summary": {
+  "holds": 8,
+  "holds_registered": 5,
+  "lifted_frames": 571,
+  "lifted_frames_registered": 357,
+  "mp": {
+   "feasibility": 0.813,
+   "feasibility_registered": 0.829,
+   "median_thumb_share": 0.298,
+   "contacts_per_frame_p50": 6.0
+  },
+  "haco": {
+   "feasibility": 0.772,
+   "feasibility_registered": 0.664,
+   "within10_registered": 0.492,
+   "median_thumb_share": 0.99,
+   "contacts_per_frame_p50": 82.0
+  },
+  "gate5": {
+   "feasibility": 0.771,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.946,
+   "median_thumb_share": 0.546,
+   "contacts_per_frame_p50": 33.0
+  },
+  "gate10": {
+   "feasibility": 0.771,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.839,
+   "median_thumb_share": 0.661,
+   "contacts_per_frame_p50": 52.0
+  },
+  "gate15": {
+   "feasibility": 0.771,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.704,
+   "median_thumb_share": 0.733,
+   "contacts_per_frame_p50": 63.0
+  },
+  "gate20": {
+   "feasibility": 0.771,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.639,
+   "median_thumb_share": 0.824,
+   "contacts_per_frame_p50": 72.0
+  },
+  "prox5": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.942,
+   "median_thumb_share": 0.548,
+   "contacts_per_frame_p50": 37.0
+  },
+  "prox10": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.82,
+   "median_thumb_share": 0.664,
+   "contacts_per_frame_p50": 63.0
+  },
+  "prox15": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.647,
+   "median_thumb_share": 0.733,
+   "contacts_per_frame_p50": 83.0
+  },
+  "prox20": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.53,
+   "median_thumb_share": 0.824,
+   "contacts_per_frame_p50": 103.0
+  },
+  "p03gate10": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.83,
+   "median_thumb_share": 0.664,
+   "contacts_per_frame_p50": 57.0
+  },
+  "p07gate10": {
+   "feasibility": 0.772,
+   "feasibility_registered": 0.661,
+   "within10_registered": 0.85,
+   "median_thumb_share": 0.661,
+   "contacts_per_frame_p50": 47.0
+  },
+  "rigid_gate10": {
+   "feasibility": 0.774,
+   "feasibility_registered": 0.667,
+   "within10_registered": 0.849,
+   "median_thumb_share": 0.73,
+   "contacts_per_frame_p50": 58.0
+  }
+ },
+ "dev_reading_gate10": "falsified: (a) physics: feasibility not above MediaPipe",
+ "control_prox10_at_least_as_good": true
+}
