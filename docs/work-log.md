@@ -5994,3 +5994,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 21:07–21:10 UTC: references built for episodes 11 (3 min) and 0 (6 min), both QA-clean (`qa_ref` reasons []).
 - 21:11 UTC: fresh-split scoring started per episode as references reach the store (`scripts/fresh_run.sh`,
   frozen setting, commit 8585f29); `merge_fresh.py` pools with `summarise()` / `verdict()` at the end.
+- 21:03–21:23 UTC: **all 12 fresh references built** (`gcp_refs_fresh done: 12 references of 12`, job 71 min).
+  - mkref 1–6 min per episode, two at a time.
+  - `qa_ref` reasons empty for 11. Episode 42: "right wrist step 11.3 cm > 10" (kept, as the pre-registration keeps
+    every episode whose reference built; named in the results). Episode 40's left wrist p95 is 41.7 mm.
+  - Fresh scoring so far: 0, 11, 13, 22, 23, 26.
