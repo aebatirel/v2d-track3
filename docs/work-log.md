@@ -5999,3 +5999,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `qa_ref` reasons empty for 11. Episode 42: "right wrist step 11.3 cm > 10" (kept, as the pre-registration keeps
     every episode whose reference built; named in the results). Episode 40's left wrist p95 is 41.7 mm.
   - Fresh scoring so far: 0, 11, 13, 22, 23, 26.
+- 21:24 UTC: **box 64131240 destroyed itself** after pushing (0 instances). Store: `runs/20261204-refsfresh-4b37922/`
+  holds all 12 references (`refs/perc2mc/ep*/`) plus the job, setup and fastpull logs.
+  - **Cost (Vast credit): $0.77** ($8.566 → $7.796), for 72 min at $0.482/h plus transfer. Estimate was $1–2.
+  - Time split: env 9 min, data 22 min, inputs 29 min (the store-download stall and the hand fixes), mkref 20 min.
