@@ -5643,3 +5643,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Cost: credit $9.710 → $9.667 = **$0.04**.
 - 16:00 UTC: **relaunched** on instance 64097161 (offer 38381388): RTX 4090, the Netherlands, $0.456/h.
   - Run `20261204-gcpP1mano2-717e879`, same commit 717e879 (`V2D_COMMIT` pinned; the code tarball is in the store).
+- 16:33 UTC: box 64097161 **downloads from Hugging Face at about 0.8–2.5 MB/s per connection.**
+  - The data stage was at 1.3 of 1.47 GB after 31 min. pytorch.org gave 16.6 MB/s on one connection.
+  - 8 parallel range requests on the HACO checkpoint gave 52.7 MB/s in total (measured).
+  - At that rate the weights stage (about 9 GB, one connection per file, 60 min timeout) would have timed out. The
+    watchdog would also have destroyed the box after 30 min: it does not watch `/content/wilor_w` or
+    `/content/haco_w`, and the GPU is idle during downloads.
+- 16:34 UTC: **set a hold** (`/content/HOLD`, +2 h) and **started a parallel prefetch** of the 4 pinned weight files.
+  - Script: `scripts/box/prefetch_weights.sh`, 16 range requests per file into `/content/cache/pf` (a watched path).
+  - Each file is checked against its pinned sha256. The script then writes huggingface_hub's local-dir metadata
+    (commit and time), so the job's own `hf download --revision <commit>` finds the file and skips it.
+  - detector.pt was verified within 15 s; about 1 GB of wilor_final.ckpt arrived in the same 15 s.
+  - The job itself is unchanged. The hold will be removed once the run is under way.
