@@ -271,6 +271,24 @@ def summarise(holds, lp):
     return s
 
 
+def verdict(s):
+    """Pre-registered verdicts (fit_prereg.md). H-fit: the articulated fit beats translation-only; H-prox: proximity
+    contacts on the fitted hand beat our MediaPipe contacts on the physics."""
+    if s['lifted_frames'] < 100 or s['holds_registered'] < 3:
+        return {'H-fit': 'INVALID: fewer than 100 lifted frames or 3 registered holds', 'H-prox': 'INVALID'}
+    a, t, mp = s['prox10_A'], s['prox10_T'], s['mp']
+    fails = []
+    if not a['feasibility'] - t['feasibility'] >= 0.05:
+        fails.append('(a) physics: feasibility gain < 0.05')
+    if not s['grasp_A']['plausible'] - s['grasp_T']['plausible'] >= 0.10:
+        fails.append('(b) grasp: plausible gain < 0.10')
+    if not s['image_px_A_median_over_holds'] <= s['image_px_T_median_over_holds'] + 2.0:
+        fails.append('(c) image: error rose by more than 2 px')
+    return {'H-fit': 'falsified: ' + '; '.join(fails) if fails else 'not falsified',
+            'H-prox': 'not falsified' if a['feasibility'] > mp['feasibility'] else
+            'falsified: feasibility(prox10_A) not above MediaPipe'}
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ('box', 'split', 'gt', 'meshes', 'out'):
@@ -292,8 +310,10 @@ def main():
         Ls += lp
         print(ep, 'holds', len(h), 'lifted', len(lp), [x.get('fit', {}).get('seconds') for x in h], flush=True)
     out = {'definitions': __doc__.split('Usage:')[0], 'cfg': cfg, 'summary': summarise(Hs, Ls), 'holds': Hs, 'per_frame': Ls}
+    out['verdict'] = verdict(out['summary'])
     json.dump(out, open(a.out, 'w'), indent=1)
     print(json.dumps(out['summary'], indent=1))
+    print(json.dumps(out['verdict'], indent=1))
 
 
 if __name__ == '__main__':

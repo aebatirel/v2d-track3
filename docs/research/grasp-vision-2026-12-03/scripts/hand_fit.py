@@ -21,6 +21,9 @@ Fit of one hold (all its matched frames together), in OUR perceived object frame
   pen   no vertex deeper than 2 mm inside the scan (signed distance by the nearest surface sample's normal);
   con   vertices within PULL_MM of the surface at the current iterate are pulled to within 2 mm of it;
   temp  during a hold the hand is nearly still on the object: joint positions change little between consecutive frames;
+  cap   (optional, tcap_mm) in frames with stereo depth the translation stays within tcap_mm of the start (added on
+        dev 2026-12-04: on episode 24, whose object track is 15-18 cm off, the hand was dragged ~14 cm along the
+        camera ray onto the wrong surface);
   prior rotations stay small (flexion loose, abduction and twist tight; thumb looser), root rotation and translation
         bounded.
 No ground truth is read here."""
@@ -38,7 +41,7 @@ THUMB = (13, 14, 15)
 
 DEFAULTS = dict(w2d=1.0, w3d=0.3, wpen=10.0, wcon=1.0, wtemp=1.0, wprior=1.0, sigma_px=8.0, sigma_3d=0.02,
                 pull_mm=15.0, tol_mm=2.0, sig_temp=0.005, sig_flex=0.6, sig_abd=0.15, sig_twist=0.08,
-                sig_thumb=0.4, sig_root=0.3, sig_t=0.03, outer=8, inner=25, lr=0.02)
+                sig_thumb=0.4, sig_root=0.3, sig_t=0.03, outer=8, inner=25, lr=0.02, tcap_mm=None, wcap=10.0)
 
 
 class ScanN:
@@ -157,11 +160,14 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
         L['con'] = ((torch.relu(sd.abs() - tol) / 0.005).pow(2) * cand).sum() / cand.sum().clamp(min=1)
         dJ = (J[1:] - J[:-1]).pow(2).sum(-1).mean(-1) / c['sig_temp'] ** 2
         L['temp'] = (dJ * cs[1:]).sum() / cs[1:].sum().clamp(min=1)
+        if c['tcap_mm'] is not None:   # stereo frames: the hand stays within tcap of its stereo-anchored start
+            L['cap'] = ((torch.relu(torch.linalg.norm(t[m3], dim=1) - c['tcap_mm'] / 1000) / 0.005) ** 2).mean() \
+                if m3.any() else torch.zeros((), dtype=dt)
         L['prior'] = ((th / sig) ** 2).sum((1, 2)).mean() + (r0 ** 2).sum(1).mean() / c['sig_root'] ** 2 \
             + (t ** 2).sum(1).mean() / c['sig_t'] ** 2
         return L
 
-    W8 = {k: c['w' + k] for k in ('2d', '3d', 'pen', 'con', 'temp', 'prior')}
+    W8 = {k: c['w' + k] for k in ('2d', '3d', 'pen', 'con', 'temp', 'prior', 'cap')}
     hist = []
     for it in range(c['outer']):
         with torch.no_grad():
@@ -184,7 +190,8 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
     rep = {'first': hist[0], 'last': hist[-1],
            'mean_root_deg': round(float(np.degrees(torch.linalg.norm(r0d, dim=1).mean())), 2),
            'mean_t_mm': round(float(1000 * torch.linalg.norm(td, dim=1).mean()), 2),
-           'mean_joint_deg': round(float(np.degrees(torch.linalg.norm(thd[:, 1:], dim=2).mean())), 2)}
+           'mean_joint_deg': round(float(np.degrees(torch.linalg.norm(thd[:, 1:], dim=2).mean())), 2),
+           'share_t_over_50mm': round(float((torch.linalg.norm(td, dim=1) > 0.05).double().mean()), 3)}
     return V.numpy(), J.numpy(), rep
 
 

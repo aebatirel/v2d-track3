@@ -5942,3 +5942,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     pre-registration will use physics, grasp plausibility on the true surface and an image guard instead, fixed
     before any fresh-split scoring.
 - 20:22 UTC: dev runs on 18 / 24 / 39 started: v0 defaults and v1 (`w2d` 4).
+- 20:32 UTC: **dev results, hand fit** (episodes 18 / 24 / 39; 8 holds, 5 registered, 571 lifted frames):
+  - v0 defaults: LP feasibility prox10 T 0.774 → A 0.926 (MediaPipe 0.813); thumb hold median 0.67 → 0.89;
+    plausible grasp 0.628 → 0.890; image error 38.2 → 24.1 px.
+  - v1 (`w2d` 4): feasibility 0.925; thumb 0.98; plausible 0.934; image 15.4 px. Better than v0 on every measure.
+  - Failure seen on episode 24 (object track 15–18 cm off): the fit moves the hand ~14 cm (mean |t| 141 mm) along the
+    camera ray onto the wrong surface; the 2-D term cannot resist depth moves.
+  - Added `tcap_mm`: in frames with stereo depth the fitted translation is penalised beyond tcap of the start.
+- 20:33 UTC: dev v2 (`w2d` 4, `tcap_mm` 30) and v3 (v2 + `w3d` 1.0) started.
+  - **Selection rule, written before their results:** the frozen setting is v2 or v3, whichever has the higher dev
+    plausible share, provided its dev feasibility and plausible share are each within 0.02 of v1's. If neither
+    qualifies, v1 with `tcap_mm` 50.
+- 20:34 UTC: box data stage slow (1.4 / 1.47 GB after 12 min, read timeouts resumed by the client).
