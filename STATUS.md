@@ -37,8 +37,11 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
     - Track 2 third-person video: chance level.
   - **Hands23 blocked:** the official weights host has an expired certificate; owner decision.
   - **Bug found and fixed:** SOMA-X bodies are Y-up and need a 180° rotation about X into the Track 2 OpenCV world.
-  - **Next:** the MANO stage (WiLoR + HACO on Track 3, C1–C3), once the owner uploads the MANO files to
-    `weights/mano/`.
+  - **Next:** the MANO stage (WiLoR + HACO on Track 3, C1–C3).
+    - MANO files are in the store (`weights/MANO_*.pkl`, owner, 2026-12-04).
+    - Job `ops/jobs/gcp_p1_mano.sh` and scorer `scripts/score_c1_mano.py` are written and code-tested on fake data.
+    - C1 / C3 are pre-registered on 8 public thin-object holds (README §6).
+    - Launching on one 4090-class box (about $0.5–1).
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).

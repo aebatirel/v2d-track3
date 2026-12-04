@@ -264,6 +264,21 @@ Thresholds are pre-registered here, before any run.
 | P2 | The LP minimum is a valid lower bound | ManipulationKinodynamics, μ_model ≥ logged μ | the minimum exceeds the measured force in any experiment (missing contacts or wrong frames) |
 | P3 | The vision prior tracks force over time | EgoTac total force vs physics F_min over held phases, public episodes (diagnostic) | Spearman ρ ≤ 0.3. Then vision is used for location only |
 
+**C1 / C3 scoring, fixed 2026-12-04 before any WiLoR or HACO output existed** (`scripts/score_c1_mano.py`; its
+docstring holds every definition). Clarifications of the table:
+- **8 holds, not 14.** The 14 counted 6 holds of eval episodes 19 and 25. P1 processes public video only, and part (ii)
+  needs mocap. The 8 are public episodes 18, 24 and 39 (dust pan, sweeper, boards). MediaPipe baseline: thumb share
+  0.03–0.63, median 0.30.
+- **(i)** compares medians. The thumb counts as touching when HACO marks ≥ 1 vertex of the thumb's proximal or distal
+  phalanx (as in T1).
+- **(ii)** uses the stereo-corrected hand after the fit to our tracked object (translation-only ContactOpt-lite). The
+  hand is placed in the mocap frame through our camera track and one rigid registration per episode. Holds whose
+  held-object registration residual exceeds 20 mm are left out and listed. Episode 24's tracking is about 15–18 cm
+  off, so its 3 holds will drop out.
+- **C3** compares placement A (WiLoR monocular with the real camera) and B (stereo joints). HACO's labels do not
+  depend on the placement, so the thumb share used for C3 is the geometry-confirmed one (a thumb contact vertex within
+  10 mm of our tracked surface).
+
 ### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
 - **T1:**
   - finger use confirmed: finger or palm ≤ 10 mm in 99.3 % of 10,687 carry frames;

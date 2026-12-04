@@ -5588,3 +5588,32 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Hands23: owner asked how to proceed. Offered: (1) the owner says "accept" and the box downloads once without
     certificate verification, pinning the sha256 and loading with weights_only; or (2) the owner downloads it in a
     browser and uploads it to `weights/`. Waiting.
+- 15:27 UTC: **P1 MANO stage prepared** (code test only so far; nothing rented yet).
+  - Box job `ops/jobs/gcp_p1_mano.sh`, script `scripts/box/wilor_haco_t3.py`:
+    - WiLoR fcb9113 and HACO c774211 run in one py3.10 venv (torch 2.7.1 cu128; pins in
+      `scripts/box/wilor_haco_requirements.txt`; chumpy 580566e built without build isolation);
+    - processes every frame of the 20 public cam_a videos and keeps every detection;
+    - weights pinned to HF revisions and sha256-checked: WiLoR space 99fe3d7, HACO checkpoints 2e7e4fd (ViT-H
+      `haco_neurips_hamer_checkpoint.ckpt`), HACO demo data fa24245;
+    - MANO pkl files come from the store;
+    - `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` is set only for this process, for the pinned Lightning and ultralytics
+      checkpoints;
+    - left hands are mirrored for HACO (HACO is a right-hand model) [I];
+    - outputs go to the store only (`results/gcp_p1_mano/`), including `mano_aux.npz` (MANO-derived, never in git).
+  - **C1 / C3 scoring pre-registered** in `scripts/score_c1_mano.py` (docstring) and README §6:
+    - 8 public thin-object holds (episodes 18, 24, 39), not 14: the other 6 are eval holds;
+    - MediaPipe baseline reproduced exactly with `digit_shares.py` (median 0.30);
+    - holds with a registration residual over 20 mm are excluded from (ii).
+  - Inputs for scoring:
+    - our references, `hands.npz` and `poses.npz` from runs e1 (ep18), w1 (ep24) and e3 (ep39);
+    - perception quality on those inputs (`result.json` 'vo'): ep18 0.3–1.3 cm, ep39 0.8 cm, ep24 19–20 cm (its tracking
+      failed).
+  - Code test on fake detections built from our own stereo hands, with contact vertices put on the perceived object
+    surface:
+    - baseline 0.19 / 0.15 / 0.03 / 0.32 / 0.63 / 0.36 / 0.59 / 0.27, as digit_shares.py;
+    - registration residual 3–7 mm (ep18, ep39) and 155–183 mm (ep24, so excluded);
+    - (ii) B = 0.98–1.0 on the holds whose object received the fake contacts.
+  - Placement A unit test through the real rational distortion: exact.
+  - Plan: one RTX 4090-class box, `SETUP=none DISK=80`, stages data → env → weights (about 9 GB) → smoke (40 frames)
+    → all 20 videos. Expected about 1–1.5 h, about $0.5–1 [E], within the P1 go-ahead. Vast credit $9.71.
+  - Hands23 not included: no owner decision yet, and no weights in the store.
