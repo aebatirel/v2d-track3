@@ -1,0 +1,23 @@
+/content/wilor_w/pretrained_models/wilor_final.ckpt: OK
+/content/wilor_w/pretrained_models/detector.pt: OK
+/content/haco_w/NeurIPS2025/haco_neurips_hamer_checkpoint.ckpt: OK
+/content/haco_w/demo/data/base_data.tar.gz: OK
+HACO base_data has MANO_RIGHT.pkl
+HACO base_data has MANO_LEFT.pkl
+/content/HACO/data/base_data:
+demo_data
+human_models
+pretrained_models
+
+/content/HACO/data/base_data/human_models/mano:
+MANO_LEFT.pkl
+MANO_RIGHT.pkl
+V_regressor_336.npy
+V_regressor_84.npy
+
+/content/HACO/data/base_data/pretrained_models/hamer:
+hamer.ckpt
+2.5G	/content/WiLoR/pretrained_models
+3.7G	/content/HACO/data/base_data
+2.6G	/content/haco_w
+WEIGHTS-MANUAL-OK

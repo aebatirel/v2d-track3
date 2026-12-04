@@ -1,0 +1,33 @@
+/content/hmvenv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading  /content/WiLoR/pretrained_models/wilor_final.ckpt
+Lightning automatically upgraded your loaded checkpoint from v1.8.1 to v2.4.0. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../../content/WiLoR/pretrained_models/wilor_final.ckpt`
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py:716: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(file, map_location="cpu")
+[92m12-04 16:46:02[0m Logger initialized successfully!
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+Fix shapedirs bug of MANO
+HACO load_state_dict: <All keys matched successfully>
+models ready on cuda; HACO threshold 0.52, box expand 2.0
+ep0: 373 frames, 724 detections (left 356), frames with a hand 367, HACO contact vertices per hand p50 129, hands with any contact 0.63, 163 s
+ep2: 343 frames, 688 detections (left 333), frames with a hand 343, HACO contact vertices per hand p50 172, hands with any contact 0.85, 149 s
+ep11: 137 frames, 274 detections (left 135), frames with a hand 137, HACO contact vertices per hand p50 120, hands with any contact 0.76, 61 s
+ep12: 181 frames, 363 detections (left 182), frames with a hand 181, HACO contact vertices per hand p50 32, hands with any contact 0.58, 80 s
+ep13: 190 frames, 379 detections (left 187), frames with a hand 190, HACO contact vertices per hand p50 35, hands with any contact 0.81, 84 s
+ep18: 353 frames, 726 detections (left 372), frames with a hand 353, HACO contact vertices per hand p50 216, hands with any contact 0.95, 158 s
+ep21: 186 frames, 326 detections (left 189), frames with a hand 186, HACO contact vertices per hand p50 260, hands with any contact 0.71, 77 s
+ep22: 189 frames, 575 detections (left 375), frames with a hand 189, HACO contact vertices per hand p50 212, hands with any contact 0.88, 100 s
+ep23: 325 frames, 819 detections (left 465), frames with a hand 325, HACO contact vertices per hand p50 159, hands with any contact 0.91, 160 s
+ep24: 275 frames, 873 detections (left 406), frames with a hand 275, HACO contact vertices per hand p50 220, hands with any contact 0.92, 155 s
+ep26: 158 frames, 326 detections (left 170), frames with a hand 158, HACO contact vertices per hand p50 104, hands with any contact 0.70, 70 s
+ep27: 246 frames, 493 detections (left 251), frames with a hand 246, HACO contact vertices per hand p50 0, hands with any contact 0.45, 108 s
+ep31: 290 frames, 587 detections (left 296), frames with a hand 290, HACO contact vertices per hand p50 223, hands with any contact 0.90, 127 s
+ep39: 319 frames, 623 detections (left 322), frames with a hand 319, HACO contact vertices per hand p50 67, hands with any contact 0.85, 132 s
+ep40: 260 frames, 529 detections (left 252), frames with a hand 260, HACO contact vertices per hand p50 221, hands with any contact 0.86, 115 s
+ep41: 299 frames, 589 detections (left 283), frames with a hand 299, HACO contact vertices per hand p50 248, hands with any contact 0.78, 132 s
+ep42: 257 frames, 516 detections (left 253), frames with a hand 257, HACO contact vertices per hand p50 186, hands with any contact 0.79, 113 s
+ep43: 326 frames, 650 detections (left 327), frames with a hand 326, HACO contact vertices per hand p50 215, hands with any contact 0.75, 143 s
+ep44: 249 frames, 499 detections (left 249), frames with a hand 249, HACO contact vertices per hand p50 49, hands with any contact 0.83, 113 s
+ep45: 290 frames, 602 detections (left 284), frames with a hand 290, HACO contact vertices per hand p50 128, hands with any contact 0.90, 136 s

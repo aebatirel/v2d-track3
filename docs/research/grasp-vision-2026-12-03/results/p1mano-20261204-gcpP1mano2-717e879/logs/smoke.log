@@ -1,0 +1,72 @@
+/content/hmvenv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading  /content/WiLoR/pretrained_models/wilor_final.ckpt
+Lightning automatically upgraded your loaded checkpoint from v1.8.1 to v2.4.0. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../../content/WiLoR/pretrained_models/wilor_final.ckpt`
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py:716: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(file, map_location="cpu")
+WARNING ⚠️ /content/WiLoR/pretrained_models/detector.pt appears to require 'dill', which is not in ultralytics requirements.
+AutoInstall will run now for 'dill' but this feature will be removed in the future.
+Recommend fixes are to train a new model using the latest 'ultralytics' package or to run a command with an official YOLOv8 model, i.e. 'yolo predict model=yolov8n.pt'
+[31m[1mrequirements:[0m Ultralytics requirement ['dill'] not found, attempting AutoUpdate...
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Collecting dill
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Installing collected packages: dill
+Successfully installed dill-0.4.1
+
+[31m[1mrequirements:[0m AutoUpdate success ✅ 1.4s, installed 1 package: ['dill']
+[31m[1mrequirements:[0m ⚠️ [1mRestart runtime or rerun command for updates to take effect[0m
+
+/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py:736: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(file, map_location="cpu")
+Traceback (most recent call last):
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py", line 716, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 1525, in load
+    return _load(
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 2114, in _load
+    result = unpickler.load()
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 2103, in find_class
+    return super().find_class(mod_name, name)
+ModuleNotFoundError: No module named 'dill'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/v2d-track3/docs/research/grasp-vision-2026-12-03/scripts/box/wilor_haco_t3.py", line 240, in <module>
+    main()
+  File "/content/v2d-track3/docs/research/grasp-vision-2026-12-03/scripts/box/wilor_haco_t3.py", line 102, in main
+    detector = YOLO(f'{wil}/pretrained_models/detector.pt')
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/models/yolo/model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/engine/model.py", line 141, in __init__
+    self._load(model, task=task)
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/engine/model.py", line 230, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py", line 790, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+  File "/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py", line 736, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 1525, in load
+    return _load(
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 2114, in _load
+    result = unpickler.load()
+  File "/content/hmvenv/lib/python3.10/site-packages/torch/serialization.py", line 2103, in find_class
+    return super().find_class(mod_name, name)
+ModuleNotFoundError: No module named 'dill'
+/content/hmvenv/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Loading  /content/WiLoR/pretrained_models/wilor_final.ckpt
+Lightning automatically upgraded your loaded checkpoint from v1.8.1 to v2.4.0. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../../content/WiLoR/pretrained_models/wilor_final.ckpt`
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+/content/hmvenv/lib/python3.10/site-packages/ultralytics/nn/tasks.py:716: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(file, map_location="cpu")
+[92m12-04 16:45:15[0m Logger initialized successfully!
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+Fix shapedirs bug of MANO
+HACO load_state_dict: <All keys matched successfully>
+models ready on cuda; HACO threshold 0.52, box expand 2.0
+ep12: 40 frames, 80 detections (left 41), frames with a hand 40, HACO contact vertices per hand p50 0, hands with any contact 0.49, 21 s

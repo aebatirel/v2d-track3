@@ -300,10 +300,25 @@ docstring holds every definition). Clarifications of the table:
 - **EgoTac, zero-shot (descriptive):**
   - Track 3 public, moving vs rest frames: contact AUROC 0.83, force AUROC 0.77; force vs speed ρ 0.05.
   - Track 2 third-person video: at chance (AUROC 0.48 / 0.57 with the hands swapped).
-- **Not yet run:**
-  - C1–C3 (need MANO);
-  - P3 (needs contacts for the LP);
-  - Hands23: the weights host's certificate expired in May 2025, owner decision.
+- **MANO stage, WiLoR + HACO zero-shot** (run `20261204-gcpP1mano2-717e879`, 2026-12-04, $0.80). Details:
+  `results/p1mano-20261204-gcpP1mano2-717e879/README.md`. On the 8 pre-registered holds (5 registered):
+  - **C1 falsified (narrowly), on part (ii):**
+    - placement B after the fit puts 49.2 % of contact vertices within 10 mm of the mocap-posed scan (threshold
+      50 %; per hold 0.42–0.62);
+    - part (i) passes (median thumb share 0.99 vs MediaPipe 0.30), but HACO also marks contact on 74 % of hands our
+      perception puts more than 10 cm from every object (the thumb on 42 %). It over-predicts contact on this
+      footage.
+  - **C2 falsified:** LP feasibility on 571 lifted frames is 0.77 with HACO vs 0.81 with MediaPipe (0.66 vs 0.83
+    without episode 24).
+  - **C3 not falsified:** the stereo wrist placement matters.
+    - Within 10 mm after the fit: 0.49 (stereo) vs 0.09 (monocular).
+    - Geometry-confirmed thumb share: 0.66 vs 0.48.
+  - **P3 falsified:** median ρ −0.25 between the LP minimum force on HACO contacts and EgoTac's force (6 holds).
+    EgoTac's force signal itself is unvalidated here.
+  - **Consequence (§7 rule):** C1 and C2 both fail, so P2 as designed does not go ahead unchanged.
+    - Hypotheses for a redesign are in the results README: gate HACO by distance to the tracked surface; check the
+      domain gap. Neither is tested.
+- **Not yet run:** Hands23 (the weights host's certificate expired in May 2025; owner decision).
 
 ## 7. Plan and cost [E]
 

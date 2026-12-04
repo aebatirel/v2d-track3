@@ -5732,3 +5732,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     thumb on 145 of them (0.87).
   - So HACO's "thumb in contact" barely tells contact from no contact on this footage, and C1(i) may pass for the
     wrong reason. This will be reported next to the C1 verdict, as the pre-registration intended.
+- 17:27 UTC (about): **wilor_haco finished**: 20 public videos, 5246 frames, 11,161 detections, 2376 s of inference
+  (0.45 s per frame). The watchdog saved the outputs and destroyed the box.
+  - 17:30 UTC: verified 0 instances. Credit $9.667 → $8.912: **this box $0.76**; MANO stage total with the stuck
+    first box **$0.80** (measured).
+  - Store outputs: `runs/20261204-gcpP1mano2-717e879/results/gcp_p1_mano/wilor_haco/`, 20 episodes + mano_aux +
+    smoke, 121 MB.
+- 17:31–17:35 UTC: **scored C1–C3, C2 and P3** with the pre-registered scorers, unchanged since the
+  pre-registration (`fetch_score.sh`, scratchpad).
+  - Scores and logs: `docs/research/grasp-vision-2026-12-03/results/p1mano-20261204-gcpP1mano2-717e879/`.
+  - The fitted contact dumps are MANO-derived and stay in the scratchpad.
+  - **C1 falsified (ii), narrowly:** B fit within 10 mm, pooled 0.492 (threshold 0.50). Part (i) +0.69.
+    - Far-hand false contact 0.74 (thumb 0.42) over 548 hands.
+  - **C2 falsified:** 0.772 vs 0.813 (571 lifted frames); without episode 24, 0.664 vs 0.829.
+  - **C3 not falsified:** B_fit 0.492 vs A_fit 0.094; geo thumb share median 0.661 vs 0.483.
+  - **P3 falsified:** median ρ −0.248 (HACO), −0.107 (MediaPipe), 6 holds.
+  - Per README §7, C1 and C2 failing means P2 as designed does not go ahead. Redesign hypotheses (H-gate,
+    H-domain) are written down, not run. This needs the owner's decision.

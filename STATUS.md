@@ -42,14 +42,17 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
     - Job `ops/jobs/gcp_p1_mano.sh` and scorer `scripts/score_c1_mano.py` are written and code-tested on fake data.
     - C1 / C3 are pre-registered on 8 public thin-object holds (README §6); C2 (contact LP) and P3 (EgoTac force rank)
       too, in `scripts/score_c2_lp.py`.
-    - **Running (2026-12-04 16:42 UTC):** box 64097161 (RTX 4090, $0.456/h), run `20261204-gcpP1mano2-717e879`.
-      - `/content/HOLD` is set until about 18:34 UTC. Remove it once the run is under way; the watchdog destroys at
-        expiry after the job ends.
-      - Slow Hugging Face downloads on this host were worked around by hand (work log 16:33–16:41): parallel prefetch
-        and a manual weights stage.
-      - The first box (64093373) never started: stuck pulling the image; $0.04.
-    - After it: `scratchpad grasp/mano/fetch_score.sh <RUN_ID> <tag>` fetches ep18/24/39 + mano_aux (never git) and
-      scores C1–C3 and P3.
+    - **Done (2026-12-04 17:27 UTC; box destroyed, 0 instances; $0.80 incl. the stuck first box; credit $8.91).**
+      Run `20261204-gcpP1mano2-717e879`. Results: `results/p1mano-20261204-gcpP1mano2-717e879/README.md`.
+      - **C1 falsified (narrowly, part ii):** 49.2 % of contacts within 10 mm of the surface (threshold 50 %).
+        - Part (i) passes (thumb share 0.99 vs 0.30), but HACO marks contact on 74 % of hands far from any object.
+      - **C2 falsified:** LP feasibility 0.77 (HACO) vs 0.81 (MediaPipe).
+      - **C3 not falsified:** stereo wrist placement matters (0.49 vs 0.09 within 10 mm).
+      - **P3 falsified:** median ρ −0.25.
+      - Per README §7, P2 as designed does not go ahead. The redesign needs the owner's call.
+      - The job file now includes the hand fixes this run needed (commit c43b9a7).
+  - **Hands23** still waits on the owner: say "accept" (unverified download), or upload `model_hands23.pth` to the
+    store's `weights/`.
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).
