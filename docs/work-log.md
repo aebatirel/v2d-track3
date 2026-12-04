@@ -5523,3 +5523,56 @@ literature on detecting the grasp or pressure strength from visual". CPU only so
   - Force vs object speed while moving: median per-episode Spearman **ρ 0.05** (range −0.61 to 0.60).
   - Reading [I]: zero-shot EgoTac tells "holding something" from "hands off" fairly well, but its force level
     does not follow the motion. This is consistent with the literature, where temporal force tracking is weak.
+
+### 2026-12-04 ~00:00 UTC: P1 pilot (MANO-free part) results — run `20261203-gcpP1-7819f8a`, RTX 4090, $0.46/h
+Job stages: data, env_soma, env_egotac, soma (v1, invalid; see above) and egotac all OK. env_hands23 FAILED.
+Outputs: HF store `runs/20261203-gcpP1-7819f8a/results/gcp_p1/` (soma_t2 v1 20 MB, soma_t2_v2 172 MB, egotac 381 MB,
+scores/, logs/). The scorers ran on the box at commit da8425b.
+
+**T1 (pre-registered; `scores/t1.json`) — finger use confirmed; thumb doubt FALSIFIED.**
+- Alignment check passes: the median closest-hand distance during carry is 0.2 mm (limit 30 mm). Hands sit almost
+  exactly on the scan surface, i.e. the Track 2 reconstruction itself keeps hands in contact.
+- Episodes 0–28, without the foot tasks 13 and 29:
+  - 10,687 carry frames; finger or palm within 10 mm in **99.3 %**;
+  - 66 holds, 26 lifted, all 26 with a holding hand;
+  - **thumb within 10 mm in 22 / 26 = 84.6 %** of lifted holds, at or above the 80 % threshold → the thumb doubt is
+    falsified.
+- The four lifted holds without the thumb:
+  - mug handle, 2 of 5 (ep3);
+  - watering can, 1 of 3 (ep24);
+  - woven basket (ep27), fingers under the rim.
+
+  These are hook-type grasps [I], which fits the taxonomy.
+- Foot-task episodes: 478 carry frames, 58 % hand contact (snack box partly by hand). Luggage (ep29): 0 %, correct.
+- Rice cooker (ep20): 0 carry frames. The object never exceeds 5 cm/s, a tracking or data quirk to check.
+- Penetration is not usable: the scans are not watertight, so the normal-based sign reaches the −0.5 m clip on large
+  objects. Contact uses |distance|.
+- Reading [I]: Track 2 gives dense, consistent contact labels for fingers, palm and thumb at 10 mm. My earlier
+  "thumb barely moves" (a joint-angle spread) means the thumb's posture varies little, not that it misses contact.
+  Track 2 is therefore a usable source of contact labels, thumb included, with the caveat that the contact is
+  partly imposed by the reconstruction.
+
+**EgoTac zero-shot (descriptive; `scores/t3_egotac.json`, `scores/t2_vision.json`).**
+- Track 3 public (egocentric, its domain), moving vs rest frames (mocap read after inference):
+  - contact AUROC 0.833;
+  - force AUROC 0.771;
+  - force vs object speed ρ 0.05.
+- Track 2 exo video, per-hand frame contact vs SOMA-X at 10 mm (45,978 hand-frames, 50 % positive):
+  - AUROC 0.48 as saved (first 778 = left), F1 0.42;
+  - AUROC 0.569 with the hands swapped, F1 0.485.
+
+  That is near chance. The input is out of domain: third-person view, small hands, the frame squashed to 224 px. The
+  swap helping a little fits a person facing the camera (anatomical left on the image right) [I].
+
+**Hands23: blocked, not run.**
+- detectron2 0.6 built on the image (torch 2.11, py3.13).
+- The weights host `fouheylab.eecs.umich.edu` serves a certificate that expired on 2025-05-08, with a stale
+  intermediate. Adding the correct InCommon RSA Server CA 2 does not help.
+- No mirror and no published checksum exist. TLS verification was not disabled, so the stage failed.
+- The "hands23 OK" line in job.log is false: the demo's failure was masked by `| tail`. Fixed in `gcp_p1.sh` (pipefail
+  and explicit guards).
+- Frames extracted on the box were lost with it.
+- Owner decision: accept an unverified download (we would pin its sha256; torch 2.6+ loads it with
+  weights_only=True), or ask the authors for a mirror.
+
+**Cost:** box from 22:07 to about 00:02 UTC, about 2 h × $0.462 ≈ **$0.9** [E; the Vast invoice is final].

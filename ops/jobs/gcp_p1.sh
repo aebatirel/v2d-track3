@@ -24,7 +24,9 @@ stage() {  # stage <name> <timeout_min> <command...>: logs to $OUT/logs/<name>.l
   local n=$1 tm=$2; shift 2
   [ -e $OUT/.done_$n ] && { log "STAGE-$n skipped (done earlier)"; return 0; }
   label "p1: $n"; log "STAGE-$n start"
-  if timeout $(( tm * 60 )) bash -c "$*" >> $OUT/logs/$n.log 2>&1; then
+  # pipefail + explicit guards: run 20261203-gcpP1-7819f8a logged "hands23 OK" although demo.py failed (the exit code
+  # of `| tail` hid it) and a failed `[ ] && [ ]` guard does not stop `set -e`
+  if timeout $(( tm * 60 )) bash -o pipefail -c "$*" >> $OUT/logs/$n.log 2>&1; then
     touch $OUT/.done_$n; log "STAGE-$n-OK"
   else
     log "STAGE-$n-FAIL rc=$? (tail of $OUT/logs/$n.log):"; tail -15 $OUT/logs/$n.log
@@ -64,13 +66,13 @@ stage env_egotac 40 "
 # ---- stage 1: SOMA-X hands vs object scans on Track 2 (T1) ----
 stage soma 120 "
   set -e
-  [ -e /content/somavenv/bin/python ] && [ -d $T2/data ]
+  { [ -e /content/somavenv/bin/python ] && [ -d $T2/data ]; } || exit 3
   /content/somavenv/bin/python $G/soma_t2_contact.py --root $T2 --out $OUT/soma_t2"
 
 # ---- stage 2: EgoTac on Track 3 public colour video and Track 2 exo video ----
 stage egotac 180 "
   set -e
-  [ -e /content/egovenv/bin/python ] && [ -s /content/EgoTac/weights/egotac_base_h4.pt ]
+  { [ -e /content/egovenv/bin/python ] && [ -s /content/EgoTac/weights/egotac_base_h4.pt ]; } || exit 3
   cd /content/EgoTac
   mkdir -p $OUT/egotac/t3 $OUT/egotac/t2 $OUT/egotac/preview
   for v in \$(ls -v /content/t3/v/ep*_a.mp4); do
@@ -100,13 +102,15 @@ stage env_hands23 45 "
   git clone -q https://github.com/EvaCheng-cty/hands23_detector.git /content/hands23 && git -C /content/hands23 checkout -q $HANDS23_SHA
   sed -i '/^from cgi import test/d' /content/hands23/demo.py   # cgi was removed in Python 3.13 and is unused
   mkdir -p /content/hands23/model_weights
+  # 2026-12-03: this host serves a certificate that expired 2025-05-08 (verified download impossible; no mirror or
+  # checksum published). Left verified on purpose: the run fails here until the owner decides (see work log).
   wget -q -O /content/hands23/model_weights/model_hands23.pth https://fouheylab.eecs.umich.edu/~dandans/projects/hands23/model_weights/model_hands23.pth
   sha256sum /content/hands23/model_weights/model_hands23.pth
   python -c 'import detectron2, torch; print(detectron2.__version__, torch.__version__)'"
 
 stage hands23 150 "
   set -e
-  [ -s /content/hands23/model_weights/model_hands23.pth ] && [ -e /content/egovenv/bin/python ]
+  { [ -s /content/hands23/model_weights/model_hands23.pth ] && [ -e /content/egovenv/bin/python ]; } || exit 3
   /content/egovenv/bin/python $G/extract_frames.py --stride 6 --out /content/h23in/t3 \$(ls -v /content/t3/v/ep*_a.mp4)
   /content/egovenv/bin/python $G/extract_frames.py --stride 3 --out /content/h23in/t2 \$(ls -v $T2/videos/chunk-000/observation.images.exo_camera/episode_*.mp4)
   cd /content/hands23

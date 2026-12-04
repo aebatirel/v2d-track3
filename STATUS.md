@@ -28,6 +28,17 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
   - dataset forms;
   - 300–500 labelled crops;
   - object masses.
+- **P1 pilot, MANO-free part, done (2026-12-04 ~00:00 UTC; RTX 4090, about $0.9; outputs in the HF store
+  `runs/20261203-gcpP1-7819f8a/`):**
+  - **T1:** fingers and palm touch in 99.3 % of carry frames. **The thumb touches in 85 % of lifted holds**, so the
+    thumb doubt is falsified: Track 2 gives thumb contact labels too.
+  - **EgoTac zero-shot:**
+    - Track 3: contact AUROC 0.83 (moving vs rest); force does not follow motion (ρ 0.05);
+    - Track 2 third-person video: chance level.
+  - **Hands23 blocked:** the official weights host has an expired certificate; owner decision.
+  - **Bug found and fixed:** SOMA-X bodies are Y-up and need a 180° rotation about X into the Track 2 OpenCV world.
+  - **Next:** the MANO stage (WiLoR + HACO on Track 3, C1–C3), once the owner uploads the MANO files to
+    `weights/mano/`.
 - **Public datasets (2026-12-03 ~22:15 UTC):** verified catalogue in
   `docs/research/grasp-vision-2026-12-03/datasets.md`.
   - Contact: EPIC-Contact, HOT3D, TACO, HRDexDB (pots, pans, rack, with masses).

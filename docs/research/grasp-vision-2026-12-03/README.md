@@ -264,6 +264,21 @@ Thresholds are pre-registered here, before any run.
 | P2 | The LP minimum is a valid lower bound | ManipulationKinodynamics, μ_model ≥ logged μ | the minimum exceeds the measured force in any experiment (missing contacts or wrong frames) |
 | P3 | The vision prior tracks force over time | EgoTac total force vs physics F_min over held phases, public episodes (diagnostic) | Spearman ρ ≤ 0.3. Then vision is used for location only |
 
+### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
+- **T1:**
+  - finger use confirmed: finger or palm ≤ 10 mm in 99.3 % of 10,687 carry frames;
+  - **thumb doubt falsified**: the thumb is ≤ 10 mm in 22 / 26 = 84.6 % of lifted holds, at or above the 80 %
+    threshold. The four misses are hook-type handle and rim grasps.
+  - Track 2 is a usable contact-label source for fingers, palm and thumb. Its contact is partly imposed by the
+    reconstruction (closest hand 0.2 mm during carry).
+- **EgoTac, zero-shot (descriptive):**
+  - Track 3 public, moving vs rest frames: contact AUROC 0.83, force AUROC 0.77; force vs speed ρ 0.05.
+  - Track 2 third-person video: at chance (AUROC 0.48 / 0.57 with the hands swapped).
+- **Not yet run:**
+  - C1–C3 (need MANO);
+  - P3 (needs contacts for the LP);
+  - Hands23: the weights host's certificate expired in May 2025, owner decision.
+
 ## 7. Plan and cost [E]
 
 Price anchor: RTX PRO 6000 96 GB on Vast, about $1.04–1.18/h on demand (`docs/gpu-rental/report.md`). Every box
