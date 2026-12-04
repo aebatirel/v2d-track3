@@ -5655,3 +5655,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     (commit and time), so the job's own `hf download --revision <commit>` finds the file and skips it.
   - detector.pt was verified within 15 s; about 1 GB of wilor_final.ckpt arrived in the same 15 s.
   - The job itself is unchanged. The hold will be removed once the run is under way.
+- 16:35 UTC: **ended the data stage early** on box 64097161.
+  - The job reads only the 20 public cam_a videos. 19 of them were already down; the slow remainder was eval and
+    cam_b/c videos.
+  - Killed its `hf download` at 16:35:43 (the data stage logs a FAIL; `.done_data` is absent, and no later stage
+    checks it).
+  - Fetched public episode 23 cam_a with `HF_HUB_DISABLE_XET=1` (35 MB in a few seconds over plain HTTP; Xet was
+    the slow path).
+  - Linked the 20 public cam_a videos to `/content/t3/v/ep{N}_a.mp4` the way `fetch_data.sh` does. No parquet or eval
+    file is read by this job.
+  - The env stage started at 16:35:44.
+  - Mistake, no effect: my first `pkill -f` pattern also matched the exec shell's own command line, so that exec ended
+    early. Its first command had already stopped the download.
