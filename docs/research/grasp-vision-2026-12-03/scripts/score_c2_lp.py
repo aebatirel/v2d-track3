@@ -21,7 +21,13 @@ Definitions fixed on 2026-12-04, before any WiLoR / HACO output existed:
   sum f_i = F and sum (p_i - c) x f_i = 0. No contact -> infeasible.
 - C2 falsified if the pooled feasibility rate with HACO contacts is not higher than with MediaPipe contacts. Also
   reported: per hold, and pooled without episode 24 (whose object tracking failed, 15-18 cm).
-Usage: python score_c2_lp.py --dump DIR --inputs IN.json --gt T3_PUBLIC_ROOT --meshes MESH_ROOT --out OUT.json"""
+- P3 (with --egotac): the LP's objective is the total normal force, so its optimum F_min (per unit mass; the mass
+  is constant within a hold, so ranks do not depend on it) is the physics minimum on HACO contacts. Per hold, over
+  its lifted frames where the HACO LP is feasible (>= 10 frames), Spearman rho between F_min(k) and EgoTac's total
+  force (all 1556 vertices, colour frame k + 1). P3 falsified if the median rho over holds <= 0.3. The same with
+  MediaPipe-contact F_min is reported as a second reference.
+Usage: python score_c2_lp.py --dump DIR --inputs IN.json --gt T3_PUBLIC_ROOT --meshes MESH_ROOT --out OUT.json
+       [--egotac DIR_WITH_epN.npz]"""
 import argparse
 import json
 import sys
@@ -54,8 +60,9 @@ def edges(n, mu=MU, m=8):
 
 
 def feasible(P, N, F, c):
+    """(feasible, minimum total normal force per unit mass or nan)"""
     if not len(P):
-        return False
+        return False, float('nan')
     cols = []
     for p, n in zip(P, N):
         for e in edges(n):
@@ -63,7 +70,7 @@ def feasible(P, N, F, c):
     A = np.array(cols).T
     b = np.r_[F, 0, 0, 0]
     r = linprog(np.ones(A.shape[1]), A_eq=A, b_eq=b, bounds=[(0, None)] * A.shape[1], method='highs')
-    return r.status == 0
+    return r.status == 0, (float(r.fun) if r.status == 0 else float('nan'))
 
 
 def voxel_merge(X, size=0.01):
@@ -81,6 +88,7 @@ def main():
     ap.add_argument('--gt', required=True)
     ap.add_argument('--meshes', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--egotac')
     a = ap.parse_args()
     spec = json.load(open(a.inputs))
     scans, lib = {}, {}
@@ -130,7 +138,7 @@ def main():
                     if len(sel):
                         P = voxel_merge(np.concatenate([Z['pts'][off[i]:off[i + 1]] for i in sel]))
                 N = inward[kd.query(P)[1]] if len(P) else np.zeros((0, 3))
-                fh = feasible(P, N, F, com)
+                fh, fminh = feasible(P, N, F, com)
                 # MediaPipe reference slots
                 Pm, Nm = [], []
                 Tw = d['OR'][jr][k]
@@ -140,9 +148,10 @@ def main():
                     for s in np.nonzero(pid == jr + 1)[0]:
                         Pm.append(Tw.inv().apply(pos[s] - d['OP'][k, jr]))
                         Nm.append(Tw.inv().apply(nrm[s]))
-                fm = feasible(np.array(Pm), np.array(Nm), F, lib[o])
+                fm, fminm = feasible(np.array(Pm), np.array(Nm), F, lib[o])
                 res.append({'ep': ep, 'object': o, 'k': int(k), 'hands': [hd for _, hd in covers[k]],
-                            'n_haco': int(len(P)), 'n_mp': len(Pm), 'haco': bool(fh), 'mp': bool(fm)})
+                            'holds': [hi for hi, _ in covers[k]], 'n_haco': int(len(P)), 'n_mp': len(Pm),
+                            'haco': bool(fh), 'mp': bool(fm), 'fmin_haco': fminh, 'fmin_mp': fminm})
                 pooled['haco'].append(fh)
                 pooled['mp'].append(fm)
                 if ep != 24:
@@ -163,10 +172,31 @@ def main():
     for q in per.values():
         q['n_haco_p50'] = float(np.median(q['n_haco_p50']))
         q['n_mp_p50'] = float(np.median(q['n_mp_p50']))
+    p3 = None
+    if a.egotac:
+        from scipy.stats import spearmanr
+        p3 = {'holds': {}}
+        for src in ('haco', 'mp'):
+            rhos = []
+            for key in sorted({(r['ep'], hi) for r in res for hi in r['holds']}):
+                ep, hi = key
+                e = Path(a.egotac) / f'ep{ep}.npz'
+                if not e.exists():
+                    continue
+                fo = np.load(e)['force'].sum(1)
+                fr = [r for r in res if r['ep'] == ep and hi in r['holds'] and r[src] and r['k'] + 1 < len(fo)]
+                if len(fr) < 10:
+                    continue
+                rho = float(spearmanr([r[f'fmin_{src}'] for r in fr], [fo[r['k'] + 1] for r in fr])[0])
+                p3['holds'].setdefault(f'ep{ep} hold{hi}', {})[src] = {'frames': len(fr), 'rho': round(rho, 3)}
+                rhos.append(rho)
+            p3[f'median_rho_{src}'] = round(float(np.median(rhos)), 3) if rhos else None
+        p3['P3'] = ('no hold with >= 10 feasible frames' if p3['median_rho_haco'] is None else
+                    'falsified' if p3['median_rho_haco'] <= 0.3 else 'not falsified')
     verdict = ('no lifted frames' if rate['haco'] is None else
                'falsified' if rate['haco'] <= rate['mp'] else 'not falsified')
     out = {'definitions': __doc__.split('Usage:')[0], 'frames': len(res), 'feasibility_rate': rate,
-           'per_object': per, 'C2': verdict, 'per_frame': res}
+           'per_object': per, 'C2': verdict, 'P3': p3, 'per_frame': res}
     json.dump(out, open(a.out, 'w'), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k not in ('definitions', 'per_frame')}, indent=1))
 

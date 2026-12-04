@@ -286,6 +286,9 @@ docstring holds every definition). Clarifications of the table:
   - without a force cap, feasibility does not depend on mass, so the "mass band" drops out;
   - falsified if HACO's pooled feasibility rate is not higher than MediaPipe's. Episode 24 is also reported
     separately.
+- **P3** (same script, `--egotac`): per hold, Spearman ρ over lifted frames where HACO's LP is feasible (≥ 10
+  frames). It compares the LP's minimum total normal force with EgoTac's total force. Falsified if the median ρ ≤
+  0.3. The MediaPipe-contact minimum is reported alongside.
 
 ### 6.1 Results so far (run `20261203-gcpP1-7819f8a`, 2026-12-04; details in docs/work-log.md)
 - **T1:**
