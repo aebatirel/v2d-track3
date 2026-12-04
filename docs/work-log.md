@@ -6125,3 +6125,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 22:45 UTC: **box 64148986 created** (step 3 rerun): run `20261204-meshtrack2-3c18f06`, offer 64138451 (RTX PRO 6000
   Max-Q, AU, $1.170/h), `ops/vast.sh V2D_COMMIT=3c18f06… SETUP=none DISK=80 create 64138451 20261204-meshtrack2-3c18f06
   'bash ops/jobs/meshtrack.sh'`. Expected about 2.5–3.5 h ≈ $3–4 [E]. Credit before: $7.517.
+- 23:01 UTC: box 64148986 setup: env 5.6 min, data 6 min. First track (episode 0, v2) rc 0 in 307 s, including the
+  Grounding DINO download. Fit-to-video: pot 0.815, lid 0.970. v5mix reused v2 as planned.
+  - At about 4–5 min per track, the 51 tracks plus 2 references take about 3.5–4 h ≈ $4–5 [E]. That is above the
+    stated $3.5–4.5 by up to $0.5 (owner: "whatever that is needed").
