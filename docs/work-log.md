@@ -5749,7 +5749,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **P3 falsified:** median ρ −0.248 (HACO), −0.107 (MediaPipe), 6 holds.
   - Per README §7, C1 and C2 failing means P2 as designed does not go ahead. Redesign hypotheses (H-gate,
     H-domain) are written down, not run. This needs the owner's decision.
-- 17:50 UTC: **owner accepted the unverified Hands23 download** ("I accept"). Prepared the Hands23 stage of P1 under
+- 17:47 UTC: **owner accepted the unverified Hands23 download** ("I accept"). Prepared the Hands23 stage of P1 under
   the existing P1 go-ahead (spent so far $0.88 + $0.80 of about $6–9).
   - Job `ops/jobs/gcp_p1_hands23.sh`.
     - data: public cam_a and Track 2 exo videos only, 1.25 GB, plain HTTP;
