@@ -5682,3 +5682,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - This stops it starting the slow Xet download of wilor_final.ckpt in parallel with the prefetch.
   - A watcher on the box resumes it (SIGCONT) when the prefetch prints PREFETCH-DONE.
   - The stage's 60 min timeout keeps counting; the prefetch needs a few minutes.
+- 16:39–16:41 UTC: **the job's own MANO download from the store stalled.**
+  - `hf download $HF_STORE weights/MANO_RIGHT.pkl weights/MANO_LEFT.pkl` names two files, so the CLI runs
+    `snapshot_download`, which first lists the whole store repo. That listing already timed out for me at 300 s
+    (earlier today). After 3 min it had written nothing.
+  - The same files fetched one per call (`hf_hub_download`, no listing) came down in seconds into
+    `/content/mano_single`.
+  - Fix for future jobs: download store files one per call. Not changed in the job file here, because this run uses
+    commit 717e879.
+- 16:40 UTC: prefetch v2: wilor_final.ckpt in 98 s and the HACO checkpoint in 100 s, both sha256 OK; base_data
+  (3.66 GB) next.
+- 16:41 UTC: **chained the rest on the box** (`/content/cache/chain.sh`).
+  - Waits for PREFETCH-DONE, then runs the weights stage by hand:
+    `scripts/box/weights_manual_64097161.sh`, the same commands and sha256 checks except the per-file MANO download.
+    Log: `logs/weights_manual.log`.
+  - Only on WEIGHTS-MANUAL-OK: kills the stalled listing (pid 5872) and resumes the paused stage (pid 5871).
+  - The stage then logs STAGE-weights-FAIL (its `hf download` was killed), and the job goes on to smoke. Smoke checks
+    only that `wilor_final.ckpt` is in place, which the manual step has done.
