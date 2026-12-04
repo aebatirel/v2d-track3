@@ -5977,3 +5977,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     `fastpull.sh` also stopped its per-file subshells, so a finished single fetch would never be renamed.
   - 20:58: replaced by `fastpull3_refsfresh.sh`. It reuses finished chunks, waits for single fetches ≥ 85 % done and
     renames them, chunks the rest, then checks every depth file against the store's sha256 before the job moves on.
+- 21:0x UTC: fastpull3 fetched the slow depth files in parallel ranges: episode 11 876 MB in 35 s, 23 2080 MB in 98 s,
+  40 1664 MB in 56 s, 41 1913 MB in 48 s, 44 1593 MB in 66 s.
+  - It reported "SHA MISMATCH" for all 12 depth files, including those fetched whole. **Bug in the check, not
+    (as far as known) in the files:** `tr -dc 0-9a-f` on the whole header line kept the hex letters of the name
+    `x-linked-etag` ("edea") in front of the hash.
+  - A corrected check (`cut` after the colon, quotes removed) is running on the box. The job moves on meanwhile; any
+    episode that fails the check will be redone.
