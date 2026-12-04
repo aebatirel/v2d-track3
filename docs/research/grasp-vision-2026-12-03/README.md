@@ -369,6 +369,15 @@ docstring holds every definition). Clarifications of the table:
   - Next modifications, ranked, with costs: `components.md` §5.
     - A fair test needs our perception on the 12 public episodes without references: GPU, about $1–2 [E], owner
       go-ahead.
+- **Articulated hand fit (components.md rank 1; 2026-12-04; references $0.77 GPU, fit and scoring CPU).** Details:
+  `results/fit-fresh-20261204-4faaf70/README.md`; pre-registration `fit_prereg.md`.
+  Fresh split: public episodes 0, 11, 13, 22, 23, 26, 40–45; 33 holds, 1340 lifted frames.
+  - **H-fit falsified on (a), physics:** LP feasibility 0.916 → 0.946 (+0.030 < +0.05).
+  - (b) passes, plausible grasp on the true surface 0.565 → 0.872 (penetration 28 % → 6 % of frames).
+  - (c) passes, image error 52 → 18 px.
+  - **H-prox not falsified:** fitted-hand contacts 0.946 vs MediaPipe 0.733 on the physics.
+  - Exception: the water pitcher (MediaPipe 53 / 57 feasible, fit 11 / 57).
+  - Object tracking failed on 4 of the 12 episodes (58–284 mm).
 
 ## 7. Plan and cost [E]
 

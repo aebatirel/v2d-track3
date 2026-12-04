@@ -93,6 +93,17 @@ would falsify it.
 | 7 | 3: object tracking | Fix the episodes where tracking fails (episode 24: 15–18 cm off) | every contact method inherits it [M] | — | separate workstream (perception) |
 | 8 | 8: HACO fine-tune | Fine-tune HACO on Track 2 SOMA-X labels (needs a SOMA→MANO vertex map; none is published) | domain gap and imposed contact make it risky [L, M] | held-out Track 2 vertex F1 rises < 0.05 or Track 3 placement falls | 3–10 GPU-h, $2–5 |
 
+**Results so far (2026-12-04, fresh split 0, 11, 13, 22, 23, 26, 40–45; `results/fit-fresh-20261204-4faaf70/`).**
+- **Rank 1, the articulated fit: falsified as pre-registered, on physics only.** LP feasibility +0.030 against
+  translation-only (needed +0.05). The geometry passes by wide margins:
+  - plausible grasp on the true surface 0.565 → 0.872;
+  - penetration into the true object 28 % → 6 % of frames;
+  - image error 52 → 18 px.
+- **Rank 3, proximity contacts on the fitted MANO hand instead of MediaPipe's: not falsified.** Feasibility 0.946 vs
+  0.733. The pitcher handle is the exception.
+- **Rank 7, object tracking: 4 of the 12 fresh episodes are 58–284 mm off.** It is now the larger error source on this
+  split.
+
 **What a fair test needs.** Episodes 2, 12, 21, 27 and 31 have been looked at, and 18, 24 and 39 too. To test ranks 1–4
 honestly, our perception (objects, stereo hands, references) must run on the 12 public episodes without references
 (0, 11, 13, 22, 23, 26, 40–45). That is a GPU job. Estimate: 10–20 min per episode on one RTX 4090, so about 2–4 h,

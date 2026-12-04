@@ -6003,3 +6003,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   holds all 12 references (`refs/perc2mc/ep*/`) plus the job, setup and fastpull logs.
   - **Cost (Vast credit): $0.77** ($8.566 → $7.796), for 72 min at $0.482/h plus transfer. Estimate was $1–2.
   - Time split: env 9 min, data 22 min, inputs 29 min (the store-download stall and the hand fixes), mkref 20 min.
+- 21:11–21:30 UTC: **fresh-split scoring done** (12 episodes, 33 holds, 22 registered, 1340 lifted frames). Code
+  byte-identical to 4faaf70 (checked with `git diff`).
+  - **H-fit FALSIFIED on (a):** LP feasibility prox10 T 0.916 → A 0.946 (+0.030 < +0.05).
+  - (b) passes: plausible 0.565 → 0.872; penetration > 10 mm 0.281 → 0.060; opposition 0.814 → 0.931.
+  - (c) passes: image error 51.9 → 18.5 px.
+  - **H-prox NOT FALSIFIED:** 0.946 vs MediaPipe 0.733.
+  - After the verdict:
+    - the white pot is 856 of 1340 lifted frames, with T already at 0.95;
+    - the water pitcher is the exception (MediaPipe 53 / 57, A 11 / 57);
+    - tracking fails on 0, 11, 13 and 23 (58–284 mm; 11 holds);
+    - the episode 0 lid hold fit is 164 px off.
+  - Results: `results/fit-fresh-20261204-4faaf70/`. Per-frame records in the store at
+    `runs/cpu-20261204-fit-fresh-4faaf70/`. README §6.1 and components.md updated.

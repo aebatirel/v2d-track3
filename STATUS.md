@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-04 ~21:15 UTC: hand fit built; fresh-split test pre-registered and running (owner: challenge over, pipeline only)
+## 2026-12-04 ~21:30 UTC: hand fit tested on a fresh split: H-fit falsified on physics only; H-prox holds (owner: challenge over, pipeline only)
 Owner, 21:1x UTC: "the challenge is gone this is just to improve the pipeline". Goal: better hand poses, contacts and
 references, measured on public episodes against mocap. Branch `claude/great-faraday-xvbdpm`.
 - **Fresh split (GPU, owner go-ahead "$1–2"):** box 64131240, run `20261204-refsfresh-4b37922` (RTX 4090 NL,
@@ -23,8 +23,16 @@ references, measured on public episodes against mocap. Branch `claude/great-fara
     - H-prox: fitted-hand prox10 beats MediaPipe on the physics.
   - Fresh scoring runs per episode as references arrive (`fresh_run.sh`), pooled by `merge_fresh.py`. Expected
     ≈ 22:30 UTC.
-- **Next (pipeline):** if H-fit holds, test whether fitted-hand contacts give better robot references (reference QA,
-  contact_retarget stats), before any training spend.
+- **RESULT (21:30 UTC, `docs/research/grasp-vision-2026-12-03/results/fit-fresh-20261204-4faaf70/README.md`).**
+  The box destroyed itself at 21:24; cost $0.77 (credit $7.796).
+  - **H-fit falsified on physics only:** LP feasibility +0.030 (needed +0.05; translation-only was already 0.916).
+  - Geometry passes widely: plausible grasp 0.565 → 0.872, penetration 28 % → 6 %, image 52 → 18 px.
+  - **H-prox holds:** fitted-hand contacts 0.946 vs MediaPipe 0.733 (pitcher handle the exception).
+  - Tracking fails on 4 of 12 fresh episodes (58–284 mm).
+- **Next (pipeline), owner's call:**
+  - (1) build references from fitted-hand contacts and compare `qa_ref` / contact_retarget stats on these 12 episodes;
+  - (2) look at the pitcher-handle failure;
+  - (3) object tracking on episodes 0, 11, 13, 23.
 
 ## 2026-12-03 ~21:30 UTC: new direction (owner): a vision model for grasp type, contact and pressure — PLAN, $0
 Plan: `docs/research/grasp-vision-2026-12-03/README.md` (+ three literature reviews and `feix_taxonomy.csv` there).

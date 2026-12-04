@@ -1,0 +1,7 @@
+{
+ "22": {
+  "ref": "runs/20261204-refsfresh-4b37922/refs/perc2mc/ep22/processed/sequence_id=t3_ep022/robot_name=sharpa_wave/dc9556aad6c2449e9e04c030b8b36e43-0.parquet",
+  "hands": "runs/20261025-g1-022fece/refs/perc2m/ep22/hands.npz",
+  "poses": "runs/20261025-g1-022fece/perc2m/ep22/poses.npz"
+ }
+}
