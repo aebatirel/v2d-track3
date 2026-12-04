@@ -5581,3 +5581,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - The `.done_hands23` marker there is false (stage bug, see above).
   - **Measured cost: Vast credit $10.593 → $9.710 = $0.88.**
   - Score JSONs and the v2 SOMA summary copied into git: `results/p1-20261203-gcpP1-7819f8a/`.
+- 2026-12-04 15:06 UTC: **owner uploaded MANO** to the HF store as `weights/MANO_LEFT.pkl` and
+  `weights/MANO_RIGHT.pkl` (3.82 MB each; LFS oids begin c4022f70… and 45d60aa3…). Verified via the HF API.
+  Next: the MANO stage of P1 (WiLoR + HACO on the Track 3 public episodes, C1–C3), under the existing P1 go-ahead
+  (about $1–2).
+  - Hands23: owner asked how to proceed. Offered: (1) the owner says "accept" and the box downloads once without
+    certificate verification, pinning the sha256 and loading with weights_only; or (2) the owner downloads it in a
+    browser and uploads it to `weights/`. Waiting.
