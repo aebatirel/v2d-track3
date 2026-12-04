@@ -7,6 +7,8 @@
 # Scoring (C1/C3, mocap diagnostics) runs on CPU in the agent's container afterwards.
 # Weights: WiLoR (HF space rolpotamias/WiLoR), HACO checkpoint and demo base data (HF datasets dqj5182/haco-*), all
 # pinned to a revision and checked against the sha256 of their LFS objects (read from the HF API on 2026-12-04).
+# 2026-12-04 run 20261204-gcpP1mano2-717e879 needed hand fixes (work log 16:33-16:45); folded in afterwards: one store
+# file per download, prefetch_weights.sh, dill in the requirements, plain HTTP (no Xet) for the data stage.
 # Outputs: /content/results/gcp_p1_mano/ -> HF store runs/<run_id>/results/gcp_p1_mano/ (watchdog pushes every 30 min).
 . /content/v2d-track3/ops/box/lib.sh
 set -u
@@ -44,6 +46,7 @@ command -v uv > /dev/null || pip install -q uv
 
 stage data 40 "
   set -e
+  export HF_HUB_DISABLE_XET=1   # 2026-12-04: Xet ran at ~0.8 MB/s on the box; plain HTTP fetched a 35 MB video in seconds
   bash $REPO_DIR/pipeline/fetch_data.sh
   ls /content/t3/v/*_a.mp4 | wc -l"
 
@@ -68,7 +71,11 @@ stage env 60 "
 stage weights 60 "
   set -e
   { [ -d $W ] && [ -d $H ]; } || exit 3
-  hf download \$HF_STORE weights/MANO_RIGHT.pkl weights/MANO_LEFT.pkl --repo-type dataset --local-dir /content/mano > /dev/null
+  # One file per call: with several names the CLI lists the whole store repo first, which stalled on 2026-12-04.
+  for s in RIGHT LEFT; do hf download \$HF_STORE weights/MANO_\$s.pkl --repo-type dataset --local-dir /content/mano > /dev/null; done
+  # Parallel, sha256-checked prefetch (one HF connection ran at 0.1-8 MB/s on 2026-12-04); the hf downloads below then
+  # find the files with their local-dir metadata and skip them.
+  bash $G/prefetch_weights.sh
   mkdir -p $W/mano_data $W/pretrained_models
   cp /content/mano/weights/MANO_RIGHT.pkl $W/mano_data/
   hf download rolpotamias/WiLoR pretrained_models/wilor_final.ckpt pretrained_models/detector.pt --repo-type space \

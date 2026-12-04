@@ -1,5 +1,5 @@
 #!/bin/bash
-# Used by hand on box 64097161 (run 20261204-gcpP1mano2-717e879) on 2026-12-04, started through `ops/vast.sh exec`.
+# First used by hand on box 64097161 (run 20261204-gcpP1mano2-717e879, 2026-12-04); called by ops/jobs/gcp_p1_mano.sh since.
 # Parallel-range prefetch of the pinned weights, v2 (2026-12-04). On this host the speed of one HF/CDN connection
 # varies from ~0.1 to ~8 MB/s, so a fixed split waits for its slowest part. v2 is a work queue of 32 MB chunks,
 # 16 at a time; a connection slower than 2 MB/s for 10 s is dropped and the chunk retried on a new connection.
