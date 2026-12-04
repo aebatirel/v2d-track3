@@ -6061,3 +6061,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   numpy z-buffer, synthetic test passed), `ops/box/fetch_file.sh` (parallel ranged fetch with sha256; tested here),
   `ops/jobs/meshtrack.sh` (20 episodes × 3 arms, then mkref references for episodes 0 and 11 on the v2 tracks).
   Pre-registered in `step3_prereg.md` (H-mt1, H-mt2). Vast credit $7.76 at 22:12.
+- 22:15 UTC: **box 64145216 created** for steps 2 + 3: run `20261204-meshtrack-df35f50`, offer 30950580 (RTX 4090
+  NL, $0.462/h), `ops/vast.sh V2D_COMMIT=df35f50… SETUP=none DISK=80 create 30950580 20261204-meshtrack-df35f50
+  'bash ops/jobs/meshtrack.sh'`. Expected 3–5 h ≈ $1.3–2.3 [E]. Credit before: $7.76.
