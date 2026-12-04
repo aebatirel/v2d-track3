@@ -5872,7 +5872,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     The physics comparison depends on the objects.
   - Placement B fell back to WiLoR's monocular placement on many hold frames where our hand had no depth, e.g. 51 of
     70 frames of the episode 2 lid hold.
-- 19:25 UTC: the literature sub-agent's review saved as `lit-modify.md`, with a provenance note: written by the
+- 19:20 UTC: the literature sub-agent's review saved as `lit-modify.md`, with a provenance note: written by the
   sub-agent, sources not re-opened by the main session. Shortlist:
   - H1 oracle diagnostic;
   - H2 normal gate;
@@ -5880,8 +5880,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - FAH zero-shot (GPU, non-commercial weights, SAM licence);
   - physics force × grip / load ratio;
   - Hands23 grasp-head refit.
-- 19:27 UTC: post-hoc diagnostic `scripts/diag_gate_posthoc.py` (Q1: pose or vertex choice? Q2: why is the thumb
+- 19:21 UTC: post-hoc diagnostic `scripts/diag_gate_posthoc.py` (Q1: pose or vertex choice? Q2: why is the thumb
   lost?) started on both splits.
-- 19:30 UTC: **H7 pre-registered** in `scripts/score_h7_egotac_load.py`, before running: within each lift run of ≥ 20
+- 19:23 UTC: **H7 pre-registered** in `scripts/score_h7_egotac_load.py`, before running: within each lift run of ≥ 20
   frames on the 20 public episodes, Spearman ρ of EgoTac total force vs the load |a − g|. Falsified if the median ρ
   ≤ 0.3.
