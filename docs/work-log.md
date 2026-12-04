@@ -5987,3 +5987,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 21:03 UTC: **corrected check: all 12 depth files sha256 OK** against the store. Every episode has poses, hands,
   hands_refined and depth ("inputs ready", 51 min after the job start; of that, ≈ 30 min was the input fetch). mkref
   started at 21:03, two episodes at a time.
+- 21:1x UTC: **owner: "the challenge is gone this is just to improve the pipeline".** Submission questions (eval
+  inference, licences for a submission, leaderboard) no longer drive choices. The aim is better hand poses, contacts and
+  references, measured on the public episodes against mocap. The data-integrity rules still apply to every
+  measurement.
+- 21:07–21:10 UTC: references built for episodes 11 (3 min) and 0 (6 min), both QA-clean (`qa_ref` reasons []).
+- 21:11 UTC: fresh-split scoring started per episode as references reach the store (`scripts/fresh_run.sh`,
+  frozen setting, commit 8585f29); `merge_fresh.py` pools with `summarise()` / `verdict()` at the end.
