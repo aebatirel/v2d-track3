@@ -5667,3 +5667,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - The env stage started at 16:35:44.
   - Mistake, no effect: my first `pkill -f` pattern also matched the exec shell's own command line, so that exec ended
     early. Its first command had already stopped the download.
+- 16:36 UTC: **prefetch v1 too slow at the tail.**
+  - On this host one HF/CDN connection runs anywhere from about 0.1 to 8 MB/s. Some of the 16 fixed parts had
+    finished (160 MB each) while others were at 9 MB, so the slowest part set the pace.
+- 16:37 UTC: **replaced it with v2** (same file, `scripts/box/prefetch_weights.sh`).
+  - A work queue of 32 MB chunks, 16 at a time, from the resolved CDN location.
+  - A connection under 2 MB/s for 10 s is dropped and the chunk retried; sha256 and local-dir metadata as before.
+  - Tested here on detector.pt: 2 s, sha256 OK.
+  - Tested on the box: `hf_hub_download(..., revision=<commit>, local_dir=...)` returned the prefetched file in
+    0.14 s without touching it.
+- 16:37:41 UTC: the env stage finished (2 min), so the job's weights stage started at once. It was on the 2 small
+  MANO files from the store while v2 was still fetching wilor_final.ckpt.
+- 16:38 UTC: **paused the weights-stage shell** (pid 5871, SIGSTOP; its running MANO download continues).
+  - This stops it starting the slow Xet download of wilor_final.ckpt in parallel with the prefetch.
+  - A watcher on the box resumes it (SIGCONT) when the prefetch prints PREFETCH-DONE.
+  - The stage's 60 min timeout keeps counting; the prefetch needs a few minutes.
