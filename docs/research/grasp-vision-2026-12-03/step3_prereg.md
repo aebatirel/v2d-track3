@@ -79,3 +79,26 @@ Go-ahead for the rental at about 21:55 UTC ("you can go ahead with your steps"; 
   - so the v5mix arm reuses the v2 track there instead of re-tracking (marker file `SAME_AS_V2`);
   - those pairs do not enter H-mt1, which uses the six v5 objects only. For H-mt2 they count as a v2 / v5mix tie, which
     the scorer resolves to v2 (the first arm). Hits are unaffected because the two paths are identical.
+
+## Note, 2026-12-04 about 23:30 UTC: obb on a subset (cost), and H-mt2 over different meshes only
+**What happened.** The obb arm on episode 0 took 881 s, against 307 s for v2. The box shape triggered many
+re-detections: 84 implausible poses, 14 re-detections. All 20 episodes would take about 4 h more for obb alone and
+use up nearly all the remaining credit ($7.5).
+
+**What was seen before this choice:**
+- episode 0's two video-fit scores (v2);
+- perc2's own built-in end-of-run score lines in the obb episode-0 log, which perc2 prints on public episodes (vo AUC
+  0.001).
+- No path error from `score_meshtrack.py` had been computed.
+
+**Changes:**
+1. **obb runs on episodes 0, 12, 18, 21 and 31 only.** A gate on the box (`scripts/box/obb_gate_meshtrack2.sh`) stops
+   the other obb runs at start (rc 143).
+   - The subset was chosen by object coverage: pot, lid, blue cup, rack, sweeper, dust pan and pitcher. The beige cup
+     appears only in episode 11, a known swap.
+   - H-mt1's obb sensitivity check is computed on these episodes.
+2. **H-mt2 counts only arms whose meshes differ for that object.** v5mix is a candidate only for the six v5 objects;
+   elsewhere its mesh is byte-identical to v2. Without this, identical-mesh pairs would be trivial hits.
+   - So H-mt2's pairs are: v5 objects (v2 vs v5mix, plus obb where run), and the non-v5 objects of the obb episodes
+     (v2 vs obb).
+   - The INVALID rule (< 10 pairs) is unchanged.

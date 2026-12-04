@@ -6140,3 +6140,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Pitcher feasible in only 0.32 of frames (thumb + palm on the handle).
   - Scan vs our mesh for contacts: 0.966 vs 0.977.
   - Per-frame records and contact dumps: store `runs/cpu-20261204-pm-fresh-a9dda7f/` (store commit f67febad).
+- 23:25 UTC: **step 3 cost control.**
+  - The obb control on episode 0 took 881 s (v2: 307 s): many re-detections on a box shape. Full obb would add about 4 h
+    and exhaust the credit.
+  - A gate daemon on the box now keeps obb only on episodes 0, 12, 18, 21 and 31
+    (`scripts/box/obb_gate_meshtrack2.sh`).
+  - `score_meshtrack.py`: H-mt2 counts only arms whose meshes differ for that object. Dated note in `step3_prereg.md`;
+    no path error had been computed.
+  - Revised estimate: about 4–4.5 h box time in total ≈ $5 [E].

@@ -82,7 +82,9 @@ def main():
     def mt2(arms):
         hits, n, detail = 0, 0, []
         for (ep, o), v in sorted(by.items()):
-            vv = {a: v[a] for a in arms if a in v}
+            # note 2026-12-04 ~23:30 (step3_prereg.md): an arm whose mesh for o is byte-identical to v2's (v5mix on the
+            # non-v5 objects) is not a separate candidate
+            vv = {a: v[a] for a in arms if a in v and not (a == 'v5mix' and o not in V5)}
             if sum(x['tracked'] for x in vv.values()) < 2 or any(x['video_fit'] is None for x in vv.values()):
                 continue
             n += 1
