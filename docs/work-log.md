@@ -5771,3 +5771,88 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - check the FoundationPose/FoundationStereo non-commercial licences for the overlays;
   - keep the V2D CC-BY credit;
   - say the voice is synthetic.
+
+## 2026-12-04: home kit, pick and place on the owner's own SO-101 with one webcam (so101-viz `v2d_demo/home/`)
+- **Ask (owner):** "I have a lerobot at home and a basic webcam, can I do this simulation at home on my robot, like use
+  my robot to see if it can detect the object and move it".
+- **Answer:** yes, with a kit of five steps:
+  - joint map;
+  - lens (optional);
+  - camera and joint zeros from 8 fingertip touches on paper dots;
+  - teach the object (colour click plus measured size);
+  - plan, preview, run.
+  It needs no depth camera, training or GPU. It reuses the SO-101 model and the carry learned from demo_ep11.
+  `--sim SEED` runs any step on a simulated rig, with a scripted person doing the hand steps.
+- **Hardware path:** `RealArm` wraps LeRobot 0.7.0 `SO101Follower`:
+  - `use_degrees=True`;
+  - `max_relative_target` 8°;
+  - `disable_torque_on_disconnect`.
+- **Checked against the real package** (a Python 3.12 venv with `lerobot==0.7.0` and CPU torch):
+  - Keys `shoulder_pan.pos` … `gripper.pos`.
+  - Degrees = (raw − mid)·360/4095; gripper RANGE_0_100.
+  - `connect(calibrate=True)` and `bus.enable_torque/disable_torque`.
+  - Motors are driven through rustypot (`lerobot[feetech]` → `serial-motors`).
+  - `test_lerobot.py` puts LeRobot's own follower in the loop, with a fake rustypot bus backed by the simulated
+    arm's raw ticks and off-centre calibration ranges. Results:
+    - unit checks: reads agree within 0.044°, a 30° step is clipped to 8.0°;
+    - 5/5 runs succeeded on so101-viz 53fc3eb (seeds 500-504).
+- **Install pitfall found:** LeRobot pins `opencv-python-headless`, which has no windows, and the steps need clicks.
+  The README swaps it for `opencv-python`. `cli.check_gui()` stops with the exact fix.
+- **Fixes found by the trials (each measured):**
+  1. *Memory leak:* every trial left a 1280×720 `mujoco.Renderer` open (~175 MB each). The first paired batch
+     (seeds 200-239, est/true) lost its `--lens true` process to the OOM killer at 35/40. Fixed with `SimRig.close()`;
+     a process now stays at 2.1-2.6 GB.
+  2. *Clearance check loophole:* a low rest pose relaxed the 2 mm table clearance for the whole motion. It is now
+     relaxed only within 8° of the rest pose.
+  3. *Cylinders wider than 5.4 cm* were never checked against the jaw opening (boxes were). They succeeded only
+     3/6 in b2. Now refused with "too wide for the gripper".
+  4. *Wrist zero not observable from z = 0 touches:* with the gripper pointing down, a wrist-flex zero error moves
+     the tip sideways, not down. After step 3 the wrist error was a median 1.4°, max 5.7° (b2). The plan then rode
+     the wrist's 95° limit: the real joint stopped first, leaving the hand 9-16 mm off, which knocked objects over
+     (seeds 201, 263). Two changes:
+     - Step 3 now fits the camera pose, the focal length (without a lens file) and the lift/elbow/wrist zeros in
+       one least-squares fit. Residuals are reprojection, tip z and a 3° prior. Wrist error is now median 0.8°,
+       max 3.0° (b3 partial).
+     - The planner keeps 3.5° from every arm joint limit (`LIMIT_MARGIN_DEG`), never narrower than the start pose.
+       6° was tried first: it made seed 243 (a tall box) unreachable.
+     The integral cap went from 4° to 10°. On seed 201 the cap was not the cause (the joint was at its stop), but
+     4° was below the simulated wrist sag of up to ~9°.
+  5. *Box turned in the jaws* (seed 205, and 209 in b3): when squeezed across its long side, the box turned. The
+     grasp check then saw the narrow side and released a box it was holding. Fixes: the planner prefers the narrow
+     side (cost + 1 per cm), and the check accepts either side.
+  6. *LeRobot clip warnings:* while squeezing, every gripper command is clipped. The `lerobot.robots.utils`
+     warnings are silenced; the executor's own 15° lag abort guards the arm joints.
+- **Runs** (all in this container, CPU; `python -m home.test_in_sim --trials 100 --seed0 200 --lens {estimated,true}`;
+  outputs under the session scratchpad `home_b*`, summaries copied to so101-viz `v2d_demo/results/home_sim/`):
+
+  | Batch | Code | Est. lens | Known lens | Note |
+  |---|---|---|---|---|
+  | b1 | pre-fix | 40/40 run | 35/40 run | OOM kill; superseded |
+  | b2 | before fixes 3-6 | 93/100 | 94/100 | |
+  | b3 | fixes 1-4, 6° margin | 60/68 | 62/68 | stopped at 68 to move to the final code |
+  | b4 | 53fc3eb | 93/100 | 94/100 | |
+
+  b4 (final), first column without step 2 (focal length estimated), second with the lens known:
+  - 3 + 3 correct refusals: cylinders of 5.4-5.6 cm, too wide;
+  - failures:
+    - 202 and 291: 5.2 / 5.0 cm cylinders slipped out while carried (both modes);
+    - 257: a tall box clipped on the way down (estimated only);
+    - 252: set down upright but 25 mm off; the box shifted in the jaws.
+  - Gripped side under 4.5 cm: 65/66 and 66/66. 4.5-5.4 cm: 28/31 in both.
+  - Place error (successes): median 4.6 / 4.4 mm, p90 8.9 / 8.6 mm, max 11.6 / 11.3 mm.
+  - Detection: median 1.9 / 1.7 mm.
+  - Camera leave-one-out: median 3.0 / 2.6 mm.
+  - Joint zeros after step 3: median 0.5° / 0.6°, p90 2.3°.
+  - Plan 1.0 s; motion 31 s at half speed.
+  - Step 2 made no measurable difference (the simulated lens has no distortion).
+  - Saved to so101-viz `v2d_demo/results/home_sim/` (bc9faac). The README numbers are in `home/README.md`.
+- **Cost:** CPU in this container only; no GPU rental.
+- **Not tested (needs the real arm):**
+  - servo backlash and sag on the real STS3215 at LeRobot's P = 16;
+  - grip on real objects;
+  - lighting and table colour;
+  - lens distortion (the simulated lens has none);
+  - how well a person holds the L pose.
+- **Next:** the owner runs `--sim` and `test_lerobot` at home, then steps 1-5 with a dry run first. Offered to attach
+  their computer to this session (`request_computer_folder`) to help run it live. Nothing moves without their
+  go-ahead.

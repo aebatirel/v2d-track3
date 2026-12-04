@@ -1,5 +1,32 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-04: home kit, pick and place on the owner's own SO-101 with a webcam (so101-viz `v2d_demo/home/`; done in sim)
+- **Ask (owner):** run this at home on their LeRobot SO-101 with a basic webcam: detect the object and move it.
+- **Kit:** five steps, each with `--sim SEED`:
+  1. joint map;
+  2. lens (optional);
+  3. camera and joint zeros from 8 fingertip touches;
+  4. teach the object;
+  5. plan, preview, run at half speed, with LeRobot's 8° clip and a 15° lag abort.
+  The carry is the one learned from demo_ep11. README: `v2d_demo/home/README.md`. Code: 53fc3eb; results: bc9faac.
+- **Simulation, 100 random scenes ×2:**
+  - 93/100 with the focal length estimated, 94/100 with the lens known;
+  - 3 + 3 of the failures are correct refusals of cylinders over 5.4 cm;
+  - objects under 4.5 cm across: 65/66 and 66/66;
+  - place error median 4.5 mm.
+- **LeRobot 0.7.0:** checked against the real package; the whole flow passes through its `SO101Follower` with a
+  simulated bus (5/5). LeRobot installs headless OpenCV, so the README swaps it.
+- **Fixes found by the trials:**
+  - step 3 now fits the camera together with the lift/elbow/wrist zeros (the wrist zero was invisible to z = 0
+    touches);
+  - the planner keeps a 3.5° margin from joint limits;
+  - too-wide cylinders are refused;
+  - a box that turns in the jaws counts as held;
+  - a renderer memory leak in the test harness (it caused an OOM kill) is fixed.
+- **Not tested on hardware:** servo sag and backlash, grip, lighting, lens distortion.
+- **Next:** the owner tries `--sim` and `test_lerobot` at home, then steps 1-5. Offered to attach their computer to
+  help live; the robot moves only with their go-ahead.
+
 ## 2026-12-03: short narrated video for Roman's contact (so101-viz `v2d_demo/`; video done, other arms open)
 - **Ask (Roman, via the owner):** a shorter, marketing-style version of the explainer, with narration:
   - highlight the method's strong points: one video, an external camera, CPU, end to end, latency;
