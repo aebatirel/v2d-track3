@@ -5953,4 +5953,4 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **Selection rule, written before their results:** the frozen setting is v2 or v3, whichever has the higher dev
     plausible share, provided its dev feasibility and plausible share are each within 0.02 of v1's. If neither
     qualifies, v1 with `tcap_mm` 50.
-- 20:34 UTC: box data stage slow (1.4 / 1.47 GB after 12 min, read timeouts resumed by the client).
+- 20:33 UTC: box data stage slow (1.4 / 1.47 GB after 12 min, read timeouts resumed by the client).
