@@ -5920,3 +5920,25 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `ops/box/store.sh push-run` no longer aborts on a box without `.git` (code-tarball fallback).
   - Plan: one RTX 4090, offer 62371023 (NL, $0.484/h all-in, 32 CPUs, 126 GB). Expected 1–1.5 h ≈ $0.5–0.8 [E].
     Vast credit before: $8.566.
+- 20:11 UTC: **box 64131240 created** (`20261204-refsfresh-4b37922`, RTX 4090 NL, $0.482/h; host: 255 CPUs,
+  1007 GB RAM). Job started 20:12.
+  - The parallel env fetch took 7.6 min for 16.3 GB (≈ 36 MB/s); both parts sha256 OK. Data stage from 20:21.
+- 20:15–20:21 UTC: **hand fit, development version** (commit 6efb826, dev episodes only).
+  - `scripts/hand_fit.py`: delta skinning of the WiLoR MANO output; no MANO model file needed.
+    - Checks: zero parameters reproduce the WiLoR vertices (< 1e-5 mm); bending Index_2 moves only the index
+      (tip 23.7 mm).
+    - Fingertips = vertices 744 / 320 / 443 / 554 / 671 (distance 0 to WiLoR's tip joints).
+  - `scripts/score_fit.py`: translation-only (T, = step 1) vs articulated (A), with prox10 / gate10 sets.
+  - First run, episode 18, defaults (`DEFAULTS` in hand_fit.py), no tuning:
+    - LP feasibility prox10 T 0.683 → A 1.000 (MediaPipe 0.872);
+    - thumb hold median 0.48 → 1.00;
+    - plausible grasp on the mocap surface (thumb + finger within 10 mm, no penetration > 10 mm) 0.594 → 0.904;
+    - image error to MediaPipe keypoints 30.6 → 21.8 px (median over holds).
+    - About 50 s per 160-frame hold on 4 CPUs.
+  - Even our stereo joints reproject 6–18 px from MediaPipe's keypoints (median per joint; image 2028 × 1520,
+    f 1150 px). So part of the 2-D gap is the joint definition.
+  - Metric note: prox10 placement within 10 mm (the draft rule in components.md) is mostly set by object tracking,
+    because prox10 vertices are within 10 mm of our surface by construction (ep18: T 0.848, A 0.878). The
+    pre-registration will use physics, grasp plausibility on the true surface and an image guard instead, fixed
+    before any fresh-split scoring.
+- 20:22 UTC: dev runs on 18 / 24 / 39 started: v0 defaults and v1 (`w2d` 4).
