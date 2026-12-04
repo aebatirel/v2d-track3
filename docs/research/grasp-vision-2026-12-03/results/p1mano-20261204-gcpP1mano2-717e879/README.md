@@ -31,7 +31,7 @@ these results.
 
 | test | measured | threshold | verdict |
 |---|---|---|---|
-| C1 (i) thumb found | median thumb share HACO 0.99 vs MediaPipe 0.30 (+0.69; paired +0.64) | rise ≥ 0.20 | passes, but see the false-contact check |
+| C1 (i) thumb found | median thumb share HACO 0.99 vs MediaPipe 0.30 (+0.69; paired +0.64) | rise ≥ 0.20 | passes (see the false-contact check) |
 | C1 (ii) on the surface | placement B after the fit: 49.2 % of contact vertices within 10 mm of the mocap-posed scan (pooled over 5 holds; per hold 0.42–0.62) | ≥ 50 % | **falsified** (narrowly) |
 | C2 physics | LP feasibility on 571 lifted frames: HACO 0.772, MediaPipe 0.813; without episode 24: 0.664 vs 0.829 | HACO higher | **falsified** |
 | C3 stereo matters | within 10 mm after the fit: B 0.49 vs A (monocular) 0.09; geometry-confirmed thumb share, median: B 0.66 vs A 0.48 | change ≥ 0.05 | not falsified: the stereo wrist fix matters |
@@ -41,8 +41,18 @@ these results.
 - **What was measured:** hands that our own perception places more than 10 cm from every tracked object.
   - HACO marks contact on 404 of 548 such hands (0.74), and the thumb on 229 (0.42).
   - Per episode: 18 → 0.87 / 0.87; 39 → 0.74 / 0.25; 24 → 0.42 / 0.08 (24's object tracking is unreliable).
-- **What this means:** HACO zero-shot over-predicts contact on this egocentric footage. C1 (i) passes largely because
-  HACO marks the thumb almost always, not because it finds the thumb where MediaPipe misses it.
+- **Correction (post-hoc, 2026-12-04 18:12 UTC):** these hands are mostly resting on the table, which is not
+  tracked, so the check does not measure false contact.
+  - First reading, withdrawn: "HACO over-predicts contact", based on this check.
+  - `scripts/diag_far_hands_table.py`, written after the results, splits these hands by height above the table plane
+    in the mocap frame (`diag_far_hands_table.json`).
+  - In episodes 18 and 39, 454 of the 474 matched far hands are within 3 cm of the table, so they are most likely
+    touching it.
+  - HACO marks 0.80 of those in contact (364 / 454). Only 20 hands are clearly in the air (3 cm or more above the
+    table), and HACO marks 9 of them (0.45).
+  - Hands23, on every 6th frame: 0.74 near the table (55 / 74), 0 of 2 in the air.
+- **What this means:** the evidence that HACO over-predicts is weak: 9 of 20 hands in the air. C1 (i) still passes,
+  but "thumb found" means "some thumb vertex marked", which HACO does on almost every frame of a hold.
 
 **Per hold (C1):**
 
@@ -78,9 +88,9 @@ wrong.
     duplicates or false detections (not checked).
 - **Hypotheses only, not tested here:**
   - H-gate: gating HACO contact by distance to the tracked surface (contact = HACO ∧ within d mm after the fit) would
-    remove the far-hand false contacts and lift C2.
+    remove the contact vertices the fit leaves off the held object, and lift C2.
     - Falsified if, on a new pre-registered split (for example the other 17 public episodes, with holds from our
       references), gated HACO's LP feasibility is not above MediaPipe's.
-  - H-domain: HACO's false contacts come from the domain gap: egocentric, gloveless hands close to the camera, versus
-    its training data.
-    - Falsified if the false-contact rate on far hands is as high on HACO's own test footage.
+  - H-domain (weaker after the correction above): HACO marks contact on hands in the air because of the domain gap
+    (egocentric, hands close to the camera) versus its training data.
+    - Falsified if HACO's contact rate on in-air hands is as high on its own test footage. Our sample is 20 hands.

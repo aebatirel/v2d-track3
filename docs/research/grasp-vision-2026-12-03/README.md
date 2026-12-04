@@ -311,9 +311,10 @@ docstring holds every definition). Clarifications of the table:
   - **C1 falsified (narrowly), on part (ii):**
     - placement B after the fit puts 49.2 % of contact vertices within 10 mm of the mocap-posed scan (threshold
       50 %; per hold 0.42–0.62);
-    - part (i) passes (median thumb share 0.99 vs MediaPipe 0.30), but HACO also marks contact on 74 % of hands our
-      perception puts more than 10 cm from every object (the thumb on 42 %). It over-predicts contact on this
-      footage.
+    - part (i) passes (median thumb share 0.99 vs MediaPipe 0.30).
+    - Correction (post-hoc): the pre-registered check found HACO contact on 74 % of hands more than 10 cm from every
+      tracked object. Those hands are mostly resting on the untracked table (454 of 474 within 3 cm of it in
+      episodes 18 / 39). In the air, HACO marks 9 of 20, so the evidence of over-prediction is weak.
   - **C2 falsified:** LP feasibility on 571 lifted frames is 0.77 with HACO vs 0.81 with MediaPipe (0.66 vs 0.83
     without episode 24).
   - **C3 not falsified:** the stereo wrist placement matters.

@@ -5791,3 +5791,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
       `weights/model_hands23.provenance.txt`.
   - The hash is now pinned in `ops/jobs/gcp_p1_hands23.sh` for later runs, which load from the store.
   - The Hands23 stage started at 18:06:07.
+- 18:10 UTC: Hands23 on Track 3 done: 884 frames, 1893 hands, 6.8 frames/s. Pushed early; scored with the
+  pre-registered `score_t3_hands23.py`.
+  - Motion proxy: recall 0.963, precision 0.626 over 693 frames (380 moving).
+  - 8 holds: holding hand in object contact in essentially every sampled frame (median 1.0). Grasp class mostly
+    Pre-Pris; some Pow-Pris on the boards and the ep39 dust pan.
+  - Far hands: 63 / 87 (0.72) in object contact, about HACO's 0.74.
+- 18:12 UTC: **correction to the HACO false-contact reading** (post-hoc; no verdict changes).
+  - Hands23's "object contact" includes furniture, and the table is not tracked. So I split the far hands by height
+    above the table plane (mocap frame, the C1 registration): `scripts/diag_far_hands_table.py`, written after the
+    results.
+  - Episodes 18 and 39: 454 of 474 far hands are within 3 cm of the table. HACO 0.80 in contact, Hands23 0.74.
+  - In the air (≥ 3 cm): HACO 9 of 20, Hands23 0 of 2.
+  - So the 74 % was mostly hands on the table. The claim "HACO over-predicts contact" is withdrawn; the evidence is
+    weak (9 / 20).
+  - Corrected in the MANO results README, README §6.1 and STATUS. C1, C2, C3 and P3 do not depend on this check.

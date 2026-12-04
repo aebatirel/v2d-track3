@@ -45,7 +45,9 @@ Branch `claude/great-faraday-xvbdpm`. CPU only, nothing rented.
     - **Done (2026-12-04 17:27 UTC; box destroyed, 0 instances; $0.80 incl. the stuck first box; credit $8.91).**
       Run `20261204-gcpP1mano2-717e879`. Results: `results/p1mano-20261204-gcpP1mano2-717e879/README.md`.
       - **C1 falsified (narrowly, part ii):** 49.2 % of contacts within 10 mm of the surface (threshold 50 %).
-        - Part (i) passes (thumb share 0.99 vs 0.30), but HACO marks contact on 74 % of hands far from any object.
+        - Part (i) passes (thumb share 0.99 vs 0.30).
+        - The "74 % false contact on far hands" reading was withdrawn (post-hoc): those hands mostly rest on the
+          untracked table. In the air, 9 of 20.
       - **C2 falsified:** LP feasibility 0.77 (HACO) vs 0.81 (MediaPipe).
       - **C3 not falsified:** stereo wrist placement matters (0.49 vs 0.09 within 10 mm).
       - **P3 falsified:** median ρ −0.25.
