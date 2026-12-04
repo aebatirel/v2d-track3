@@ -86,3 +86,41 @@ python docs/research/grasp-vision-2026-12-03/scripts/pressure_map.py --box WILOR
   --gt T3_PUBLIC --scans SCAN_ROOT --lib meshes/library_v2 --out pm_fresh.json --scan_fit --dump DUMP_DIR
 ```
 Run per episode (2 workers), then pooled with the script's own `summarise()` / `verdict()`.
+
+## Amendment, 2026-12-04 about 22:20 UTC: after dev 18 and 24, before any fresh-split run
+**What dev showed.**
+- Pooled dev 18, 24 and 39: H-mu and H-pm are not falsified. Feasibility agreement 0.984, ρ 0.85, μ_min ≤ 1 in 0.944
+  of frames.
+- **H-hd fails on dev: AUROC 0.37.** The hand gap on episode 24's three "not tracked" holds is 0.0–0.1 mm, the same as
+  on tracked holds.
+- **Cause, a [D] diagnostic: episode 24 is an identity swap.**
+  - Our `wooden_piece_1` track follows the mocap `wooden_piece_2` (centroid path error 8.2 mm after one rigid
+    alignment) and vice versa (5.6 mm).
+  - The two boards relative to each other are wrong by 299 mm.
+  - So the hand really is on the physical object we track; only the name is wrong. Episode 18 gives 2.2 and 1.6 mm on
+    its own names, and 20 mm crossed.
+- A hand-gap test cannot see a swapped name, by construction. The pre-registered label "path error > 20 mm" mixes
+  swaps, which are invisible to it, with misplaced poses, which it is meant to catch.
+- A second weakness, seen in the code and not in data: the smallest |signed distance| is near 0 whenever the hand
+  crosses the surface at all, however deep it goes.
+
+**Changes, written before any fresh-split run:**
+1. **H-hd stays exactly as written** and is reported with its verdict.
+2. **New H-hd-b**, written now:
+   - Label, [D] only:
+     - **misplaced** = not tracked, and our track follows no other object of the episode either: ADD-S path error
+       after W and X against every other mocap object > 20 mm;
+     - **swapped** = not tracked but within 20 mm of another object. Swapped holds are left out of H-hd-b and counted
+       separately.
+   - Score: **penetration-aware gap** = median over frames of |smallest signed distance| of the object-free hand to
+     our surface. If no vertex is inside, this is the outside gap; otherwise it is the penetration depth.
+   - **Not falsified if AUROC (misplaced vs tracked) ≥ 0.90.**
+   - **INVALID** with fewer than 2 misplaced holds or no tracked hold.
+3. **Positive control, descriptive and with no verdict:** the same gap with our object displaced by 20 and 50 mm
+   along ±x, ±y, ±z in its own frame, against the undisplaced tracked holds. This checks that the measure can see a
+   misplacement at all, independently of how many real ones the split has.
+4. The cross terms are reported, also without a verdict: the original gap against the misplaced label, and the new gap
+   against the original label.
+
+H-mu, H-pm, their thresholds and the tracked definition (≤ 20 mm on the object's own name) are unchanged. Dev numbers
+for the new items come from a dev rerun with the amended code (`scripts/pressure_map.py`, commit after this note).

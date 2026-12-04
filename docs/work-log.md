@@ -6064,3 +6064,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 22:15 UTC: **box 64145216 created** for steps 2 + 3: run `20261204-meshtrack-df35f50`, offer 30950580 (RTX 4090
   NL, $0.462/h), `ops/vast.sh V2D_COMMIT=df35f50… SETUP=none DISK=80 create 30950580 20261204-meshtrack-df35f50
   'bash ops/jobs/meshtrack.sh'`. Expected 3–5 h ≈ $1.3–2.3 [E]. Credit before: $7.76.
+- 22:16 UTC: **dev 18 and 24 done** (step 1, CPU). Pooled dev 18 / 24 / 39 (8 holds):
+  - H-mu and H-pm are not falsified: μ_min ≤ 1 in 0.944 of frames; feasibility agreement 0.984; ρ 0.854; 318 frames.
+  - **H-hd fails on dev: AUROC 0.367.** Episode 24's "not tracked" holds have a hand gap of 0.0–0.1 mm.
+  - **[D] cause: episode 24 is an identity swap of the two boards.**
+    - Our `wooden_piece_1` follows the mocap `wooden_piece_2` at 8.2 mm, and vice versa at 5.6 mm.
+    - Relative pose of the boards: 299 mm wrong.
+    - Checked with `scripts/swap_check.py` and `scripts/shared_err_check.py`.
+  - The hand is on the physical object we track; a hand-gap test cannot see a swapped name.
+- 22:20 UTC: **pre-registration amended before any fresh-split run** (`step1_prereg.md`, dated section):
+  - H-hd is kept as written;
+  - new H-hd-b: swap-aware label (misplaced = follows no object of the episode within 20 mm), penetration-aware gap,
+    AUROC ≥ 0.90;
+  - a synthetic displaced-object control (20 and 50 mm), descriptive.
+  - Dev rerun with the amended code started at 22:19 (3 workers).

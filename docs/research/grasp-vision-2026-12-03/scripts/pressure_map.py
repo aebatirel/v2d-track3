@@ -260,6 +260,13 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
             h['fit_seconds'] = round(time.time() - t0, 1)
             gap = [float(np.abs(surf[obj].signed(x['F0'])[0]).min()) for x in Fr]
             h['hand_gap_mm'] = round(1000 * float(np.median(gap)), 1)
+            # amendment 2026-12-04 ~22:20 (step1_prereg.md): penetration-aware gap = |smallest signed distance|
+            # (outside gap if no vertex is inside, penetration depth otherwise), and a synthetic positive control:
+            # the same with our object displaced by 20 / 50 mm along +-x, +-y, +-z (object frame).
+            gp = lambda dlt: float(np.median([abs(float(surf[obj].signed(x['F0'] - dlt)[0].min())) for x in Fr]))
+            h['hand_gap_pen_mm'] = round(1000 * gp(np.zeros(3)), 1)
+            h['hand_gap_pen_displaced_mm'] = {str(m): [round(1000 * gp(m / 1000 * e), 1) for e in np.r_[np.eye(3), -np.eye(3)]]
+                                              for m in (20, 50)}
             for x in Fr:
                 for p in placements:
                     S = surf[obj] if p == 'A' else scan_s[obj]
@@ -299,12 +306,20 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
     rows = pq.read_table(Path(gt_root) / 'data' / 'chunk-000' / f'episode_{ep:06d}.parquet',
                          columns=['observation.objects']).column('observation.objects').to_pylist()
     Tg = min(Tn, len(rows))
-    path = {}
+    path, follow = {}, {}
     for o in sorted({h['object'] for h in holds}):
         GT = np.stack([T_of(np.array([x for x in r if x['name'] == o][0]['pose'], float)) for r in rows[:Tg]])
         pts = scan_s[o].P[np.random.default_rng(0).choice(len(scan_s[o].P), 300, replace=False)]
         W, X, e = align_WX(PW[o][:Tg], GT, pts)
         path[o] = round(1000 * e, 1)
+        # amendment (step1_prereg.md): does our track of o follow ANOTHER object of the episode (identity swap)?
+        follow[o] = {}
+        for b in sorted({x['name'] for x in rows[0]} - {o}):
+            if b not in scan_s:
+                continue
+            GTb = np.stack([T_of(np.array([x for x in r if x['name'] == b][0]['pose'], float)) for r in rows[:Tg]])
+            ptsb = scan_s[b].P[np.random.default_rng(0).choice(len(scan_s[b].P), 300, replace=False)]
+            follow[o][b] = round(1000 * align_WX(PW[o][:Tg], GTb, ptsb)[2], 1)
         j = [x['name'] for x in rows[0]].index(o)
         Xo = np.array([r[j]['pose'][:3] for r in rows], float)
         R = Rot.from_quat(np.array([r[j]['pose'][3:7] for r in rows], float)[:, [1, 2, 3, 0]])
@@ -328,6 +343,10 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
     for h in holds:
         h['path_error_mm'] = path.get(h['object'])
         h['tracked'] = h['path_error_mm'] is not None and h['path_error_mm'] <= 20
+        fo = follow.get(h['object'], {})
+        h['path_error_other_mm'] = fo
+        h['swapped'] = (not h['tracked']) and any(v <= 20 for v in fo.values())
+        h['misplaced'] = (not h['tracked']) and not h['swapped']
     return holds, rows_out
 
 
@@ -343,6 +362,31 @@ def summarise(holds, rows):
         s['H-hd'] = {'auroc': round(float(np.mean([(p > n) + 0.5 * (p == n) for p in pos for n in neg])), 3),
                      'gap_failed_mm': sorted(pos), 'gap_tracked_mm_median': float(np.median(neg)),
                      'gap_tracked_mm_max': float(np.max(neg))}
+    # amendment (step1_prereg.md): H-hd-b, swap-aware label (misplaced = follows no object of the episode within
+    # 20 mm), penetration-aware gap; and the 2 x 2 cross of labels and gaps, descriptive
+    def auroc(lab, sc):
+        pos = [g for g, y in zip(sc, lab) if y]
+        neg = [g for g, y in zip(sc, lab) if not y]
+        return round(float(np.mean([(p > n) + 0.5 * (p == n) for p in pos for n in neg])), 3) if pos and neg else None
+    Hh = [h for h in holds if 'hand_gap_pen_mm' in h and 'misplaced' in h]
+    if Hh:
+        lb = [h['misplaced'] for h in Hh]
+        s['H-hd-b'] = {'misplaced_holds': int(sum(lb)), 'swapped_holds': int(sum(h['swapped'] for h in Hh)),
+                       'tracked_holds': int(sum(h['tracked'] for h in Hh)),
+                       'auroc': auroc([y for y, h in zip(lb, Hh) if not h['swapped']],
+                                      [h['hand_gap_pen_mm'] for h in Hh if not h['swapped']]),
+                       'gap_pen_misplaced_mm': sorted(h['hand_gap_pen_mm'] for h in Hh if h['misplaced']),
+                       'gap_pen_swapped_mm': sorted(h['hand_gap_pen_mm'] for h in Hh if h['swapped']),
+                       'gap_pen_tracked_mm': sorted(h['hand_gap_pen_mm'] for h in Hh if h['tracked']),
+                       'cross_auroc': {'orig_gap_vs_misplaced': auroc([y for y, h in zip(lb, Hh) if not h['swapped']],
+                                                                      [h['hand_gap_mm'] for h in Hh if not h['swapped']]),
+                                       'pen_gap_vs_not_tracked': auroc([not h['tracked'] for h in Hh],
+                                                                       [h['hand_gap_pen_mm'] for h in Hh])}}
+        tr = [h for h in Hh if h['tracked']]
+        if tr:   # synthetic positive control: displaced copies of tracked holds against the tracked holds themselves
+            s['H-hd-b']['control_auroc'] = {m: auroc([True] * (6 * len(tr)) + [False] * len(tr),
+                                                     [g for h in tr for g in h['hand_gap_pen_displaced_mm'][m]]
+                                                     + [h['hand_gap_pen_mm'] for h in tr]) for m in ('20', '50')}
     R = [r for r in rows if r.get('lifted') and (r['ep'], r['object']) in tracked and 'A' in r]
     s['lifted_tracked_frames'] = len(R)
     if R:
@@ -376,6 +420,10 @@ def verdict(s):
     v = {}
     v['H-hd'] = ('INVALID: needs failed and tracked holds' if 'H-hd' not in s else
                  'not falsified' if s['H-hd']['auroc'] >= 0.9 else 'falsified: AUROC < 0.9')
+    hb = s.get('H-hd-b', {})
+    v['H-hd-b'] = ('INVALID: needs >= 2 misplaced and >= 1 tracked hold'
+                   if hb.get('misplaced_holds', 0) < 2 or not hb.get('tracked_holds') else
+                   'not falsified' if hb['auroc'] >= 0.9 else 'falsified: AUROC < 0.9')
     if s.get('lifted_tracked_frames', 0) < 100:
         v['H-mu'] = v['H-pm'] = 'INVALID: fewer than 100 lifted frames on tracked objects'
         return v
