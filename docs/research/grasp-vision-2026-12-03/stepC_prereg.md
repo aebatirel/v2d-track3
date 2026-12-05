@@ -1,4 +1,4 @@
-# Pre-registration: a masked fit-to-video score (step C; written 2026-12-05 about 07:45 UTC, before any mask exists)
+# Pre-registration: a masked fit-to-video score (step C; written 2026-12-05 about 07:22 UTC, before any mask exists)
 
 Owner, 2026-12-05 about 07:10 UTC: "Okay go ahead with all". That covers the GPU run stated at "about $1–2" for this
 step.

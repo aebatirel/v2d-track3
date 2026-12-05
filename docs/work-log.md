@@ -6204,3 +6204,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - step 3: 5 tracks relabelled (ep11 blue cup v2 + v5mix, ep13 blue cup v5mix, 2 obb). Under the new label H-mt1's
       "no more failures" clause would fail (v5mix 2, v2 1); diff of medians +0.25 mm; H-mt2 0.875.
   - Published verdicts stand; the result is reported as a post-hoc qualifier for the blue cup.
+- 07:20 UTC: literature check (subagent) recorded in `lit-paths-plausibility-masks.md`.
+  - BOP replaced ADD-S with VSD / MSSD / MSPD because ADI "can be un-intuitively low".
+  - SporeAgent-style surface penetration (ε 1 cm) is the plausibility signal for step B.
+  - Mask IoU is hurt by hand occlusion for every arm alike.
+- 07:22 UTC: **step C pre-registered** (`stepC_prereg.md`, commit b960688), before any mask existed:
+  - H-mask1: v2 over v5mix for the blue cup in episodes 13 and 22;
+  - H-mask2: H-mt2's rule with masked IoU, ≥ 0.80 and ≥ 7 of 10 hits where the choice matters;
+  - H-mask3: AUROC ≥ 0.90 as a failure flag; video_fit's AUROC is 0.928.
+  - `masked_fit.py` checked with stand-in masks on episode 12: v2 1.0, v5mix 0.66–0.83, obb 0.0–0.48.
+- 07:24 UTC: **box 64203730 created**, run `20261205-maskvid-b960688`, RTX 5090 California (offer 62356952,
+  $0.521/h):
+  `ops/vast.sh V2D_COMMIT=b960688… SETUP=none DISK=80 create 62356952 20261205-maskvid-b960688 'bash ops/jobs/maskvid.sh'`.
+  - Expected 45–60 min ≈ $0.5–0.7 [E]. Credit before: $4.36.
