@@ -90,6 +90,7 @@ def build_xml(S, hands, hand_dir, dt, obj_pose0):
                  f'<inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>'
                  f'<geom name="hand{h}_c" type="mesh" mesh="hand_c" solref="{HAND_SOLREF}"/>' + ''.join(fing) + '</body>')
         E.append(f'<weld body1="tgt{h}" body2="hand{h}" solref="0.01 1" relpose="0 0 0 1 0 0 0"/>')
+        E.append(f'<joint joint1="jL{h}" joint2="jR{h}" solref="0.005 1" solimp="0.95 0.99 0.001"/>')   # amendment 2
         C += [f'<exclude body1="hand{h}" body2="fL{h}"/>', f'<exclude body1="hand{h}" body2="fR{h}"/>']
     for i, h1 in enumerate(hands):                       # the two grippers on ep18 do not collide with each other
         for h2 in hands[i + 1:]:
@@ -227,8 +228,9 @@ def pyramid(n):
 
 
 def fmin_lp(con, com, s_dir, Ws):
-    """con: list of (finger 'L'/'R', point_obj, normal_obj into the object). Smallest equal per-finger squeeze F such that
-    the contact forces equal W on every frame (torque about the COM zero). Returns F or inf."""
+    """con: list of (finger 'L'/'R', point_obj, normal_obj into the object). Smallest per-finger actuator force F such
+    that the contact forces equal W on every frame (torque about the COM zero). The fingers are coupled (amendment 2):
+    the two fingers' contact forces along their closing directions sum to 2F. Both fingers must touch. Returns F or inf."""
     if not con or {c[0] for c in con} != {'L', 'R'}: return float('inf')
     E = np.concatenate([pyramid(n) for _, _, n in con])                                # (4nc, 3)
     Rr = np.concatenate([np.repeat((p - com)[None], 4, 0) for _, p, _ in con])
@@ -242,8 +244,8 @@ def fmin_lp(con, com, s_dir, Ws):
             row = np.zeros(N); row[o:o + nv] = E[:, r]; Aeq.append(row); beq.append(W[r])
         for r in range(3):
             row = np.zeros(N); row[o:o + nv] = Tq[:, r]; Aeq.append(row); beq.append(0.0)
-        for s in 'LR':
-            row = np.zeros(N); row[o:o + nv] = (E @ s_dir[s]) * (fing == s); row[0] = -1; Aeq.append(row); beq.append(0.0)
+        row = np.zeros(N); row[o:o + nv] = np.where(fing == 'L', E @ s_dir['L'], E @ s_dir['R']); row[0] = -2   # amendment 2:
+        Aeq.append(row); beq.append(0.0)                                   # coupled fingers, the two squeezes sum to 2F
     c = np.zeros(N); c[0] = 1
     r = linprog(c, A_eq=np.array(Aeq), b_eq=np.array(beq), bounds=[(0, None)] * N, method='highs')
     return float(r.x[0]) if r.status == 0 else float('inf')
