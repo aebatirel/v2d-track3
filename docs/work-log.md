@@ -6384,3 +6384,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     (≥ 20 frames); carry prior median ≤ 30 mm and p90 ≤ 60 mm.
   - N4 done earlier (range effect). mkref needs the GPU environment, so pressure maps on corrected tracks need a
     second small GPU batch (cost to be stated first).
+- 11:50 UTC: **N3 diagnosis (ep 22 pitcher, local, MANO numbers as summaries only):**
+  - 25 of the 79 matched hold frames (mid-pour) have no MediaPipe measurement, hence no stereo depth.
+  - There the hand is placed from WiLoR's monocular depth, which is 4 cm to 3.7 m off. The fit can move it only a few
+    cm (tfit cap 3 cm, contact pull within 15 mm), so it never reaches the handle. This gives the 22 lifted frames with
+    zero contacts, even on the scan.
+  - [H] Fix: in hold frames without stereo depth, choose the depth along WiLoR's camera ray at which the hand touches
+    the held object (hand–object contact as a monocular depth cue). To be pre-registered and tested on the other
+    episodes' non-stereo frames (eps 42 / 43 have them too).
+- 11:52 UTC: **N1 / N2 hand-check RESULT** (`results/handcheck-20261205/`): nothing adopted.
+  - H-sep1 falsified: 9 / 63 = 0.14. All 9 on obb tracks already 83–390 mm off; 0 alarms on the 55 correctly tracked
+    held objects.
+  - H-sep2 descriptive only: no other mid-hold loss exists.
+  - H-rise1 falsified: 5.3 % of true-lift frames flagged (pivoting dust pan / sweeper lifts).
+  - H-rise2 falsified: 7 / 435 (false lifts on already-lost tracks).
+  - H-carry falsified: 56 / 150 mm. MediaPipe palm rotation, about 29°; ep 23 carry 209 mm against the lost track's
+    212.
+  - Post-hoc: the grasp-point rise separates ep 11 (ratio ≤ 0.09) from all real lifts (≥ 0.42). Hypothesis only.
+  - Next for N1: R-sep as a re-detection trigger inside perc2 next to TRACK_GUARD (GPU; cost to be stated first).
