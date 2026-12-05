@@ -84,7 +84,20 @@
     - Keep `HAND_GUARD` off.
     - [H] Next: accept only grip-consistent candidates. Testing that needs a GPU run that dumps all candidates (about
       $0.4).
-  - Credit $3.25; no machine running.
+  - **13:11 owner "Do whats neccesary":** `pressure_map.py --anchor` is now the default; N1b run (grip rule + candidate
+    dump, `stepN1b_prereg.md`).
+  - **13:46 N1b RESULT** (`results/n1b-20261205/`; box 64243726, $0.47, self-destroyed 13:39):
+    - H-g2 and H-g3 falsified; H-g1 vacuous (nothing accepted). Over the whole episode the grip arm is worse than no
+      guard (board 2 near in 45 % of frames, against 69 %).
+    - Q1: correct candidates exist only in frames 149–155 (2–17 mm) and at the set-down (242–248), none in 158–239.
+    - The wrist test separates right (5.2–5.9 cm) from wrong (14.4–28.1 cm) on this episode, but the 5 cm bar rejected
+      the right ones.
+    - Post hoc, four causes: the right proposal at the trigger was the other board's and was cut by GUARD_K = 4;
+      re-detection every 10 frames misses 152/155; the hand-lost state never ends, so the table-test recovery at ~245
+      is blocked; and from 158 board 2 is carried over board 1, every proposal merges the two boards, and
+      registration lands on board 1.
+    - Keep both guards off. [H] Next: depth-ordered mask split using the tracked board 1 (CPU check first, $0).
+  - Credit $2.74; no machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

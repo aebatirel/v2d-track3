@@ -6469,3 +6469,29 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   57425532, $1.341/h): `ops/vast.sh V2D_COMMIT=b44538e… SETUP=none DISK=80 create 57425532 20261205-handguard23b-b44538e
   'bash ops/jobs/handguard_23b.sh'`. Credit before: $3.214 (was $3.246 just after the N1 box; $0.03 of trailing
   charges). Ledger: planned $0.4.
+
+## 2026-12-05 13:46 UTC: N1b result (box 64243726, $0.47): grip rule falsified; the carry is a merged-mask problem
+- **Run:** box 64243726 self-destroyed 13:39 (job 17 min).
+  - perc2 grip+dump rc 0 in 607 s; camera trajectory = step 3 (3e-8).
+  - Guard on raw wp1 (physical board 2): separation at 149, reacquired 0, held 109.
+  - 272 candidates dumped; identity_fix swapped/Rx; mkref `hggrip` qa_ref pass.
+  - Credit 3.214 → 2.743 (13:43): **$0.47** (estimate $0.35–0.45). Ledger actual added.
+  - Outputs in the store: `runs/20261205-handguard23b-b44538e/` (+ `posthoc/n1b_posthoc_full.json`).
+- **Scoring** (`score_n1b.py`, written before output; `results/n1b-20261205/score_n1b.json`):
+  - H-g1 not falsified but vacuous (nothing accepted); H-g2 falsified (0 % near in 146–244); H-g3 falsified (ADD-S
+    34.1 mm).
+  - Whole episode: board 2 near in 44.6 % of frames, against 69.2 % off and 70.5 % on.
+  - Q1: near candidates in 6 of 34 dumped frames: 149, 152, 155 (17, 2.1, 5.9 mm) and 242–248; none in 158–239.
+  - Q2: R0 accepts 15 (precision 0.27, recall 0.31); R1 accepts 0. Near R0 candidates have wrist 5.2–5.9 cm, wrong
+    ones 14.4–28.1 cm.
+- **Post hoc** (`scripts/n1b_posthoc.py`, mocap for diagnosis only):
+  - At 149 the right proposal was assigned to the other board; `candidates(keep_taken)` put it last and GUARD_K = 4 cut
+    it. The 4 tried were wrong.
+  - Re-detection every 10 frames: only 149 of 149–155 was tried.
+  - The hand-lost state never ends while the hand is measured, so the table-test recovery at ~245 (off and on arms:
+    9 mm at 246) was blocked. The grip arm stays at 190–200 mm.
+  - From 158 board 2 is carried over board 1 and stacked on it (6–7 cm nearer the camera).
+    - In all 27 frames 161–239 the proposal covering board 2 also covers board 1 (90–98 % in 21 frames, 38–46 % in 6).
+    - Registration lands on board 1 (6–13 mm from its true centroid).
+- **Decision:** keep HAND_GUARD and HAND_GUARD_GRIP off. [H] Depth-ordered mask split with the tracked board 1, CPU
+  check first ($0). The ~2 GB depth cache can be read per frame with HTTP range requests.
