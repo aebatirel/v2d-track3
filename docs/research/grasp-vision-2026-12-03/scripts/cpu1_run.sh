@@ -3,7 +3,10 @@
 # Arms per development episode (39, 18): copied (before the GPU search), gpu-searched (the recipe's baked reference, no
 # RL), cpu-searched (the recipe's search on CPU with 8 candidates x 4 copies). Each arm is rescored per hold as 8 copies
 # (jitter 0.005), window frame 0 to the end.
-# Usage: cpu1_run.sh STORE_DL_ROOT OUT_DIR       (STORE_DL_ROOT holds runs/20261024-ev3-2c1e4dd/...)
+# Usage: cpu1_run.sh STORE_DL_ROOT OUT_DIR [STAGE [EPS]]  (STORE_DL_ROOT holds runs/20261024-ev3-2c1e4dd/...)
+#   STAGE all (default): rescores of copied and gpu-searched, then the CPU searches; STAGE search: only the CPU searches
+#   and their rescores for EPS (2026-12-05 20:48: the first run was stopped by the session's 30-min background limit
+#   during the ep18 search).
 # Needs: FlashCHORD at $FCD with its venv, flashchord_conf embodiments copied in, /content/refs/sf/ep<N> linked to the
 # run's refs/sf/ep<N> (the references name those asset paths).
 set -u
@@ -40,12 +43,13 @@ cpusearch() {   # cpusearch EP COPIED_REF -> prints the final baked reference
   done
   echo $cur
 }
-for ep in 39 18; do
+STAGE=${3:-all}; SEPS=${4:-"39 18"}
+[ $STAGE = all ] && for ep in 39 18; do
   C=$(tree $ep copied $B/results/glock_public/ep$ep/evolve/ref_before_evolve.parquet)
   rescore $ep copied $C
   rescore $ep gpu $B/refs/glock/ep$ep/$(hive $ep)/ref_gl_ilc.parquet
 done
-for ep in 39 18; do
+for ep in $SEPS; do
   C=$O/trees/ep$ep/copied/$(hive $ep)/ref.parquet
   F=$(cpusearch $ep $C)
   rescore $ep cpu $F
