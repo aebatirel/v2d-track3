@@ -7068,7 +7068,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - post-hoc scripts `scripts/cpu3_hold_track.py`, `cpu3_slip.py`, `cpu3_collect.py`.
 - No machine running. Cost of today's CPU studies: $0.
 
-## 2026-12-05 22:08 UTC: why the pressure-map grasps fail: simulator contact settings (measured)
+## 2026-12-05 22:28 UTC: why the pressure-map grasps fail: simulator contact settings (measured)
 - **Owner asked:** why do we fail to grab it if we apply the same load and force as the real hand?
 - **Measured** (`scripts/sim_contact_params.py` on the ep39 A6 scene, `sharpa_hands_mid`, CPU):
   - every geom has condim 3: point contacts with sliding friction only, no torsional friction;
