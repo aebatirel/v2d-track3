@@ -124,8 +124,10 @@
       from an unseeded `np.random.choice` for meshes over 10000 vertices (white_pot, water_pitcher, plastic_dish_rack).
       The pre-registered H-rec3 rule counts that as harm. Post hoc (`n1e_posthoc_diam.py`): only changed-diameter
       objects move; all others are bit-identical. [H] Fix to propose: seed the draw (changes those tracks).
-    - **16:02 retry running:** box 64262519 (Germany, $1.015/h), run `20261205-handrecover2-98eab1d`; ep 23 plus the
-      13 remaining no-harm eps; pipeline code unchanged. Ledger planned $0.85. Credit $2.13 before.
+    - **16:02 retry 1:** box 64262519 (Germany) ran ~100× slow on CPU (broken host); destroyed at 16:34, $0.57.
+    - **16:35 retry 2 running:** box 64266538 (RTX PRO 6000 WS, Czechia, $1.539/h), run `20261205-handrecover3-3e47e62`
+      (job adds a slow-host check; pipeline unchanged). Ledger planned $0.90. Credit $1.55 before; N1e total about
+      $1.85 if it works. If it fails, stop and ask the owner.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

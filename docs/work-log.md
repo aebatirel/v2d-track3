@@ -6597,3 +6597,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `ops/vast.sh V2D_COMMIT=98eab1d… SETUP=none DISK=80 create 44105437 20261205-handrecover2-98eab1d
     'NOHARM="13 21 22 24 26 31 39 40 41 42 43 44 45" bash ops/jobs/handrecover.sh'`.
   - Box 64262519, RTX PRO 6000 Max-Q, Germany, $1.015/h, $2.67/TB. Created 16:02. Ledger planned $0.85.
+
+## 2026-12-05 16:36 UTC: first retry host ~100× slow; destroyed; second retry
+- Box 64262519 (Germany, offer 44105437) took 5 min for env, then ran ~100× slow on CPU:
+  - 158 s to read ep 23's frames (1.5 s on the first box), 655 s to load the cached depth (1.8 s);
+  - ep 13 needed 415 s to reach its first detection; GPU at 0 %;
+  - a 2000×2000 numpy matmul did not finish in 70 s. Disk reads were 703 MB/s.
+- No episode had finished after 21 min of tracking, and the expected time was far beyond the approval. Destroyed by
+  hand at 16:34. This was a broken host, not a time cutoff on a job making progress. Credit 2.127 → 1.553: **$0.57**
+  (ledger actual).
+- Job commit 3e47e62 adds a host check at start: a 5e6 Python loop (≤ 3 s) and three 1500² numpy matmuls (≤ 10 s);
+  a slow host exits at once and the box destroys itself. Local: 0.18 / 0.16 s. `pipeline/` unchanged from 696629c.
+- **Second retry:**
+  - `ops/vast.sh V2D_COMMIT=3e47e62… SETUP=none DISK=80 create 58647077 20261205-handrecover3-3e47e62
+    'NOHARM="13 21 22 24 26 31 39 40 41 42 43 44 45" bash ops/jobs/handrecover.sh'`.
+  - Box 64266538, RTX PRO 6000 WS, Czechia, $1.539/h, $2.67/TB. Ledger planned $0.90.
+  - N1e so far $0.95; with this run about $1.85, inside the approved $1–2. If this attempt fails, stop and ask the
+    owner.
