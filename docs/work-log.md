@@ -7109,3 +7109,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - v1 at 10 ms (G0 / G1 / G2): ep39 pan 0.175 / 0.246 / 0.187; ep18 pan 0.369 / 0.687 / 0.575; ep18 sweeper
     0.388 / 0.604 / 0.509.
 - **23:00:** v2 running at 10 ms and 2 ms, both episodes. CPU, $0.
+
+## 2026-12-05 23:08 UTC: F1 RESULT
+- **Run:** v2 (154ffe21) at 10 ms and 2 ms, both episodes, 23:00–23:06, CPU.
+- **Logging-only rerun** at 6fdbf674: identical numbers.
+- **Write-up:** `results/f1-20261205/README.md`.
+- **G1 (closest to the human pair), 10 ms:** 0.244 / 0.741 / 0.633; on path 0 / 1 / 6 of 8.
+  - G0: 0.175 / 0.369 / 0.393. G2: 0.195 / 0.635 / 0.482.
+- **Verdicts:** H-F0 holds; H-F1 falsified (sweeper only); H-F2 falsified (ep39); H-F3 holds. 2 ms: the same
+  verdicts.
+- **Post-hoc:** the pans pivot about the jaw axis and fall out. The rollout has 1–3 point contacts per jaw (condim 3),
+  where the load LP assumed 4–15.
+- **Unit check:** the gripper holds and tilts a 0.3 kg box with ≤ 2.3 mm slip.

@@ -1412,3 +1412,30 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - First submission after the robot's losses: about 0.60–0.75.
 - After fixes: about 0.75–0.85.
 - The first public end-to-end test replaces these guesses.
+
+## 2026-12-05 23:08 UTC: F1 RESULT, a Franka gripper where the human pressed (`results/f1-20261205/`)
+- **Owner, about 22:30:** use a simple Franka gripper at the place closest to the human's pressure.
+- **Setup:** standalone MuJoCo with FlashCHORD's scene and settings (10 ms step). No-hands floor 0.1754 / 0.6184 against
+  0.176 / 0.619 (H-F0 holds).
+- **Three amendments, each before its run:** 10 ms step; fingers coupled as on the real hand; fingers must not cross.
+  Earlier runs kept as v0 / v1. The verdicts would be the same on v1.
+- **G1** (collision-free, holds the load at ≤ 35 N, closest to the human thumb-vs-fingers pair). 8-copy mean, then on
+  path out of 8:
+  - ep39 pan: 0.244, 0 of 8;
+  - ep18 pan: 0.741, 1 of 8;
+  - ep18 sweeper: 0.633, **6 of 8**.
+- **Verdicts:**
+  - H-F1 (on path ≥ 6/8 on every hold): falsified. It holds on the sweeper only.
+  - H-F2 (≥ the GPU-searched Sharpa): falsified by ep39 (0.244 vs 0.787). On ep18, G1 scores above every Sharpa grasp,
+    but the pan row's margin comes from the sweeper; the pan itself is below its floor.
+  - H-F3 (G1 ≥ G0 + 0.05): holds. The thumb–index mapping (G0) collides with the pans and carries nothing.
+  - The 2 ms run gives the same verdicts.
+- **Why the pans fail:** the gripper lifts the ep39 pan (5 of 8) but it pivots 34–39° about the jaw axis and falls out.
+  - In the simulator each jaw touches at 1–3 points with no torsional friction, so the pad acts as a hinge.
+  - The load check assumed 4–15 contacts per jaw.
+  - This is the same mechanism as the Sharpa hand's failure.
+- **Next hypotheses (not run):**
+  - pads with torsional friction (condim 4 on the pads only);
+  - grasp choice from settled contacts plus a twist check;
+  - closed loop.
+- No machine running. Cost $0. N2b re-rent still awaits the owner.
