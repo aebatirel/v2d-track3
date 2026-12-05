@@ -6175,11 +6175,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - All 7 holds tracked (was 1 of 6), 208 lifted frames. True-object agreement 0.941 (170 frames), ρ 0.937.
   - Lid 6.9 N/kg (right thumb 0.51, middle 0.26); beige cup 10.2 N/kg; episode 0 pot 38.9 N/kg (left index 0.55).
   - Object-free hand gap on these tracked holds: 3.8–66.6 mm.
-  - Store  (store commit de733b73); summary in .
+  - Store `runs/cpu-20261205-pm-ref2-a9dda7f/` (store commit de733b73); summary in
+    `results/meshtrack-20261204-3c18f06/`.
 - 01:40–01:44 UTC: **post-hoc finding, the episode 11 blue cup false lift.**
   - Our reference lifts the blue cup 25–47 mm from frame 66 (35 lifted frames). Mocap: at most 1.3 mm.
   - The beige cup is stacked on it from frame about 60: 4–8 mm sideways, +31.5 mm.
-  - ADD-S (8.7 mm) cannot see the slide along the cup axis. New  (centroid error
+  - ADD-S (8.7 mm) cannot see the slide along the cup axis. New `scripts/meshtrack_centre_check.py` (centroid error
     after the same W and X):
     - blue cup episode 11 v2 / v5mix and episode 13 v5mix are off by more than 20 mm in 10–31 % of frames;
     - the 2 "tracked" obb tracks are hidden failures;
