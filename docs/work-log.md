@@ -6522,3 +6522,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 14:05 UTC: box 64248572, RTX PRO 6000 Max-Q, France (offer 63044494, $1.415/h), run `20261205-maskdepth23-cbd649c`:
   `ops/vast.sh V2D_COMMIT=cbd649c… SETUP=none DISK=80 create 63044494 20261205-maskdepth23-cbd649c
   'bash ops/jobs/maskdepth_23.sh'`. Credit before $2.743. Ledger planned $0.45.
+
+## 2026-12-05 14:16 UTC: N1d result (box 64248572, $0.23): masked-depth registration recovers the carried board per frame
+- Run `20261205-maskdepth23-cbd649c`: job 14:07:47–14:15:03 (env 87 s; 465 registrations in 324 s, median 0.65 s),
+  rc 0, self-destroyed 14:15. Credit 2.743 → 2.509: **$0.23** (estimate $0.35–0.45). Ledger actual added.
+- `n1d_score.py` (`results/n1d-20261205/n1d_score.json`):
+  - H-md not falsified: arm C (split + masked depth) near in 26 of 27 carry frames, best 1.9–8.5 mm; frame 224 missed
+    (56 mm).
+  - H-md-ctl not falsified: arm A vs the dump 0.8 mm; 0 of 27.
+  - B (split, full depth) 0 of 27; D (unsplit, masked depth) 3 of 27. 149–155: C 3 of 3.
+  - Hand replay = online values (272 of 272).
+  - GT-free rules on C: R0' precision 0.37 / recall 0.94; R2 0.36 / 0.91; R3 (wrist ≤ 10 cm, post hoc) 1.00 / 0.91,
+    26 carry frames with a near accept, 0 with a far accept, median 4.8 mm.
+  - Wrist: near 2.7–6.0 cm, far 10.1–33.6 cm.
+- Not yet a tracker: `track_one` still sees the full depth. [H] Next: integrate in perc2 (off by default), re-track
+  ep 23 (path metric) and a no-harm pass on the other public episodes, about $1–2; waiting for the owner.

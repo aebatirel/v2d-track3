@@ -104,9 +104,17 @@
       against 95 mm to board 1). Refinement, which sees the full frame, moves the pose onto board 1 (10 mm) in 24 of
       24 cases.
     - The cause is registration, not segmentation; the N1b README is corrected. Drop the mask-only split.
-    - [H] Next: masked-depth registration (zero the depth outside the split mask). GPU check about $0.35–0.45, **waiting
-      for the owner's go-ahead**.
-  - Credit $2.74; no machine running.
+    - [H] Next: masked-depth registration (zero the depth outside the split mask).
+  - **14:16 N1d RESULT** (owner "Go ahead" 14:00; box 64248572, $0.23, self-destroyed 14:15; `results/n1d-20261205/`):
+    - H-md not falsified: split mask + masked depth gives a near candidate in **26 of 27** carry frames (best 1.9–8.5
+      mm). The control reproduces the dump (0.8 mm; 0 of 27). Masked depth without the split: 3 of 27. Split without
+      masked depth: 0 of 27.
+    - GT-free R3 (d ≤ 3 cm, off the other object, wrist ≤ 10 cm) accepts 31 candidates at precision 1.0 (median
+      4.8 mm), with a near accept in 26 carry frames and no far accept. The 10 cm bar is post hoc on this episode.
+    - First fix that recovers the carried board, per frame only. `track_one` still sees the full depth.
+    - [H] Next: integrate in perc2 (off by default), re-track ep 23 and run a no-harm pass on the other public episodes;
+      about $1–2, needs the owner's go-ahead.
+  - Credit $2.51; no machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
