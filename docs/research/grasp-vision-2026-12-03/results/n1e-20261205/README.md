@@ -74,6 +74,31 @@ Physical board 2 under the pre-registered alignment (least squares over all fram
 - **This predates recovery.** Earlier reruns matched step 3 exactly only because those episodes had boards, which have
   fewer than 10,000 vertices.
 
+## Pressure map on the new ep 23 reference (descriptive, pre-registered; `pressure_map_ep23.json`)
+- Run on CPU here, comparing `pressure_map.py` (anchor on) with the N3 run on the step-3 track.
+
+| | Old (step-3 track) | New (N1e) |
+|---|---|---|
+| Board 2's right-hand hold | split: 125–147 and 171–245 | **one hold, 125–245** (120 matched frames) |
+| Board 2 carry (149–242): contacts within 10 mm of the true surface, median | **0 %** | **17 %** |
+| Lifted frames on tracked holds | 293 | 317 |
+| Feasibility agreement with truth | 0.881 | 0.902 |
+| Spearman of Fmin (ours vs truth-side), pooled | 0.915 | **0.359** |
+| … excluding board 2's carry | 0.839 | 0.776 |
+| … board 2's carry only | **−0.115** (70 pairs) | **0.43** (94 pairs) |
+| Board 2 carry, Fmin median: ours / truth-side | – | 39.7 / 156.5 N/kg |
+
+- **The hold is now continuous through the carry, and the contacts are on the board.**
+- **Force ranking within the carry improved** (−0.12 → 0.43). The old pooled 0.915 hid a negative correlation there.
+- **The pooled Spearman falls (0.915 → 0.36), and the episode's step-1 H-pm check now reads "falsified".** The new carry
+  frames bring a level offset.
+  - The truth-side force carries our contacts into the mocap pose, and only 17 % of them land within 10 mm of the true
+    surface. The truth-side Fmin then comes out high (median 156 N/kg).
+  - A pose error of about 7–13 mm is enough to track the board but not enough for contact-level force.
+- An earlier hypothesis, that per-frame registration jitter inflates our wrench, is not supported: our carry Fmin
+  (39.7 N/kg) is in line with board 1's (42.7).
+- Per-frame records: HF store `runs/cpu-20261205-n1e-pm-65be930/`.
+
 ## What this means for the pipeline
 - **First recovery of a carried object that was lost under a stack.**
   - Board 2's carry goes from lost (0 % near) to within 20 mm in every recovered frame.

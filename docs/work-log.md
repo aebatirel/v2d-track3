@@ -6637,3 +6637,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - start the pass before `held_at`;
   - seed FoundationPose's diameter draw.
 - Pressure map on the new ep 23 reference running on CPU (descriptive).
+
+## 2026-12-05 17:24 UTC: N1e pressure map on the new ep 23 reference (CPU, descriptive)
+- `pressure_map.py` (anchor on) on refs/perc2hgrec/ep23 vs the N3 run on the step-3 track
+  (`results/n1e-20261205/pressure_map_ep23.json`; per-frame records at `runs/cpu-20261205-n1e-pm-65be930/`).
+- Board 2's right-hand hold is now one hold, 125–245 (was split 125–147 / 171–245).
+- Carry contacts within 10 mm of the true board: 17 % median (was 0 %).
+- Fmin Spearman ours vs truth-side:
+  - carry only −0.115 → 0.43;
+  - pooled 0.915 → 0.359 (the episode's step-1 H-pm now reads falsified).
+  - The pooled drop is a level offset: the truth-side carry Fmin is 156 N/kg because our contacts mostly miss the true
+    surface after transfer.
+- A 7–13 mm pose error is enough to track the board, not enough for contact-level force. The jitter hypothesis is
+  not supported (ours 39.7 N/kg, in line with board 1).

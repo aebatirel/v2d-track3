@@ -137,6 +137,9 @@
         object is a changed-diameter large mesh, everything else bit-identical.
       - [H] Next: keep tracking from the last recovered pose on split depth after the release; start the pass before
         `held_at`; seed the diameter draw. Each needs a GPU run and the owner's go-ahead.
+      - Pressure map on the new reference: the carry hold is now continuous, and 17 % of its contacts are within 10 mm of
+        the true board (was 0 %). Carry Fmin ranking −0.12 → 0.43, but the pooled Spearman drops 0.92 → 0.36 (a level
+        offset from contacts missing the true surface). Contact-level force needs better than ~10 mm carry poses.
     - No machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
