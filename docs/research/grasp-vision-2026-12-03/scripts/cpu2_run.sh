@@ -33,7 +33,7 @@ for ep in $EPS; do
   s=$(date +%s); $SPY $REPO/pipeline/pm_targets.py $PMD $ep $IN $GLJ /content/refs/sf/ep$ep/assets/urdf $O/pm_targets_ep$ep.json > $O/pm_targets_ep$ep.log 2>&1
   log "pm_targets ep$ep rc=$? $(( $(date +%s) - s )) s"
   for sq in none force; do
-    s=$(date +%s); ( cd $FCD && FC=$FCD $PY $REPO/pipeline/pressure_grasp.py $IN $GLJ $O/pm_targets_ep$ep.json $O/tpl_ep${ep}_$sq.json --squeeze $sq ) > $O/tpl_ep${ep}_$sq.log 2>&1
+    s=$(date +%s); ( cd $FCD && FC=$FCD $PY $REPO/pipeline/pressure_grasp.py $IN $GLJ $O/pm_targets_ep$ep.json $O/tpl_ep${ep}_$sq.json --squeeze $sq --rounds 6 --iters 30 ) > $O/tpl_ep${ep}_$sq.log 2>&1
     log "pressure_grasp ep$ep $sq rc=$? $(( $(date +%s) - s )) s"
   done
   arm $ep ik "--templates $O/tpl_ep${ep}_none.json --template_squeeze 0.4"

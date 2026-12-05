@@ -45,7 +45,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('ref'); p.add_argument('grasp_lock'); p.add_argument('targets'); p.add_argument('out')
     p.add_argument('--squeeze', default='force', choices=['force', 'none'])
-    p.add_argument('--iters', type=int, default=60)
+    p.add_argument('--iters', type=int, default=60, help='per round')
+    p.add_argument('--rounds', type=int, default=1, help='LM rounds with the touching samples fixed within a round '
+                   '(amendment 2026-12-05 ~20:40, before any CPU2 arm: 1 round of nearest-sample residuals stopped early)')
     p.add_argument('--w_pen', type=float, default=3.0); p.add_argument('--slack_mm', type=float, default=1.0)
     p.add_argument('--w_reg_fin', type=float, default=0.003, help='per rad'); p.add_argument('--w_reg_rot', type=float, default=0.003)
     p.add_argument('--w_reg_pos', type=float, default=0.03, help='per m')
@@ -98,8 +100,8 @@ def main():
         def touching(Xo):
             return [int(np.nonzero(c['msk'])[0][np.argmin(np.linalg.norm(Xo[c['msk']] - c['p'], axis=1))]) for c in tg]
 
-        def residual(x, T0, R0):
-            Xo = hand_obj(pose(x, T0, R0)[0]); r = [Xo[i] - c['p'] for i, c in zip(touching(Xo), tg)]
+        def residual(x, T0, R0, tt=None):                    # tt: touching samples held fixed (one per target)
+            Xo = hand_obj(pose(x, T0, R0)[0]); r = [Xo[i] - c['p'] for i, c in zip(touching(Xo) if tt is None else tt, tg)]
             r.append(a.w_pen * np.maximum(0.0, -sdf(Xo) - a.slack_mm / 1000))
             for f in sup:
                 r.append(a.w_pen * np.maximum(0.0, ztop - (OR[j][f].apply(Xo) + OP[f, j])[:, 2]))
@@ -127,7 +129,11 @@ def main():
         for nm, (T0, R0) in starts.items():
             s_ = time.time(); x0 = np.zeros(28)
             before = metrics(x0, T0, R0)
-            x, c = cr.lm_solve(lambda x_: residual(x_, T0, R0), x0, hstep, iters=a.iters, lo=lo_x, hi=hi_x)
+            x = x0
+            for _ in range(a.rounds):                            # the touching samples are re-picked between rounds
+                tt = touching(hand_obj(pose(x, T0, R0)[0]))
+                x, c = cr.lm_solve(lambda x_: residual(x_, T0, R0, tt), x, hstep, iters=a.iters, lo=lo_x, hi=hi_x)
+            c = float(residual(x, T0, R0) @ residual(x, T0, R0))
             sols[nm] = dict(x=x, cost=float(c), T0=T0, R0=R0, before=before, after=metrics(x, T0, R0), seconds=round(time.time() - s_, 1))
             print(f'{o} {side} start {nm}: cost {c:.3e} before {json.dumps(before)} after {json.dumps(sols[nm]["after"])} '
                   f'{sols[nm]["seconds"]} s', flush=True)

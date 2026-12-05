@@ -92,6 +92,24 @@
 - **H-P2 fails again:** force-sized squeezes stay too light or too uneven for this simulator, as in October. A
   uniform squeeze remains the default.
 
+## Amendment (2026-12-05 about 20:42 UTC; before any CPU2 arm was simulated)
+- **What was looked at:** only IK residuals of `pressure_grasp.py` on the ep18 targets. No simulation of any new arm.
+- **Problem:** with one Levenberg-Marquardt run on nearest-sample residuals, the solver stopped after 1–2 s, leaving
+  fingertips 7–16 mm from their targets.
+- **Change:** 6 rounds × 30 iterations, with the touching samples held fixed within a round and re-picked between
+  rounds (`--rounds 6 --iters 30`).
+- **ep18 IK after the change** (best start "kabsch" on both holds):
+  - **Pan, left hand:** index 6.3, middle 7.5, pinky 0.8, ring 9.5, thumb 2.8 mm. Penetration 1.6 mm. Wrist 9.6 cm /
+    38° from our reference hand.
+  - **Sweeper, right hand:** index 2.0, middle 12.9, pinky 3.1, ring 3.9, thumb 1.1 mm. Penetration 1.6 mm. Wrist
+    6.5 cm / 27°.
+- **Expected reason for the remaining misses:** the human contacts on the handles are about 1.5 cm apart, and this
+  robot's fingers are wider.
+- **Noted for (b):** on the pan, the simulator hull's inward normal at the robot's touching sample differs from the
+  pressure map's normal by 44–82° for index, middle and ring.
+  - The robot fingertip lands on another face of the thin handle.
+  - The squeeze follows the pre-registered rule (the hull normal), so some of those joints extend rather than flex.
+
 ## Cost
 - CPU in this container: $0.
 - No rental.
