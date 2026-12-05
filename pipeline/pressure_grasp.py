@@ -47,7 +47,7 @@ def main():
     p.add_argument('--squeeze', default='force', choices=['force', 'none'])
     p.add_argument('--iters', type=int, default=60, help='per round')
     p.add_argument('--rounds', type=int, default=1, help='LM rounds with the touching samples fixed within a round '
-                   '(amendment 2026-12-05 ~20:40, before any CPU2 arm: 1 round of nearest-sample residuals stopped early)')
+                   '(amendment 2026-12-05 ~20:35, before any CPU2 arm: 1 round of nearest-sample residuals stopped early)')
     p.add_argument('--w_pen', type=float, default=3.0); p.add_argument('--slack_mm', type=float, default=1.0)
     p.add_argument('--w_reg_fin', type=float, default=0.003, help='per rad'); p.add_argument('--w_reg_rot', type=float, default=0.003)
     p.add_argument('--w_reg_pos', type=float, default=0.03, help='per m')

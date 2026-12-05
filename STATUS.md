@@ -209,7 +209,7 @@
       - Ep 32 was a false trigger from hand assignment. Nothing was tuned on eval.
     - **~20:16 owner:** try (a) robot fingertips on the pressure-map contact points (new IK) and (b) per-finger
       squeeze from the needed force, again. Being built for CPU, pre-registered as CPU2.
-    - **20:45 CPU2 running** (`stepCPU2_prereg.md`, commits e3030e21 + amendment e5a342f7, before any arm ran):
+    - **20:36 CPU2 running** (`stepCPU2_prereg.md`, commits e3030e21 + amendment e5a342f7, before any arm ran):
       - New code: `pipeline/pm_targets.py` (contact targets and per-finger forces from the pressure map) and
         `pipeline/pressure_grasp.py` (IK of the robot fingertips onto them; squeeze dq = Jᵀf / kp).
       - Arms A0 copied / A1 IK + uniform squeeze / A2 IK + force squeeze, 8-copy CPU rescore; ep18 first, then ep39.

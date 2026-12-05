@@ -92,7 +92,7 @@
 - **H-P2 fails again:** force-sized squeezes stay too light or too uneven for this simulator, as in October. A
   uniform squeeze remains the default.
 
-## Amendment (2026-12-05 about 20:42 UTC; before any CPU2 arm was simulated)
+## Amendment (2026-12-05 about 20:35 UTC; before any CPU2 arm was simulated)
 - **What was looked at:** only IK residuals of `pressure_grasp.py` on the ep18 targets. No simulation of any new arm.
 - **Problem:** with one Levenberg-Marquardt run on nearest-sample residuals, the solver stopped after 1–2 s, leaving
   fingertips 7–16 mm from their targets.

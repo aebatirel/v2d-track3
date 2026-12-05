@@ -6842,7 +6842,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Not tuned. Next is a public-first test of a continuation stop rule (README).
 - **Owner, ~20:16 UTC:** try (a) fingertips onto the pressure-map contact points and (b) force-based squeeze, again.
 
-## 2026-12-05 20:45 UTC: CPU2 built, pre-registered and running (CPU, $0)
+## 2026-12-05 20:36 UTC: CPU2 built, pre-registered and running (CPU, $0)
 - **Owner, ~20:16 UTC:** "try these again: (a) move the robot fingertips onto the pressure map's contact points ...
   (b) set each finger's squeeze from the force it needs".
 - **Pre-registration:** `stepCPU2_prereg.md`, commit e3030e21, before any CPU2 arm.
@@ -6872,6 +6872,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Sweeper, right: 1.1–12.9 mm.
   - Penetration 1.6 mm; the wrist turns 27–38° from our reference hand.
   - Pan hull normals at the robot contacts are 44–82° off the pressure map's for 3 fingers.
-- **Run:** `cpu2_run.sh $G/cpu2 $G/cpu2/pm_dump 18`, then 39 once the dumps finish. Started 20:44.
+- **Run:** `cpu2_run.sh $G/cpu2 $G/cpu2/pm_dump 18`, then 39 once the dumps finish. Started 20:35.
 - **N2b box 64288928:** env extraction slow. Download took 3 min; extraction was at chunk 254 of 486 after 16 min
   (`cat` in D state), against N1g's 4 min in total. It is progressing, so it is not cut.
