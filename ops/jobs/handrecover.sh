@@ -21,6 +21,22 @@ hands_src() { [ "$1" = 24 ] && echo runs/20261024-w1-37cc551/refs/perc2mck/ep24 
 export HF_HUB_DISABLE_XET=1 HF_HUB_DISABLE_PROGRESS_BARS=1
 t0=$(date +%s); el() { echo "$(( ($(date +%s) - t0) / 60 )) min"; }
 log "handrecover code $(cat $REPO_DIR/COMMIT 2> /dev/null || git -C $REPO_DIR rev-parse HEAD); no-harm [$NOHARM]" >> $J
+# host check (16:35 UTC, after box 64262519 ran ~100x slow on CPU: 158 s to read ep 23's frames, a 2000^2 matmul
+# unfinished after 70 s): a slow host exits at once (the box then destroys itself)
+B=$(timeout 120 python3 - 2>&1 <<'PY'
+import time
+t = time.time(); s = sum(i * i for i in range(5 * 10 ** 6)); a = time.time() - t
+try:
+    import numpy as np
+    x = np.random.rand(1500, 1500); t = time.time(); [x @ x for _ in range(3)]; b = time.time() - t
+except ImportError:
+    b = -1.0
+print(f'{a:.2f} {b:.2f}')
+PY
+) || B="timeout"
+log "host check: python loop / numpy matmul seconds: $B" >> $J
+case "$B" in timeout|*rror*) log "SLOW HOST: exiting" >> $J; exit 1;; esac
+python3 -c "import sys; a, b = map(float, sys.argv[1:3]); sys.exit(0 if a <= 3 and b <= 10 else 1)" $B || { log "SLOW HOST: exiting" >> $J; exit 1; }
 
 label "hrec: env"
 bash $OPS/fetch_env.sh $SNAP > /content/setup.log 2>&1 || {
