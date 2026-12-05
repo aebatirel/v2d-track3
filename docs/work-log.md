@@ -6537,3 +6537,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Wrist: near 2.7–6.0 cm, far 10.1–33.6 cm.
 - Not yet a tracker: `track_one` still sees the full depth. [H] Next: integrate in perc2 (off by default), re-track
   ep 23 (path metric) and a no-harm pass on the other public episodes, about $1–2; waiting for the owner.
+
+## 2026-12-05 15:45 UTC: owner "Go ahead" (~15:39) with N1e; box created
+- Pre-registration `stepN1e_prereg.md` (about 15:42).
+- **Code** (commit 696629c):
+  - `pipeline/perc2.py` env `HAND_RECOVER=1`, off by default: the hand guard only observes during tracking; a recovery
+    pass after tracking per separation event (split masks, masked-depth registration, acceptance by table test, hand
+    ≤ 3 cm, > 3 cm from other objects, wrist ≤ 10 cm; interpolation between accepted frames).
+  - `pipeline/stack_split.py`; `pipeline/hand_guard.py` records separation events with their hold grip.
+- **Mock** (`scratchpad n1e/mock/mock_loop3.py`):
+  - guard off: identical to the stored track;
+  - observe mode leaves the main-loop track unchanged;
+  - with the accept bar relaxed (mock only), the accept path replaces frames exactly and a 3-frame gap is interpolated
+    (≤ 1.9 mm from the fake truth).
+- **Job** `ops/jobs/handrecover.sh`: ep 23 (+ video_fit, identity_fix, mkref hgrec) in parallel with a no-harm pass
+  on 16 public episodes, compared with step 3.
+- 15:45 UTC: run `20261205-handrecover-696629c` on offer 64246847 (RTX PRO 6000 Max-Q, Finland, $1.46/h, $1.33/TB):
+  `ops/vast.sh V2D_COMMIT=696629c… SETUP=none DISK=80 create 64246847 20261205-handrecover-696629c
+  'bash ops/jobs/handrecover.sh'`. Credit before $2.509. Ledger planned $1.70.
