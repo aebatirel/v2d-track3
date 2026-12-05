@@ -231,6 +231,16 @@
       - [H] Next: a grasp chosen for the wrench it resists (robot contacts including the palm, LP-feasible for the
         pressure map's load). Not yet pre-registered.
       - A3 (CPU search from A2, ep18) running.
+    - **21:22 CPU2b RESULT** (`results/cpu2b-20261205/`; owner ~21:00 "copy the grasp and also copy the pressure
+      points"):
+      - A4 (copied wrist + fingers onto the points): ep39 0.168 (A0 0.174); ep18 0.307 / 0.219 (A0 0.203 / 0.137).
+        H-Q1 falsified on ep39, holds on ep18.
+      - A5 (+ per-finger pressures): ep39 0.167; ep18 0.257 / 0.157. H-Q2 falsified everywhere.
+      - **No arm carries any object.** The copied wrist leaves the robot palm 41–83 mm off the object (the human palm
+        touched). With the wrist fixed only 2–4 fingers reach their points, and a uniform squeeze curls them past the
+        thin handles.
+      - Only the October GPU-searched ep39 grasp carries (palm + ring + pinky, 7–11 cm from the human contacts).
+        [H] Transfer the load, not the contact layout.
     - **N2b box 64288928 lost** to the stall watchdog at 20:38, mid env extraction (slow disk; no file under the
       watched paths). About $1.09 for nothing. Fix committed (be478897: progress files during extraction). **Not
       re-rented:** waiting for the owner.

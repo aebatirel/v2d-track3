@@ -1,0 +1,16 @@
+2026-12-05T21:05:03Z code f916d98a; eps 39 18
+2026-12-05T21:05:23Z pressure_grasp ep39 fixed none rc=0 20 s
+2026-12-05T21:05:42Z pressure_grasp ep39 fixed force_flex rc=0 19 s
+2026-12-05T21:07:41Z arm ep39 cik rc=0 119 s: zero: sim_vs_ref 0.1632 
+2026-12-05T21:08:12Z rescore ep39 cik phase 0 rc=0 31 s: {"rescore": "unedited", "K": 8, "mean": 0.1684, "cvar": 0.1684, "cvar_q": 0.0, "exact": 0.1665, "copies": [0.1665, 0.1663, 0.1679, 0.1665, 0.1673, 0.1689, 0.1727, 0.1705], "rise_cm_at_lift_frame": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "window": [0, 312]}
+2026-12-05T21:10:11Z arm ep39 cikf rc=0 119 s: zero: sim_vs_ref 0.1620 
+2026-12-05T21:10:42Z rescore ep39 cikf phase 0 rc=0 31 s: {"rescore": "unedited", "K": 8, "mean": 0.1672, "cvar": 0.1672, "cvar_q": 0.0, "exact": 0.1651, "copies": [0.1651, 0.1671, 0.1835, 0.1573, 0.1556, 0.1679, 0.1667, 0.1743], "rise_cm_at_lift_frame": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "window": [0, 312]}
+2026-12-05T21:11:25Z pressure_grasp ep18 fixed none rc=0 43 s
+2026-12-05T21:12:09Z pressure_grasp ep18 fixed force_flex rc=0 44 s
+2026-12-05T21:14:41Z arm ep18 cik rc=0 152 s: zero: sim_vs_ref 0.2827 
+2026-12-05T21:15:09Z rescore ep18 cik phase 0 rc=0 28 s: {"rescore": "unedited", "K": 8, "mean": 0.3067, "cvar": 0.3067, "cvar_q": 0.0, "exact": 0.3541, "copies": [0.3541, 0.2957, 0.38, 0.2435, 0.2191, 0.3235, 0.3999, 0.2378], "rise_cm_at_lift_frame": [-0.0, -0.2, -0.1, 3.9, 3.5, 2.9, 2.4, 3.4], "window": [0, 207]}
+2026-12-05T21:15:46Z rescore ep18 cik phase 1 rc=0 37 s: {"rescore": "unedited", "K": 8, "mean": 0.219, "cvar": 0.219, "cvar_q": 0.0, "exact": 0.2853, "copies": [0.2853, 0.1691, 0.1514, 0.132, 0.1844, 0.3911, 0.1954, 0.2435], "rise_cm_at_lift_frame": [-0.0, -0.2, -0.2, -0.0, 0.1, -0.1, -0.3, -0.2], "window": [0, 343]}
+2026-12-05T21:18:17Z arm ep18 cikf rc=0 151 s: zero: sim_vs_ref 0.1535 
+2026-12-05T21:18:43Z rescore ep18 cikf phase 0 rc=0 26 s: {"rescore": "unedited", "K": 8, "mean": 0.2567, "cvar": 0.2567, "cvar_q": 0.0, "exact": 0.2192, "copies": [0.2192, 0.2664, 0.1854, 0.2614, 0.2423, 0.2237, 0.2874, 0.3676], "rise_cm_at_lift_frame": [3.3, 3.3, 3.1, 4.1, 2.8, 3.4, 2.8, -0.0], "window": [0, 207]}
+2026-12-05T21:19:20Z rescore ep18 cikf phase 1 rc=0 37 s: {"rescore": "unedited", "K": 8, "mean": 0.1574, "cvar": 0.1574, "cvar_q": 0.0, "exact": 0.1582, "copies": [0.1582, 0.1505, 0.1479, 0.1781, 0.1533, 0.1684, 0.1767, 0.1262], "rise_cm_at_lift_frame": [-0.1, -0.2, -0.1, -0.2, -0.4, -0.2, -0.5, -0.5], "window": [0, 343]}
+2026-12-05T21:19:20Z CPU2b DONE

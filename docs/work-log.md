@@ -6940,3 +6940,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep18 pan: thumb, middle, pinky;
   - ep18 sweeper: thumb, index, ring, pinky.
 - **Run:** `cpu2b_run.sh $G/cpu2 $G/cpu2b "39 18"`, started 21:04. Expected about 15 min.
+
+## 2026-12-05 21:22 UTC: CPU2b result: copying the grasp and the pressure points does not carry
+- **Write-up:** `results/cpu2b-20261205/README.md`.
+- **8-copy means** (ep39 pan / ep18 pan / ep18 sweeper):
+  - A0 0.174 / 0.203 / 0.137;
+  - A4 0.168 / 0.307 / 0.219;
+  - A5 0.167 / 0.257 / 0.157.
+- **Verdicts:** H-Q1 is falsified on ep39 and holds on both ep18 holds. H-Q2 is falsified on all three.
+- **Carry test** (rise ≥ half of the reference's): no arm carries. The robot palm in the copied wrist pose is 41–83 mm
+  off the object.
+- **Still running:** A3 (CPU search from CPU2's A2, ep18 phase 1) and CPU1's ep18 search (phase 1).
