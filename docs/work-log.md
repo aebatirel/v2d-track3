@@ -6374,3 +6374,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - True force IQR there is 0.43 / 0.29 N/kg, against 2–30 elsewhere.
   - 95 % / 93 % of their frames are within 20 % of the true-object force, among the best of the 12.
   - The absolute weak spot is ep 23 (44 % within 20 %).
+- 11:44 UTC: **N1 / N2 pre-registered** (`stepHC_prereg.md`), before any rule ran outside the two development cases.
+  - R-sep: a held object leaves its hand, i.e. tracking loss; set on ep 23.
+  - Carry prior: the hand's motion applied to the last good grip.
+  - R-rise: a lift its holding hand does not make; set on ep 11. Ep 11 diagnosis: the blue-cup track rises 5.2 cm at
+    62–68 while the left hand holding it stays at the same height.
+  - Test: all other tracks with hands (v2, v5mix, obb, G1).
+  - Bars: false alarms ≤ 0.05 per held track, ≤ 5 % of true-lift frames flagged; recall ≥ 0.5 where ≥ 3 events
+    (≥ 20 frames); carry prior median ≤ 30 mm and p90 ≤ 60 mm.
+  - N4 done earlier (range effect). mkref needs the GPU environment, so pressure maps on corrected tracks need a
+    second small GPU batch (cost to be stated first).
