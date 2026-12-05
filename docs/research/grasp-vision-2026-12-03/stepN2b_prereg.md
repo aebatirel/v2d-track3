@@ -1,6 +1,6 @@
-# Pre-registration: rise clamp for stacking false lifts (N2b, fix A; written 2026-12-05 about 19:55 UTC)
+# Pre-registration: rise clamp for stacking false lifts (N2b, fix A; written 2026-12-05 about 19:44 UTC)
 
-- **Owner, about 19:50 UTC:** "go ahead". This follows the proposal: fix A on CPU first, then fix B, occlusion-aware
+- **Owner, about 19:40 UTC:** "go ahead". This follows the proposal: fix A on CPU first, then fix B, occlusion-aware
   tracking on the GPU.
 - **Written before the rule ran on any episode other than ep 11.**
 
