@@ -1,0 +1,1189 @@
+{
+ "definitions": "Score step 3 (step3_prereg.md): path error per (arm, episode, object) against mocap, and the verdicts H-mt1, H-mt2.\nRuns on the agent's CPU after the box; reads mocap and the public scans (diagnostic side only).\n- Path error = ADD-S of 300 public-scan points after one world alignment W and one body offset X per object\n  (pressure_map.align_WX, as traj_decomp.py \"ADD-S W+X\"); tracked = <= 20 mm.\n- Fit-to-video score: video_fit.json from the box (no ground truth).\n",
+ "summary": {
+  "pairs": 33,
+  "v2": {
+   "tracks": 33,
+   "untracked": 2,
+   "path_median_tracked_mm": 3.44,
+   "path_p90_tracked_mm": 4.63,
+   "video_fit_median": 0.826
+  },
+  "v5mix": {
+   "tracks": 33,
+   "untracked": 2,
+   "path_median_tracked_mm": 3.7,
+   "path_p90_tracked_mm": 6.03,
+   "video_fit_median": 0.815
+  },
+  "obb": {
+   "tracks": 10,
+   "untracked": 8,
+   "path_median_tracked_mm": 15.64,
+   "path_p90_tracked_mm": 15.92,
+   "video_fit_median": 0.345
+  },
+  "H-mt1": {
+   "pairs_v5_objects": 18,
+   "pairs_tracked_both": 18,
+   "untracked_v2": 0,
+   "untracked_v5mix": 0,
+   "median_v2_mm": 3.41,
+   "median_v5mix_mm": 3.7,
+   "diff_of_medians_mm": 0.29,
+   "median_of_diffs_mm": 0.05,
+   "obb_check": {
+    "pairs_tracked_both": 2,
+    "untracked_v2_all": 0,
+    "untracked_obb_all": 8,
+    "diff_of_medians_mm": 12.8
+   }
+  },
+  "H-mt2": {
+   "pairs": 18,
+   "hit_rate": 0.833,
+   "detail": [
+    {
+     "episode": 11,
+     "object": "beige_cup",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 4.07,
+      "v5mix": 4.1
+     },
+     "video_fit": {
+      "v2": 0.907576360713642,
+      "v5mix": 0.9049591492215118
+     }
+    },
+    {
+     "episode": 11,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 8.71,
+      "v5mix": 8.55
+     },
+     "video_fit": {
+      "v2": 0.7488817034516901,
+      "v5mix": 0.8167388736687855
+     }
+    },
+    {
+     "episode": 12,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 6.55,
+      "v5mix": 6.03,
+      "obb": 61.91
+     },
+     "video_fit": {
+      "v2": 0.8591260062428125,
+      "v5mix": 0.916013437849944,
+      "obb": 0.3812509797773946
+     }
+    },
+    {
+     "episode": 12,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 2.62,
+      "v5mix": 2.72,
+      "obb": 15.99
+     },
+     "video_fit": {
+      "v2": 0.8768842595587759,
+      "v5mix": 0.7949687913750709,
+      "obb": 0.609583237038749
+     }
+    },
+    {
+     "episode": 13,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": false,
+     "path": {
+      "v2": 8.79,
+      "v5mix": 12.58
+     },
+     "video_fit": {
+      "v2": 0.7694807880692075,
+      "v5mix": 0.7943290443172016
+     }
+    },
+    {
+     "episode": 13,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 1.99,
+      "v5mix": 2.02
+     },
+     "video_fit": {
+      "v2": 0.8791074566511392,
+      "v5mix": 0.8247157925369686
+     }
+    },
+    {
+     "episode": 18,
+     "object": "mini_dust_pan",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 1.93,
+      "v5mix": 1.89,
+      "obb": 124.08
+     },
+     "video_fit": {
+      "v2": 0.9325979227805251,
+      "v5mix": 0.9390041812693999,
+      "obb": 0.6238340831413769
+     }
+    },
+    {
+     "episode": 18,
+     "object": "mini_sweeper",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.07,
+      "v5mix": 3.46,
+      "obb": 15.29
+     },
+     "video_fit": {
+      "v2": 0.8260374200906988,
+      "v5mix": 0.8060069916722896,
+      "obb": 0.7473807152933367
+     }
+    },
+    {
+     "episode": 21,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 2.86,
+      "v5mix": 2.9,
+      "obb": 52.14
+     },
+     "video_fit": {
+      "v2": 0.8188430824992458,
+      "v5mix": 0.8668484453005285,
+      "obb": 0.3094498669032831
+     }
+    },
+    {
+     "episode": 21,
+     "object": "water_pitcher",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 3.84,
+      "v5mix": 4.02,
+      "obb": 44.63
+     },
+     "video_fit": {
+      "v2": 0.7760334838411629,
+      "v5mix": 0.7808428206476604,
+      "obb": 0.10101975377418915
+     }
+    },
+    {
+     "episode": 22,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": false,
+     "path": {
+      "v2": 3.25,
+      "v5mix": 7.19
+     },
+     "video_fit": {
+      "v2": 0.8367715317173801,
+      "v5mix": 0.8486984815618221
+     }
+    },
+    {
+     "episode": 22,
+     "object": "water_pitcher",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 3.44,
+      "v5mix": 3.51
+     },
+     "video_fit": {
+      "v2": 0.8129766059196071,
+      "v5mix": 0.8147864793434414
+     }
+    },
+    {
+     "episode": 26,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.94,
+      "v5mix": 4.16
+     },
+     "video_fit": {
+      "v2": 0.841933867735471,
+      "v5mix": 0.8018433179723502
+     }
+    },
+    {
+     "episode": 27,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 2.15,
+      "v5mix": 2.44
+     },
+     "video_fit": {
+      "v2": 0.9051545373934714,
+      "v5mix": 0.8454401056930344
+     }
+    },
+    {
+     "episode": 31,
+     "object": "mini_sweeper",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.92,
+      "v5mix": 3.72,
+      "obb": 78.19
+     },
+     "video_fit": {
+      "v2": 0.8087774294670846,
+      "v5mix": 0.7862371888726208,
+      "obb": 0.27188465499485065
+     }
+    },
+    {
+     "episode": 31,
+     "object": "plastic_dish_rack",
+     "pick": "obb",
+     "hit": false,
+     "path": {
+      "v2": 3.34,
+      "v5mix": 3.7,
+      "obb": 45.35
+     },
+     "video_fit": {
+      "v2": 0.5354573484069887,
+      "v5mix": 0.4962347943618459,
+      "obb": 0.5581516095534786
+     }
+    },
+    {
+     "episode": 39,
+     "object": "mini_dust_pan",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.83,
+      "v5mix": 3.7
+     },
+     "video_fit": {
+      "v2": 0.9138847544120774,
+      "v5mix": 0.9091270630344005
+     }
+    },
+    {
+     "episode": 40,
+     "object": "mini_dust_pan",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.38,
+      "v5mix": 3.23
+     },
+     "video_fit": {
+      "v2": 0.8781094527363185,
+      "v5mix": 0.8399878085949406
+     }
+    }
+   ]
+  },
+  "H-mt2_v2_v5mix": {
+   "pairs": 18,
+   "hit_rate": 0.889,
+   "detail": [
+    {
+     "episode": 11,
+     "object": "beige_cup",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 4.07,
+      "v5mix": 4.1
+     },
+     "video_fit": {
+      "v2": 0.907576360713642,
+      "v5mix": 0.9049591492215118
+     }
+    },
+    {
+     "episode": 11,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 8.71,
+      "v5mix": 8.55
+     },
+     "video_fit": {
+      "v2": 0.7488817034516901,
+      "v5mix": 0.8167388736687855
+     }
+    },
+    {
+     "episode": 12,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 6.55,
+      "v5mix": 6.03
+     },
+     "video_fit": {
+      "v2": 0.8591260062428125,
+      "v5mix": 0.916013437849944
+     }
+    },
+    {
+     "episode": 12,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 2.62,
+      "v5mix": 2.72
+     },
+     "video_fit": {
+      "v2": 0.8768842595587759,
+      "v5mix": 0.7949687913750709
+     }
+    },
+    {
+     "episode": 13,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": false,
+     "path": {
+      "v2": 8.79,
+      "v5mix": 12.58
+     },
+     "video_fit": {
+      "v2": 0.7694807880692075,
+      "v5mix": 0.7943290443172016
+     }
+    },
+    {
+     "episode": 13,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 1.99,
+      "v5mix": 2.02
+     },
+     "video_fit": {
+      "v2": 0.8791074566511392,
+      "v5mix": 0.8247157925369686
+     }
+    },
+    {
+     "episode": 18,
+     "object": "mini_dust_pan",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 1.93,
+      "v5mix": 1.89
+     },
+     "video_fit": {
+      "v2": 0.9325979227805251,
+      "v5mix": 0.9390041812693999
+     }
+    },
+    {
+     "episode": 18,
+     "object": "mini_sweeper",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.07,
+      "v5mix": 3.46
+     },
+     "video_fit": {
+      "v2": 0.8260374200906988,
+      "v5mix": 0.8060069916722896
+     }
+    },
+    {
+     "episode": 21,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 2.86,
+      "v5mix": 2.9
+     },
+     "video_fit": {
+      "v2": 0.8188430824992458,
+      "v5mix": 0.8668484453005285
+     }
+    },
+    {
+     "episode": 21,
+     "object": "water_pitcher",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 3.84,
+      "v5mix": 4.02
+     },
+     "video_fit": {
+      "v2": 0.7760334838411629,
+      "v5mix": 0.7808428206476604
+     }
+    },
+    {
+     "episode": 22,
+     "object": "blue_cup",
+     "pick": "v5mix",
+     "hit": false,
+     "path": {
+      "v2": 3.25,
+      "v5mix": 7.19
+     },
+     "video_fit": {
+      "v2": 0.8367715317173801,
+      "v5mix": 0.8486984815618221
+     }
+    },
+    {
+     "episode": 22,
+     "object": "water_pitcher",
+     "pick": "v5mix",
+     "hit": true,
+     "path": {
+      "v2": 3.44,
+      "v5mix": 3.51
+     },
+     "video_fit": {
+      "v2": 0.8129766059196071,
+      "v5mix": 0.8147864793434414
+     }
+    },
+    {
+     "episode": 26,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.94,
+      "v5mix": 4.16
+     },
+     "video_fit": {
+      "v2": 0.841933867735471,
+      "v5mix": 0.8018433179723502
+     }
+    },
+    {
+     "episode": 27,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 2.15,
+      "v5mix": 2.44
+     },
+     "video_fit": {
+      "v2": 0.9051545373934714,
+      "v5mix": 0.8454401056930344
+     }
+    },
+    {
+     "episode": 31,
+     "object": "mini_sweeper",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.92,
+      "v5mix": 3.72
+     },
+     "video_fit": {
+      "v2": 0.8087774294670846,
+      "v5mix": 0.7862371888726208
+     }
+    },
+    {
+     "episode": 31,
+     "object": "plastic_dish_rack",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.34,
+      "v5mix": 3.7
+     },
+     "video_fit": {
+      "v2": 0.5354573484069887,
+      "v5mix": 0.4962347943618459
+     }
+    },
+    {
+     "episode": 39,
+     "object": "mini_dust_pan",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.83,
+      "v5mix": 3.7
+     },
+     "video_fit": {
+      "v2": 0.9138847544120774,
+      "v5mix": 0.9091270630344005
+     }
+    },
+    {
+     "episode": 40,
+     "object": "mini_dust_pan",
+     "pick": "v2",
+     "hit": true,
+     "path": {
+      "v2": 3.38,
+      "v5mix": 3.23
+     },
+     "video_fit": {
+      "v2": 0.8781094527363185,
+      "v5mix": 0.8399878085949406
+     }
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "H-mt1": "not falsified",
+  "H-mt2": "not falsified"
+ },
+ "tracks": [
+  {
+   "episode": 0,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 3.09,
+   "tracked": true,
+   "video_fit": 0.8151198974922204
+  },
+  {
+   "episode": 0,
+   "object": "white_pot_lid",
+   "arm": "v2",
+   "path_mm": 2.53,
+   "tracked": true,
+   "video_fit": 0.9702233250620348
+  },
+  {
+   "episode": 0,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 3.09,
+   "tracked": true,
+   "video_fit": 0.8151198974922204
+  },
+  {
+   "episode": 0,
+   "object": "white_pot_lid",
+   "arm": "v5mix",
+   "path_mm": 2.53,
+   "tracked": true,
+   "video_fit": 0.9702233250620348
+  },
+  {
+   "episode": 0,
+   "object": "white_pot",
+   "arm": "obb",
+   "path_mm": 125.96,
+   "tracked": false,
+   "video_fit": 0.07249965607373779
+  },
+  {
+   "episode": 0,
+   "object": "white_pot_lid",
+   "arm": "obb",
+   "path_mm": 56.86,
+   "tracked": false,
+   "video_fit": 0.19469644103279832
+  },
+  {
+   "episode": 2,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 3.44,
+   "tracked": true,
+   "video_fit": 0.8050327544972444
+  },
+  {
+   "episode": 2,
+   "object": "white_pot_lid",
+   "arm": "v2",
+   "path_mm": 1.76,
+   "tracked": true,
+   "video_fit": 0.9826345431789737
+  },
+  {
+   "episode": 2,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 3.44,
+   "tracked": true,
+   "video_fit": 0.8050327544972444
+  },
+  {
+   "episode": 2,
+   "object": "white_pot_lid",
+   "arm": "v5mix",
+   "path_mm": 1.76,
+   "tracked": true,
+   "video_fit": 0.9826345431789737
+  },
+  {
+   "episode": 11,
+   "object": "blue_cup",
+   "arm": "v2",
+   "path_mm": 8.71,
+   "tracked": true,
+   "video_fit": 0.7488817034516901
+  },
+  {
+   "episode": 11,
+   "object": "beige_cup",
+   "arm": "v2",
+   "path_mm": 4.07,
+   "tracked": true,
+   "video_fit": 0.907576360713642
+  },
+  {
+   "episode": 11,
+   "object": "blue_cup",
+   "arm": "v5mix",
+   "path_mm": 8.55,
+   "tracked": true,
+   "video_fit": 0.8167388736687855
+  },
+  {
+   "episode": 11,
+   "object": "beige_cup",
+   "arm": "v5mix",
+   "path_mm": 4.1,
+   "tracked": true,
+   "video_fit": 0.9049591492215118
+  },
+  {
+   "episode": 12,
+   "object": "blue_cup",
+   "arm": "v2",
+   "path_mm": 6.55,
+   "tracked": true,
+   "video_fit": 0.8591260062428125
+  },
+  {
+   "episode": 12,
+   "object": "plastic_dish_rack",
+   "arm": "v2",
+   "path_mm": 2.62,
+   "tracked": true,
+   "video_fit": 0.8768842595587759
+  },
+  {
+   "episode": 12,
+   "object": "blue_cup",
+   "arm": "v5mix",
+   "path_mm": 6.03,
+   "tracked": true,
+   "video_fit": 0.916013437849944
+  },
+  {
+   "episode": 12,
+   "object": "plastic_dish_rack",
+   "arm": "v5mix",
+   "path_mm": 2.72,
+   "tracked": true,
+   "video_fit": 0.7949687913750709
+  },
+  {
+   "episode": 12,
+   "object": "blue_cup",
+   "arm": "obb",
+   "path_mm": 61.91,
+   "tracked": false,
+   "video_fit": 0.3812509797773946
+  },
+  {
+   "episode": 12,
+   "object": "plastic_dish_rack",
+   "arm": "obb",
+   "path_mm": 15.99,
+   "tracked": true,
+   "video_fit": 0.609583237038749
+  },
+  {
+   "episode": 13,
+   "object": "blue_cup",
+   "arm": "v2",
+   "path_mm": 8.79,
+   "tracked": true,
+   "video_fit": 0.7694807880692075
+  },
+  {
+   "episode": 13,
+   "object": "plastic_dish_rack",
+   "arm": "v2",
+   "path_mm": 1.99,
+   "tracked": true,
+   "video_fit": 0.8791074566511392
+  },
+  {
+   "episode": 13,
+   "object": "blue_cup",
+   "arm": "v5mix",
+   "path_mm": 12.58,
+   "tracked": true,
+   "video_fit": 0.7943290443172016
+  },
+  {
+   "episode": 13,
+   "object": "plastic_dish_rack",
+   "arm": "v5mix",
+   "path_mm": 2.02,
+   "tracked": true,
+   "video_fit": 0.8247157925369686
+  },
+  {
+   "episode": 18,
+   "object": "mini_sweeper",
+   "arm": "v2",
+   "path_mm": 3.07,
+   "tracked": true,
+   "video_fit": 0.8260374200906988
+  },
+  {
+   "episode": 18,
+   "object": "mini_dust_pan",
+   "arm": "v2",
+   "path_mm": 1.93,
+   "tracked": true,
+   "video_fit": 0.9325979227805251
+  },
+  {
+   "episode": 18,
+   "object": "mini_sweeper",
+   "arm": "v5mix",
+   "path_mm": 3.46,
+   "tracked": true,
+   "video_fit": 0.8060069916722896
+  },
+  {
+   "episode": 18,
+   "object": "mini_dust_pan",
+   "arm": "v5mix",
+   "path_mm": 1.89,
+   "tracked": true,
+   "video_fit": 0.9390041812693999
+  },
+  {
+   "episode": 18,
+   "object": "mini_sweeper",
+   "arm": "obb",
+   "path_mm": 15.29,
+   "tracked": true,
+   "video_fit": 0.7473807152933367
+  },
+  {
+   "episode": 18,
+   "object": "mini_dust_pan",
+   "arm": "obb",
+   "path_mm": 124.08,
+   "tracked": false,
+   "video_fit": 0.6238340831413769
+  },
+  {
+   "episode": 21,
+   "object": "blue_cup",
+   "arm": "v2",
+   "path_mm": 2.86,
+   "tracked": true,
+   "video_fit": 0.8188430824992458
+  },
+  {
+   "episode": 21,
+   "object": "water_pitcher",
+   "arm": "v2",
+   "path_mm": 3.84,
+   "tracked": true,
+   "video_fit": 0.7760334838411629
+  },
+  {
+   "episode": 21,
+   "object": "blue_cup",
+   "arm": "v5mix",
+   "path_mm": 2.9,
+   "tracked": true,
+   "video_fit": 0.8668484453005285
+  },
+  {
+   "episode": 21,
+   "object": "water_pitcher",
+   "arm": "v5mix",
+   "path_mm": 4.02,
+   "tracked": true,
+   "video_fit": 0.7808428206476604
+  },
+  {
+   "episode": 21,
+   "object": "blue_cup",
+   "arm": "obb",
+   "path_mm": 52.14,
+   "tracked": false,
+   "video_fit": 0.3094498669032831
+  },
+  {
+   "episode": 21,
+   "object": "water_pitcher",
+   "arm": "obb",
+   "path_mm": 44.63,
+   "tracked": false,
+   "video_fit": 0.10101975377418915
+  },
+  {
+   "episode": 22,
+   "object": "blue_cup",
+   "arm": "v2",
+   "path_mm": 3.25,
+   "tracked": true,
+   "video_fit": 0.8367715317173801
+  },
+  {
+   "episode": 22,
+   "object": "water_pitcher",
+   "arm": "v2",
+   "path_mm": 3.44,
+   "tracked": true,
+   "video_fit": 0.8129766059196071
+  },
+  {
+   "episode": 22,
+   "object": "blue_cup",
+   "arm": "v5mix",
+   "path_mm": 7.19,
+   "tracked": true,
+   "video_fit": 0.8486984815618221
+  },
+  {
+   "episode": 22,
+   "object": "water_pitcher",
+   "arm": "v5mix",
+   "path_mm": 3.51,
+   "tracked": true,
+   "video_fit": 0.8147864793434414
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_1",
+   "arm": "v2",
+   "path_mm": 42.2,
+   "tracked": false,
+   "video_fit": 0.7628288055196205
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_2",
+   "arm": "v2",
+   "path_mm": 27.26,
+   "tracked": false,
+   "video_fit": 0.5979628520071899
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_1",
+   "arm": "v5mix",
+   "path_mm": 42.2,
+   "tracked": false,
+   "video_fit": 0.7628288055196205
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_2",
+   "arm": "v5mix",
+   "path_mm": 27.26,
+   "tracked": false,
+   "video_fit": 0.5979628520071899
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_1",
+   "arm": "v2",
+   "path_mm": 3.42,
+   "tracked": true,
+   "video_fit": 0.8872406126617692
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_2",
+   "arm": "v2",
+   "path_mm": 4.49,
+   "tracked": true,
+   "video_fit": 0.9428162268101057
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_1",
+   "arm": "v5mix",
+   "path_mm": 3.42,
+   "tracked": true,
+   "video_fit": 0.8872406126617692
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_2",
+   "arm": "v5mix",
+   "path_mm": 4.49,
+   "tracked": true,
+   "video_fit": 0.9428162268101057
+  },
+  {
+   "episode": 26,
+   "object": "plastic_dish_rack",
+   "arm": "v2",
+   "path_mm": 3.94,
+   "tracked": true,
+   "video_fit": 0.841933867735471
+  },
+  {
+   "episode": 26,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.57,
+   "tracked": true,
+   "video_fit": 0.7219402985074627
+  },
+  {
+   "episode": 26,
+   "object": "plastic_dish_rack",
+   "arm": "v5mix",
+   "path_mm": 4.16,
+   "tracked": true,
+   "video_fit": 0.8018433179723502
+  },
+  {
+   "episode": 26,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.57,
+   "tracked": true,
+   "video_fit": 0.7236959761549926
+  },
+  {
+   "episode": 27,
+   "object": "plastic_dish_rack",
+   "arm": "v2",
+   "path_mm": 2.15,
+   "tracked": true,
+   "video_fit": 0.9051545373934714
+  },
+  {
+   "episode": 27,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.63,
+   "tracked": true,
+   "video_fit": 0.7710614810362566
+  },
+  {
+   "episode": 27,
+   "object": "plastic_dish_rack",
+   "arm": "v5mix",
+   "path_mm": 2.44,
+   "tracked": true,
+   "video_fit": 0.8454401056930344
+  },
+  {
+   "episode": 27,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.63,
+   "tracked": true,
+   "video_fit": 0.7710614810362566
+  },
+  {
+   "episode": 31,
+   "object": "mini_sweeper",
+   "arm": "v2",
+   "path_mm": 3.92,
+   "tracked": true,
+   "video_fit": 0.8087774294670846
+  },
+  {
+   "episode": 31,
+   "object": "plastic_dish_rack",
+   "arm": "v2",
+   "path_mm": 3.34,
+   "tracked": true,
+   "video_fit": 0.5354573484069887
+  },
+  {
+   "episode": 31,
+   "object": "mini_sweeper",
+   "arm": "v5mix",
+   "path_mm": 3.72,
+   "tracked": true,
+   "video_fit": 0.7862371888726208
+  },
+  {
+   "episode": 31,
+   "object": "plastic_dish_rack",
+   "arm": "v5mix",
+   "path_mm": 3.7,
+   "tracked": true,
+   "video_fit": 0.4962347943618459
+  },
+  {
+   "episode": 31,
+   "object": "mini_sweeper",
+   "arm": "obb",
+   "path_mm": 78.19,
+   "tracked": false,
+   "video_fit": 0.27188465499485065
+  },
+  {
+   "episode": 31,
+   "object": "plastic_dish_rack",
+   "arm": "obb",
+   "path_mm": 45.35,
+   "tracked": false,
+   "video_fit": 0.5581516095534786
+  },
+  {
+   "episode": 39,
+   "object": "mini_dust_pan",
+   "arm": "v2",
+   "path_mm": 3.83,
+   "tracked": true,
+   "video_fit": 0.9138847544120774
+  },
+  {
+   "episode": 39,
+   "object": "mini_dust_pan",
+   "arm": "v5mix",
+   "path_mm": 3.7,
+   "tracked": true,
+   "video_fit": 0.9091270630344005
+  },
+  {
+   "episode": 40,
+   "object": "mini_dust_pan",
+   "arm": "v2",
+   "path_mm": 3.38,
+   "tracked": true,
+   "video_fit": 0.8781094527363185
+  },
+  {
+   "episode": 40,
+   "object": "mini_dust_pan",
+   "arm": "v5mix",
+   "path_mm": 3.23,
+   "tracked": true,
+   "video_fit": 0.8399878085949406
+  },
+  {
+   "episode": 41,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.49,
+   "tracked": true,
+   "video_fit": 0.8492689902778928
+  },
+  {
+   "episode": 41,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.49,
+   "tracked": true,
+   "video_fit": 0.8492689902778928
+  },
+  {
+   "episode": 42,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.1,
+   "tracked": true,
+   "video_fit": 0.7356354631985976
+  },
+  {
+   "episode": 42,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.1,
+   "tracked": true,
+   "video_fit": 0.7356354631985976
+  },
+  {
+   "episode": 43,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.21,
+   "tracked": true,
+   "video_fit": 0.8069565217391305
+  },
+  {
+   "episode": 43,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.21,
+   "tracked": true,
+   "video_fit": 0.8069565217391305
+  },
+  {
+   "episode": 44,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 2.67,
+   "tracked": true,
+   "video_fit": 0.8563457441412194
+  },
+  {
+   "episode": 44,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 2.67,
+   "tracked": true,
+   "video_fit": 0.8563457441412194
+  },
+  {
+   "episode": 45,
+   "object": "white_pot",
+   "arm": "v2",
+   "path_mm": 4.34,
+   "tracked": true,
+   "video_fit": 0.8003998316498316
+  },
+  {
+   "episode": 45,
+   "object": "white_pot",
+   "arm": "v5mix",
+   "path_mm": 4.34,
+   "tracked": true,
+   "video_fit": 0.8003998316498316
+  }
+ ]
+}

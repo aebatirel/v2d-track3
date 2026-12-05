@@ -6148,3 +6148,26 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `score_meshtrack.py`: H-mt2 counts only arms whose meshes differ for that object. Dated note in `step3_prereg.md`;
     no path error had been computed.
   - Revised estimate: about 4–4.5 h box time in total ≈ $5 [E].
+- 01:14 UTC 5 Dec: **meshtrack job done** on box 64148986 ("45 tracks, 2 references (145 min)"). Every started run
+  rc 0; the gate stopped 15 obb runs at start (rc 143). The box destroyed itself; `ops/vast.sh show`: 0 instances at
+  01:16. Vast credit 7.517 → **4.360: cost ≈ $3.16** (plus $0.25 for the failed 4090 box).
+  - References: episode 0 `qa_ref` pass (wrist p95 23.3 / 10.8 mm), episode 11 pass (10.1 / 24.6 mm), reasons [].
+- 01:20–01:35 UTC: **step 3 scored** on this session's CPU (50 s), at 64d4ab8:
+  `score_meshtrack.py <store>/runs/20261204-meshtrack2-3c18f06/results/meshtrack <T3 public> <scans> score.json`.
+  - **H-mt1 not falsified:** 18 pairs of v5 objects, all tracked in both arms.
+    - Median path error: v2 3.41 mm, v5mix 3.70 mm (+0.29); median paired difference +0.05 mm.
+    - obb: 8 of 10 untracked, so the path is sensitive to gross shape.
+    - Blue cup: v5 worse by 3.8 mm (episode 13) and 3.9 mm (episode 22).
+  - **H-mt2 not falsified:** 15 / 18 = 0.833; 16 / 18 = 0.889 for v2 vs v5mix.
+  - Post-hoc (`scripts/meshtrack_posthoc.py`, not pre-registered):
+    - for v2 vs v5mix, 16 of 18 pairs are hits whatever is picked;
+    - in the 2 pairs where it mattered (blue cup, episodes 13 and 22), the score picked the worse mesh;
+    - the box was ranked lowest in 9 of 10 pairs;
+    - ρ(fit, path) over all 76 tracks −0.67; ρ(Δfit, Δpath) for v5mix vs v2 −0.21 (p 0.41).
+  - **Step 2:** today's v2 tracks fix episode 0's lid (G1 52.7 → 2.5 mm ADD-S W+X) and episode 11's cups (24.6 → 8.7,
+    33.9 → 4.1). Episode 23's boards still fail (42.2 / 27.3 mm). Unchanged objects match G1 to within 0.2 mm, except
+    the episode 13 cup (+1.0 mm).
+  - Results: `docs/research/grasp-vision-2026-12-03/results/meshtrack-20261204-3c18f06/`.
+- 01:29 UTC: step-1 `pressure_map.py` (a9dda7f code, unchanged) started on CPU for episodes 0 and 11. It uses the new
+  references and the meshtrack v2 tracks, with the same G1 hands and WiLoR / HACO (spec `$G/pm/ref2_split.json`).
+  Descriptive, separate from the step-1 verdicts.

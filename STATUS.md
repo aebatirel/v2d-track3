@@ -1,6 +1,16 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 ## 2026-12-04 ~22:15 UTC: steps 1–4 under way (owner go-ahead ~21:55, GPU steps $1.3–2.3)
+- **01:35 UTC 5 Dec, steps 2 + 3 RESULT** (`docs/research/grasp-vision-2026-12-03/results/meshtrack-20261204-3c18f06/`):
+  - Box 64148986 finished at 01:14 and destroyed itself (0 instances). Cost about $3.16; credit now $4.36.
+  - **H-mt1 not falsified:** v5mix vs v2 median path error +0.29 mm, no new failures. A box breaks tracking (8 of 10
+    lost), so the path is sensitive to gross shape but not to reconstruction-level detail. Exception: the blue cup,
+    3.8–3.9 mm worse with v5 in episodes 13 and 22.
+  - **H-mt2 not falsified** (0.833), but only because the meshes rarely differ in path and the box is easy to reject.
+    In the 2 pairs where v2 vs v5mix mattered, the fit score picked the worse mesh (post-hoc).
+  - **Step 2:** today's tracks fix episode 0's lid (52.7 → 2.5 mm) and episode 11's cups (24.6 / 33.9 → 8.7 / 4.1 mm).
+    Both new references pass `qa_ref`. Episode 23's boards are the only failure left among the 20 public episodes.
+  - Running: step-1 pressure map on the new episode 0 and 11 references (CPU, descriptive).
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
