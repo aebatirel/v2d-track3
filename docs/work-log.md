@@ -6246,7 +6246,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
       `mini_sweeper` in ep 31 (0.25, at the image edge);
     - the wooden pieces score 0.29–0.48.
     - The validity check (`mask_check.py`) decides which masks count.
-- 08:16 UTC: CPU scoring started (`$G/maskC/run_all.sh`):
+- 08:23 UTC: CPU scoring started (`$G/maskC/run_all.sh`):
   - `masked_fit.py` on the 36 step-3 track files with STEP 3;
   - `mask_check.py` (STEP 3);
   - then `masked_fit.py` with STEP 1 on the 20 v2 tracks and the 12 G1 tracks (step B).
