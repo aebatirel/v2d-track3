@@ -6719,3 +6719,39 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Segments under the pre-registered fit: 0–144 3.4, 145–148 15.1, 149–242 3.7, 243–324 2.8 mm.
   - The forward accepted frames equal N1e's (deterministic).
   - video_fit (GT-free) of raw wooden_piece_1 (= physical board 2): 0.951, p10 0.900 (N1e p10 0.706).
+
+## 2026-12-05 19:25 UTC: N1f complete; all 7 hypotheses not falsified ($1.20)
+- **Box:** 64279869. Job done 19:17 (41 min); the box self-destroyed 19:18. Credit 10.631 → 9.430.
+- **Scoring:** outputs pulled from the store (`runs/20261205-n1f-54eb9c4`) and scored with `score_n1f.py`. Saved to
+  `results/n1f-20261205/score_n1f.json`.
+- **Ep 23 (H-cont1–4):** as at 19:15.
+- **H-seed1:** repeats of eps 13 and 21 are bit-identical (0.0 mm, all four objects).
+- **H-seed2:** every object equals its predicted twin (0.0 mm). Logged diameters equal the seed-0 predictions.
+- **H-seed3:** no separation on 18 episodes; no tracked → untracked.
+- **N1g configuration:** by the pre-registered rule, `REC_CONTINUE=1 REC_BACK=6 FP_SEED=0`.
+
+## 2026-12-05 19:30 UTC: perception accuracy, start of this work vs now (CPU, $0; diagnostic, reads mocap)
+- Asked by the owner. Scripts and outputs are in `results/accuracy-20261205/`.
+- **Registered AUC** (`pipeline/score_registered.py`, library_v2, stand-in scans):
+  - the Oct 25 sweep base reproduces its recorded 0.8677 exactly;
+  - now: **0.9351**;
+  - ep 0: 0.496 → 0.962 (October's TRACK_GUARD; the sweep lacked it);
+  - ep 23: 0.041 → 0.918 (new this work);
+  - every other episode within ±0.005.
+- **Path metric:**
+  - tracked objects: 29 → 32 of 33; mean ADD-S 7.2 → 3.8 mm; median 3.9 → 3.4 mm;
+  - against the G1 tracks (on which the fresh-split references were built): 20 → 26 of 27 on 17 episodes;
+    12.9 → 3.9 mm.
+- **Correction:** STATUS 19:15 said all objects were now tracked. The ep 11 blue cup still fails the centroid term
+  (8.7 mm median, 18 % of frames over 20 mm), as it did in October.
+- **Ep 11 cups and ep 24 boards:** fixed in October; gains only against the G1 tracks.
+
+## 2026-12-05 19:26 UTC: N1g launched (held-out, GT-free, 20 eval episodes)
+- **First attempt:** box 64286055 (offer 44105437, Germany, Max-Q, $1.03/h). It failed the host check (numpy matmul
+  35.9 s), held, and was destroyed by hand at 19:28. Cost $0.02.
+- **Retry:**
+  ```
+  ops/vast.sh V2D_COMMIT=fd1cfc3… SETUP=none DISK=80 create 63065475 20261205-n1g2-5424f5f 'bash ops/jobs/n1g_eval.sh'
+  ```
+  - Box 64286443, Virginia, Max-Q, $1.377/h.
+  - Code fd1cfc3: same code as 5424f5f plus N1f docs. Uploaded to the store.

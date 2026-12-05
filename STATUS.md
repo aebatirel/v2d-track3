@@ -169,8 +169,22 @@
       - Segments: 0–144 3.4 / 149–242 3.7 / 243–324 2.8 mm. The forward accepted frames are identical to N1e's
         (149–242). Early frames 141–144 were accepted.
       - Common-alignment near share 99.4 % (off 69.2 %).
-      - With this, all 20 public episodes' objects are tracked by the path metric. Development evidence: the rule was
-        tuned on this episode.
+      - ~~With this, all 20 public episodes' objects are tracked by the path metric.~~ **Corrected 19:30:** 32 of 33.
+        The ep 11 blue cup still fails: 8.7 mm median, but the centroid is more than 20 mm off in 18 % of frames
+        (stacking). It was wrong in October too. Development evidence: the rule was tuned on this episode.
+    - **19:25 N1f RESULT** (`docs/research/grasp-vision-2026-12-03/results/n1f-20261205/`): all 7 hypotheses not
+      falsified. Repeats are bit-identical with `FP_SEED=0`. No separation and no harm on 18 episodes; every object
+      equals its predicted twin. Box self-destroyed 19:18; cost $1.20 (credit 9.43).
+    - **19:30 accuracy, start vs now** (`results/accuracy-20261205/`; 20 public episodes, development):
+      - Official-style registered AUC: 0.868 (Oct 25 sweep, reproduced exactly) → **0.935**.
+        - Ep 23 accounts for +0.044 (new this work: identity fix + N1e/N1f).
+        - Ep 0's lid accounts for +0.023 (October's TRACK_GUARD, which the sweep lacked).
+        - Every other episode is within ±0.005.
+      - Path metric: 29 → **32 of 33** objects tracked; mean ADD-S 7.2 → 3.8 mm.
+    - **19:26 N1g launched** under the pre-registered rule: all three flags kept.
+      - First box 64286055 (Germany) failed the host check (matmul 36 s); destroyed by hand 19:28, $0.02.
+      - Retry `20261205-n1g2-5424f5f` on offer 63065475 (Virginia, $1.377/h), code fd1cfc3 (same code as 5424f5f).
+        Uploaded to the store.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
