@@ -6309,3 +6309,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - `pressure_map.py` gains `--gt_alias` (diagnostic side only): the track named o is compared with the true
       object g. The body offset X absorbs the in-plane flip; inference is unchanged.
     - Outputs: `$G/idfix/`.
+- 10:20 UTC: **item 2 result** (`results/idfix-20261205/README.md`).
+  - The step 1 pressure map re-run on ep 23 and dev ep 24, with the diagnostic following the fixed names:
+    - ep 23: 2 of 3 holds become tracked; on their 186 lifted frames, agreement 1.00 and ρ 0.59.
+    - Fresh pooled: tracked holds 25 → 27 of 33, frames 1177 → 1363, agreement 0.979 → 0.982, ρ 0.927 → 0.917.
+    - Dev ep 24: 3 of 3 tracked (16.6 / 5.3 mm), but agreement only 0.81 and ρ −0.32 on 299 frames. [H] The 16.6 mm
+      error on a thin board puts contacts on the wrong face.
+  - Store `runs/cpu-20261205-idfix-e9eb53e/` (store commit 85435aea).
+- 10:20 UTC: **item 3 (hand placement) already exists**: the articulated fit A of 2026-12-04
+  (`results/fit-fresh-20261204-4faaf70/`). It refines fingers against our surface with contact and penetration terms.
+  - Plausible grasp on the true surface 0.57 → 0.87; penetration > 10 mm 28 % → 6 %.
+  - That report already concluded that object tracking, not the hand, is the bigger problem.
+  - Item 3 is therefore not rebuilt. The remaining hand weak spot is the pitcher handle.

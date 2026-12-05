@@ -32,7 +32,17 @@
       0.93; 0.81 vs 0.94 on valid masks.
     - 12 of 33 masks are invalid, from bad Grounding DINO prompts (lid, sweeper / dust pan, wooden pieces).
     - Keep video_fit and library_v2.
-  - **B running on CPU:** per-frame masked IoU on the 20 v2 and 12 G1 tracks; then `score_fl.py`.
+  - **10:01 B RESULT** (`results/falselift-20261205/`):
+    - the IoU-drop flag ranks bad frames (test AUROC 0.84, H-fl1 not falsified);
+    - but the ep 11 threshold catches none of them (H-fl2 falsified);
+    - bad masks flood it with false flags. Not adopted.
+- **~09:55 owner "okay go ahead" with next steps:** (1) depth check, (2) identity swaps, (3) hand placement, (4) gate.
+  - **(1) dropped:** already built and falsified on 2026-10-30 (`pipeline/depth_audit.py`, AUROC 0.60).
+  - **(2) done** (`results/idfix-20261205/`): the existing `pipeline/identity_fix.py` repairs the board swaps
+    (ep 23 board 1, dev ep 24). Fresh pressure map: 27 of 33 holds tracked (was 25), agreement 0.982, ρ 0.917.
+  - **(3) already exists:** articulated hand fit A of 2026-12-04.
+  - **Next (needs GPU, owner OK):** references from the newer step-3 v2 tracks plus the board fix, for the fresh
+    episodes. Then the pressure map end to end on the best current components.
   - No machine running. Vast credit $4.01.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
