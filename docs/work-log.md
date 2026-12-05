@@ -6425,3 +6425,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Arms off/ep23, on/ep23 and on/ep24, then identity_fix and mkref.
   - Estimate $0.5–0.7 on an RTX PRO 6000. Waiting for the owner's go-ahead.
 - N3 pressure-map runs (26, base and anchor arms) are in progress on CPU, started 11:56.
+
+## 2026-12-05 12:48 UTC: N1 GPU go-ahead
+- Owner: "Go ahead" with the hand-guard run (`stepN1_prereg.md`, `ops/jobs/handguard_23.sh`), at the stated $0.6–0.8.

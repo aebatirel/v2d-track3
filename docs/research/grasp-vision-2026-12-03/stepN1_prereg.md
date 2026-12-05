@@ -3,6 +3,9 @@
 Owner, about 11:30 UTC: "go ahead" with (1), re-tracking the misplaced ep 23 board 2. The GPU run itself waits for the
 owner's go-ahead on the stated cost.
 
+Owner, 12:48 UTC: "Go ahead" with the GPU run at the stated $0.6–0.8 (at most about $1.1). Nothing in this file
+changed after that.
+
 **Written before the guard has run inside the tracker.** What has been looked at so far:
 - the development case, ep 23, on stored tracks;
 - the offline replay of the trigger on the stored tracks of 17 public episodes (below).
