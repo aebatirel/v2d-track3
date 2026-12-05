@@ -7017,7 +7017,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Running:** a post-hoc 8-copy rescore with per-copy hold diagnostics (`scripts/cpu3_detail.sh`, `GE_DETAIL=1`,
   code ed540131, from 21:40). It shows whether A6's ep39 carry survives the jittered copies.
 
-## 2026-12-05 21:53 UTC: ERROR found: CPU2, CPU2b, CPU3 and A3 rescores used the wrong window
+## 2026-12-05 21:52 UTC: ERROR found: CPU2, CPU2b, CPU3 and A3 rescores used the wrong window
 - **Symptom:** the post-hoc detail rescore (same files, same seed) gave different 8-copy means from the original runs.
   - ep18 copied pan: 0.127 against 0.203.
   - ep18 A6 pan: 0.150 against 0.249.
