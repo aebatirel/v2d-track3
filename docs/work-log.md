@@ -6841,3 +6841,37 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     (0.717 → 0.661).
   - Not tuned. Next is a public-first test of a continuation stop rule (README).
 - **Owner, ~20:16 UTC:** try (a) fingertips onto the pressure-map contact points and (b) force-based squeeze, again.
+
+## 2026-12-05 20:45 UTC: CPU2 built, pre-registered and running (CPU, $0)
+- **Owner, ~20:16 UTC:** "try these again: (a) move the robot fingertips onto the pressure map's contact points ...
+  (b) set each finger's squeeze from the force it needs".
+- **Pre-registration:** `stepCPU2_prereg.md`, commit e3030e21, before any CPU2 arm.
+  - **Amendment** (e5a342f7, before any arm, IK residuals only): IK in 6 rounds × 30 LM iterations with fixed
+    touching samples. One run stopped after 1–2 s, 7–16 mm off.
+- **Code:**
+  - `pipeline/pm_targets.py`: per hold, carrying-hand labels; medoid targets; per-label force
+    max(4 N, 2 × m × p90(Fmin_μ0.5 × share)).
+  - `pipeline/pressure_grasp.py`: LM IK of wrist (object frame) + 22 finger joints so each label's DP/palm link
+    touches its target. No penetration (1 mm slack), no going below the support; two starts. Force squeeze
+    dq = Σ Jᵀ f / kp.
+  - Runner: `scripts/cpu2_run.sh`.
+- **Inputs:** `pressure_map.py --dump` re-run on ep39 / ep18 (placement A, lifted frames from OUR reference; MANO-derived
+  dumps stay in scratch).
+  ```
+  pressure_map.py --box $BOX --split inputs.json --eps 39,18 --gt $GT --scans $SCANS --lib meshes/library_v2 --out pm_dev.json --dump pm_dump
+  ```
+  Started 20:19; ep18 finished with 156 lifted frames.
+- **Copied arm (A0), CPU rebuilds** (`tools/cpu_glock_zero.sh` with the recipe's grasp lock args):
+  - ep39 zero replay 0.229 (floor 0.176), 2 min. The snapped thumb never closed (`thumb: null`).
+  - ep18 0.137 (floor 0.619), code e3030e21.
+- **ep18 targets:**
+  - Pan, left hand: 5 fingers on the handle, Fmin 34 / 43 N/kg (p50 / p90, μ 1), forces 5.5–18.4 N.
+  - Sweeper, right hand: 5 fingers, 16 / 19 N/kg, forces 5.6–7.8 N.
+- **ep18 IK:**
+  - Pan, left: fingertips 0.8–9.5 mm from the targets.
+  - Sweeper, right: 1.1–12.9 mm.
+  - Penetration 1.6 mm; the wrist turns 27–38° from our reference hand.
+  - Pan hull normals at the robot contacts are 44–82° off the pressure map's for 3 fingers.
+- **Run:** `cpu2_run.sh $G/cpu2 $G/cpu2/pm_dump 18`, then 39 once the dumps finish. Started 20:44.
+- **N2b box 64288928:** env extraction slow. Download took 3 min; extraction was at chunk 254 of 486 after 16 min
+  (`cat` in D state), against N1g's 4 min in total. It is progressing, so it is not cut.

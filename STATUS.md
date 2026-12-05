@@ -209,6 +209,16 @@
       - Ep 32 was a false trigger from hand assignment. Nothing was tuned on eval.
     - **~20:16 owner:** try (a) robot fingertips on the pressure-map contact points (new IK) and (b) per-finger
       squeeze from the needed force, again. Being built for CPU, pre-registered as CPU2.
+    - **20:45 CPU2 running** (`stepCPU2_prereg.md`, commits e3030e21 + amendment e5a342f7, before any arm ran):
+      - New code: `pipeline/pm_targets.py` (contact targets and per-finger forces from the pressure map) and
+        `pipeline/pressure_grasp.py` (IK of the robot fingertips onto them; squeeze dq = Jᵀf / kp).
+      - Arms A0 copied / A1 IK + uniform squeeze / A2 IK + force squeeze, 8-copy CPU rescore; ep18 first, then ep39.
+      - ep18 IK (residuals only): fingertips 1–13 mm from the targets, penetration 1.6 mm; wrist 27–38° from the human
+        hand. Targets: all five fingers on each handle, forces 5–18 N.
+      - CPU rebuilds of the copied arm: ep39 zero replay 0.229 (floor 0.176), ep18 0.137 (floor 0.619).
+    - **N2b box slow:** env extraction ran about 30 min (slow disk; N1g took 4 min). It is progressing, so it is not cut.
+      Expect cost above the $1.0–1.4 estimate.
+    - **CPU1:** the ep39 CPU search is at generation 17 of 20 with best 0.15, below the copied grasp.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
