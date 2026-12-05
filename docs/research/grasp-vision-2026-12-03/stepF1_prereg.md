@@ -109,7 +109,7 @@
 - CPU here: $0.
 - No rental.
 
-## Amendment 1 (2026-12-05 about 22:58 UTC, before any gripper grasp was selected or simulated)
+## Amendment 1 (2026-12-05 about 22:50 UTC, before any gripper grasp was selected or simulated)
 Found while matching the simulator's settings. Nothing has been simulated yet.
 - **Timestep:** FlashCHORD steps the physics at 1 / (20 fps × 5 substeps) = **10 ms** (`envs/base.py` passes
   `sim_dt` to every solver step, which overwrites the model's 2 ms default). The "2 ms" above was that unused default.
