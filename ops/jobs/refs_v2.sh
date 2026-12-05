@@ -1,5 +1,5 @@
 #!/bin/bash
-# References on the newest object tracks (owner go-ahead 2026-12-05 ~10:25 UTC, "go ahead with the GPU run", for the
+# References on the newest object tracks (owner go-ahead 2026-12-05 ~10:19 UTC, "go ahead with the GPU run", for the
 # stated $0.8-1.5). Plan: docs/research/grasp-vision-2026-12-03/stepE2E_prereg.md.
 # mkref (variant "v2c": as gcp_refs_fresh.sh's "mc", i.e. library_v2 assets + --wrist_cost 3.0) on the step-3 v2 tracks
 # (run 20261204-meshtrack2-3c18f06, results/meshtrack/v2/ep<N>/), after the GT-free board identity fix

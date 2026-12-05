@@ -1,6 +1,6 @@
-# Pre-registration: the pressure map end to end on the newest tracks (written 2026-12-05 about 10:30 UTC, before the GPU run)
+# Pre-registration: the pressure map end to end on the newest tracks (written 2026-12-05 about 10:20 UTC, before the GPU run)
 
-Owner, about 10:25 UTC: "go ahead with the GPU run". The stated cost was about $0.8–1.5.
+Owner, about 10:19 UTC: "go ahead with the GPU run". The stated cost was about $0.8–1.5.
 
 **Why.**
 - Step 1's pressure map (`results/pm-fresh-20261204-a9dda7f/`) used the older G1 tracks: 13 of 18 fresh-split
