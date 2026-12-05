@@ -45,6 +45,13 @@
     It builds references from the step-3 v2 tracks plus the board fix (`stepE2E_prereg.md`). Then the pressure map runs
     on CPU here.
   - Vast credit $4.01 before the run.
+  - **11:27 E2E RESULT** (`results/e2e-20261205/`): both hypotheses not falsified.
+    - 36 of 36 fresh holds tracked (step 1: 25 of 33); agreement 0.960, ρ 0.930 on 1556 frames (step 1: 0.979 / 0.927
+      on 1177).
+    - Stricter centroid label: 31 of 36; on those, 0.981 / 0.934 on 1449 frames.
+    - Left: ep 11 blue cup (stacking false lift) and ep 23 board 2 (misplaced track); pitcher handle; weak ρ on eps 22
+      and 44.
+    - Dev 24 recovered to 0.994 / 0.864. GPU cost $0.38; credit $3.63; no machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

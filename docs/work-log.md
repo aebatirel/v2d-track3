@@ -6337,3 +6337,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     for the earlier ep 42 reference).
   - Store: `runs/20261205-refsv2-7a819df/` (`refs/perc2v2c/ep*/`, `results/idfix/ep23,ep24/`).
   - Cost by credit: $4.011 → $3.633 = **$0.38** (stated $0.8–1.5).
+- 11:23 UTC: last E2E pressure-map episode finished (dispatcher, CPU here, 10:23–11:23, 3 at a time).
+  - Scored with `scripts/e2e_score.py` (0a8c001) and `merge_pm.py`.
+  - Full outputs to the store: `runs/cpu-20261205-e2e-0a8c001/` (store commit cda55be4, 11:24).
+- 11:27 UTC: **E2E RESULT** (`docs/research/grasp-vision-2026-12-03/results/e2e-20261205/README.md`).
+  - **H-e2e1 not falsified:** 36 of 36 fresh holds tracked by step 1's label (step 1: 25 of 33).
+  - **H-e2e2 not falsified:** agreement 0.960, ρ 0.930 on 1556 frames (step 1: 0.979 / 0.927 on 1177).
+  - Stricter centroid label: 31 of 36 holds; on those, 0.981 / 0.934 on 1449 frames. The 5 untracked holds are
+    ep 11 blue cup (stacking false lift) and ep 23 board 2 (misplaced).
+  - 35 of the 62 disagreeing frames are on ep 23 board 2; the other 27 are on the white pot (eps 0, 41, 42).
+  - Dev ep 24 on the v2 track: 0.994 / 0.864 on 337 frames (24 Oct track after renaming: 0.81 / −0.32). The [H] that
+    the 16.6 mm board error caused the poor dev agreement is supported.
+  - Weak ρ: ep 22 (0.46), ep 44 (0.42). Water pitcher feasible at μ 1 in only 32 % of frames.
+  - Cost: GPU /bin/bash.38 (stated /bin/bash.8–1.5); CPU here /bin/bash. Vast credit .63. No machine running.
