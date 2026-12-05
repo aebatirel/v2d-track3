@@ -1,4 +1,4 @@
-"""Verdicts of stepN2b_B_prereg.md (MASK_OTHERS second pass). Written 2026-12-05 about 20:00 UTC, before any output.
+"""Verdicts of stepN2b_B_prereg.md (MASK_OTHERS second pass). Written 2026-12-05 about 19:50 UTC, before any output.
 DIAGNOSTIC SIDE: reads mocap and the public scans after the run.
 Usage: python score_n2b_B.py N2B_RUN_DIR N1F_RUN_DIR STEP3_TREE GT_ROOT SCAN_ROOT OUT.json
 (N2B_RUN_DIR/results/n2b/ep<N>/poses.npz; base N1F_RUN_DIR/results/n1f/ep<N>/poses.npz, ep 18 STEP3_TREE/ep18/poses.npz)"""

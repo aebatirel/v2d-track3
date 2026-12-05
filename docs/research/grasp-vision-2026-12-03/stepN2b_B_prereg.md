@@ -1,4 +1,4 @@
-# Pre-registration: occlusion-aware second tracking pass, `MASK_OTHERS` (N2b fix B; written 2026-12-05 about 20:00 UTC)
+# Pre-registration: occlusion-aware second tracking pass, `MASK_OTHERS` (N2b fix B; written 2026-12-05 about 19:50 UTC)
 
 - **Owner, about 19:40 UTC:** "go ahead". This covers fix A on CPU, then fix B on GPU, within the $10 top-up.
 - **Context:** fix A (`results/n2b-20261205/`) fixed the ep 11 blue cup. It failed its no-harm test on ep 18 and is not
