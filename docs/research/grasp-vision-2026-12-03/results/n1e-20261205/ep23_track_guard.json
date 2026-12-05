@@ -1,0 +1,45 @@
+{
+ "wooden_piece_1": {
+  "f0_retries": 0,
+  "implausible": 5,
+  "redetect": 4,
+  "reacquired": 4,
+  "held": 1,
+  "hand_sep": 1
+ },
+ "wooden_piece_2": {
+  "f0_retries": 0,
+  "implausible": 0,
+  "redetect": 0,
+  "reacquired": 0,
+  "held": 0,
+  "hand_sep": 0
+ },
+ "hand_recover": [
+  {
+   "object": "wooden_piece_1",
+   "frame": 149,
+   "hand": "right",
+   "held_at": 146,
+   "start": 147,
+   "end": 248,
+   "accepted": 94,
+   "first": 149,
+   "last": 242,
+   "interpolated": 0,
+   "registrations": 579,
+   "sec": 1176.9
+  }
+ ],
+ "hand_guard": [
+  {
+   "object": "wooden_piece_1",
+   "event": "separated",
+   "frame": 149,
+   "hand": "right",
+   "held_at": 146,
+   "d_cm": 18.3,
+   "move_cm": 16.2
+  }
+ ]
+}

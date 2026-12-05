@@ -6614,3 +6614,26 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Box 64266538, RTX PRO 6000 WS, Czechia, $1.539/h, $2.67/TB. Ledger planned $0.90.
   - N1e so far $0.95; with this run about $1.85, inside the approved $1–2. If this attempt fails, stop and ask the
     owner.
+
+## 2026-12-05 17:14 UTC: N1e RESULT (`results/n1e-20261205/`)
+- Retry 2 (box 64266538, Czechia): host check 0.29 / 0.17 s; job 16:38–17:07, rc 0; self-destroyed 17:08.
+  **$0.92**. N1e total **$1.87** (2.509 → 0.631; estimate $1.2–1.7; failed hosts $0.95). Ledger actual added.
+- ep 23: separation at 149 (held 146), as in N1b.
+  - The recovery pass ran 147–248: 579 registrations, 1,177 s.
+  - Accepted 94 frames, 149–242, without a gap. Accepted wrist 2.1–6.4 cm; rejected wrist ≥ 11.3 cm.
+  - The new reference passes `qa_ref` (no reasons). video_fit of physical board 2: 0.951 vs 0.763 off.
+- **H-rec1 falsified:** board 2 ADD-S median 16.7 mm but centroid > 20 mm in 25.2 % of frames (off: 16.1 mm, 84 %).
+  - Post hoc (`n1e_posthoc_segments.py`): carry 149–242 has 0 of 94 frames over 20 mm (off: 94 of 94).
+  - The failure is the base track after the release (245–324, ADD-S 46–54 mm, board 2 on board 1 with the wrong
+    orientation, the same as the off arm), plus 6 grasp and release frames that pull the least-squares alignment.
+  - A fit on frames 0–144 (post hoc, not a verdict): 6.3 mm, 3.4 %.
+- Common alignment (descriptive): near in 94.9 % of frames 146–244 (off 0 %), 98.2 % overall (off 69.2 %).
+- **H-rec2 not falsified:** board 1 3.50 mm in both.
+- **H-rec3 falsified:** no separation on any of the 16 episodes, but 9 move > 1 mm.
+  - All differences are objects with a changed FoundationPose diameter (unseeded draw); every other object is
+    bit-identical (`n1e_posthoc_diam.py`, 16 of 16 episodes).
+- [H] Next:
+  - continue tracking from the last recovered pose on split depth after the release;
+  - start the pass before `held_at`;
+  - seed FoundationPose's diameter draw.
+- Pressure map on the new ep 23 reference running on CPU (descriptive).

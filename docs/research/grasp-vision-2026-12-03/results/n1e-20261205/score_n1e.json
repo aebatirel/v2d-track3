@@ -1,0 +1,418 @@
+{
+ "definitions": "Verdicts of stepN1e_prereg.md (HAND_RECOVER in perc2). Written 2026-12-05 ~15:50 UTC while the run was starting (no\noutput seen). DIAGNOSTIC SIDE: reads mocap and the public scans after inference.\n- H-rec1: physical board 2 of ep 23 (identity-fixed poses.npz) tracked by path_metrics (ADD-S median <= 20 mm and\n  centroid > 20 mm in <= 10 % of frames).\n- H-rec2: physical board 1's ADD-S median within 2 mm of the N1 off arm's.\n- H-rec3: on the no-harm episodes, no separation event and every object's max translation difference from the stored\n  step-3 track <= 1 mm (noharm.json, computed on the box). Episodes that fire are scored per object (path metric, new vs\n  step 3) when STEP3_DIR holds ep<N>/poses.npz for them.\n- Descriptive: common-alignment near share (<= 20 mm) of board 2 in frames 146-244 and overall (as score_n1b.py: W\n  from board 1 of the N1 off arm, board 2's body offset from its frames 0-99), the recovery summary, video_fit.\nUsage: python score_n1e.py N1E_RUN_DIR N1_RUN_DIR GT_ROOT SCAN_ROOT OUT.json [STEP3_DIR]\nGT_ROOT: .../track_3/public (data/chunk-000/episode_*.parquet); SCAN_ROOT: .../track_3/public/mesh.",
+ "ep23": {
+  "path_new": {
+   "wooden_piece_1": {
+    "adds_median_mm": 3.5,
+    "adds_p90_mm": 6.89,
+    "centre_median_mm": 3.42,
+    "centre_p90_mm": 10.56,
+    "centre_max_mm": 16.8,
+    "centre_frac_over_20mm": 0.0,
+    "tracked_adds": true,
+    "tracked": true,
+    "frames": 325
+   },
+   "wooden_piece_2": {
+    "adds_median_mm": 16.73,
+    "adds_p90_mm": 46.51,
+    "centre_median_mm": 15.92,
+    "centre_p90_mm": 23.87,
+    "centre_max_mm": 215.3,
+    "centre_frac_over_20mm": 0.252,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   }
+  },
+  "path_off": {
+   "wooden_piece_1": {
+    "adds_median_mm": 3.5,
+    "adds_p90_mm": 6.89,
+    "centre_median_mm": 3.42,
+    "centre_p90_mm": 10.56,
+    "centre_max_mm": 16.8,
+    "centre_frac_over_20mm": 0.0,
+    "tracked_adds": true,
+    "tracked": true,
+    "frames": 325
+   },
+   "wooden_piece_2": {
+    "adds_median_mm": 16.12,
+    "adds_p90_mm": 55.09,
+    "centre_median_mm": 34.91,
+    "centre_p90_mm": 87.27,
+    "centre_max_mm": 211.5,
+    "centre_frac_over_20mm": 0.843,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   }
+  },
+  "recover": [
+   {
+    "object": "wooden_piece_1",
+    "frame": 149,
+    "hand": "right",
+    "held_at": 146,
+    "start": 147,
+    "end": 248,
+    "accepted": 94,
+    "first": 149,
+    "last": 242,
+    "interpolated": 0,
+    "registrations": 579,
+    "sec": 1176.9
+   }
+  ],
+  "separations": [
+   {
+    "object": "wooden_piece_1",
+    "event": "separated",
+    "frame": 149,
+    "hand": "right",
+    "held_at": 146,
+    "d_cm": 18.3,
+    "move_cm": 16.2
+   }
+  ],
+  "identity_fix": {
+   "frames": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "best": [
+    -33.3,
+    "swapped",
+    "Rx",
+    "I"
+   ],
+   "as_tracked": [
+    63.1,
+    "as tracked",
+    "I",
+    "I"
+   ],
+   "as_tracked_rank": 21,
+   "n": 32,
+   "top5": [
+    [
+     -33.3,
+     "swapped",
+     "Rx",
+     "I"
+    ],
+    [
+     -12.3,
+     "swapped",
+     "Rx",
+     "Rx"
+    ],
+    [
+     -8.5,
+     "swapped",
+     "Ry",
+     "I"
+    ],
+    [
+     -7.5,
+     "swapped",
+     "I",
+     "I"
+    ],
+    [
+     9.7,
+     "swapped",
+     "Rz",
+     "I"
+    ]
+   ],
+   "applied": true
+  },
+  "video_fit": {
+   "episode": 23,
+   "mesh_dir": "/content/v2d-track3/meshes/library_v2",
+   "objects": {
+    "wooden_piece_1": {
+     "score": 0.9513402559768172,
+     "p10": 0.7062358060065796,
+     "frames": 109,
+     "step": 3
+    },
+    "wooden_piece_2": {
+     "score": 0.5979628520071899,
+     "p10": 0.48028623193227465,
+     "frames": 109,
+     "step": 3
+    }
+   }
+  },
+  "recover_candidates": {
+   "registered": 579,
+   "accepted": 100,
+   "frames_with_accept": 94
+  },
+  "common_alignment": {
+   "new": {
+    "near_share_146_244": 0.949,
+    "median_146_244_mm": 5.3,
+    "near_share_all": 0.982,
+    "median_all_mm": 5.4,
+    "frames_over_20mm": [
+     145,
+     146,
+     147,
+     148,
+     243,
+     244
+    ]
+   },
+   "off": {
+    "near_share_146_244": 0.0,
+    "median_146_244_mm": 182.4,
+    "near_share_all": 0.692,
+    "median_all_mm": 12.4,
+    "frames_over_20mm": [
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244
+    ]
+   }
+  }
+ },
+ "noharm": {
+  "0": {
+   "separations": 0,
+   "max_translation_diff_mm": 2.7861006259918213,
+   "world_T_cam_max_diff": 3.496071332431683e-08,
+   "recover": []
+  },
+  "2": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.1737457513809204,
+   "world_T_cam_max_diff": 3.860973963459857e-08,
+   "recover": []
+  },
+  "11": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 3.162171682900665e-08,
+   "recover": []
+  },
+  "13": {
+   "separations": 0,
+   "max_translation_diff_mm": 2.4360482692718506,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "21": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.49921452999115,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "22": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "24": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "26": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.0726360082626343,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "31": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.533205270767212,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "39": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "40": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "41": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.4692609310150146,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "42": {
+   "separations": 0,
+   "max_translation_diff_mm": 1.254807472229004,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "43": {
+   "separations": 0,
+   "max_translation_diff_mm": 4.896895408630371,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "44": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.6007245182991028,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  },
+  "45": {
+   "separations": 0,
+   "max_translation_diff_mm": 0.0,
+   "world_T_cam_max_diff": 0.0,
+   "recover": []
+  }
+ },
+ "verdicts": {
+  "H-rec1": {
+   "board2": {
+    "adds_median_mm": 16.73,
+    "adds_p90_mm": 46.51,
+    "centre_median_mm": 15.92,
+    "centre_p90_mm": 23.87,
+    "centre_max_mm": 215.3,
+    "centre_frac_over_20mm": 0.252,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   },
+   "verdict": "falsified"
+  },
+  "H-rec2": {
+   "board1_adds_new": 3.5,
+   "board1_adds_off": 3.5,
+   "delta_mm": 0.0,
+   "verdict": "not falsified"
+  },
+  "H-rec3": {
+   "episodes": 16,
+   "fired": [],
+   "moved_without_separation": [
+    0,
+    2,
+    13,
+    21,
+    26,
+    31,
+    41,
+    42,
+    43
+   ],
+   "verdict": "falsified"
+  }
+ }
+}

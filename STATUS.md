@@ -125,9 +125,19 @@
       The pre-registered H-rec3 rule counts that as harm. Post hoc (`n1e_posthoc_diam.py`): only changed-diameter
       objects move; all others are bit-identical. [H] Fix to propose: seed the draw (changes those tracks).
     - **16:02 retry 1:** box 64262519 (Germany) ran ~100× slow on CPU (broken host); destroyed at 16:34, $0.57.
-    - **16:35 retry 2 running:** box 64266538 (RTX PRO 6000 WS, Czechia, $1.539/h), run `20261205-handrecover3-3e47e62`
-      (job adds a slow-host check; pipeline unchanged). Ledger planned $0.90. Credit $1.55 before; N1e total about
-      $1.85 if it works. If it fails, stop and ask the owner.
+    - **16:35 retry 2** (box 64266538, Czechia): rc 0, self-destroyed 17:08, $0.92. **N1e total $1.87**; credit $0.63.
+    - **17:14 RESULT** (`results/n1e-20261205/`):
+      - **H-rec1 falsified:** board 2 at 16.7 mm with centroid > 20 mm in 25 % of frames (off arm 84 %).
+      - **The carry itself is recovered:** 94 accepted frames (149–242), 0 of 94 over 20 mm (off arm: 94 of 94).
+        Common-alignment near share in 146–244 is 94.9 % (off 0 %). The new reference passes QA.
+      - What fails: the base track after the release (board 2 on board 1, wrong orientation, as without recovery) and
+        6 grasp/release frames.
+      - **H-rec2 not falsified.**
+      - **H-rec3 falsified only by the unseeded FoundationPose diameter draw:** 0 of 16 episodes fire; every moved
+        object is a changed-diameter large mesh, everything else bit-identical.
+      - [H] Next: keep tracking from the last recovered pose on split depth after the release; start the pass before
+        `held_at`; seed the diameter draw. Each needs a GPU run and the owner's go-ahead.
+    - No machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
