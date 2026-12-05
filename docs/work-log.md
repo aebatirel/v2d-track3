@@ -6264,3 +6264,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **Pot handle:** the library_v2 pot includes a long handle (mesh 362 mm). The prompt box covers only the body, so
     SAM2 leaves the handle out. This lowers every arm's pot score alike, and it is part of the mask ceiling the check
     measures.
+- 09:25 UTC: **step C result:** H-mask1, H-mask2 and H-mask3 are all **falsified**
+  (`results/masked-fit-20261205/README.md`).
+  - H-mask1: the masked score also prefers v5mix's blue cup in ep 13 (0.78 vs 0.74) and ep 22 (0.77 vs 0.74).
+  - H-mask2: 14 pairs (4 left out for invalid masks), hit rate 0.857, but 5 hits where the choice matters (needed 7).
+    video_fit on the same pairs: 0.786, 4.
+  - H-mask3: AUROC 0.748 vs video_fit 0.928.
+  - Post-hoc:
+    - every correctly tracked object scoring below 0.3 has an invalid mask (bad Grounding DINO prompt);
+    - on the valid-mask tracks only, AUROC is 0.81 vs 0.94 for video_fit;
+    - v5mix's extra blue-cup error is about half along the line of sight (+3–5 mm), which a silhouette barely sees.
+  - Decision: keep video_fit as the gross-failure flag; library_v2 stands. The masks stay in use for step B.
+  - Cost: about $0.35.

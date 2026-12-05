@@ -1,0 +1,269 @@
+{
+ "definitions": "Step C mask validity (stepC_prereg.md), GROUND-TRUTH side, run after the masked scores. It asks: does the SAM2 mask\nof each object cover the object where mocap says it is?\n\nPer episode, using the v2 track's camera trajectory and the library_v2 meshes:\n- per object, W and X from path_metrics.path_errors (the v2 track against mocap, 300 scan points);\n- the mocap pose in our camera, template frame: cam_T_k = world_T_cam_k^-1 W^-1 GT_k X^-1;\n- all objects rendered jointly at these poses with masked_fit.silhouettes;\n- IoU with the SAM2 mask every STEP-th frame.\nPer (episode, object): median IoU; valid = median >= 0.5. This is also the ceiling a perfect track can reach under this\nmask, with hand occlusion and mask errors included.\n",
+ "objects": [
+  {
+   "episode": 0,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.2167,
+   "p10": 0.0,
+   "frames": 124,
+   "valid": false
+  },
+  {
+   "episode": 0,
+   "object": "white_pot_lid",
+   "mask_vs_mocap_iou_median": 0.0002,
+   "p10": 0.0,
+   "frames": 124,
+   "valid": false
+  },
+  {
+   "episode": 2,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.6143,
+   "p10": 0.1799,
+   "frames": 114,
+   "valid": true
+  },
+  {
+   "episode": 2,
+   "object": "white_pot_lid",
+   "mask_vs_mocap_iou_median": 0.0001,
+   "p10": 0.0,
+   "frames": 114,
+   "valid": false
+  },
+  {
+   "episode": 11,
+   "object": "blue_cup",
+   "mask_vs_mocap_iou_median": 0.3599,
+   "p10": 0.1805,
+   "frames": 46,
+   "valid": false
+  },
+  {
+   "episode": 11,
+   "object": "beige_cup",
+   "mask_vs_mocap_iou_median": 0.559,
+   "p10": 0.5035,
+   "frames": 46,
+   "valid": true
+  },
+  {
+   "episode": 12,
+   "object": "blue_cup",
+   "mask_vs_mocap_iou_median": 0.8091,
+   "p10": 0.7005,
+   "frames": 60,
+   "valid": true
+  },
+  {
+   "episode": 12,
+   "object": "plastic_dish_rack",
+   "mask_vs_mocap_iou_median": 0.7107,
+   "p10": 0.5451,
+   "frames": 60,
+   "valid": true
+  },
+  {
+   "episode": 13,
+   "object": "blue_cup",
+   "mask_vs_mocap_iou_median": 0.6545,
+   "p10": 0.5201,
+   "frames": 63,
+   "valid": true
+  },
+  {
+   "episode": 13,
+   "object": "plastic_dish_rack",
+   "mask_vs_mocap_iou_median": 0.6987,
+   "p10": 0.5762,
+   "frames": 63,
+   "valid": true
+  },
+  {
+   "episode": 18,
+   "object": "mini_sweeper",
+   "mask_vs_mocap_iou_median": 0.0,
+   "p10": 0.0,
+   "frames": 118,
+   "valid": false
+  },
+  {
+   "episode": 18,
+   "object": "mini_dust_pan",
+   "mask_vs_mocap_iou_median": 0.0013,
+   "p10": 0.0005,
+   "frames": 118,
+   "valid": false
+  },
+  {
+   "episode": 21,
+   "object": "blue_cup",
+   "mask_vs_mocap_iou_median": 0.7153,
+   "p10": 0.6713,
+   "frames": 62,
+   "valid": true
+  },
+  {
+   "episode": 21,
+   "object": "water_pitcher",
+   "mask_vs_mocap_iou_median": 0.8577,
+   "p10": 0.7096,
+   "frames": 62,
+   "valid": true
+  },
+  {
+   "episode": 22,
+   "object": "blue_cup",
+   "mask_vs_mocap_iou_median": 0.7276,
+   "p10": 0.6873,
+   "frames": 63,
+   "valid": true
+  },
+  {
+   "episode": 22,
+   "object": "water_pitcher",
+   "mask_vs_mocap_iou_median": 0.8952,
+   "p10": 0.813,
+   "frames": 63,
+   "valid": true
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_1",
+   "mask_vs_mocap_iou_median": 0.0927,
+   "p10": 0.0155,
+   "frames": 108,
+   "valid": false
+  },
+  {
+   "episode": 23,
+   "object": "wooden_piece_2",
+   "mask_vs_mocap_iou_median": 0.2142,
+   "p10": 0.0,
+   "frames": 108,
+   "valid": false
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_1",
+   "mask_vs_mocap_iou_median": 0.0012,
+   "p10": 0.0001,
+   "frames": 92,
+   "valid": false
+  },
+  {
+   "episode": 24,
+   "object": "wooden_piece_2",
+   "mask_vs_mocap_iou_median": 0.0,
+   "p10": 0.0,
+   "frames": 92,
+   "valid": false
+  },
+  {
+   "episode": 26,
+   "object": "plastic_dish_rack",
+   "mask_vs_mocap_iou_median": 0.5941,
+   "p10": 0.5165,
+   "frames": 53,
+   "valid": true
+  },
+  {
+   "episode": 26,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.6911,
+   "p10": 0.6599,
+   "frames": 53,
+   "valid": true
+  },
+  {
+   "episode": 27,
+   "object": "plastic_dish_rack",
+   "mask_vs_mocap_iou_median": 0.7665,
+   "p10": 0.7047,
+   "frames": 82,
+   "valid": true
+  },
+  {
+   "episode": 27,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.7993,
+   "p10": 0.7703,
+   "frames": 82,
+   "valid": true
+  },
+  {
+   "episode": 31,
+   "object": "mini_sweeper",
+   "mask_vs_mocap_iou_median": 0.0,
+   "p10": 0.0,
+   "frames": 97,
+   "valid": false
+  },
+  {
+   "episode": 31,
+   "object": "plastic_dish_rack",
+   "mask_vs_mocap_iou_median": 0.6088,
+   "p10": 0.5678,
+   "frames": 97,
+   "valid": true
+  },
+  {
+   "episode": 39,
+   "object": "mini_dust_pan",
+   "mask_vs_mocap_iou_median": 0.8058,
+   "p10": 0.7762,
+   "frames": 106,
+   "valid": true
+  },
+  {
+   "episode": 40,
+   "object": "mini_dust_pan",
+   "mask_vs_mocap_iou_median": 0.8074,
+   "p10": 0.7188,
+   "frames": 87,
+   "valid": true
+  },
+  {
+   "episode": 41,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.6449,
+   "p10": 0.6026,
+   "frames": 100,
+   "valid": true
+  },
+  {
+   "episode": 42,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.7471,
+   "p10": 0.7134,
+   "frames": 86,
+   "valid": true
+  },
+  {
+   "episode": 43,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.7711,
+   "p10": 0.7224,
+   "frames": 109,
+   "valid": true
+  },
+  {
+   "episode": 44,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.6269,
+   "p10": 0.6091,
+   "frames": 83,
+   "valid": true
+  },
+  {
+   "episode": 45,
+   "object": "white_pot",
+   "mask_vs_mocap_iou_median": 0.5875,
+   "p10": 0.4838,
+   "frames": 97,
+   "valid": true
+  }
+ ]
+}
