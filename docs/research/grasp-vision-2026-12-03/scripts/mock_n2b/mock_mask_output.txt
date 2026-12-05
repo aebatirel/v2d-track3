@@ -1,0 +1,5 @@
+mask others beige_cup {'sec': 0.8, 'fallback_first_pass': 0, 'held': 0, 'drop_frac_mean': 0.0117, 'max_translation_change_mm': 0.0}
+blue_cup max diff vs first pass 0.0 calls 40
+beige_cup max diff vs first pass 0.0 calls 40
+GLOG {"mask_others": {"blue_cup": {"sec": 0.9, "fallback_first_pass": 1, "held": 0, "drop_frac_mean": 0.0156, "max_translation_change_mm": 0.0}, "beige_cup": {"sec": 0.8, "fallback_first_pass": 0, "held": 0, "drop_frac_mean": 0.0117, "max_translation_change_mm": 0.0}}}
+PASS; 0.02 s per object-frame (CPU)

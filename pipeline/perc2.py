@@ -573,6 +573,53 @@ for a, n in enumerate(names):
             HG.commit(n, i, X)
         P.append(X)
     poses[n] = np.stack(P); log('tracked', n, 'sec', round(time.time() - t0, 1), 'guard', g if TRACK_GUARD else 'off')
+# MASK_OTHERS=1 (N2b fix B, docs/research/grasp-vision-2026-12-03/stepN2b_B_prereg.md; default off): a second tracking
+# pass in which each object sees only the depth it owns. Pixel ownership is depth-ordered (z-buffer of 100k surface
+# samples per object at 1/4 resolution): a pixel is dropped for object n if another object, at its first-pass pose,
+# renders there nearer than n does at its own previous second-pass pose (by > MASK_MARGIN), or n does not render there,
+# unless the measured depth lies >= 2 cm in front of that other object. Each object restarts from its first-pass frame-0
+# pose; where the second-pass pose is implausible (table test) the first-pass pose is used if plausible, else the last
+# plausible world pose is held. Runs before HAND_RECOVER, so recovery splits against second-pass poses.
+MASK_OTHERS, MASK_MARGIN = os.environ.get('MASK_OTHERS', '0') == '1', float(os.environ.get('MASK_MARGIN', 0.005))
+if MASK_OTHERS and len(names) > 1:
+    import stack_split
+    from scipy.ndimage import grey_erosion
+    log('mask others: on', dict(margin=MASK_MARGIN))
+    RPTS = {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 100000, seed=0)[0]) for n in names}
+    P1, MLOG, _SC = {n: poses[n].copy() for n in names}, {}, 4
+    _KQ = KR.copy(); _KQ[:2] /= _SC
+    def own_drop(n, i, Xs):
+        H_, W_ = depths[i].shape; shp = ((H_ + _SC - 1) // _SC, (W_ + _SC - 1) // _SC)
+        Zo = np.full(shp, np.inf)
+        for m in names:
+            if m != n:
+                Zo = np.minimum(Zo, stack_split.zbuf(RPTS[m] @ P1[m][i][:3, :3].T + P1[m][i][:3, 3], _KQ, shp))
+        Zs = stack_split.zbuf(RPTS[n] @ Xs[:3, :3].T + Xs[:3, 3], _KQ, shp)
+        Zo = grey_erosion(np.where(np.isfinite(Zo), Zo, 1e9), size=3); Zs = grey_erosion(np.where(np.isfinite(Zs), Zs, 1e9), size=3)
+        Dq = depths[i][::_SC, ::_SC]
+        front = (Dq > 0) & np.isfinite(Dq) & (Dq < Zo - 0.02)
+        drop = (Zo < 1e8) & (Zo < Zs - MASK_MARGIN) & ~front
+        return np.kron(drop, np.ones((_SC, _SC), bool))[:H_, :W_]
+    for n in names:
+        est, t0 = ests[n], time.time()
+        set_last(est, P1[n][0]); P = [P1[n][0]]; lastw = W_C[0] @ P[0]; fb = held = 0; frac = []
+        for i in range(1, N):
+            drop = own_drop(n, i, P[-1]); frac.append(float(drop.mean()))
+            X = est.track_one(rgb=rgb(rc[i]), depth=np.where(drop, 0, depths[i]).astype(np.float32), K=KR, iteration=TRACK_ITERS)
+            if TRACK_GUARD and not plausible(n, X, i):
+                if plausible(n, P1[n][i], i):
+                    X = P1[n][i]; fb += 1
+                else:
+                    X = np.linalg.inv(W_C[i]) @ lastw; held += 1
+                set_last(est, X)
+            lastw = W_C[i] @ X if (not TRACK_GUARD or plausible(n, X, i)) else lastw
+            P.append(X)
+        poses[n] = np.stack(P)
+        dmax = float(np.abs(poses[n][:, :3, 3] - P1[n][:, :3, 3]).max() * 1000)
+        MLOG[n] = {'sec': round(time.time() - t0, 1), 'fallback_first_pass': fb, 'held': held,
+                   'drop_frac_mean': round(float(np.mean(frac)), 5), 'max_translation_change_mm': round(dmax, 2)}
+        log('mask others', n, MLOG[n])
+    GLOG['mask_others'] = MLOG
 if HAND_RECOVER:
     import stack_split
     from scipy.spatial.transform import Slerp
