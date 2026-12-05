@@ -1,0 +1,110 @@
+{
+ "frames": 353,
+ "ratio_bar": 0.3,
+ "objects": {
+  "mini_sweeper": {
+   "runs": [
+    {
+     "k0": 40,
+     "end": 48,
+     "verdict": "supported",
+     "owners": {
+      "right": {
+       "b": 33,
+       "a": 44,
+       "hand_rise_cm": 2.38,
+       "grasp_pt_rise_cm": 3.78,
+       "ratio": 0.629
+      }
+     }
+    },
+    {
+     "k0": 65,
+     "end": 75,
+     "verdict": "supported",
+     "owners": {
+      "right": {
+       "b": 59,
+       "a": 69,
+       "hand_rise_cm": 5.78,
+       "grasp_pt_rise_cm": 5.9,
+       "ratio": 0.979
+      }
+     }
+    },
+    {
+     "k0": 91,
+     "end": 99,
+     "verdict": "supported",
+     "owners": {
+      "right": {
+       "b": 85,
+       "a": 95,
+       "hand_rise_cm": 7.29,
+       "grasp_pt_rise_cm": 6.31,
+       "ratio": 1.155
+      }
+     }
+    },
+    {
+     "k0": 115,
+     "end": 185,
+     "verdict": "supported",
+     "owners": {
+      "right": {
+       "b": 109,
+       "a": 119,
+       "hand_rise_cm": 4.39,
+       "grasp_pt_rise_cm": 4.36,
+       "ratio": 1.006
+      }
+     }
+    }
+   ],
+   "pins": [],
+   "clamped_frames": 0
+  },
+  "mini_dust_pan": {
+   "runs": [
+    {
+     "k0": 22,
+     "end": 43,
+     "verdict": "unsupported",
+     "owners": {
+      "left": {
+       "b": 16,
+       "a": 26,
+       "hand_rise_cm": 1.92,
+       "grasp_pt_rise_cm": 6.62,
+       "ratio": 0.29
+      }
+     }
+    },
+    {
+     "k0": 117,
+     "end": 166,
+     "verdict": "supported",
+     "owners": {
+      "left": {
+       "b": 111,
+       "a": 121,
+       "hand_rise_cm": 3.74,
+       "grasp_pt_rise_cm": 3.4,
+       "ratio": 1.1
+      }
+     }
+    }
+   ],
+   "pins": [
+    {
+     "from": 16,
+     "h_pin_cm": 1.35,
+     "to": 116,
+     "clamped_frames": 101,
+     "max_drop_cm": 3.2
+    }
+   ],
+   "clamped_frames": 101
+  }
+ }
+}

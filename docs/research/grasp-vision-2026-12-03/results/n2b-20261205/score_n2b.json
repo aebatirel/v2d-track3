@@ -1,0 +1,567 @@
+{
+ "definitions": "Verdicts H-A1 and H-A2 of stepN2b_prereg.md (rise clamp) on the 20 public episodes. DIAGNOSTIC SIDE: runs the\nclamp (inference only) on each \"now\" track first, then reads mocap and the public scans to score both versions.\nUsage: python score_n2b.py INPUTS.json GT_ROOT SCAN_ROOT LIB OUT_DIR\nINPUTS.json: {ep: {\"poses\": ..., \"hands\": ..., \"table\": ...}} (the \"now\" track set of results/accuracy-20261205/).",
+ "episodes": {
+  "0": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.09,
+     "centre_frac_over_20mm": 0.005,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.09,
+     "centre_frac_over_20mm": 0.005,
+     "tracked": true
+    }
+   },
+   "white_pot_lid": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 2.53,
+     "centre_frac_over_20mm": 0.011,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 2.53,
+     "centre_frac_over_20mm": 0.011,
+     "tracked": true
+    }
+   }
+  },
+  "2": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.44,
+     "centre_frac_over_20mm": 0.009,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.44,
+     "centre_frac_over_20mm": 0.009,
+     "tracked": true
+    }
+   },
+   "white_pot_lid": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 1.76,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 1.76,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "11": {
+   "blue_cup": {
+    "clamped_frames": 74,
+    "pins": [
+     {
+      "from": 60,
+      "h_pin_cm": 9.12,
+      "to": 136,
+      "clamped_frames": 74,
+      "max_drop_cm": 4.93
+     }
+    ],
+    "before": {
+     "adds_median_mm": 8.71,
+     "centre_frac_over_20mm": 0.182,
+     "tracked": false
+    },
+    "after": {
+     "adds_median_mm": 5.95,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "beige_cup": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.07,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.07,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "12": {
+   "blue_cup": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 6.55,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 6.55,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "plastic_dish_rack": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 2.62,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 2.62,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "13": {
+   "blue_cup": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 8.79,
+     "centre_frac_over_20mm": 0.079,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 8.79,
+     "centre_frac_over_20mm": 0.079,
+     "tracked": true
+    }
+   },
+   "plastic_dish_rack": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 1.99,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 1.99,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "18": {
+   "mini_sweeper": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.07,
+     "centre_frac_over_20mm": 0.003,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.07,
+     "centre_frac_over_20mm": 0.003,
+     "tracked": true
+    }
+   },
+   "mini_dust_pan": {
+    "clamped_frames": 101,
+    "pins": [
+     {
+      "from": 16,
+      "h_pin_cm": 1.35,
+      "to": 116,
+      "clamped_frames": 101,
+      "max_drop_cm": 3.2
+     }
+    ],
+    "before": {
+     "adds_median_mm": 1.93,
+     "centre_frac_over_20mm": 0.003,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.13,
+     "centre_frac_over_20mm": 0.006,
+     "tracked": true
+    }
+   }
+  },
+  "21": {
+   "blue_cup": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 2.86,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 2.86,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "water_pitcher": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.84,
+     "centre_frac_over_20mm": 0.016,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.84,
+     "centre_frac_over_20mm": 0.016,
+     "tracked": true
+    }
+   }
+  },
+  "22": {
+   "blue_cup": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.25,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.25,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "water_pitcher": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.44,
+     "centre_frac_over_20mm": 0.011,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.44,
+     "centre_frac_over_20mm": 0.011,
+     "tracked": true
+    }
+   }
+  },
+  "23": {
+   "wooden_piece_1": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.5,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.5,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "wooden_piece_2": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.3,
+     "centre_frac_over_20mm": 0.006,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.3,
+     "centre_frac_over_20mm": 0.006,
+     "tracked": true
+    }
+   }
+  },
+  "24": {
+   "wooden_piece_1": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.42,
+     "centre_frac_over_20mm": 0.007,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.42,
+     "centre_frac_over_20mm": 0.007,
+     "tracked": true
+    }
+   },
+   "wooden_piece_2": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.49,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.49,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "26": {
+   "plastic_dish_rack": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.94,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.94,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.57,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.57,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "27": {
+   "plastic_dish_rack": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 2.15,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 2.15,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.63,
+     "centre_frac_over_20mm": 0.016,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.63,
+     "centre_frac_over_20mm": 0.016,
+     "tracked": true
+    }
+   }
+  },
+  "31": {
+   "mini_sweeper": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.92,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.92,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "plastic_dish_rack": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.34,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.34,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "39": {
+   "mini_dust_pan": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.83,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.83,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "40": {
+   "mini_dust_pan": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 3.38,
+     "centre_frac_over_20mm": 0.042,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 3.38,
+     "centre_frac_over_20mm": 0.042,
+     "tracked": true
+    }
+   }
+  },
+  "41": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.49,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.49,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "42": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.1,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.1,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "43": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.21,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.21,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "44": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 2.67,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 2.67,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  },
+  "45": {
+   "white_pot": {
+    "clamped_frames": 0,
+    "pins": [],
+    "before": {
+     "adds_median_mm": 4.34,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    },
+    "after": {
+     "adds_median_mm": 4.34,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "H-A1": {
+   "blue_cup": {
+    "clamped_frames": 74,
+    "pins": [
+     {
+      "from": 60,
+      "h_pin_cm": 9.12,
+      "to": 136,
+      "clamped_frames": 74,
+      "max_drop_cm": 4.93
+     }
+    ],
+    "before": {
+     "adds_median_mm": 8.71,
+     "centre_frac_over_20mm": 0.182,
+     "tracked": false
+    },
+    "after": {
+     "adds_median_mm": 5.95,
+     "centre_frac_over_20mm": 0.0,
+     "tracked": true
+    }
+   },
+   "beige_cup_clamped": 0,
+   "verdict": "not falsified"
+  },
+  "H-A2": {
+   "pinned_objects": [
+    [
+     18,
+     "mini_dust_pan"
+    ]
+   ],
+   "harmed": [
+    [
+     18,
+     "mini_dust_pan"
+    ]
+   ],
+   "missing_episodes": [],
+   "verdict": "falsified"
+  }
+ }
+}
