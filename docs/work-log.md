@@ -7089,7 +7089,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Proposed check (not run):** log the simulator's contact forces on the object per finger during the hold (A2, A6,
   GPU-searched) against the pressure map's forces.
 
-## 2026-12-05 23:02 UTC: F1 (Franka gripper at the human's place) set up; three amendments before the verdict run
+## 2026-12-05 23:01 UTC: F1 (Franka gripper at the human's place) set up; three amendments before the verdict run
 - **Owner, about 22:30:** "can we use a simpler embodiment like franka and try to pick from the closest place that
   would create the most similar pressure".
 - **Pre-registration:** `stepF1_prereg.md` (676fd964, 22:41).
