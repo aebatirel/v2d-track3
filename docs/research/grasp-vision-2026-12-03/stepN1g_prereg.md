@@ -1,4 +1,4 @@
-# Pre-registration: held-out, GT-free check of hand-triggered recovery on the 20 eval episodes (N1g; written 2026-12-05 about 18:50 UTC)
+# Pre-registration: held-out, GT-free check of hand-triggered recovery on the 20 eval episodes (N1g; written 2026-12-05 about 18:38 UTC)
 
 - Context:
   - Hand-triggered recovery (`HAND_RECOVER`, N1e) and its follow-ups (N1f: `REC_CONTINUE`, `REC_BACK`, `FP_SEED`) were

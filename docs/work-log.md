@@ -6688,7 +6688,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     'bash ops/jobs/n1f.sh'`.
   - The first choice, offer 48618648 (South Korea, $1.16/h), was gone at create.
 
-## 2026-12-05 18:50 UTC: N1g pre-registered (held-out, GT-free check on the 20 eval episodes), before N1f's results
+## 2026-12-05 18:38 UTC: N1g pre-registered (held-out, GT-free check on the 20 eval episodes), before N1f's results
 - Why: recovery was developed on one public episode (ep 23), and the trigger has never fired elsewhere. Eval episodes
   have no ground truth and were never used for this rule.
   - MediaPipe hands exist for all 20 (`runs/20261024-ev*/refs/perc2mck/ep<N>/hands.npz`, checked in the store).
