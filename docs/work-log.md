@@ -6250,7 +6250,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `masked_fit.py` on the 36 step-3 track files with STEP 3;
   - `mask_check.py` (STEP 3);
   - then `masked_fit.py` with STEP 1 on the 20 v2 tracks and the 12 G1 tracks (step B).
-- 08:58 UTC: **mask validity** (`mask_check.py`, ground-truth side, STEP 3).
+- 08:55 UTC: **mask validity** (`mask_check.py`, ground-truth side, STEP 3).
   - **Invalid** (median IoU with the mocap render < 0.5): ep 0 pot (0.22) and lid; ep 2 lid; ep 11 blue cup (0.36;
     the beige cup nests inside it from frame about 60); ep 18 sweeper and dust pan; ep 23 and 24, both wooden pieces;
     ep 31 sweeper.
