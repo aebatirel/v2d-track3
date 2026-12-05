@@ -6250,3 +6250,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `masked_fit.py` on the 36 step-3 track files with STEP 3;
   - `mask_check.py` (STEP 3);
   - then `masked_fit.py` with STEP 1 on the 20 v2 tracks and the 12 G1 tracks (step B).
+- 08:58 UTC: **mask validity** (`mask_check.py`, ground-truth side, STEP 3).
+  - **Invalid** (median IoU with the mocap render < 0.5): ep 0 pot (0.22) and lid; ep 2 lid; ep 11 blue cup (0.36;
+    the beige cup nests inside it from frame about 60); ep 18 sweeper and dust pan; ep 23 and 24, both wooden pieces;
+    ep 31 sweeper.
+  - **Valid:** the cups in ep 12, 13, 21 and 22 (0.65–0.81); the pitchers (0.86–0.90); the racks (0.59–0.77); the
+    pot in ep 2, 26, 27 and 41–44 (0.61–0.80); the dust pan in ep 39 and 40 (0.81).
+  - **Cause, seen in `prompts.json`:** the Grounding DINO frame-0 prompt.
+    - The lid box covers the whole pot area (score 0.09–0.14).
+    - In ep 18 the dust-pan box is oversized (0.23).
+    - The ep 31 sweeper box sits at the image edge (0.25).
+    - The wooden-piece boxes are oversized or swapped.
+  - **Pot handle:** the library_v2 pot includes a long handle (mesh 362 mm). The prompt box covers only the body, so
+    SAM2 leaves the handle out. This lowers every arm's pot score alike, and it is part of the mask ceiling the check
+    measures.
