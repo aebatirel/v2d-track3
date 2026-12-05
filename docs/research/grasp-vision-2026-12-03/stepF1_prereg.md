@@ -108,3 +108,25 @@
 ## Cost
 - CPU here: $0.
 - No rental.
+
+## Amendment 1 (2026-12-05 about 22:58 UTC, before any gripper grasp was selected or simulated)
+Found while matching the simulator's settings. Nothing has been simulated yet.
+- **Timestep:** FlashCHORD steps the physics at 1 / (20 fps × 5 substeps) = **10 ms** (`envs/base.py` passes
+  `sim_dt` to every solver step, which overwrites the model's 2 ms default). The "2 ms" above was that unused default.
+  - **Primary run at 10 ms**, as FlashCHORD. The weld's 0.01 s time constant is then raised by MuJoCo to 2 × 10 ms.
+  - **The same protocol at 2 ms** is reported as a sensitivity check. Verdicts use 10 ms.
+- **Contact softness per geom, as FlashCHORD's model:** objects, table and gripper solref (0.02, 1.5811); ground plane
+  (0.02, 1.0); solimp (0.9, 0.95, 0.001, 0.5, 2) everywhere; no noslip; CCD 35 iterations.
+- **Implementation details not fixed above:**
+  - The gripper bodies have gravity compensation (an arm holds them).
+  - The mocap target is interpolated linearly across each frame's substeps.
+  - The opening servo has kv 20 N·s/m (about critical for the finger's 0.115 kg with armature).
+  - **Jaw width** = the gap between the innermost finger faces (the four small pad boxes) = 2q, 0–80 mm.
+  - **Jaw contacts for the LP** = all contacts of the finger bodies' geoms (pads and finger mesh) with the object.
+  - **Candidates:** 800 surface points per object (seed 0). A point is "outer" unless it is more than 0.5 mm inside
+    another hull of the same object.
+  - **G0's jaw width** = the thumb–index distance (opened by 10 mm). Its squeeze uses the same rule as G1 and G2, from
+    its own F_min (70 N if no feasible F).
+  - The gripper sits at the pre-grasp pose from frame 0.
+  - The penetration check is against the held object, the table and the ground, as written. Contact with the other
+    ep18 object is reported, not used.
