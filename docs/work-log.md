@@ -6920,3 +6920,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Force squeeze:** dq up to 0.89 rad, 5–8 joints clipped. The ep18 pan thumb target swings 48 mm off (CMC_AA −0.66).
 - **[H] next, not pre-registered:** a wrench-feasible robot grasp (palm term plus the pressure map's LP load at μ 0.5)
   in place of location matching.
+
+## 2026-12-05 21:05 UTC: CPU2b started: copy the grasp and also the pressure points (CPU, $0)
+- **Owner, ~21:00 UTC:** "maybe we can try to copy the grasp and also try to copy the pressure points".
+- **Pre-registration:** `stepCPU2b_prereg.md` (579e482e, about 21:01), before any A4/A5 template or simulation.
+  - **Amendment** f916d98a (~21:04), from IK residuals only: in A5, force only on fingers within 10 mm of their point;
+    the others keep the uniform 0.4.
+- **Arms:**
+  - **A4:** the copied wrist and palm unchanged; the 22 finger joints solved onto the pressure points; uniform 0.4.
+  - **A5:** A4 plus a per-finger force squeeze on the flexion joints of fingers that reach their point.
+  - A0 is CPU2's copied arm.
+- **Code:** `pipeline/pressure_grasp.py --wrist fixed --squeeze none|force_flex`; runner `scripts/cpu2b_run.sh`.
+- **IK with the wrist fixed** (residuals only):
+  - ep39 pan: thumb 2.0, index 2.3, middle 13, pinky 20, ring 23 mm.
+  - ep18 pan: 5–15 mm.
+  - ep18 sweeper: 0.2–5 mm, middle 26 mm.
+- **Fingers that reach their point:**
+  - ep39: thumb, index;
+  - ep18 pan: thumb, middle, pinky;
+  - ep18 sweeper: thumb, index, ring, pinky.
+- **Run:** `cpu2b_run.sh $G/cpu2 $G/cpu2b "39 18"`, started 21:04. Expected about 15 min.
