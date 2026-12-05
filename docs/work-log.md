@@ -6785,3 +6785,28 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Fetch:** `scratchpad/bin/get_snapshot.sh` (12 parallel ranges, SHA256 check). It extracts only
   `.uv/python_install` and `workspace/v2d` to `/`, so the venv's absolute interpreter path resolves.
 - **Credit:** $8.77 at 19:54 (N1g and N2b boxes running).
+
+## 2026-12-05 20:15 UTC: FlashCHORD runs on CPU here (from the env snapshot); first ep39 replays
+- **Fetch:** snapshot parts downloaded 19:56–19:58 (about 230 MB/s with 12 ranges); both SHA256 OK.
+  `.uv/python_install` and `workspace/v2d` were extracted to `/` (7.2 GB) by 19:59.
+  - Versions: warp 1.14.0, newton 1.2.0, mujoco 3.8.1 (the pins). There is no torch in this venv.
+  - `flashchord_conf/embodiment/*.yaml` copied into its configs, as the box jobs do.
+- **Inputs:** from the store, run `20261024-ev3-2c1e4dd`:
+  - `refs/glock/ep39` (`ref_gl_ilc.parquet` = the reference after the GPU grasp search; `glock_public.sh` copies the
+    baked phase over it);
+  - `results/glock_public/ep39/evolve/ref_before_evolve.parquet` (copied grasp, before the search);
+  - `refs/sf/ep39/assets` (our mesh and URDF), linked at `/content/refs/sf/ep39`.
+- **Zero-action replays on CPU** (`tools/trace_rollout.py zero`, `EMB=sharpa_hands_mid DEV=cpu`, 4 threads, 1 world,
+  319 frames = 15.8 s of video; scored with `tools/trace_score.py`, GT-free sim_vs_ref; floor 0.176):
+
+  | Reference | CPU sim_vs_ref | Stored GPU numbers |
+  |---|---|---|
+  | copied grasp, before the search | **0.168** | grasp lock 0.174 |
+  | after the GPU grasp search | **0.805** | search window 0.857; recipe after RL fine-tune 0.999 (AUC 0.958) |
+
+  - Time: 71 s the first run (kernel compile), **20 s warm**, so about 1.3 CPU-seconds (4 threads) per second of video
+    per world.
+- **What this shows:** the GPU-found open-loop grasp carries over to CPU physics in one rollout (0.80). The copied
+  grasp alone is at the floor. Robustness under perturbation is not yet measured; on 2026-10-24 a CPU-found grasp
+  fell from 0.877 to a mean of 0.46 under 1 cm jitter.
+- **Owner question at ~20:10 UTC (SaaS cost per second / episode):** answered in chat from the measured run costs.
