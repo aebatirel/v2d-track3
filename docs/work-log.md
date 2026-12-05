@@ -6332,3 +6332,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 10:33 UTC: E2E pressure map, eps 0 and 11 (step 2 references; `scripts/e2e_run.sh` at 363230e) reproduce step 2
   exactly: ep 0 0.906 / ρ 0.81 (106 frames), ep 11 1.00 / 0.83 (64 frames).
   - Dispatcher `$G/e2e/dispatch.sh` starts each remaining episode once its reference is in the store.
+- 10:51 UTC: **refs box done and self-destroyed** (box 64224685, run `20261205-refsv2-7a819df`).
+  - 11 of 11 references, rc=0, 1–6 min each. qa_ref is clean except ep 42 ("right wrist step 12.3 cm > 10"; kept, as
+    for the earlier ep 42 reference).
+  - Store: `runs/20261205-refsv2-7a819df/` (`refs/perc2v2c/ep*/`, `results/idfix/ep23,ep24/`).
+  - Cost by credit: $4.011 → $3.633 = **$0.38** (stated $0.8–1.5).
