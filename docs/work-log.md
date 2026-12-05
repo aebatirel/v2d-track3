@@ -6875,3 +6875,36 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Run:** `cpu2_run.sh $G/cpu2 $G/cpu2/pm_dump 18`, then 39 once the dumps finish. Started 20:35.
 - **N2b box 64288928:** env extraction slow. Download took 3 min; extraction was at chunk 254 of 486 after 16 min
   (`cat` in D state), against N1g's 4 min in total. It is progressing, so it is not cut.
+
+## 2026-12-05 20:58 UTC: CPU2 ep18 results; N2b box lost to the stall watchdog; CPU1 resumed
+- **CPU2 ep18** (`cpu2_run.sh`, code e5a342f7; 8-copy CPU rescore, sim_vs_ref; floor 0.619):
+
+  | Arm | Pan hold (left): mean / worst-2 / exact | Sweeper hold (right): mean / worst-2 / exact |
+  |---|---|---|
+  | A0 copied | 0.203 / 0.139 / 0.238 | 0.137 / 0.123 / 0.144 |
+  | A1 IK + uniform 0.4 | 0.253 / 0.189 / 0.213 | 0.177 / 0.140 / 0.129 |
+  | A2 IK + force squeeze | **0.341** / 0.300 / 0.312 | **0.297** / 0.225 / 0.349 |
+
+  - **H-P1:** +0.050 on the pan hold (0.2534 vs bar 0.2531, at the margin). The sweeper hold is +0.040 against a
+    bar of +0.05, so **falsified on ep18**.
+  - **H-P2:** +0.088 and +0.120, so not falsified on ep18 (prediction was falsified).
+- **Descriptive** (`scripts/cpu2_diag.py` on each arm's exact-copy zero replay, against OUR reference): nothing is
+  carried in any arm.
+  - **Sweeper:** sim rise −3.5 to +0.6 cm in all arms, against 8.4 cm in the reference.
+  - **Pan:** copied lifts it 8.9 cm (reference 16.3) but leaves it far off the path. With A2 it stays near rest (rise
+    1.7 cm) and scores pan AUC 0.62, about the floor.
+  - **So A2's ep18 gain is less disturbance, not a better grasp.** All arms remain below the floor (0.619).
+- **A3 condition met on ep18** (A2 > A0 + 0.05 on both holds): CPU search from A2 started (`scripts/cpu2_a3.sh`,
+  OMP 2).
+- **N2b box 64288928 destroyed by the stall watchdog at 20:38, before the job started.**
+  - Env extraction writes no log lines. On this host's slow disk it ran about 30 min (chunk 254 of 486 at 20:23), so
+    the watchdog saw no progress.
+  - Cost about $1.09 for nothing: credit 7.992 at 20:15, 7.423 at 20:46, plus about $0.52 before 20:15.
+  - The store has `job.log` / `watchdog.log` under `runs/20261205-n2b-7cbd61d/`.
+  - Not re-rented: a retry would exceed the stated $1.0–1.4. It waits for the owner, with a fix: `fetch_env.sh`
+    should log chunk progress so the watchdog sees it.
+- **CPU1:** the first run was stopped at 20:37 by this session's 30-min background limit, during the ep18 search
+  (11 generations, best 0.40, kept as `search_ep18_p0.killed.*`).
+  - ep39 search result: window best 0.151 at gen 3; rescore mean **0.167** (copied 0.170, gpu-searched 0.787).
+    So **H-C1 is falsified on ep39**.
+  - Resumed for ep18: `cpu1_run.sh ... search 18` (commit e50844c2, OMP 2).
