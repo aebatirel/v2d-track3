@@ -185,6 +185,16 @@
       - First box 64286055 (Germany) failed the host check (matmul 36 s); destroyed by hand 19:28, $0.02.
       - Retry `20261205-n1g2-5424f5f` on offer 63065475 (Virginia, $1.377/h), code fd1cfc3 (same code as 5424f5f).
         Uploaded to the store.
+    - **~19:40 owner "go ahead":** fix the ep 11 blue cup (fix A on CPU, then fix B on GPU), and test a CPU-only
+      policy seeded by the pressure map.
+    - **19:46 fix A RESULT** (`results/n2b-20261205/`): the rise clamp fixes the blue cup (0 % of frames over 20 mm)
+      but harms the ep 18 dust pan (H-A2 falsified; real lift, rise ratio 0.29). **Not adopted.**
+    - **19:52 fix B running:** `MASK_OTHERS=1`, depth-ordered pixel ownership in a second tracking pass (perc2,
+      commit 71550277). Pre-registered in `stepN2b_B_prereg.md`. Box 64288928, run `20261205-n2b-7cbd61d`, about
+      $1.0–1.4.
+    - **19:57 CPU-only policy:** the simulator (FlashCHORD) is in the store's env snapshot (`workspace/v2d`). Fetching
+      it here (16 GB at about 100 MB/s) to check it runs on CPU; then a pre-registered test.
+    - Credit $8.77 at 19:54, with both boxes running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

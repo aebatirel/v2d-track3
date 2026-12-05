@@ -6755,3 +6755,33 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   ```
   - Box 64286443, Virginia, Max-Q, $1.377/h.
   - Code fd1cfc3: same code as 5424f5f plus N1f docs. Uploaded to the store.
+
+## 2026-12-05 19:46 UTC: N2b fix A (rise clamp) falsified on ep 18; not adopted (CPU, $0)
+- **Owner, ~19:40 UTC:** "go ahead" with fix A (CPU), fix B (GPU) and the CPU-only policy test.
+- **Pre-registration:** `stepN2b_prereg.md` (19:44).
+- **Results:** `results/n2b-20261205/`.
+  - **H-A1 not falsified:** ep 11 blue cup ADD-S 8.71 → 5.95 mm; over 20 mm in 18.2 % → 0.0 % of frames.
+  - **H-A2 falsified:** the clamp pins the ep 18 dust pan for 101 frames (ADD-S 1.93 → 4.13 mm; bar +0.5 mm).
+    That lift is real; its rise ratio is 0.29 against a bar of 0.3.
+
+## 2026-12-05 19:52 UTC: N2b fix B launched (MASK_OTHERS second pass; GPU)
+- **Pre-registration:** `stepN2b_B_prereg.md` (19:50), H-B1 and H-B2.
+- **Code:** commit 71550277; pre-registration time corrected in 7cbd61d4. Mock-tested on CPU
+  (`scripts/mock_n2b/mock_mask.py`, PASS).
+- **Launch:**
+  ```
+  ops/vast.sh V2D_COMMIT=7cbd61d4… SETUP=none DISK=80 create 63065481 20261205-n2b-7cbd61d 'bash ops/jobs/n2b_mask.sh'
+  ```
+  - Box 64288928 (RTX PRO 6000 WS, $1.356/h). Code 7cbd61d uploaded to the store.
+  - Estimate about $1.0–1.4.
+
+## 2026-12-05 19:57 UTC: CPU-only policy, step 0: where to get the simulator
+- **Not in this container.** The earlier local FlashCHORD copy (October) was a clone of the simulator's GitHub
+  repository, which this session's GitHub scope does not cover.
+- **The store's env snapshot has it:** `env/pt2.11-cu130-py313-20261020`. `SNAP_PATHS` includes `workspace/v2d`
+  (the clone with LFS assets and its uv venv) and `.uv` (Python 3.11).
+  - The tar is in sorted path order, so `workspace/v2d` is near the end and both parts (16.3 GB) are needed.
+- **Speed:** 4 parallel 32 MB ranges ran at 24–28 MB/s each, so the full fetch takes about 3 min.
+- **Fetch:** `scratchpad/bin/get_snapshot.sh` (12 parallel ranges, SHA256 check). It extracts only
+  `.uv/python_install` and `workspace/v2d` to `/`, so the venv's absolute interpreter path resolves.
+- **Credit:** $8.77 at 19:54 (N1g and N2b boxes running).
