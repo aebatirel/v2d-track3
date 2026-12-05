@@ -6229,3 +6229,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - H-fl2: recall ≥ 0.5 and false flags ≤ 10 %.
   - New `scripts/mask_check.py` (mask validity, GT side), checked on stand-in masks: IoU 0.87 / 0.91.
   - `masked_fit.py` now also keeps per-frame IoUs.
+- 08:00 UTC: box 64203730 never started. Its Docker pull hung at "Pulling fs layer" for 36 min (`status_msg`). Destroyed;
+  cost $0.009 (credit 4.360 → 4.352).
+- 08:02 UTC: **box 64208202 created**, run `20261205-maskvid2-b960688`, RTX 5090 California (offer 63776862,
+  reliability 0.998, 8.4 Gbps, $0.646/h). Same commit and command. The watcher now also stops if the box is still
+  loading after 15 min.
