@@ -7016,3 +7016,34 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - The rule (highest rise) is weak, and is fixed in the README with a note.
 - **Running:** a post-hoc 8-copy rescore with per-copy hold diagnostics (`scripts/cpu3_detail.sh`, `GE_DETAIL=1`,
   code ed540131, from 21:40). It shows whether A6's ep39 carry survives the jittered copies.
+
+## 2026-12-05 21:53 UTC: ERROR found: CPU2, CPU2b, CPU3 and A3 rescores used the wrong window
+- **Symptom:** the post-hoc detail rescore (same files, same seed) gave different 8-copy means from the original runs.
+  - ep18 copied pan: 0.127 against 0.203.
+  - ep18 A6 pan: 0.150 against 0.249.
+  - CPU1's arms reproduced to 4 decimals.
+  - In the original CPU2/CPU3 runs, the exact copy also differed between phase 0 and phase 1, although it is the same
+    unedited reference in both.
+- **Checks that ruled out simulator noise:**
+  - three concurrent runs at 1 and 4 threads gave identical numbers;
+  - the 253b4109 version of `grasp_evolve.py` gives the new number;
+  - no simulator, config, asset or cache file changed after 20:12.
+- **Cause:** `cpu2_run.sh`, `cpu2b_run.sh`, `cpu2_a3.sh` and `cpu3_run.sh` read the episode length with the system
+  `python3`, which has no pyarrow.
+  - N came out empty and `--f1 $((N - 1))` became −1.
+  - `grasp_evolve.py` then fell back to hold end + 20. The windows were 0–312 on ep39 (of 0–318) and 0–207 / 0–343 on
+    ep18 (of 0–352).
+  - The pre-registrations say frame 0 to the end, as CPU1 (hard-coded lengths) and the floors (0.176 / 0.619) use.
+  - So **every CPU2 / CPU2b / CPU3 / A3 8-copy number so far was on a shorter window.** They are not comparable with
+    CPU1's GPU-searched and CPU-searched numbers or the floors.
+  - Within one study the arms share the window, so the arm-vs-arm verdicts were internally consistent. But they are not
+    the pre-registered measure.
+- **Not affected:**
+  - CPU1's rescores;
+  - the exact-copy zero replays and their diagnostics (rise, hold ADD, contacts);
+  - the IK and load-grasp solvers.
+- **Fix:** the runners now read the length with the FlashCHORD venv python and stop if it is empty (0fa5f7a5).
+- **Re-measurement:** all affected arms are being rescored on the pre-registered full window with
+  `scripts/cpu3_detail.sh` (same rescore plus per-copy hold diagnostics), from 21:40 (copied, A6, A7, GPU, CPU) and
+  21:52 (A1, A2, A4, A5, A3).
+  - The verdicts will be re-derived from these. The old numbers stay in the results folders, marked.
