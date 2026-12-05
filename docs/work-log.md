@@ -6876,7 +6876,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **N2b box 64288928:** env extraction slow. Download took 3 min; extraction was at chunk 254 of 486 after 16 min
   (`cat` in D state), against N1g's 4 min in total. It is progressing, so it is not cut.
 
-## 2026-12-05 20:58 UTC: CPU2 ep18 results; N2b box lost to the stall watchdog; CPU1 resumed
+## 2026-12-05 20:48 UTC: CPU2 ep18 results; N2b box lost to the stall watchdog; CPU1 resumed
 - **CPU2 ep18** (`cpu2_run.sh`, code e5a342f7; 8-copy CPU rescore, sim_vs_ref; floor 0.619):
 
   | Arm | Pan hold (left): mean / worst-2 / exact | Sweeper hold (right): mean / worst-2 / exact |
