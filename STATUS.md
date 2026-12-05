@@ -115,6 +115,17 @@
     - [H] Next: integrate in perc2 (off by default), re-track ep 23 and run a no-harm pass on the other public episodes;
       about $1–2, needs the owner's go-ahead.
   - Credit $2.51; no machine running.
+  - **N1e (owner "Go ahead" ~15:39, about $1–2; `stepN1e_prereg.md`; scorer `scripts/score_n1e.py` committed before
+    output):** `perc2.py` `HAND_RECOVER=1` (off by default): hand guard observes; post-tracking recovery pass with split
+    masks + masked-depth registration + R3 acceptance; interpolation.
+    - **16:00 first box lost its GPU** (64260709, $0.38): CUDA "unspecified launch failure" in ep 23's recovery pass
+      (frame 165), then no device in `nvidia-smi`. No-harm eps 0, 2, 11 done.
+    - **No-harm finding:** white_pot moves 1.2–2.8 mm with no separation because FoundationPose draws its diameter
+      from an unseeded `np.random.choice` for meshes over 10000 vertices (white_pot, water_pitcher, plastic_dish_rack).
+      The pre-registered H-rec3 rule counts that as harm. Post hoc (`n1e_posthoc_diam.py`): only changed-diameter
+      objects move; all others are bit-identical. [H] Fix to propose: seed the draw (changes those tracks).
+    - **16:02 retry running:** box 64262519 (Germany, $1.015/h), run `20261205-handrecover2-98eab1d`; ep 23 plus the
+      13 remaining no-harm eps; pipeline code unchanged. Ledger planned $0.85. Credit $2.13 before.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

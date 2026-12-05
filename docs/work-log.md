@@ -6575,3 +6575,25 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   no-harm difference without a separation is a changed-diameter object, with all other objects bit-identical.
 - [H] Pipeline fix to propose later: seed the RNG (or fix the sample) before estimator creation so the large meshes
   track reproducibly. It changes those objects' tracks, so it needs the owner's decision and a re-run.
+
+## 2026-12-05 16:04 UTC: N1e box lost its GPU; retry on another host
+- Run `20261205-handrecover-696629c` (box 64260709, Finland):
+  - no-harm eps 0, 2 and 11 finished (rc 0, 45–90 s each);
+  - ep 23 was in the recovery pass at frame 165 (227 s) when FoundationPose `register` raised `CUDA error:
+    unspecified launch failure`;
+  - after that `nvidia-smi` found no device ("Unable to determine the device handle for GPU0 … Unknown Error"), and
+    every later episode failed at CUDA initialisation (rc 1 in 9–21 s);
+  - disk 38 %, RAM 4 of 125 GB: not out of memory or disk.
+  - Read as a host GPU fault: a code fault gives an illegal-access error in one process and leaves the device
+    visible. N1d ran the same masked-depth registration 465 times without trouble. Not proven.
+  - The ep 23 log in the store was overwritten by mkref's perception re-run after the failure; the 15:55:03 version is
+    in the store history (commit e8a335265b).
+  - Self-destroyed about 16:00. Credit 2.509 → 2.127: **$0.38** (ledger actual).
+- Post hoc (`n1e_posthoc_diam.py`) on eps 0, 2, 11: no separations; the only moved object is white_pot (2.79 and
+  1.17 mm), whose FoundationPose diameter differs from step 3's in both. Every other object is bit-identical.
+- **Retry** (same N1e approval; total about $1.2, within $1–2):
+  - Job commit 98eab1d. `pipeline/` is unchanged from 696629c. The job stops at once on GPU loss, skips ep 23's
+    follow-ups when perc2 leaves no poses, and runs only the 13 remaining no-harm episodes.
+  - `ops/vast.sh V2D_COMMIT=98eab1d… SETUP=none DISK=80 create 44105437 20261205-handrecover2-98eab1d
+    'NOHARM="13 21 22 24 26 31 39 40 41 42 43 44 45" bash ops/jobs/handrecover.sh'`.
+  - Box 64262519, RTX PRO 6000 Max-Q, Germany, $1.015/h, $2.67/TB. Created 16:02. Ledger planned $0.85.
