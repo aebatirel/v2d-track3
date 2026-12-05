@@ -6465,3 +6465,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Offline replay on the N1 run: the wrist rule rejects all three wrong accepted poses (15.2, 15.3, 22.9 cm).
   - The median-joint variant was tried first and dropped: it passes the frame-154 pose at 4.9 cm.
 - Pre-registration `stepN1b_prereg.md`; job `ops/jobs/handguard_23b.sh`; estimate $0.35–0.45.
+- 13:16 UTC: **box 64243726 created**, run `20261205-handguard23b-b44538e`, commit b44538e, RTX PRO 6000 S, UK (offer
+  57425532, $1.341/h): `ops/vast.sh V2D_COMMIT=b44538e… SETUP=none DISK=80 create 57425532 20261205-handguard23b-b44538e
+  'bash ops/jobs/handguard_23b.sh'`. Credit before: $3.214 (was $3.246 just after the N1 box; $0.03 of trailing
+  charges). Ledger: planned $0.4.
