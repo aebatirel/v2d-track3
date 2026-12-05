@@ -1,0 +1,507 @@
+{
+ "definitions": "Verdicts of stepN1_prereg.md (hand-guarded re-detection, ep 23) from the run's outputs. DIAGNOSTIC SIDE: reads mocap\nand the public scans after inference. Written 2026-12-05 ~12:55 UTC while the GPU run was still going (no output seen).\n- H-hg1: on/ep23 logs a separation of a board track between frames 140 and 160.\n- H-hg2: an accepted re-detection ('reacquired') follows within 30 frames of that separation.\n- H-hg3: after identity_fix, on/ep23 physical board 2 is tracked (path_metrics: ADD-S median <= 20 mm and centroid > 20 mm\n  in <= 10 % of frames).\n- H-hg4: on/ep23 physical board 1 stays tracked with ADD-S median within 2 mm of off/ep23, and on/ep24 logs no separation.\nDescriptive: off/ep23 against the stored step-3 ep 23 track (run-to-run noise), board 2's centroid error after the\nseparation frame per arm, video_fit per arm, every guard event.\nUsage: python score_handguard.py RUN_DIR STEP3_EP23_FIXED_POSES.npz GT_ROOT SCAN_ROOT OUT.json\nRUN_DIR holds results/handguard/<arm>/ep<N>/ as the job writes it.",
+ "arms": {
+  "off/ep23": {
+   "guard_counts": {
+    "wooden_piece_1": {
+     "f0_retries": 0,
+     "implausible": 5,
+     "redetect": 4,
+     "reacquired": 4,
+     "held": 1
+    },
+    "wooden_piece_2": {
+     "f0_retries": 0,
+     "implausible": 0,
+     "redetect": 0,
+     "reacquired": 0,
+     "held": 0
+    }
+   },
+   "hand_guard_events": null,
+   "identity_fix": {
+    "frames": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "best": [
+     -33.3,
+     "swapped",
+     "Rx",
+     "I"
+    ],
+    "as_tracked": [
+     63.1,
+     "as tracked",
+     "I",
+     "I"
+    ],
+    "as_tracked_rank": 21,
+    "n": 32,
+    "top5": [
+     [
+      -33.3,
+      "swapped",
+      "Rx",
+      "I"
+     ],
+     [
+      -12.3,
+      "swapped",
+      "Rx",
+      "Rx"
+     ],
+     [
+      -8.5,
+      "swapped",
+      "Ry",
+      "I"
+     ],
+     [
+      -7.5,
+      "swapped",
+      "I",
+      "I"
+     ],
+     [
+      9.7,
+      "swapped",
+      "Rz",
+      "I"
+     ]
+    ],
+    "applied": true
+   },
+   "video_fit": {
+    "episode": 23,
+    "mesh_dir": "/content/v2d-track3/meshes/library_v2",
+    "objects": {
+     "wooden_piece_1": {
+      "score": 0.7628288055196205,
+      "p10": 0.17492534527808884,
+      "frames": 109,
+      "step": 3
+     },
+     "wooden_piece_2": {
+      "score": 0.5979628520071899,
+      "p10": 0.48028623193227465,
+      "frames": 109,
+      "step": 3
+     }
+    }
+   },
+   "path": {
+    "wooden_piece_1": {
+     "adds_median_mm": 3.5,
+     "adds_p90_mm": 6.89,
+     "centre_median_mm": 3.42,
+     "centre_p90_mm": 10.56,
+     "centre_max_mm": 16.8,
+     "centre_frac_over_20mm": 0.0,
+     "tracked_adds": true,
+     "tracked": true,
+     "frames": 325
+    },
+    "wooden_piece_2": {
+     "adds_median_mm": 16.12,
+     "adds_p90_mm": 55.09,
+     "centre_median_mm": 34.91,
+     "centre_p90_mm": 87.27,
+     "centre_max_mm": 211.5,
+     "centre_frac_over_20mm": 0.843,
+     "tracked_adds": true,
+     "tracked": false,
+     "frames": 325
+    }
+   }
+  },
+  "on/ep23": {
+   "guard_counts": {
+    "wooden_piece_1": {
+     "f0_retries": 0,
+     "implausible": 34,
+     "redetect": 8,
+     "reacquired": 4,
+     "held": 32,
+     "hand_sep": 3
+    },
+    "wooden_piece_2": {
+     "f0_retries": 0,
+     "implausible": 0,
+     "redetect": 0,
+     "reacquired": 0,
+     "held": 0,
+     "hand_sep": 0
+    }
+   },
+   "hand_guard_events": [
+    {
+     "object": "wooden_piece_1",
+     "event": "separated",
+     "frame": 149,
+     "hand": "right",
+     "held_at": 146,
+     "d_cm": 18.3,
+     "move_cm": 16.2
+    },
+    {
+     "object": "wooden_piece_1",
+     "event": "reacquired",
+     "frame": 149,
+     "hand": "right",
+     "lost_frames": 0
+    },
+    {
+     "object": "wooden_piece_1",
+     "event": "separated",
+     "frame": 154,
+     "hand": "right",
+     "held_at": 153,
+     "d_cm": 8.7,
+     "move_cm": 7.9
+    },
+    {
+     "object": "wooden_piece_1",
+     "event": "reacquired",
+     "frame": 154,
+     "hand": "right",
+     "lost_frames": 0
+    },
+    {
+     "object": "wooden_piece_1",
+     "event": "separated",
+     "frame": 157,
+     "hand": "right",
+     "held_at": 156,
+     "d_cm": 9.1,
+     "move_cm": 7.9
+    },
+    {
+     "object": "wooden_piece_1",
+     "event": "reacquired",
+     "frame": 197,
+     "hand": "right",
+     "lost_frames": 40
+    }
+   ],
+   "identity_fix": {
+    "frames": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "best": [
+     -33.3,
+     "swapped",
+     "Rx",
+     "I"
+    ],
+    "as_tracked": [
+     63.1,
+     "as tracked",
+     "I",
+     "I"
+    ],
+    "as_tracked_rank": 21,
+    "n": 32,
+    "top5": [
+     [
+      -33.3,
+      "swapped",
+      "Rx",
+      "I"
+     ],
+     [
+      -12.3,
+      "swapped",
+      "Rx",
+      "Rx"
+     ],
+     [
+      -8.5,
+      "swapped",
+      "Ry",
+      "I"
+     ],
+     [
+      -7.5,
+      "swapped",
+      "I",
+      "I"
+     ],
+     [
+      9.7,
+      "swapped",
+      "Rz",
+      "I"
+     ]
+    ],
+    "applied": true
+   },
+   "video_fit": {
+    "episode": 23,
+    "mesh_dir": "/content/v2d-track3/meshes/library_v2",
+    "objects": {
+     "wooden_piece_1": {
+      "score": 0.8195924529634567,
+      "p10": 0.019929351844245463,
+      "frames": 106,
+      "step": 3
+     },
+     "wooden_piece_2": {
+      "score": 0.5979628520071899,
+      "p10": 0.48028623193227465,
+      "frames": 109,
+      "step": 3
+     }
+    }
+   },
+   "path": {
+    "wooden_piece_1": {
+     "adds_median_mm": 3.5,
+     "adds_p90_mm": 6.89,
+     "centre_median_mm": 3.42,
+     "centre_p90_mm": 10.56,
+     "centre_max_mm": 16.8,
+     "centre_frac_over_20mm": 0.0,
+     "tracked_adds": true,
+     "tracked": true,
+     "frames": 325
+    },
+    "wooden_piece_2": {
+     "adds_median_mm": 44.55,
+     "adds_p90_mm": 83.1,
+     "centre_median_mm": 69.12,
+     "centre_p90_mm": 124.52,
+     "centre_max_mm": 219.4,
+     "centre_frac_over_20mm": 0.991,
+     "tracked_adds": false,
+     "tracked": false,
+     "frames": 325
+    }
+   }
+  },
+  "on/ep24": {
+   "guard_counts": {
+    "wooden_piece_1": {
+     "f0_retries": 0,
+     "implausible": 0,
+     "redetect": 0,
+     "reacquired": 0,
+     "held": 0,
+     "hand_sep": 0
+    },
+    "wooden_piece_2": {
+     "f0_retries": 0,
+     "implausible": 0,
+     "redetect": 0,
+     "reacquired": 0,
+     "held": 0,
+     "hand_sep": 0
+    }
+   },
+   "hand_guard_events": [],
+   "identity_fix": {
+    "frames": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "best": [
+     -79.9,
+     "as tracked",
+     "I",
+     "I"
+    ],
+    "as_tracked": [
+     -79.9,
+     "as tracked",
+     "I",
+     "I"
+    ],
+    "as_tracked_rank": 1,
+    "n": 32,
+    "top5": [
+     [
+      -79.9,
+      "as tracked",
+      "I",
+      "I"
+     ],
+     [
+      -52.6,
+      "as tracked",
+      "Rz",
+      "I"
+     ],
+     [
+      -41.4,
+      "as tracked",
+      "Rx",
+      "I"
+     ],
+     [
+      -24.7,
+      "as tracked",
+      "Ry",
+      "I"
+     ],
+     [
+      -23.3,
+      "as tracked",
+      "I",
+      "Rx"
+     ]
+    ],
+    "applied": false
+   },
+   "video_fit": {
+    "episode": 24,
+    "mesh_dir": "/content/v2d-track3/meshes/library_v2",
+    "objects": {
+     "wooden_piece_1": {
+      "score": 0.8872406126617692,
+      "p10": 0.7879499386805429,
+      "frames": 92,
+      "step": 3
+     },
+     "wooden_piece_2": {
+      "score": 0.9428162268101057,
+      "p10": 0.8858968618628605,
+      "frames": 92,
+      "step": 3
+     }
+    }
+   },
+   "path": {
+    "wooden_piece_1": {
+     "adds_median_mm": 3.42,
+     "adds_p90_mm": 7.76,
+     "centre_median_mm": 3.32,
+     "centre_p90_mm": 10.02,
+     "centre_max_mm": 21.0,
+     "centre_frac_over_20mm": 0.007,
+     "tracked_adds": true,
+     "tracked": true,
+     "frames": 275
+    },
+    "wooden_piece_2": {
+     "adds_median_mm": 4.49,
+     "adds_p90_mm": 11.34,
+     "centre_median_mm": 4.56,
+     "centre_p90_mm": 15.6,
+     "centre_max_mm": 18.4,
+     "centre_frac_over_20mm": 0.0,
+     "tracked_adds": true,
+     "tracked": true,
+     "frames": 275
+    }
+   }
+  },
+  "step3/ep23 (stored)": {
+   "path": {
+    "wooden_piece_1": {
+     "adds_median_mm": 3.5,
+     "adds_p90_mm": 6.89,
+     "centre_median_mm": 3.42,
+     "centre_p90_mm": 10.56,
+     "centre_max_mm": 16.8,
+     "centre_frac_over_20mm": 0.0,
+     "tracked_adds": true,
+     "tracked": true,
+     "frames": 325
+    },
+    "wooden_piece_2": {
+     "adds_median_mm": 16.12,
+     "adds_p90_mm": 55.09,
+     "centre_median_mm": 34.91,
+     "centre_p90_mm": 87.27,
+     "centre_max_mm": 211.5,
+     "centre_frac_over_20mm": 0.843,
+     "tracked_adds": true,
+     "tracked": false,
+     "frames": 325
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "H-hg1": {
+   "separation": {
+    "object": "wooden_piece_1",
+    "event": "separated",
+    "frame": 149,
+    "hand": "right",
+    "held_at": 146,
+    "d_cm": 18.3,
+    "move_cm": 16.2
+   },
+   "verdict": "not falsified"
+  },
+  "H-hg2": {
+   "reacquired": {
+    "object": "wooden_piece_1",
+    "event": "reacquired",
+    "frame": 149,
+    "hand": "right",
+    "lost_frames": 0
+   },
+   "verdict": "not falsified"
+  },
+  "H-hg3": {
+   "board2_on": {
+    "adds_median_mm": 44.55,
+    "adds_p90_mm": 83.1,
+    "centre_median_mm": 69.12,
+    "centre_p90_mm": 124.52,
+    "centre_max_mm": 219.4,
+    "centre_frac_over_20mm": 0.991,
+    "tracked_adds": false,
+    "tracked": false,
+    "frames": 325
+   },
+   "board2_off": {
+    "adds_median_mm": 16.12,
+    "adds_p90_mm": 55.09,
+    "centre_median_mm": 34.91,
+    "centre_p90_mm": 87.27,
+    "centre_max_mm": 211.5,
+    "centre_frac_over_20mm": 0.843,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   },
+   "verdict": "falsified"
+  },
+  "H-hg4": {
+   "board1_on_tracked": true,
+   "board1_adds_delta_mm": 0.0,
+   "ep24_separations": 0,
+   "verdict": "not falsified"
+  }
+ },
+ "board2_centre_after_separation_mm": {
+  "off/ep23": {
+   "from_frame": 149,
+   "median": 36.7,
+   "p90": 84.2,
+   "share_over_20mm": 1.0
+  },
+  "on/ep23": {
+   "from_frame": 149,
+   "median": 84.2,
+   "p90": 167.0,
+   "share_over_20mm": 1.0
+  },
+  "step3/ep23": {
+   "from_frame": 149,
+   "median": 36.7,
+   "p90": 84.2,
+   "share_over_20mm": 1.0
+  }
+ }
+}

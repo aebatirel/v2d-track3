@@ -6432,3 +6432,22 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   (offer 59799536, $1.342/h):
   `ops/vast.sh V2D_COMMIT=5f8209b… SETUP=none DISK=80 create 59799536 20261205-handguard-5f8209b 'bash ops/jobs/handguard_23.sh'`.
   Credit before: $3.627. Ledger: planned $0.7.
+
+## 2026-12-05 13:10 UTC: N1 and N3 results
+- **N1 GPU run done** (box 64240745, run `20261205-handguard-5f8209b`):
+  - job 12:52–13:02; self-destroyed; $0.38 (credit 3.627 → 3.246);
+  - camera trajectory identical to step 3; the off arm reproduces step 3 exactly.
+- **N1 verdicts** (`results/handguard-20261205/`):
+  - H-hg1 and H-hg2 not falsified: the guard fires at frame 149 and accepts a re-detection at once.
+  - H-hg3 falsified: board 2 ADD-S 44.6 mm against 16.1 mm off.
+  - H-hg4 not falsified: board 1 unchanged; ep 24 silent.
+- **Post-hoc** (alignment from board 1): the board is in the right hand throughout.
+  - The accepted poses put the palm inside the board, 3.6–4.4 cm from its centre, instead of at its end (18–19 cm).
+  - Both arms are lost from frame 146 to 244 and recover at about 245.
+  - The per-track metric's "worse" partly comes from its alignment.
+  - Keep the guard off. [H] Grip-consistency acceptance. Testing it needs a candidate-dump GPU run.
+- **N3 verdicts** (`results/anchor-20261205/`):
+  - H-anc1 falsified (+0.038; the bar was unreachable from a base of 0.915).
+  - H-anc2 not falsified (+0.009 / +0.009).
+  - Per-episode outputs in the store: `runs/cpu-20261205-anchor-8b0b1b1/`.
+- Scorer fix in `score_anchor.py` at 13:05, after a KeyError and before any verdict: A_D frames = lifted in truth.

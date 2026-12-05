@@ -1,0 +1,659 @@
+{
+ "definitions": "Verdicts of stepN3_prereg.md (contact-anchored depth for monocular hand frames) from paired pressure_map.py runs\nwithout / with --anchor on the E2E inputs. Written 2026-12-05 ~12:10 UTC while the runs were still going; the only\noutput looked at before was ep 22's base run (the development case, already described in the pre-registration).\nFrames: lifted frames of tracked holds with a contact record (as pressure_map.summarise). Monocular = the row's `mono`\nflag (any contributing hand placed monocularly; the flag does not depend on --anchor, checked below).\n- H-anc1: monocular lifted frames of the test episodes (all but 22): share with A_D feasible at mu = 1 rises by >= 0.10\n  absolute. INVALID below 50 frames.\n- H-anc2: pooled over the test episodes, feasibility agreement and Spearman rho(Fmin) each within 0.02 of the base run\n  (two-sided, as written; the one-sided \"no worse by more than 0.02\" reading is reported next to it).\nScorer fix (13:05 UTC, after a KeyError and before any verdict was printed): A_D exists only on frames that are also\nlifted in truth (lifted_D), as in summarise's H-pm. H-anc1 and the A_D shares count those frames; A shares count all.\nUsage: python score_anchor.py OUT.json DEV_EP BASE_1.json ANCHOR_1.json [BASE_2.json ANCHOR_2.json ...]",
+ "episodes": {
+  "22": {
+   "lifted_tracked_frames": 100,
+   "mono_frames": 25,
+   "mono_frames_with_A_D": 25,
+   "anchored_frames": 30,
+   "anchored_no_contact_depth": 3,
+   "anchored_depth_m": {
+    "median": 0.248,
+    "min": 0.152,
+    "max": 0.338
+   },
+   "mono_with_contacts": {
+    "base": 7,
+    "anchor": 22
+   },
+   "mono_feasible_D": {
+    "base": 0.16,
+    "anchor": 0.88
+   },
+   "mono_feasible_A": {
+    "base": 0.16,
+    "anchor": 0.88
+   },
+   "mono_within10_true": {
+    "base": 0.824,
+    "anchor": 0.768
+   },
+   "H-pm": {
+    "base": {
+     "frames": 99,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 0.788,
+     "spearman_Fmin_mu1": 0.459,
+     "pairs": 78,
+     "share_total_variation_median": 0.171
+    },
+    "anchor": {
+     "frames": 99,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 0.97,
+     "spearman_Fmin_mu1": 0.679,
+     "pairs": 96,
+     "share_total_variation_median": 0.23
+    }
+   },
+   "pitcher": {
+    "base": {
+     "lifted": 31,
+     "with_contacts": 13,
+     "feasible_A": 0.323,
+     "feasible_D": 0.323,
+     "agreement": 1.0
+    },
+    "anchor": {
+     "lifted": 31,
+     "with_contacts": 28,
+     "feasible_A": 0.903,
+     "feasible_D": 0.903,
+     "agreement": 1.0
+    }
+   }
+  },
+  "0": {
+   "lifted_tracked_frames": 109,
+   "mono_frames": 20,
+   "mono_frames_with_A_D": 20,
+   "anchored_frames": 22,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.292,
+    "min": 0.268,
+    "max": 0.434
+   },
+   "mono_with_contacts": {
+    "base": 20,
+    "anchor": 20
+   },
+   "mono_feasible_D": {
+    "base": 0.65,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.597,
+    "anchor": 0.631
+   },
+   "H-pm": {
+    "base": {
+     "frames": 106,
+     "feasibility_agreement": 0.906,
+     "feasible_D": 0.906,
+     "spearman_Fmin_mu1": 0.81,
+     "pairs": 96,
+     "share_total_variation_median": 0.195
+    },
+    "anchor": {
+     "frames": 106,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.927,
+     "pairs": 106,
+     "share_total_variation_median": 0.22
+    }
+   }
+  },
+  "11": {
+   "lifted_tracked_frames": 99,
+   "mono_frames": 5,
+   "mono_frames_with_A_D": 5,
+   "anchored_frames": 5,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.404,
+    "min": 0.39,
+    "max": 0.416
+   },
+   "mono_with_contacts": {
+    "base": 5,
+    "anchor": 5
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.71,
+    "anchor": 0.569
+   },
+   "H-pm": {
+    "base": {
+     "frames": 64,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.829,
+     "pairs": 64,
+     "share_total_variation_median": 0.395
+    },
+    "anchor": {
+     "frames": 64,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.831,
+     "pairs": 64,
+     "share_total_variation_median": 0.358
+    }
+   }
+  },
+  "13": {
+   "lifted_tracked_frames": 73,
+   "mono_frames": 7,
+   "mono_frames_with_A_D": 7,
+   "anchored_frames": 7,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.25,
+    "min": 0.174,
+    "max": 0.264
+   },
+   "mono_with_contacts": {
+    "base": 7,
+    "anchor": 7
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.643,
+    "anchor": 0.86
+   },
+   "H-pm": {
+    "base": {
+     "frames": 73,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.858,
+     "pairs": 73,
+     "share_total_variation_median": 0.398
+    },
+    "anchor": {
+     "frames": 73,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.866,
+     "pairs": 73,
+     "share_total_variation_median": 0.381
+    }
+   }
+  },
+  "23": {
+   "lifted_tracked_frames": 293,
+   "mono_frames": 3,
+   "mono_frames_with_A_D": 3,
+   "anchored_frames": 5,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.414,
+    "min": 0.37,
+    "max": 0.432
+   },
+   "mono_with_contacts": {
+    "base": 3,
+    "anchor": 3
+   },
+   "mono_feasible_D": {
+    "base": 0.667,
+    "anchor": 0.667
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.393,
+    "anchor": 0.527
+   },
+   "H-pm": {
+    "base": {
+     "frames": 293,
+     "feasibility_agreement": 0.881,
+     "feasible_D": 0.881,
+     "spearman_Fmin_mu1": 0.916,
+     "pairs": 258,
+     "share_total_variation_median": 0.194
+    },
+    "anchor": {
+     "frames": 293,
+     "feasibility_agreement": 0.881,
+     "feasible_D": 0.881,
+     "spearman_Fmin_mu1": 0.915,
+     "pairs": 258,
+     "share_total_variation_median": 0.19
+    }
+   }
+  },
+  "26": {
+   "lifted_tracked_frames": 29,
+   "mono_frames": 5,
+   "mono_frames_with_A_D": 5,
+   "anchored_frames": 5,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.308,
+    "min": 0.302,
+    "max": 0.32
+   },
+   "mono_with_contacts": {
+    "base": 5,
+    "anchor": 5
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.26,
+    "anchor": 0.608
+   },
+   "H-pm": {
+    "base": {
+     "frames": 28,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.768,
+     "pairs": 28,
+     "share_total_variation_median": 0.103
+    },
+    "anchor": {
+     "frames": 28,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.775,
+     "pairs": 28,
+     "share_total_variation_median": 0.131
+    }
+   }
+  },
+  "40": {
+   "lifted_tracked_frames": 157,
+   "mono_frames": 66,
+   "mono_frames_with_A_D": 66,
+   "anchored_frames": 69,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.362,
+    "min": 0.266,
+    "max": 0.4
+   },
+   "mono_with_contacts": {
+    "base": 66,
+    "anchor": 66
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.569,
+    "anchor": 0.607
+   },
+   "H-pm": {
+    "base": {
+     "frames": 156,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.557,
+     "pairs": 156,
+     "share_total_variation_median": 0.371
+    },
+    "anchor": {
+     "frames": 156,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.792,
+     "pairs": 156,
+     "share_total_variation_median": 0.336
+    }
+   }
+  },
+  "41": {
+   "lifted_tracked_frames": 194,
+   "mono_frames": 113,
+   "mono_frames_with_A_D": 113,
+   "anchored_frames": 125,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.292,
+    "min": 0.15,
+    "max": 0.552
+   },
+   "mono_with_contacts": {
+    "base": 113,
+    "anchor": 113
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 0.982
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.72,
+    "anchor": 0.772
+   },
+   "H-pm": {
+    "base": {
+     "frames": 193,
+     "feasibility_agreement": 0.969,
+     "feasible_D": 0.969,
+     "spearman_Fmin_mu1": 0.954,
+     "pairs": 187,
+     "share_total_variation_median": 0.613
+    },
+    "anchor": {
+     "frames": 193,
+     "feasibility_agreement": 0.974,
+     "feasible_D": 0.969,
+     "spearman_Fmin_mu1": 0.933,
+     "pairs": 187,
+     "share_total_variation_median": 0.458
+    }
+   }
+  },
+  "42": {
+   "lifted_tracked_frames": 153,
+   "mono_frames": 51,
+   "mono_frames_with_A_D": 45,
+   "anchored_frames": 56,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.31,
+    "min": 0.27,
+    "max": 0.35
+   },
+   "mono_with_contacts": {
+    "base": 51,
+    "anchor": 51
+   },
+   "mono_feasible_D": {
+    "base": 0.867,
+    "anchor": 0.978
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.41,
+    "anchor": 0.558
+   },
+   "H-pm": {
+    "base": {
+     "frames": 130,
+     "feasibility_agreement": 0.915,
+     "feasible_D": 0.915,
+     "spearman_Fmin_mu1": 0.702,
+     "pairs": 119,
+     "share_total_variation_median": 0.148
+    },
+    "anchor": {
+     "frames": 130,
+     "feasibility_agreement": 0.969,
+     "feasible_D": 0.969,
+     "spearman_Fmin_mu1": 0.641,
+     "pairs": 126,
+     "share_total_variation_median": 0.403
+    }
+   }
+  },
+  "43": {
+   "lifted_tracked_frames": 196,
+   "mono_frames": 41,
+   "mono_frames_with_A_D": 41,
+   "anchored_frames": 65,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.324,
+    "min": 0.286,
+    "max": 0.364
+   },
+   "mono_with_contacts": {
+    "base": 34,
+    "anchor": 41
+   },
+   "mono_feasible_D": {
+    "base": 0.829,
+    "anchor": 0.902
+   },
+   "mono_feasible_A": {
+    "base": 0.829,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.698,
+    "anchor": 0.684
+   },
+   "H-pm": {
+    "base": {
+     "frames": 193,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 0.964,
+     "spearman_Fmin_mu1": 0.834,
+     "pairs": 186,
+     "share_total_variation_median": 0.161
+    },
+    "anchor": {
+     "frames": 193,
+     "feasibility_agreement": 0.979,
+     "feasible_D": 0.979,
+     "spearman_Fmin_mu1": 0.872,
+     "pairs": 189,
+     "share_total_variation_median": 0.165
+    }
+   }
+  },
+  "44": {
+   "lifted_tracked_frames": 90,
+   "mono_frames": 1,
+   "mono_frames_with_A_D": 1,
+   "anchored_frames": 1,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.15,
+    "min": 0.15,
+    "max": 0.15
+   },
+   "mono_with_contacts": {
+    "base": 1,
+    "anchor": 1
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.754,
+    "anchor": 0.76
+   },
+   "H-pm": {
+    "base": {
+     "frames": 90,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.424,
+     "pairs": 90,
+     "share_total_variation_median": 0.369
+    },
+    "anchor": {
+     "frames": 90,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.462,
+     "pairs": 90,
+     "share_total_variation_median": 0.329
+    }
+   }
+  },
+  "45": {
+   "lifted_tracked_frames": 132,
+   "mono_frames": 16,
+   "mono_frames_with_A_D": 16,
+   "anchored_frames": 17,
+   "anchored_no_contact_depth": 0,
+   "anchored_depth_m": {
+    "median": 0.162,
+    "min": 0.15,
+    "max": 0.434
+   },
+   "mono_with_contacts": {
+    "base": 16,
+    "anchor": 16
+   },
+   "mono_feasible_D": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_feasible_A": {
+    "base": 1.0,
+    "anchor": 1.0
+   },
+   "mono_within10_true": {
+    "base": 0.753,
+    "anchor": 0.693
+   },
+   "H-pm": {
+    "base": {
+     "frames": 131,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.967,
+     "pairs": 131,
+     "share_total_variation_median": 0.363
+    },
+    "anchor": {
+     "frames": 131,
+     "feasibility_agreement": 1.0,
+     "feasible_D": 1.0,
+     "spearman_Fmin_mu1": 0.888,
+     "pairs": 131,
+     "share_total_variation_median": 0.38
+    }
+   }
+  },
+  "24": {
+   "lifted_tracked_frames": 358,
+   "mono_frames": 26,
+   "mono_frames_with_A_D": 20,
+   "anchored_frames": 37,
+   "anchored_no_contact_depth": 12,
+   "anchored_depth_m": {
+    "median": 0.454,
+    "min": 0.352,
+    "max": 0.496
+   },
+   "mono_with_contacts": {
+    "base": 20,
+    "anchor": 20
+   },
+   "mono_feasible_D": {
+    "base": 0.6,
+    "anchor": 0.6
+   },
+   "mono_feasible_A": {
+    "base": 0.692,
+    "anchor": 0.692
+   },
+   "mono_within10_true": {
+    "base": 0.782,
+    "anchor": 0.607
+   },
+   "H-pm": {
+    "base": {
+     "frames": 337,
+     "feasibility_agreement": 0.994,
+     "feasible_D": 0.961,
+     "spearman_Fmin_mu1": 0.864,
+     "pairs": 324,
+     "share_total_variation_median": 0.143
+    },
+    "anchor": {
+     "frames": 337,
+     "feasibility_agreement": 0.997,
+     "feasible_D": 0.964,
+     "spearman_Fmin_mu1": 0.874,
+     "pairs": 325,
+     "share_total_variation_median": 0.144
+    }
+   }
+  }
+ },
+ "test": {
+  "mono_flag_mismatch_between_arms": 0,
+  "H-anc1": {
+   "mono_lifted_frames": 342,
+   "feasible_D_base": 0.915,
+   "feasible_D_anchor": 0.953,
+   "delta": 0.038,
+   "with_contacts": {
+    "base": 329,
+    "anchor": 336
+   },
+   "within10_true": {
+    "base": 0.649,
+    "anchor": 0.673
+   },
+   "verdict": "falsified"
+  },
+  "H-anc2": {
+   "base": {
+    "frames": 1794,
+    "feasibility_agreement": 0.964,
+    "feasible_D": 0.954,
+    "spearman_Fmin_mu1": 0.925,
+    "pairs": 1712,
+    "share_total_variation_median": 0.245
+   },
+   "anchor": {
+    "frames": 1794,
+    "feasibility_agreement": 0.973,
+    "feasible_D": 0.966,
+    "spearman_Fmin_mu1": 0.934,
+    "pairs": 1733,
+    "share_total_variation_median": 0.261
+   },
+   "delta_agreement": 0.009,
+   "delta_rho": 0.009,
+   "verdict": "not falsified",
+   "one_sided_no_worse_than_0.02": true
+  }
+ }
+}

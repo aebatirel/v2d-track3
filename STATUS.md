@@ -70,7 +70,21 @@
     frames.
     - 26 runs: 13 episodes × {base, anchor}.
     - Dev ep 22 pitcher, descriptive: frames with contacts 13 → 28 of 31, feasibility 0.32 → 0.90.
-    - Test verdicts pending.
+  - **13:10 N3 RESULT** (`results/anchor-20261205/`):
+    - H-anc1 falsified: +0.038 on 342 monocular frames. The bar of +0.10 was unreachable, since the base was 0.915.
+    - H-anc2 not falsified: agreement and ρ both +0.009.
+    - The targeted failure, no contact at all, is rare: in the test set only ep 43, where 34 → 41 of 41 frames get
+      contacts.
+    - Recommend `--anchor` on by default, supported by the dev case, one test case and the no-harm test.
+  - **13:10 N1 RESULT** (`results/handguard-20261205/`):
+    - box 64240745, $0.38, self-destroyed 13:02;
+    - the guard fires at the loss (frame 149) and re-acquires at once;
+    - silent on board 1 and on ep 24;
+    - but the accepted poses pass through the hand, so the board is not recovered (H-hg3 falsified).
+    - Keep `HAND_GUARD` off.
+    - [H] Next: accept only grip-consistent candidates. Testing that needs a GPU run that dumps all candidates (about
+      $0.4).
+  - Credit $3.25; no machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

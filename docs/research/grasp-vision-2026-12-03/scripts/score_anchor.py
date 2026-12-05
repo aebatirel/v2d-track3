@@ -7,6 +7,8 @@ flag (any contributing hand placed monocularly; the flag does not depend on --an
   absolute. INVALID below 50 frames.
 - H-anc2: pooled over the test episodes, feasibility agreement and Spearman rho(Fmin) each within 0.02 of the base run
   (two-sided, as written; the one-sided "no worse by more than 0.02" reading is reported next to it).
+Scorer fix (13:05 UTC, after a KeyError and before any verdict was printed): A_D exists only on frames that are also
+lifted in truth (lifted_D), as in summarise's H-pm. H-anc1 and the A_D shares count those frames; A shares count all.
 Usage: python score_anchor.py OUT.json DEV_EP BASE_1.json ANCHOR_1.json [BASE_2.json ANCHOR_2.json ...]"""
 import json
 import sys
@@ -25,6 +27,7 @@ def frames(d):
 
 
 def share(rows, key):
+    rows = [r for r in rows if key in r]
     return round(float(np.mean([r[key]['feasible'] for r in rows])), 3) if rows else None
 
 
@@ -45,8 +48,9 @@ def main():
         keys = sorted(set(fb) & set(fa))
         mono_flag_mismatch += sum(fb[k]['mono'] != fa[k]['mono'] for k in keys)
         mk = [k for k in keys if fb[k]['mono']]
+        mkD = [k for k in mk if 'A_D' in fb[k] and 'A_D' in fa[k]]
         anch = [z for h in a['holds'] for _, z in h.get('anchored', [])]
-        e = {'lifted_tracked_frames': len(keys), 'mono_frames': len(mk),
+        e = {'lifted_tracked_frames': len(keys), 'mono_frames': len(mk), 'mono_frames_with_A_D': len(mkD),
              'anchored_frames': len(anch), 'anchored_no_contact_depth': sum(z is None for z in anch),
              'anchored_depth_m': {'median': float(np.median([z for z in anch if z is not None])),
                                   'min': float(min(z for z in anch if z is not None)),
@@ -67,7 +71,7 @@ def main():
         if ep == dev:
             continue
         Hb += b['holds']; Rb += b['per_frame']; Ha += a['holds']; Ra += a['per_frame']
-        mono_b += [fb[k] for k in mk]; mono_a += [fa[k] for k in mk]
+        mono_b += [fb[k] for k in mkD]; mono_a += [fa[k] for k in mkD]
     sb, sa = pm.summarise(Hb, Rb).get('H-pm') or {}, pm.summarise(Ha, Ra).get('H-pm') or {}
     n = len(mono_b)
     d1 = (share(mono_a, 'A_D') - share(mono_b, 'A_D')) if n else None
