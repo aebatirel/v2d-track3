@@ -6451,3 +6451,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - H-anc2 not falsified (+0.009 / +0.009).
   - Per-episode outputs in the store: `runs/cpu-20261205-anchor-8b0b1b1/`.
 - Scorer fix in `score_anchor.py` at 13:05, after a KeyError and before any verdict: A_D frames = lifted in truth.
+
+## 2026-12-05 13:16 UTC: owner "Do whats neccesary" (13:11): anchor default on; N1b candidate dump + grip rule
+- `pressure_map.py`: `--anchor` is now the default; `--no-anchor` reproduces the earlier runs.
+- **N1 pressure map on both ep 23 references** (descriptive, `results/handguard-20261205/pm_ep23_on_off.json`):
+  - the guarded arm's board 2 fails step 1's hold label, so its frames drop out (186 frames against 293);
+  - agreement 1.0 against 0.881, ρ 0.836 against 0.916.
+- **`pipeline/hand_guard.py`:**
+  - grip-consistent acceptance (`grip=True`; wrist in the object frame within 5 cm of the hold grip);
+  - every tested candidate is logged.
+- **`pipeline/perc2.py`:** env `HAND_GUARD_GRIP` and `GUARD_DUMP` (candidate dump), both off by default.
+  - Mock: guard off identical; dumping leaves the track unchanged.
+  - Offline replay on the N1 run: the wrist rule rejects all three wrong accepted poses (15.2, 15.3, 22.9 cm).
+  - The median-joint variant was tried first and dropped: it passes the frame-154 pose at 4.9 cm.
+- Pre-registration `stepN1b_prereg.md`; job `ops/jobs/handguard_23b.sh`; estimate $0.35–0.45.

@@ -446,8 +446,27 @@ HAND_GUARD = os.environ.get('HAND_GUARD', '') if TRACK_GUARD else ''
 HG = None
 if HAND_GUARD:
     import hand_guard
-    HG = hand_guard.HandGuard(HAND_GUARD, W_C, {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 600, seed=0)[0]) for n in names})
-    log('hand guard: on', HAND_GUARD)
+    HG = hand_guard.HandGuard(HAND_GUARD, W_C, {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 600, seed=0)[0]) for n in names},
+                              grip=os.environ.get('HAND_GUARD_GRIP', '0') == '1')
+    log('hand guard: on', HAND_GUARD, 'grip', HG.grip)
+# GUARD_DUMP=1 (N1b, analysis only; needs HAND_GUARD): from an object's first separation, every DUMP_STEP-th frame of
+# the next DUMP_N, register each of its DUMP_K best proposals (others' included) and save pose, score and the guard's
+# tests to guard_dump.npz; the tracker is restarted from the kept pose afterwards, so the track does not change.
+GUARD_DUMP = HG is not None and os.environ.get('GUARD_DUMP', '0') == '1'
+DUMP_N, DUMP_STEP, DUMP_K = int(os.environ.get('DUMP_N', 100)), int(os.environ.get('DUMP_STEP', 3)), int(os.environ.get('DUMP_K', 8))
+_DUMP, _DUMP0 = [], {}
+def dump_candidates(i, a, n, est, X):
+    if i not in _DETC:
+        _DETC[i] = detect(i)
+    pr, Si, rii, cii = _DETC[i]; mine = dict(zip(rii, cii)).get(a); s = HG.lost.get(n, {}).get('side') or _DUMP0[n][1]
+    for r, j in enumerate([int(j) for j in np.argsort(-Si[a], kind='stable')][:DUMP_K]):
+        q = est.register(K=KR, rgb=rgb(rc[i]), depth=depths[i], ob_mask=pr[j], iteration=REG_ITERS)
+        d = HG.dist(n, i, q, s); ge, gm = HG.grip_err(n, i, q, s, both=True)
+        _DUMP.append(dict(frame=i, object=a, rank=r, prop=j, assigned=int(j == mine), score=float(Si[a, j]),
+                          plausible=int(plausible(n, q, i)), d=np.nan if d is None else d, grip=np.nan if ge is None else ge,
+                          grip_median=np.nan if gm is None else gm,
+                          area=int(pr[j].sum()), pose=q, mshape=np.array(pr[j][::4, ::4].shape), mask=np.packbits(pr[j][::4, ::4])))
+    set_last(est, X)
 def low5(n, pose, i):
     M = W_C[i] @ pose; X = GPTS[n] @ M[:3, :3].T + M[:3, 3]
     return float(np.percentile(X @ TPLANE[0] + TPLANE[1], 5))
@@ -496,7 +515,8 @@ for a, n in enumerate(names):
                 last_try = i; g['redetect'] += 1; tried = True
                 for m in candidates(i, a, keep_taken=lost):
                     q = est.register(K=KR, rgb=rgb(rc[i]), depth=depths[i], ob_mask=m, iteration=REG_ITERS)
-                    if plausible(n, q, i) and (HG is None or HG.accept(n, i, q)):
+                    pl = plausible(n, q, i)
+                    if (HG.accept(n, i, q, pl) if HG is not None else True) and pl:
                         got = q; break
             if got is not None:
                 X = got; g['reacquired'] += 1; log('track guard', n, f'f{i}: re-acquired' + (' (hand)' if lost else ''))
@@ -509,6 +529,11 @@ for a, n in enumerate(names):
                 set_last(est, X)                                             # lost by hand, nothing accepted: keep tracking
         if not TRACK_GUARD or plausible(n, X, i):
             last_ok = i
+        if GUARD_DUMP:
+            if sep and n not in _DUMP0:
+                _DUMP0[n] = (i, sep)
+            if n in _DUMP0 and 0 <= i - _DUMP0[n][0] < DUMP_N and (i - _DUMP0[n][0]) % DUMP_STEP == 0:
+                dump_candidates(i, a, n, est, X)
         if HG is not None:
             HG.commit(n, i, X)
         P.append(X)
@@ -516,6 +541,10 @@ for a, n in enumerate(names):
 if TRACK_GUARD:
     if HG is not None:
         GLOG['hand_guard'] = HG.log
+    if GUARD_DUMP and _DUMP:
+        np.savez_compressed(f'{OUT}/guard_dump.npz', names=np.array(names),
+                            **{k: np.stack([np.asarray(r[k]) for r in _DUMP]) for k in _DUMP[0]})
+        log('guard dump:', len(_DUMP), 'candidates')
     json.dump(GLOG, open(f'{OUT}/track_guard.json', 'w'), indent=1)
 np.savez(f'{OUT}/poses.npz', world_T_cam=W_C, **{f'cam_T_{n}': poses[n] for n in names})
 if SPLIT == 'eval':                                                   # no ground truth exists: write outputs, stop

@@ -63,8 +63,11 @@
   - A falsification test needs a GPU run that dumps every candidate's registered pose at the trigger and retry frames,
     so that acceptance rules can be compared offline against mocap. If no candidate is near the truth, the problem is
     detection or registration under motion blur, not acceptance.
-- Pressure map with the guarded reference: `pm_ep23_on_off.json` (descriptive). Both ep 23 references pass `qa_ref`
-  with identical numbers (wrist p95 11.1 / 19.2 mm).
+- **Pressure map on both ep 23 references** (`pm_ep23_on_off.json`, descriptive; anchor off, the default then):
+  - Step 1's ADD-S hold label counts board 2 as tracked without the guard (17.6 mm), but not with it (43.1 mm).
+    The guarded arm therefore drops board 2's frames: 186 frames against 293 without the guard.
+  - On the remaining frames: agreement 1.0 against 0.881, ρ 0.836 against 0.916.
+  - Both ep 23 references pass `qa_ref` with identical numbers (wrist p95 11.1 / 19.2 mm).
 
 ## Run record
 - **Box 64240745:** RTX PRO 6000 Max-Q, Switzerland, offer 59799536, $1.342/h. Run `20261205-handguard-5f8209b`,

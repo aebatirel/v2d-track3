@@ -1,0 +1,134 @@
+{
+ "off": {
+  "holds": [
+   [
+    "wooden_piece_1",
+    "l",
+    [
+     14,
+     222
+    ],
+    3.6,
+    true
+   ],
+   [
+    "wooden_piece_1",
+    "r",
+    [
+     34,
+     51
+    ],
+    3.6,
+    true
+   ],
+   [
+    "wooden_piece_2",
+    "r",
+    [
+     125,
+     147
+    ],
+    17.6,
+    true
+   ],
+   [
+    "wooden_piece_2",
+    "r",
+    [
+     171,
+     245
+    ],
+    17.6,
+    true
+   ],
+   [
+    "wooden_piece_2",
+    "l",
+    [
+     245,
+     272
+    ],
+    17.6,
+    true
+   ]
+  ],
+  "H-pm": {
+   "frames": 293,
+   "feasibility_agreement": 0.881,
+   "feasible_D": 0.881,
+   "spearman_Fmin_mu1": 0.916,
+   "pairs": 258,
+   "share_total_variation_median": 0.194
+  },
+  "board2_lifted": 107,
+  "board2_with_contacts": 107,
+  "board2_feasible_A": 1.0,
+  "board2_with_A_D": 107
+ },
+ "on": {
+  "holds": [
+   [
+    "wooden_piece_1",
+    "l",
+    [
+     14,
+     222
+    ],
+    3.6,
+    true
+   ],
+   [
+    "wooden_piece_1",
+    "r",
+    [
+     34,
+     51
+    ],
+    3.6,
+    true
+   ],
+   [
+    "wooden_piece_2",
+    "r",
+    [
+     125,
+     157
+    ],
+    43.1,
+    false
+   ],
+   [
+    "wooden_piece_2",
+    "r",
+    [
+     198,
+     217
+    ],
+    43.1,
+    false
+   ],
+   [
+    "wooden_piece_2",
+    "l",
+    [
+     217,
+     244
+    ],
+    43.1,
+    false
+   ]
+  ],
+  "H-pm": {
+   "frames": 186,
+   "feasibility_agreement": 1.0,
+   "feasible_D": 1.0,
+   "spearman_Fmin_mu1": 0.836,
+   "pairs": 186,
+   "share_total_variation_median": 0.147
+  },
+  "board2_lifted": 62,
+  "board2_with_contacts": 62,
+  "board2_feasible_A": 1.0,
+  "board2_with_A_D": 62
+ }
+}

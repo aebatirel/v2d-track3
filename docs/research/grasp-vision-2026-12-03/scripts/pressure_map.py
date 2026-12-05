@@ -37,7 +37,8 @@ DIAGNOSTIC SIDE [D] (ground truth, read after inference, for checking only):
   the nearest sample, wrench from mocap (as score_c2_lp.py), scan centroid: feasible_D, Fmin_mu1_D, share_D.
 - Contacts within 10 mm of the true (mocap-posed scan) surface.
 
---anchor (N3, stepN3_prereg.md, 2026-12-05; default off): a matched hold frame placed monocularly (no MediaPipe hand
+--anchor (N3, stepN3_prereg.md, 2026-12-05; DEFAULT ON since the owner's 13:11 UTC go-ahead after the N3 result,
+results/anchor-20261205/; runs before that commit used it off, so reproduce them with --no-anchor): a matched hold frame placed monocularly (no MediaPipe hand
 with stereo depth) slides along its camera ray: depth o_z' = 0.15 ... 1.20 m in 2 mm steps (o' = o * o_z'/o_z); the
 first depth from the camera where the smallest signed distance of the 778 vertices to OUR surface (held object's frame)
 is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Inference only. Per-frame rows record
@@ -474,7 +475,8 @@ def main():
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--dump', default='')
     ap.add_argument('--scan_fit', action='store_true')
-    ap.add_argument('--anchor', action='store_true', help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames')
+    ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
+                    help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames (default on; --no-anchor = earlier runs)')
     ap.add_argument('--eps', default='')
     ap.add_argument('--gt_alias', default='', help='diagnostic only, e.g. "23:wooden_piece_2=wooden_piece_1;23:wooden_piece_1='
                     'wooden_piece_2": compare our track of that name with that true object (an identity fix applied '

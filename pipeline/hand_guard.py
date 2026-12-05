@@ -23,11 +23,18 @@ from scipy.spatial import cKDTree
 
 HOLD_M, HOLD_WIN, HOLD_MIN, SEP_M, MOVE_M, GAP = 0.03, 6, 4, 0.08, 0.05, 5
 LOST_GAP, ACCEPT_M = 30, 0.03
+GRIP_M = 0.05   # N1b (stepN1b_prereg.md): grip consistency, wrist (joint 0) displacement in the object frame
 SIDES = ('left', 'right')
 
 
 class HandGuard:
-    def __init__(self, path, W_C, pts):
+    """grip=True (N1b, stepN1b_prereg.md): a candidate is also accepted only if the holding hand sits on it as it sat on
+    the object during the hold: |wrist (MediaPipe joint 0) in the candidate's object frame - the wrist in the object frame
+    at the hold| <= GRIP_M. The hold grip is the per-joint median over the measured frames of [g - HOLD_WIN, g] with
+    d <= HOLD_M (g = the last held frame before the separation). Every tested candidate is logged (event 'candidate': d,
+    wrist and median-joint grip errors, accepted), with or without grip. (The median over the 21 joints was tried first
+    and dropped before any run: on the dev case it passes a wrong pose whose wrist moved 15 cm, stepN1b_prereg.md.)"""
+    def __init__(self, path, W_C, pts, grip=False):
         H = np.load(path)
         T = len(W_C)
         self.J, self.M = {}, {}
@@ -35,8 +42,10 @@ class HandGuard:
             J, M = H[f'joints_{s}'][:T].astype(float), H[f'measured_{s}'][:T].astype(bool)
             self.J[s] = np.concatenate([J, np.zeros((T - len(J),) + J.shape[1:])]) if len(J) < T else J
             self.M[s] = np.concatenate([M, np.zeros(T - len(M), bool)]) if len(M) < T else M
-        self.W_C, self.pts = W_C, pts
+        self.W_C, self.pts, self.grip = W_C, pts, grip
         self.hist = {}      # (object, side) -> list of (frame, d, centroid)
+        self.jobj = {}      # (object, side) -> {frame: joints in the object frame}, frames with d <= HOLD_M
+        self.grip_ref = {}  # object -> hold grip at its latest separation (kept after re-acquisition, for analysis)
         self.lost = {}      # object -> {'side', 'since', 'last_meas'}
         self.log = []
 
@@ -67,19 +76,44 @@ class HandGuard:
                 continue
             d = float(cKDTree(P).query(self.J[s][i])[0].min())
             if d >= SEP_M and np.linalg.norm(c - cg) >= MOVE_M:
-                self.lost[n] = {'side': s, 'since': i, 'last_meas': i}
+                J = self.jobj.get((n, s), {})
+                fr = [x[0] for x in win if x[1] <= HOLD_M and x[0] in J]
+                self.lost[n] = {'side': s, 'since': i, 'last_meas': i,
+                                'grip': np.median(np.stack([J[f] for f in fr]), 0) if fr else None}
+                self.grip_ref[n] = self.lost[n]['grip']
                 self.log.append({'object': n, 'event': 'separated', 'frame': i, 'hand': s, 'held_at': g,
                                  'd_cm': round(100 * d, 1), 'move_cm': round(100 * float(np.linalg.norm(c - cg)), 1)})
                 return s
         return None
 
-    def accept(self, n, i, X):
-        """A re-detection candidate is acceptable while n is lost only if it lies within 3 cm of the holding hand."""
+    def _jobj(self, i, X, s):
+        M = self.W_C[i] @ X
+        return (self.J[s][i] - M[:3, 3]) @ M[:3, :3]                  # world joints -> object frame
+
+    def grip_err(self, n, i, X, s, both=False):
+        """Wrist displacement in the object frame against the hold grip (and, with both, the median over the joints)."""
+        G = self.lost[n]['grip'] if n in self.lost else self.grip_ref.get(n)
+        if G is None or not self.M[s][i]:
+            return (None, None) if both else None
+        e = np.linalg.norm(self._jobj(i, X, s) - G, axis=1)
+        return (float(e[0]), float(np.median(e))) if both else float(e[0])
+
+    def accept(self, n, i, X, plausible=True):
+        """A re-detection candidate is acceptable while n is lost only if it lies within 3 cm of the holding hand (and,
+        with grip, if the hand sits on it as during the hold)."""
         L = self.lost.get(n)
         if L is None:
             return True
         d = self.dist(n, i, X, L['side'])
-        return d is not None and d <= ACCEPT_M
+        ge, gm = self.grip_err(n, i, X, L['side'], both=True)
+        ok = d is not None and d <= ACCEPT_M
+        if self.grip:
+            ok = ok and ge is not None and ge <= GRIP_M
+        self.log.append({'object': n, 'event': 'candidate', 'frame': i, 'hand': L['side'], 'plausible': bool(plausible),
+                         'd_cm': None if d is None else round(100 * d, 1),
+                         'grip_cm': None if ge is None else round(100 * ge, 1),
+                         'grip_median_cm': None if gm is None else round(100 * gm, 1), 'accepted': bool(ok and plausible)})
+        return ok
 
     def still_lost(self, n, i):
         L = self.lost.get(n)
@@ -107,3 +141,5 @@ class HandGuard:
             if self.M[s][i]:
                 d = float(cKDTree(P).query(self.J[s][i])[0].min())
                 self.hist.setdefault((n, s), []).append((i, d, c))
+                if d <= HOLD_M:
+                    self.jobj.setdefault((n, s), {})[i] = self._jobj(i, X, s)
