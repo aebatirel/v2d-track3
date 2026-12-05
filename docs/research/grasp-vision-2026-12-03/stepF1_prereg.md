@@ -151,3 +151,27 @@ Found while matching the simulator's settings. Nothing has been simulated yet.
   - **LP:** the sum of the two fingers' contact forces along their closing directions = 2F (was: each = F). Both
     fingers must touch.
 - Everything else as pre-registered and in amendment 1. The whole protocol is rerun, G0 included.
+
+## Amendment 3 (2026-12-05 about 23:01 UTC): the fingers must not pass through each other
+- **What was found** in the run after amendment 2 (3c3475f0, 22:56, 10 ms; all arms rolled out): when the jaws close
+  on nothing (a miss, or after the object slips out), the fingers run past their closed limit and through each other.
+  - They then rest **crossed**, at q = −25 mm (a "jaw width" of −51 mm).
+  - Cause, from the solver's constraint rows: MuJoCo's default joint-limit softness lets a fast-closing finger
+    overshoot by 11–46 mm at 10–70 N. The two fingers' pads then collide from the wrong side and hold them crossed.
+  - The real jaws stop at zero width.
+- **Seen before this amendment** (kept as "v1" in scratch, `f1/v1_fingers_cross/`, and in the results):
+  - 10 ms: G0 / G1 / G2 = 0.175 / 0.246 / 0.187 (ep39 pan), 0.369 / 0.687 / 0.575 (ep18 pan), 0.388 / 0.604 / 0.509
+    (ep18 sweeper).
+  - Partial 2 ms run (ep39 complete, ep18 G0 only).
+  - The crossing happens after a miss or a slip, so it is not what decides these numbers. But it is not physical, and
+    crossed fingers could push the objects. Nothing was tuned on these numbers.
+- **Change:**
+  - A stiff closing limit (joint solimplimit 0.99 0.999 0.001). It rests at −0.3 to −0.7 mm when closing on nothing at
+    10–70 N.
+  - No contact between the two fingers of one gripper.
+  - `F1_FINGER_FIX=0` reproduces v1.
+- **Validity check of the gripper itself** (`scripts/f1_unit_box.py`, before the rerun): a 0.3 kg, 30 mm box is
+  gripped, lifted 20 cm, held, then tilted 90°.
+  - At 10 ms it slips at most 2.3 mm at 5–70 N.
+  - At 2 ms it drops at 5 N, slips 14 mm at 10 N, and slips at most 3.5 mm at 30–70 N.
+- The whole protocol is rerun at both timesteps. Verdicts use this run (v2).

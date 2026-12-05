@@ -25,6 +25,10 @@ QMAX = 0.04                                # finger slide range; jaw width = 2 q
 HAND_SOLREF, OBJ_SOLREF, TABLE_SOLREF, GROUND_SOLREF = '0.02 1.5811', '0.02 1.5811', '0.02 1.5811', '0.02 1.0'
 FRIC = '1 0.005 0.0001'
 MU, KP_OPEN, KV_OPEN = 1.0, 1000.0, 20.0
+# amendment 3: a stiff closing limit (the real jaws stop at zero width) and no finger-finger contact; F1_FINGER_FIX=0
+# reproduces the run before it (MuJoCo's default limit softness; the fingers could pass through each other)
+FINGER_FIX = os.environ.get('F1_FINGER_FIX', '1') == '1'
+LIMIT_SOLIMP = '0.99 0.999 0.001 0.5 2' if FINGER_FIX else '0.9 0.95 0.001 0.5 2'
 THR = np.arange(0.01, 0.10, 0.01); AX = np.linspace(0, 1, THR.size)
 _r = np.random.default_rng(0); PTS = _r.normal(size=(500, 3)); PTS = 0.05 * PTS / np.linalg.norm(PTS, axis=1, keepdims=True)
 
@@ -81,7 +85,8 @@ def build_xml(S, hands, hand_dir, dt, obj_pose0):
                 f'<geom name="f{side}{h}_pad{i}" type="box" {pd} solref="{HAND_SOLREF}"/>' for i, pd in enumerate(pads))
             fing.append(f'<body name="f{side}{h}" pos="0 0 0.0584" quat="{quat}" gravcomp="1">'
                         f'<inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>'
-                        f'<joint name="j{side}{h}" type="slide" axis="0 1 0" range="0 {QMAX}" armature="0.1" damping="1"/>'
+                        f'<joint name="j{side}{h}" type="slide" axis="0 1 0" range="0 {QMAX}" armature="0.1" damping="1" '
+                        f'solimplimit="{LIMIT_SOLIMP}"/>'
                         + geoms + '</body>')
             ACT.append(f'<general name="a{side}{h}" joint="j{side}{h}" gainprm="1 0 0" biasprm="0 0 0" biastype="affine" '
                        f'ctrllimited="false" forcelimited="true" forcerange="-100 100"/>')
@@ -92,6 +97,7 @@ def build_xml(S, hands, hand_dir, dt, obj_pose0):
         E.append(f'<weld body1="tgt{h}" body2="hand{h}" solref="0.01 1" relpose="0 0 0 1 0 0 0"/>')
         E.append(f'<joint joint1="jL{h}" joint2="jR{h}" solref="0.005 1" solimp="0.95 0.99 0.001"/>')   # amendment 2
         C += [f'<exclude body1="hand{h}" body2="fL{h}"/>', f'<exclude body1="hand{h}" body2="fR{h}"/>']
+        if FINGER_FIX: C.append(f'<exclude body1="fL{h}" body2="fR{h}"/>')        # amendment 3: fingers never cross
     for i, h1 in enumerate(hands):                       # the two grippers on ep18 do not collide with each other
         for h2 in hands[i + 1:]:
             for b1 in (f'hand{h1}', f'fL{h1}', f'fR{h1}'):
