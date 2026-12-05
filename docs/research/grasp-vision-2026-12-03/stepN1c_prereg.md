@@ -1,4 +1,4 @@
-# Pre-registration: depth-ordered mask split for the carried board, CPU check on ep 23 (N1c; written 2026-12-05 about 13:50 UTC)
+# Pre-registration: depth-ordered mask split for the carried board, CPU check on ep 23 (N1c; written 2026-12-05 about 13:48 UTC)
 
 Context: `results/n1b-20261205/README.md`.
 - From frame 158 board 2 is carried over board 1 and stacked on it.

@@ -6495,3 +6495,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - Registration lands on board 1 (6–13 mm from its true centroid).
 - **Decision:** keep HAND_GUARD and HAND_GUARD_GRIP off. [H] Depth-ordered mask split with the tracked board 1, CPU
   check first ($0). The ~2 GB depth cache can be read per frame with HTTP range requests.
+
+## 2026-12-05 13:52 UTC: N1c CPU check (mask split): passes but does not discriminate; the cause is registration
+- Pre-registration `stepN1c_prereg.md` (commit 66381cf, 13:48), before the depth frames were downloaded.
+- Focused review: multi-object trackers (RBOT, ICG, Schmaltz 2007) handle occlusion with a joint depth buffer.
+  FoundationPose + SAM2 pipelines (GearTrack/SuperPose, STORM, RGBTrack) report no stacked-object cases.
+- Depth: 34 frames of `cache/depth/public/ep23/depths_fs0.5.npy` (325 × 1000 × 1600 f4) by HTTP range request, sampled
+  [::4, ::4]; nothing else downloaded.
+- `scripts/n1c_split.py`: H-split 27/27 not falsified; reference (unsplit) 25/27; GT-free choice 21/27; no harm at
+  149–155 (≤ 0.4 % removed); sanity D − Z1 +4 mm.
+- Post hoc (the FoundationPose source was read by a fetch subagent): `register` uses `ob_mask` only for the initial
+  translation (bbox centre at the median in-mask depth) and a ≥ 4-pixel gate. The refiner and scorer see the full
+  RGB-D.
+  - 24 merged proposals: the initial translation is 34 mm from board 2 and 95 mm from board 1 (medians; split 28 / 107).
+  - The registered pose is 106 mm from board 2 and 10 mm from board 1; nearer board 2 in 0 of 24.
+- Correction to the N1b README: "segmentation" → "registration". The N1b post-hoc shares counted hidden samples.
+- [H] Next: masked-depth registration; GPU check about $0.35–0.45; waiting for the owner's go-ahead. Full rows:
+  `runs/20261205-handguard23b-b44538e/posthoc/n1c_*_full.json`.

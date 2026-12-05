@@ -96,7 +96,16 @@
       re-detection every 10 frames misses 152/155; the hand-lost state never ends, so the table-test recovery at ~245
       is blocked; and from 158 board 2 is carried over board 1, every proposal merges the two boards, and
       registration lands on board 1.
-    - Keep both guards off. [H] Next: depth-ordered mask split using the tracked board 1 (CPU check first, $0).
+    - Keep both guards off.
+  - **13:52 N1c RESULT** (CPU, $0; `results/n1c-20261205/`, `stepN1c_prereg.md`):
+    - H-split passes 27/27, but it does not discriminate: the unsplit proposals pass 25/27. Board 1 is only 14–23 %
+      of the "merged" proposals' visible pixels.
+    - FoundationPose uses the mask only for its initial translation, and that starts near board 2 (median 34 mm,
+      against 95 mm to board 1). Refinement, which sees the full frame, moves the pose onto board 1 (10 mm) in 24 of
+      24 cases.
+    - The cause is registration, not segmentation; the N1b README is corrected. Drop the mask-only split.
+    - [H] Next: masked-depth registration (zero the depth outside the split mask). GPU check about $0.35–0.45, **waiting
+      for the owner's go-ahead**.
   - Credit $2.74; no machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.

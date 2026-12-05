@@ -74,6 +74,11 @@ blocks any acceptance rule.
    - The well-tracked board 1 (3.5 mm) projects 84–95 % into the merged proposals.
    - So in these frames no acceptance rule can recover board 2 from these proposals. Even with a correct acceptance at
      frame 152, the tracker would have to follow board 2 through this overlap; that is untested.
+   - **Correction (N1c, 13:52 UTC, `../n1c-20261205/`):** the shares above count projected surface samples, hidden ones
+     included. In visible pixels, board 1 is only 14–23 % of these proposals. FoundationPose uses the mask only for its
+     initial translation, and that starts nearer board 2 (median 34 mm, against 95 mm to board 1). It is the
+     refinement, which sees the full frame, that moves the pose onto board 1. So the cause is registration, not
+     segmentation.
 
 ## What this means for the pipeline
 - **Keep `HAND_GUARD` and `HAND_GUARD_GRIP` off** (the default). The guard has not improved ep 23 in either form.
@@ -82,8 +87,10 @@ blocks any acceptance rule.
   - re-detect every frame for the first ~10 frames after the separation;
   - end the hand-lost state after a fixed time, or once the hand is far from every plausible candidate, so that the
     table test can recover the board.
-  - Even all three would not fix the carry over board 1. The open problem there is segmentation of stacked objects.
-- **[H] Depth-ordered mask split for stacked objects.**
+  - Even all three would not fix the carry over board 1. The open problem there is registration next to a stacked
+    object (corrected by N1c; first written as segmentation).
+- **[H] Depth-ordered mask split for stacked objects.** Tested in N1c (`../n1c-20261205/`) and dropped as a mask-only
+  change; the next candidate is masked-depth registration.
   - Remove from each proposal the pixels explained by other objects that are tracked well, using the rendered tracked
     board 1 and its depth. Keep the pixels that lie in front of board 1 by more than about 2 cm, or outside its
     silhouette. Then register board 2 on what remains.
