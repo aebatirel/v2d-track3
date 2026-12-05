@@ -326,6 +326,8 @@ def main():
             p0, q0 = sc['pose'](0); sim.set_hand(h, p0, q0, sc['q_open']); sim.servo(h, sc['q_open'])
         mujoco.mj_forward(sim.m, sim.d)
         SP = np.zeros((T, len(names), 3)); SQ = np.zeros((T, len(names), 4)); JQ = np.zeros((T, len(plans), 2)); HE = np.zeros((T, len(plans)))
+        NC = np.zeros((T, len(plans), 2)); SPR = np.zeros((T, len(plans), 2))   # logging only: jaw-object contacts per finger, spread (m)
+        allobj = set().union(*sim.obj_geoms.values()) if sim.obj_geoms else set()
         mode = {h: None for h in plans}
         for f in range(T):
             for j, o in enumerate(names):
@@ -333,6 +335,11 @@ def main():
             for i, h in enumerate(plans):
                 JQ[f, i] = [sim.d.qpos[sim.H[h]['jq'][s]] for s in 'LR']
                 HE[f, i] = np.linalg.norm(sim.d.xpos[sim.H[h]['b']['hand']] - sim.d.mocap_pos[sim.H[h]['mocap']])
+                for k_, s_ in enumerate('LR'):
+                    fg_ = sim.H[h]['fgeoms'][s_]
+                    P_ = np.array([c.pos for c in sim.d.contact[:sim.d.ncon] if (c.geom1 in fg_ and c.geom2 in allobj) or (c.geom2 in fg_ and c.geom1 in allobj)])
+                    NC[f, i, k_] = len(P_)
+                    SPR[f, i, k_] = float(np.max(np.linalg.norm(P_[:, None] - P_[None], axis=-1))) if len(P_) > 1 else 0.0
             if f == T - 1: break
             for h, sc in sched.items():
                 kind, val = sc['finger'](f)
@@ -350,6 +357,7 @@ def main():
                     sim.d.mocap_pos[sim.H[h]['mocap']] = (1 - s) * pa + s * pb
                     sim.d.mocap_quat[sim.H[h]['mocap']] = slerp(qa_, qb, s)
                 mujoco.mj_step(sim.m, sim.d)
+        rollout.log = (NC, SPR)
         return SP, SQ, JQ, HE
 
     def slerp(q0, q1, s):
@@ -516,9 +524,9 @@ def main():
                 if c > 0:
                     pg, Rg = base[h]['grasp']; dp, dr = jit[h, c - 1, :3], jit[h, c - 1, 3:]
                     plans[h]['grasp'] = (pg + dp, Rot.from_rotvec(dr).as_matrix() @ Rg)
-                if c == 0 and cache_exact is not None: SP, SQ, JQ, HE = cache_exact
+                if c == 0 and cache_exact is not None: SP, SQ, JQ, HE, rollout.log = cache_exact
                 else: SP, SQ, JQ, HE = rollout(sim, plans)
-                if c == 0: cache_exact = (SP, SQ, JQ, HE)
+                if c == 0: cache_exact = (SP, SQ, JQ, HE, rollout.log)
                 sc, per = score(SP, SQ); add = per[sel[h]['object']][1]
                 rise = 100 * float((SP[h0:end + 1, j, 2] - SP[0, j, 2]).max())
                 hmed = 100 * float(np.median(add[h0:end + 1]))
@@ -527,7 +535,7 @@ def main():
                                    jaw_mm_at_mid=round(2000 * float(JQ[(h0 + end) // 2, h].mean()), 1),
                                    hand_track_err_mm_max=round(1000 * float(HE[sel[h]['g']:end + 1, h].max()), 1)))
                 if c == 0:
-                    np.savez_compressed(f'{a.out}/trace_{arm}.npz', SP=SP, SQ=SQ, JQ=JQ, HE=HE)
+                    np.savez_compressed(f'{a.out}/trace_{arm}.npz', SP=SP, SQ=SQ, JQ=JQ, HE=HE, NC=rollout.log[0], SPR=rollout.log[1])
             v = np.array([x['auc'] for x in copies])
             res[sel[h]['object']] = dict(mean=round(float(v.mean()), 4), worst2=round(float(np.sort(v)[:2].mean()), 4), exact=copies[0]['auc'],
                                          lift=int(sum(x['lift'] for x in copies)), on_path=int(sum(x['on_path'] for x in copies)),
