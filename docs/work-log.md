@@ -6321,3 +6321,9 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Plausible grasp on the true surface 0.57 → 0.87; penetration > 10 mm 28 % → 6 %.
   - That report already concluded that object tracking, not the hand, is the bigger problem.
   - Item 3 is therefore not rebuilt. The remaining hand weak spot is the pitcher handle.
+- 10:19 UTC: **owner: "go ahead with the GPU run"** (references on the newest tracks, stated $0.8–1.5).
+- 10:21 UTC: **box 64224685 created**, run `20261205-refsv2-7a819df`, commit 7a819df, RTX 4090 NL (offer 38381411,
+  $0.464/h), `SETUP=none DISK=100`, `bash ops/jobs/refs_v2.sh`.
+  - mkref v2c on the step 3 v2 tracks (board fix first) for eps 13, 22, 23, 26, 40–45 and dev 24.
+  - Pre-registered in `stepE2E_prereg.md` (H-e2e1 coverage ≥ 0.85; H-e2e2 agreement ≥ 0.95 and ρ ≥ 0.80).
+  - Credit before: $4.011. Watcher: `$G/pm/watch_refs.sh`.

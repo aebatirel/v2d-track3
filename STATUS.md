@@ -41,9 +41,10 @@
   - **(2) done** (`results/idfix-20261205/`): the existing `pipeline/identity_fix.py` repairs the board swaps
     (ep 23 board 1, dev ep 24). Fresh pressure map: 27 of 33 holds tracked (was 25), agreement 0.982, ρ 0.917.
   - **(3) already exists:** articulated hand fit A of 2026-12-04.
-  - **Next (needs GPU, owner OK):** references from the newer step-3 v2 tracks plus the board fix, for the fresh
-    episodes. Then the pressure map end to end on the best current components.
-  - No machine running. Vast credit $4.01.
+  - **10:21 GPU running (owner OK 10:19):** box 64224685 (RTX 4090, $0.464/h), run `20261205-refsv2-7a819df`.
+    It builds references from the step-3 v2 tracks plus the board fix (`stepE2E_prereg.md`). Then the pressure map runs
+    on CPU here.
+  - Vast credit $4.01 before the run.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
