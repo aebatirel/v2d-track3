@@ -6402,3 +6402,9 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     212.
   - Post-hoc: the grasp-point rise separates ep 11 (ratio ≤ 0.09) from all real lifts (≥ 0.42). Hypothesis only.
   - Next for N1: R-sep as a re-detection trigger inside perc2 next to TRACK_GUARD (GPU; cost to be stated first).
+- 11:53 UTC: **N3 pre-registered** (`stepN3_prereg.md`), before any run.
+  - Rule: in hold frames placed monocularly, slide the WiLoR hand along its camera ray to the first contact with the
+    held object (−5…+2 mm).
+  - H-anc1: on monocular lifted frames of the test episodes, feasibility on the true object rises by ≥ 0.10.
+  - H-anc2: pooled agreement and ρ within 0.02.
+  - Dev: ep 22.
