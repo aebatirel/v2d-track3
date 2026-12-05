@@ -1,0 +1,141 @@
+{
+ "dev": {
+  "episode": 11,
+  "frames": 272,
+  "bad": 25,
+  "grid": {
+   "0.5": [
+    0.88,
+    0.028
+   ],
+   "0.55": [
+    0.88,
+    0.036
+   ],
+   "0.6": [
+    0.88,
+    0.065
+   ],
+   "0.65": [
+    0.88,
+    0.121
+   ],
+   "0.7": [
+    0.92,
+    0.19
+   ],
+   "0.75": [
+    0.92,
+    0.259
+   ],
+   "0.8": [
+    0.92,
+    0.296
+   ],
+   "0.85": [
+    0.92,
+    0.316
+   ],
+   "0.9": [
+    0.92,
+    0.348
+   ],
+   "0.95": [
+    0.92,
+    0.401
+   ]
+  },
+  "tau": 0.5,
+  "tpr": 0.88,
+  "fpr": 0.028,
+  "auroc": 0.919
+ },
+ "test": {
+  "frames": 4912,
+  "bad": 38,
+  "bad_dropped_invalid_mask": 10,
+  "auroc": 0.838,
+  "recall_at_tau": 0.0,
+  "false_flag_rate_at_tau": 0.027,
+  "bad_by_track": {
+   "2:white_pot": 3,
+   "13:blue_cup": 15,
+   "21:water_pitcher": 3,
+   "22:water_pitcher": 2,
+   "27:white_pot": 4,
+   "40:mini_dust_pan": 11
+  }
+ },
+ "verdict": {
+  "H-fl1": "not falsified",
+  "H-fl2": "falsified"
+ },
+ "pm_fresh": {
+  "lifted_frames": 1459,
+  "lifted_flagged": 105,
+  "lifted_bad": 254,
+  "lifted_bad_flagged": 29,
+  "lifted_good_flagged": 76,
+  "flagged_by_object": {
+   "0:white_pot": 78,
+   "11:blue_cup": 21,
+   "13:blue_cup": 0,
+   "22:blue_cup": 0,
+   "22:water_pitcher": 0,
+   "23:wooden_piece_1": 6,
+   "23:wooden_piece_2": 0,
+   "26:white_pot": 0,
+   "40:mini_dust_pan": 0,
+   "41:white_pot": 0,
+   "42:white_pot": 0,
+   "43:white_pot": 0,
+   "44:white_pot": 0,
+   "45:white_pot": 0
+  },
+  "H-pm_before": {
+   "frames": 1177,
+   "feasibility_agreement": 0.979,
+   "feasible_D": 0.955,
+   "spearman_Fmin_mu1": 0.927,
+   "pairs": 1124,
+   "share_total_variation_median": 0.283
+  },
+  "H-pm_after": {
+   "frames": 1100,
+   "feasibility_agreement": 0.982,
+   "feasible_D": 0.956,
+   "spearman_Fmin_mu1": 0.925,
+   "pairs": 1052,
+   "share_total_variation_median": 0.296
+  }
+ },
+ "pm_ref2": {
+  "lifted_frames": 208,
+  "lifted_flagged": 117,
+  "lifted_bad": 27,
+  "lifted_bad_flagged": 24,
+  "lifted_good_flagged": 93,
+  "flagged_by_object": {
+   "0:white_pot": 78,
+   "0:white_pot_lid": 16,
+   "11:beige_cup": 0,
+   "11:blue_cup": 23
+  },
+  "H-pm_before": {
+   "frames": 170,
+   "feasibility_agreement": 0.941,
+   "feasible_D": 0.941,
+   "spearman_Fmin_mu1": 0.937,
+   "pairs": 160,
+   "share_total_variation_median": 0.297
+  },
+  "H-pm_after": {
+   "frames": 79,
+   "feasibility_agreement": 0.937,
+   "feasible_D": 0.937,
+   "spearman_Fmin_mu1": 0.832,
+   "pairs": 74,
+   "share_total_variation_median": 0.395
+  }
+ }
+}

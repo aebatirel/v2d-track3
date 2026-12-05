@@ -1,0 +1,15 @@
+{
+ "torch": "2.11.0+cu130",
+ "loader": "weights_only",
+ "other_top_level_keys": [
+  "iteration",
+  "trainer"
+ ],
+ "model_keys": 586,
+ "checkpoint_tensors": 586,
+ "missing": [],
+ "unexpected": [],
+ "shape_mismatch": [],
+ "parameters": 116896248,
+ "architecture_match": true
+}

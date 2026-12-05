@@ -1,0 +1,220 @@
+{
+ "definitions": "POST-HOC diagnostic (written 2026-12-04 after the C1 and Hands23 results; it changes no pre-registered verdict).\n\nQuestion: the far-hands check (score_c1_mano.py, score_t3_hands23.py) counts hands that our perception puts more\nthan 10 cm from every TRACKED object. HACO marks 74 % and Hands23 72 % of them as in contact. Hands23's\n\"object_contact\" includes furniture, and the table is not tracked, so part of these may be true table contact, not\nfalse contact.\n\nMethod (public episodes of inputs.json; mocap read here only, after inference):\n- The registration G from our perceived world to the mocap world is the one in score_c1_mano.py: Kabsch on scan\n  samples over the first 10 frames where every object rests.\n- Table height: per object, the lowest point of its scan under the mocap pose in those rest frames; the median over\n  objects (mocap z is up).\n- For each far hand (as in the C1 check), the height above the table is the lowest of our 21 joints after G.\n  Reported in bins: < 3 cm, 3-10 cm, >= 10 cm. Joint centres sit about 1-2 cm inside the skin, so a hand resting on\n  the table falls in the first bin.\n- In each bin: HACO's contact rate (any vertex) and Hands23's object_contact rate; hand matching as in the two\n  scorers.\nEpisode 24 is reported separately: its object tracking is off by 15-18 cm.\n",
+ "episodes": {
+  "ep18": {
+   "z_table_m": 0.601,
+   "rest_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "<3cm": {
+    "haco": {
+     "hands": 167,
+     "contact": 146,
+     "rate": 0.874
+    },
+    "hands23": {
+     "hands": 27,
+     "contact": 23,
+     "rate": 0.852
+    }
+   },
+   "3-10cm": {
+    "haco": {
+     "hands": 0,
+     "contact": 0,
+     "rate": null
+    },
+    "hands23": {
+     "hands": 0,
+     "contact": 0,
+     "rate": null
+    }
+   },
+   ">=10cm": {
+    "haco": {
+     "hands": 0,
+     "contact": 0,
+     "rate": null
+    },
+    "hands23": {
+     "hands": 0,
+     "contact": 0,
+     "rate": null
+    }
+   }
+  },
+  "ep24": {
+   "z_table_m": 0.599,
+   "rest_frames": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    98,
+    102,
+    103,
+    104,
+    106
+   ],
+   "<3cm": {
+    "haco": {
+     "hands": 22,
+     "contact": 8,
+     "rate": 0.364
+    },
+    "hands23": {
+     "hands": 3,
+     "contact": 3,
+     "rate": 1.0
+    }
+   },
+   "3-10cm": {
+    "haco": {
+     "hands": 3,
+     "contact": 1,
+     "rate": 0.333
+    },
+    "hands23": {
+     "hands": 1,
+     "contact": 0,
+     "rate": 0.0
+    }
+   },
+   ">=10cm": {
+    "haco": {
+     "hands": 49,
+     "contact": 22,
+     "rate": 0.449
+    },
+    "hands23": {
+     "hands": 7,
+     "contact": 5,
+     "rate": 0.714
+    }
+   }
+  },
+  "ep39": {
+   "z_table_m": 0.602,
+   "rest_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "<3cm": {
+    "haco": {
+     "hands": 287,
+     "contact": 218,
+     "rate": 0.76
+    },
+    "hands23": {
+     "hands": 47,
+     "contact": 32,
+     "rate": 0.681
+    }
+   },
+   "3-10cm": {
+    "haco": {
+     "hands": 15,
+     "contact": 7,
+     "rate": 0.467
+    },
+    "hands23": {
+     "hands": 2,
+     "contact": 0,
+     "rate": 0.0
+    }
+   },
+   ">=10cm": {
+    "haco": {
+     "hands": 5,
+     "contact": 2,
+     "rate": 0.4
+    },
+    "hands23": {
+     "hands": 0,
+     "contact": 0,
+     "rate": null
+    }
+   }
+  }
+ },
+ "pooled": {
+  "<3cm haco no24": {
+   "hands": 454,
+   "contact": 364,
+   "rate": 0.802
+  },
+  "<3cm haco all": {
+   "hands": 476,
+   "contact": 372,
+   "rate": 0.782
+  },
+  "<3cm hands23 no24": {
+   "hands": 74,
+   "contact": 55,
+   "rate": 0.743
+  },
+  "<3cm hands23 all": {
+   "hands": 77,
+   "contact": 58,
+   "rate": 0.753
+  },
+  "3-10cm haco no24": {
+   "hands": 15,
+   "contact": 7,
+   "rate": 0.467
+  },
+  "3-10cm haco all": {
+   "hands": 18,
+   "contact": 8,
+   "rate": 0.444
+  },
+  "3-10cm hands23 no24": {
+   "hands": 2,
+   "contact": 0,
+   "rate": 0.0
+  },
+  "3-10cm hands23 all": {
+   "hands": 3,
+   "contact": 0,
+   "rate": 0.0
+  },
+  ">=10cm haco no24": {
+   "hands": 5,
+   "contact": 2,
+   "rate": 0.4
+  },
+  ">=10cm haco all": {
+   "hands": 54,
+   "contact": 24,
+   "rate": 0.444
+  },
+  ">=10cm hands23 no24": {
+   "hands": 0,
+   "contact": 0,
+   "rate": null
+  },
+  ">=10cm hands23 all": {
+   "hands": 7,
+   "contact": 5,
+   "rate": 0.714
+  }
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "definitions": "Score C1 and C3 (README \u00a76) from the box output of wilor_haco_t3.py. CPU only.\n\nDefinitions fixed on 2026-12-04, before any WiLoR / HACO output existed (work log, same day):\n- Holds: hold_phases on our own references (perceived objects + MediaPipe hands) of public episodes 18, 24, 39; holds\n  of >= 15 frames on the thin objects (mini_dust_pan, mini_sweeper, wooden_piece_1/2). 8 holds; the README's \"14\"\n  also counted 6 holds of eval episodes 19 and 25, which P1 does not process (public scope; part (ii) needs mocap).\n- Baseline: MediaPipe proximity thumb share per hold = approach-3 digit_shares.py (thumb tip / DP / MCP slots), 0.03-0.63.\n- Frames: reference / stereo frame k <-> colour frame j = k + 1 (hands.npz a_offset).\n- Hand match per frame: if our hand (the hold's side) is measured at k, the detection whose box holds the most of our\n  21 MediaPipe image landmarks (>= 11); else the most confident detection with WiLoR's side = the hold's side; else\n  none (no prediction: counts as no contact; the match rate is reported).\n- Thumb region: MANO vertices whose dominant skinning joint is Thumb_2 or Thumb_3 (as T1: no metacarpal);\n  \"thumb+\" adds Thumb_1 (secondary).\n- C1(i) primary thumb share per hold: share of hold frames whose matched hand has >= 1 HACO contact vertex (demo mask:\n  probability > 0.52, components < 20 vertices removed) in the thumb region. Falsified if median(HACO) - median(MP)\n  over the 8 holds < 0.20. The median paired difference is reported too.\n- Placement in cam_a:\n  A (monocular): WiLoR vertices + t_A, t_A = (tx + x_n tz, ty + y_n tz, tz), tz = 2 f / (b s) with the real focal\n    f = (fx + fy) / 2 of cam_a, (s, tx, ty) = pred_cam, b = crop size, (x_n, y_n) = the crop centre undistorted with\n    K_a / D_a (WiLoR's cam_crop_to_full with the real camera).\n  B (stereo wrist fix): t_B = per-axis median over the 21 joints of (our stereo-fitted joint - WiLoR joint), our\n    joints moved world -> cam_a with world_T_cam[k] and T_rect_a; only where our hand is measured with depth at k,\n    else t_A (the fallback share is reported).\n- Fit to our tracked object (\"ContactOpt-lite\", README \u00a74.1 step 3, translation only): our perceived object pose\n  (world_T_cam[k] @ cam_T_obj[k], poses.npz) with the public scan as its mesh (2 mm samples); 10 iterations of\n  delta += mean(nearest surface point - (v + delta)) over the HACO contact vertices, |delta| clipped to 30 mm; whole\n  hand moved by delta. No penetration term (the scans are not watertight: T1).\n- Mocap placement (scoring only): G = mocap world <- our world, a rigid fit (Kabsch, 300 scan samples per object) of\n  our perceived object poses to mocap over the first 10 frames in which every object rests (mocap speed < 1 cm/s),\n  else frame 0. Then cam_a -> mocap = G @ world_T_cam[k] @ T_rect_a. Registration residual of a hold = median over\n  its frames of the mean sample distance between G-mapped perceived and mocap poses of the held object.\n- C1(ii): share of HACO contact vertices (matched hands, hold frames, pooled) within 10 mm of the mocap-posed scan\n  surface, primary = placement B + fit; holds with a registration residual > 20 mm are excluded and listed.\n  Falsified if < 0.50. Reported for A / B, with and without the fit.\n- C3 (A vs B, both with the fit): falsified if both the C1(ii) share and the geometry-confirmed thumb share change by\n  < 0.05. Geometry-confirmed thumb share: as the primary share, but the frame counts only if >= 1 HACO thumb contact\n  vertex lies within 10 mm of our perceived object surface after the fit.\n- Diagnostic (no verdict): HACO contact rate on hands that our perception puts > 10 cm from every perceived object\n  (all frames of the three episodes; a false-contact proxy).\n",
+ "episodes": [
+  {
+   "episode": 18,
+   "G_rest_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "holds": [
+    {
+     "hand": "l",
+     "object": "mini_dust_pan",
+     "frames": [
+      11,
+      187
+     ],
+     "mp_thumb_share": 0.188,
+     "registration_residual_mm": 3.9,
+     "hold_frames": 176,
+     "match_rate": 1.0,
+     "haco_thumb_share": 0.994,
+     "haco_thumb_plus_share": 0.994,
+     "haco_any_contact_share": 1.0,
+     "geo_thumb_share": {
+      "A": 0.017,
+      "B": 0.955
+     },
+     "B_fallback_frames": 4,
+     "within10": {
+      "A": 0.008,
+      "A_fit": 0.03,
+      "B": 0.473,
+      "B_fit": 0.579
+     }
+    },
+    {
+     "hand": "r",
+     "object": "mini_sweeper",
+     "frames": [
+      61,
+      219
+     ],
+     "mp_thumb_share": 0.152,
+     "registration_residual_mm": 5.8,
+     "hold_frames": 158,
+     "match_rate": 1.0,
+     "haco_thumb_share": 1.0,
+     "haco_thumb_plus_share": 1.0,
+     "haco_any_contact_share": 1.0,
+     "geo_thumb_share": {
+      "A": 0.601,
+      "B": 0.481
+     },
+     "B_fallback_frames": 48,
+     "within10": {
+      "A": 0.075,
+      "A_fit": 0.314,
+      "B": 0.111,
+      "B_fit": 0.415
+     }
+    },
+    {
+     "hand": "r",
+     "object": "mini_sweeper",
+     "frames": [
+      251,
+      323
+     ],
+     "mp_thumb_share": 0.028,
+     "registration_residual_mm": 3.1,
+     "hold_frames": 72,
+     "match_rate": 1.0,
+     "haco_thumb_share": 1.0,
+     "haco_thumb_plus_share": 1.0,
+     "haco_any_contact_share": 1.0,
+     "geo_thumb_share": {
+      "A": 0.986,
+      "B": 0.028
+     },
+     "B_fallback_frames": 0,
+     "within10": {
+      "A": 0.015,
+      "A_fit": 0.156,
+      "B": 0.336,
+      "B_fit": 0.457
+     }
+    }
+   ],
+   "far_hands": {
+    "hands": 167,
+    "any": 146,
+    "thumb": 145
+   }
+  },
+  {
+   "episode": 24,
+   "G_rest_frames": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    98,
+    102,
+    103,
+    104,
+    106
+   ],
+   "holds": [
+    {
+     "hand": "l",
+     "object": "wooden_piece_2",
+     "frames": [
+      3,
+      202
+     ],
+     "mp_thumb_share": 0.322,
+     "registration_residual_mm": 155.3,
+     "hold_frames": 199,
+     "match_rate": 1.0,
+     "haco_thumb_share": 0.98,
+     "haco_thumb_plus_share": 0.98,
+     "haco_any_contact_share": 0.995,
+     "geo_thumb_share": {
+      "A": 0.678,
+      "B": 0.688
+     },
+     "B_fallback_frames": 28,
+     "within10": {
+      "A": 0.067,
+      "A_fit": 0.078,
+      "B": 0.006,
+      "B_fit": 0.004
+     }
+    },
+    {
+     "hand": "r",
+     "object": "wooden_piece_2",
+     "frames": [
+      37,
+      78
+     ],
+     "mp_thumb_share": 0.634,
+     "registration_residual_mm": 182.9,
+     "hold_frames": 41,
+     "match_rate": 1.0,
+     "haco_thumb_share": 0.927,
+     "haco_thumb_plus_share": 0.927,
+     "haco_any_contact_share": 0.951,
+     "geo_thumb_share": {
+      "A": 0.366,
+      "B": 0.634
+     },
+     "B_fallback_frames": 1,
+     "within10": {
+      "A": 0.067,
+      "A_fit": 0.0,
+      "B": 0.0,
+      "B_fit": 0.0
+     }
+    },
+    {
+     "hand": "r",
+     "object": "wooden_piece_1",
+     "frames": [
+      105,
+      244
+     ],
+     "mp_thumb_share": 0.36,
+     "registration_residual_mm": 172.1,
+     "hold_frames": 139,
+     "match_rate": 1.0,
+     "haco_thumb_share": 0.986,
+     "haco_thumb_plus_share": 0.986,
+     "haco_any_contact_share": 1.0,
+     "geo_thumb_share": {
+      "A": 0.626,
+      "B": 0.827
+     },
+     "B_fallback_frames": 8,
+     "within10": {
+      "A": 0.109,
+      "A_fit": 0.11,
+      "B": 0.002,
+      "B_fit": 0.055
+     }
+    }
+   ],
+   "far_hands": {
+    "hands": 74,
+    "any": 31,
+    "thumb": 6
+   }
+  },
+  {
+   "episode": 39,
+   "G_rest_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "holds": [
+    {
+     "hand": "l",
+     "object": "mini_dust_pan",
+     "frames": [
+      44,
+      103
+     ],
+     "mp_thumb_share": 0.593,
+     "registration_residual_mm": 7.1,
+     "hold_frames": 59,
+     "match_rate": 1.0,
+     "haco_thumb_share": 1.0,
+     "haco_thumb_plus_share": 1.0,
+     "haco_any_contact_share": 1.0,
+     "geo_thumb_share": {
+      "A": 0.068,
+      "B": 0.966
+     },
+     "B_fallback_frames": 0,
+     "within10": {
+      "A": 0.0,
+      "A_fit": 0.089,
+      "B": 0.53,
+      "B_fit": 0.618
+     }
+    },
+    {
+     "hand": "r",
+     "object": "mini_dust_pan",
+     "frames": [
+      70,
+      292
+     ],
+     "mp_thumb_share": 0.275,
+     "registration_residual_mm": 7.2,
+     "hold_frames": 222,
+     "match_rate": 0.923,
+     "haco_thumb_share": 0.865,
+     "haco_thumb_plus_share": 0.865,
+     "haco_any_contact_share": 0.923,
+     "geo_thumb_share": {
+      "A": 0.0,
+      "B": 0.568
+     },
+     "B_fallback_frames": 61,
+     "within10": {
+      "A": 0.0,
+      "A_fit": 0.0,
+      "B": 0.323,
+      "B_fit": 0.446
+     }
+    }
+   ],
+   "far_hands": {
+    "hands": 307,
+    "any": 227,
+    "thumb": 78
+   }
+  }
+ ],
+ "summary": {
+  "holds": 8,
+  "median_mp_thumb": 0.298,
+  "median_haco_thumb": 0.99,
+  "C1_i_median_difference": 0.692,
+  "C1_i_median_paired_difference": 0.642,
+  "holds_registered": 5,
+  "holds_excluded_registration": [
+   "ep24 l wooden_piece_2 [3, 202] 155.3 mm",
+   "ep24 r wooden_piece_2 [37, 78] 182.9 mm",
+   "ep24 r wooden_piece_1 [105, 244] 172.1 mm"
+  ],
+  "within10_pooled": {
+   "A": 0.02,
+   "A_fit": 0.094,
+   "B": 0.338,
+   "B_fit": 0.492
+  },
+  "median_geo_thumb_share": {
+   "A": 0.483,
+   "B": 0.661
+  },
+  "far_hands_contact_rate": 0.737,
+  "far_hands_thumb_rate": 0.418,
+  "far_hands": 548,
+  "C1": "falsified (ii): contacts not on the surface",
+  "C3": "not falsified"
+ }
+}

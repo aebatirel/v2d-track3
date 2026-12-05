@@ -1,0 +1,52 @@
+11 holds 3 lifted 0 [11.6, 8.7, 12.3]
+{
+ "holds": 3,
+ "holds_registered": 0,
+ "lifted_frames": 0,
+ "mp": {
+  "feasibility": null,
+  "median_thumb_share": 0.0
+ },
+ "prox10_T": {
+  "feasibility": null,
+  "within10_registered": null,
+  "median_thumb_share": 0.96,
+  "contacts_per_frame_p50": null
+ },
+ "prox10_A": {
+  "feasibility": null,
+  "within10_registered": null,
+  "median_thumb_share": 1.0,
+  "contacts_per_frame_p50": null
+ },
+ "gate10_T": {
+  "feasibility": null,
+  "within10_registered": null,
+  "median_thumb_share": 0.92,
+  "contacts_per_frame_p50": null
+ },
+ "gate10_A": {
+  "feasibility": null,
+  "within10_registered": null,
+  "median_thumb_share": 1.0,
+  "contacts_per_frame_p50": null
+ },
+ "grasp_T": {
+  "opposition": null,
+  "penetration": null,
+  "plausible": null,
+  "frames": 0
+ },
+ "image_px_T_median_over_holds": 34.23,
+ "grasp_A": {
+  "opposition": null,
+  "penetration": null,
+  "plausible": null,
+  "frames": 0
+ },
+ "image_px_A_median_over_holds": 13.08
+}
+{
+ "H-fit": "INVALID: fewer than 100 lifted frames or 3 registered holds",
+ "H-prox": "INVALID"
+}

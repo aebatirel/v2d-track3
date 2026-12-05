@@ -1,0 +1,18 @@
+{
+ "episode": 23,
+ "mesh_dir": "/content/v2d-track3/meshes/library_v2",
+ "objects": {
+  "wooden_piece_1": {
+   "score": 0.9513402559768172,
+   "p10": 0.7062358060065796,
+   "frames": 109,
+   "step": 3
+  },
+  "wooden_piece_2": {
+   "score": 0.5979628520071899,
+   "p10": 0.48028623193227465,
+   "frames": 109,
+   "step": 3
+  }
+ }
+}

@@ -5389,3 +5389,1333 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+### 2026-12-03 ~20:30 UTC — new direction (owner): a pretrained vision model of grasp type + contact + pressure
+Session `claude/great-faraday-xvbdpm`. Owner: "create a pretrained model of grasp types and the potential contact and
+pressure points of that grasp from the camera info … look at GRASP taxonomy, some stuff must be in the data, and the
+literature on detecting the grasp or pressure strength from visual". CPU only so far, $0, nothing rented.
+- Folder: `docs/research/grasp-vision-2026-12-03/`. Three literature reviews running in background agents
+  (grasp-type recognition, hand–object contact, pressure/force from vision).
+- **What the challenge data holds [M]:**
+  - Track 3 public: ego video + object mocap + scans only. No hand mocap, no contact, no pressure, no grasp labels.
+  - Track 1: video and frame indexes only.
+  - Track 2 tier 1 (30 episodes, 22,990 frames, 30 fps, exo RGB, no camera calibration): full SOMA-X body with 25
+    finger joints per hand + one tracked object with a textured scan per episode (29 objects: mug by the handle,
+    spray bottle, iron, cane, bat, squeegee, bottle hand-overs …). SOMA-X is Apache-2.0 on HF (`nvidia/SOMA-X`,
+    includes a MANO wrap), so hand meshes and finger–object contact can be computed from it.
+- **Track 2 finger check** (`scripts/t2_finger_activity.py`, data-only, results `results/t2_finger_activity.json`)
+  [M]:
+  - fingers are articulated: per-finger flexion spread (5–95 %) median 0.29 / 0.42 / 0.52 / 0.56 rad (index, middle,
+    ring, pinky), up to 1.3;
+  - total flexion correlates with object speed in most grasp episodes (median r 0.43; > 0.4 in 35 of 60 hands); the
+    foot-push control (ep 29) stays at 0.03–0.10;
+  - **the thumb barely moves**: median spread 0.07 rad, max 0.21 [M]. Reading [I]: the capture resolves finger
+    closure (power / hook / wrap) but probably not thumb opposition, so Track 2 is weak for pad/side grasp types.
+- **Blocked:** running SOMA-X itself (third-party model code + TorchScript) in this container was denied by the
+  sandbox, as earlier third-party model code was. Hand meshes and contacts from Track 2 need a rented box (or an
+  explicit permission here) — goes into the plan for the owner's go-ahead.
+- ~21:30 UTC: the three reviews returned (lit-grasp-type.md, lit-contact.md, lit-pressure.md; feix_taxonomy.csv from
+  Feix 2016 Figs. 4–5, the 17 prototypes reproduce Feix's 75.8 % / 83.4 % coverage; #18 VF conflict and #23 VF1
+  flagged). Plan written in README.md:
+  - Stage A, contact: Hands23 / WiLoR + stereo wrist fix → HACO → ContactOpt-style fit to our tracked mesh.
+  - Stage B, grasp: factorised heads (contact state, power class, opposition, thumb, Feix-17, hook).
+  - Stage C, force: friction LP bound + margin k fitted on ManipulationKinodynamics + EgoTac prior via Pham
+    projection.
+  - Hypotheses C1–C3, T1, G1–G3, P1–P3 pre-registered in README §6.
+  - Costs [E]: P1 pilot $6–9, P2 training $20–40, P3 integration $10–20.
+  Nothing rented; waiting for the owner's decisions (README §8).
+- ~21:45 UTC: owner: "look at the public data sets we can use possibly". Two background agents verify the practical
+  facts per dataset (host / id, access route, exact licence, download size and smallest subset, egocentric or not,
+  labels, object overlap with our kitchen objects): `datasets-hoi.md` (hand–object pose / contact) and
+  `datasets-grasp-tactile.md` (grasp type, pressure / force). Merged catalogue and shortlist to follow in
+  `datasets.md`. CPU / web only, $0.
+- ~22:15 UTC: dataset catalogue done. Both agents' tables merged into `datasets.md`; full tables in `datasets-hoi.md`
+  and `datasets-grasp-tactile.md`. HF API spot-checks [M]:
+  - EPIC-Contact, HRDexDB, TACO and HOT3D clips are ungated.
+  - HRDexDB `human/` lists 94 objects, including grey_pot, brass_pot, saucepan, 2 frying pans, wood_dish_rack, brushes
+    and watering cans.
+  - The HACO checkpoints are an HF dataset repo tagged CC BY-NC-SA 4.0. `lit-contact.md` said CC BY-NC.
+  Shortlist:
+  - contact: EPIC-Contact > HOT3D Aria clips > TACO ego > HRDexDB;
+  - grasp: Hands23 > HOGraspNet (form) > OpenTouch (no licence yet) > Yale (form) / MeganePro;
+  - force: EgoTac weights > EgoTactile > TouchScale (gate); ManipulationKinodynamics has a dead link (ask the authors).
+  Sizes [E]:
+  - pilot downloads ≈ 8–12 GB, mostly weights;
+  - training wave 1 ≈ 150–170 GB plus the unknown sizes.
+  Almost everything is non-commercial and needs MANO. The owner actions are listed in `datasets.md` §7. $0, nothing
+  rented.
+- ~21:50 UTC (estimated; corrected from the box clock below): owner: "go ahead". Read as the go-ahead for the P1 zero-shot pilot (README §7, about $6–9), including
+  permission to run the third-party models (WiLoR, HACO, Hands23, EgoTac, SOMA-X) **on the rented box**. Not in this
+  container.
+  - MANO is still missing: the HF store `weights/` holds only FoundationPose and FoundationStereo [M].
+  - So the box runs the MANO-free stages first: SOMA-X contacts on Track 2 (T1), hand detection, and EgoTac if it
+    runs without MANO.
+  - WiLoR mesh and HACO contact (C1–C3) wait for the owner's MANO files in `weights/mano/`.
+  - Risk: the box GitHub PAT was set to expire around 2026-11-30, so a box may fail to clone. Check before the real
+    box.
+- 22:07 UTC (instance start time from the Vast API): **P1 pilot box (MANO-free part) launched.**
+  - Instance 63960821, offer 62371032: RTX 4090, the Netherlands, $0.464/h all-in, $4/TB download. Run
+    `20261203-gcpP1-7819f8a`, commit 7819f8a, `SETUP=none DISK=80 ops/vast.sh create … 'bash ops/jobs/gcp_p1.sh'`.
+  - Vast credit before the launch: $10.59.
+  - Stages: data → env_soma (py-soma-x 0.3.6, py3.11) → env_egotac (EgoTac 87ba705, torch 2.7.1 cu128, py3.10, h4
+    weights sha256-checked) → soma (Track 2 hand–object distances, T1) → egotac (Track 3 public colour + Track 2 exo)
+    → env_hands23 (detectron2 247691a built on the image's torch 2.11) → hands23 (Track 3 every 6th frame, Track 2
+    every 3rd).
+  - Outputs: HF store `runs/20261203-gcpP1-7819f8a/results/gcp_p1/`.
+  - Why a 4090 rather than the planned PRO 6000: none of these models needs 96 GB. Expected about 2–3 h, about
+    $1–1.5 [E].
+  - New: `ops/code_to_store.sh` puts `code/<sha>.tar.gz` in the store, and `onstart.sh` falls back to it if the
+    GitHub clone fails. The box PAT was set to expire around 2026-11-30, and whether it has been renewed is not
+    known.
+  - Local test of the distance code, on the mug scan, synthetic offsets along the normals: median error 0.03 mm,
+    p95 3 mm, sign correct for 97 % of points beyond 2 mm. The mesh is not watertight, so "inside" is approximate.
+- ~22:09 UTC: **T1 scoring fixed before any SOMA-X result** (`scripts/score_t1.py`, docstring = definitions).
+  - Regions:
+    - thumb = Thumb2/3/End;
+    - fingers = Index–Pinky 2/3/4/End;
+    - palm = Hand + Thumb1 + the four finger metacarpals.
+  - Contact: ≤ 10 mm.
+  - Carry frame: object speed > 5 cm/s (5-frame median).
+  - Hold: ≥ 15 carry frames, with gaps ≤ 5 frames bridged.
+  - Lifted hold: object ≥ 5 cm above its first-frame height (relative to the ground plane) in ≥ 50 % of the hold.
+  - Foot-push episodes 13 and 29 are excluded from the primary numbers.
+  - INVALID if the median closest-hand distance during carry exceeds 30 mm (frame misalignment).
+  - Tested on synthetic distances over real episodes 3 and 13.
+  - Also fixed now, descriptive with no threshold: EgoTac and Hands23 frame-level hand–object contact on the Track 2
+    exo video, scored against the SOMA-X 10 mm contact per hand.
+  - Caveat on the earlier `t2_finger_activity` check: for index–pinky its "joints 1–3" were the metacarpal, proximal
+    and middle phalanges. Joint 4 (distal) was not included. The thumb's 1–3 are the full chain.
+- 22:14 UTC: the box cloned from GitHub (`.git` present, no fallback message), so the box PAT still works. The
+  job started at 22:14; the data stage started at 22:14.
+- ~22:25 UTC: **Track 3 EgoTac scorer fixed before results** (`scripts/score_t3_egotac.py`; descriptive, no
+  threshold).
+  - Scored: AUROC of EgoTac total force and of max contact probability for moving frames (any object > 5 cm/s) vs
+    rest frames (all < 1 cm/s), and the per-episode Spearman ρ of force vs object speed while moving.
+  - Uses mocap positions after inference, as diagnostics only. Parquet frame k pairs with colour frame k + 1.
+  - The pre-registered P3 needs the LP minimum on predicted contacts, so it waits for the MANO stage.
+  - Tested on random predictions: AUROC 0.45 / 0.56.
+- 22:44 UTC: stage `soma` (v1, commit 7819f8a) **ran but is invalid**: in every episode both hands are ≥ 0.5 m from
+  the object (the clip value).
+  - Diagnosis on the box (episodes 3, 16, 25; joints of the v1 output, plus Track 2 object poses and ground planes):
+    SOMA-X outputs a Y-up body, while the objects and ground planes are in the OpenCV world frame (Y down).
+  - The fix is a 180° rotation about X (diag(1, −1, −1)):
+    - feet sit +0.044 to +0.050 m above the ground plane (the dataset's own foot statistic: median 0.03 m);
+    - wrist–object distance p10 0.14–0.15 m.
+  - Without the fix, feet are +2.7 m off and hands 5.2–6.4 m away. Other axis swaps tried: feet 0.4–4.7 m off.
+  - Fix in commit da8425b (`--body-to-world flipyz`, default). It was fetched onto the running box and started as
+    **v2** → `results/gcp_p1/soma_t2_v2/`. v1 is kept in `soma_t2/`.
+  - The first v2 launch died when the exec call timed out (the exec server waits on its pipe). It was relaunched
+    detached (subshell + setsid).
+  - SOMA-X mid LOD: 2,847 hand vertices per hand out of 18,056. Identity and scale are constant within every episode
+    (spread 0).
+  - The EgoTac stage started at 22:44.
+- 23:47 UTC: box status.
+  - EgoTac has done all 20 Track 3 public videos and 28 of 30 Track 2 videos, at about 5 frames/s (batch 1, the
+    checkpoint is reloaded per video).
+  - SOMA v2: 22 of 30 episodes, 2 min each (CPU contention with EgoTac).
+  - HOLD extended to 01:17 UTC. It only keeps the box once the job ends; it cannot cut a running job.
+  - Scorers fetched onto the box (from commit da8425b) and run there: downloads through this session's proxy run at
+    about 100 kB/s.
+- **Track 3 EgoTac, descriptive** (`results/gcp_p1/scores/t3_egotac.json`; mocap read only after inference):
+  - 4,236 scored frames (2,312 moving, 1,924 rest), pooled.
+  - Contact signal: **AUROC 0.833** for moving vs rest. Per episode 0.50 (ep44 pot) to 0.99.
+  - Total force: **AUROC 0.771**.
+  - Force vs object speed while moving: median per-episode Spearman **ρ 0.05** (range −0.61 to 0.60).
+  - Reading [I]: zero-shot EgoTac tells "holding something" from "hands off" fairly well, but its force level
+    does not follow the motion. This is consistent with the literature, where temporal force tracking is weak.
+
+### 2026-12-04 ~00:00 UTC: P1 pilot (MANO-free part) results — run `20261203-gcpP1-7819f8a`, RTX 4090, $0.46/h
+Job stages: data, env_soma, env_egotac, soma (v1, invalid; see above) and egotac all OK. env_hands23 FAILED.
+Outputs: HF store `runs/20261203-gcpP1-7819f8a/results/gcp_p1/` (soma_t2 v1 20 MB, soma_t2_v2 172 MB, egotac 381 MB,
+scores/, logs/). The scorers ran on the box at commit da8425b.
+
+**T1 (pre-registered; `scores/t1.json`) — finger use confirmed; thumb doubt FALSIFIED.**
+- Alignment check passes: the median closest-hand distance during carry is 0.2 mm (limit 30 mm). Hands sit almost
+  exactly on the scan surface, i.e. the Track 2 reconstruction itself keeps hands in contact.
+- Episodes 0–28, without the foot tasks 13 and 29:
+  - 10,687 carry frames; finger or palm within 10 mm in **99.3 %**;
+  - 66 holds, 26 lifted, all 26 with a holding hand;
+  - **thumb within 10 mm in 22 / 26 = 84.6 %** of lifted holds, at or above the 80 % threshold → the thumb doubt is
+    falsified.
+- The four lifted holds without the thumb:
+  - mug handle, 2 of 5 (ep3);
+  - watering can, 1 of 3 (ep24);
+  - woven basket (ep27), fingers under the rim.
+
+  These are hook-type grasps [I], which fits the taxonomy.
+- Foot-task episodes: 478 carry frames, 58 % hand contact (snack box partly by hand). Luggage (ep29): 0 %, correct.
+- Rice cooker (ep20): 0 carry frames. The object never exceeds 5 cm/s, a tracking or data quirk to check.
+- Penetration is not usable: the scans are not watertight, so the normal-based sign reaches the −0.5 m clip on large
+  objects. Contact uses |distance|.
+- Reading [I]: Track 2 gives dense, consistent contact labels for fingers, palm and thumb at 10 mm. My earlier
+  "thumb barely moves" (a joint-angle spread) means the thumb's posture varies little, not that it misses contact.
+  Track 2 is therefore a usable source of contact labels, thumb included, with the caveat that the contact is
+  partly imposed by the reconstruction.
+
+**EgoTac zero-shot (descriptive; `scores/t3_egotac.json`, `scores/t2_vision.json`).**
+- Track 3 public (egocentric, its domain), moving vs rest frames (mocap read after inference):
+  - contact AUROC 0.833;
+  - force AUROC 0.771;
+  - force vs object speed ρ 0.05.
+- Track 2 exo video, per-hand frame contact vs SOMA-X at 10 mm (45,978 hand-frames, 50 % positive):
+  - AUROC 0.48 as saved (first 778 = left), F1 0.42;
+  - AUROC 0.569 with the hands swapped, F1 0.485.
+
+  That is near chance. The input is out of domain: third-person view, small hands, the frame squashed to 224 px. The
+  swap helping a little fits a person facing the camera (anatomical left on the image right) [I].
+
+**Hands23: blocked, not run.**
+- detectron2 0.6 built on the image (torch 2.11, py3.13).
+- The weights host `fouheylab.eecs.umich.edu` serves a certificate that expired on 2025-05-08, with a stale
+  intermediate. Adding the correct InCommon RSA Server CA 2 does not help.
+- No mirror and no published checksum exist. TLS verification was not disabled, so the stage failed.
+- The "hands23 OK" line in job.log is false: the demo's failure was masked by `| tail`. Fixed in `gcp_p1.sh` (pipefail
+  and explicit guards).
+- Frames extracted on the box were lost with it.
+- Owner decision: accept an unverified download (we would pin its sha256; torch 2.6+ loads it with
+  weights_only=True), or ask the authors for a mirror.
+
+**Cost:** box from 22:07 to about 00:02 UTC, about 2 h × $0.462 ≈ **$0.9** [E; the Vast invoice is final].
+- 00:00 UTC 2026-12-04: box 63960821 **destroyed by its watchdog** after the final push (verified: 0 instances).
+  - Store holds `egotac/`, `logs/`, `scores/`, `soma_t2/` (v1, invalid), `soma_t2_v2/`.
+  - The `.done_hands23` marker there is false (stage bug, see above).
+  - **Measured cost: Vast credit $10.593 → $9.710 = $0.88.**
+  - Score JSONs and the v2 SOMA summary copied into git: `results/p1-20261203-gcpP1-7819f8a/`.
+- 2026-12-04 15:06 UTC: **owner uploaded MANO** to the HF store as `weights/MANO_LEFT.pkl` and
+  `weights/MANO_RIGHT.pkl` (3.82 MB each; LFS oids begin c4022f70… and 45d60aa3…). Verified via the HF API.
+  Next: the MANO stage of P1 (WiLoR + HACO on the Track 3 public episodes, C1–C3), under the existing P1 go-ahead
+  (about $1–2).
+  - Hands23: owner asked how to proceed. Offered: (1) the owner says "accept" and the box downloads once without
+    certificate verification, pinning the sha256 and loading with weights_only; or (2) the owner downloads it in a
+    browser and uploads it to `weights/`. Waiting.
+- 15:27 UTC: **P1 MANO stage prepared** (code test only so far; nothing rented yet).
+  - Box job `ops/jobs/gcp_p1_mano.sh`, script `scripts/box/wilor_haco_t3.py`:
+    - WiLoR fcb9113 and HACO c774211 run in one py3.10 venv (torch 2.7.1 cu128; pins in
+      `scripts/box/wilor_haco_requirements.txt`; chumpy 580566e built without build isolation);
+    - processes every frame of the 20 public cam_a videos and keeps every detection;
+    - weights pinned to HF revisions and sha256-checked: WiLoR space 99fe3d7, HACO checkpoints 2e7e4fd (ViT-H
+      `haco_neurips_hamer_checkpoint.ckpt`), HACO demo data fa24245;
+    - MANO pkl files come from the store;
+    - `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` is set only for this process, for the pinned Lightning and ultralytics
+      checkpoints;
+    - left hands are mirrored for HACO (HACO is a right-hand model) [I];
+    - outputs go to the store only (`results/gcp_p1_mano/`), including `mano_aux.npz` (MANO-derived, never in git).
+  - **C1 / C3 scoring pre-registered** in `scripts/score_c1_mano.py` (docstring) and README §6:
+    - 8 public thin-object holds (episodes 18, 24, 39), not 14: the other 6 are eval holds;
+    - MediaPipe baseline reproduced exactly with `digit_shares.py` (median 0.30);
+    - holds with a registration residual over 20 mm are excluded from (ii).
+  - Inputs for scoring:
+    - our references, `hands.npz` and `poses.npz` from runs e1 (ep18), w1 (ep24) and e3 (ep39);
+    - perception quality on those inputs (`result.json` 'vo'): ep18 0.3–1.3 cm, ep39 0.8 cm, ep24 19–20 cm (its tracking
+      failed).
+  - Code test on fake detections built from our own stereo hands, with contact vertices put on the perceived object
+    surface:
+    - baseline 0.19 / 0.15 / 0.03 / 0.32 / 0.63 / 0.36 / 0.59 / 0.27, as digit_shares.py;
+    - registration residual 3–7 mm (ep18, ep39) and 155–183 mm (ep24, so excluded);
+    - (ii) B = 0.98–1.0 on the holds whose object received the fake contacts.
+  - Placement A unit test through the real rational distortion: exact.
+  - Plan: one RTX 4090-class box, `SETUP=none DISK=80`, stages data → env → weights (about 9 GB) → smoke (40 frames)
+    → all 20 videos. Expected about 1–1.5 h, about $0.5–1 [E], within the P1 go-ahead. Vast credit $9.71.
+  - Hands23 not included: no owner decision yet, and no weights in the store.
+- 15:28 UTC: **P1 MANO-stage box launched.**
+  - Instance 64093373, offer 62318004: RTX 3090, California, $0.222/h; 20 cores, 63 GB RAM.
+  - Run `20261204-gcpP1mano-717e879`, commit 717e879:
+    `SETUP=none DISK=80 ops/vast.sh create 62318004 20261204-gcpP1mano-717e879 'bash ops/jobs/gcp_p1_mano.sh'`.
+  - The code tarball `code/717e879….tar.gz` is in the store, as the clone fallback.
+  - Vast credit before: $9.71.
+- 15:31 UTC: **C2 scoring pre-registered** (`scripts/score_c2_lp.py`, README §6 note); no WiLoR or HACO output exists
+  yet.
+  - Mocap z is up in Track 3: objects start at table height, about 0.60–0.62 m, and rise when lifted.
+  - Scans: winding is consistent; centroids are at the scan origin; library_v3 centroids are within 5 mm.
+  - `score_c1_mano.py --dump` now writes the fitted placement-B contacts for C2.
+  - Code test on the fake box output passed; it says nothing about HACO. MediaPipe slots are already LP-feasible in
+    most lifted frames: ep18 pan 65/74, sweeper 78/90; ep39 pan 153/193; ep24 boards 93/139, 75/75. So C2 is a high
+    bar.
+- 15:33 UTC: **P3 scoring pre-registered** in `score_c2_lp.py` (`--egotac`).
+  - Per hold: Spearman ρ between the LP minimum total normal force on HACO contacts and EgoTac's total force (run
+    20261203-gcpP1-7819f8a outputs).
+  - Uses lifted frames where the LP is feasible, ≥ 10 per hold.
+  - Falsified if the median ρ ≤ 0.3.
+  - Code test on the fake data passed.
+- 15:58 UTC: instance 64093373 (RTX 3090, California) **stuck pulling the Docker image for 30 min**
+  ("Pulling from vastai/pytorch"); nothing ran.
+  - Destroyed (verified: 0 instances).
+  - Cost: credit $9.710 → $9.667 = **$0.04**.
+- 16:00 UTC: **relaunched** on instance 64097161 (offer 38381388): RTX 4090, the Netherlands, $0.456/h.
+  - Run `20261204-gcpP1mano2-717e879`, same commit 717e879 (`V2D_COMMIT` pinned; the code tarball is in the store).
+- 16:33 UTC: box 64097161 **downloads from Hugging Face at about 0.8–2.5 MB/s per connection.**
+  - The data stage was at 1.3 of 1.47 GB after 31 min. pytorch.org gave 16.6 MB/s on one connection.
+  - 8 parallel range requests on the HACO checkpoint gave 52.7 MB/s in total (measured).
+  - At that rate the weights stage (about 9 GB, one connection per file, 60 min timeout) would have timed out. The
+    watchdog would also have destroyed the box after 30 min: it does not watch `/content/wilor_w` or
+    `/content/haco_w`, and the GPU is idle during downloads.
+- 16:34 UTC: **set a hold** (`/content/HOLD`, +2 h) and **started a parallel prefetch** of the 4 pinned weight files.
+  - Script: `scripts/box/prefetch_weights.sh`, 16 range requests per file into `/content/cache/pf` (a watched path).
+  - Each file is checked against its pinned sha256. The script then writes huggingface_hub's local-dir metadata
+    (commit and time), so the job's own `hf download --revision <commit>` finds the file and skips it.
+  - detector.pt was verified within 15 s; about 1 GB of wilor_final.ckpt arrived in the same 15 s.
+  - The job itself is unchanged. The hold will be removed once the run is under way.
+- 16:35 UTC: **ended the data stage early** on box 64097161.
+  - The job reads only the 20 public cam_a videos. 19 of them were already down; the slow remainder was eval and
+    cam_b/c videos.
+  - Killed its `hf download` at 16:35:43 (the data stage logs a FAIL; `.done_data` is absent, and no later stage
+    checks it).
+  - Fetched public episode 23 cam_a with `HF_HUB_DISABLE_XET=1` (35 MB in a few seconds over plain HTTP; Xet was
+    the slow path).
+  - Linked the 20 public cam_a videos to `/content/t3/v/ep{N}_a.mp4` the way `fetch_data.sh` does. No parquet or eval
+    file is read by this job.
+  - The env stage started at 16:35:44.
+  - Mistake, no effect: my first `pkill -f` pattern also matched the exec shell's own command line, so that exec ended
+    early. Its first command had already stopped the download.
+- 16:36 UTC: **prefetch v1 too slow at the tail.**
+  - On this host one HF/CDN connection runs anywhere from about 0.1 to 8 MB/s. Some of the 16 fixed parts had
+    finished (160 MB each) while others were at 9 MB, so the slowest part set the pace.
+- 16:37 UTC: **replaced it with v2** (same file, `scripts/box/prefetch_weights.sh`).
+  - A work queue of 32 MB chunks, 16 at a time, from the resolved CDN location.
+  - A connection under 2 MB/s for 10 s is dropped and the chunk retried; sha256 and local-dir metadata as before.
+  - Tested here on detector.pt: 2 s, sha256 OK.
+  - Tested on the box: `hf_hub_download(..., revision=<commit>, local_dir=...)` returned the prefetched file in
+    0.14 s without touching it.
+- 16:37:41 UTC: the env stage finished (2 min), so the job's weights stage started at once. It was on the 2 small
+  MANO files from the store while v2 was still fetching wilor_final.ckpt.
+- 16:38 UTC: **paused the weights-stage shell** (pid 5871, SIGSTOP; its running MANO download continues).
+  - This stops it starting the slow Xet download of wilor_final.ckpt in parallel with the prefetch.
+  - A watcher on the box resumes it (SIGCONT) when the prefetch prints PREFETCH-DONE.
+  - The stage's 60 min timeout keeps counting; the prefetch needs a few minutes.
+- 16:39–16:41 UTC: **the job's own MANO download from the store stalled.**
+  - `hf download $HF_STORE weights/MANO_RIGHT.pkl weights/MANO_LEFT.pkl` names two files, so the CLI runs
+    `snapshot_download`, which first lists the whole store repo. That listing already timed out for me at 300 s
+    (earlier today). After 3 min it had written nothing.
+  - The same files fetched one per call (`hf_hub_download`, no listing) came down in seconds into
+    `/content/mano_single`.
+  - Fix for future jobs: download store files one per call. Not changed in the job file here, because this run uses
+    commit 717e879.
+- 16:40 UTC: prefetch v2: wilor_final.ckpt in 98 s and the HACO checkpoint in 100 s, both sha256 OK; base_data
+  (3.66 GB) next.
+- 16:41 UTC: **chained the rest on the box** (`/content/cache/chain.sh`).
+  - Waits for PREFETCH-DONE, then runs the weights stage by hand:
+    `scripts/box/weights_manual_64097161.sh`, the same commands and sha256 checks except the per-file MANO download.
+    Log: `logs/weights_manual.log`.
+  - Only on WEIGHTS-MANUAL-OK: kills the stalled listing (pid 5872) and resumes the paused stage (pid 5871).
+  - The stage then logs STAGE-weights-FAIL (its `hf download` was killed), and the job goes on to smoke. Smoke checks
+    only that `wilor_final.ckpt` is in place, which the manual step has done.
+- 16:43 UTC: weights in place (manual stage: WEIGHTS-MANUAL-OK, all four sha256 OK; HACO's base_data already carries
+  both MANO files and `V_regressor_{84,336}.npy`). The stage logged FAIL (rc 143, killed listing), as planned.
+- 16:43:37 UTC: **smoke FAILED**: `ModuleNotFoundError: No module named 'dill'` loading WiLoR's `detector.pt`.
+  - The YOLO checkpoint is dill-pickled, and WiLoR's requirements do not list dill.
+  - Ultralytics auto-installed dill 0.4.1, but with the first `pip` on PATH: the base image's `/venv/main`, not our
+    venv. The running process could not use it in any case.
+  - The wilor_haco stage then exited 3 (no smoke marker). The job ended rc 0 at 16:43:38 and went on hold.
+- 16:44 UTC: **fix**: `pip install dill==0.4.1` into `/content/hmvenv`.
+  - `YOLO('pretrained_models/detector.pt')` now loads (classes {0: left, 1: right}).
+  - Added `dill==0.4.1` to `scripts/box/wilor_haco_requirements.txt` for future runs.
+- 16:45 UTC: **job restarted in place**, same commit 717e879:
+  `bash ops/box/restart_job.sh 717e879… "bash ops/jobs/gcp_p1_mano.sh"`.
+  - Before that: touched `.done_data` and `.done_weights`, with a note in `logs/manual_steps.txt`.
+  - restart_job's hold refresher keeps the box only while logs change, then releases it. The watchdog then pushes
+    and destroys.
+  - Smoke started at 16:45:01.
+- 16:45:46 UTC: **smoke OK** (ep12, first 40 frames, 21 s including warm-up; measured).
+  - Both models load; HACO `load_state_dict`: all keys matched; threshold 0.52; box expand 2.0.
+  - 80 detections (41 left), a hand in all 40 frames.
+  - HACO contact on 49% of the detected hands; median contact vertices per hand 0.
+- 16:45:47 UTC: **wilor_haco started** on all 20 public cam_a videos (5246 frames).
+  - Expected about 45 min at about 0.5 s per frame [E].
+- 16:57 UTC: episodes 0, 2, 11, 12, 13, 18 done (0.44 s per frame; GPU about 13% busy, so the run is limited by
+  decode and cropping on the CPU). Pushed the partial outputs to the store by hand (`store.sh push-run`, 35 MB).
+- 17:00 UTC: **code check of the pre-registered C1 scorer on the real ep18 output** (scratchpad only). No definition
+  or threshold was changed; this is not the result. ep18 (3 of the 8 holds):
+  - HACO thumb share 0.99–1.0, against MediaPipe 0.03–0.19.
+  - Placement-B fit within 10 mm of the mocap-posed scan: 0.42–0.58 (pooled 0.505); A_fit 0.15. Registration
+    residuals 3–6 mm.
+  - **Red flag (far-hands diagnostic):** HACO marks contact on 146 of 167 hands far from every object (0.87), and the
+    thumb on 145 of them (0.87).
+  - So HACO's "thumb in contact" barely tells contact from no contact on this footage, and C1(i) may pass for the
+    wrong reason. This will be reported next to the C1 verdict, as the pre-registration intended.
+- 17:27 UTC (about): **wilor_haco finished**: 20 public videos, 5246 frames, 11,161 detections, 2376 s of inference
+  (0.45 s per frame). The watchdog saved the outputs and destroyed the box.
+  - 17:30 UTC: verified 0 instances. Credit $9.667 → $8.912: **this box $0.76**; MANO stage total with the stuck
+    first box **$0.80** (measured).
+  - Store outputs: `runs/20261204-gcpP1mano2-717e879/results/gcp_p1_mano/wilor_haco/`, 20 episodes + mano_aux +
+    smoke, 121 MB.
+- 17:31–17:35 UTC: **scored C1–C3, C2 and P3** with the pre-registered scorers, unchanged since the
+  pre-registration (`fetch_score.sh`, scratchpad).
+  - Scores and logs: `docs/research/grasp-vision-2026-12-03/results/p1mano-20261204-gcpP1mano2-717e879/`.
+  - The fitted contact dumps are MANO-derived and stay in the scratchpad.
+  - **C1 falsified (ii), narrowly:** B fit within 10 mm, pooled 0.492 (threshold 0.50). Part (i) +0.69.
+    - Far-hand false contact 0.74 (thumb 0.42) over 548 hands.
+  - **C2 falsified:** 0.772 vs 0.813 (571 lifted frames); without episode 24, 0.664 vs 0.829.
+  - **C3 not falsified:** B_fit 0.492 vs A_fit 0.094; geo thumb share median 0.661 vs 0.483.
+  - **P3 falsified:** median ρ −0.248 (HACO), −0.107 (MediaPipe), 6 holds.
+  - Per README §7, C1 and C2 failing means P2 as designed does not go ahead. Redesign hypotheses (H-gate,
+    H-domain) are written down, not run. This needs the owner's decision.
+- 17:47 UTC: **owner accepted the unverified Hands23 download** ("I accept"). Prepared the Hands23 stage of P1 under
+  the existing P1 go-ahead (spent so far $0.88 + $0.80 of about $6–9).
+  - Job `ops/jobs/gcp_p1_hands23.sh`.
+    - data: public cam_a and Track 2 exo videos only, 1.25 GB, plain HTTP;
+    - env: detectron2 247691a on the image's torch, as in `gcp_p1.sh`;
+    - weights, then Hands23 on every 6th Track 3 frame and every 3rd Track 2 frame.
+  - Weights handling (`scripts/box/h23_weights.py`):
+    - a verified download is tried first;
+    - certificate checking is off only on a certificate error (curl exit 60), for that one URL;
+    - sha256, headers and the server certificate are recorded;
+    - the file is opened only with `torch.load(weights_only=True)`. The single fallback allows numpy's array
+      reconstructors, still weights-only;
+    - every parameter name and shape must match the Hands23 model built from the repo config;
+    - demo.py loads a tensors-only copy;
+    - if the check passes, the file and a provenance note go to the store's `weights/`.
+    - Tested here (torch 2.15 CPU, stand-in demo / detectron2): a matching file passes, a numpy-array file passes via
+      the fallback, a wrong-shape file is refused (exit 1).
+  - Scoring fixed before results: `scripts/score_t3_hands23.py` (README §6 note).
+    - Tested on fake output. Fixed a bug the test found: references name the hand 'left' / 'right', not 'l' / 'r'.
+  - Expected 1–1.5 h on one 4090-class box, about $0.5–0.8 [E].
+- 17:47 UTC: **Hands23 box launched.**
+  - Instance 64111977, offer 58067853: RTX 4090, the Netherlands, $0.470/h; 32 cores, 126 GB RAM, CUDA 13.2.
+  - Run `20261204-gcpP1h23-24ffba0`, commit 24ffba0:
+    `SETUP=none DISK=80 ops/vast.sh create 58067853 20261204-gcpP1h23-24ffba0 'bash ops/jobs/gcp_p1_hands23.sh'`.
+  - Code tarball `code/24ffba0….tar.gz` is in the store. Vast credit before: $8.912.
+- 17:52–18:06 UTC: Hands23 box stages:
+  - data OK in 10 min: 20 Track 3 cam_a + 30 Track 2 exo videos. Plain HTTP, one read timeout resumed.
+  - env OK in 2.7 min: detectron2 0.6 on torch 2.11.0+cu130, 32 cores.
+  - **weights OK:**
+    - **Verified download first:** refused, curl exit 60 ("unable to get local issuer certificate").
+    - **Server certificate:** `CN=all.eecs.umich.edu`, issuer InCommon RSA Server CA 2, valid 2024-05-08 to
+      2025-05-08, SHA-256 fingerprint 16:A4:76:B7:…:2C:AF. It is expired, as found on 2026-12-03.
+    - **Unverified download** (owner-accepted, this URL only): 467,798,701 bytes, sha256
+      `b3d2ff966d8a19b991a3ce170e2d8f86040f614ef2edf4a55423288b278f723c`.
+    - **Weights-only load** worked on the first try (no numpy fallback). Top-level keys: model, iteration, trainer.
+    - **Architecture check:** 586 / 586 tensors match the model built from the repo config; none missing, none
+      unexpected, no shape mismatch; 116.9 M parameters.
+    - The tensors-only copy was written for demo.py.
+    - The downloaded file and its provenance went to the store: `weights/model_hands23.pth`,
+      `weights/model_hands23.provenance.txt`.
+  - The hash is now pinned in `ops/jobs/gcp_p1_hands23.sh` for later runs, which load from the store.
+  - The Hands23 stage started at 18:06:07.
+- 18:10 UTC: Hands23 on Track 3 done: 884 frames, 1893 hands, 6.8 frames/s. Pushed early; scored with the
+  pre-registered `score_t3_hands23.py`.
+  - Motion proxy: recall 0.963, precision 0.626 over 693 frames (380 moving).
+  - 8 holds: holding hand in object contact in essentially every sampled frame (median 1.0). Grasp class mostly
+    Pre-Pris; some Pow-Pris on the boards and the ep39 dust pan.
+  - Far hands: 63 / 87 (0.72) in object contact, about HACO's 0.74.
+- 18:12 UTC: **correction to the HACO false-contact reading** (post-hoc; no verdict changes).
+  - Hands23's "object contact" includes furniture, and the table is not tracked. So I split the far hands by height
+    above the table plane (mocap frame, the C1 registration): `scripts/diag_far_hands_table.py`, written after the
+    results.
+  - Episodes 18 and 39: 454 of 474 far hands are within 3 cm of the table. HACO 0.80 in contact, Hands23 0.74.
+  - In the air (≥ 3 cm): HACO 9 of 20, Hands23 0 of 2.
+  - So the 74 % was mostly hands on the table. The claim "HACO over-predicts contact" is withdrawn; the evidence is
+    weak (9 / 20).
+  - Corrected in the MANO results README, README §6.1 and STATUS. C1, C2, C3 and P3 do not depend on this check.
+- 18:26 UTC: **Hands23 box finished and destroyed itself** (`ops/vast.sh show`: 0 instances at 18:26:29).
+  - Track 2: 7,675 frames, 13,306 hands, 15.4 min at about 8 frames/s.
+  - Vast credit $8.912 → $8.609: **$0.30 [M]** for this run (17:47–18:26). P1 total about $1.98 against the $6–9
+    estimate.
+  - Outputs and provenance in the store under `runs/20261204-gcpP1h23-24ffba0/results/gcp_p1_hands23/`.
+- 18:28 UTC: **Hands23 on Track 2 scored** with the pre-registered `score_t2_vision.py` (fixed 2026-12-03).
+  - Reference: SOMA-X hand within 10 mm of the object scan; visible frames, every 3rd frame. 15,348 hand-frames, 50.1 %
+    in contact.
+  - Precision 0.775, recall 0.677, F1 0.723, accuracy 0.740; detection rate 0.754.
+  - Detected hands only: F1 0.829.
+  - EgoTac in the same run of the scorer: AUROC 0.48 (0.57 swapped), unchanged.
+- 18:29 UTC: **post-hoc baseline check**, `scripts/diag_t2_hands23_baselines.py` (written after the result):
+  - "always contact" scores F1 0.668, so F1 flatters. Cohen's κ 0.48; with the sides swapped, κ 0.18 (the side mapping
+    holds up).
+  - Hand-agnostic per frame: F1 0.85 vs 0.79, κ 0.57.
+  - Per-episode κ: median 0.42, range 0.08–0.94 over 29 episodes.
+  - Foot-task episode 29 has no reference hand contact, yet Hands23 says object contact in 37.8 % of its hand-frames.
+    Possibly furniture, which the reference does not count; untested.
+  - Track 3 κ from the pooled counts: 0.28 (precision 0.626 vs base rate 0.548).
+- 18:31 UTC: results folder `docs/research/grasp-vision-2026-12-03/results/p1h23-20261204-gcpP1h23-24ffba0/` written:
+  - scores, logs, weights provenance, README, `fetch_score.sh`;
+  - the `result.json` files (3 MB and 21 MB) stay in the store.
+  - README §6.1 and STATUS updated.
+  - Reading: Hands23 gives the first usable zero-shot contact signal on Track 2's third-person video. It does not
+    address C1's failure (vertex placement), so the P2 redesign remains the owner's decision.
+
+## 2026-12-04 (evening): step 1 of the redesign, H-gate (owner: "go ahead ... step 1"; CPU only, $0)
+- 18:40–19:13 UTC: **pre-registration, before any run**: `docs/research/grasp-vision-2026-12-03/scripts/score_gate.py`
+  (definitions in its docstring; summary in README §6).
+  - Test split: public episodes 2, 12, 21, 27, 31. They are the only public episodes besides 18 / 24 / 39 with our
+    perceived references in the store:
+    - `20261024-e3-e49e83d` perc2mck/ep2 + perc2/ep2;
+    - `20261024-e2-e49e83d` perc2mck/ep21, ep31 + perc2;
+    - `20261024-w2-37cc551` perc2mc/ep12, ep27 + perc2m.
+  - Holds from our references (≥ 15 frames, any object): 10 holds. Pot, lid, cup, pitcher, sweeper; counted from our
+    references only, no ground truth read.
+  - HACO / WiLoR outputs for all 20 public episodes are in the store run `20261204-gcpP1mano2-717e879`.
+  - Public scans of the five extra objects downloaded to the scratchpad (white_pot, white_pot_lid, blue_cup,
+    plastic_dish_rack, water_pitcher).
+  - Primary: gate10. Verdict needs (a) LP feasibility > MediaPipe, (b) ≥ 50 % within 10 mm of mocap, (c) thumb margin
+    ≥ 0.20. Control: prox10. Exploratory variants are labelled.
+- Background: a literature agent is reviewing modification routes per component (object-conditioned contact
+  refinement, HACO fine-tuning, multi-view hand recovery, grasp-type fine-tuning, force from vision + physics). Its
+  output goes to the scratchpad first.
+- 19:14–19:19 UTC: **H-gate scored on the test split** (`score_gate.py` at 8865505, scratchpad venv, CPU):
+  `score_gate.py --box …/wilor_haco --test gate/inputs_test.json --dev mano/inputs.json --gt t3/track_3/public
+  --meshes t3mesh/track_3/public/mesh --out gate_score.json`.
+  - Test: 10 holds, all registered (residual ≤ 20 mm); 608 lifted frames.
+  - **Verdict: falsified on (c).**
+    - (a) passes: LP feasibility gate10 0.862 vs MediaPipe 0.750.
+    - (b) passes: 0.84 within 10 mm of mocap.
+    - (c) fails: median thumb share gate10 0.505 vs MediaPipe 0.833, a margin of −0.33. On these objects (pot, lid,
+      cup, pitcher, sweeper) MediaPipe already finds the thumb; on the thin objects of C1 it found 0.30.
+  - **Control (rule fixed in advance): prox10 is at least as good** (feasibility 0.880, thumb 0.553). So HACO's
+    labels add nothing measurable over the placed hand's geometry here.
+  - Ungated HACO on the test split: feasibility 0.882 > MediaPipe 0.750, unlike C2 on the dev episodes (0.77 vs
+    0.81). Within 10 mm 0.459; thumb 0.964 (margin +0.13).
+  - Exploratory: gate20 thumb 0.827, feasibility 0.868, within 10 mm 0.63; rigid_gate10 0.865 / 0.87 / 0.549.
+  - Dev episodes still running.
+- 19:22 UTC: **H-gate dev episodes done** (18, 24, 39; reported only, no verdict).
+  - Reproduces the earlier pre-registered numbers exactly: HACO within 10 mm 0.492, thumb 0.99, LP feasibility 0.772.
+  - gate10 on dev: feasibility 0.771 vs MediaPipe 0.813 (fails (a)); within 10 mm 0.839; thumb 0.661 vs 0.298.
+  - All hand-mesh variants on dev: 0.77 feasibility, the same as HACO. On test: 0.82–0.88 vs MediaPipe 0.75.
+    The physics comparison depends on the objects.
+  - Placement B fell back to WiLoR's monocular placement on many hold frames where our hand had no depth, e.g. 51 of
+    70 frames of the episode 2 lid hold.
+- 19:20 UTC: the literature sub-agent's review saved as `lit-modify.md`, with a provenance note: written by the
+  sub-agent, sources not re-opened by the main session. Shortlist:
+  - H1 oracle diagnostic;
+  - H2 normal gate;
+  - H3 / H5 articulated stereo-anchored fit to the scan;
+  - FAH zero-shot (GPU, non-commercial weights, SAM licence);
+  - physics force × grip / load ratio;
+  - Hands23 grasp-head refit.
+- 19:21 UTC: post-hoc diagnostic `scripts/diag_gate_posthoc.py` (Q1: pose or vertex choice? Q2: why is the thumb
+  lost?) started on both splits.
+- 19:23 UTC: **H7 pre-registered** in `scripts/score_h7_egotac_load.py`, before running: within each lift run of ≥ 20
+  frames on the 20 public episodes, Spearman ρ of EgoTac total force vs the load |a − g|. Falsified if the median ρ
+  ≤ 0.3.
+- 19:24 UTC: **H7 falsified** (`score_h7_egotac_load.py` at 0b0d0f0).
+  - 28 lift runs on the 20 public episodes: median ρ 0.076 (IQR −0.09 to 0.19); 14 % of runs above 0.3; best lag ±3,
+    exploratory: 0.18.
+  - Caveat: the load varies only about ±15 % around g in these lifts.
+  - EgoTac is not used for force (rule fixed in advance).
+- 19:24 UTC: post-hoc diagnostic done (`diag_gate_posthoc.py`, written after the verdict).
+  - Oracle (HACO's count of vertices nearest the mocap surface on the same hand): 0.665 test / 0.568 dev, against
+    HACO 0.459 / 0.492. So the pose / placement limits, and HACO's choice costs another 0.08–0.21.
+  - The placed hand's thumb is within 10 mm of the true surface in 71 % (test) / 63 % (dev) of hold frames.
+  - Pooled over frames (statistic chosen after the result): gate10 thumb 0.635 vs MediaPipe 0.637 on test.
+  - The three worst holds are those with the most monocular fallback: 51/70, 35/68, 33/52 frames.
+- 19:27 UTC: results written:
+  - `results/gate-20261204-8865505/` (README, summary JSONs, logs);
+  - the full per-frame score in the HF store at `runs/cpu-20261204-gate-8865505/gate_score.json`;
+  - `components.md` §4–§5: step 1 and the ranked modifications with costs;
+  - README §6.1 and STATUS.
+  - Next steps need the owner:
+    - GPU about $1–2 [E] for perception on the 12 public episodes without references (fresh split);
+    - FAH licence;
+    - object masses;
+    - labelled crops.
+  - CPU now: the articulated stereo-anchored hand fit, built on dev episodes only.
+- Between 19:30 and 20:08 UTC: **owner: "go ahead with the $1–2 GPU run and the hand fit".**
+- 20:10 UTC: **fresh-split GPU job written and pushed** (commit 4b37922; code tarball `code/4b37922….tar.gz` in the
+  store).
+  - `ops/jobs/gcp_refs_fresh.sh`: references (variant "mc": perc2m tracks, library_v2 assets, `--wrist_cost 3.0`,
+    as the October perc2mc references of episodes 12 and 27) for public episodes 0 11 13 22 23 26 40–45.
+  - Nothing is perceived again. The object / camera tracks and MediaPipe hands of run `20261025-g1-022fece` (mesh v5
+    G1) are reused, so only mkref runs; it needs the GPU (flash_chord + warp).
+  - `ops/box/fetch_env.sh` (new): the 16.3 GB env snapshot by 16 parallel 32 MB range requests with a speed floor,
+    sha256-checked per part, then extracted. Range requests on the store's CDN URL tested from here (206). Falls
+    back to `store.sh restore-env`.
+  - `ops/box/store.sh push-run` no longer aborts on a box without `.git` (code-tarball fallback).
+  - Plan: one RTX 4090, offer 62371023 (NL, $0.484/h all-in, 32 CPUs, 126 GB). Expected 1–1.5 h ≈ $0.5–0.8 [E].
+    Vast credit before: $8.566.
+- 20:11 UTC: **box 64131240 created** (`20261204-refsfresh-4b37922`, RTX 4090 NL, $0.482/h; host: 255 CPUs,
+  1007 GB RAM). Job started 20:12.
+  - The parallel env fetch took 7.6 min for 16.3 GB (≈ 36 MB/s); both parts sha256 OK. Data stage from 20:21.
+- 20:15–20:21 UTC: **hand fit, development version** (commit 6efb826, dev episodes only).
+  - `scripts/hand_fit.py`: delta skinning of the WiLoR MANO output; no MANO model file needed.
+    - Checks: zero parameters reproduce the WiLoR vertices (< 1e-5 mm); bending Index_2 moves only the index
+      (tip 23.7 mm).
+    - Fingertips = vertices 744 / 320 / 443 / 554 / 671 (distance 0 to WiLoR's tip joints).
+  - `scripts/score_fit.py`: translation-only (T, = step 1) vs articulated (A), with prox10 / gate10 sets.
+  - First run, episode 18, defaults (`DEFAULTS` in hand_fit.py), no tuning:
+    - LP feasibility prox10 T 0.683 → A 1.000 (MediaPipe 0.872);
+    - thumb hold median 0.48 → 1.00;
+    - plausible grasp on the mocap surface (thumb + finger within 10 mm, no penetration > 10 mm) 0.594 → 0.904;
+    - image error to MediaPipe keypoints 30.6 → 21.8 px (median over holds).
+    - About 50 s per 160-frame hold on 4 CPUs.
+  - Even our stereo joints reproject 6–18 px from MediaPipe's keypoints (median per joint; image 2028 × 1520,
+    f 1150 px). So part of the 2-D gap is the joint definition.
+  - Metric note: prox10 placement within 10 mm (the draft rule in components.md) is mostly set by object tracking,
+    because prox10 vertices are within 10 mm of our surface by construction (ep18: T 0.848, A 0.878). The
+    pre-registration will use physics, grasp plausibility on the true surface and an image guard instead, fixed
+    before any fresh-split scoring.
+- 20:22 UTC: dev runs on 18 / 24 / 39 started: v0 defaults and v1 (`w2d` 4).
+- 20:32 UTC: **dev results, hand fit** (episodes 18 / 24 / 39; 8 holds, 5 registered, 571 lifted frames):
+  - v0 defaults: LP feasibility prox10 T 0.774 → A 0.926 (MediaPipe 0.813); thumb hold median 0.67 → 0.89;
+    plausible grasp 0.628 → 0.890; image error 38.2 → 24.1 px.
+  - v1 (`w2d` 4): feasibility 0.925; thumb 0.98; plausible 0.934; image 15.4 px. Better than v0 on every measure.
+  - Failure seen on episode 24 (object track 15–18 cm off): the fit moves the hand ~14 cm (mean |t| 141 mm) along the
+    camera ray onto the wrong surface; the 2-D term cannot resist depth moves.
+  - Added `tcap_mm`: in frames with stereo depth the fitted translation is penalised beyond tcap of the start.
+- 20:33 UTC: dev v2 (`w2d` 4, `tcap_mm` 30) and v3 (v2 + `w3d` 1.0) started.
+  - **Selection rule, written before their results:** the frozen setting is v2 or v3, whichever has the higher dev
+    plausible share, provided its dev feasibility and plausible share are each within 0.02 of v1's. If neither
+    qualifies, v1 with `tcap_mm` 50.
+- 20:33 UTC: box data stage slow (1.4 / 1.47 GB after 12 min, read timeouts resumed by the client).
+- 20:41 UTC: **box input stage stuck.** After 7 min, the first of 36 store downloads (`store.sh pull-run` / `pull-depth`
+  = `hf download --include`) had fetched nothing: the CLI lists the whole store repo per call (the same stall as on
+  2026-12-04 16:3x).
+- 20:42 UTC: **hand fix on the box:** `scripts/box/fastpull_refsfresh.sh` started on box 64131240 (via
+  `ops/vast.sh exec`).
+  - It fetches the exact 48 files (poses, hands, hands_refined, depth for 12 episodes) by parallel plain HTTPS into
+    the places the job expects.
+  - It then stops the job's slow `hf download` calls, so the job's loop moves on. Each skipped call logs
+    "pull-run FAILED" / "no cached depth" in `job.log`, with the files already in place.
+  - The job itself is unchanged.
+- 20:43 UTC: **dev v2 / v3 done; v2 frozen by the rule** (`w2d` 4, `tcap_mm` 30).
+  - v2: feasibility 0.935, plausible 0.946, thumb 0.971, image 15.5 px.
+  - v3: 0.939 / 0.933 / 0.946 / 15.4 px.
+  - Both stay within 0.02 of v1; v2 has the higher plausible share.
+  - Every dev setting passes H-fit and H-prox on dev (dev shaped the fit, so this is no evidence).
+  - **Pre-registration made binding:** `fit_prereg.md` with the frozen setting, verdict() in `score_fit.py`.
+- 20:51–20:58 UTC: **depth inputs slow.**
+  - The 12 depth files are 1.6–2.4 GB each (≈ 24 GB). After 14 min, 15 GB had arrived.
+  - Single connections ran at 13–117 KB/s for episodes 11, 23, 40 and 44.
+  - 20:57: `fastpull2_refsfresh.sh` switched the unfinished files to 32 MB parallel ranges. **Bug:** stopping
+    `fastpull.sh` also stopped its per-file subshells, so a finished single fetch would never be renamed.
+  - 20:58: replaced by `fastpull3_refsfresh.sh`. It reuses finished chunks, waits for single fetches ≥ 85 % done and
+    renames them, chunks the rest, then checks every depth file against the store's sha256 before the job moves on.
+- 21:0x UTC: fastpull3 fetched the slow depth files in parallel ranges: episode 11 876 MB in 35 s, 23 2080 MB in 98 s,
+  40 1664 MB in 56 s, 41 1913 MB in 48 s, 44 1593 MB in 66 s.
+  - It reported "SHA MISMATCH" for all 12 depth files, including those fetched whole. **Bug in the check, not
+    (as far as known) in the files:** `tr -dc 0-9a-f` on the whole header line kept the hex letters of the name
+    `x-linked-etag` ("edea") in front of the hash.
+  - A corrected check (`cut` after the colon, quotes removed) is running on the box. The job moves on meanwhile; any
+    episode that fails the check will be redone.
+- 21:03 UTC: **corrected check: all 12 depth files sha256 OK** against the store. Every episode has poses, hands,
+  hands_refined and depth ("inputs ready", 51 min after the job start; of that, ≈ 30 min was the input fetch). mkref
+  started at 21:03, two episodes at a time.
+- 21:1x UTC: **owner: "the challenge is gone this is just to improve the pipeline".** Submission questions (eval
+  inference, licences for a submission, leaderboard) no longer drive choices. The aim is better hand poses, contacts and
+  references, measured on the public episodes against mocap. The data-integrity rules still apply to every
+  measurement.
+- 21:07–21:10 UTC: references built for episodes 11 (3 min) and 0 (6 min), both QA-clean (`qa_ref` reasons []).
+- 21:11 UTC: fresh-split scoring started per episode as references reach the store (`scripts/fresh_run.sh`,
+  frozen setting, commit 8585f29); `merge_fresh.py` pools with `summarise()` / `verdict()` at the end.
+- 21:03–21:23 UTC: **all 12 fresh references built** (`gcp_refs_fresh done: 12 references of 12`, job 71 min).
+  - mkref 1–6 min per episode, two at a time.
+  - `qa_ref` reasons empty for 11. Episode 42: "right wrist step 11.3 cm > 10" (kept, as the pre-registration keeps
+    every episode whose reference built; named in the results). Episode 40's left wrist p95 is 41.7 mm.
+  - Fresh scoring so far: 0, 11, 13, 22, 23, 26.
+- 21:24 UTC: **box 64131240 destroyed itself** after pushing (0 instances). Store: `runs/20261204-refsfresh-4b37922/`
+  holds all 12 references (`refs/perc2mc/ep*/`) plus the job, setup and fastpull logs.
+  - **Cost (Vast credit): $0.77** ($8.566 → $7.796), for 72 min at $0.482/h plus transfer. Estimate was $1–2.
+  - Time split: env 9 min, data 22 min, inputs 29 min (the store-download stall and the hand fixes), mkref 20 min.
+- 21:11–21:30 UTC: **fresh-split scoring done** (12 episodes, 33 holds, 22 registered, 1340 lifted frames). Code
+  byte-identical to 4faaf70 (checked with `git diff`).
+  - **H-fit FALSIFIED on (a):** LP feasibility prox10 T 0.916 → A 0.946 (+0.030 < +0.05).
+  - (b) passes: plausible 0.565 → 0.872; penetration > 10 mm 0.281 → 0.060; opposition 0.814 → 0.931.
+  - (c) passes: image error 51.9 → 18.5 px.
+  - **H-prox NOT FALSIFIED:** 0.946 vs MediaPipe 0.733.
+  - After the verdict:
+    - the white pot is 856 of 1340 lifted frames, with T already at 0.95;
+    - the water pitcher is the exception (MediaPipe 53 / 57, A 11 / 57);
+    - tracking fails on 0, 11, 13 and 23 (58–284 mm; 11 holds);
+    - the episode 0 lid hold fit is 164 px off.
+  - Results: `results/fit-fresh-20261204-4faaf70/`. Per-frame records in the store at
+    `runs/cpu-20261204-fit-fresh-4faaf70/`. README §6.1 and components.md updated.
+- 21:47 UTC: owner: "we only checked the meshes for mesh accuracy but not for the object tracking … maybe since we have
+  better hand tracking we can know about the physics of the object".
+  - **Diagnostic [D], CPU, $0:** `scripts/traj_decomp.py` on the 12 fresh G1 tracks (library_v2 templates; mocap and
+    scans read only here). Path error with one world alignment and one constant body offset per object (ADD and ADD-S).
+    - 13 of 18 objects: **2.6–4.5 mm median** (p90 4–9). Mesh-frame offsets are 1–4° and up to 11 mm, constant.
+    - Real failures: ep0 lid, ep11 both cups, ep23 both boards. All frame-0 detection or identity errors; ep0 and ep11
+      have October fixes that the fresh references did not use.
+  - **Correction:** the fresh write-up's "tracking fails on 4 of 12" counted two scorer artefacts:
+    - the ep0 pot, whose shared alignment the wrong lid dragged;
+    - the ep13 cup, turned 117° about its own axis.
+    Real: 3 episodes, 8 holds. Verdicts unchanged ((a) never used the label). Dated correction notes added; the original
+    text is kept.
+  - Ideas note `tracking-physics-ideas.md`:
+    - A: a path metric;
+    - B: mesh chosen by tracking (owner's idea) and a GT-free fit-to-video score, GPU ≈ $1–2, needs the OK;
+    - C: the hand gap flags wrong detections;
+    - D: hand–object locking in holds;
+    - E: required friction μ_min, which needs no mass. Mass is not identifiable from motion; parked behind H-mass-sim.
+  - Quick literature search: no source measures tracker degradation against mesh error directly.
+- 21:55 UTC: owner: "how novel is our current fitted hand now? … the reason I am focused on understanding the grasp is
+  to know where to put pressure on the object … with any embodiment". Go-ahead for steps 1–4 of
+  `tracking-physics-ideas.md`, including the GPU steps 2 + 3 at the stated $1.3–2.3.
+  - Novelty answer (chat) [L]: the fitting recipe (MANO, 2-D keypoints, contact, penetration, temporal terms) is
+    standard (RHO/MOW, HOMAN, OmniHOI, C2Dex, CHOIR, TacHOI). Close recent work: CARD (arXiv 2610.36539: per-link
+    pressure centre, push direction and force, retargeted to several hands; forces synthesised, no code found) and
+    EgoCPT (2610.17572: object trajectory as the goal, Newton–Euler wrench with mass, QP allocation). What is less
+    common in ours: stereo-anchored metric hand, an object-centric pressure map checked against mocap, and forces per
+    kg with no mass. Not a claim of novelty; no full search.
+- Evening: owner: "can we use this commercially?" Answered in chat (not legal advice); recorded in
+  `components.md` §2 "Commercial use". Depth, tracking and the MANO hand rest on non-commercial parts; the dataset is
+  cc-by-4.0 (HF card, checked today); our code and the Apache-2.0 detectors are fine.
+- 22:10 UTC: **step 1 built** (CPU, $0): `scripts/pressure_map.py`. Per lifted frame and object, from our mesh
+  (library_v2), our track and our reference: contact patches by hand part, inward normals, minimum normal force per kg
+  at μ 1 and 0.5 (friction LP), load share, essential parts, μ_min. Plus the object-free hand gap (H-hd).
+  - **Dev episode 39** (5.8 min): feasible at μ 1 0.89; μ_min ≤ 1 in 0.89 of frames; ours vs [D] (true object, scan
+    normals, mocap wrench) agree on feasibility in 0.976 of frames, Spearman ρ of Fmin 0.82; minimum force median
+    32.7 N/kg (p10 24.4, p90 43.3); scan-fit feasibility 0.902; hand gap 0.1 mm on both tracked holds; load shares
+    r_thumb 0.22, r_index 0.21, l_index 0.12.
+  - Pre-registered in `step1_prereg.md` (H-hd AUROC ≥ 0.90; H-mu ≥ 90 %, weak; H-pm agreement ≥ 85 % and ρ ≥ 0.5,
+    thresholds set after dev 39). Dev 18 and 24 still running at commit time.
+- 22:15 UTC: **step 3 prepared** (no rental yet): `scripts/mesh_variants.py` (v5mix and obb arms, colours from
+  library_v2; built into `meshes/variants_20261204/`, 2.3 MB), `scripts/video_fit.py` (GT-free fit-to-video score;
+  numpy z-buffer, synthetic test passed), `ops/box/fetch_file.sh` (parallel ranged fetch with sha256; tested here),
+  `ops/jobs/meshtrack.sh` (20 episodes × 3 arms, then mkref references for episodes 0 and 11 on the v2 tracks).
+  Pre-registered in `step3_prereg.md` (H-mt1, H-mt2). Vast credit $7.76 at 22:12.
+- 22:15 UTC: **box 64145216 created** for steps 2 + 3: run `20261204-meshtrack-df35f50`, offer 30950580 (RTX 4090
+  NL, $0.462/h), `ops/vast.sh V2D_COMMIT=df35f50… SETUP=none DISK=80 create 30950580 20261204-meshtrack-df35f50
+  'bash ops/jobs/meshtrack.sh'`. Expected 3–5 h ≈ $1.3–2.3 [E]. Credit before: $7.76.
+- 22:16 UTC: **dev 18 and 24 done** (step 1, CPU). Pooled dev 18 / 24 / 39 (8 holds):
+  - H-mu and H-pm are not falsified: μ_min ≤ 1 in 0.944 of frames; feasibility agreement 0.984; ρ 0.854; 318 frames.
+  - **H-hd fails on dev: AUROC 0.367.** Episode 24's "not tracked" holds have a hand gap of 0.0–0.1 mm.
+  - **[D] cause: episode 24 is an identity swap of the two boards.**
+    - Our `wooden_piece_1` follows the mocap `wooden_piece_2` at 8.2 mm, and vice versa at 5.6 mm.
+    - Relative pose of the boards: 299 mm wrong.
+    - Checked with `scripts/swap_check.py` and `scripts/shared_err_check.py`.
+  - The hand is on the physical object we track; a hand-gap test cannot see a swapped name.
+- 22:20 UTC: **pre-registration amended before any fresh-split run** (`step1_prereg.md`, dated section):
+  - H-hd is kept as written;
+  - new H-hd-b: swap-aware label (misplaced = follows no object of the episode within 20 mm), penetration-aware gap,
+    AUROC ≥ 0.90;
+  - a synthetic displaced-object control (20 and 50 mm), descriptive.
+  - Dev rerun with the amended code started at 22:19 (3 workers).
+- 22:23 UTC: **step 4 (hand–object locking, CPU, $0): H-lock FALSIFIED** (pre-registered `step4_prereg.md`,
+  commit 628521d).
+  - Fresh split: 25 holds, 2645 held frames on tracked objects.
+    - Fusing our object track with the MediaPipe-hand-locked pose: p90 8.63 → 10.04 mm (+16 %; needed −20 %), median
+      4.41 → 5.38 mm.
+    - Hand-only lock: 24 mm median.
+    - Smoothing alone: −2 %.
+  - Cause: the grip transform wanders by a median 38 mm within a hold, as our palm frame sees it.
+  - Dev had already shown +30 %.
+  - Results: `docs/research/grasp-vision-2026-12-03/results/lock-20261204/`.
+- 22:28–22:38 UTC: **box 64145216 (RTX 4090) failed; destroyed at 22:38, cost $0.25** (credit $7.764 → $7.517).
+  - First, perc2 on episode 0 hit nvdiffrast CUDA error 209 ("no kernel image").
+    - Cause: the env snapshot `pt2.11-cu130-py313-20261020` was compiled with `TORCH_CUDA_ARCH_LIST=12.0`
+      (`pipeline/setup.sh`), i.e. for the RTX PRO 6000 only. The 4090 refs box earlier today never used nvdiffrast.
+    - Rebuilt nvdiffrast on the box for 8.9 + 12.0. The "mini" image lacks the CUDA headers; this worked with
+      `CPATH=/venv/main/lib/python3.13/site-packages/nvidia/cu13/include`.
+  - The next track then ran out of GPU memory: perc2 needs more than 24 GB on episode 0. The G1 run used a 96 GB RTX PRO
+    6000 at about 2–2.5 min per episode.
+  - Logs in the store at `runs/20261204-meshtrack-df35f50/`. No usable tracks.
+  - A PRO 6000 costs $1.26–1.44/h. The full step 3 would be about $3.5–4.5, above the approved $1.3–2.3, so the owner is
+    asked before renting again.
+  - `meshtrack.sh` header notes the requirement.
+- 22:31 UTC: **step 1 fresh-split run started** (CPU, 3 workers, commit 5222ad1 code = amendment a9dda7f; `--scan_fit
+  --dump`). Before that, the amended dev rerun (18 / 24 / 39) gave:
+  - H-hd-b INVALID on dev: no misplaced hold; episode 24's three holds are swaps.
+  - Penetration-aware gap: tracked 3.8–8.4 mm, swapped 5.7–8.7 mm.
+  - **The positive control fails on dev.** Moving our object by 20 or 50 mm gives AUROC 0.58 or 0.67 against the
+    undisplaced holds, so the object-free hand cannot see displacements of that size. Its own placement error is
+    centimetres; compare step 4's 24–38 mm grip wander.
+  - Nothing changed after this, as pre-registered.
+- 22:35 UTC: owner: "Is there replacements that we can use to make this model useable commercially … so what if they
+  are trained on cc by nc data".
+  - A research subagent read licences, model cards and rulings; two points were re-checked by hand: MHR and Isaac ROS
+    pose estimation are Apache-2.0.
+  - Written up in `docs/research/grasp-vision-2026-12-03/commercial-licences.md`. Proposed chain:
+    - TAO FoundationStereo or C-Fast-FoundationStereo (NVIDIA open model licences, commercial use allowed);
+    - Isaac ROS FoundationPose (NVIDIA EULA, commercial, NVIDIA GPU only);
+    - Meta MHR hand model (Apache-2.0) with SAM 3D Body and MediaPipe;
+    - geometry contacts.
+  - On NC training data: unsettled law. Contracts such as MANO and ARCTIC terms are the bigger risk, and MANO is loaded
+    at run time by WiLoR and HACO.
+- 22:43 UTC: owner, on the PRO 6000 rerun of step 3 (options: full ~$3.5–4.5, reduced ~$2.5–3, refs only ~$1):
+  "whatever that is needed". Taken as the go-ahead for the full pre-registered run. `meshtrack.sh` now reuses v2 tracks
+  for v5mix on the 9 episodes without a v5 object (byte-identical meshes); dated note in `step3_prereg.md`.
+- 22:45 UTC: **box 64148986 created** (step 3 rerun): run `20261204-meshtrack2-3c18f06`, offer 64138451 (RTX PRO 6000
+  Max-Q, AU, $1.170/h), `ops/vast.sh V2D_COMMIT=3c18f06… SETUP=none DISK=80 create 64138451 20261204-meshtrack2-3c18f06
+  'bash ops/jobs/meshtrack.sh'`. Expected about 2.5–3.5 h ≈ $3–4 [E]. Credit before: $7.517.
+- 23:01 UTC: box 64148986 setup: env 5.6 min, data 6 min. First track (episode 0, v2) rc 0 in 307 s, including the
+  Grounding DINO download. Fit-to-video: pot 0.815, lid 0.970. v5mix reused v2 as planned.
+  - At about 4–5 min per track, the 51 tracks plus 2 references take about 3.5–4 h ≈ $4–5 [E]. That is above the
+    stated $3.5–4.5 by up to $0.5 (owner: "whatever that is needed").
+- 23:17 UTC: **step 1 RESULT** (fresh split, CPU, $0; `results/pm-fresh-20261204-a9dda7f/`):
+  - **H-pm NOT FALSIFIED:** the GT-free pressure map agrees with the true-object check, feasibility 0.979 and Spearman
+    ρ 0.927 (1177 frames).
+  - **H-mu not falsified** (0.977; a weak test).
+  - **H-hd FALSIFIED** (AUROC 0.57). **H-hd-b FALSIFIED** (0.54).
+    - Five of the 8 failed holds are identity swaps: episode 11's cups and episode 23's boards.
+    - The 20 / 50 mm displacement control gives AUROC 0.50 / 0.60: the object-free hand's placement error is centimetres.
+  - Minimum grip force median 19.2 N/kg (p10 7.8, p90 40.9).
+  - Pitcher feasible in only 0.32 of frames (thumb + palm on the handle).
+  - Scan vs our mesh for contacts: 0.966 vs 0.977.
+  - Per-frame records and contact dumps: store `runs/cpu-20261204-pm-fresh-a9dda7f/` (store commit f67febad).
+- 23:25 UTC: **step 3 cost control.**
+  - The obb control on episode 0 took 881 s (v2: 307 s): many re-detections on a box shape. Full obb would add about 4 h
+    and exhaust the credit.
+  - A gate daemon on the box now keeps obb only on episodes 0, 12, 18, 21 and 31
+    (`scripts/box/obb_gate_meshtrack2.sh`).
+  - `score_meshtrack.py`: H-mt2 counts only arms whose meshes differ for that object. Dated note in `step3_prereg.md`;
+    no path error had been computed.
+  - Revised estimate: about 4–4.5 h box time in total ≈ $5 [E].
+- 01:14 UTC 5 Dec: **meshtrack job done** on box 64148986 ("45 tracks, 2 references (145 min)"). Every started run
+  rc 0; the gate stopped 15 obb runs at start (rc 143). The box destroyed itself; `ops/vast.sh show`: 0 instances at
+  01:16. Vast credit 7.517 → **4.360: cost ≈ $3.16** (plus $0.25 for the failed 4090 box).
+  - References: episode 0 `qa_ref` pass (wrist p95 23.3 / 10.8 mm), episode 11 pass (10.1 / 24.6 mm), reasons [].
+- 01:18–01:31 UTC: **step 3 scored** on this session's CPU (50 s), at 64d4ab8:
+  `score_meshtrack.py <store>/runs/20261204-meshtrack2-3c18f06/results/meshtrack <T3 public> <scans> score.json`.
+  - **H-mt1 not falsified:** 18 pairs of v5 objects, all tracked in both arms.
+    - Median path error: v2 3.41 mm, v5mix 3.70 mm (+0.29); median paired difference +0.05 mm.
+    - obb: 8 of 10 untracked, so the path is sensitive to gross shape.
+    - Blue cup: v5 worse by 3.8 mm (episode 13) and 3.9 mm (episode 22).
+  - **H-mt2 not falsified:** 15 / 18 = 0.833; 16 / 18 = 0.889 for v2 vs v5mix.
+  - Post-hoc (`scripts/meshtrack_posthoc.py`, not pre-registered):
+    - for v2 vs v5mix, 16 of 18 pairs are hits whatever is picked;
+    - in the 2 pairs where it mattered (blue cup, episodes 13 and 22), the score picked the worse mesh;
+    - the box was ranked lowest in 9 of 10 pairs;
+    - ρ(fit, path) over all 76 tracks −0.67; ρ(Δfit, Δpath) for v5mix vs v2 −0.21 (p 0.41).
+  - **Step 2:** today's v2 tracks fix episode 0's lid (G1 52.7 → 2.5 mm ADD-S W+X) and episode 11's cups (24.6 → 8.7,
+    33.9 → 4.1). Episode 23's boards still fail (42.2 / 27.3 mm). Unchanged objects match G1 to within 0.2 mm, except
+    the episode 13 cup (+1.0 mm).
+  - Results: `docs/research/grasp-vision-2026-12-03/results/meshtrack-20261204-3c18f06/`.
+- 01:29 UTC: step-1 `pressure_map.py` (a9dda7f code, unchanged) started on CPU for episodes 0 and 11. It uses the new
+  references and the meshtrack v2 tracks, with the same G1 hands and WiLoR / HACO (spec `$G/pm/ref2_split.json`).
+  Descriptive, separate from the step-1 verdicts.
+- 01:39 UTC: **pressure map on the new episode 0 / 11 references** done.
+  - All 7 holds tracked (was 1 of 6), 208 lifted frames. True-object agreement 0.941 (170 frames), ρ 0.937.
+  - Lid 6.9 N/kg (right thumb 0.51, middle 0.26); beige cup 10.2 N/kg; episode 0 pot 38.9 N/kg (left index 0.55).
+  - Object-free hand gap on these tracked holds: 3.8–66.6 mm.
+  - Store `runs/cpu-20261205-pm-ref2-a9dda7f/` (store commit de733b73); summary in
+    `results/meshtrack-20261204-3c18f06/`.
+- 01:40–01:44 UTC: **post-hoc finding, the episode 11 blue cup false lift.**
+  - Our reference lifts the blue cup 25–47 mm from frame 66 (35 lifted frames). Mocap: at most 1.3 mm.
+  - The beige cup is stacked on it from frame about 60: 4–8 mm sideways, +31.5 mm.
+  - ADD-S (8.7 mm) cannot see the slide along the cup axis. New `scripts/meshtrack_centre_check.py` (centroid error
+    after the same W and X):
+    - blue cup episode 11 v2 / v5mix and episode 13 v5mix are off by more than 20 mm in 10–31 % of frames;
+    - the 2 "tracked" obb tracks are hidden failures;
+    - every other track agrees with ADD-S.
+  - H-mt1 with the centroid: +0.02 mm, unchanged.
+  - [H] Adding a centroid term to the path metric flags these tracks.
+- 07:15 UTC: owner: "Okay go ahead with all". Go-ahead for the three next steps:
+  - (A) a centroid term in the path check, then rescore (CPU);
+  - (B) a GT-free stacking / false-lift detector to gate the pressure map (CPU);
+  - (C) a masked fit-to-video score, GPU about $1–2 as stated.
+  - Plan for C: SAM2 video masks on the colour camera a, prompted at frame 0 by Grounding DINO with the object names.
+    The existing 45 tracks are rendered into camera a on CPU here, then scored by IoU. No re-tracking.
+  - A background literature check is running: symmetric-object metrics (BOP MSSD / VSD), multi-object physical
+    plausibility, mask-based verification scores.
+- 07:19 UTC: **step A done** (CPU, $0; `results/pathcheck-20261205/`).
+  - New `scripts/path_metrics.py`: tracked = median ADD-S ≤ 20 mm and centroid error > 20 mm in ≤ 10 % of frames;
+    bad frame = either error > 20 mm.
+  - `rescore_paths.py` on 51 tracks, then `rescore_with_centre.py`. Results:
+    - step 1: no hold relabelled; H-pm fresh 0.979 / ρ 0.934 (was 0.927) after dropping 380 rows in bad frames;
+    - step 2 pressure map: the two episode 11 blue-cup holds drop out (the false lift); 0.946 / 0.941;
+    - step 3: 5 tracks relabelled (ep11 blue cup v2 + v5mix, ep13 blue cup v5mix, 2 obb). Under the new label H-mt1's
+      "no more failures" clause would fail (v5mix 2, v2 1); diff of medians +0.25 mm; H-mt2 0.875.
+  - Published verdicts stand; the result is reported as a post-hoc qualifier for the blue cup.
+- 07:20 UTC: literature check (subagent) recorded in `lit-paths-plausibility-masks.md`.
+  - BOP replaced ADD-S with VSD / MSSD / MSPD because ADI "can be un-intuitively low".
+  - SporeAgent-style surface penetration (ε 1 cm) is the plausibility signal for step B.
+  - Mask IoU is hurt by hand occlusion for every arm alike.
+- 07:22 UTC: **step C pre-registered** (`stepC_prereg.md`, commit b960688), before any mask existed:
+  - H-mask1: v2 over v5mix for the blue cup in episodes 13 and 22;
+  - H-mask2: H-mt2's rule with masked IoU, ≥ 0.80 and ≥ 7 of 10 hits where the choice matters;
+  - H-mask3: AUROC ≥ 0.90 as a failure flag; video_fit's AUROC is 0.928.
+  - `masked_fit.py` checked with stand-in masks on episode 12: v2 1.0, v5mix 0.66–0.83, obb 0.0–0.48.
+- 07:24 UTC: **box 64203730 created**, run `20261205-maskvid-b960688`, RTX 5090 California (offer 62356952,
+  $0.521/h):
+  `ops/vast.sh V2D_COMMIT=b960688… SETUP=none DISK=80 create 62356952 20261205-maskvid-b960688 'bash ops/jobs/maskvid.sh'`.
+  - Expected 45–60 min ≈ $0.5–0.7 [E]. Credit before: $4.36.
+- 07:25–07:29 UTC: **step B development (episode 11 only) and pre-registration** (`stepB_prereg.md`, before any mask):
+  - **Rejected on development:**
+    - inter-object surface penetration: a true stack penetrates as much as the false lift; even the scans at mocap
+      poses read 0.24 inside;
+    - object drift relative to the holding hand: the correctly tracked beige cup drifts 35–48 mm, the false blue cup
+      30–44 mm.
+  - **Kept:** the per-frame masked IoU ratio from step C's SAM2 masks.
+    - τ is set on episode 11; tested on the other 19 episodes.
+    - H-fl1: AUROC ≥ 0.80 for bad frames.
+    - H-fl2: recall ≥ 0.5 and false flags ≤ 10 %.
+  - New `scripts/mask_check.py` (mask validity, GT side), checked on stand-in masks: IoU 0.87 / 0.91.
+  - `masked_fit.py` now also keeps per-frame IoUs.
+- 08:00 UTC: box 64203730 never started. Its Docker pull hung at "Pulling fs layer" for 36 min (`status_msg`). Destroyed;
+  cost $0.009 (credit 4.360 → 4.352).
+- 08:02 UTC: **box 64208202 created**, run `20261205-maskvid2-b960688`, RTX 5090 California (offer 63776862,
+  reliability 0.998, 8.4 Gbps, $0.646/h). Same commit and command. The watcher now also stops if the box is still
+  loading after 15 min.
+- 08:13 UTC: **mask run done.** Box 64208202, run `20261205-maskvid2-b960688`, commit b960688,
+  `bash ops/jobs/maskvid.sh`.
+  - The env restored in 95 s. The 20 episodes took 14–39 s each, all rc=0. The box self-destroyed at about 08:13.
+  - Outputs: store `runs/20261205-maskvid2-b960688/results/masks/ep*/` (masks.npz, prompts.json, f0.jpg, log.txt;
+    73 MB).
+  - Cost by credit difference: $4.352 → $4.011 = **$0.34**, against about $0.13 of GPU time at $0.646/h. The rest
+    is probably the offer's bandwidth charge (estimate). Total for step C's GPU side, both boxes: about $0.35.
+  - Prompt quality seen in the log (score from Grounding DINO):
+    - weak and oversized boxes for `white_pot_lid` (ep 0 / 2, 0.09 / 0.14), `mini_dust_pan` in ep 18 (0.23) and
+      `mini_sweeper` in ep 31 (0.25, at the image edge);
+    - the wooden pieces score 0.29–0.48.
+    - The validity check (`mask_check.py`) decides which masks count.
+- 08:23 UTC: CPU scoring started (`$G/maskC/run_all.sh`):
+  - `masked_fit.py` on the 36 step-3 track files with STEP 3;
+  - `mask_check.py` (STEP 3);
+  - then `masked_fit.py` with STEP 1 on the 20 v2 tracks and the 12 G1 tracks (step B).
+- 08:55 UTC: **mask validity** (`mask_check.py`, ground-truth side, STEP 3).
+  - **Invalid** (median IoU with the mocap render < 0.5): ep 0 pot (0.22) and lid; ep 2 lid; ep 11 blue cup (0.36;
+    the beige cup nests inside it from frame about 60); ep 18 sweeper and dust pan; ep 23 and 24, both wooden pieces;
+    ep 31 sweeper.
+  - **Valid:** the cups in ep 12, 13, 21 and 22 (0.65–0.81); the pitchers (0.86–0.90); the racks (0.59–0.77); the
+    pot in ep 2, 26, 27 and 41–44 (0.61–0.80); the dust pan in ep 39 and 40 (0.81).
+  - **Cause, seen in `prompts.json`:** the Grounding DINO frame-0 prompt.
+    - The lid box covers the whole pot area (score 0.09–0.14).
+    - In ep 18 the dust-pan box is oversized (0.23).
+    - The ep 31 sweeper box sits at the image edge (0.25).
+    - The wooden-piece boxes are oversized or swapped.
+  - **Pot handle:** the library_v2 pot includes a long handle (mesh 362 mm). The prompt box covers only the body, so
+    SAM2 leaves the handle out. This lowers every arm's pot score alike, and it is part of the mask ceiling the check
+    measures.
+- 09:20 UTC: **step C result:** H-mask1, H-mask2 and H-mask3 are all **falsified**
+  (`results/masked-fit-20261205/README.md`).
+  - H-mask1: the masked score also prefers v5mix's blue cup in ep 13 (0.78 vs 0.74) and ep 22 (0.77 vs 0.74).
+  - H-mask2: 14 pairs (4 left out for invalid masks), hit rate 0.857, but 5 hits where the choice matters (needed 7).
+    video_fit on the same pairs: 0.786, 4.
+  - H-mask3: AUROC 0.748 vs video_fit 0.928.
+  - Post-hoc:
+    - every correctly tracked object scoring below 0.3 has an invalid mask (bad Grounding DINO prompt);
+    - on the valid-mask tracks only, AUROC is 0.81 vs 0.94 for video_fit;
+    - v5mix's extra blue-cup error is about half along the line of sight (+3–5 mm), which a silhouette barely sees.
+  - Decision: keep video_fit as the gross-failure flag; library_v2 stands. The masks stay in use for step B.
+  - Cost: about $0.35.
+- 10:01 UTC: **step B result** (`results/falselift-20261205/README.md`).
+  - Development on ep 11: τ = 0.50, TPR 0.88, FPR 0.03.
+  - Test (19 episodes, 38 bad frames, 21 % dropped for invalid masks):
+    - **H-fl1 not falsified:** AUROC 0.838;
+    - **H-fl2 falsified:** recall 0.00 at τ 0.50, FPR 0.027.
+  - The ratio ranks the bad frames but catches only gross events at that τ. The test's bad frames have r 0.62–1.02.
+  - Pressure-map gate: it removes the ep 11 false lift (in-sample), but floods ep 0 with flags because of the
+    invalid pot / lid masks. Not adopted.
+- 10:01 UTC: **owner, about 09:55: "okay go ahead"** with the next-steps plan:
+  1. depth check of object tracks;
+  2. identity swaps;
+  3. hand placement;
+  4. gate.
+- **Found before starting item 1:** the same idea was built and tested on 2026-10-30 (`pipeline/depth_audit.py`,
+  `docs/research/work/depth-audit-20261030/RESULTS.md`). Per-frame AUROC was 0.60 for ADD > 2 cm, so it was
+  falsified (fragile, CI 0.40–0.78). It is blind to shifts away from the camera and to flat objects sliding.
+  Re-planning item 1 accordingly.
+- 10:05 UTC: **item 2, board identity fix: result on the tracks** (pre-registered in `step2id_prereg.md`, about
+  10:03).
+  - `pipeline/identity_fix.py` (library_v3 boards, frames 0,2,4,6) on copies of four tracks:
+    - G1 ep 23 and v2 ep 23 → "swapped, Rx/I";
+    - v2 ep 24 → as tracked, no change;
+    - dev ep 24 → "swapped, Rx/I".
+  - Labels (`rescore_paths.py`, step A) and verdicts:
+    - **ep 23, H-id1 not falsified:** `wooden_piece_1` is now tracked, 3.5 mm in both sets.
+      `wooden_piece_2` stays untracked (G1 40 mm, v2 16 mm ADD-S with centroid > 20 mm in 84 % of frames). That is
+      the misplaced track: renaming cannot fix it.
+    - **v2 ep 24, H-id2 not falsified:** unchanged, both boards tracked.
+    - **dev ep 24:** both boards repaired, 3.4 and 5.4 mm.
+  - Next: step 1's pressure map re-run on ep 23 and dev ep 24.
+    - `pressure_map.py` gains `--gt_alias` (diagnostic side only): the track named o is compared with the true
+      object g. The body offset X absorbs the in-plane flip; inference is unchanged.
+    - Outputs: `$G/idfix/`.
+- 10:17 UTC: **item 2 result** (`results/idfix-20261205/README.md`).
+  - The step 1 pressure map re-run on ep 23 and dev ep 24, with the diagnostic following the fixed names:
+    - ep 23: 2 of 3 holds become tracked; on their 186 lifted frames, agreement 1.00 and ρ 0.59.
+    - Fresh pooled: tracked holds 25 → 27 of 33, frames 1177 → 1363, agreement 0.979 → 0.982, ρ 0.927 → 0.917.
+    - Dev ep 24: 3 of 3 tracked (16.6 / 5.3 mm), but agreement only 0.81 and ρ −0.32 on 299 frames. [H] The 16.6 mm
+      error on a thin board puts contacts on the wrong face.
+  - Store `runs/cpu-20261205-idfix-e9eb53e/` (store commit 85435aea).
+- 10:17 UTC: **item 3 (hand placement) already exists**: the articulated fit A of 2026-12-04
+  (`results/fit-fresh-20261204-4faaf70/`). It refines fingers against our surface with contact and penetration terms.
+  - Plausible grasp on the true surface 0.57 → 0.87; penetration > 10 mm 28 % → 6 %.
+  - That report already concluded that object tracking, not the hand, is the bigger problem.
+  - Item 3 is therefore not rebuilt. The remaining hand weak spot is the pitcher handle.
+- 10:19 UTC: **owner: "go ahead with the GPU run"** (references on the newest tracks, stated $0.8–1.5).
+- 10:21 UTC: **box 64224685 created**, run `20261205-refsv2-7a819df`, commit 7a819df, RTX 4090 NL (offer 38381411,
+  $0.464/h), `SETUP=none DISK=100`, `bash ops/jobs/refs_v2.sh`.
+  - mkref v2c on the step 3 v2 tracks (board fix first) for eps 13, 22, 23, 26, 40–45 and dev 24.
+  - Pre-registered in `stepE2E_prereg.md` (H-e2e1 coverage ≥ 0.85; H-e2e2 agreement ≥ 0.95 and ρ ≥ 0.80).
+  - Credit before: $4.011. Watcher: `$G/pm/watch_refs.sh`.
+- 10:30 UTC: refs box inputs ready in 8 min (env 206 s; all 11 episodes with poses, hands and depth). On the box,
+  the board fix chose "swapped, Rx/I" for ep 23 and "as tracked" for ep 24, the same as here.
+- 10:33 UTC: E2E pressure map, eps 0 and 11 (step 2 references; `scripts/e2e_run.sh` at 363230e) reproduce step 2
+  exactly: ep 0 0.906 / ρ 0.81 (106 frames), ep 11 1.00 / 0.83 (64 frames).
+  - Dispatcher `$G/e2e/dispatch.sh` starts each remaining episode once its reference is in the store.
+- 10:51 UTC: **refs box done and self-destroyed** (box 64224685, run `20261205-refsv2-7a819df`).
+  - 11 of 11 references, rc=0, 1–6 min each. qa_ref is clean except ep 42 ("right wrist step 12.3 cm > 10"; kept, as
+    for the earlier ep 42 reference).
+  - Store: `runs/20261205-refsv2-7a819df/` (`refs/perc2v2c/ep*/`, `results/idfix/ep23,ep24/`).
+  - Cost by credit: $4.011 → $3.633 = **$0.38** (stated $0.8–1.5).
+- 11:23 UTC: last E2E pressure-map episode finished (dispatcher, CPU here, 10:23–11:23, 3 at a time).
+  - Scored with `scripts/e2e_score.py` (0a8c001) and `merge_pm.py`.
+  - Full outputs to the store: `runs/cpu-20261205-e2e-0a8c001/` (store commit cda55be4, 11:24).
+- 11:27 UTC: **E2E RESULT** (`docs/research/grasp-vision-2026-12-03/results/e2e-20261205/README.md`).
+  - **H-e2e1 not falsified:** 36 of 36 fresh holds tracked by step 1's label (step 1: 25 of 33).
+  - **H-e2e2 not falsified:** agreement 0.960, ρ 0.930 on 1556 frames (step 1: 0.979 / 0.927 on 1177).
+  - Stricter centroid label: 31 of 36 holds; on those, 0.981 / 0.934 on 1449 frames. The 5 untracked holds are
+    ep 11 blue cup (stacking false lift) and ep 23 board 2 (misplaced).
+  - 35 of the 62 disagreeing frames are on ep 23 board 2; the other 27 are on the white pot (eps 0, 41, 42).
+  - Dev ep 24 on the v2 track: 0.994 / 0.864 on 337 frames (24 Oct track after renaming: 0.81 / −0.32). The [H] that
+    the 16.6 mm board error caused the poor dev agreement is supported.
+  - Weak ρ: ep 22 (0.46), ep 44 (0.42). Water pitcher feasible at μ 1 in only 32 % of frames.
+  - Cost: GPU /bin/bash.38 (stated /bin/bash.8–1.5); CPU here /bin/bash. Vast credit .63. No machine running.
+- 11:31 UTC: **owner: "go ahead"** with the four remaining problems: (1) ep 23 misplaced board 2, (2) ep 11 stacking
+  false lift, (3) pitcher handle grasp, (4) weak ρ on eps 22 / 44. Plan: CPU diagnosis of all four first; any GPU
+  re-track gets its cost stated before renting.
+- 11:34 UTC: **N1 diagnosis (CPU, GT side only)**, script `$G/n1/diag23*.py` on the v2 + board-fix ep 23 track.
+  - Board 2 is tracked well at rest: frames 0–120 at 2.5 mm ADD-S and 2.3 mm centroid, with W from board 1 and X
+    fitted on the rest frames.
+  - The right hand picks it up at about 125 and holds it to about 282: mocap board within 0.3–2.4 cm of the measured
+    right hand throughout.
+  - **The track is lost at frame 146–148**, in the fastest part of the carry (true speed 25–38 mm/frame at 140–144).
+    The track then jumps 59 mm in one frame; centroid error is 195 mm on 128–176 and 177 mm on 176–256.
+  - **GT-free signature:** the right hand to track distance jumps from 0.5–2 cm to 16–17 cm by frame 150, while the
+    right hand to true board distance stays at 0.5 cm.
+  - At 170–242 the track sits back against the right hand (0.2–0.9 cm), but in the wrong place: centroid error 175 mm.
+    From 246 it sits against the left hand, next to board 1.
+  - Literature: FoundationPose has no loss detection; recovery = loss detector plus re-init (RRTrack 2607.23669, STORM
+    2511.09771, OPRA RA-L 2026). Hand-guided object tracking applies the hand's motion to the object while the object
+    is unreliable (KAIST hand-guided tracking, CEUR-WS Vol-4081; ComPose 2605.23523).
+  - Step 4 already said that locking to the hand is a possible fallback only for lost frames (LOCK alone: 24 mm
+    median); this is the first such case.
+- 11:38 UTC: **N4 done (post-hoc, CPU):** weak ρ on eps 22 / 44 is a range effect, not an error
+  (`results/rho-range-20261205/`).
+  - True force IQR there is 0.43 / 0.29 N/kg, against 2–30 elsewhere.
+  - 95 % / 93 % of their frames are within 20 % of the true-object force, among the best of the 12.
+  - The absolute weak spot is ep 23 (44 % within 20 %).
+- 11:44 UTC: **N1 / N2 pre-registered** (`stepHC_prereg.md`), before any rule ran outside the two development cases.
+  - R-sep: a held object leaves its hand, i.e. tracking loss; set on ep 23.
+  - Carry prior: the hand's motion applied to the last good grip.
+  - R-rise: a lift its holding hand does not make; set on ep 11. Ep 11 diagnosis: the blue-cup track rises 5.2 cm at
+    62–68 while the left hand holding it stays at the same height.
+  - Test: all other tracks with hands (v2, v5mix, obb, G1).
+  - Bars: false alarms ≤ 0.05 per held track, ≤ 5 % of true-lift frames flagged; recall ≥ 0.5 where ≥ 3 events
+    (≥ 20 frames); carry prior median ≤ 30 mm and p90 ≤ 60 mm.
+  - N4 done earlier (range effect). mkref needs the GPU environment, so pressure maps on corrected tracks need a
+    second small GPU batch (cost to be stated first).
+- 11:50 UTC: **N3 diagnosis (ep 22 pitcher, local, MANO numbers as summaries only):**
+  - 25 of the 79 matched hold frames (mid-pour) have no MediaPipe measurement, hence no stereo depth.
+  - There the hand is placed from WiLoR's monocular depth, which is 4 cm to 3.7 m off. The fit can move it only a few
+    cm (tfit cap 3 cm, contact pull within 15 mm), so it never reaches the handle. This gives the 22 lifted frames with
+    zero contacts, even on the scan.
+  - [H] Fix: in hold frames without stereo depth, choose the depth along WiLoR's camera ray at which the hand touches
+    the held object (hand–object contact as a monocular depth cue). To be pre-registered and tested on the other
+    episodes' non-stereo frames (eps 42 / 43 have them too).
+- 11:52 UTC: **N1 / N2 hand-check RESULT** (`results/handcheck-20261205/`): nothing adopted.
+  - H-sep1 falsified: 9 / 63 = 0.14. All 9 on obb tracks already 83–390 mm off; 0 alarms on the 55 correctly tracked
+    held objects.
+  - H-sep2 descriptive only: no other mid-hold loss exists.
+  - H-rise1 falsified: 5.3 % of true-lift frames flagged (pivoting dust pan / sweeper lifts).
+  - H-rise2 falsified: 7 / 435 (false lifts on already-lost tracks).
+  - H-carry falsified: 56 / 150 mm. MediaPipe palm rotation, about 29°; ep 23 carry 209 mm against the lost track's
+    212.
+  - Post-hoc: the grasp-point rise separates ep 11 (ratio ≤ 0.09) from all real lifts (≥ 0.42). Hypothesis only.
+  - Next for N1: R-sep as a re-detection trigger inside perc2 next to TRACK_GUARD (GPU; cost to be stated first).
+- 11:53 UTC: **N3 pre-registered** (`stepN3_prereg.md`), before any run.
+  - Rule: in hold frames placed monocularly, slide the WiLoR hand along its camera ray to the first contact with the
+    held object (−5…+2 mm).
+  - H-anc1: on monocular lifted frames of the test episodes, feasibility on the true object rises by ≥ 0.10.
+  - H-anc2: pooled agreement and ρ within 0.02.
+  - Dev: ep 22.
+
+## 2026-12-05 12:01 UTC: N1, hand guard inside perc2 (code + pre-registration; no GPU yet)
+- `pipeline/hand_guard.py` (new): the R-sep trigger as a class used by perc2's tracking loop. On a separation the
+  object is "lost with hand h": re-detection at once and every 10 frames; a candidate is accepted only if it passes the
+  table test and registers within 3 cm of h. Otherwise the tracker restarts from its own pose.
+- `pipeline/perc2.py`: env `HAND_GUARD=<hands.npz>` (needs TRACK_GUARD); off by default.
+  - `candidates(..., keep_taken)` tries the other objects' proposals last while lost.
+  - The guard log goes to `track_guard.json` under `hand_guard`.
+- **Checks (CPU, this session):**
+  - The offline replay on stored tracks fires only on ep 23's lost board at frame 149, right hand. This holds for the
+    raw and the renamed names, and for the v2 and G1 sets.
+  - A mock of perc2's loop with a fake estimator (stored G1 ep 23 track) gives an identical output with the guard off.
+    With it on, it fires at 149 and retries every 10 frames.
+- Pre-registration `docs/research/grasp-vision-2026-12-03/stepN1_prereg.md`; job `ops/jobs/handguard_23.sh`.
+  - Arms off/ep23, on/ep23 and on/ep24, then identity_fix and mkref.
+  - Estimate $0.5–0.7 on an RTX PRO 6000. Waiting for the owner's go-ahead.
+- N3 pressure-map runs (26, base and anchor arms) are in progress on CPU, started 11:56.
+
+## 2026-12-05 12:48 UTC: N1 GPU go-ahead
+- Owner: "Go ahead" with the hand-guard run (`stepN1_prereg.md`, `ops/jobs/handguard_23.sh`), at the stated $0.6–0.8.
+- 12:49 UTC: **box 64240745 created**, run `20261205-handguard-5f8209b`, commit 5f8209b, RTX PRO 6000 Max-Q CH
+  (offer 59799536, $1.342/h):
+  `ops/vast.sh V2D_COMMIT=5f8209b… SETUP=none DISK=80 create 59799536 20261205-handguard-5f8209b 'bash ops/jobs/handguard_23.sh'`.
+  Credit before: $3.627. Ledger: planned $0.7.
+
+## 2026-12-05 13:10 UTC: N1 and N3 results
+- **N1 GPU run done** (box 64240745, run `20261205-handguard-5f8209b`):
+  - job 12:52–13:02; self-destroyed; $0.38 (credit 3.627 → 3.246);
+  - camera trajectory identical to step 3; the off arm reproduces step 3 exactly.
+- **N1 verdicts** (`results/handguard-20261205/`):
+  - H-hg1 and H-hg2 not falsified: the guard fires at frame 149 and accepts a re-detection at once.
+  - H-hg3 falsified: board 2 ADD-S 44.6 mm against 16.1 mm off.
+  - H-hg4 not falsified: board 1 unchanged; ep 24 silent.
+- **Post-hoc** (alignment from board 1): the board is in the right hand throughout.
+  - The accepted poses put the palm inside the board, 3.6–4.4 cm from its centre, instead of at its end (18–19 cm).
+  - Both arms are lost from frame 146 to 244 and recover at about 245.
+  - The per-track metric's "worse" partly comes from its alignment.
+  - Keep the guard off. [H] Grip-consistency acceptance. Testing it needs a candidate-dump GPU run.
+- **N3 verdicts** (`results/anchor-20261205/`):
+  - H-anc1 falsified (+0.038; the bar was unreachable from a base of 0.915).
+  - H-anc2 not falsified (+0.009 / +0.009).
+  - Per-episode outputs in the store: `runs/cpu-20261205-anchor-8b0b1b1/`.
+- Scorer fix in `score_anchor.py` at 13:05, after a KeyError and before any verdict: A_D frames = lifted in truth.
+
+## 2026-12-05 13:16 UTC: owner "Do whats neccesary" (13:11): anchor default on; N1b candidate dump + grip rule
+- `pressure_map.py`: `--anchor` is now the default; `--no-anchor` reproduces the earlier runs.
+- **N1 pressure map on both ep 23 references** (descriptive, `results/handguard-20261205/pm_ep23_on_off.json`):
+  - the guarded arm's board 2 fails step 1's hold label, so its frames drop out (186 frames against 293);
+  - agreement 1.0 against 0.881, ρ 0.836 against 0.916.
+- **`pipeline/hand_guard.py`:**
+  - grip-consistent acceptance (`grip=True`; wrist in the object frame within 5 cm of the hold grip);
+  - every tested candidate is logged.
+- **`pipeline/perc2.py`:** env `HAND_GUARD_GRIP` and `GUARD_DUMP` (candidate dump), both off by default.
+  - Mock: guard off identical; dumping leaves the track unchanged.
+  - Offline replay on the N1 run: the wrist rule rejects all three wrong accepted poses (15.2, 15.3, 22.9 cm).
+  - The median-joint variant was tried first and dropped: it passes the frame-154 pose at 4.9 cm.
+- Pre-registration `stepN1b_prereg.md`; job `ops/jobs/handguard_23b.sh`; estimate $0.35–0.45.
+- 13:16 UTC: **box 64243726 created**, run `20261205-handguard23b-b44538e`, commit b44538e, RTX PRO 6000 S, UK (offer
+  57425532, $1.341/h): `ops/vast.sh V2D_COMMIT=b44538e… SETUP=none DISK=80 create 57425532 20261205-handguard23b-b44538e
+  'bash ops/jobs/handguard_23b.sh'`. Credit before: $3.214 (was $3.246 just after the N1 box; $0.03 of trailing
+  charges). Ledger: planned $0.4.
+
+## 2026-12-05 13:46 UTC: N1b result (box 64243726, $0.47): grip rule falsified; the carry is a merged-mask problem
+- **Run:** box 64243726 self-destroyed 13:39 (job 17 min).
+  - perc2 grip+dump rc 0 in 607 s; camera trajectory = step 3 (3e-8).
+  - Guard on raw wp1 (physical board 2): separation at 149, reacquired 0, held 109.
+  - 272 candidates dumped; identity_fix swapped/Rx; mkref `hggrip` qa_ref pass.
+  - Credit 3.214 → 2.743 (13:43): **$0.47** (estimate $0.35–0.45). Ledger actual added.
+  - Outputs in the store: `runs/20261205-handguard23b-b44538e/` (+ `posthoc/n1b_posthoc_full.json`).
+- **Scoring** (`score_n1b.py`, written before output; `results/n1b-20261205/score_n1b.json`):
+  - H-g1 not falsified but vacuous (nothing accepted); H-g2 falsified (0 % near in 146–244); H-g3 falsified (ADD-S
+    34.1 mm).
+  - Whole episode: board 2 near in 44.6 % of frames, against 69.2 % off and 70.5 % on.
+  - Q1: near candidates in 6 of 34 dumped frames: 149, 152, 155 (17, 2.1, 5.9 mm) and 242–248; none in 158–239.
+  - Q2: R0 accepts 15 (precision 0.27, recall 0.31); R1 accepts 0. Near R0 candidates have wrist 5.2–5.9 cm, wrong
+    ones 14.4–28.1 cm.
+- **Post hoc** (`scripts/n1b_posthoc.py`, mocap for diagnosis only):
+  - At 149 the right proposal was assigned to the other board; `candidates(keep_taken)` put it last and GUARD_K = 4 cut
+    it. The 4 tried were wrong.
+  - Re-detection every 10 frames: only 149 of 149–155 was tried.
+  - The hand-lost state never ends while the hand is measured, so the table-test recovery at ~245 (off and on arms:
+    9 mm at 246) was blocked. The grip arm stays at 190–200 mm.
+  - From 158 board 2 is carried over board 1 and stacked on it (6–7 cm nearer the camera).
+    - In all 27 frames 161–239 the proposal covering board 2 also covers board 1 (90–98 % in 21 frames, 38–46 % in 6).
+    - Registration lands on board 1 (6–13 mm from its true centroid).
+- **Decision:** keep HAND_GUARD and HAND_GUARD_GRIP off. [H] Depth-ordered mask split with the tracked board 1, CPU
+  check first ($0). The ~2 GB depth cache can be read per frame with HTTP range requests.
+
+## 2026-12-05 13:52 UTC: N1c CPU check (mask split): passes but does not discriminate; the cause is registration
+- Pre-registration `stepN1c_prereg.md` (commit 66381cf, 13:48), before the depth frames were downloaded.
+- Focused review: multi-object trackers (RBOT, ICG, Schmaltz 2007) handle occlusion with a joint depth buffer.
+  FoundationPose + SAM2 pipelines (GearTrack/SuperPose, STORM, RGBTrack) report no stacked-object cases.
+- Depth: 34 frames of `cache/depth/public/ep23/depths_fs0.5.npy` (325 × 1000 × 1600 f4) by HTTP range request, sampled
+  [::4, ::4]; nothing else downloaded.
+- `scripts/n1c_split.py`: H-split 27/27 not falsified; reference (unsplit) 25/27; GT-free choice 21/27; no harm at
+  149–155 (≤ 0.4 % removed); sanity D − Z1 +4 mm.
+- Post hoc (the FoundationPose source was read by a fetch subagent): `register` uses `ob_mask` only for the initial
+  translation (bbox centre at the median in-mask depth) and a ≥ 4-pixel gate. The refiner and scorer see the full
+  RGB-D.
+  - 24 merged proposals: the initial translation is 34 mm from board 2 and 95 mm from board 1 (medians; split 28 / 107).
+  - The registered pose is 106 mm from board 2 and 10 mm from board 1; nearer board 2 in 0 of 24.
+- Correction to the N1b README: "segmentation" → "registration". The N1b post-hoc shares counted hidden samples.
+- [H] Next: masked-depth registration; GPU check about $0.35–0.45; waiting for the owner's go-ahead. Full rows:
+  `runs/20261205-handguard23b-b44538e/posthoc/n1c_*_full.json`.
+
+## 2026-12-05 14:05 UTC: owner "Go ahead" (14:00) with the N1d GPU check; box 64248572 created
+- Pre-registration `stepN1d_prereg.md`. Code: `scripts/n1d_prep.py` (GT-free split masks, uploaded to
+  `inputs/n1d-20261205/n1d_masks.npz` in the store), `scripts/n1d_register.py` (box), `scripts/n1d_score.py`, job
+  `ops/jobs/maskdepth_23.sh`. Commit cbd649c.
+- Mock (CPU): 465 registrations planned (A 30, B 30, C 193, D 212). The scorer on the dump poses reproduces N1b Q1.
+  The hand replay matches the online d / wrist exactly (272 candidates).
+- 14:05 UTC: box 64248572, RTX PRO 6000 Max-Q, France (offer 63044494, $1.415/h), run `20261205-maskdepth23-cbd649c`:
+  `ops/vast.sh V2D_COMMIT=cbd649c… SETUP=none DISK=80 create 63044494 20261205-maskdepth23-cbd649c
+  'bash ops/jobs/maskdepth_23.sh'`. Credit before $2.743. Ledger planned $0.45.
+
+## 2026-12-05 14:16 UTC: N1d result (box 64248572, $0.23): masked-depth registration recovers the carried board per frame
+- Run `20261205-maskdepth23-cbd649c`: job 14:07:47–14:15:03 (env 87 s; 465 registrations in 324 s, median 0.65 s),
+  rc 0, self-destroyed 14:15. Credit 2.743 → 2.509: **$0.23** (estimate $0.35–0.45). Ledger actual added.
+- `n1d_score.py` (`results/n1d-20261205/n1d_score.json`):
+  - H-md not falsified: arm C (split + masked depth) near in 26 of 27 carry frames, best 1.9–8.5 mm; frame 224 missed
+    (56 mm).
+  - H-md-ctl not falsified: arm A vs the dump 0.8 mm; 0 of 27.
+  - B (split, full depth) 0 of 27; D (unsplit, masked depth) 3 of 27. 149–155: C 3 of 3.
+  - Hand replay = online values (272 of 272).
+  - GT-free rules on C: R0' precision 0.37 / recall 0.94; R2 0.36 / 0.91; R3 (wrist ≤ 10 cm, post hoc) 1.00 / 0.91,
+    26 carry frames with a near accept, 0 with a far accept, median 4.8 mm.
+  - Wrist: near 2.7–6.0 cm, far 10.1–33.6 cm.
+- Not yet a tracker: `track_one` still sees the full depth. [H] Next: integrate in perc2 (off by default), re-track
+  ep 23 (path metric) and a no-harm pass on the other public episodes, about $1–2; waiting for the owner.
+
+## 2026-12-05 15:45 UTC: owner "Go ahead" (~15:39) with N1e; box created
+- Pre-registration `stepN1e_prereg.md` (about 15:42).
+- **Code** (commit 696629c):
+  - `pipeline/perc2.py` env `HAND_RECOVER=1`, off by default: the hand guard only observes during tracking; a recovery
+    pass after tracking per separation event (split masks, masked-depth registration, acceptance by table test, hand
+    ≤ 3 cm, > 3 cm from other objects, wrist ≤ 10 cm; interpolation between accepted frames).
+  - `pipeline/stack_split.py`; `pipeline/hand_guard.py` records separation events with their hold grip.
+- **Mock** (`scratchpad n1e/mock/mock_loop3.py`):
+  - guard off: identical to the stored track;
+  - observe mode leaves the main-loop track unchanged;
+  - with the accept bar relaxed (mock only), the accept path replaces frames exactly and a 3-frame gap is interpolated
+    (≤ 1.9 mm from the fake truth).
+- **Job** `ops/jobs/handrecover.sh`: ep 23 (+ video_fit, identity_fix, mkref hgrec) in parallel with a no-harm pass
+  on 16 public episodes, compared with step 3.
+- 15:45 UTC: run `20261205-handrecover-696629c` on offer 64246847 (RTX PRO 6000 Max-Q, Finland, $1.46/h, $1.33/TB):
+  `ops/vast.sh V2D_COMMIT=696629c… SETUP=none DISK=80 create 64246847 20261205-handrecover-696629c
+  'bash ops/jobs/handrecover.sh'`. Credit before $2.509. Ledger planned $1.70.
+
+## 2026-12-05 15:57 UTC: N1e running; scorer committed; ep 0 no-harm finding
+- 15:48: `scripts/score_n1e.py` committed (b1531565) before any output existed. It ran end to end on a stand-in built
+  from the N1b grip arm.
+- Box 64260709: env 179 s, data at 15:50; ep 23 and the no-harm stream started 15:50–15:51.
+- **ep 0 no-harm (15:52):** no separation. white_pot_lid is bit-identical to step 3, but white_pot differs by up to
+  2.79 mm (4 of 373 frames over 1 mm), from frame 0 on. Under the pre-registered H-rec3 rule this counts as harm.
+- **Cause found (post hoc, GT-free):**
+  - perc2 code up to estimator creation (`perc2.py:425`) is unchanged since 3c18f06, yet the white_pot
+    FoundationPose diameter differs between the logs: 0.36308 m / 420 points at step 3, 0.36326 m / 421 points now.
+  - FoundationPose's `reset_object` takes the diameter from `np.random.choice` of 10000 vertices when a mesh has more,
+    and perc2 never seeds numpy's global RNG.
+  - Simulated 200 draws for white_pot (11859 vertices): 0.36308 in 10 % of draws, 0.36326 (the full diameter) in 79 %.
+  - Library meshes above 10000 vertices: white_pot, water_pitcher, plastic_dish_rack. Their tracks are not
+    reproducible run to run. The board episodes were (N1 off arm and ep 24: 0.000 mm), which is why this never showed
+    before.
+- `scripts/n1e_posthoc_diam.py` (post hoc, written before the other episodes' outputs were read) tests whether every
+  no-harm difference without a separation is a changed-diameter object, with all other objects bit-identical.
+- [H] Pipeline fix to propose later: seed the RNG (or fix the sample) before estimator creation so the large meshes
+  track reproducibly. It changes those objects' tracks, so it needs the owner's decision and a re-run.
+
+## 2026-12-05 16:04 UTC: N1e box lost its GPU; retry on another host
+- Run `20261205-handrecover-696629c` (box 64260709, Finland):
+  - no-harm eps 0, 2 and 11 finished (rc 0, 45–90 s each);
+  - ep 23 was in the recovery pass at frame 165 (227 s) when FoundationPose `register` raised `CUDA error:
+    unspecified launch failure`;
+  - after that `nvidia-smi` found no device ("Unable to determine the device handle for GPU0 … Unknown Error"), and
+    every later episode failed at CUDA initialisation (rc 1 in 9–21 s);
+  - disk 38 %, RAM 4 of 125 GB: not out of memory or disk.
+  - Read as a host GPU fault: a code fault gives an illegal-access error in one process and leaves the device
+    visible. N1d ran the same masked-depth registration 465 times without trouble. Not proven.
+  - The ep 23 log in the store was overwritten by mkref's perception re-run after the failure; the 15:55:03 version is
+    in the store history (commit e8a335265b).
+  - Self-destroyed about 16:00. Credit 2.509 → 2.127: **$0.38** (ledger actual).
+- Post hoc (`n1e_posthoc_diam.py`) on eps 0, 2, 11: no separations; the only moved object is white_pot (2.79 and
+  1.17 mm), whose FoundationPose diameter differs from step 3's in both. Every other object is bit-identical.
+- **Retry** (same N1e approval; total about $1.2, within $1–2):
+  - Job commit 98eab1d. `pipeline/` is unchanged from 696629c. The job stops at once on GPU loss, skips ep 23's
+    follow-ups when perc2 leaves no poses, and runs only the 13 remaining no-harm episodes.
+  - `ops/vast.sh V2D_COMMIT=98eab1d… SETUP=none DISK=80 create 44105437 20261205-handrecover2-98eab1d
+    'NOHARM="13 21 22 24 26 31 39 40 41 42 43 44 45" bash ops/jobs/handrecover.sh'`.
+  - Box 64262519, RTX PRO 6000 Max-Q, Germany, $1.015/h, $2.67/TB. Created 16:02. Ledger planned $0.85.
+
+## 2026-12-05 16:36 UTC: first retry host ~100× slow; destroyed; second retry
+- Box 64262519 (Germany, offer 44105437) took 5 min for env, then ran ~100× slow on CPU:
+  - 158 s to read ep 23's frames (1.5 s on the first box), 655 s to load the cached depth (1.8 s);
+  - ep 13 needed 415 s to reach its first detection; GPU at 0 %;
+  - a 2000×2000 numpy matmul did not finish in 70 s. Disk reads were 703 MB/s.
+- No episode had finished after 21 min of tracking, and the expected time was far beyond the approval. Destroyed by
+  hand at 16:34. This was a broken host, not a time cutoff on a job making progress. Credit 2.127 → 1.553: **$0.57**
+  (ledger actual).
+- Job commit 3e47e62 adds a host check at start: a 5e6 Python loop (≤ 3 s) and three 1500² numpy matmuls (≤ 10 s);
+  a slow host exits at once and the box destroys itself. Local: 0.18 / 0.16 s. `pipeline/` unchanged from 696629c.
+- **Second retry:**
+  - `ops/vast.sh V2D_COMMIT=3e47e62… SETUP=none DISK=80 create 58647077 20261205-handrecover3-3e47e62
+    'NOHARM="13 21 22 24 26 31 39 40 41 42 43 44 45" bash ops/jobs/handrecover.sh'`.
+  - Box 64266538, RTX PRO 6000 WS, Czechia, $1.539/h, $2.67/TB. Ledger planned $0.90.
+  - N1e so far $0.95; with this run about $1.85, inside the approved $1–2. If this attempt fails, stop and ask the
+    owner.
+
+## 2026-12-05 17:14 UTC: N1e RESULT (`results/n1e-20261205/`)
+- Retry 2 (box 64266538, Czechia): host check 0.29 / 0.17 s; job 16:38–17:07, rc 0; self-destroyed 17:08.
+  **$0.92**. N1e total **$1.87** (2.509 → 0.631; estimate $1.2–1.7; failed hosts $0.95). Ledger actual added.
+- ep 23: separation at 149 (held 146), as in N1b.
+  - The recovery pass ran 147–248: 579 registrations, 1,177 s.
+  - Accepted 94 frames, 149–242, without a gap. Accepted wrist 2.1–6.4 cm; rejected wrist ≥ 11.3 cm.
+  - The new reference passes `qa_ref` (no reasons). video_fit of physical board 2: 0.951 vs 0.763 off.
+- **H-rec1 falsified:** board 2 ADD-S median 16.7 mm but centroid > 20 mm in 25.2 % of frames (off: 16.1 mm, 84 %).
+  - Post hoc (`n1e_posthoc_segments.py`): carry 149–242 has 0 of 94 frames over 20 mm (off: 94 of 94).
+  - The failure is the base track after the release (245–324, ADD-S 46–54 mm, board 2 on board 1 with the wrong
+    orientation, the same as the off arm), plus 6 grasp and release frames that pull the least-squares alignment.
+  - A fit on frames 0–144 (post hoc, not a verdict): 6.3 mm, 3.4 %.
+- Common alignment (descriptive): near in 94.9 % of frames 146–244 (off 0 %), 98.2 % overall (off 69.2 %).
+- **H-rec2 not falsified:** board 1 3.50 mm in both.
+- **H-rec3 falsified:** no separation on any of the 16 episodes, but 9 move > 1 mm.
+  - All differences are objects with a changed FoundationPose diameter (unseeded draw); every other object is
+    bit-identical (`n1e_posthoc_diam.py`, 16 of 16 episodes).
+- [H] Next:
+  - continue tracking from the last recovered pose on split depth after the release;
+  - start the pass before `held_at`;
+  - seed FoundationPose's diameter draw.
+- Pressure map on the new ep 23 reference running on CPU (descriptive).
+
+## 2026-12-05 17:24 UTC: N1e pressure map on the new ep 23 reference (CPU, descriptive)
+- `pressure_map.py` (anchor on) on refs/perc2hgrec/ep23 vs the N3 run on the step-3 track
+  (`results/n1e-20261205/pressure_map_ep23.json`; per-frame records at `runs/cpu-20261205-n1e-pm-65be930/`).
+- Board 2's right-hand hold is now one hold, 125–245 (was split 125–147 / 171–245).
+- Carry contacts within 10 mm of the true board: 17 % median (was 0 %).
+- Fmin Spearman ours vs truth-side:
+  - carry only −0.115 → 0.43;
+  - pooled 0.915 → 0.359 (the episode's step-1 H-pm now reads falsified).
+  - The pooled drop is a level offset: the truth-side carry Fmin is 156 N/kg because our contacts mostly miss the true
+    surface after transfer.
+- A 7–13 mm pose error is enough to track the board, not enough for contact-level force. The jitter hypothesis is
+  not supported (ours 39.7 N/kg, in line with board 1).
+
+## 2026-12-05 17:50 UTC: N1f prepared on CPU (owner "Sure" ~17:29)
+- `pipeline/perc2.py`, all three off by default:
+  - `REC_CONTINUE=1`: post-release `track_one` from the last recovered pose on depth split against the other objects;
+    table-test holds; it runs to the object's next recovery start or the end;
+  - `REC_BACK=6`: the recovery pass starts at `held_at` − 5. Those frames take the same tests and do not count for the
+    stop rules;
+  - `FP_SEED=0`: `new_est()` seeds numpy's global generator around each FoundationPose construction and restores it.
+- CPU tests (`docs/research/grasp-vision-2026-12-03/scripts/mock_n1f/`), all pass:
+  - `mock_loop4.py`, fake FoundationPose on the G1 ep 23 track:
+    - flags off: poses, GLOG and `recover_log` equal the committed N1e perc2;
+    - REC_BACK: start 141, forward accepted frames and end unchanged;
+    - REC_CONTINUE: `set_last` then `track_one` on every frame after the last accepted one; depth zeroed exactly on
+      the drop map from the other objects' final poses; holds on table-test failures; stops at a second event's start;
+    - no event: equal to N1e.
+  - `seed_test.py`: the seeded draw repeats, the generator state is restored, and unseeded behaviour is unchanged.
+  - `diam_table.py`: the seed-0 draw simulated on CPU gives white_pot 0.3632638348 and plastic_dish_rack
+    0.5017664026. Both match diameters logged by step 3 or N1e to 10 digits. water_pitcher's 0.4275720255 is new.
+- Pre-registration `stepN1f_prereg.md` (about 17:44): H-cont1 (primary: board 2 tracked), H-cont2 (post-release), H-cont3
+  (frames 145–148), H-cont4 (board 1), H-seed1 (repeats of eps 13 and 21 bit-identical), H-seed2 (every object equals
+  its predicted twin), H-seed3 (no separation, no tracked-to-untracked).
+- Scorer `scripts/score_n1f.py`: tested on a stand-in from the N1e outputs; it reproduces the N1e segment numbers.
+- Job `ops/jobs/n1f.sh`:
+  - stream A: ep 23 + video_fit + identity_fix + mkref hgrec2;
+  - stream B: 16 episodes with hands, repeats of 13 and 21, and eps 12 and 27 with FP_SEED alone;
+  - dry-run here with stubbed GPU tools: rc 0, 21 perc2 calls with the right flags and outputs.
+- Plan: one RTX PRO 6000 box, about 45–50 min, about $1.1–1.3. Vast credit $0.63, so the run waits for the owner's
+  top-up.
+
+## 2026-12-05 18:32 UTC: N1f GPU run started
+- Owner topped up $10 at about 18:30 ("okay we have 10 bucks go crazy"). Credit $10.63; the ledger has the budget
+  line and the planned run line ($1.2).
+- Box 64279869: RTX PRO 6000 WS, British Columbia, offer 58492825, $1.346/h. Run `20261205-n1f-54eb9c4`, code
+  54eb9c4 (uploaded with `ops/code_to_store.sh`).
+  - Command: `ops/vast.sh V2D_COMMIT=54eb9c4… SETUP=none DISK=80 create 58492825 20261205-n1f-54eb9c4
+    'bash ops/jobs/n1f.sh'`.
+  - The first choice, offer 48618648 (South Korea, $1.16/h), was gone at create.
+
+## 2026-12-05 18:38 UTC: N1g pre-registered (held-out, GT-free check on the 20 eval episodes), before N1f's results
+- Why: recovery was developed on one public episode (ep 23), and the trigger has never fired elsewhere. Eval episodes
+  have no ground truth and were never used for this rule.
+  - MediaPipe hands exist for all 20 (`runs/20261024-ev*/refs/perc2mck/ep<N>/hands.npz`, checked in the store).
+  - Depth caches exist at `cache/depth/eval/ep<N>`, and the 24 Oct eval perc2 poses are kept for a VO check.
+- `stepN1g_prereg.md`:
+  - the configuration follows from the public N1f verdicts by a rule fixed now;
+  - VO precondition;
+  - H-gen1: the trigger fires on ≤ 2 valid eval episodes;
+  - H-gen2: where recovery acts, the recovered object's video_fit over the changed frames is not below the base run's.
+- `ops/jobs/n1g_eval.sh`, dry-run here with stubs: rc 0, 20 episodes in two streams; the base run and video_fit run only
+  where an event accepted frames.
+- `video_fit.py`: optional `VF_FRAMES=1` per-frame scores. The default output is unchanged.
+- Cost estimate about $1.0–1.4. To launch after N1f, within the owner's $10.
+- Side note (CPU, descriptive, N3 per-hold data): contacts within 10 mm of the true surface are 0.50–0.94 per hold
+  (median 0.8 at path error ≤ 4 mm, 0.68 above). The correlation with path error is weak (ρ −0.33), driven by ep 23
+  board 2.
+
+## 2026-12-05 19:15 UTC: N1f ep 23 scored (rest of the run still going)
+- ep 23 finished on the box at 19:08: the pass ran from 141, accepted 98 frames (141–144 and 149–242) and interpolated 4.
+  The continuation ran 243–324 with 0 holds. Recovery took 1,346 s.
+- Identity-fixed outputs were pulled from the store and scored with the pre-registered `score_n1f.py`. The seed
+  hypotheses show MISSING until stream B finishes.
+  - **H-cont1 not falsified:** physical board 2 is tracked: ADD-S median 3.3 mm, p90 5.6 mm, centroid > 20 mm in
+    0.6 % of frames (2 frames, 145 and 147). N1e: 16.7 mm and 25.2 %.
+  - **H-cont2 not falsified:** 243–324 is 2.8 mm (N1e 46 mm).
+  - **H-cont3 not falsified:** 145–148 is 15.1 mm (N1e 98 mm).
+  - **H-cont4 not falsified:** board 1 3.5 vs 3.5 mm.
+  - Segments under the pre-registered fit: 0–144 3.4, 145–148 15.1, 149–242 3.7, 243–324 2.8 mm.
+  - The forward accepted frames equal N1e's (deterministic).
+  - video_fit (GT-free) of raw wooden_piece_1 (= physical board 2): 0.951, p10 0.900 (N1e p10 0.706).

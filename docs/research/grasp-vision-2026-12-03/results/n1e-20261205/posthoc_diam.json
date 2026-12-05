@@ -1,0 +1,302 @@
+{
+ "definitions": "N1e POST-HOC check (not pre-registered; written 2026-12-05 ~15:57 UTC after ep 0's no-harm result, before the other\nepisodes' outputs were read). GT-free: reads only perc2 logs and poses.\n\nFinding that prompted it: on ep 0 no separation fired, yet white_pot moved up to 2.8 mm from the stored step-3 track\nwhile white_pot_lid was bit-identical. FoundationPose's reset_object computes the object diameter from\nnp.random.choice(10000) of the mesh vertices when the mesh has more than 10000 (perc2 never seeds numpy's global RNG);\nthe diameter sets the voxel size and the sampled model points. Library meshes above 10000 vertices: white_pot (11859),\nwater_pitcher (15914), plastic_dish_rack (16438). The two white_pot diameters in the logs (0.36308 step 3, 0.36326\nN1e) are both outcomes of that draw (simulated: 10 % and 79 % of draws).\n\nCheck, per no-harm episode without a separation event: the objects whose pose differs from step 3 (max translation\ndifference > 0.01 mm) are exactly the objects whose FoundationPose diameter differs between the two logs. Falsified by\nany object that moves with an unchanged diameter (the recovery code, or something else, would then be changing the\ntrack), or by an unchanged-diameter object that is not bit-identical.\nUsage: python n1e_posthoc_diam.py N1E_RUN_DIR STEP3_RUN_DIR OUT.json\nN1E_RUN_DIR/results/handrecover/ep<N>/{log.txt,noharm.json,poses.npz}; STEP3_RUN_DIR/results/meshtrack/v2/ep<N>/{log.txt,poses.npz}.",
+ "episodes": {
+  "0": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36326383482604035,
+     "diam_step3": 0.3630827753405666,
+     "diameter_changed": true,
+     "max_mm": 2.786,
+     "frames_over_1mm": 4,
+     "first_frame_over_0.01mm": 0
+    },
+    "white_pot_lid": {
+     "diam_n1e": 0.19091300136759162,
+     "diam_step3": 0.19091300136759162,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "2": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36311835989141733,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": true,
+     "max_mm": 1.174,
+     "frames_over_1mm": 2,
+     "first_frame_over_0.01mm": 0
+    },
+    "white_pot_lid": {
+     "diam_n1e": 0.19091300136759162,
+     "diam_step3": 0.19091300136759162,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "11": {
+   "separations": 0,
+   "objects": {
+    "blue_cup": {
+     "diam_n1e": 0.1824265836818484,
+     "diam_step3": 0.1824265836818484,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "beige_cup": {
+     "diam_n1e": 0.18942570377034845,
+     "diam_step3": 0.18942570377034845,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "13": {
+   "separations": 0,
+   "objects": {
+    "blue_cup": {
+     "diam_n1e": 0.1824265836818484,
+     "diam_step3": 0.1824265836818484,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "plastic_dish_rack": {
+     "diam_n1e": 0.5002755679547553,
+     "diam_step3": 0.49955211180615117,
+     "diameter_changed": true,
+     "max_mm": 2.436,
+     "frames_over_1mm": 1,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "21": {
+   "separations": 0,
+   "objects": {
+    "blue_cup": {
+     "diam_n1e": 0.1824265836818484,
+     "diam_step3": 0.1824265836818484,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "water_pitcher": {
+     "diam_n1e": 0.4257050434412108,
+     "diam_step3": 0.4264211930818341,
+     "diameter_changed": true,
+     "max_mm": 1.499,
+     "frames_over_1mm": 3,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "22": {
+   "separations": 0,
+   "objects": {
+    "blue_cup": {
+     "diam_n1e": 0.1824265836818484,
+     "diam_step3": 0.1824265836818484,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "water_pitcher": {
+     "diam_n1e": 0.426925012785223,
+     "diam_step3": 0.426925012785223,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "24": {
+   "separations": 0,
+   "objects": {
+    "wooden_piece_1": {
+     "diam_n1e": 0.2552465600938889,
+     "diam_step3": 0.2552465600938889,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "wooden_piece_2": {
+     "diam_n1e": 0.2594897924307313,
+     "diam_step3": 0.2594897924307313,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "26": {
+   "separations": 0,
+   "objects": {
+    "plastic_dish_rack": {
+     "diam_n1e": 0.5017664026408136,
+     "diam_step3": 0.5017930920188484,
+     "diameter_changed": true,
+     "max_mm": 1.073,
+     "frames_over_1mm": 2,
+     "first_frame_over_0.01mm": 0
+    },
+    "white_pot": {
+     "diam_n1e": 0.36326383482604035,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "31": {
+   "separations": 0,
+   "objects": {
+    "mini_sweeper": {
+     "diam_n1e": 0.1551000093754931,
+     "diam_step3": 0.1551000093754931,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    },
+    "plastic_dish_rack": {
+     "diam_n1e": 0.5017930920188484,
+     "diam_step3": 0.5017664026408136,
+     "diameter_changed": true,
+     "max_mm": 1.533,
+     "frames_over_1mm": 5,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "39": {
+   "separations": 0,
+   "objects": {
+    "mini_dust_pan": {
+     "diam_n1e": 0.191967065535644,
+     "diam_step3": 0.191967065535644,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "40": {
+   "separations": 0,
+   "objects": {
+    "mini_dust_pan": {
+     "diam_n1e": 0.191967065535644,
+     "diam_step3": 0.191967065535644,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  },
+  "41": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36311835989141733,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": true,
+     "max_mm": 1.469,
+     "frames_over_1mm": 6,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "42": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36326383482604035,
+     "diam_step3": 0.3630827753405666,
+     "diameter_changed": true,
+     "max_mm": 1.255,
+     "frames_over_1mm": 4,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "43": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.3630827753405666,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": true,
+     "max_mm": 4.897,
+     "frames_over_1mm": 13,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "44": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36298131243380366,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": true,
+     "max_mm": 0.601,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": 0
+    }
+   },
+   "explained": true
+  },
+  "45": {
+   "separations": 0,
+   "objects": {
+    "white_pot": {
+     "diam_n1e": 0.36326383482604035,
+     "diam_step3": 0.36326383482604035,
+     "diameter_changed": false,
+     "max_mm": 0.0,
+     "frames_over_1mm": 0,
+     "first_frame_over_0.01mm": null
+    }
+   },
+   "explained": true
+  }
+ },
+ "verdict": "every moved object is a changed-diameter object and every other object is bit-identical"
+}

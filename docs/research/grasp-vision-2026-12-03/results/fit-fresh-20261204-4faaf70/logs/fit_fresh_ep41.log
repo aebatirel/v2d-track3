@@ -1,0 +1,52 @@
+41 holds 3 lifted 194 [98.5, 61.4, 9.6]
+{
+ "holds": 3,
+ "holds_registered": 3,
+ "lifted_frames": 194,
+ "mp": {
+  "feasibility": 0.809,
+  "median_thumb_share": 0.722
+ },
+ "prox10_T": {
+  "feasibility": 0.907,
+  "within10_registered": 0.797,
+  "median_thumb_share": 0.652,
+  "contacts_per_frame_p50": 123.0
+ },
+ "prox10_A": {
+  "feasibility": 0.969,
+  "within10_registered": 0.756,
+  "median_thumb_share": 0.88,
+  "contacts_per_frame_p50": 127.0
+ },
+ "gate10_T": {
+  "feasibility": 0.861,
+  "within10_registered": 0.82,
+  "median_thumb_share": 0.597,
+  "contacts_per_frame_p50": 74.5
+ },
+ "gate10_A": {
+  "feasibility": 0.923,
+  "within10_registered": 0.774,
+  "median_thumb_share": 0.88,
+  "contacts_per_frame_p50": 99.5
+ },
+ "grasp_T": {
+  "opposition": 0.64,
+  "penetration": 0.434,
+  "plausible": 0.328,
+  "frames": 408
+ },
+ "image_px_T_median_over_holds": 69.28,
+ "grasp_A": {
+  "opposition": 0.89,
+  "penetration": 0.051,
+  "plausible": 0.838,
+  "frames": 408
+ },
+ "image_px_A_median_over_holds": 32.18
+}
+{
+ "H-fit": "not falsified",
+ "H-prox": "not falsified"
+}

@@ -1,0 +1,160 @@
+{
+ "per_episode": {
+  "0": {
+   "holds": 3,
+   "objects": [
+    "white_pot",
+    "white_pot_lid"
+   ],
+   "frames": 106,
+   "agree": 0.906,
+   "rho": 0.81
+  },
+  "11": {
+   "holds": 4,
+   "objects": [
+    "beige_cup",
+    "blue_cup"
+   ],
+   "frames": 64,
+   "agree": 1.0,
+   "rho": 0.829
+  },
+  "13": {
+   "holds": 2,
+   "objects": [
+    "blue_cup"
+   ],
+   "frames": 73,
+   "agree": 1.0,
+   "rho": 0.858
+  },
+  "22": {
+   "holds": 2,
+   "objects": [
+    "blue_cup",
+    "water_pitcher"
+   ],
+   "frames": 99,
+   "agree": 1.0,
+   "rho": 0.459
+  },
+  "23": {
+   "holds": 5,
+   "objects": [
+    "wooden_piece_1",
+    "wooden_piece_2"
+   ],
+   "frames": 293,
+   "agree": 0.881,
+   "rho": 0.916
+  },
+  "26": {
+   "holds": 1,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 28,
+   "agree": 1.0,
+   "rho": 0.768
+  },
+  "40": {
+   "holds": 2,
+   "objects": [
+    "mini_dust_pan"
+   ],
+   "frames": 156,
+   "agree": 1.0,
+   "rho": 0.557
+  },
+  "41": {
+   "holds": 3,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 193,
+   "agree": 0.969,
+   "rho": 0.954
+  },
+  "42": {
+   "holds": 3,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 130,
+   "agree": 0.915,
+   "rho": 0.702
+  },
+  "43": {
+   "holds": 4,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 193,
+   "agree": 1.0,
+   "rho": 0.834
+  },
+  "44": {
+   "holds": 2,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 90,
+   "agree": 1.0,
+   "rho": 0.424
+  },
+  "45": {
+   "holds": 5,
+   "objects": [
+    "white_pot"
+   ],
+   "frames": 131,
+   "agree": 1.0,
+   "rho": 0.967
+  }
+ },
+ "centroid_label": {
+  "holds": 36,
+  "untracked_holds": [
+   [
+    11,
+    "blue_cup",
+    "l",
+    45
+   ],
+   [
+    11,
+    "blue_cup",
+    "r",
+    20
+   ],
+   [
+    23,
+    "wooden_piece_2",
+    "r",
+    22
+   ],
+   [
+    23,
+    "wooden_piece_2",
+    "r",
+    74
+   ],
+   [
+    23,
+    "wooden_piece_2",
+    "l",
+    27
+   ]
+  ],
+  "share_tracked": 0.861,
+  "H-pm_on_centroid_tracked": {
+   "frames": 1449,
+   "feasibility_agreement": 0.981,
+   "feasible_D": 0.962,
+   "spearman_Fmin_mu1": 0.934,
+   "pairs": 1394,
+   "share_total_variation_median": 0.273
+  }
+ }
+}

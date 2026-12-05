@@ -1,0 +1,34 @@
+ok   A recover=False: poses equal old
+ok   A recover=False: GLOG equal old
+ok   A recover=True: poses equal old
+ok   A recover=True: GLOG equal old
+ok   A: recover_log equal old
+   A event: {'object': 'wooden_piece_1', 'frame': 149, 'held_at': 146, 'start': 147, 'end': 325, 'accepted': 175, 'first': 149, 'last': 323, 'interpolated': 0}
+   B event: {'start': 141, 'end': 325, 'accepted': 180, 'first': 141, 'last': 323, 'interpolated': 3}
+ok   B: start = held_at-5
+ok   B: forward accepted frames and end as A
+ok   B: candidates tried on back frames
+   B: back frames accepted [141, 142, 143, 144, 146] frames changed vs A [145, 146, 147, 148]
+ok   B: changes only inside [start, end)
+ok   B: other object unchanged
+   C event: {'start': 147, 'end': 255, 'accepted': 101, 'first': 149, 'last': 249, 'continued': {'from': 249, 'to': 324, 'frames': 75, 'held': 5, 'sec': 0.6}}
+ok   C: last accepted before the tail gap
+ok   C: set_last(acc[last]) before the first continuation track_one
+ok   C: track_one on every frame last+1..N-1 in order
+ok   C: depth zeroed exactly on the drop map
+ok   C: drop map built from the other objects' final poses at that frame
+ok   C: frames 260-264 hold the last plausible world pose
+ok   C: other continuation frames = track_one outputs
+ok   C: continuation follows the recovered (carried) mode, not the base track
+ok   C: frames <= last as without continuation
+ok   C: other object unchanged
+ok   C: continuation summary
+ok   D back=0: two events, second skipped or empty
+ok   D back=0: continuation stops at the second event's start
+ok   D back=0: frames from that start keep the no-continuation result
+ok   D back=6: two events, second skipped or empty
+ok   D back=6: continuation stops at the second event's start
+ok   D back=6: frames from that start keep the no-continuation result
+ok   E {'no_hands': True}: no event, poses equal old
+ok   E {'hg_on': False}: no event, poses equal old
+PASS
