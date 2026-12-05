@@ -47,6 +47,7 @@ class HandGuard:
         self.jobj = {}      # (object, side) -> {frame: joints in the object frame}, frames with d <= HOLD_M
         self.grip_ref = {}  # object -> hold grip at its latest separation (kept after re-acquisition, for analysis)
         self.lost = {}      # object -> {'side', 'since', 'last_meas'}
+        self.seps = []      # every separation event with its hold grip (N1e recovery pass)
         self.log = []
 
     def _surf(self, n, i, X):
@@ -81,6 +82,7 @@ class HandGuard:
                 self.lost[n] = {'side': s, 'since': i, 'last_meas': i,
                                 'grip': np.median(np.stack([J[f] for f in fr]), 0) if fr else None}
                 self.grip_ref[n] = self.lost[n]['grip']
+                self.seps.append({'object': n, 'frame': i, 'hand': s, 'held_at': g, 'grip': self.lost[n]['grip']})
                 self.log.append({'object': n, 'event': 'separated', 'frame': i, 'hand': s, 'held_at': g,
                                  'd_cm': round(100 * d, 1), 'move_cm': round(100 * float(np.linalg.norm(c - cg)), 1)})
                 return s
