@@ -130,3 +130,24 @@ Found while matching the simulator's settings. Nothing has been simulated yet.
   - The gripper sits at the pre-grasp pose from frame 0.
   - The penetration check is against the held object, the table and the ground, as written. Contact with the other
     ep18 object is reported, not used.
+
+## Amendment 2 (2026-12-05 about 22:56 UTC): couple the fingers as on the real Franka hand
+- **What was found.** The first run (9f5ca00d, 22:52, 10 ms) found **no load-feasible candidate on any hold**
+  (0 of 32 kept on the ep39 pan, 0 of 49 on the ep18 pan, 0 of 316 on the ep18 sweeper).
+  - Cause: with two fingers each pushed by the same force and **not coupled**, the net force along the closing axis
+    is always zero. So no load with a component along that axis can be held (until a finger hits its joint limit).
+    The LP was right; the design was wrong.
+  - A synthetic check confirms the LP itself: two 4-point pads, load perpendicular to the axis, gives F = 1.47 N at
+    the COM and 29.4 N with the COM 10 cm away, as expected at μ 1.
+  - The real Franka hand, and Menagerie's model, couple the fingers (a joint equality).
+- **Seen before this amendment:** that run also rolled out G0 (the only arm it could select), at 70 N:
+  ep39 pan 0.175 (the floor; the jaws close on air because the palm hits the pan 13 mm short of the grasp pose);
+  ep18 0.354 / 0.375. These are kept in scratch (`f1/v0_independent_fingers/`) and in the results as "v0".
+  - Nothing was tuned on them. The change below follows from the hardware and the LP.
+- **Change:**
+  - The fingers are coupled by Menagerie's joint equality (q_L = q_R; solref 0.005 1, solimp 0.95 0.99 0.001).
+  - Each finger's actuator still pushes with F, so the jaws squeeze with F on average. The coupling carries the
+    difference, as in the real hand.
+  - **LP:** the sum of the two fingers' contact forces along their closing directions = 2F (was: each = F). Both
+    fingers must touch.
+- Everything else as pre-registered and in amendment 1. The whole protocol is rerun, G0 included.
