@@ -7,6 +7,10 @@
 #           each compared with the stored step-3 v2 track (separation events, max pose differences).
 # Launch with SETUP=none:  ops/vast.sh SETUP=none create <offer> <run> 'bash ops/jobs/handrecover.sh'
 # NEEDS AN RTX PRO 6000 (sm_120 env snapshot). Outputs: /content/results/handrecover/ep<N>/, /content/refs/perc2hgrec/ep23/.
+# Retry (16:02 UTC) after run 20261205-handrecover-696629c lost its GPU mid-run (CUDA "unspecified launch failure",
+# then no device in nvidia-smi): NOHARM limited to the episodes not yet done; a lost GPU stops the job at once
+# (marker /content/gpu_lost); stream A skips its later steps if perc2 left no poses.npz (the first run's mkref re-ran
+# perception and overwrote the ep 23 log). pipeline/ code unchanged from 696629c.
 . /content/v2d-track3/ops/box/lib.sh
 set -u
 P=$REPO_DIR/pipeline; J=/content/job.log; O=/content/results/handrecover; mkdir -p $O
@@ -42,6 +46,9 @@ run_ep() {     # perc2 with the hand guard (observe) + recovery on episode $1; c
   ln -sf /content/cache/depth/ep$ep/depths_fs0.5.npy $D/depths_fs0.5.npy
   ( KF_MIN=120 EP=$ep OUT=$D SPLIT=public MESH_DIR=$LIB HAND_GUARD=/content/hands/ep$ep/hands.npz HAND_RECOVER=1 \
       python $P/perc2.py > $D/log.txt 2>&1 ); local rc=$?
+  if [ $rc -ne 0 ] && ! nvidia-smi -L > /dev/null 2>&1; then
+    touch /content/gpu_lost; log "GPU LOST after ep$ep (rc=$rc): $(nvidia-smi -L 2>&1 | head -2 | tr '\n' ' ')" >> $J
+  fi
   python - $D /content/step3/ep$ep/poses.npz > $D/noharm.json 2>> $D/noharm.log <<'PY'
 import json, sys, numpy as np
 D, S = sys.argv[1], sys.argv[2]
@@ -65,6 +72,8 @@ streamA() {
   fetch_ep 23
   log "ep23 inputs: hands $(ls /content/hands/ep23/*.npz 2> /dev/null | wc -l)/2, depth $([ -s /content/cache/depth/ep23/depths_fs0.5.npy ] && echo ok || echo MISSING)" >> $J
   run_ep 23
+  [ -s $D/poses.npz ] || { log "ep23 perc2 FAILED (no poses.npz): stream A stops; $(grep -a -m3 'Error' $D/log.txt | cut -c1-200 | tr '\n' ' ')" >> $J
+                           bash $OPS/store.sh push-run > /dev/null 2>&1 || true; return 1; }
   vf=$(python $GS/video_fit.py 23 $D $LIB $D/video_fit.json 3 2>> $D/video_fit.log | tail -1 | cut -c1-200)
   python $P/identity_fix.py /content/t3/v/ep23_c.mp4 /content/t3/calib.json $D $REPO_DIR/meshes/library_v3/wooden_piece_1.glb \
     $REPO_DIR/meshes/library_v3/wooden_piece_2.glb >> $D/identity_fix.log 2>&1 || log "ep23 identity_fix FAILED" >> $J
@@ -87,6 +96,7 @@ pidA=$!
 set -- $NOHARM
 fetch_ep $1
 while [ $# -gt 0 ]; do
+  [ -e /content/gpu_lost ] && { log "GPU lost: stream B stops before ep$1" >> $J; break; }
   ep=$1; shift
   [ $# -gt 0 ] && { fetch_ep $1 & pf=$!; } || pf=""
   label "hrec: no-harm ep$ep"
@@ -96,6 +106,7 @@ while [ $# -gt 0 ]; do
   bash $OPS/store.sh push-run > /dev/null 2>&1 || true
 done
 label "hrec: waiting for ep23"
+while kill -0 $pidA 2> /dev/null; do [ -e /content/gpu_lost ] && { log "GPU lost: stopping stream A" >> $J; pkill -f perc2.py; kill $pidA; break; }; sleep 20; done
 wait $pidA; log "stream A rc=$? ($(el))" >> $J
 log "handrecover done: no-harm $(grep -l '"separations": \[\]' $O/ep*/noharm.json 2> /dev/null | wc -l) episodes without separation ($(el))" >> $J
 bash $OPS/store.sh push-run > /dev/null 2>&1 || true
