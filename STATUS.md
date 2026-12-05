@@ -195,6 +195,20 @@
     - **19:57 CPU-only policy:** the simulator (FlashCHORD) is in the store's env snapshot (`workspace/v2d`). Fetching
       it here (16 GB at about 100 MB/s) to check it runs on CPU; then a pre-registered test.
     - Credit $8.77 at 19:54, with both boxes running.
+    - **20:04 FlashCHORD runs on CPU here.** ep39 zero action, 1 world: copied grasp 0.168, GPU-searched grasp 0.805.
+      A warm replay takes 20 s per 16 s of video.
+    - **CPU1 running** (`stepCPU1_prereg.md`), 8 perturbed copies each:
+      - ep39: copied 0.170, GPU-searched (no RL) 0.787;
+      - ep18: copied 0.19 / 0.13, GPU-searched 0.40 / 0.45 (exact copy 0.28).
+      - RL on 24 Oct reached 0.999 / 0.992, so **H-C2 (no RL needed) is falsified**, as predicted.
+      - The CPU searches are running.
+    - **20:17 N1g RESULT** (`results/n1g-20261205/`, $0.95):
+      - H-gen1 not falsified: the trigger fired on 2 of 20 eval episodes, both on the spoon.
+      - **H-gen2 falsified on ep 33.** Recovery fixed a real spoon track failure (window 0.46 → 0.65 video_fit), but
+        `REC_CONTINUE` then lowered the fit after it (0.72 → 0.66).
+      - Ep 32 was a false trigger from hand assignment. Nothing was tuned on eval.
+    - **~20:16 owner:** try (a) robot fingertips on the pressure-map contact points (new IK) and (b) per-finger
+      squeeze from the needed force, again. Being built for CPU, pre-registered as CPU2.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

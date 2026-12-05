@@ -6826,3 +6826,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **Anchors [web, vendor figures]:** egocentric capture with labels about $15–50 per hour; an automated label API at
     $9 per video-hour; fixed-arm teleoperation about $28–150 per raw hour (+60 % for dexterous work); humanoid
     teleoperation $150–400 per hour.
+
+## 2026-12-05 20:17 UTC: N1g result: H-gen1 not falsified (2 of 20); H-gen2 falsified on ep 33 ($0.95)
+- **Run:** box 64286443, `20261205-n1g2-5424f5f`, 19:33–20:14 UTC. It destroyed itself. Ledger actual $0.95.
+- **Scored:** `score_n1g.py` → `results/n1g-20261205/score_n1g.json`.
+- **Triggers:** fired on ep 32 (left hand, f94; no frame accepted) and ep 33 (right hand, f186; 23 accepted,
+  19 interpolated, continuation 219–347).
+- **Visual check** (eval camera c, `ep32_strip.jpg` / `ep33_strip.jpg`):
+  - Both spoons stay in the right hand.
+  - Ep 32 is a false trigger from hand assignment: the bowl was in the cup the left hand held.
+  - Ep 33 is a real track failure: base video_fit 0.07 at f186.
+- **H-gen2 falsified:** changed frames 0.654 vs 0.674.
+  - Post-hoc split: the recovery window helps (0.463 → 0.651, 39 of 42 frames); the continuation hurts
+    (0.717 → 0.661).
+  - Not tuned. Next is a public-first test of a continuation stop rule (README).
+- **Owner, ~20:16 UTC:** try (a) fingertips onto the pressure-map contact points and (b) force-based squeeze, again.

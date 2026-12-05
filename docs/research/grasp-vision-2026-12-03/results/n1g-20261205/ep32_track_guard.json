@@ -1,0 +1,46 @@
+{
+ "blue_cup": {
+  "f0_retries": 0,
+  "implausible": 2,
+  "redetect": 2,
+  "reacquired": 2,
+  "held": 0,
+  "hand_sep": 0
+ },
+ "wooden_spoon": {
+  "f0_retries": 0,
+  "implausible": 0,
+  "redetect": 0,
+  "reacquired": 0,
+  "held": 0,
+  "hand_sep": 1
+ },
+ "hand_recover": [
+  {
+   "object": "wooden_spoon",
+   "frame": 94,
+   "hand": "left",
+   "held_at": 92,
+   "start": 87,
+   "end": 124,
+   "accepted": 0,
+   "first": null,
+   "last": null,
+   "interpolated": 0,
+   "registrations": 241,
+   "sec": 433.8,
+   "continued": null
+  }
+ ],
+ "hand_guard": [
+  {
+   "object": "wooden_spoon",
+   "event": "separated",
+   "frame": 94,
+   "hand": "left",
+   "held_at": 92,
+   "d_cm": 13.4,
+   "move_cm": 13.7
+  }
+ ]
+}
