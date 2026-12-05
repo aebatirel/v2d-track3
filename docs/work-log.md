@@ -6951,3 +6951,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Carry test** (rise ≥ half of the reference's): no arm carries. The robot palm in the copied wrist pose is 41–83 mm
   off the object.
 - **Still running:** A3 (CPU search from CPU2's A2, ep18 phase 1) and CPU1's ep18 search (phase 1).
+
+## 2026-12-05 21:28 UTC: CPU3 started: load-based robot grasp (CPU, $0); A3 ep18 result
+- **Owner, ~21:24 UTC:** "ok try the load-based grasp then".
+- **Pre-registration:** `stepCPU3_prereg.md` (e7d20919, time fix 253b4109), before any load grasp was built or
+  simulated.
+  - Only two 1-generation solver smoke runs were seen, and only their objective values. They showed the α = 0 plateau,
+    so infeasible candidates now score −(unbalanced fraction of the load).
+- **`pipeline/load_grasp.py`:**
+  - the pressure map's load on OUR reference (m Rᵀ(a − g) through the COM);
+  - robot contacts after closing the fingers (palm included);
+  - an LP load margin with finger torque limits;
+  - a cross-entropy search over the wrist pose from two seeds (our reference hand; CPU2's contact-IK wrist).
+- **Arms:** A6 (load grasp, uniform 0.4) and A7 (+ grasp lock force design sf 2, f_min 4).
+- **Hypotheses:** H-L0 (on ep39 the GPU-searched grasp has the highest margin among the evaluated grasps), H-L1
+  (A6 ≥ A0 + 0.05), H-L2 (A6 carries the ep39 pan), H-L3 (A7 ≥ A6 + 0.05).
+- **Run:** `cpu3_run.sh ... 39` and `... 18` in parallel, from 21:28.
+- **A3 (CPU2, ep18; search from A2):** 8-copy means 0.438 / 0.526 (exact 0.479 / 0.599). The October GPU search
+  without RL got 0.397 / 0.455. H-P3 waits for CPU1's ep18 cpu-searched arm.
