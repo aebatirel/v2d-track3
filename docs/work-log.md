@@ -6512,3 +6512,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Correction to the N1b README: "segmentation" → "registration". The N1b post-hoc shares counted hidden samples.
 - [H] Next: masked-depth registration; GPU check about $0.35–0.45; waiting for the owner's go-ahead. Full rows:
   `runs/20261205-handguard23b-b44538e/posthoc/n1c_*_full.json`.
+
+## 2026-12-05 14:05 UTC: owner "Go ahead" (14:00) with the N1d GPU check; box 64248572 created
+- Pre-registration `stepN1d_prereg.md`. Code: `scripts/n1d_prep.py` (GT-free split masks, uploaded to
+  `inputs/n1d-20261205/n1d_masks.npz` in the store), `scripts/n1d_register.py` (box), `scripts/n1d_score.py`, job
+  `ops/jobs/maskdepth_23.sh`. Commit cbd649c.
+- Mock (CPU): 465 registrations planned (A 30, B 30, C 193, D 212). The scorer on the dump poses reproduces N1b Q1.
+  The hand replay matches the online d / wrist exactly (272 candidates).
+- 14:05 UTC: box 64248572, RTX PRO 6000 Max-Q, France (offer 63044494, $1.415/h), run `20261205-maskdepth23-cbd649c`:
+  `ops/vast.sh V2D_COMMIT=cbd649c… SETUP=none DISK=80 create 63044494 20261205-maskdepth23-cbd649c
+  'bash ops/jobs/maskdepth_23.sh'`. Credit before $2.743. Ledger planned $0.45.
