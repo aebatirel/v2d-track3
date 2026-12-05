@@ -6650,3 +6650,31 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     surface after transfer.
 - A 7–13 mm pose error is enough to track the board, not enough for contact-level force. The jitter hypothesis is
   not supported (ours 39.7 N/kg, in line with board 1).
+
+## 2026-12-05 17:50 UTC: N1f prepared on CPU (owner "Sure" ~17:29)
+- `pipeline/perc2.py`, all three off by default:
+  - `REC_CONTINUE=1`: post-release `track_one` from the last recovered pose on depth split against the other objects;
+    table-test holds; it runs to the object's next recovery start or the end;
+  - `REC_BACK=6`: the recovery pass starts at `held_at` − 5. Those frames take the same tests and do not count for the
+    stop rules;
+  - `FP_SEED=0`: `new_est()` seeds numpy's global generator around each FoundationPose construction and restores it.
+- CPU tests (`docs/research/grasp-vision-2026-12-03/scripts/mock_n1f/`), all pass:
+  - `mock_loop4.py`, fake FoundationPose on the G1 ep 23 track:
+    - flags off: poses, GLOG and `recover_log` equal the committed N1e perc2;
+    - REC_BACK: start 141, forward accepted frames and end unchanged;
+    - REC_CONTINUE: `set_last` then `track_one` on every frame after the last accepted one; depth zeroed exactly on
+      the drop map from the other objects' final poses; holds on table-test failures; stops at a second event's start;
+    - no event: equal to N1e.
+  - `seed_test.py`: the seeded draw repeats, the generator state is restored, and unseeded behaviour is unchanged.
+  - `diam_table.py`: the seed-0 draw simulated on CPU gives white_pot 0.3632638348 and plastic_dish_rack
+    0.5017664026. Both match diameters logged by step 3 or N1e to 10 digits. water_pitcher's 0.4275720255 is new.
+- Pre-registration `stepN1f_prereg.md` (about 17:44): H-cont1 (primary: board 2 tracked), H-cont2 (post-release), H-cont3
+  (frames 145–148), H-cont4 (board 1), H-seed1 (repeats of eps 13 and 21 bit-identical), H-seed2 (every object equals
+  its predicted twin), H-seed3 (no separation, no tracked-to-untracked).
+- Scorer `scripts/score_n1f.py`: tested on a stand-in from the N1e outputs; it reproduces the N1e segment numbers.
+- Job `ops/jobs/n1f.sh`:
+  - stream A: ep 23 + video_fit + identity_fix + mkref hgrec2;
+  - stream B: 16 episodes with hands, repeats of 13 and 21, and eps 12 and 27 with FP_SEED alone;
+  - dry-run here with stubbed GPU tools: rc 0, 21 perc2 calls with the right flags and outputs.
+- Plan: one RTX PRO 6000 box, about 45–50 min, about $1.1–1.3. Vast credit $0.63, so the run waits for the owner's
+  top-up.

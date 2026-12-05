@@ -141,6 +141,22 @@
         the true board (was 0 %). Carry Fmin ranking −0.12 → 0.43, but the pooled Spearman drops 0.92 → 0.36 (a level
         offset from contacts missing the true surface). Contact-level force needs better than ~10 mm carry poses.
     - No machine running.
+  - **N1f (owner "Sure" ~17:29 to the three next steps; CPU prep done 17:50, GPU run waits for a Vast top-up):**
+    - `perc2.py`, all off by default:
+      - `REC_CONTINUE=1`: after the last accepted frame, `track_one` from the recovered pose on split depth;
+      - `REC_BACK=6`: the pass also tries the 6 frames up to `held_at`, without counting for the stop rules;
+      - `FP_SEED=0`: numpy seeded per estimator construction, state restored.
+    - Pre-registered in `stepN1f_prereg.md` (H-cont1–4, H-seed1–3). Scorer `scripts/score_n1f.py`, tested on a stand-in
+      from the N1e outputs. Job `ops/jobs/n1f.sh`, dry-run with stubs (all 21 perc2 calls with the right flags).
+    - CPU tests (`scripts/mock_n1f/`), all pass:
+      - flags off equal N1e exactly;
+      - REC_BACK leaves the forward pass unchanged;
+      - continuation call order, depth masking and holds;
+      - seeded draw repeats and restores the generator.
+    - The simulated seed-0 diameters equal, to 10 digits, values already in the logs:
+      - white_pot 0.3632638348, plastic_dish_rack 0.5017664026;
+      - so H-seed2 predicts which seeded tracks are bit-identical to step 3 or N1e.
+    - Plan: one RTX PRO 6000 box, about 45–50 min, **about $1.1–1.3**. Credit $0.63: needs a top-up first.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

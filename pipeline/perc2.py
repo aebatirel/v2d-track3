@@ -190,6 +190,24 @@ def load_mesh(n):
         m.visual.vertex_colors = vc
     return m
 meshes = {n: load_mesh(n) for n in names}
+# FP_SEED (N1f, 2026-12-05; docs/research/grasp-vision-2026-12-03/stepN1f_prereg.md; default unset = earlier behaviour):
+# FoundationPose's reset_object takes the object diameter from np.random.choice of 10000 vertices when a mesh has more
+# (white_pot, water_pitcher, plastic_dish_rack in library_v2), and the diameter sets the voxel size and model points, so
+# those objects tracked differently on every run (N1e: 0.6-4.9 mm). With FP_SEED, numpy's global RNG is seeded for each
+# estimator's creation only (its state is restored afterwards), so the draw depends on the mesh alone.
+FP_SEED = os.environ.get('FP_SEED', '')
+def new_est(n):
+    mk = lambda: FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],  # noqa: E731
+                                scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx)
+    if not FP_SEED:
+        return mk()
+    st = np.random.get_state(); np.random.seed(int(FP_SEED))
+    try:
+        return mk()
+    finally:
+        np.random.set_state(st)
+if FP_SEED:
+    log('FP_SEED', FP_SEED, '(seeded FoundationPose diameter draw)')
 
 # ---------- frame-0 detection: SAM2 proposals x DINOv2 vs gray mesh renders (CNOS-style) + 3-D size gate ----------
 from sam2.build_sam import build_sam2
@@ -250,9 +268,7 @@ def verify_scores(k, props, S):
     D0t = torch.as_tensor(depths[k]).cuda()
     for a, n in enumerate(names):
         if n not in _VEST:
-            _VEST[n] = (FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],
-                                       scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx),
-                        make_mesh_tensors(meshes[n]))
+            _VEST[n] = (new_est(n), make_mesh_tensors(meshes[n]))
         est, mt = _VEST[n]
         for j in np.argsort(-S[a])[:DET_VERIFY]:
             if S[a, j] <= -10: continue
@@ -422,8 +438,7 @@ vis = img0.copy(); cols = [(0, 0, 255), (0, 255, 0), (255, 0, 0), (0, 255, 255)]
 for j, n in enumerate(names):
     m = MASK[n]; vis[m] = (0.5 * vis[m] + 0.5 * np.array(cols[j % 4])).astype(np.uint8)
 cv2.imwrite(f'{OUT}/masks_f0.jpg', vis)
-ests = {n: FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],
-                          scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx) for n in names}
+ests = {n: new_est(n) for n in names}
 poses = {}
 REG_ITERS, TRACK_ITERS = int(os.environ.get('REG_ITERS', 5)), int(os.environ.get('TRACK_ITERS', 2))   # FoundationPose refiner
 log('FoundationPose iterations: register', REG_ITERS, 'track', TRACK_ITERS)                         # steps (2026-10-25 sweep)
@@ -462,8 +477,16 @@ if HAND_GUARD:
 HAND_RECOVER = HG is not None and os.environ.get('HAND_RECOVER', '0') == '1'
 REC_GRIP_M, REC_OTHER_M, REC_MIN_PX = float(os.environ.get('REC_GRIP_M', 0.10)), float(os.environ.get('REC_OTHER_M', 0.03)), int(os.environ.get('REC_MIN_PX', 480))
 REC_START_GAP, REC_STOP = int(os.environ.get('REC_START_GAP', 30)), int(os.environ.get('REC_STOP', 6))
+# N1f (docs/research/grasp-vision-2026-12-03/stepN1f_prereg.md; both default off = N1e behaviour):
+# REC_BACK=k: the recovery pass also tries the k frames up to and including held_at (the track can drift during the
+#   lift before the trigger fires); those frames are accepted by the same tests but do not count for the stop rules.
+# REC_CONTINUE=1: after the last accepted frame (if it is after held_at), keep tracking with track_one from the recovered
+#   pose on depth split against the other objects' poses (stack_split.drop_map), up to the object's next recovery start
+#   or the end, instead of returning to the base track; implausible poses (table test) hold the last plausible one.
+REC_BACK, REC_CONTINUE = int(os.environ.get('REC_BACK', 0)), os.environ.get('REC_CONTINUE', '0') == '1'
 if HAND_RECOVER:
-    log('hand recover: on (guard observes only)', dict(grip_m=REC_GRIP_M, other_m=REC_OTHER_M, min_px=REC_MIN_PX, start_gap=REC_START_GAP, stop=REC_STOP))
+    log('hand recover: on (guard observes only)', dict(grip_m=REC_GRIP_M, other_m=REC_OTHER_M, min_px=REC_MIN_PX, start_gap=REC_START_GAP, stop=REC_STOP,
+                                                       back=REC_BACK, cont=REC_CONTINUE))
 GUARD_DUMP = HG is not None and os.environ.get('GUARD_DUMP', '0') == '1'
 DUMP_N, DUMP_STEP, DUMP_K = int(os.environ.get('DUMP_N', 100)), int(os.environ.get('DUMP_STEP', 3)), int(os.environ.get('DUMP_K', 8))
 _DUMP, _DUMP0 = [], {}
@@ -561,7 +584,8 @@ if HAND_RECOVER:
         a, est, t0 = names.index(n), ests[n], time.time()
         if G0 is None:
             REC_SUM.append({**{k: v for k, v in ev.items() if k != 'grip'}, 'skipped': 'no hold grip'}); continue
-        acc, miss, i, tried = {}, 0, gh + 1, 0
+        i0 = max(1, gh + 1 - REC_BACK)
+        acc, miss, i, tried = {}, 0, i0, 0
         while i < N:
             best = None
             if HG.M[s][i]:
@@ -588,10 +612,13 @@ if HAND_RECOVER:
                     if ok and (best is None or w < best[0]):
                         best = (w, q)
             if best is not None:
-                acc[i], miss = best[1], 0
-            else:
+                acc[i] = best[1]
+                if i > gh:
+                    miss = 0
+            elif i > gh:
                 miss += 1
-            if (not acc and i - ev['frame'] >= REC_START_GAP) or (acc and miss >= REC_STOP):
+            fwd = any(k > gh for k in acc)                                     # REC_BACK frames do not count for stopping
+            if (not fwd and i - ev['frame'] >= REC_START_GAP) or (fwd and miss >= REC_STOP):
                 break
             i += 1
         ks = sorted(acc); interp = 0
@@ -606,9 +633,25 @@ if HAND_RECOVER:
                 Mw = np.eye(4); u = (k - k0) / (k1 - k0)
                 Mw[:3, :3] = sl([k]).as_matrix()[0]; Mw[:3, 3] = (1 - u) * M0[:3, 3] + u * M1[:3, 3]
                 poses[n][k] = np.linalg.inv(W_C[k]) @ Mw; interp += 1
-        REC_SUM.append({**{k: v for k, v in ev.items() if k != 'grip'}, 'start': gh + 1, 'end': i, 'accepted': len(ks),
+        cont = None
+        if REC_CONTINUE and ks and ks[-1] > gh:
+            k1, tc = ks[-1], time.time()
+            nxt = [max(1, e['held_at'] + 1 - REC_BACK) for e in HG.seps if e['object'] == n and e['frame'] > ev['frame']]
+            stop = min([N] + [k for k in nxt if k > k1])
+            set_last(est, acc[k1]); lastw, held = W_C[k1] @ acc[k1], 0
+            oth = [m for m in names if m != n]
+            for k in range(k1 + 1, stop):
+                drop = stack_split.drop_map([RPTS[m] @ poses[m][k][:3, :3].T + poses[m][k][:3, 3] for m in oth], depths[k], KR)
+                X = est.track_one(rgb=rgb(rc[k]), depth=np.where(drop, 0, depths[k]).astype(np.float32), K=KR, iteration=TRACK_ITERS)
+                if TRACK_GUARD and not plausible(n, X, k):
+                    X = np.linalg.inv(W_C[k]) @ lastw; set_last(est, X); held += 1
+                else:
+                    lastw = W_C[k] @ X
+                poses[n][k] = X
+            cont = {'from': k1, 'to': stop - 1, 'frames': max(0, stop - 1 - k1), 'held': held, 'sec': round(time.time() - tc, 1)}
+        REC_SUM.append({**{k: v for k, v in ev.items() if k != 'grip'}, 'start': i0, 'end': i, 'accepted': len(ks),
                         'first': ks[0] if ks else None, 'last': ks[-1] if ks else None, 'interpolated': interp,
-                        'registrations': tried, 'sec': round(time.time() - t0, 1)})
+                        'registrations': tried, 'sec': round(time.time() - t0, 1), **({'continued': cont} if REC_CONTINUE else {})})
         log('hand recover', REC_SUM[-1])
     json.dump({'events': REC_SUM, 'candidates': REC_LOG}, open(f'{OUT}/recover_log.json', 'w'))
     GLOG['hand_recover'] = REC_SUM
