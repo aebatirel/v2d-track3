@@ -6970,7 +6970,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **A3 (CPU2, ep18; search from A2):** 8-copy means 0.438 / 0.526 (exact 0.479 / 0.599). The October GPU search
   without RL got 0.397 / 0.455. H-P3 waits for CPU1's ep18 cpu-searched arm.
 
-## 2026-12-05 21:41 UTC: CPU3 pre-registered results; CPU1 ep18 done
+## 2026-12-05 21:40 UTC: CPU3 pre-registered results; CPU1 ep18 done
 - **CPU3 runs** (`cpu3_run.sh`, code 253b4109, 21:27–21:36, this container, 1 thread per job, $0).
 - **8-copy means (worst-2):**
 
