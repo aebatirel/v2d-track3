@@ -1,4 +1,4 @@
-# Pre-registration: the existing board identity fix on the step-1 and step-3 tracks (item 2; written 2026-12-05 about 10:08 UTC, before running it on these tracks)
+# Pre-registration: the existing board identity fix on the step-1 and step-3 tracks (item 2; written 2026-12-05 about 10:03 UTC, before running it on these tracks)
 
 Owner, about 09:55 UTC: "okay go ahead" (next steps: depth check, identity swaps, hand placement, gate).
 
