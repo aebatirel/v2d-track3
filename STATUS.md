@@ -10,7 +10,13 @@
     In the 2 pairs where v2 vs v5mix mattered, the fit score picked the worse mesh (post-hoc).
   - **Step 2:** today's tracks fix episode 0's lid (52.7 → 2.5 mm) and episode 11's cups (24.6 / 33.9 → 8.7 / 4.1 mm).
     Both new references pass `qa_ref`. Episode 23's boards are the only failure left among the 20 public episodes.
-  - Running: step-1 pressure map on the new episode 0 and 11 references (CPU, descriptive).
+  - **Step-1 pressure map on the new episode 0 / 11 references** (descriptive): 7 of 7 holds tracked (was 1 of 6).
+    208 lifted frames; agreement with the true object 0.94, ρ 0.94. Lid 6.9 N/kg (right thumb 0.51); beige cup
+    10.2 N/kg.
+  - **New problem (post-hoc):** the episode 11 blue cup is falsely "lifted" 25–47 mm while the beige cup is stacked
+    on it; mocap ≤ 1.3 mm. ADD-S misses axial slides: 3 blue-cup tracks counted as tracked are off by more than
+    20 mm in 10–31 % of frames. A centroid term would catch them [H].
+  - No machine running. Vast credit $4.36.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

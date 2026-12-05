@@ -6171,3 +6171,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 01:29 UTC: step-1 `pressure_map.py` (a9dda7f code, unchanged) started on CPU for episodes 0 and 11. It uses the new
   references and the meshtrack v2 tracks, with the same G1 hands and WiLoR / HACO (spec `$G/pm/ref2_split.json`).
   Descriptive, separate from the step-1 verdicts.
+- 01:39 UTC: **pressure map on the new episode 0 / 11 references** done.
+  - All 7 holds tracked (was 1 of 6), 208 lifted frames. True-object agreement 0.941 (170 frames), ρ 0.937.
+  - Lid 6.9 N/kg (right thumb 0.51, middle 0.26); beige cup 10.2 N/kg; episode 0 pot 38.9 N/kg (left index 0.55).
+  - Object-free hand gap on these tracked holds: 3.8–66.6 mm.
+  - Store  (store commit de733b73); summary in .
+- 01:40–01:44 UTC: **post-hoc finding, the episode 11 blue cup false lift.**
+  - Our reference lifts the blue cup 25–47 mm from frame 66 (35 lifted frames). Mocap: at most 1.3 mm.
+  - The beige cup is stacked on it from frame about 60: 4–8 mm sideways, +31.5 mm.
+  - ADD-S (8.7 mm) cannot see the slide along the cup axis. New  (centroid error
+    after the same W and X):
+    - blue cup episode 11 v2 / v5mix and episode 13 v5mix are off by more than 20 mm in 10–31 % of frames;
+    - the 2 "tracked" obb tracks are hidden failures;
+    - every other track agrees with ADD-S.
+  - H-mt1 with the centroid: +0.02 mm, unchanged.
+  - [H] Adding a centroid term to the path metric flags these tracks.

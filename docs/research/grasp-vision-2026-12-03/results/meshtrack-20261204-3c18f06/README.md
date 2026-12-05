@@ -10,8 +10,8 @@
   - **cost ≈ $3.16** (Vast credit 7.517 → 4.360), plus $0.25 for the failed RTX 4090 box (64145216) earlier.
 - **Scoring:** this session's CPU, 50 s, mocap and public scans read here only:
   - `scripts/score_meshtrack.py <store run>/results/meshtrack <T3 public> <scan root> score.json` at 64d4ab8;
-  - `scripts/meshtrack_posthoc.py score.json posthoc.json`: descriptive, **not pre-registered**, written after the
-    verdicts.
+  - `scripts/meshtrack_posthoc.py score.json posthoc.json` and `scripts/meshtrack_centre_check.py <same inputs>
+    centre_check.json`: descriptive, **not pre-registered**, written after the verdicts.
 - **Outputs:**
   - here: `score.json` (per-track path error and fit score, summary, verdicts), `posthoc.json`, `pairs.txt` (table);
   - HF store `runs/20261204-meshtrack2-3c18f06/`: tracks (poses.npz, video_fit.json, log.txt), job and reference logs,
@@ -79,7 +79,55 @@ from `posthoc.json`, not pre-registered:
 - **Reproducibility:** on the fresh-split objects that did not change, today's v2 track matches G1 to within 0.2 mm.
   The exception is the episode 13 blue cup, +1.0 mm.
 
-**4. Step 1's pressure map on the new episode 0 and 11 references:** descriptive, see below.
+**4. Step 1's pressure map on the new episode 0 and 11 references** (descriptive, separate from step 1's verdicts):
+- **Run:** `scripts/pressure_map.py`, unchanged since a9dda7f, on this session's CPU, 01:29–01:39 UTC 5 Dec.
+- **Inputs:**
+  - the new references and the v2 tracks of this run;
+  - the same G1 MediaPipe hands, WiLoR / HACO (`20261204-gcpP1mano2-717e879`) and `meshes/library_v2` as step 1.
+- **Outputs:**
+  - here: `pm_ep0_ep11_summary.json` (scalars, pooled by `merge_pm.py`);
+  - per-frame records and contact dumps (MANO-derived): HF store `runs/cpu-20261205-pm-ref2-a9dda7f/` (store commit
+    de733b73).
+- **Holds:**
+  - Step 1 on the old inputs: 6 holds, of which only the episode 0 pot was tracked (85 lifted frames).
+  - Now: **7 holds, all tracked, 208 lifted frames.** The episode 0 lid holds moved to the right hand (frames 49–103 and
+    232–278), and the episode 11 holds carry the right cup names.
+- **Agreement with the same contacts on the true object:** feasibility 0.941 over 170 frames, Spearman ρ(Fmin) 0.937.
+  On the old inputs (the pot alone) it was 0.881 and 0.62.
+- **Per object** (lifted frames; every frame feasible at μ 1):
+
+  | object | frames | minimum grip force, N per kg (median / p90) | main load shares |
+  |---|---|---|---|
+  | pot (episode 0) | 85 | 38.9 / 59.5 | left index 0.55, left thumb 0.32 |
+  | lid | 24 | 6.9 / 7.6 | right thumb 0.51, right middle 0.26, right index 0.15 |
+  | beige cup | 64 | 10.2 / 12.3 | both hands, across a handover; right ring 0.20, right middle 0.17, left thumb 0.13 |
+
+- **The episode 11 blue cup's 35 "lifted" frames are a false lift. Do not use them.**
+  - In mocap the blue cup never rises more than 1.3 mm.
+  - From frame about 60 the beige cup sits stacked on it: 4–8 mm apart sideways, 31.5 mm higher at rest.
+  - Our reference raises the blue cup 25–47 mm from frame 66, so the track slides up into the stack.
+  - The true-object check needs a mocap lift as well, so it skipped these frames. The blue cup's numbers (8.7 N/kg;
+    left pinky 0.34, left thumb 0.31) describe a lift that did not happen.
+  - See 5. The same track counts as "tracked" (ADD-S 8.7 mm).
+- **Object-free hand gap on these correctly tracked holds:** 3.8–6.5 mm in episode 0, but **7.9–66.6 mm** in episode
+  11. This confirms step 1's reading of H-hd: the object-free hand's placement error is centimetres.
+
+**5. Post-hoc: ADD-S hides a cup sliding along its own axis.** This check is not pre-registered: the centroid error per
+frame after the same W and X, from `scripts/meshtrack_centre_check.py` and `centre_check.json`.
+- **Most tracks agree** with ADD-S: centroid median 1.5–4.6 mm.
+- **Three blue-cup tracks are "tracked" by ADD-S but off by more than 20 mm in 10–31 % of frames:**
+  - episode 11 v2: ADD-S 8.7 mm, centroid median 15.9, max 37.0 mm;
+  - episode 11 v5mix: 8.6; 14.5, max 48.0 mm;
+  - episode 13 v5mix: 12.6; 16.2, max 53.7 mm.
+  - Episode 13 v2 is borderline: 15 of 190 frames, max 33.7 mm.
+- **The two "tracked" obb tracks are hidden failures too:** episode 12 rack centroid p90 47.9 mm; episode 18 sweeper
+  p90 71.7 mm. The box is even worse than ADD-S says.
+- **H-mt1's numbers with the centroid instead of ADD-S:** v2 3.11 mm, v5mix 3.18 mm, median paired difference
+  +0.02 mm. The conclusion does not change.
+- **The blue cup is the weak object.** Its stacking (episode 11) and its turn about its own axis (episode 13, noted on
+  4 Dec) are what a symmetric metric cannot see.
+- [H] A path metric that adds the centroid error to ADD-S would have flagged all three. Falsify on the next public run:
+  a centroid-flagged track whose mocap shows no axial slide.
 
 ## Known limits
 - 18 pairs for H-mt1 and H-mt2. The obb check rests on 5 episodes, chosen for object coverage before any path error
