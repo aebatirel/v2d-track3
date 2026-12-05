@@ -6969,3 +6969,50 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Run:** `cpu3_run.sh ... 39` and `... 18` in parallel, from 21:28.
 - **A3 (CPU2, ep18; search from A2):** 8-copy means 0.438 / 0.526 (exact 0.479 / 0.599). The October GPU search
   without RL got 0.397 / 0.455. H-P3 waits for CPU1's ep18 cpu-searched arm.
+
+## 2026-12-05 21:41 UTC: CPU3 pre-registered results; CPU1 ep18 done
+- **CPU3 runs** (`cpu3_run.sh`, code 253b4109, 21:27–21:36, this container, 1 thread per job, $0).
+- **8-copy means (worst-2):**
+
+  | Hold | A0 copied | A6 load grasp | A7 load grasp + force design |
+  |---|---|---|---|
+  | ep39 pan | 0.174 (0.162) | 0.151 (0.142) | 0.172 (0.139) |
+  | ep18 pan | 0.203 (0.139) | 0.249 (0.118) | 0.300 (0.211) |
+  | ep18 sweeper | 0.137 (0.123) | 0.149 (0.119) | 0.233 (0.174) |
+
+- **Verdicts:**
+  - **H-L1** (A6 ≥ A0 + 0.05): falsified on all three holds.
+  - **H-L3** (A7 ≥ A6 + 0.05): falsified on ep39 (+0.021). Holds on the ep18 pan (+0.0505, at the bar) and the sweeper
+    (+0.085).
+  - **H-L2** (A6's exact copy lifts the ep39 pan ≥ 13.5 cm): **holds.** The highest rise is 32.7 cm; our reference's
+    is 26.9 cm.
+  - **H-L0** (on ep39 the GPU-searched grasp scores highest under load_grasp's evaluation): **falsified.**
+    - GPU −2.54, copied −2.72, A2 +1.15, A4 +0.03.
+    - The GPU grasp's load margin is at the cap (α = 3) on all 12 frames. So is A2's, and A2 does not carry.
+    - The GPU grasp loses on the below-support penalty: 41 mm when its mid-hold wrist pose is placed on the near-table
+      frames.
+- **Post-hoc (descriptive, not pre-registered; `hold_track.py`, `slip.py` in scratch):** A6 really carries the ep39 pan
+  through the whole hold in the exact copy.
+  - The palm-to-pan distance stays at 13.4–15.1 cm, and the pan's height follows the reference profile. On every
+    lifted frame the pan is at least half the reference's rise.
+  - But the pan sits **9.8 cm** (median) from our reference's pan pose, while the wrist tracks to 1.7 cm. The pan
+    drifts 3.1 cm in the palm after lift-off, so most of the offset is set at pick-up.
+  - GPU-searched: 1.4 cm and 1.0 cm.
+  - So the AUC (1–9 cm thresholds) stays at the copied grasp's level.
+- **CPU1 ep18 done** (resume, code e50844c2, 20:47–21:28):
+  - **CPU-searched:** 0.658 / 0.603 (worst-2 0.490 / 0.446). Search time 869 s + 1527 s.
+  - **GPU-searched:** 0.397 / 0.455.
+  - **H-C1:** holds on ep18 but is falsified on ep39 (0.167 vs 0.787), so it is falsified overall.
+  - **H-C2** (≥ 0.95): falsified everywhere, as predicted.
+  - **H-P3** (A3 ≥ CPU1 cpu-searched + 0.05): falsified (A3 0.438 / 0.526).
+  - **Exact-copy replay:**
+    - the ep18 CPU-searched grasp carries the **sweeper** (rise 8.0 vs 8.4 cm, object 1.2 cm from the reference) and
+      leaves the pan on the table (rise 0.3 cm);
+    - the GPU-searched grasp carries the **pan** (16.1 cm, 1.6 cm) and drops the sweeper.
+    - Both ep18 scores sit near the ep18 floor (0.619).
+- **Correction to `results/cpu2b-20261205/README.md`:** "No arm carries any object" is wrong by its own pre-registered
+  rule for A0 on the ep18 pan: 8.9 cm against half of 16.3 = 8.15 cm.
+  - Post-hoc: A0's pan sits 3–5 cm up for most of the hold and does not follow the reference's profile.
+  - The rule (highest rise) is weak, and is fixed in the README with a note.
+- **Running:** a post-hoc 8-copy rescore with per-copy hold diagnostics (`scripts/cpu3_detail.sh`, `GE_DETAIL=1`,
+  code ed540131, from 21:40). It shows whether A6's ep39 carry survives the jittered copies.

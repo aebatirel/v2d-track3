@@ -1,5 +1,5 @@
 #!/bin/bash
-# CPU3 post-hoc descriptive (2026-12-05 about 21:50 UTC, after the pre-registered results): the same 8-copy rescore as
+# CPU3 post-hoc descriptive (2026-12-05 about 21:39 UTC, after the pre-registered results): the same 8-copy rescore as
 # CPU1/CPU2/CPU3 (seed 1, jitter 0.005, frame 0 to the end), with GE_DETAIL=1 so grasp_evolve.py also prints per copy:
 # the hold's median ADD, the median height error vs OUR reference, and the highest rise of the held object during its
 # hold. Tells whether a grasp that carries in the exact copy also carries in the jittered copies. GT-free.
