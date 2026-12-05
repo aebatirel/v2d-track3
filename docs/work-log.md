@@ -6293,3 +6293,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   `docs/research/work/depth-audit-20261030/RESULTS.md`). Per-frame AUROC was 0.60 for ADD > 2 cm, so it was
   falsified (fragile, CI 0.40–0.78). It is blind to shifts away from the camera and to flat objects sliding.
   Re-planning item 1 accordingly.
+- 10:05 UTC: **item 2, board identity fix: result on the tracks** (pre-registered in `step2id_prereg.md`, about
+  10:03).
+  - `pipeline/identity_fix.py` (library_v3 boards, frames 0,2,4,6) on copies of four tracks:
+    - G1 ep 23 and v2 ep 23 → "swapped, Rx/I";
+    - v2 ep 24 → as tracked, no change;
+    - dev ep 24 → "swapped, Rx/I".
+  - Labels (`rescore_paths.py`, step A) and verdicts:
+    - **ep 23, H-id1 not falsified:** `wooden_piece_1` is now tracked, 3.5 mm in both sets.
+      `wooden_piece_2` stays untracked (G1 40 mm, v2 16 mm ADD-S with centroid > 20 mm in 84 % of frames). That is
+      the misplaced track: renaming cannot fix it.
+    - **v2 ep 24, H-id2 not falsified:** unchanged, both boards tracked.
+    - **dev ep 24:** both boards repaired, 3.4 and 5.4 mm.
+  - Next: step 1's pressure map re-run on ep 23 and dev ep 24.
+    - `pressure_map.py` gains `--gt_alias` (diagnostic side only): the track named o is compared with the true
+      object g. The body offset X absorbs the in-plane flip; inference is unchanged.
+    - Outputs: `$G/idfix/`.

@@ -307,20 +307,22 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                          columns=['observation.objects']).column('observation.objects').to_pylist()
     Tg = min(Tn, len(rows))
     path, follow = {}, {}
+    alias = getattr(args, 'alias', {})   # diagnostic only: our track named o is compared with the true object g
     for o in sorted({h['object'] for h in holds}):
-        GT = np.stack([T_of(np.array([x for x in r if x['name'] == o][0]['pose'], float)) for r in rows[:Tg]])
-        pts = scan_s[o].P[np.random.default_rng(0).choice(len(scan_s[o].P), 300, replace=False)]
+        g = alias.get((ep, o), o)
+        GT = np.stack([T_of(np.array([x for x in r if x['name'] == g][0]['pose'], float)) for r in rows[:Tg]])
+        pts = scan_s[g].P[np.random.default_rng(0).choice(len(scan_s[g].P), 300, replace=False)]
         W, X, e = align_WX(PW[o][:Tg], GT, pts)
         path[o] = round(1000 * e, 1)
         # amendment (step1_prereg.md): does our track of o follow ANOTHER object of the episode (identity swap)?
         follow[o] = {}
-        for b in sorted({x['name'] for x in rows[0]} - {o}):
+        for b in sorted({x['name'] for x in rows[0]} - {g}):
             if b not in scan_s:
                 continue
             GTb = np.stack([T_of(np.array([x for x in r if x['name'] == b][0]['pose'], float)) for r in rows[:Tg]])
             ptsb = scan_s[b].P[np.random.default_rng(0).choice(len(scan_s[b].P), 300, replace=False)]
             follow[o][b] = round(1000 * align_WX(PW[o][:Tg], GTb, ptsb)[2], 1)
-        j = [x['name'] for x in rows[0]].index(o)
+        j = [x['name'] for x in rows[0]].index(g)
         Xo = np.array([r[j]['pose'][:3] for r in rows], float)
         R = Rot.from_quat(np.array([r[j]['pose'][3:7] for r in rows], float)[:, [1, 2, 3, 0]])
         acc = savgol_filter(Xo, 9, 2, deriv=2, axis=0) * FPS ** 2
@@ -335,12 +337,14 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
             CD = []
             for L, Xs in sorted(cp.items()):
                 Pm = apply(M, voxel_merge(np.concatenate(Xs)))
-                CD.append((L, Pm, -scan_s[o].signed(Pm)[2]))
+                CD.append((L, Pm, -scan_s[g].signed(Pm)[2]))
             allp = np.concatenate([x[1] for x in CD]) if CD else np.zeros((0, 3))
-            r['within10_true'] = round(float((np.abs(scan_s[o].signed(allp)[0]) <= 0.010).mean()), 3) if len(allp) else None
+            r['within10_true'] = round(float((np.abs(scan_s[g].signed(allp)[0]) <= 0.010).mean()), 3) if len(allp) else None
             if liftD[k]:
-                r['A_D'] = frame_physics(CD, R[k].inv().apply(acc[k] - GRAV), scan_s[o].com)
+                r['A_D'] = frame_physics(CD, R[k].inv().apply(acc[k] - GRAV), scan_s[g].com)
     for h in holds:
+        if (ep, h['object']) in alias:
+            h['gt_name'] = alias[(ep, h['object'])]
         h['path_error_mm'] = path.get(h['object'])
         h['tracked'] = h['path_error_mm'] is not None and h['path_error_mm'] <= 20
         fo = follow.get(h['object'], {})
@@ -445,7 +449,14 @@ def main():
     ap.add_argument('--dump', default='')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--eps', default='')
+    ap.add_argument('--gt_alias', default='', help='diagnostic only, e.g. "23:wooden_piece_2=wooden_piece_1;23:wooden_piece_1='
+                    'wooden_piece_2": compare our track of that name with that true object (an identity fix applied '
+                    'to the name only; X absorbs any in-plane flip)')
     a = ap.parse_args()
+    a.alias = {}
+    for it in filter(None, a.gt_alias.split(';')):
+        e_, rest = it.split(':'); o_, g_ = rest.split('=')
+        a.alias[(int(e_), o_)] = g_
     box = Path(a.box)
     aux = np.load(box / 'mano_aux.npz')
     spec = json.load(open(a.split))
