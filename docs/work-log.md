@@ -6276,3 +6276,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - v5mix's extra blue-cup error is about half along the line of sight (+3–5 mm), which a silhouette barely sees.
   - Decision: keep video_fit as the gross-failure flag; library_v2 stands. The masks stay in use for step B.
   - Cost: about $0.35.
+- 10:01 UTC: **step B result** (`results/falselift-20261205/README.md`).
+  - Development on ep 11: τ = 0.50, TPR 0.88, FPR 0.03.
+  - Test (19 episodes, 38 bad frames, 21 % dropped for invalid masks):
+    - **H-fl1 not falsified:** AUROC 0.838;
+    - **H-fl2 falsified:** recall 0.00 at τ 0.50, FPR 0.027.
+  - The ratio ranks the bad frames but catches only gross events at that τ. The test's bad frames have r 0.62–1.02.
+  - Pressure-map gate: it removes the ep 11 false lift (in-sample), but floods ep 0 with flags because of the
+    invalid pot / lid masks. Not adopted.
+- 10:01 UTC: **owner, about 09:55: "okay go ahead"** with the next-steps plan:
+  1. depth check of object tracks;
+  2. identity swaps;
+  3. hand placement;
+  4. gate.
+- **Found before starting item 1:** the same idea was built and tested on 2026-10-30 (`pipeline/depth_audit.py`,
+  `docs/research/work/depth-audit-20261030/RESULTS.md`). Per-frame AUROC was 0.60 for ADD > 2 cm, so it was
+  falsified (fragile, CI 0.40–0.78). It is blind to shifts away from the camera and to flat objects sliding.
+  Re-planning item 1 accordingly.

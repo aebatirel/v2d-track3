@@ -103,8 +103,9 @@ def main():
                                                    for e, o in sorted({(r['ep'], r['object']) for r in lifted})},
                              'H-pm_before': pm.summarise(Hs, Rs).get('H-pm'), 'H-pm_after': pm.summarise(Hs, R2).get('H-pm')}
         i = j
-    json.dump(res, open(out, 'w'), indent=1)
-    print(json.dumps(res, indent=1)[:5000])
+    num = lambda o: o.item() if hasattr(o, 'item') else str(o)  # noqa: E731  numpy scalars
+    json.dump(res, open(out, 'w'), indent=1, default=num)
+    print(json.dumps(res, indent=1, default=num)[:6000])
 
 
 if __name__ == '__main__':
