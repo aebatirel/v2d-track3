@@ -6908,3 +6908,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep39 search result: window best 0.151 at gen 3; rescore mean **0.167** (copied 0.170, gpu-searched 0.787).
     So **H-C1 is falsified on ep39**.
   - Resumed for ep18: `cpu1_run.sh ... search 18` (commit e50844c2, OMP 2).
+
+## 2026-12-05 20:58 UTC: CPU2 result (ep39 + ep18): H-P1 falsified; H-P2 ep18-only and not a better grasp
+- **Write-up:** `results/cpu2-20261205/README.md`, with `scores.json`, `diag_zero_replays.txt` and
+  `contacts_vs_targets.txt`.
+- **ep39 (8-copy mean):** A0 0.174, A1 0.164, A2 0.173, floor 0.176. H-P1 and H-P2 falsified; A3 not triggered.
+- **ep18:** see 20:48. A3 triggered and running.
+- **New diagnostic (`cpu2_contacts.py`):** the October GPU-searched grasps, which carry ep39's pan, touch 71–111 mm
+  from the human contacts (ep39) and 16–86 mm (ep18). They use the palm. Our IK grasps are within 2–10 mm with the
+  palm 14–19 mm off.
+- **Force squeeze:** dq up to 0.89 rad, 5–8 joints clipped. The ep18 pan thumb target swings 48 mm off (CMC_AA −0.66).
+- **[H] next, not pre-registered:** a wrench-feasible robot grasp (palm term plus the pressure map's LP load at μ 0.5)
+  in place of location matching.

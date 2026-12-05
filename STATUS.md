@@ -219,6 +219,24 @@
     - **N2b box slow:** env extraction ran about 30 min (slow disk; N1g took 4 min). It is progressing, so it is not cut.
       Expect cost above the $1.0–1.4 estimate.
     - **CPU1:** the ep39 CPU search is at generation 17 of 20 with best 0.15, below the copied grasp.
+    - **20:58 CPU2 RESULT** (`results/cpu2-20261205/`):
+      - **H-P1 falsified:** contact IK alone is not better than copying (ep39 0.164 vs 0.174; ep18 sweeper +0.04).
+      - **H-P2:** the force squeeze is +0.09 / +0.12 on ep18 but nothing on ep39. The ep18 gain is less disturbance:
+        the pan is left near rest. No arm carries any object.
+      - **Why:** the grasps that work for this robot (the October GPU-searched ones) touch 2–11 cm away from the
+        human's contacts and lean on the palm. Our IK puts the fingertips on the human contacts (2–10 mm) with the
+        palm off.
+      - The force squeeze's linear Jᵀf / kp breaks at 5–18 N (up to 0.89 rad, joints clipped, the ep18 pan thumb
+        swings away).
+      - [H] Next: a grasp chosen for the wrench it resists (robot contacts including the palm, LP-feasible for the
+        pressure map's load). Not yet pre-registered.
+      - A3 (CPU search from A2, ep18) running.
+    - **N2b box 64288928 lost** to the stall watchdog at 20:38, mid env extraction (slow disk; no file under the
+      watched paths). About $1.09 for nothing. Fix committed (be478897: progress files during extraction). **Not
+      re-rented:** waiting for the owner.
+    - **CPU1:** H-C1 falsified on ep39 (CPU search 0.167 vs GPU 0.787). The ep18 search was resumed after the
+      session's 30-min background limit stopped it.
+    - Credit $7.42 at 20:46. No machine running.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

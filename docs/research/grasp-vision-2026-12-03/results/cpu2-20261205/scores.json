@@ -1,0 +1,358 @@
+{
+ "rescore": {
+  "ep18_copied_p0": {
+   "mean": 0.2031,
+   "worst2": 0.1394,
+   "exact": 0.2381,
+   "copies": [
+    0.2381,
+    0.1726,
+    0.2485,
+    0.155,
+    0.1313,
+    0.1475,
+    0.3415,
+    0.1905
+   ],
+   "window": [
+    0,
+    207
+   ]
+  },
+  "ep18_copied_p1": {
+   "mean": 0.1372,
+   "worst2": 0.1234,
+   "exact": 0.144,
+   "copies": [
+    0.144,
+    0.1389,
+    0.1165,
+    0.1329,
+    0.1499,
+    0.1303,
+    0.1539,
+    0.1311
+   ],
+   "window": [
+    0,
+    343
+   ]
+  },
+  "ep18_ik_p0": {
+   "mean": 0.2534,
+   "worst2": 0.1885,
+   "exact": 0.2135,
+   "copies": [
+    0.2135,
+    0.3891,
+    0.2061,
+    0.2102,
+    0.2809,
+    0.2957,
+    0.2607,
+    0.171
+   ],
+   "window": [
+    0,
+    207
+   ]
+  },
+  "ep18_ik_p1": {
+   "mean": 0.1772,
+   "worst2": 0.1397,
+   "exact": 0.1291,
+   "copies": [
+    0.1291,
+    0.2087,
+    0.1503,
+    0.2029,
+    0.1513,
+    0.1876,
+    0.1805,
+    0.2074
+   ],
+   "window": [
+    0,
+    343
+   ]
+  },
+  "ep18_ikforce_p0": {
+   "mean": 0.3405,
+   "worst2": 0.3,
+   "exact": 0.3116,
+   "copies": [
+    0.3116,
+    0.2885,
+    0.3882,
+    0.3356,
+    0.3628,
+    0.3495,
+    0.3658,
+    0.322
+   ],
+   "window": [
+    0,
+    207
+   ]
+  },
+  "ep18_ikforce_p1": {
+   "mean": 0.2971,
+   "worst2": 0.2252,
+   "exact": 0.349,
+   "copies": [
+    0.349,
+    0.2581,
+    0.3798,
+    0.3517,
+    0.2258,
+    0.2245,
+    0.2285,
+    0.3593
+   ],
+   "window": [
+    0,
+    343
+   ]
+  },
+  "ep39_copied_p0": {
+   "mean": 0.174,
+   "worst2": 0.1617,
+   "exact": 0.2338,
+   "copies": [
+    0.2338,
+    0.1651,
+    0.1631,
+    0.1623,
+    0.1645,
+    0.1611,
+    0.1725,
+    0.1697
+   ],
+   "window": [
+    0,
+    312
+   ]
+  },
+  "ep39_ik_p0": {
+   "mean": 0.1642,
+   "worst2": 0.1588,
+   "exact": 0.1623,
+   "copies": [
+    0.1623,
+    0.1667,
+    0.1621,
+    0.1615,
+    0.1562,
+    0.1709,
+    0.1697,
+    0.1641
+   ],
+   "window": [
+    0,
+    312
+   ]
+  },
+  "ep39_ikforce_p0": {
+   "mean": 0.1733,
+   "worst2": 0.1661,
+   "exact": 0.1707,
+   "copies": [
+    0.1707,
+    0.1747,
+    0.1671,
+    0.1651,
+    0.1759,
+    0.1849,
+    0.1745,
+    0.1731
+   ],
+   "window": [
+    0,
+    312
+   ]
+  }
+ },
+ "ik_reports": {
+  "ep18_force": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "left",
+    "start_used": "kabsch",
+    "ik": {
+     "target_mm": {
+      "l_index": 6.3,
+      "l_middle": 7.5,
+      "l_pinky": 0.8,
+      "l_ring": 9.5,
+      "l_thumb": 2.8
+     },
+     "penetration_mm": 1.6,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 9.6,
+     "wrist_turn_deg": 37.9,
+     "fingers_at_limit": 6
+    },
+    "squeeze": {
+     "forces_N": {
+      "l_index": 10.03,
+      "l_middle": 18.42,
+      "l_pinky": 5.47,
+      "l_ring": 13.71,
+      "l_thumb": 12.42
+     },
+     "dq_unclipped_max": 0.885,
+     "clipped": 8,
+     "normal_vs_target_deg": {
+      "l_index": 81.5,
+      "l_middle": 43.8,
+      "l_pinky": 7.5,
+      "l_ring": 73.1,
+      "l_thumb": 5.8
+     }
+    }
+   },
+   {
+    "object": "mini_sweeper",
+    "hand": "right",
+    "start_used": "kabsch",
+    "ik": {
+     "target_mm": {
+      "r_index": 2.0,
+      "r_middle": 12.9,
+      "r_pinky": 3.1,
+      "r_ring": 3.9,
+      "r_thumb": 1.1
+     },
+     "penetration_mm": 1.6,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 6.5,
+     "wrist_turn_deg": 26.8,
+     "fingers_at_limit": 4
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 6.5,
+      "r_middle": 5.61,
+      "r_pinky": 7.84,
+      "r_ring": 7.8,
+      "r_thumb": 6.32
+     },
+     "dq_unclipped_max": 0.364,
+     "clipped": 5,
+     "normal_vs_target_deg": {
+      "r_index": 12.5,
+      "r_middle": 91.2,
+      "r_pinky": 17.4,
+      "r_ring": 12.0,
+      "r_thumb": 8.3
+     }
+    }
+   }
+  ],
+  "ep18_none": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "left",
+    "start_used": "kabsch",
+    "ik": {
+     "target_mm": {
+      "l_index": 6.3,
+      "l_middle": 7.5,
+      "l_pinky": 0.8,
+      "l_ring": 9.5,
+      "l_thumb": 2.8
+     },
+     "penetration_mm": 1.6,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 9.6,
+     "wrist_turn_deg": 37.9,
+     "fingers_at_limit": 6
+    },
+    "squeeze": null
+   },
+   {
+    "object": "mini_sweeper",
+    "hand": "right",
+    "start_used": "kabsch",
+    "ik": {
+     "target_mm": {
+      "r_index": 2.0,
+      "r_middle": 12.9,
+      "r_pinky": 3.1,
+      "r_ring": 3.9,
+      "r_thumb": 1.1
+     },
+     "penetration_mm": 1.6,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 6.5,
+     "wrist_turn_deg": 26.8,
+     "fingers_at_limit": 4
+    },
+    "squeeze": null
+   }
+  ],
+  "ep39_force": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "right",
+    "start_used": "reference",
+    "ik": {
+     "target_mm": {
+      "r_index": 8.0,
+      "r_middle": 5.3,
+      "r_palm": 42.0,
+      "r_pinky": 12.5,
+      "r_ring": 1.5,
+      "r_thumb": 10.0
+     },
+     "penetration_mm": 3.2,
+     "below_support_mm": 0.6,
+     "wrist_move_cm": 5.5,
+     "wrist_turn_deg": 9.2,
+     "fingers_at_limit": 1
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 17.22,
+      "r_middle": 12.08,
+      "r_pinky": 9.65,
+      "r_ring": 9.09,
+      "r_thumb": 14.74
+     },
+     "dq_unclipped_max": 0.427,
+     "clipped": 6,
+     "normal_vs_target_deg": {
+      "r_index": 83.0,
+      "r_middle": 21.9,
+      "r_pinky": 37.8,
+      "r_ring": 10.5,
+      "r_thumb": 67.0
+     }
+    }
+   }
+  ],
+  "ep39_none": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "right",
+    "start_used": "reference",
+    "ik": {
+     "target_mm": {
+      "r_index": 8.0,
+      "r_middle": 5.3,
+      "r_palm": 42.0,
+      "r_pinky": 12.5,
+      "r_ring": 1.5,
+      "r_thumb": 10.0
+     },
+     "penetration_mm": 3.2,
+     "below_support_mm": 0.6,
+     "wrist_move_cm": 5.5,
+     "wrist_turn_deg": 9.2,
+     "fingers_at_limit": 1
+    },
+    "squeeze": null
+   }
+  ]
+ }
+}
