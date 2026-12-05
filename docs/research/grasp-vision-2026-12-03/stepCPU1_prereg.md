@@ -1,11 +1,11 @@
-# Pre-registration: can a CPU-only, no-RL policy replace the GPU recipe? (CPU1; written 2026-12-05 about 20:25 UTC)
+# Pre-registration: can a CPU-only, no-RL policy replace the GPU recipe? (CPU1; written 2026-12-05 about 20:06 UTC)
 
 - **Owner, about 19:40 UTC:** "go ahead" with the proposal: "a CPU-only policy test: a pressure-map-seeded grasp plus
   CPU search, compared with the RL numbers".
-- **Owner, about 20:10 UTC:** asked how this could become a cloud service and what it would cost. The policy stage is
+- **Owner, about 20:03 UTC:** asked how this could become a cloud service and what it would cost. The policy stage is
   about 90 % of today's per-episode cost (about $1.10 of $1.20), so this test decides most of that answer.
 - **Written before any of the runs below.** The only CPU results already seen are the two single-rollout replays in the
-  work log (20:15 UTC): ep39 copied grasp 0.168, GPU-searched grasp 0.805.
+  work log (20:04 UTC): ep39 copied grasp 0.168, GPU-searched grasp 0.805.
 
 ## Evidence before the test
 - **The simulator runs here on CPU:** FlashCHORD from the store's env snapshot, warp 1.14 / newton 1.2.0 / mujoco 3.8.1.
