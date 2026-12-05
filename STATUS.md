@@ -157,6 +157,10 @@
       - white_pot 0.3632638348, plastic_dish_rack 0.5017664026;
       - so H-seed2 predicts which seeded tracks are bit-identical to step 3 or N1e.
     - Plan: one RTX PRO 6000 box, about 45–50 min, **about $1.1–1.3**. Credit $0.63: needs a top-up first.
+    - **18:30 owner topped up $10 ("okay we have 10 bucks go crazy"); credit $10.63.**
+    - **18:32 GPU run started:** box 64279869, RTX PRO 6000 WS, British Columbia, offer 58492825, $1.346/h; run
+      `20261205-n1f-54eb9c4`. Command: `ops/vast.sh V2D_COMMIT=54eb9c4… SETUP=none DISK=80 create 58492825
+      20261205-n1f-54eb9c4 'bash ops/jobs/n1f.sh'`. (Offer 48618648 was gone at create.)
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

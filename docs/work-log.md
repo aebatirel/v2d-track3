@@ -6678,3 +6678,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - dry-run here with stubbed GPU tools: rc 0, 21 perc2 calls with the right flags and outputs.
 - Plan: one RTX PRO 6000 box, about 45–50 min, about $1.1–1.3. Vast credit $0.63, so the run waits for the owner's
   top-up.
+
+## 2026-12-05 18:32 UTC: N1f GPU run started
+- Owner topped up $10 at about 18:30 ("okay we have 10 bucks go crazy"). Credit $10.63; the ledger has the budget
+  line and the planned run line ($1.2).
+- Box 64279869: RTX PRO 6000 WS, British Columbia, offer 58492825, $1.346/h. Run `20261205-n1f-54eb9c4`, code
+  54eb9c4 (uploaded with `ops/code_to_store.sh`).
+  - Command: `ops/vast.sh V2D_COMMIT=54eb9c4… SETUP=none DISK=80 create 58492825 20261205-n1f-54eb9c4
+    'bash ops/jobs/n1f.sh'`.
+  - The first choice, offer 48618648 (South Korea, $1.16/h), was gone at create.
