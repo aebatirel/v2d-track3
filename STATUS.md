@@ -161,6 +161,16 @@
     - **18:32 GPU run started:** box 64279869, RTX PRO 6000 WS, British Columbia, offer 58492825, $1.346/h; run
       `20261205-n1f-54eb9c4`. Command: `ops/vast.sh V2D_COMMIT=54eb9c4… SETUP=none DISK=80 create 58492825
       20261205-n1f-54eb9c4 'bash ops/jobs/n1f.sh'`. (Offer 48618648 was gone at create.)
+    - **19:15 ep 23 scored early** (the rest of the run is still going), with the pre-registered `score_n1f.py`:
+      - **H-cont1 not falsified: physical board 2 is now tracked:** ADD-S median 3.3 mm, centroid > 20 mm in 0.6 % of
+        frames. N1e: 16.7 mm and 25.2 %; no recovery: 16.1 mm and 84 %.
+      - H-cont2: post-release (243–324) 2.8 mm (N1e 46 mm). H-cont3: frames 145–148 15.1 mm (N1e 98 mm).
+      - H-cont4: board 1 3.5 mm, unchanged.
+      - Segments: 0–144 3.4 / 149–242 3.7 / 243–324 2.8 mm. The forward accepted frames are identical to N1e's
+        (149–242). Early frames 141–144 were accepted.
+      - Common-alignment near share 99.4 % (off 69.2 %).
+      - With this, all 20 public episodes' objects are tracked by the path metric. Development evidence: the rule was
+        tuned on this episode.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

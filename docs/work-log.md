@@ -6705,3 +6705,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Side note (CPU, descriptive, N3 per-hold data): contacts within 10 mm of the true surface are 0.50–0.94 per hold
   (median 0.8 at path error ≤ 4 mm, 0.68 above). The correlation with path error is weak (ρ −0.33), driven by ep 23
   board 2.
+
+## 2026-12-05 19:15 UTC: N1f ep 23 scored (rest of the run still going)
+- ep 23 finished on the box at 19:08: the pass ran from 141, accepted 98 frames (141–144 and 149–242) and interpolated 4.
+  The continuation ran 243–324 with 0 holds. Recovery took 1,346 s.
+- Identity-fixed outputs were pulled from the store and scored with the pre-registered `score_n1f.py`. The seed
+  hypotheses show MISSING until stream B finishes.
+  - **H-cont1 not falsified:** physical board 2 is tracked: ADD-S median 3.3 mm, p90 5.6 mm, centroid > 20 mm in
+    0.6 % of frames (2 frames, 145 and 147). N1e: 16.7 mm and 25.2 %.
+  - **H-cont2 not falsified:** 243–324 is 2.8 mm (N1e 46 mm).
+  - **H-cont3 not falsified:** 145–148 is 15.1 mm (N1e 98 mm).
+  - **H-cont4 not falsified:** board 1 3.5 vs 3.5 mm.
+  - Segments under the pre-registered fit: 0–144 3.4, 145–148 15.1, 149–242 3.7, 243–324 2.8 mm.
+  - The forward accepted frames equal N1e's (deterministic).
+  - video_fit (GT-free) of raw wooden_piece_1 (= physical board 2): 0.951, p10 0.900 (N1e p10 0.706).
