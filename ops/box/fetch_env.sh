@@ -43,7 +43,10 @@ for p in $PARTS; do
   echo "$p: $((size / 1000000)) MB, sha256 OK, $(( $(date +%s) - t0 )) s since start"
   echo $n > $PF/$p.n
 done
-for p in $PARTS; do n=$(cat $PF/$p.n); for i in $(seq 0 $((n - 1))); do cat $PF/$p.$i; done; done \
+# Progress file under the watched cache path every 10 chunks (2026-12-05: on a slow-disk host the extraction took
+# over 30 min with no new file under the watchdog's paths, and the stall watchdog destroyed box 64288928 mid-extract).
+for p in $PARTS; do n=$(cat $PF/$p.n); for i in $(seq 0 $((n - 1))); do cat $PF/$p.$i
+  if [ $((i % 10)) -eq 0 ]; then echo "$(date -u +%FT%TZ) extracting $p $i/$n" > $PF/extract.progress.$p.$i; fi; done; done \
   | zstd -q -d | tar -C / -xf - || { echo "extract failed"; exit 1; }
 rm -rf $PF
 apt-get -qq update > /dev/null 2>&1; apt-get -qq install -y libeigen3-dev libboost-all-dev > /dev/null 2>&1 || true
