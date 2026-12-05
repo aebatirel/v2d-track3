@@ -17,6 +17,8 @@
     on it; mocap ≤ 1.3 mm. ADD-S misses axial slides: 3 blue-cup tracks counted as tracked are off by more than
     20 mm in 10–31 % of frames. A centroid term would catch them [H].
   - No machine running. Vast credit $4.36.
+- **07:15 UTC: owner "go ahead with all":** (A) centroid term in the path check, (B) stacking / false-lift detector,
+  (C) masked fit score on GPU (about $1–2). In progress.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

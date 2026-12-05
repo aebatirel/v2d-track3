@@ -6187,3 +6187,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     - every other track agrees with ADD-S.
   - H-mt1 with the centroid: +0.02 mm, unchanged.
   - [H] Adding a centroid term to the path metric flags these tracks.
+- 07:15 UTC: owner: "Okay go ahead with all". Go-ahead for the three next steps:
+  - (A) a centroid term in the path check, then rescore (CPU);
+  - (B) a GT-free stacking / false-lift detector to gate the pressure map (CPU);
+  - (C) a masked fit-to-video score, GPU about $1–2 as stated.
+  - Plan for C: SAM2 video masks on the colour camera a, prompted at frame 0 by Grounding DINO with the object names.
+    The existing 45 tracks are rendered into camera a on CPU here, then scored by IoU. No re-tracking.
+  - A background literature check is running: symmetric-object metrics (BOP MSSD / VSD), multi-object physical
+    plausibility, mask-based verification scores.
