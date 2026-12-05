@@ -1,6 +1,6 @@
-# Pre-registration: a load-based robot grasp (CPU3; written 2026-12-05 about 21:30 UTC)
+# Pre-registration: a load-based robot grasp (CPU3; written 2026-12-05 about 21:27 UTC)
 
-- **Owner, about 21:27 UTC:** "ok try the load-based grasp then".
+- **Owner, about 21:24 UTC:** "ok try the load-based grasp then".
 - **Written before any load-based grasp was built or simulated.**
 - **Seen so far:** two solver smoke runs of `pipeline/load_grasp.py` on ep39 (1 generation, 4 candidates; objective
   values only).

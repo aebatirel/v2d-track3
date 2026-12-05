@@ -1,5 +1,5 @@
 #!/bin/bash
-# CPU3 runs (stepCPU3_prereg.md, 2026-12-05 about 21:30 UTC). CPU only, GT-free.
+# CPU3 runs (stepCPU3_prereg.md, 2026-12-05 about 21:27 UTC). CPU only, GT-free.
 # Per episode: load_grasp.py (seeds: our reference hand and CPU2's contact-IK wrist; descriptive evals of earlier grasps)
 # -> A6 (template, uniform 0.4) and A7 (template + grasp lock --force_design 1 --sf 2 --f_min 4) via tools/cpu_glock_zero.sh
 # -> CPU1's 8-copy rescore per hold.

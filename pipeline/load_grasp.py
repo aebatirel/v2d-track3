@@ -1,4 +1,4 @@
-"""Load-based robot grasp (CPU3, owner 2026-12-05 ~21:27 UTC: "ok try the load-based grasp then"). INFERENCE ONLY: OUR
+"""Load-based robot grasp (CPU3, owner 2026-12-05 ~21:24 UTC: "ok try the load-based grasp then"). INFERENCE ONLY: OUR
 reference (object trajectory, our reference hand), the simulator's object (mass, COM, collision hulls) and the robot hand
 model. No ground truth.
 
