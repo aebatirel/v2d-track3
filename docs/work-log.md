@@ -6217,3 +6217,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   $0.521/h):
   `ops/vast.sh V2D_COMMIT=b960688… SETUP=none DISK=80 create 62356952 20261205-maskvid-b960688 'bash ops/jobs/maskvid.sh'`.
   - Expected 45–60 min ≈ $0.5–0.7 [E]. Credit before: $4.36.
+- 07:25–07:29 UTC: **step B development (episode 11 only) and pre-registration** (`stepB_prereg.md`, before any mask):
+  - **Rejected on development:**
+    - inter-object surface penetration: a true stack penetrates as much as the false lift; even the scans at mocap
+      poses read 0.24 inside;
+    - object drift relative to the holding hand: the correctly tracked beige cup drifts 35–48 mm, the false blue cup
+      30–44 mm.
+  - **Kept:** the per-frame masked IoU ratio from step C's SAM2 masks.
+    - τ is set on episode 11; tested on the other 19 episodes.
+    - H-fl1: AUROC ≥ 0.80 for bad frames.
+    - H-fl2: recall ≥ 0.5 and false flags ≤ 10 %.
+  - New `scripts/mask_check.py` (mask validity, GT side), checked on stand-in masks: IoU 0.87 / 0.91.
+  - `masked_fit.py` now also keeps per-frame IoUs.

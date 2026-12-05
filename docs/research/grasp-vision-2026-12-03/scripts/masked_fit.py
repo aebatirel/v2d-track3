@@ -12,7 +12,7 @@ Per track (one arm, one episode) and every STEP-th stereo frame k:
   are.
 Object score masked_iou = median of the frame IoUs (None if no frame counts). Reported with p10 and the frame count.
 A mesh smaller or larger than the object, or a wrong pose, lowers the IoU. A hand in front of the object lowers it
-for every arm alike.
+for every arm alike. The output also keeps the per-frame IoUs (per_frame: k, iou), which step B uses.
 Usage: python masked_fit.py TRACKS.json MASK_ROOT CALIB.json OUT.json [STEP=3]
   TRACKS.json: list of {"arm", "episode", "poses", "mesh_dir"}; MASK_ROOT/ep<N>/masks.npz."""
 import json
@@ -99,7 +99,8 @@ def main():
             objs[n] = pts_cache[key]
         Tn = min(len(P[f'cam_T_{names[0]}']), shp[0])
         fr = {n: [] for n in names}
-        for k in range(0, Tn, step):
+        ks = list(range(0, Tn, step))
+        for k in ks:
             S = silhouettes(cam, objs, {n: P[f'cam_T_{n}'][k].astype(float) for n in names}, scale, shp[2], shp[3])
             for n in names:
                 M = np.unpackbits(Mb[k, mnames.index(n)], axis=-1, count=shp[3]).astype(bool)
@@ -115,8 +116,9 @@ def main():
                  'masked_iou': round(float(np.median(f[ok])), 4) if ok.any() else None,
                  'p10': round(float(np.percentile(f[ok], 10)), 4) if ok.any() else None, 'frames': int(ok.sum()),
                  'step': step}
-            res.append(r)
             print(json.dumps(r), flush=True)
+            r['per_frame'] = {'k': ks, 'iou': [None if not np.isfinite(x) else round(float(x), 4) for x in f]}
+            res.append(r)
     json.dump({'definitions': __doc__.split('Usage:')[0], 'tracks': res}, open(out, 'w'), indent=1)
 
 
