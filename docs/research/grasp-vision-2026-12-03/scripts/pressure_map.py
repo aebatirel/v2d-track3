@@ -37,8 +37,14 @@ DIAGNOSTIC SIDE [D] (ground truth, read after inference, for checking only):
   the nearest sample, wrench from mocap (as score_c2_lp.py), scan centroid: feasible_D, Fmin_mu1_D, share_D.
 - Contacts within 10 mm of the true (mocap-posed scan) surface.
 
+--anchor (N3, stepN3_prereg.md, 2026-12-05; default off): a matched hold frame placed monocularly (no MediaPipe hand
+with stereo depth) slides along its camera ray: depth o_z' = 0.15 ... 1.20 m in 2 mm steps (o' = o * o_z'/o_z); the
+first depth from the camera where the smallest signed distance of the 778 vertices to OUR surface (held object's frame)
+is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Inference only. Per-frame rows record
+'mono' (any contributing hand placed monocularly) and holds record the anchored frames.
+
 Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PUBLIC --scans SCAN_ROOT
-       --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--eps 18,39]
+       --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--anchor] [--eps 18,39]
 --dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files."""
 import argparse
 import json
@@ -201,7 +207,22 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
             o = np.median(Ja - J, axis=0)
             return V + o, J + o, True
         o = np.array([tx + xn * tz, ty + yn * tz, tz])
+        if getattr(args, 'anchor', False):
+            return V, J, o
         return V + o, J + o, False
+
+    ZS = np.arange(0.15, 1.2001, 0.002)
+
+    def anchor(V, J, o, to_obj, S):
+        """N3: first contact depth along the camera ray (see the module docstring). Returns V', J', depth or None."""
+        lam = ZS / o[2]
+        X = (V[None] + lam[:, None, None] * o[None, None]).reshape(-1, 3)
+        g = S.signed(apply(to_obj, X))[0].reshape(len(ZS), -1).min(1)
+        ok = np.flatnonzero((g >= -0.005) & (g <= 0.002))
+        if not len(ok):
+            return V + o, J + o, None
+        oo = lam[ok[0]] * o
+        return V + oo, J + oo, float(ZS[ok[0]])
 
     def tfit(Vo, Jo, m, S):
         delta = np.zeros(3)
@@ -215,7 +236,7 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
         return Vo + delta, Jo + delta
 
     placements = ['A'] + (['A_scan'] if args.scan_fit else [])
-    holds, contacts = [], {}   # contacts[(obj, k)][placement] -> {label: [points]}
+    holds, contacts, monos = [], {}, {}   # contacts[(obj, k)][placement] -> {label: [points]}; monos: N3 flag
     for ph in hold_list(spec['ref']):
         if ph['end'] - ph['start'] < 15:
             continue
@@ -229,9 +250,13 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                 continue
             Va, Ja, usedB = place_B(i, k, side)
             to_obj = np.linalg.inv(PW[obj][k]) @ W_C[k] @ T_ra
+            mono = usedB is not True
+            if mono and getattr(args, 'anchor', False):
+                Va, Ja, z = anchor(Va, Ja, usedB, to_obj, surf[obj])
+                h.setdefault('anchored', []).append([int(k), None if z is None else round(z, 3)])
             Vo, Jo = apply(to_obj, Va), apply(to_obj, Ja)
             meas = bool(H[f'measured_{sn}'][k])
-            x = {'k': k, 'to_obj': to_obj, 'B': (Vo, Jo), 'meas': meas,
+            x = {'k': k, 'to_obj': to_obj, 'B': (Vo, Jo), 'meas': meas, 'mono': mono,
                  'uvn': undistort(H[f'uv_a_{sn}'][k], Ka, Da) if meas else np.zeros((21, 2)),
                  'J3': apply(to_obj @ np.linalg.inv(W_C[k] @ T_ra), H[f'joints_{sn}'][k].astype(float)),
                  'm3': meas and bool(H[f'depth_ok_{sn}'][k]), 'm': mask[i]}
@@ -268,6 +293,7 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
             h['hand_gap_pen_displaced_mm'] = {str(m): [round(1000 * gp(m / 1000 * e), 1) for e in np.r_[np.eye(3), -np.eye(3)]]
                                               for m in (20, 50)}
             for x in Fr:
+                monos[(obj, x['k'])] = monos.get((obj, x['k']), False) or x['mono']
                 for p in placements:
                     S = surf[obj] if p == 'A' else scan_s[obj]
                     sel = np.abs(S.signed(x[p])[0]) <= 0.010
@@ -288,7 +314,7 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
         for (oo, k), cp in sorted(contacts.items()):
             if oo != o or k >= len(OP):
                 continue
-            r = {'ep': ep, 'object': o, 'k': int(k), 'lifted': bool(lifted[k])}
+            r = {'ep': ep, 'object': o, 'k': int(k), 'lifted': bool(lifted[k]), 'mono': bool(monos.get((o, k), False))}
             if not lifted[k]:
                 rows_out.append(r)
                 continue
@@ -448,6 +474,7 @@ def main():
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--dump', default='')
     ap.add_argument('--scan_fit', action='store_true')
+    ap.add_argument('--anchor', action='store_true', help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames')
     ap.add_argument('--eps', default='')
     ap.add_argument('--gt_alias', default='', help='diagnostic only, e.g. "23:wooden_piece_2=wooden_piece_1;23:wooden_piece_1='
                     'wooden_piece_2": compare our track of that name with that true object (an identity fix applied '

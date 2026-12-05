@@ -25,8 +25,11 @@ development case.
 ## Rule (inference only; `pressure_map.py --anchor`; default off, so earlier runs reproduce)
 - **Which frames:** every matched hold frame that `place_B` places monocularly. The hand is not MediaPipe-measured
   with stereo depth there.
-- **Candidates:** with WiLoR's monocular translation o (camera a), try o_λ = λ·o for λ = 0.30, 0.31, …, 3.00. This
-  slides the hand along its camera ray and keeps it on the same image ray.
+- **Candidates:** with WiLoR's monocular translation o (camera a), try o_λ = λ·o. This slides the hand along its
+  camera ray and keeps it on the same image ray.
+  - **Amendment (11:53 UTC, before any run):** the grid is in depth, not in scale. The depth o_z' runs from 0.15 to
+    1.20 m in 2 mm steps, with λ = o_z' / o_z. The original 0.30–3.00 × |o| grid cannot reach the hand when WiLoR's
+    depth is metres off, as in the development case. 2 mm steps cannot jump over the 7 mm contact band.
 - **Contact test:** for each λ, the hand's 778 vertices go into the held object's frame (our track, our library mesh).
   g(λ) = the smallest signed distance to our surface (negative = inside). λ is a contact depth if
   −5 mm ≤ g(λ) ≤ +2 mm.
