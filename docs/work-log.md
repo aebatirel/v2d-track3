@@ -6350,3 +6350,27 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     the 16.6 mm board error caused the poor dev agreement is supported.
   - Weak ρ: ep 22 (0.46), ep 44 (0.42). Water pitcher feasible at μ 1 in only 32 % of frames.
   - Cost: GPU /bin/bash.38 (stated /bin/bash.8–1.5); CPU here /bin/bash. Vast credit .63. No machine running.
+- 11:31 UTC: **owner: "go ahead"** with the four remaining problems: (1) ep 23 misplaced board 2, (2) ep 11 stacking
+  false lift, (3) pitcher handle grasp, (4) weak ρ on eps 22 / 44. Plan: CPU diagnosis of all four first; any GPU
+  re-track gets its cost stated before renting.
+- 11:34 UTC: **N1 diagnosis (CPU, GT side only)**, script `$G/n1/diag23*.py` on the v2 + board-fix ep 23 track.
+  - Board 2 is tracked well at rest: frames 0–120 at 2.5 mm ADD-S and 2.3 mm centroid, with W from board 1 and X
+    fitted on the rest frames.
+  - The right hand picks it up at about 125 and holds it to about 282: mocap board within 0.3–2.4 cm of the measured
+    right hand throughout.
+  - **The track is lost at frame 146–148**, in the fastest part of the carry (true speed 25–38 mm/frame at 140–144).
+    The track then jumps 59 mm in one frame; centroid error is 195 mm on 128–176 and 177 mm on 176–256.
+  - **GT-free signature:** the right hand to track distance jumps from 0.5–2 cm to 16–17 cm by frame 150, while the
+    right hand to true board distance stays at 0.5 cm.
+  - At 170–242 the track sits back against the right hand (0.2–0.9 cm), but in the wrong place: centroid error 175 mm.
+    From 246 it sits against the left hand, next to board 1.
+  - Literature: FoundationPose has no loss detection; recovery = loss detector plus re-init (RRTrack 2607.23669, STORM
+    2511.09771, OPRA RA-L 2026). Hand-guided object tracking applies the hand's motion to the object while the object
+    is unreliable (KAIST hand-guided tracking, CEUR-WS Vol-4081; ComPose 2605.23523).
+  - Step 4 already said that locking to the hand is a possible fallback only for lost frames (LOCK alone: 24 mm
+    median); this is the first such case.
+- 11:38 UTC: **N4 done (post-hoc, CPU):** weak ρ on eps 22 / 44 is a range effect, not an error
+  (`results/rho-range-20261205/`).
+  - True force IQR there is 0.43 / 0.29 N/kg, against 2–30 elsewhere.
+  - 95 % / 93 % of their frames are within 20 % of the true-object force, among the best of the 12.
+  - The absolute weak spot is ep 23 (44 % within 20 %).
