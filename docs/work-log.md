@@ -6687,3 +6687,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Command: `ops/vast.sh V2D_COMMIT=54eb9c4… SETUP=none DISK=80 create 58492825 20261205-n1f-54eb9c4
     'bash ops/jobs/n1f.sh'`.
   - The first choice, offer 48618648 (South Korea, $1.16/h), was gone at create.
+
+## 2026-12-05 18:50 UTC: N1g pre-registered (held-out, GT-free check on the 20 eval episodes), before N1f's results
+- Why: recovery was developed on one public episode (ep 23), and the trigger has never fired elsewhere. Eval episodes
+  have no ground truth and were never used for this rule.
+  - MediaPipe hands exist for all 20 (`runs/20261024-ev*/refs/perc2mck/ep<N>/hands.npz`, checked in the store).
+  - Depth caches exist at `cache/depth/eval/ep<N>`, and the 24 Oct eval perc2 poses are kept for a VO check.
+- `stepN1g_prereg.md`:
+  - the configuration follows from the public N1f verdicts by a rule fixed now;
+  - VO precondition;
+  - H-gen1: the trigger fires on ≤ 2 valid eval episodes;
+  - H-gen2: where recovery acts, the recovered object's video_fit over the changed frames is not below the base run's.
+- `ops/jobs/n1g_eval.sh`, dry-run here with stubs: rc 0, 20 episodes in two streams; the base run and video_fit run only
+  where an event accepted frames.
+- `video_fit.py`: optional `VF_FRAMES=1` per-frame scores. The default output is unchanged.
+- Cost estimate about $1.0–1.4. To launch after N1f, within the owner's $10.
+- Side note (CPU, descriptive, N3 per-hold data): contacts within 10 mm of the true surface are 0.50–0.94 per hold
+  (median 0.8 at path error ≤ 4 mm, 0.68 above). The correlation with path error is weak (ρ −0.33), driven by ep 23
+  board 2.

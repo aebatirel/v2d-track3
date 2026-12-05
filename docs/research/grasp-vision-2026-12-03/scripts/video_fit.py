@@ -10,7 +10,8 @@ Per object and every STEP-th frame:
 Frame score = inliers / visible pixels (nan if < 50 visible pixels). Object score = median over frames.
 A mesh larger than the object, or a wrong pose, renders over background, which shows up as deeper stereo depth: low
 score. A mesh smaller than the object is not penalised (no mask). Reads no ground truth.
-Usage: python video_fit.py EP PERC_DIR MESH_DIR OUT.json [STEP=3]   (calibration: $CALIB, default /content/t3/calib.json)"""
+Usage: python video_fit.py EP PERC_DIR MESH_DIR OUT.json [STEP=3]   (calibration: $CALIB, default /content/t3/calib.json;
+VF_FRAMES=1 also writes each object's per-frame scores)"""
 import json
 import sys
 
@@ -69,5 +70,7 @@ for n in names:
     res[n] = {'score': float(np.nanmedian(fr)) if np.isfinite(fr).any() else None,
               'p10': float(np.nanpercentile(fr, 10)) if np.isfinite(fr).any() else None,
               'frames': int(np.isfinite(fr).sum()), 'step': STEP}
+    if os.environ.get('VF_FRAMES') == '1':          # N1g (2026-12-05): per-frame scores [frame, score or None] as well
+        res[n]['per_frame'] = [[k, None if not np.isfinite(v) else round(float(v), 4)] for k, v in zip(range(0, min(len(T), len(depth)), STEP), fr)]
 json.dump({'episode': ep, 'mesh_dir': mdir, 'objects': res}, open(out, 'w'), indent=1)
 print(json.dumps(res))
