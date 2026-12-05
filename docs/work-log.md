@@ -6195,3 +6195,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     The existing 45 tracks are rendered into camera a on CPU here, then scored by IoU. No re-tracking.
   - A background literature check is running: symmetric-object metrics (BOP MSSD / VSD), multi-object physical
     plausibility, mask-based verification scores.
+- 07:19 UTC: **step A done** (CPU, $0; `results/pathcheck-20261205/`).
+  - New `scripts/path_metrics.py`: tracked = median ADD-S ≤ 20 mm and centroid error > 20 mm in ≤ 10 % of frames;
+    bad frame = either error > 20 mm.
+  - `rescore_paths.py` on 51 tracks, then `rescore_with_centre.py`. Results:
+    - step 1: no hold relabelled; H-pm fresh 0.979 / ρ 0.934 (was 0.927) after dropping 380 rows in bad frames;
+    - step 2 pressure map: the two episode 11 blue-cup holds drop out (the false lift); 0.946 / 0.941;
+    - step 3: 5 tracks relabelled (ep11 blue cup v2 + v5mix, ep13 blue cup v5mix, 2 obb). Under the new label H-mt1's
+      "no more failures" clause would fail (v5mix 2, v2 1); diff of medians +0.25 mm; H-mt2 0.875.
+  - Published verdicts stand; the result is reported as a post-hoc qualifier for the blue cup.
