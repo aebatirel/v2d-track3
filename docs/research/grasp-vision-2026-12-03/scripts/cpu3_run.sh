@@ -4,6 +4,9 @@
 # -> A6 (template, uniform 0.4) and A7 (template + grasp lock --force_design 1 --sf 2 --f_min 4) via tools/cpu_glock_zero.sh
 # -> CPU1's 8-copy rescore per hold.
 # Usage: cpu3_run.sh CPU2_DIR CPU2B_DIR OCT_RUN_DIR OUT_DIR EP     (OCT_RUN_DIR = runs/20261024-ev3-2c1e4dd)
+# 2026-12-05 ~21:53 UTC fix: the episode length was read with the system python3, which has no pyarrow, so it came
+# out empty and --f1 became -1: the rescores scored frame 0 to hold end + 20, not frame 0 to the end as
+# pre-registered. Now read with the FlashCHORD venv python, and the script stops if it is empty.
 set -u
 C2=$1; C2B=$2; OCT=$3; O=$4; ep=$5; mkdir -p $O
 FCD=${FCD:-/workspace/v2d/robotic_grounding/flash_chord}; export FCD PY=$FCD/.venv/bin/python
@@ -13,7 +16,8 @@ GA="--single_hand 1 --mcp_first 1 --close 10 --palm_clear -0.001 --wrap_where_he
 L=$O/run_ep$ep.log; log() { echo "$(date -u +%FT%TZ) $*" >> $L; }
 H=processed/sequence_id=t3_ep0$ep/robot_name=sharpa_wave; IN=/content/refs/sf/ep$ep/$H/ref_sf.parquet; GLJ=$C2/arms/ep${ep}_copied/$H/ref_gl_grasp_lock.json
 log "code $(git -C $REPO rev-parse --short HEAD); ep $ep"
-N=$(python3 -c "import pyarrow.parquet as pq, numpy as np; print(len(np.array(pq.read_table('$IN').column('robot_left_wrist_position')[0].as_py()).reshape(-1, 3)))")
+N=$($PY -c "import pyarrow.parquet as pq, numpy as np; print(len(np.array(pq.read_table('$IN').column('robot_left_wrist_position')[0].as_py()).reshape(-1, 3)))")
+[ -n "$N" ] || { echo "episode length unreadable" >&2; exit 1; }
 s=$(date +%s)
 ( cd $FCD && FC=$FCD $PY $REPO/pipeline/load_grasp.py $IN $GLJ $O/tpl_ep$ep.json --seed_tpl $C2/tpl_ep${ep}_none.json \
     --eval copied=$C2/arms/ep${ep}_copied/$H/ref_gl_ilc.parquet ikforce=$C2/arms/ep${ep}_ikforce/$H/ref_gl_ilc.parquet \

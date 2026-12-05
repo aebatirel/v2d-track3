@@ -5,6 +5,9 @@
 # recipe's arguments -> wrist ILC (4, CPU) -> zero replay (tools/cpu_glock_zero.sh), then CPU1's 8-copy rescore per hold.
 # Usage: cpu2_run.sh OUT_DIR PM_DUMP_DIR "EPS"
 # Env: FCD (FlashCHORD dir with .venv), SPY (python with pandas/scipy), KIT (submission kit); /content/refs/sf/ep<N> linked.
+# 2026-12-05 ~21:53 UTC fix: the episode length was read with the system python3, which has no pyarrow, so it came
+# out empty and --f1 became -1: the rescores scored frame 0 to hold end + 20, not frame 0 to the end as
+# pre-registered. Now read with the FlashCHORD venv python, and the script stops if it is empty.
 set -u
 O=$1; PMD=$2; EPS=${3:-"39 18"}; mkdir -p $O
 FCD=${FCD:-/workspace/v2d/robotic_grounding/flash_chord}; export FCD PY=$FCD/.venv/bin/python
@@ -14,7 +17,7 @@ GA="--single_hand 1 --mcp_first 1 --close 10 --palm_clear -0.001 --wrap_where_he
 log() { echo "$(date -u +%FT%TZ) $*" >> $O/run.log; }
 log "code $(git -C $REPO rev-parse --short HEAD); FCD $FCD; eps $EPS"
 hive() { echo processed/sequence_id=t3_ep0$1/robot_name=sharpa_wave; }
-nframes() { python3 -c "import pyarrow.parquet as pq, numpy as np; print(len(np.array(pq.read_table('$1').column('robot_left_wrist_position')[0].as_py()).reshape(-1, 3)))"; }
+nframes() { $PY -c "import pyarrow.parquet as pq, numpy as np; print(len(np.array(pq.read_table('$1').column('robot_left_wrist_position')[0].as_py()).reshape(-1, 3)))"; }
 arm() {   # arm EP NAME "EXTRA_GL_ARGS"
   local s=$(date +%s); bash $REPO/tools/cpu_glock_zero.sh $IN $O/arms/ep$1_$2 "$GA $3" > /dev/null 2>&1
   log "arm ep$1 $2 rc=$? $(( $(date +%s) - s )) s: $(grep -E 'sim_vs_ref|FAIL' $O/arms/ep$1_$2/run.log | tr '\n' ' ')"; }
