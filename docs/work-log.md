@@ -7067,3 +7067,24 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - dated corrections in `results/cpu2-20261205/README.md` and `results/cpu2b-20261205/README.md`;
   - post-hoc scripts `scripts/cpu3_hold_track.py`, `cpu3_slip.py`, `cpu3_collect.py`.
 - No machine running. Cost of today's CPU studies: $0.
+
+## 2026-12-05 22:08 UTC: why the pressure-map grasps fail: simulator contact settings (measured)
+- **Owner asked:** why do we fail to grab it if we apply the same load and force as the real hand?
+- **Measured** (`scripts/sim_contact_params.py` on the ep39 A6 scene, `sharpa_hands_mid`, CPU):
+  - every geom has condim 3: point contacts with sliding friction only, no torsional friction;
+  - friction (slide, torsion, roll) = (1.0, 0.005, 0.0001);
+  - pyramidal cone; solref (0.02 s, 1.0 / 1.58); timestep 2 ms;
+  - finger joints are position PD, kp 1.7 N·m/rad, effort limit 10 (the wrist: 400 N/m, 150 N).
+- **Answer given** (measured vs hypothesis):
+  - (1) The robot is position-controlled. Force exists only where a finger is blocked by the object while its target
+    is past the surface. The human's 5–18 N per finger needed up to 0.89 rad of overshoot, with joints clipped (CPU2).
+    A6 used no pressure-map forces at all.
+  - (2) The human contact layout is not reachable by this hand at once (CPU2b: 2 of 5 fingers reach; the palm 41–83 mm
+    off).
+  - (3) [H] Point contacts without torsional friction need spread-out contacts (palm + fingers) to resist the pan's
+    torque; soft human pads resist it per contact.
+  - (4) The pressure map is static; the failure is at pick-up. The open-loop replay pushes the light object before
+    the grip forms (A6: 5 mm jitter breaks the carry in 7 of 7 copies). RL, closed loop with the same hand and
+    simulator, reached 0.999 / 0.992.
+- **Proposed check (not run):** log the simulator's contact forces on the object per finger during the hold (A2, A6,
+  GPU-searched) against the pressure map's forces.
