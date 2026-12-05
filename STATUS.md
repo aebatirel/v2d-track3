@@ -247,6 +247,40 @@
     - **CPU1:** H-C1 falsified on ep39 (CPU search 0.167 vs GPU 0.787). The ep18 search was resumed after the
       session's 30-min background limit stopped it.
     - Credit $7.42 at 20:46. No machine running.
+    - **~21:24 owner "ok try the load-based grasp then": CPU3** (`stepCPU3_prereg.md`, `pipeline/load_grasp.py`).
+      The wrist is chosen by an LP load margin: robot contacts after closing, palm allowed, the pressure map's load on
+      our reference.
+    - **21:52 ERROR found and fixed (0fa5f7a5):** every CPU2 / CPU2b / CPU3 / A3 8-copy rescore had scored frame 0 to
+      hold end + 20, not to the end as pre-registered.
+      - Cause: the episode length was read with the system python, which has no pyarrow.
+      - CPU1's numbers are unaffected (hard-coded lengths; they reproduce to 4 decimals).
+      - All affected arms were rescored on the full window (`results/cpu3-20261205/fullwindow_scores.json`). The
+        CPU2 / CPU2b READMEs carry dated corrections.
+      - **Only one verdict changes: CPU2's H-P1 on the ep18 pan is now falsified** (+0.046; was "holds at the bar").
+        The numbers quoted in the 20:58 and 21:22 entries above are on the short window.
+    - **21:58 CPU3 RESULT** (`results/cpu3-20261205/`; full window, 8-copy means for ep39 pan / ep18 pan / ep18
+      sweeper):
+      - A0 copied 0.171 / 0.127 / 0.134;
+      - A6 load grasp 0.149 / 0.150 / 0.145: **H-L1 falsified everywhere**;
+      - A7 (+ force design) 0.170 / 0.234 / 0.231: H-L3 falsified on ep39, holds on ep18.
+      - **H-L2 holds only in the exact copy.** A6 lifts the ep39 pan through the whole hold (32.7 cm), but 9.8 cm off
+        our reference's pose, and the 7 jittered copies leave it on the table.
+      - **H-L0 falsified:** the LP margin is at its cap for grasps that carry and for grasps that do not.
+      - **Per copy** (post-hoc; "on path" = lifted and hold ADD ≤ 5 cm): no pressure-map grasp (A0–A7) is on path in
+        any copy. Only the simulator-searched grasps are: GPU on the ep39 pan 8/8 and ep18 pan 3/8; CPU1's search on
+        the ep18 sweeper 7/8.
+      - **Conclusion:** four ways of turning the pressure map into a robot grasp (contact locations, forces, both, load)
+        do not carry on ep39 / ep18. Grasps that carry come from simulator search with jittered copies.
+    - **CPU1 RESULT** (`results/cpu1-20261205/`):
+      - H-C1 falsified (ep39 CPU search 0.167 vs GPU 0.787; ep18 0.658 / 0.603 vs 0.397 / 0.455, near the 0.619
+        floor). H-C2 falsified.
+      - On ep18 the CPU search carries the sweeper and leaves the pan; the GPU search does the opposite.
+      - H-P3 falsified (A3 0.538 / 0.523 full window).
+      - Search CPU time 870–1530 s per hold (0.5–1.1 vCPU-h).
+    - **Open:**
+      - the N2b re-rent (about $1.0–1.4) waits for the owner;
+      - next pressure-map / policy step to be chosen by the owner (see `results/cpu3-20261205/README.md`, "What this
+        means").
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

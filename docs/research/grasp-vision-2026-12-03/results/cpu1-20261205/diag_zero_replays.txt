@@ -1,0 +1,8 @@
+2026-12-05T21:30:50Z 18 cpu rc=0
+2026-12-05T21:31:12Z 18 gpu rc=0
+2026-12-05T21:31:34Z 39 gpu rc=0
+2026-12-05T21:31:55Z 39 cpu rc=0
+ep18_cpu {"mini_sweeper": {"auc": 0.844, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": 8.0, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 2.0}, "mini_dust_pan": {"auc": 0.663, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 0.3, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 5.3}}
+ep18_gpu {"mini_sweeper": {"auc": 0.131, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": 2.1, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 20.5}, "mini_dust_pan": {"auc": 0.431, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 16.1, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 2.6}}
+ep39_gpu {"mini_dust_pan": {"auc": 0.804, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 25.8, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 2.4}}
+ep39_cpu {"mini_dust_pan": {"auc": 0.227, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 22.5, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 21.7}}

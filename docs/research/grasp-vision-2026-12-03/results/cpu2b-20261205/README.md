@@ -21,7 +21,27 @@
     (dq = Jᵀf / kp);
   - the other fingers keep 0.4.
 
-## Verdicts (8-copy mean; worst-2 in brackets)
+## Corrections (2026-12-05 about 21:57 UTC)
+- **Window:** like CPU2, `cpu2b_run.sh` read the episode length with the system python (no pyarrow), so the rescores
+  below scored frame 0 to hold end + 20, not to the end.
+  - Fixed in 0fa5f7a5. Rescored on the full window in `../cpu3-20261205/fullwindow_scores.json`.
+  - **Corrected (8-copy mean, worst-2 in brackets):**
+
+    | Hold | A0 copied | A4 copied + points | A5 + pressures | H-Q1 (A4 ≥ A0 + 0.05) | H-Q2 (A5 ≥ A4 + 0.05) |
+    |---|---|---|---|---|---|
+    | ep39 pan | 0.171 (0.159) | 0.165 (0.163) | 0.164 (0.153) | **falsified** | **falsified** |
+    | ep18 pan | 0.127 (0.082) | 0.241 (0.147) | 0.191 (0.140) | holds (+0.114) | **falsified** (−0.050) |
+    | ep18 sweeper | 0.134 (0.121) | 0.216 (0.138) | 0.155 (0.134) | holds (+0.082) | **falsified** (−0.061) |
+
+  - The verdicts are unchanged.
+- **Carry:** "No arm carries any object" below is wrong by this study's own rule for A0 on the ep18 pan.
+  - A0's exact copy rises 8.9 cm, against half of 16.3 = 8.15 cm.
+  - Post-hoc (`../cpu3-20261205/hold_track.txt`): the pan sits 3–5 cm up for most of the hold and does not follow our
+    reference's profile. Only 1 of 8 copies reaches the bar.
+  - The rule (highest rise) is weak. CPU3 adds per-copy counts and an on-path check (hold-median ADD ≤ 5 cm). No CPU2b
+    arm is on path in any copy.
+
+## Verdicts as first reported (short window, superseded by the corrections above)
 | Episode, hold | A0 copied | A4 copied + points | A5 + pressures | H-Q1 (A4 ≥ A0 + 0.05) | H-Q2 (A5 ≥ A4 + 0.05) |
 |---|---|---|---|---|---|
 | ep39 pan (right) | 0.174 (0.162) | 0.168 (0.166) | 0.167 (0.156) | **falsified** | **falsified** |
@@ -64,6 +84,9 @@
 | A4 copied wrist + points, uniform | 0.168 | 0.307 | 0.219 | no |
 | A5 copied wrist + points + pressures | 0.167 | 0.257 | 0.157 | no |
 | October GPU-searched (no RL), CPU rescore | 0.787 | 0.397 | 0.455 | ep39 yes |
+
+- (Correction 21:57: the A0–A5 rows are on the short window; the GPU row is on the full window. Full-window values for
+  every row are in `../cpu3-20261205/README.md`.)
 
 - **No way of placing this robot's fingers from the human's contacts (location, force, or both) produces a carry on
   these two episodes.**

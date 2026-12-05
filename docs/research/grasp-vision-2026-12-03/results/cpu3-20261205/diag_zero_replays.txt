@@ -1,0 +1,4 @@
+ep39_lg {"mini_dust_pan": {"auc": 0.17, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 32.7, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 10.3}}
+ep39_lgfd {"mini_dust_pan": {"auc": 0.174, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 6.6, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 15.8}}
+ep18_lg {"mini_sweeper": {"auc": 0.117, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": 2.3, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 23.3}, "mini_dust_pan": {"auc": 0.216, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 11.9, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 5.5}}
+ep18_lgfd {"mini_sweeper": {"auc": 0.143, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": 0.3, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 11.5}, "mini_dust_pan": {"auc": 0.231, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 12.8, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 5.7}}

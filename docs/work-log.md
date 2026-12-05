@@ -7047,3 +7047,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   `scripts/cpu3_detail.sh` (same rescore plus per-copy hold diagnostics), from 21:40 (copied, A6, A7, GPU, CPU) and
   21:52 (A1, A2, A4, A5, A3).
   - The verdicts will be re-derived from these. The old numbers stay in the results folders, marked.
+
+## 2026-12-05 21:58 UTC: CPU3 and CPU1 written up on the full window; CPU2 / CPU2b corrected
+- **Full-window rescores** (21:40–21:56, `fullwindow_scores.json`): all CPU2 / CPU2b / CPU3 / A3 arms, plus CPU1's
+  GPU- and CPU-searched arms for comparison.
+- **Verdict changes from the window fix:** only CPU2's H-P1 on the ep18 pan, from "holds at the bar (+0.0503)" to
+  falsified (+0.046). H-P2, H-P3, H-Q1, H-Q2, H-L1 and H-L3 are unchanged.
+- **CPU3 (full window):**
+  - H-L1 is falsified on all three holds (A6 0.149 / 0.150 / 0.145 vs A0 0.171 / 0.127 / 0.134).
+  - H-L3 is falsified on ep39 and holds on ep18 (A7 0.170 / 0.234 / 0.231).
+  - H-L2 holds in the exact copy only (the jittered copies do not lift).
+  - H-L0 is falsified.
+- **Per-copy lift / on-path counts (post-hoc):** no pressure-map grasp is on path in any copy. GPU-searched: ep39 8/8,
+  ep18 pan 3/8. CPU1's search: ep18 sweeper 7/8.
+- **CPU1:** H-C1 and H-C2 are falsified. On ep18 the two searches each found one hold.
+- **Write-ups:**
+  - `results/cpu3-20261205/README.md`;
+  - `results/cpu1-20261205/README.md`;
+  - dated corrections in `results/cpu2-20261205/README.md` and `results/cpu2b-20261205/README.md`;
+  - post-hoc scripts `scripts/cpu3_hold_track.py`, `cpu3_slip.py`, `cpu3_collect.py`.
+- No machine running. Cost of today's CPU studies: $0.

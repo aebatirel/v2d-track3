@@ -18,7 +18,29 @@
   - `contacts_vs_targets.txt`.
   - Targets and templates are MANO-derived. They stay out of git (scratch only).
 
-## Verdicts (8-copy mean; "worst-2" = the mean of the 2 lowest copies, the pre-registered worst 25 %)
+## Correction (2026-12-05 about 21:57 UTC): the rescores below used the wrong window
+- **Cause:** `cpu2_run.sh` and `cpu2_a3.sh` read the episode length with the system python, which has no pyarrow.
+  `--f1` became −1, so every rescore here scored frame 0 to hold end + 20, not frame 0 to the end as pre-registered.
+  - Windows: 0–312 instead of 0–318 on ep39; 0–207 / 0–343 instead of 0–352 on ep18.
+- Found and fixed in CPU3 (0fa5f7a5; see `../cpu3-20261205/README.md`). All arms were rescored on the full window
+  (`../cpu3-20261205/fullwindow_scores.json`).
+- **Corrected verdicts (8-copy mean, worst-2 in brackets, full window):**
+
+  | Hold | A0 copied | A1 IK + 0.4 | A2 IK + force | H-P1 (A1 ≥ A0 + 0.05) | H-P2 (A2 ≥ A1 + 0.05) |
+  |---|---|---|---|---|---|
+  | ep39 pan | 0.171 (0.159) | 0.161 (0.156) | 0.170 (0.163) | **falsified** | **falsified** |
+  | ep18 pan | 0.127 (0.082) | 0.174 (0.113) | 0.330 (0.198) | **falsified** (+0.046; was "holds at the bar") | holds (+0.156) |
+  | ep18 sweeper | 0.134 (0.121) | 0.174 (0.137) | 0.295 (0.219) | **falsified** (+0.040) | holds (+0.121) |
+
+- **H-P1 is now falsified on all three holds.** H-P2's verdicts are unchanged.
+- **H-P3 is falsified on both ep18 holds** (with either window).
+  - A3 (CPU1's search from A2) scores 0.538 (0.356) / 0.523 (0.377).
+  - CPU1's search from the copied grasp scores 0.658 / 0.603.
+  - On the short window A3 was 0.438 / 0.526.
+  - A3 lifts neither object in any copy. Its score comes from leaving them near rest, below the ep18 floor (0.619).
+- **The arms' exact-copy zero replays and the sections on what happens in the simulator are unaffected.**
+
+## Verdicts as first reported (short window, superseded by the correction above)
 | Episode, hold | A0 copied | A1 contact IK + uniform 0.4 | A2 contact IK + force squeeze | H-P1 (A1 ≥ A0 + 0.05) | H-P2 (A2 ≥ A1 + 0.05) |
 |---|---|---|---|---|---|
 | ep39 pan (right) | 0.174 (w2 0.162) | 0.164 (0.159) | 0.173 (0.166) | **falsified** | **falsified** |
