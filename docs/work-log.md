@@ -6327,3 +6327,8 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - mkref v2c on the step 3 v2 tracks (board fix first) for eps 13, 22, 23, 26, 40–45 and dev 24.
   - Pre-registered in `stepE2E_prereg.md` (H-e2e1 coverage ≥ 0.85; H-e2e2 agreement ≥ 0.95 and ρ ≥ 0.80).
   - Credit before: $4.011. Watcher: `$G/pm/watch_refs.sh`.
+- 10:30 UTC: refs box inputs ready in 8 min (env 206 s; all 11 episodes with poses, hands and depth). On the box,
+  the board fix chose "swapped, Rx/I" for ep 23 and "as tracked" for ep 24, the same as here.
+- 10:33 UTC: E2E pressure map, eps 0 and 11 (step 2 references; `scripts/e2e_run.sh` at 363230e) reproduce step 2
+  exactly: ep 0 0.906 / ρ 0.81 (106 frames), ep 11 1.00 / 0.83 (64 frames).
+  - Dispatcher `$G/e2e/dispatch.sh` starts each remaining episode once its reference is in the store.
