@@ -44,7 +44,13 @@ def kabsch(A, B):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('ref'); p.add_argument('grasp_lock'); p.add_argument('targets'); p.add_argument('out')
-    p.add_argument('--squeeze', default='force', choices=['force', 'none'])
+    p.add_argument('--squeeze', default='force', choices=['force', 'force_flex', 'none'],
+                   help='force_flex (CPU2b, 2026-12-05 ~21:05): the same per-finger force, on the flexion joints only '
+                   '(FE, PIP, DIP, IP); abduction and the other joints get no squeeze')
+    p.add_argument('--wrist', default='free', choices=['free', 'fixed'],
+                   help='fixed (CPU2b, owner ~21:00 "copy the grasp and also copy the pressure points"): the wrist stays at '
+                   'OUR reference hand\'s pose in the object frame at the grasp frame (the copied grasp\'s wrist); only the '
+                   '22 finger joints move; palm targets are dropped (the palm is not moved by finger joints)')
     p.add_argument('--iters', type=int, default=60, help='per round')
     p.add_argument('--rounds', type=int, default=1, help='LM rounds with the touching samples fixed within a round '
                    '(amendment 2026-12-05 ~20:35, before any CPU2 arm: 1 round of nearest-sample residuals stopped early)')
@@ -77,8 +83,10 @@ def main():
         low = np.array([(OR[j][f].apply(sdf.verts) + OP[f, j])[:, 2].min() for f in range(h0, min(h1 + 1, T))])
         near = np.arange(h0, min(h1 + 1, T))[low < ztop + 0.02]
         sup = near[np.linspace(0, len(near) - 1, min(8, len(near))).astype(int)] if len(near) else np.zeros(0, int)
-        tg = []
+        tg = []; dropped = []
         for L, v in sorted(h['targets'].items()):
+            if a.wrist == 'fixed' and v['part'] == 'palm':
+                dropped.append(L); continue
             link = f'{side}_hand_C_MC' if v['part'] == 'palm' else f'{side}_{v["part"]}_DP'
             if link not in bodies or not (pb == bodies[link]).any():
                 print(f'{o} {side}: no collision samples for {link}; label {L} skipped', flush=True); continue
@@ -125,15 +133,19 @@ def main():
         starts = {'reference': (T_ref, R_ref), 'kabsch': (Rk.apply(T_ref) + tk, Rk * R_ref)}
         lo_x = np.r_[-0.15 * np.ones(3), -1.5 * np.ones(3), lo - qf_ref]; hi_x = np.r_[0.15 * np.ones(3), 1.5 * np.ones(3), hi - qf_ref]
         hstep = np.r_[0.002 * np.ones(3), 0.01 * np.ones(3), 0.01 * np.ones(22)]
+        nv = 28
+        if a.wrist == 'fixed':                                     # the copied grasp's wrist; fingers only
+            starts = {'reference': (T_ref, R_ref)}; lo_x, hi_x, hstep, nv = lo_x[6:], hi_x[6:], hstep[6:], 22
+        full = (lambda v: v) if nv == 28 else (lambda v: np.r_[np.zeros(6), v])  # noqa: E731
         sols = {}
         for nm, (T0, R0) in starts.items():
-            s_ = time.time(); x0 = np.zeros(28)
-            before = metrics(x0, T0, R0)
+            s_ = time.time(); x0 = np.zeros(nv)
+            before = metrics(full(x0), T0, R0)
             x = x0
             for _ in range(a.rounds):                            # the touching samples are re-picked between rounds
-                tt = touching(hand_obj(pose(x, T0, R0)[0]))
-                x, c = cr.lm_solve(lambda x_: residual(x_, T0, R0, tt), x, hstep, iters=a.iters, lo=lo_x, hi=hi_x)
-            c = float(residual(x, T0, R0) @ residual(x, T0, R0))
+                tt = touching(hand_obj(pose(full(x), T0, R0)[0]))
+                x, c = cr.lm_solve(lambda x_: residual(full(x_), T0, R0, tt), x, hstep, iters=a.iters, lo=lo_x, hi=hi_x)
+            x = full(x); c = float(residual(x, T0, R0) @ residual(x, T0, R0))
             sols[nm] = dict(x=x, cost=float(c), T0=T0, R0=R0, before=before, after=metrics(x, T0, R0), seconds=round(time.time() - s_, 1))
             print(f'{o} {side} start {nm}: cost {c:.3e} before {json.dumps(before)} after {json.dumps(sols[nm]["after"])} '
                   f'{sols[nm]["seconds"]} s', flush=True)
@@ -142,7 +154,7 @@ def main():
         tpl = dict(side=side, frame=g, source='pipeline/pressure_grasp.py', wrist_pos_obj=[float(v) for v in Tw],
                    wrist_quat_obj_xyzw=[float(v) for v in R.as_quat()], finger_joint_names=fj, finger_joints=[float(v) for v in qf])
         sq = None
-        if a.squeeze == 'force':
+        if a.squeeze in ('force', 'force_flex'):
             Xo = hand_obj(q_ik); tt = touching(Xo); con = []
             for i, c in zip(tt, tg):
                 if c['finger']:
@@ -153,15 +165,18 @@ def main():
                 J = gf.contact_jacobians(fk, q_ik, off, con, R_g)
                 for c, Jc in zip(con, J):
                     tau += Jc.T @ (c['F'] * -c['n_out'])
+            if a.squeeze == 'force_flex':                          # flexion joints only (grasp_lock.flexion_mask)
+                tau = tau * np.array([any(k in n for k in ('_FE', '_PIP', '_DIP', '_IP')) for n in fj], float)
             dq = tau / np.maximum(kp, 1e-6); qs = np.clip(qf + dq, lo, hi)
             tpl['finger_joints_squeezed'] = [float(v) for v in qs]
             sq = dict(forces_N={c['label']: c['F'] for c in con}, dq_rad={n: round(float(v), 3) for n, v in zip(fj, qs - qf) if abs(v) > 1e-3},
                       dq_unclipped_max=round(float(np.abs(dq).max()), 3), clipped=int((np.abs(qs - qf - dq) > 1e-4).sum()),
+                      extending=int((qs - qf < -1e-3).sum()),
                       normal_vs_target_deg={c['label']: round(float(np.degrees(np.arccos(np.clip(-c['n_out'] @ tc['n'], -1, 1)))), 1)
                                             for c in con for tc in tg if tc['label'] == c['label']})
         out['templates'][o] = tpl
         rep = dict(object=o, hand=side, grasp_frame=g, hold=[h0, h1], support_frames=[int(f) for f in sup], ztop=round(ztop, 4),
-                   labels=[c['label'] for c in tg], start_used=best,
+                   labels=[c['label'] for c in tg], dropped=dropped, wrist=a.wrist, start_used=best,
                    starts={k: dict(cost=v['cost'], before=v['before'], after=v['after'], seconds=v['seconds']) for k, v in sols.items()},
                    squeeze=sq)
         out['report'].append(rep); print(json.dumps(rep), flush=True)
