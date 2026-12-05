@@ -6234,3 +6234,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 08:02 UTC: **box 64208202 created**, run `20261205-maskvid2-b960688`, RTX 5090 California (offer 63776862,
   reliability 0.998, 8.4 Gbps, $0.646/h). Same commit and command. The watcher now also stops if the box is still
   loading after 15 min.
+- 08:13 UTC: **mask run done.** Box 64208202, run `20261205-maskvid2-b960688`, commit b960688,
+  `bash ops/jobs/maskvid.sh`.
+  - The env restored in 95 s. The 20 episodes took 14–39 s each, all rc=0. The box self-destroyed at about 08:13.
+  - Outputs: store `runs/20261205-maskvid2-b960688/results/masks/ep*/` (masks.npz, prompts.json, f0.jpg, log.txt;
+    73 MB).
+  - Cost by credit difference: $4.352 → $4.011 = **$0.34**, against about $0.13 of GPU time at $0.646/h. The rest
+    is probably the offer's bandwidth charge (estimate). Total for step C's GPU side, both boxes: about $0.35.
+  - Prompt quality seen in the log (score from Grounding DINO):
+    - weak and oversized boxes for `white_pot_lid` (ep 0 / 2, 0.09 / 0.14), `mini_dust_pan` in ep 18 (0.23) and
+      `mini_sweeper` in ep 31 (0.25, at the image edge);
+    - the wooden pieces score 0.29–0.48.
+    - The validity check (`mask_check.py`) decides which masks count.
+- 08:16 UTC: CPU scoring started (`$G/maskC/run_all.sh`):
+  - `masked_fit.py` on the 36 step-3 track files with STEP 3;
+  - `mask_check.py` (STEP 3);
+  - then `masked_fit.py` with STEP 1 on the 20 v2 tracks and the 12 G1 tracks (step B).
