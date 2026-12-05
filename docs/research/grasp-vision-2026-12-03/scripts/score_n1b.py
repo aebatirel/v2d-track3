@@ -1,5 +1,5 @@
 """Measures and verdicts of stepN1b_prereg.md (candidate dump + grip-consistent acceptance, ep 23). DIAGNOSTIC SIDE
-(mocap). Written 2026-12-05 ~13:20 UTC while the N1b run was going (no output seen).
+(mocap). Written 2026-12-05 ~13:17 UTC while the N1b run was going (no output seen).
 Alignment: W (mocap world <- our world) from physical board 1 of the N1 off arm (tracked, 3.5 mm); physical board 2's
 body offset X2 from frames 0-99 of the N1 off arm's fixed track. Candidates (raw perc2 object, camera frame) are mapped
 to physical board 2 by the identity fix's flip F, read numerically from the arm's as-tracked and fixed poses.
