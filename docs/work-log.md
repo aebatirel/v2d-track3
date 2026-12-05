@@ -6408,3 +6408,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - H-anc1: on monocular lifted frames of the test episodes, feasibility on the true object rises by ≥ 0.10.
   - H-anc2: pooled agreement and ρ within 0.02.
   - Dev: ep 22.
+
+## 2026-12-05 12:01 UTC: N1, hand guard inside perc2 (code + pre-registration; no GPU yet)
+- `pipeline/hand_guard.py` (new): the R-sep trigger as a class used by perc2's tracking loop. On a separation the
+  object is "lost with hand h": re-detection at once and every 10 frames; a candidate is accepted only if it passes the
+  table test and registers within 3 cm of h. Otherwise the tracker restarts from its own pose.
+- `pipeline/perc2.py`: env `HAND_GUARD=<hands.npz>` (needs TRACK_GUARD); off by default.
+  - `candidates(..., keep_taken)` tries the other objects' proposals last while lost.
+  - The guard log goes to `track_guard.json` under `hand_guard`.
+- **Checks (CPU, this session):**
+  - The offline replay on stored tracks fires only on ep 23's lost board at frame 149, right hand. This holds for the
+    raw and the renamed names, and for the v2 and G1 sets.
+  - A mock of perc2's loop with a fake estimator (stored G1 ep 23 track) gives an identical output with the guard off.
+    With it on, it fires at 149 and retries every 10 frames.
+- Pre-registration `docs/research/grasp-vision-2026-12-03/stepN1_prereg.md`; job `ops/jobs/handguard_23.sh`.
+  - Arms off/ep23, on/ep23 and on/ep24, then identity_fix and mkref.
+  - Estimate $0.5–0.7 on an RTX PRO 6000. Waiting for the owner's go-ahead.
+- N3 pressure-map runs (26, base and anchor arms) are in progress on CPU, started 11:56.

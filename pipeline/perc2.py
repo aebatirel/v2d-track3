@@ -439,6 +439,15 @@ TPLANE = det_rules.table_plane(depths[0][::2, ::2].astype(np.float32), np.diag([
 if TRACK_GUARD:
     log('track guard: table plane', None if TPLANE is None else (np.round(TPLANE[0], 3).tolist(), round(TPLANE[1], 3)))
 GPTS = {n: trimesh.sample.sample_surface(meshes[n], 400, seed=0)[0] for n in names}
+# HAND_GUARD (N1, 2026-12-05; default off = earlier runs reproduce): path to a hands.npz in this run's world frame. A held
+# object that leaves its hand (pipeline/hand_guard.py, R-sep) is re-detected at once and then every GUARD_EVERY frames
+# while lost; a candidate is accepted only if it registers within 3 cm of the holding hand (and passes the table test).
+HAND_GUARD = os.environ.get('HAND_GUARD', '') if TRACK_GUARD else ''
+HG = None
+if HAND_GUARD:
+    import hand_guard
+    HG = hand_guard.HandGuard(HAND_GUARD, W_C, {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 600, seed=0)[0]) for n in names})
+    log('hand guard: on', HAND_GUARD)
 def low5(n, pose, i):
     M = W_C[i] @ pose; X = GPTS[n] @ M[:3, :3].T + M[:3, 3]
     return float(np.percentile(X @ TPLANE[0] + TPLANE[1], 5))
@@ -448,16 +457,19 @@ def set_last(est, X):                                                  # restart
     tf = est.get_tf_to_centered_mesh(); tf = tf.detach().cpu().numpy() if hasattr(tf, 'detach') else np.asarray(tf)
     est.pose_last = torch.as_tensor(X @ np.linalg.inv(tf), dtype=torch.float32, device='cuda')
 _DETC = {}
-def candidates(i, a):
-    """Object a's proposals on frame i, best first: its assigned one, then the rest by score (others' excluded)."""
+def candidates(i, a, keep_taken=False):
+    """Object a's proposals on frame i, best first: its assigned one, then the rest by score (others' excluded;
+    keep_taken: others' last, for the hand guard, whose hand test decides)."""
     if i not in _DETC:
         _DETC[i] = detect(i)
     pr, Si, rii, cii = _DETC[i]; mine = dict(zip(rii, cii)).get(a); taken = {int(c) for r, c in zip(rii, cii) if r != a}
     order = ([int(mine)] if mine is not None else []) + [int(j) for j in np.argsort(-Si[a]) if Si[a, j] > -10 and int(j) != mine and int(j) not in taken]
+    if keep_taken:
+        order += [int(j) for j in np.argsort(-Si[a]) if Si[a, j] > -10 and int(j) in taken]
     return [pr[j] for j in order[:GUARD_K]]
 GLOG = {}
 for a, n in enumerate(names):
-    t0 = time.time(); est = ests[n]; g = GLOG.setdefault(n, dict(f0_retries=0, implausible=0, redetect=0, reacquired=0, held=0))
+    t0 = time.time(); est = ests[n]; g = GLOG.setdefault(n, dict(f0_retries=0, implausible=0, redetect=0, reacquired=0, held=0, **({'hand_sep': 0} if HG is not None else {})))
     P = [est.register(K=KR, rgb=rgb(rc[0]), depth=depths[0], ob_mask=MASK[n], iteration=REG_ITERS)]
     if TRACK_GUARD and not plausible(n, P[0], 0):
         low0 = low5(n, P[0], 0)
@@ -469,26 +481,41 @@ for a, n in enumerate(names):
             set_last(est, P[0])                                         # none plausible: keep the original choice
         log('track guard', n, 'frame-0 registration implausible (low5 %.3f m)' % low0, '->', 'replaced' if plausible(n, P[0], 0) else 'kept', g['f0_retries'], 'retries')
     last_ok, last_try = (0 if plausible(n, P[0], 0) else None), -10 ** 6
+    if HG is not None:
+        HG.commit(n, 0, P[0])
     for i in range(1, N):
         X = est.track_one(rgb=rgb(rc[i]), depth=depths[i], K=KR, iteration=TRACK_ITERS)
-        if TRACK_GUARD and not plausible(n, X, i):
-            g['implausible'] += 1; got = None
-            if i - last_try >= GUARD_EVERY:
-                last_try = i; g['redetect'] += 1
-                for m in candidates(i, a):
+        sep = HG.separated(n, i, X) if HG is not None else None
+        if sep:
+            g['hand_sep'] += 1; log('hand guard', n, f'f{i}: left the {sep} hand')
+        lost = HG is not None and HG.still_lost(n, i)
+        bad = TRACK_GUARD and not plausible(n, X, i)
+        if bad or lost:
+            g['implausible'] += int(bad); got = None; tried = False
+            if i - last_try >= GUARD_EVERY or sep:
+                last_try = i; g['redetect'] += 1; tried = True
+                for m in candidates(i, a, keep_taken=lost):
                     q = est.register(K=KR, rgb=rgb(rc[i]), depth=depths[i], ob_mask=m, iteration=REG_ITERS)
-                    if plausible(n, q, i):
+                    if plausible(n, q, i) and (HG is None or HG.accept(n, i, q)):
                         got = q; break
             if got is not None:
-                X = got; g['reacquired'] += 1; log('track guard', n, f'f{i}: re-acquired')
-            elif last_ok is not None:
+                X = got; g['reacquired'] += 1; log('track guard', n, f'f{i}: re-acquired' + (' (hand)' if lost else ''))
+                if HG is not None:
+                    HG.reacquired(n, i)
+            elif bad and last_ok is not None:
                 X = np.linalg.inv(W_C[i]) @ (W_C[last_ok] @ P[last_ok])        # hold the last plausible pose (world)
                 set_last(est, X); g['held'] += 1
+            elif lost and tried:
+                set_last(est, X)                                             # lost by hand, nothing accepted: keep tracking
         if not TRACK_GUARD or plausible(n, X, i):
             last_ok = i
+        if HG is not None:
+            HG.commit(n, i, X)
         P.append(X)
     poses[n] = np.stack(P); log('tracked', n, 'sec', round(time.time() - t0, 1), 'guard', g if TRACK_GUARD else 'off')
 if TRACK_GUARD:
+    if HG is not None:
+        GLOG['hand_guard'] = HG.log
     json.dump(GLOG, open(f'{OUT}/track_guard.json', 'w'), indent=1)
 np.savez(f'{OUT}/poses.npz', world_T_cam=W_C, **{f'cam_T_{n}': poses[n] for n in names})
 if SPLIT == 'eval':                                                   # no ground truth exists: write outputs, stop
