@@ -6264,7 +6264,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **Pot handle:** the library_v2 pot includes a long handle (mesh 362 mm). The prompt box covers only the body, so
     SAM2 leaves the handle out. This lowers every arm's pot score alike, and it is part of the mask ceiling the check
     measures.
-- 09:25 UTC: **step C result:** H-mask1, H-mask2 and H-mask3 are all **falsified**
+- 09:20 UTC: **step C result:** H-mask1, H-mask2 and H-mask3 are all **falsified**
   (`results/masked-fit-20261205/README.md`).
   - H-mask1: the masked score also prefers v5mix's blue cup in ep 13 (0.78 vs 0.74) and ep 22 (0.77 vs 0.74).
   - H-mask2: 14 pairs (4 left out for invalid masks), hit rate 0.857, but 5 hits where the choice matters (needed 7).

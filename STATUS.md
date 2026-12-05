@@ -25,8 +25,15 @@
     `stepC_prereg.md`.
   - **07:29 B pre-registered** (`stepB_prereg.md`): penetration and hand drift rejected on episode 11; the detector
     is the per-frame masked IoU drop, so B waits for C's masks.
-  - **08:02 C restarted:** box 64203730 hung at the Docker pull for 36 min (destroyed, $0.009). Now box 64208202
-    (RTX 5090, $0.646/h), run `20261205-maskvid2-b960688`, watcher `$G/pm/watch_mask2.sh`.
+  - **08:02 C restarted:** box 64203730 hung at the Docker pull for 36 min (destroyed, $0.009). Box 64208202
+    (RTX 5090) made the masks in 11 min; cost about $0.34.
+  - **09:20 C RESULT:** all three hypotheses falsified (`results/masked-fit-20261205/`).
+    - The masked score is no better than video_fit at choosing a mesh, and worse at flagging failures: AUROC 0.75 vs
+      0.93; 0.81 vs 0.94 on valid masks.
+    - 12 of 33 masks are invalid, from bad Grounding DINO prompts (lid, sweeper / dust pan, wooden pieces).
+    - Keep video_fit and library_v2.
+  - **B running on CPU:** per-frame masked IoU on the 20 v2 and 12 G1 tracks; then `score_fl.py`.
+  - No machine running. Vast credit $4.01.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
