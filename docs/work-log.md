@@ -6428,3 +6428,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 
 ## 2026-12-05 12:48 UTC: N1 GPU go-ahead
 - Owner: "Go ahead" with the hand-guard run (`stepN1_prereg.md`, `ops/jobs/handguard_23.sh`), at the stated $0.6–0.8.
+- 12:49 UTC: **box 64240745 created**, run `20261205-handguard-5f8209b`, commit 5f8209b, RTX PRO 6000 Max-Q CH
+  (offer 59799536, $1.342/h):
+  `ops/vast.sh V2D_COMMIT=5f8209b… SETUP=none DISK=80 create 59799536 20261205-handguard-5f8209b 'bash ops/jobs/handguard_23.sh'`.
+  Credit before: $3.627. Ledger: planned $0.7.
