@@ -6555,3 +6555,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - 15:45 UTC: run `20261205-handrecover-696629c` on offer 64246847 (RTX PRO 6000 Max-Q, Finland, $1.46/h, $1.33/TB):
   `ops/vast.sh V2D_COMMIT=696629c… SETUP=none DISK=80 create 64246847 20261205-handrecover-696629c
   'bash ops/jobs/handrecover.sh'`. Credit before $2.509. Ledger planned $1.70.
+
+## 2026-12-05 15:57 UTC: N1e running; scorer committed; ep 0 no-harm finding
+- 15:48: `scripts/score_n1e.py` committed (b1531565) before any output existed. It ran end to end on a stand-in built
+  from the N1b grip arm.
+- Box 64260709: env 179 s, data at 15:50; ep 23 and the no-harm stream started 15:50–15:51.
+- **ep 0 no-harm (15:52):** no separation. white_pot_lid is bit-identical to step 3, but white_pot differs by up to
+  2.79 mm (4 of 373 frames over 1 mm), from frame 0 on. Under the pre-registered H-rec3 rule this counts as harm.
+- **Cause found (post hoc, GT-free):**
+  - perc2 code up to estimator creation (`perc2.py:425`) is unchanged since 3c18f06, yet the white_pot
+    FoundationPose diameter differs between the logs: 0.36308 m / 420 points at step 3, 0.36326 m / 421 points now.
+  - FoundationPose's `reset_object` takes the diameter from `np.random.choice` of 10000 vertices when a mesh has more,
+    and perc2 never seeds numpy's global RNG.
+  - Simulated 200 draws for white_pot (11859 vertices): 0.36308 in 10 % of draws, 0.36326 (the full diameter) in 79 %.
+  - Library meshes above 10000 vertices: white_pot, water_pitcher, plastic_dish_rack. Their tracks are not
+    reproducible run to run. The board episodes were (N1 off arm and ep 24: 0.000 mm), which is why this never showed
+    before.
+- `scripts/n1e_posthoc_diam.py` (post hoc, written before the other episodes' outputs were read) tests whether every
+  no-harm difference without a separation is a changed-diameter object, with all other objects bit-identical.
+- [H] Pipeline fix to propose later: seed the RNG (or fix the sample) before estimator creation so the large meshes
+  track reproducibly. It changes those objects' tracks, so it needs the owner's decision and a re-run.
