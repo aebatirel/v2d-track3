@@ -52,6 +52,25 @@
     - Left: ep 11 blue cup (stacking false lift) and ep 23 board 2 (misplaced track); pitcher handle; weak ρ on eps 22
       and 44.
     - Dev 24 recovered to 0.994 / 0.864. GPU cost $0.38; credit $3.63; no machine running.
+- **~11:30 UTC owner "go ahead" with the four leftovers (N1–N4).** State at 12:05 UTC:
+  - **N4 done** (`results/rho-range-20261205/`): the weak ρ on eps 22 / 44 comes from a narrow force range, not wrong
+    forces. Report the share within 20 % next to ρ. No fix.
+  - **N2 / N1 checks done** (`results/handcheck-20261205/`, `stepHC_prereg.md`):
+    - R-sep (the object leaves its hand) fires on 0 of 55 correctly tracked held objects, so it is a clean trigger.
+    - The hand-carried pose is too coarse (56 mm).
+    - R-rise (a lift the hand does not make) is falsified.
+    - Nothing is adopted. The grasp-point rise is a post-hoc candidate for ep 11 and needs new data.
+  - **N1 code ready, GPU waiting for the owner's go-ahead** (`stepN1_prereg.md`, `ops/jobs/handguard_23.sh`, commit
+    80d8bff):
+    - the hand guard (`pipeline/hand_guard.py`, env `HAND_GUARD` in perc2, off by default) re-detects a held object
+      that leaves its hand;
+    - offline it fires only on ep 23's lost board (frame 149);
+    - estimate $0.6–0.8 on an RTX PRO 6000 (about $1.35/h today).
+  - **N3 running on CPU** (`stepN3_prereg.md`, `pressure_map.py --anchor`): contact-anchored depth for monocular hand
+    frames.
+    - 26 runs: 13 episodes × {base, anchor}.
+    - Dev ep 22 pitcher, descriptive: frames with contacts 13 → 28 of 31, feasibility 0.32 → 0.90.
+    - Test verdicts pending.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;

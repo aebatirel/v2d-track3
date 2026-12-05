@@ -89,7 +89,8 @@ Then, per arm:
 - A hand-near candidate can still be the wrong board when both are in the hand. identity_fix runs afterwards.
 
 ## Cost
-- RTX PRO 6000 at about $1.17/h.
+- RTX PRO 6000. Today's cheapest on-demand offers are about $1.35/h all-in (12:03 UTC; it was $1.17/h on 4 Dec).
+  Downloads cost about $2.7–4/TB.
 - Expected about 25–35 min: boot and env 5–8 min, data 3–5 min, 3 × perc2 at about 2 min, mkref 2 × about 5 min in
   parallel.
-- **About $0.5–0.7**, at most about $1 with a slow env fetch.
+- **About $0.6–0.8**, at most about $1.1 with a slow env fetch.
