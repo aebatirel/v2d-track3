@@ -6810,3 +6810,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   grasp alone is at the floor. Robustness under perturbation is not yet measured; on 2026-10-24 a CPU-found grasp
   fell from 0.877 to a mean of 0.46 under 1 cm jitter.
 - **Owner question at ~20:03 UTC (SaaS cost per second / episode):** answered in chat from the measured run costs.
+
+## 2026-12-05 20:08 UTC: CPU1 running; owner asked how to price a service
+- **CPU1:** `scripts/cpu1_run.sh` (commit 063cde58) started at 20:07 on CPU here.
+  - First result: ep39 copied grasp, 8 copies: mean **0.170** (exact copy 0.169). That is 35 s for 8 worlds × 319
+    frames on 4 threads.
+  - The script's `--cvar` is 0, so the pre-registered worst-25 % value will be computed from the 8 copies in the
+    write-up.
+- **Owner, ~20:06 UTC:** "if we wanted to productize this service how can we price it".
+  - Answered in chat: our measured compute per video-hour, set against 2026 market anchors from vendor rate cards
+    (unaudited).
+  - **Compute floor [M, Vast prices]:**
+    - about $0.10 per 13 s episode without a policy, about $28 per video-hour; about 10 GPU-seconds per video-second;
+    - about $1.2 with today's GPU RL policy, about $330 per video-hour.
+  - **Anchors [web, vendor figures]:** egocentric capture with labels about $15–50 per hour; an automated label API at
+    $9 per video-hour; fixed-arm teleoperation about $28–150 per raw hour (+60 % for dexterous work); humanoid
+    teleoperation $150–400 per hour.
