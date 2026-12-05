@@ -6152,7 +6152,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   rc 0; the gate stopped 15 obb runs at start (rc 143). The box destroyed itself; `ops/vast.sh show`: 0 instances at
   01:16. Vast credit 7.517 → **4.360: cost ≈ $3.16** (plus $0.25 for the failed 4090 box).
   - References: episode 0 `qa_ref` pass (wrist p95 23.3 / 10.8 mm), episode 11 pass (10.1 / 24.6 mm), reasons [].
-- 01:20–01:35 UTC: **step 3 scored** on this session's CPU (50 s), at 64d4ab8:
+- 01:18–01:31 UTC: **step 3 scored** on this session's CPU (50 s), at 64d4ab8:
   `score_meshtrack.py <store>/runs/20261204-meshtrack2-3c18f06/results/meshtrack <T3 public> <scans> score.json`.
   - **H-mt1 not falsified:** 18 pairs of v5 objects, all tracked in both arms.
     - Median path error: v2 3.41 mm, v5mix 3.70 mm (+0.29); median paired difference +0.05 mm.

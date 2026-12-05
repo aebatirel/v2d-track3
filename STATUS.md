@@ -1,7 +1,7 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 ## 2026-12-04 ~22:15 UTC: steps 1–4 under way (owner go-ahead ~21:55, GPU steps $1.3–2.3)
-- **01:35 UTC 5 Dec, steps 2 + 3 RESULT** (`docs/research/grasp-vision-2026-12-03/results/meshtrack-20261204-3c18f06/`):
+- **01:31 UTC 5 Dec, steps 2 + 3 RESULT** (`docs/research/grasp-vision-2026-12-03/results/meshtrack-20261204-3c18f06/`):
   - Box 64148986 finished at 01:14 and destroyed itself (0 instances). Cost about $3.16; credit now $4.36.
   - **H-mt1 not falsified:** v5mix vs v2 median path error +0.29 mm, no new failures. A box breaks tracking (8 of 10
     lost), so the path is sensitive to gross shape but not to reconstruction-level detail. Exception: the blue cup,
