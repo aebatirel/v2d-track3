@@ -21,8 +21,12 @@
   (C) masked fit score on GPU (about $1–2). In progress.
   - **07:19 A done:** the centroid term changes nothing in step 1. It removes the episode 11 false lift, and it shows v5
     losing one more blue-cup track than v2 (`results/pathcheck-20261205/`).
-  - **07:24 C running:** box 64203730 (RTX 5090, $0.52/h), SAM2 masks for the 20 public episodes; pre-registered in
-    `stepC_prereg.md`. B (stacking detector) is next on CPU.
+  - **07:24 C started:** box 64203730 (RTX 5090, $0.52/h), SAM2 masks for the 20 public episodes; pre-registered in
+    `stepC_prereg.md`.
+  - **07:29 B pre-registered** (`stepB_prereg.md`): penetration and hand drift rejected on episode 11; the detector
+    is the per-frame masked IoU drop, so B waits for C's masks.
+  - **08:02 C restarted:** box 64203730 hung at the Docker pull for 36 min (destroyed, $0.009). Now box 64208202
+    (RTX 5090, $0.646/h), run `20261205-maskvid2-b960688`, watcher `$G/pm/watch_mask2.sh`.
 Goal (owner): know where to put pressure on the object, for any embodiment. Plan: `docs/research/grasp-vision-2026-12-03/tracking-physics-ideas.md`.
 - **Step 1 (CPU):** pressure map + hand-gap detector, `scripts/pressure_map.py`, pre-registered in `step1_prereg.md`.
   Dev 39 done (feasible 0.89, ours vs true-object agreement 0.976, ρ 0.82, Fmin median 32.7 N/kg). Dev 18/24 running;
