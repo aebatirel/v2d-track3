@@ -152,7 +152,7 @@ Found while matching the simulator's settings. Nothing has been simulated yet.
     fingers must touch.
 - Everything else as pre-registered and in amendment 1. The whole protocol is rerun, G0 included.
 
-## Amendment 3 (2026-12-05 about 23:01 UTC): the fingers must not pass through each other
+## Amendment 3 (2026-12-05 about 23:00 UTC): the fingers must not pass through each other
 - **What was found** in the run after amendment 2 (3c3475f0, 22:56, 10 ms; all arms rolled out): when the jaws close
   on nothing (a miss, or after the object slips out), the fingers run past their closed limit and through each other.
   - They then rest **crossed**, at q = −25 mm (a "jaw width" of −51 mm).

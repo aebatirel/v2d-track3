@@ -7088,3 +7088,24 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     simulator, reached 0.999 / 0.992.
 - **Proposed check (not run):** log the simulator's contact forces on the object per finger during the hold (A2, A6,
   GPU-searched) against the pressure map's forces.
+
+## 2026-12-05 23:02 UTC: F1 (Franka gripper at the human's place) set up; three amendments before the verdict run
+- **Owner, about 22:30:** "can we use a simpler embodiment like franka and try to pick from the closest place that
+  would create the most similar pressure".
+- **Pre-registration:** `stepF1_prereg.md` (676fd964, 22:41).
+- **Code:** `pipeline/franka_grasp.py`, `scripts/f1_run.sh`. Scene from `pipeline/franka_scene_export.py`.
+- **Correction to the 22:28 entry:** FlashCHORD steps the physics at **10 ms** (20 fps × 5 substeps; `envs/base.py`
+  passes `sim_dt` to every step). The 2 ms reported there is the model's default, which every step overwrites.
+- **H-F0 holds:** the standalone MuJoCo copy of the scene gives the no-hands floor 0.1754 / 0.6184, against
+  FlashCHORD's 0.176 / 0.619.
+- **Amendments, each committed before the run it governs:**
+  1. 10 ms primary, 2 ms as a sensitivity check; FlashCHORD's per-geom contact settings (5c2bc453).
+  2. Couple the fingers as on the real Franka (d73836ca). With uncoupled fingers, the LP found no feasible
+     candidate: equal and opposite finger forces cannot resist any load along the closing axis.
+  3. Stiff closing limit, no finger-finger contact (154ffe21). After a miss the fingers ran through each other and
+     stayed crossed at −25 mm.
+  - Unit check: the gripper holds and tilts a 0.3 kg box with ≤ 2.3 mm slip at 10 ms.
+- **Runs before the fixes** are kept as v0 / v1 (scratch `f1/v0_independent_fingers`, `f1/v1_fingers_cross`).
+  - v1 at 10 ms (G0 / G1 / G2): ep39 pan 0.175 / 0.246 / 0.187; ep18 pan 0.369 / 0.687 / 0.575; ep18 sweeper
+    0.388 / 0.604 / 0.509.
+- **23:00:** v2 running at 10 ms and 2 ms, both episodes. CPU, $0.
