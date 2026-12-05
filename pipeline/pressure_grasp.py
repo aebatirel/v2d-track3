@@ -45,8 +45,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('ref'); p.add_argument('grasp_lock'); p.add_argument('targets'); p.add_argument('out')
     p.add_argument('--squeeze', default='force', choices=['force', 'force_flex', 'none'],
-                   help='force_flex (CPU2b, 2026-12-05 ~21:05): the same per-finger force, on the flexion joints only '
+                   help='force_flex (CPU2b, 2026-12-05 ~21:01): the same per-finger force, on the flexion joints only '
                    '(FE, PIP, DIP, IP); abduction and the other joints get no squeeze')
+    p.add_argument('--reach_mm', type=float, default=10.0, help='force_flex: a finger gets its force squeeze only if its '
+                   'touching sample is within this of its target at the IK pose; otherwise --base_squeeze on its flexion joints '
+                   '(CPU2b amendment ~21:04, before any simulation: with the wrist fixed some fingers end 13-26 mm off)')
+    p.add_argument('--base_squeeze', type=float, default=0.4, help='force_flex: flexion squeeze of fingers without a reached target')
     p.add_argument('--wrist', default='free', choices=['free', 'fixed'],
                    help='fixed (CPU2b, owner ~21:00 "copy the grasp and also copy the pressure points"): the wrist stays at '
                    'OUR reference hand\'s pose in the object frame at the grasp frame (the copied grasp\'s wrist); only the '
@@ -165,13 +169,26 @@ def main():
                 J = gf.contact_jacobians(fk, q_ik, off, con, R_g)
                 for c, Jc in zip(con, J):
                     tau += Jc.T @ (c['F'] * -c['n_out'])
-            if a.squeeze == 'force_flex':                          # flexion joints only (grasp_lock.flexion_mask)
-                tau = tau * np.array([any(k in n for k in ('_FE', '_PIP', '_DIP', '_IP')) for n in fj], float)
-            dq = tau / np.maximum(kp, 1e-6); qs = np.clip(qf + dq, lo, hi)
+            reached = None
+            if a.squeeze == 'force_flex':                          # flexion joints only (grasp_lock.flexion_mask), reached fingers
+                flexm = np.array([any(k in n for k in ('_FE', '_PIP', '_DIP', '_IP')) for n in fj], float)
+                tau = np.zeros(22); reached = {}
+                if con:
+                    for c, Jc in zip(con, J):
+                        i_ = [i for i, cc in zip(tt, tg) if cc['label'] == c['label']][0]
+                        reached[c['label']] = bool(np.linalg.norm(Xo[i_] - [cc['p'] for cc in tg if cc['label'] == c['label']][0]) <= a.reach_mm / 1000)
+                        if reached[c['label']]:
+                            tau += Jc.T @ (c['F'] * -c['n_out'])
+                fing = {fn: np.array([f'_{fn}_' in n for n in fj], float) for fn in cr.FINGERS}
+                base = sum(fing[fn] for fn in cr.FINGERS if not reached.get(f'{side[0]}_{fn}', False))
+                dq = flexm * tau / np.maximum(kp, 1e-6) + a.base_squeeze * flexm * base
+            else:
+                dq = tau / np.maximum(kp, 1e-6)
+            qs = np.clip(qf + dq, lo, hi)
             tpl['finger_joints_squeezed'] = [float(v) for v in qs]
             sq = dict(forces_N={c['label']: c['F'] for c in con}, dq_rad={n: round(float(v), 3) for n, v in zip(fj, qs - qf) if abs(v) > 1e-3},
                       dq_unclipped_max=round(float(np.abs(dq).max()), 3), clipped=int((np.abs(qs - qf - dq) > 1e-4).sum()),
-                      extending=int((qs - qf < -1e-3).sum()),
+                      extending=int((qs - qf < -1e-3).sum()), reached=reached,
                       normal_vs_target_deg={c['label']: round(float(np.degrees(np.arccos(np.clip(-c['n_out'] @ tc['n'], -1, 1)))), 1)
                                             for c in con for tc in tg if tc['label'] == c['label']})
         out['templates'][o] = tpl

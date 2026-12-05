@@ -1,4 +1,4 @@
-# Pre-registration: copy the grasp and also copy the pressure points (CPU2b; written 2026-12-05 about 21:06 UTC)
+# Pre-registration: copy the grasp and also copy the pressure points (CPU2b; written 2026-12-05 about 21:01 UTC)
 
 - **Owner, about 21:00 UTC:** "maybe we can try to copy the grasp and also try to copy the pressure points".
 - **Written after CPU2's results** (`results/cpu2-20261205/`) **and before any A4/A5 template, IK pose or simulation.**
@@ -53,6 +53,18 @@
 - **H-Q1 fails with A4 not carrying either:** human contact geometry does not transfer to this hand even with the
   human palm placement. That points to a wrench-based grasp choice (CPU2 README).
 - **H-Q2:** whether per-finger pressures from the pressure map help once fingers are on the right points.
+
+## Amendment (2026-12-05 about 21:04 UTC; IK residuals only, before any A4/A5 simulation)
+- **What was looked at:** the IK with the wrist fixed.
+  - **ep39 pan:** thumb 2.0, index 2.3, middle 13.3, pinky 20.3, ring 22.6 mm from their targets. Penetration 3.2 mm;
+    6.3 mm below the support, where the copied wrist starts 12.9 mm below.
+  - **ep18 pan:** 5.4–15.3 mm.
+  - **ep18 sweeper:** 0.2–5.2 mm, middle 25.6 mm.
+- **Problem:** A5 as written would push with the pressure-map force through fingers that never reach their point. The
+  ep39 ring is 23 mm off and would be told to extend 0.42 rad.
+- **Change (A5 only):** a finger gets its force squeeze only if its touching sample is within 10 mm of its target at
+  the IK pose (`--reach_mm 10`). Other fingers keep A0's uniform squeeze of 0.4 rad on their flexion joints
+  (`--base_squeeze 0.4`). A4 is unchanged.
 
 ## Cost
 - CPU here: $0.
