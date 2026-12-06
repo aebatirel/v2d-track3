@@ -384,6 +384,9 @@ def main():
     p.add_argument('--squeeze_model', choices=['contact', 'patch', 'soft'], default='contact', help='F7 H9: load check behind '
                    'the squeeze clip(2 F_min, 10, 70): contact = MuJoCo contact normals (as before); patch / soft = pad_contacts(); '
                    'selection is unchanged (it still uses the contact-normal F_min)')
+    p.add_argument('--dump_cands', action='store_true', help='F8 diagnostic: write cands_h<h>.json (per kept candidate: scalars only, '
+                   'F_min, F_min_q, width, approach_up, thin, D, other-object overlap; which arm picked it)')
+    p.add_argument('--select_only', action='store_true', help='F8 diagnostic: stop after selection (no rollouts)')
     p.add_argument('--dump_contacts', action='store_true', help='F7 diagnostic: write contacts.json (per selected arm: each jaw '
                    'contact at the closed width, its normal against the closing direction, its place on the pad)')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
@@ -693,6 +696,14 @@ def main():
                 dump[k] = dict(Fmin=(round(c['Fmin'], 2) if np.isfinite(c['Fmin']) else None), width_mm=round(1000 * c['w'], 1),
                                com_obj_from_grip_mm=[round(1000 * float(x), 1) for x in c['R'].T @ (ob['com'] - c['c'])], contacts=rows)
             json.dump(dump, open(f'{a.out}/contacts_h{h}.json', 'w'), indent=1)
+        if a.dump_cands:                                              # F8 diagnostic (scalars per candidate; scratch only)
+            fz = lambda x: round(float(x), 3) if np.isfinite(x) else None
+            json.dump([dict(i=i, Fmin=fz(c['Fmin']), Fmin_q=fz(c['Fmin_q']) if 'Fmin_q' in c else None, width_mm=round(1000 * c['w'], 1),
+                            approach_up=round(float((RO @ c['R'][:, 2]) @ [0, 0, -1]), 3), thin=bool(c.get('thin')),
+                            D_cm=round(100 * c['D'], 2), pen_other_mm=round(c.get('pen_other_mm', 0.0), 2),
+                            com_dist_mm=round(1000 * float(np.linalg.norm(c['c'] - ob['com'])), 1),
+                            arms=[k for k, x in arms.items() if x is c]) for i, c in enumerate(kept)],
+                      open(f'{a.out}/cands_h{h}.json', 'w'))
         sel[h] = dict(object=o, j=j, g=g, end=end, hold_from=h0, onset=on, hp=hp, arms=arms, cand_stats=cst, LF=LF)
         
         out['holds'].append(dict(object=o, hand=side, g=g, onset_recomputed=on, hold=[h0, end], load_frames=len(LF),
@@ -713,6 +724,8 @@ def main():
                                                                      q_open=c['q_open']) for k, c in s['arms'].items()})
                for h, s in sel.items()}, open(f'{a.out}/selection.json', 'w'), indent=1)
 
+    if a.select_only:                                                  # F8 diagnostic: no rollouts
+        json.dump(out, open(f'{a.out}/scores.json', 'w'), indent=1); return
     # ------------------------------------------------------------------------------------------------ rollouts
     jit = np.random.default_rng(1).normal(size=(len(phases), a.copies - 1, 6)) * 0.005
     out['arms'] = {}
