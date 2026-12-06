@@ -5,13 +5,16 @@ the frame-0 pose, as F1, unless the pose at hold_from already differs from it by
 hold_from),
 g = onset - 1, and whether the pressure map gives a thumb and an index target for that hold (human_pair needs both).
 Included (stepF3_prereg.md): rise >= 3 cm, onset found, thumb and index targets.
-Usage: f3_holds.py OUT.json EP:ARM_HIVE_DIR:PM_TARGETS.json ..."""
+Usage: f3_holds.py OUT.json EP:ARM_HIVE_DIR:PM_TARGETS.json ...
+F6b (eval CPU tier, no pressure map): f3_holds.py --no_pm OUT.json EP:HIVE:PM ... includes holds with rise >= 3 cm and an
+onset; the thumb + index requirement is dropped (the rows still report it)."""
 import json, sys
 import numpy as np, pyarrow.parquet as pq
 from scipy.spatial.transform import Rotation as Rot
 
+NO_PM = '--no_pm' in sys.argv; argv = [x for x in sys.argv if x != '--no_pm']
 out = {}
-for spec in sys.argv[2:]:
+for spec in argv[2:]:
     ep, hive, pmf = spec.split(':')
     t = pq.read_table(f'{hive}/ref_gl_ilc.parquet'); names = t.column('object_body_names')[0].as_py()
     T = len(np.array(t.column('robot_left_wrist_position')[0].as_py()).reshape(-1, 3))
@@ -35,10 +38,10 @@ for spec in sys.argv[2:]:
         tg = (pm or {}).get('targets', {}) or {}
         side = ph['hand'][0]
         has = any(k.endswith('_thumb') for k in tg) and any(k.endswith('_index') for k in tg)
-        inc = bool(rise >= 3.0 and on is not None and on >= 1 and has)
+        inc = bool(rise >= 3.0 and on is not None and on >= 1 and (has or NO_PM))
         rows.append(dict(phase=i, object=o, hand=ph['hand'], hold=[h0, end], ref_rise_cm=round(rise, 1), onset=on,
                          g=(on - 1 if on else None), pm_labels=sorted(tg), thumb_index=has, included=inc,
                          why=None if inc else ('rise < 3 cm' if rise < 3.0 else 'no onset' if not on else 'no thumb + index target')))
     out[ep] = rows
     for r in rows: print(ep, r)
-json.dump(out, open(sys.argv[1], 'w'), indent=1)
+json.dump(out, open(argv[1], 'w'), indent=1)
