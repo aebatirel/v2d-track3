@@ -1652,3 +1652,28 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - (hypothesis) break load-check ties by F_min_q or a stability score;
   - fix references that float objects;
   - give flat pieces a candidate.
+
+## 2026-12-06 22:30 UTC: F8 (owner: "tie-break fix and the input fixes"): COM tie-break adopted (weak), scene-consistency step adopted (+5 on development), boards need a slide primitive (feasible on 2 of 3) (`docs/research/grasp-vision-2026-12-03/results/f8{a,b,c}-20261206/`)
+- **Scope and cost:** development holds only; CPU here, $0. No machine running; Vast credit $6.27. No held-out
+  Track 3 data remains, so these are development results.
+- **F8a, tie-break** (pre-registered `stepF8a_prereg.md`, d97b2f68):
+  - The pot tie is two candidates, a 15.7 mm and an 11.3 mm rim pinch. F6c's suggestion (F_min_q) would pick the
+    failing one; its README is corrected.
+  - Census of all 99 tied candidates on 15 holds: COM-nearest 66, candidate order 64, random 65.7, F_min_q 65.
+    **Adopted by the pre-registered rule** and made the default (`--tiebreak com`).
+  - The gain is only on pots (ep 44 6 → 8). Without the pots, COM loses 28 vs 29.
+  - Headroom: the best tied candidate gives 86, and no selection-time scalar predicts it. Hypothesis H10: a
+    planning-time robustness check in simulation.
+- **F8b, scene consistency** (pre-registered `stepF8b_prereg.md`, 14b612f9; new `pipeline/scene_consistency.py`):
+  - The fix: rest gate → stable-pose snap → smallest clearing move → drop → small settle.
+  - Fixes lids inside pots, floating racks, small tilts. Floor drift ≤ 1 mm on all fixed objects.
+  - Leaves real tracking errors reported and unchanged: ep 11 beige cup 44.5°, ep 21 pitcher 59.5°, ep 26 pot in the
+    rack.
+  - Franka G5 on the 8 affected holds: **21 → 26**, no loss; the gain is ep 2's lid, 2 → 7, as predicted.
+    **Adopted.**
+  - Caveat: the score target is the corrected reference.
+- **F8c, boards** (feasibility, not pre-registered):
+  - No two-jaw grasp exists where they lie: 132 mm width > the 80 mm opening, and the table blocks a thickness pinch.
+  - Slid 45 mm to the table edge, ep 23 and ep 24 h1 get 43–52 candidates at a 47–54 N squeeze. ep 24 h0 (121 mm from
+    the edge) and eval ep 25 h0 (no time before the lift) stay out of reach.
+  - Proposed slide-to-edge primitive H11 (Hang et al. RA-L 2019): **not built**.

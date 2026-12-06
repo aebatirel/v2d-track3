@@ -7650,7 +7650,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 
 ## 2026-12-06 22:24 UTC: F8a result (tie census, development holds, CPU, $0)
 - **Pre-registration:** `stepF8a_prereg.md`, frozen at 22:14 (d97b2f68). Census: 15 holds, 99 tied candidates × 8
-  copies, no-pair condition, patch squeeze. Runs 22:15–22:23 on this container, all exit 0. Outputs
+  copies, no-pair condition, patch squeeze. Runs 22:14–22:23 on this container, all exit 0. Outputs
   `$G/f[34]/runs4/K8_*`; scalars in `results/f8a-20261206/`.
 - **Verdicts:**
   - T1a, COM beats order: 66 vs 64, not falsified;
@@ -7665,3 +7665,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   (post-hoc). New hypothesis H10: a planning-time robustness check in simulation (perturbation seed different from the
   scoring copies).
 - F6c README corrected: its F_min_q tie-break claim was wrong in the useful direction.
+
+## 2026-12-06 22:30 UTC: F8b result (scene consistency) and F8c board feasibility
+- **F8b:**
+  - Pre-registered at 22:25 (14b612f9). `pipeline/scene_consistency.py`, runner `scripts/f8_run.sh`, collector
+    `scripts/f8b_collect.py`.
+  - First tag choice (B8) collided with F6's runs; switched to SC8 before running, so nothing was overwritten.
+  - 11 runs, 22:26–22:28, this container, exit 0. Command: `REFDIR=$G/f8b f8_run.sh W EP PHASE g 0.002 SC8 --arms G5
+    --squeeze_model patch --tiebreak D`. Outputs `$G/f[34]/runs4/SC8_*`; corrected references `$G/f8b/` (scratch).
+  - S2: 26 vs F7 21, not falsified. S3: no big loss. **Adopted.** The gain is ep 2's lid (2 → 7), as predicted.
+- **Scene fix details:**
+  - networkx installed into the FlashCHORD venv (uv) for trimesh `compute_stable_poses`.
+  - Plain settling was rejected first: it topples tilted objects. Two rules were added after seeing development reports,
+    before the pre-registration: a rest gate (only objects that move are changed), and capped penetration moves (an
+    uncapped sideways push sent the ep 26 pot off the table).
+- **F8c:** selection only, boards shifted 0–60 mm toward the nearest edge (`scripts/f8c_shift_ref.py`).
+  - Candidates appear from about 15 mm of overhang (D = 45 mm) on ep 23 h0 and ep 24 h1. ep 24 h0 gets none up to 60 mm.
+  - Slide primitive proposed (H11), not built.
+- Literature read: Hang et al. RA-L 2019 (full text: rigid hands planned only 2 % of cases without compliance);
+  arXiv 2602.12633 (physics-consistent real-to-sim; geometry stage, then physics stage; stability = < 5 cm, < 5°);
+  QB1 COM-distance grasp measure (from snippets; the Roa & Suárez full text was unreachable: paywall / 403).

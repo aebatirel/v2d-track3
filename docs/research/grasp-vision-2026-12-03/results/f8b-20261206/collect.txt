@@ -1,0 +1,24 @@
+{
+ "S2": {
+  "F7": 21,
+  "F8b": 26,
+  "verdict": "not falsified"
+ },
+ "S3": {
+  "big_losses": [],
+  "verdict": "not falsified"
+ },
+ "missing": [],
+ "decision": "adopt scene_consistency"
+}
+{'ep': 0, 'phase': 0, 'object': 'white_pot', 'board': False, 'F7': 0, 'F8b': 0, 'F8b_lift': 0, 'kept': 370, 'same_grip': True, 'floor_F7': 0.1, 'floor_F8b': 0.1}
+{'ep': 0, 'phase': 1, 'object': 'white_pot_lid', 'board': False, 'F7': 7, 'F8b': 7, 'F8b_lift': 8, 'kept': 303, 'same_grip': False, 'floor_F7': 2.31, 'floor_F8b': 0.3}
+{'ep': 2, 'phase': 0, 'object': 'white_pot', 'board': False, 'F7': 0, 'F8b': 0, 'F8b_lift': 0, 'kept': 359, 'same_grip': False, 'floor_F7': 0.96, 'floor_F8b': 0.0}
+{'ep': 2, 'phase': 1, 'object': 'white_pot_lid', 'board': False, 'F7': 2, 'F8b': 7, 'F8b_lift': 8, 'kept': 307, 'same_grip': False, 'floor_F7': 5.35, 'floor_F8b': 0.06}
+{'ep': 12, 'phase': 0, 'object': 'blue_cup', 'board': False, 'F7': 4, 'F8b': 4, 'F8b_lift': 7, 'kept': 144, 'same_grip': True, 'floor_F7': 0.0, 'floor_F8b': 0.0}
+{'ep': 13, 'phase': 0, 'object': 'blue_cup', 'board': False, 'F7': 0, 'F8b': 0, 'F8b_lift': 0, 'kept': 134, 'same_grip': True, 'floor_F7': 0.0, 'floor_F8b': 0.0}
+{'ep': 26, 'phase': 0, 'object': 'white_pot', 'board': False, 'F7': 0, 'F8b': 0, 'F8b_lift': 0, 'kept': 18, 'same_grip': True, 'floor_F7': 13.81, 'floor_F8b': 16.39}
+{'ep': 27, 'phase': 0, 'object': 'white_pot', 'board': False, 'F7': 8, 'F8b': 8, 'F8b_lift': 8, 'kept': 297, 'same_grip': True, 'floor_F7': 0.0, 'floor_F8b': 0.0}
+{'ep': 23, 'phase': 0, 'object': 'wooden_piece_1', 'board': True, 'F7': None, 'F8b': None, 'F8b_lift': None, 'kept': 0, 'same_grip': False, 'floor_F7': 0.46, 'floor_F8b': 0.0}
+{'ep': 24, 'phase': 0, 'object': 'wooden_piece_1', 'board': True, 'F7': None, 'F8b': None, 'F8b_lift': None, 'kept': 0, 'same_grip': False, 'floor_F7': 0.62, 'floor_F8b': 0.0}
+{'ep': 24, 'phase': 1, 'object': 'wooden_piece_2', 'board': True, 'F7': None, 'F8b': None, 'F8b_lift': None, 'kept': 0, 'same_grip': False, 'floor_F7': 0.23, 'floor_F8b': 0.23}

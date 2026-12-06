@@ -12,7 +12,7 @@
   reference.
 - **Runs (this cloud container, CPU, $0), all exit 0:**
   - selection only, 22:07–22:12: 88 runs (D8, N8, NC, PC × 22 holds);
-  - census, 22:15–22:23: 15 runs, 99 candidates × 8 copies (K8).
+  - census, 22:14–22:23: 15 runs, 99 candidates × 8 copies (K8).
 
 ## Why the tie-break mattered (selection-only diagnostic, before the pre-registration)
 - In every development pot, the contact-model F_min = 0 set is exactly **two** candidates, not hundreds as F6c's

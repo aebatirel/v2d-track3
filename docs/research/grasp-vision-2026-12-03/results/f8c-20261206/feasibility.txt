@@ -1,0 +1,17 @@
+F8c feasibility (GT-free, selection only, no rollouts): board shifted D mm toward the nearest support-disc edge on
+every frame (scripts/f8c_shift_ref.py); franka_grasp.py --select_only --dump_cands --squeeze_model patch (defaults).
+ep23 h0 wooden_piece_1 D  0 mm | kept   0 load-feasible   0 | G5 -
+ep23 h0 wooden_piece_1 D 15 mm | kept   0 load-feasible   0 | G5 -
+ep23 h0 wooden_piece_1 D 30 mm | kept   6 load-feasible   6 | G5 width 13.7 mm, F_min_q 29.37 N, squeeze 58.7 N, approach_up 0.032
+ep23 h0 wooden_piece_1 D 45 mm | kept  43 load-feasible  43 | G5 width 9.3 mm, F_min_q 23.33 N, squeeze 46.7 N, approach_up 0.108
+ep23 h0 wooden_piece_1 D 60 mm | kept 121 load-feasible 121 | G5 width 17.8 mm, F_min_q 24.2 N, squeeze 48.4 N, approach_up 0.089
+ep24 h0 wooden_piece_1 D  0 mm | kept   0 load-feasible   0 | G5 -
+ep24 h0 wooden_piece_1 D 15 mm | kept   0 load-feasible   0 | G5 -
+ep24 h0 wooden_piece_1 D 30 mm | kept   0 load-feasible   0 | G5 -
+ep24 h0 wooden_piece_1 D 45 mm | kept   0 load-feasible   0 | G5 -
+ep24 h0 wooden_piece_1 D 60 mm | kept   0 load-feasible   0 | G5 -
+ep24 h1 wooden_piece_2 D  0 mm | kept   0 load-feasible   0 | G5 -
+ep24 h1 wooden_piece_2 D 15 mm | kept   0 load-feasible   0 | G5 -
+ep24 h1 wooden_piece_2 D 30 mm | kept   0 load-feasible   0 | G5 -
+ep24 h1 wooden_piece_2 D 45 mm | kept  52 load-feasible  52 | G5 width 12.0 mm, F_min_q 26.86 N, squeeze 53.7 N, approach_up -0.092
+ep24 h1 wooden_piece_2 D 60 mm | kept 230 load-feasible 230 | G5 width 9.4 mm, F_min_q 19.94 N, squeeze 39.9 N, approach_up -0.093
