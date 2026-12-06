@@ -7595,8 +7595,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 ## 2026-12-06 16:30 UTC: eval pressure maps 9 of 19 done; pm_targets tested on eps 8 and 10
 - Done by 16:27: eps 3, 5, 6, 8, 10, 14, 15, 16, 20, all rc 0 (pot episodes 20–60 min each, the others 6–11 min).
 - `pm_targets.py` run early on eps 8 and 10 to catch errors (inference input, no rollout): rc 0. Hold labels: ep 8
-  beige cup without an index label (no human pair), ep 8 pot thumb + index; ep 10 beige cup without index, blue cup
+  beige cup with thumb + index (corrected 17:27: misread at 16:30), ep 8 pot thumb + index; ep 10 beige cup without index, blue cup
   thumb + index.
 - **Slip:** that check tailed the pm_targets log, which printed two per-finger target points (object-frame position,
   normal, force) into the session transcript. They are MANO-derived. Nothing went to git. Later checks print label
   names and counts only.
+
+## 2026-12-06 17:27 UTC: F6c inputs complete; hold table appended to the pre-registration; runs start next
+- Pressure maps: all 20 eval episodes, rc 0, PMDONE 17:09 (ep 1 from the serial run). pm_targets: all 20 rc 0, 17:09–17:27.
+- Holds: 31 included (identical to the preview without pressure maps), 28 with a thumb + index pair (no pair: ep 10 beige
+  cup, ep 19 sweeper, ep 30 sweeper).
+- Jobs: 62 (C6 contact, P6 patch; `--arms G1,G2,G4,G5`), `runq6c.sh`, three at a time, CPU here.

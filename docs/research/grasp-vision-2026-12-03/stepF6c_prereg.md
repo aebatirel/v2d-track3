@@ -81,3 +81,48 @@
 ## Cost
 - GPU stage: box 64414518, approved, running (estimate about $0.40–0.60).
 - Franka runs: CPU here, $0. Expected roughly 2 × 30 holds; about 20 minutes three at a time (estimate).
+
+## Appendix: input hold table (added 2026-12-06 17:27 UTC, before any F6c rollout)
+- Made by the fixed procedure above (`results/f6c-20261206/prep/make_holds_jobs.sh`): `f3_holds.py --no_pm` with the F6c
+  pm targets. Inclusion is identical to a preview made without pressure maps (31 holds; same phases, g and rise).
+- The pressure map ran per episode (`prep/pm_par.sh`); ep 1's dump is from the first, single-process run with the same
+  code and arguments.
+- Pair = thumb + index targets from the pressure map (G1 needs it). 28 of 31 holds have one.
+- Jobs: 62 (`runner/jobs.txt`), C6 and P6 per hold.
+
+| Eval ep | Phase | Object | Hand | g | Reference rise (cm) | Pair | F6b episode |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | white_pot | left | 100 | 12.8 | yes | yes |
+| 1 | 1 | white_pot_lid | right | 44 | 5.6 | yes | yes |
+| 3 | 0 | white_pot | left | 56 | 8.4 | yes | yes |
+| 3 | 1 | wooden_spoon | right | 37 | 27.8 | yes | yes |
+| 5 | 0 | white_pot | left | 26 | 24.0 | yes | yes |
+| 5 | 1 | wooden_spoon | right | 35 | 30.6 | yes | yes |
+| 6 | 0 | white_pot | left | 32 | 14.6 | yes | yes |
+| 6 | 1 | wooden_spoon | right | 26 | 25.0 | yes | yes |
+| 8 | 0 | beige_cup | right | 0 | 20.8 | yes | yes |
+| 8 | 1 | white_pot | left | 95 | 7.9 | yes | yes |
+| 10 | 0 | beige_cup | right | 9 | 23.3 | no | |
+| 10 | 1 | blue_cup | left | 30 | 3.7 | yes | |
+| 14 | 0 | blue_cup | left | 17 | 14.4 | yes | |
+| 15 | 0 | wooden_spoon | left | 23 | 31.7 | yes | |
+| 16 | 0 | wooden_spoon | right | 24 | 29.6 | yes | |
+| 19 | 0 | mini_dust_pan | left | 16 | 14.1 | yes | |
+| 19 | 1 | mini_sweeper | right | 23 | 9.9 | no | |
+| 20 | 0 | blue_cup | left | 0 | 4.9 | yes | |
+| 20 | 1 | water_pitcher | right | 26 | 36.4 | yes | |
+| 25 | 0 | wooden_piece_1 | right | 0 | 20.5 | yes | |
+| 25 | 1 | wooden_piece_2 | left | 35 | 19.0 | yes | |
+| 28 | 0 | white_pot | right | 15 | 35.9 | yes | yes |
+| 30 | 0 | mini_sweeper | right | 29 | 11.7 | no | |
+| 32 | 0 | blue_cup | left | 4 | 9.2 | yes | |
+| 32 | 1 | wooden_spoon | right | 45 | 25.3 | yes | |
+| 33 | 0 | blue_cup | left | 14 | 9.5 | yes | |
+| 33 | 1 | wooden_spoon | right | 52 | 28.0 | yes | |
+| 35 | 0 | wooden_spoon | right | 23 | 22.1 | yes | |
+| 36 | 0 | wooden_spoon | right | 28 | 17.9 | yes | |
+| 37 | 0 | wooden_spoon | right | 26 | 30.3 | yes | |
+| 38 | 0 | mini_dust_pan | right | 42 | 21.1 | yes | |
+
+- Holds with g = 0 (ep 8 beige cup, ep 20 blue cup, ep 25 wooden piece 1) have no approach time; they run and count,
+  as F6b's ep 8 cup did.
