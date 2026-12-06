@@ -387,6 +387,8 @@ def main():
     p.add_argument('--tiebreak', choices=['D', 'com'], default='D', help='F8 T1: among candidates with equal F_min, G2 / G3 / G4 / G5 '
                    'take the nearest the human pair (D; candidate order without a pair) or the nearest the object COM (com: '
                    'grasp centre to COM distance, Roa & Suarez 2015 Q_DCC)')
+    p.add_argument('--cand_arms', default=None, help='F8 census: comma-separated kept-candidate indices (as in cands_h0.json); '
+                   'each becomes an arm C<i> (one hold per run)')
     p.add_argument('--no_pair', action='store_true', help='F8: ignore the human pair (as a hold without thumb + index targets)')
     p.add_argument('--dump_cands', action='store_true', help='F8 diagnostic: write cands_h<h>.json (per kept candidate: scalars only, '
                    'F_min, F_min_q, width, approach_up, thin, D, other-object overlap; which arm picked it)')
@@ -685,6 +687,8 @@ def main():
         elif fb: arms['G5'] = min(fb, key=lambda c: (round(c[FK], 6), c['tb']))
         elif g1 is not None: arms['G5'] = g1
         elif 'G4' in arms: arms['G5'] = arms['G4']
+        if a.cand_arms:                                               # F8 census: roll out these kept candidates
+            for i in [int(x) for x in a.cand_arms.split(',')]: arms[f'C{i}'] = kept[i]
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
             if a.squeeze_model != 'contact' and k != 'G0': fm = c['Fmin_q']   # F7 H9: squeeze only; the choice is unchanged

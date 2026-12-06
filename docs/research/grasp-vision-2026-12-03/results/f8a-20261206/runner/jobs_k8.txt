@@ -1,0 +1,15 @@
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 0 1 54 0.002 K8 --arms C67,C69,C126 --squeeze_model patch --no_pair --cand_arms 67,69,126
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 11 0 17 0.002 K8 --arms C1,C2,C37,C49,C100,C101,C114,C152,C157,C163,C164,C165,C166,C191,C199,C203,C212,C214,C217,C219,C221 --squeeze_model patch --no_pair --cand_arms 1,2,37,49,100,101,114,152,157,163,164,165,166,191,199,203,212,214,217,219,221
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 11 1 23 0.002 K8 --arms C1,C24,C25,C26,C46,C60,C61,C74,C75,C78,C84,C87,C90 --squeeze_model patch --no_pair --cand_arms 1,24,25,26,46,60,61,74,75,78,84,87,90
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 13 0 2 0.002 K8 --arms C8,C21,C30,C59,C63,C83,C93,C117,C119,C124 --squeeze_model patch --no_pair --cand_arms 8,21,30,59,63,83,93,117,119,124
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 22 0 43 0.002 K8 --arms C0,C37,C51,C53,C76,C95,C96 --squeeze_model patch --no_pair --cand_arms 0,37,51,53,76,95,96
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 22 1 36 0.002 K8 --arms C37,C59,C105 --squeeze_model patch --no_pair --cand_arms 37,59,105
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 40 0 40 0.002 K8 --arms C5,C12,C26,C28,C46,C48 --squeeze_model patch --no_pair --cand_arms 5,12,26,28,46,48
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 41 0 28 0.002 K8 --arms C12,C347 --squeeze_model patch --no_pair --cand_arms 12,347
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 42 0 31 0.002 K8 --arms C12,C366 --squeeze_model patch --no_pair --cand_arms 12,366
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 44 0 75 0.002 K8 --arms C12,C329 --squeeze_model patch --no_pair --cand_arms 12,329
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 45 0 46 0.002 K8 --arms C12,C341 --squeeze_model patch --no_pair --cand_arms 12,341
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 12 0 27 0.002 K8 --arms C25,C26,C28,C29,C46,C47,C68,C69,C80,C81,C83,C124 --squeeze_model patch --no_pair --cand_arms 25,26,28,29,46,47,68,69,80,81,83,124
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 21 0 33 0.002 K8 --arms C1,C24,C25,C26,C46,C60,C61,C74,C75,C84,C87,C90 --squeeze_model patch --no_pair --cand_arms 1,24,25,26,46,60,61,74,75,84,87,90
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 27 0 22 0.002 K8 --arms C58,C207 --squeeze_model patch --no_pair --cand_arms 58,207
+/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 2 1 58 0.002 K8 --arms C84,C88 --squeeze_model patch --no_pair --cand_arms 84,88
