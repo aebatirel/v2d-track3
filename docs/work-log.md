@@ -7121,3 +7121,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Post-hoc:** the pans pivot about the jaw axis and fall out. The rollout has 1–3 point contacts per jaw (condim 3),
   where the load LP assumed 4–15.
 - **Unit check:** the gripper holds and tilts a 0.3 kg box with ≤ 2.3 mm slip.
+
+## 2026-12-06 07:11 UTC: owner go-ahead for all three F1 follow-ups and the N2b re-rent; N2b box launched
+- **Owner, about 07:05:** "You can do all and for N2b you have my go ahead".
+- **N2b fix B re-rent** (`stepN2b_B_prereg.md`, unchanged hypotheses; job `ops/jobs/n2b_mask.sh`).
+  - Code 92761c85 includes be478897 (env extraction writes progress, so the stall watchdog sees it). Uploaded to the
+    store with `ops/code_to_store.sh`.
+  - Offer 61520314 was picked for disk speed: France, RTX PRO 6000 Max-Q, $1.424/h, NVMe 7.7 GB/s, 7 Gbps down. The
+    last box was lost to a slow disk.
+  - Command:
+    ```
+    ops/vast.sh V2D_COMMIT=92761c85… SETUP=none DISK=80 create 61520314 20261206-n2b2-92761c8 'bash ops/jobs/n2b_mask.sh'
+    ```
+  - Box 64361681, started 07:08. Expected about 60–70 min, **about $1.4–1.7**, a bit above the first estimate because
+    of this host's price. Credit $7.42 before launch.
+- **F2 pre-registered** (`stepF2_prereg.md`, caba0e63) before any code:
+  - torsional pad friction (T), settled-contact grasp selection (S), closed loop on the object pose (C);
+  - an 8-condition factorial over G0 / G1 / G2. CPU, $0.

@@ -1439,3 +1439,9 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - grasp choice from settled contacts plus a twist check;
   - closed loop.
 - No machine running. Cost $0. N2b re-rent still awaits the owner.
+
+## 2026-12-06 07:11 UTC: owner "do all" + N2b go-ahead
+- **N2b re-rent running:** box 64361681 (offer 61520314, France, $1.424/h, fast NVMe), run `20261206-n2b2-92761c8`, code
+  92761c85, started 07:08. Expected about $1.4–1.7. Credit $7.42 before.
+- **F2 pre-registered** (`stepF2_prereg.md`): torsional pads, settled-contact selection, closed loop; factorial. Building
+  on CPU.

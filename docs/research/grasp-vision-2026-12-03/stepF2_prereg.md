@@ -1,4 +1,4 @@
-# Pre-registration: three fixes for the Franka gripper's pan failure (F2; written 2026-12-06 about 07:11 UTC)
+# Pre-registration: three fixes for the Franka gripper's pan failure (F2; written 2026-12-06 about 07:10 UTC)
 
 - **Owner, 2026-12-06 about 07:05 UTC:** "You can do all" (the three next steps of `results/f1-20261205/README.md`).
 - **Written before any code for these fixes exists and before any of them was simulated.**
