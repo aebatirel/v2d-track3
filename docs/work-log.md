@@ -7173,7 +7173,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - G2 under T0S1C0 (D 15.6 cm, 15 N) is on path in 5 / 8 (6 / 8 at 2 ms); own AUC 0.82–0.93 in four copies.
   - G1 (D 2.6 cm) is never above 2 / 8 at 10 ms.
 
-## 2026-12-06 07:36 UTC: N2b fix B RESULT (`results/n2b-B-20261206/README.md`)
+## 2026-12-06 07:35 UTC: N2b fix B RESULT (`results/n2b-B-20261206/README.md`)
 - **Box 64361681**, run `20261206-n2b2-92761c8`, code 92761c85.
   - Job 07:09–07:29 UTC, 13 episodes. Self-destroyed (0 instances at 07:29:39; no volumes).
   - Outputs in the store; 219 non-depth files fetched to scratch with `list_repo_tree` + `hf_hub_download`. The
@@ -7187,5 +7187,5 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep 18 sweeper 3.07 → 8.12 mm, untracked: second pass moved it up to 148 mm, 1 fallback.
   - Mean of 24 objects +0.244 mm; without the sweeper about +0.03 mm.
 - **Cost:** about $0.5 by the hourly price (21 min × $1.422/h). Vast credit 7.42 (before) → 6.531 (07:29) → 6.455
-  (07:34 and 07:35) with no instance or volume left. The drop past $0.5 is billing posted late (it includes the
-  earlier lost box's tail) [E]; recheck later.
+  (07:34 and 07:35) with no instance or volume left. [Guess] The drop past $0.5 is billing posted late, possibly
+  including the earlier lost box's tail. Recheck later.
