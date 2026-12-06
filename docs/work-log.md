@@ -7190,7 +7190,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   (07:34 and 07:35) with no instance or volume left. [Guess] The drop past $0.5 is billing posted late, possibly
   including the earlier lost box's tail. Recheck later.
 
-## 2026-12-06 08:43 UTC: owner "Sure go ahead" (about 08:23); F3 prep running; N2c pre-registered
+## 2026-12-06 08:42 UTC: owner "Sure go ahead" (about 08:23); F3 prep running; N2c pre-registered
 - **Owner:** "Sure go ahead" to both proposed next steps. Both are CPU work, $0.
 - **F3 (squeeze rule on fresh holds):**
   - Fresh hold set: the 13 E2E episodes (0, 11, 13, 22, 23, 24, 26, 40–45). They have consistent references, tracks,
