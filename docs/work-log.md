@@ -7435,3 +7435,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - `f6e_prep.sh` on eval eps 1, 3, 5, 6, 8, 28, using the support-filled references named by the October pack's
     policies.
   - First attempt failed at URDF load (wrong link path); fixed in d539bdb6 and restarted at 13:19.
+
+## 2026-12-06 13:30 UTC: F6a first batch done (65 runs, all exit 0, 13:15–13:29)
+- **H7b not falsified:** the path check harms nothing (G1 on-path summed over the 21 holds: 52, the same as without).
+  It changes G1 on one hold only (ep 11 beige cup, 0 → 0).
+- **H8 (G5, body-first):**
+  - H8a (no harm on the 6 holds where G1 succeeds) **not falsified:** G5 = G1 on all 6.
+  - H8b **falsified:** 4 of 7 lid-off pots, not 5 (ep 26 0, ep 41 8, ep 42 8, ep 43 2, ep 45 8, ep 27 8, ep 44 2).
+    - On ep 26 and ep 43, every kept candidate is on the handle (18 / 18 and 23 / 23), so no body grip exists and G5
+      falls back to G1.
+    - ep 44's body grip from above lifts but is on path only 2 / 8, as in F5.
+  - G5 differs from G1 on 3 holds only: ep 42 pot 0 → 8, ep 27 pot 0 → 8, ep 40 dust pan 0 → 3.
+  - Summed over the 21 holds: G5 71 against G1 52.
+  - Lid-on pots: G5 = G1 (handle), because every body grip overlaps the lid. They fail as predicted.
+- **G5 with `--path_check`** is identical to G5 on all 22 holds.
+- **Second batch** (R7 = G1 + `--reanchor`, B8R = G5 + `--reanchor`, 43 runs) started at 13:29.
+- **Eval prep:** ep 1 done (grasp lock zero-replay sim_vs_ref 0.19); the others are running in turn.
