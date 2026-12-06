@@ -7230,3 +7230,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - H-F70b: no hold loses ≥ 3 copies with 70 N;
   - H-RS: RS > R0.
 - **Prep:** eps 11 and 40 done (08:47); the rest running.
+
+## 2026-12-06 09:12 UTC: F3 in progress (eps 0, 11, 13, 22, 40 rolled out; 23 starting; prep ALLDONE expected ≈ 09:45)
+- **Runner:** `$G/f3/auto.sh`, `doep.sh` and `runq.sh` (scratchpad). Each run is `scripts/f3_run.sh` at 3d738ed0 and
+  takes about 11–21 s.
+- **Prep code:** `f3_prep.sh` was last modified at 08:27:45, before the first episode started (08:27:53), and is
+  unchanged in b7d4a75c. The prep log's "code" line is the repo HEAD (47bd39a6, later dc8aa59a), not the script's
+  commit.
+- **Seen so far (descriptive only; verdicts wait for all 13 episodes):**
+  - **ep 11 beige cup:** support_fill marks it UNSTABLE at frame 0. The floor-only check drops it 52 mm and it drifts
+    10.8 cm, so it falls over before any grasp, in every arm.
+  - **ep 13 blue cup:** the hold starts at frame 0 and g = 2. F1's schedule (approach from frame g − 28 to g − 8, squeeze
+    ramp from g − 8) has no room, so the gripper jumps 10 cm and closes in about one frame. Max hand-tracking error
+    is about 37 mm and the jaws close empty.
+  - **ep 0 white pot:** F_min 34.9 N, so the F1 rule already squeezes at 70 N, and nothing lifts.
