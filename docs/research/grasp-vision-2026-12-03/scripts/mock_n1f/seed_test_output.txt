@@ -1,0 +1,7 @@
+seeded: log [('FP_SEED', '0', '(seeded FoundationPose diameter draw)')] | repeat equal True | global state restored True
+  white_pot          verts 11859  seeded diameter 0.36326  full 0.36326
+  water_pitcher      verts 15914  seeded diameter 0.42757  full 0.42757
+  plastic_dish_rack  verts 16438  seeded diameter 0.50177  full 0.50179
+  white_pot_lid      verts  4862  seeded diameter 0.19091  full 0.19091
+unseeded: log [] | global state advanced True | distinct white_pot diameters in 42 draws 5 [0.3629, 0.36298, 0.36308, 0.36312, 0.36326]
+PASS

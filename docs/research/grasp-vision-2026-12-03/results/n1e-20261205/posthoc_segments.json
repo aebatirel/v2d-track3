@@ -1,0 +1,187 @@
+{
+ "definitions": "N1e POST-HOC diagnostic (not pre-registered; written 2026-12-05 ~17:12 UTC after score_n1e.py's verdicts). Reads mocap\nafter inference. Where do physical board 2's path-metric errors on ep 23 sit, and how much of H-rec1's failure is the\nleast-squares alignment pulled by the few outlier frames?\n- Segments: 0-144 (before the hold; new and off tracks identical there), 145-148 (lift, before the first accepted\n  frame), 149-242 (accepted recovery frames), 243-244 (release), 245-end (base track after the release).\n- Fits: PREREG = path_metrics.path_errors (pressure_map.align_WX over all frames); POSTHOC = the same alternating\n  Kabsch fitted on frames 0-144 only (chosen after seeing the data: it is not a verdict, only a read of the errors).\nUsage: python n1e_posthoc_segments.py NEW_POSES.npz OFF_POSES.npz GT_ROOT SCAN_ROOT OUT.json",
+ "new": {
+  "prereg_fit": {
+   "summary": {
+    "adds_median_mm": 16.73,
+    "adds_p90_mm": 46.51,
+    "centre_median_mm": 15.92,
+    "centre_p90_mm": 23.87,
+    "centre_max_mm": 215.3,
+    "centre_frac_over_20mm": 0.252,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   },
+   "segments": {
+    "0-144": {
+     "adds_median_mm": 16.8,
+     "centre_median_mm": 15.2,
+     "centre_over_20mm": 14,
+     "frames": 145
+    },
+    "145-148": {
+     "adds_median_mm": 97.8,
+     "centre_median_mm": 104.3,
+     "centre_over_20mm": 4,
+     "frames": 4
+    },
+    "149-242": {
+     "adds_median_mm": 13.0,
+     "centre_median_mm": 13.2,
+     "centre_over_20mm": 0,
+     "frames": 94
+    },
+    "243-244": {
+     "adds_median_mm": 86.8,
+     "centre_median_mm": 189.2,
+     "centre_over_20mm": 2,
+     "frames": 2
+    },
+    "245-324": {
+     "adds_median_mm": 46.3,
+     "centre_median_mm": 22.3,
+     "centre_over_20mm": 62,
+     "frames": 80
+    }
+   }
+  },
+  "posthoc_fit_0_144": {
+   "summary": {
+    "adds_median_mm": 6.31,
+    "adds_p90_mm": 53.65,
+    "centre_median_mm": 7.29,
+    "centre_p90_mm": 15.97,
+    "centre_max_mm": 215.2,
+    "centre_frac_over_20mm": 0.034,
+    "tracked_adds": true,
+    "tracked": true,
+    "frames": 325
+   },
+   "segments": {
+    "0-144": {
+     "adds_median_mm": 3.2,
+     "centre_median_mm": 2.9,
+     "centre_over_20mm": 0,
+     "frames": 145
+    },
+    "145-148": {
+     "adds_median_mm": 96.9,
+     "centre_median_mm": 102.4,
+     "centre_over_20mm": 4,
+     "frames": 4
+    },
+    "149-242": {
+     "adds_median_mm": 6.7,
+     "centre_median_mm": 8.6,
+     "centre_over_20mm": 0,
+     "frames": 94
+    },
+    "243-244": {
+     "adds_median_mm": 86.5,
+     "centre_median_mm": 185.7,
+     "centre_over_20mm": 2,
+     "frames": 2
+    },
+    "245-324": {
+     "adds_median_mm": 53.6,
+     "centre_median_mm": 15.2,
+     "centre_over_20mm": 5,
+     "frames": 80
+    }
+   }
+  }
+ },
+ "off": {
+  "prereg_fit": {
+   "summary": {
+    "adds_median_mm": 16.12,
+    "adds_p90_mm": 55.09,
+    "centre_median_mm": 34.91,
+    "centre_p90_mm": 87.27,
+    "centre_max_mm": 211.5,
+    "centre_frac_over_20mm": 0.843,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   },
+   "segments": {
+    "0-144": {
+     "adds_median_mm": 15.7,
+     "centre_median_mm": 21.6,
+     "centre_over_20mm": 94,
+     "frames": 145
+    },
+    "145-148": {
+     "adds_median_mm": 143.8,
+     "centre_median_mm": 189.2,
+     "centre_over_20mm": 4,
+     "frames": 4
+    },
+    "149-242": {
+     "adds_median_mm": 50.7,
+     "centre_median_mm": 49.4,
+     "centre_over_20mm": 94,
+     "frames": 94
+    },
+    "243-244": {
+     "adds_median_mm": 35.1,
+     "centre_median_mm": 61.9,
+     "centre_over_20mm": 2,
+     "frames": 2
+    },
+    "245-324": {
+     "adds_median_mm": 15.2,
+     "centre_median_mm": 35.9,
+     "centre_over_20mm": 80,
+     "frames": 80
+    }
+   }
+  },
+  "posthoc_fit_0_144": {
+   "summary": {
+    "adds_median_mm": 53.27,
+    "adds_p90_mm": 89.32,
+    "centre_median_mm": 12.82,
+    "centre_p90_mm": 184.9,
+    "centre_max_mm": 363.1,
+    "centre_frac_over_20mm": 0.323,
+    "tracked_adds": false,
+    "tracked": false,
+    "frames": 325
+   },
+   "segments": {
+    "0-144": {
+     "adds_median_mm": 3.2,
+     "centre_median_mm": 2.9,
+     "centre_over_20mm": 0,
+     "frames": 145
+    },
+    "145-148": {
+     "adds_median_mm": 96.9,
+     "centre_median_mm": 102.4,
+     "centre_over_20mm": 4,
+     "frames": 4
+    },
+    "149-242": {
+     "adds_median_mm": 80.8,
+     "centre_median_mm": 179.9,
+     "centre_over_20mm": 94,
+     "frames": 94
+    },
+    "243-244": {
+     "adds_median_mm": 86.5,
+     "centre_median_mm": 185.7,
+     "centre_over_20mm": 2,
+     "frames": 2
+    },
+    "245-324": {
+     "adds_median_mm": 53.6,
+     "centre_median_mm": 15.2,
+     "centre_over_20mm": 5,
+     "frames": 80
+    }
+   }
+  }
+ }
+}

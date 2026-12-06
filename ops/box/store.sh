@@ -63,7 +63,8 @@ push-run)
   done
   cp /workspace/run_job.log /content/*.log $S/ 2> /dev/null || true
   cp -r /content/run_state $S/ 2> /dev/null || true
-  git -C /content/v2d-track3 rev-parse HEAD > $S/COMMIT
+  # 2026-12-04: a box on the code tarball (onstart.sh fallback) has no .git; under set -e the git call would abort the push
+  git -C /content/v2d-track3 rev-parse HEAD > $S/COMMIT 2> /dev/null || cp /content/v2d-track3/COMMIT $S/COMMIT 2> /dev/null || true
   up $S runs/$RUN_ID "run $RUN_ID: $(date -u +%FT%TZ)"
   echo "pushed runs/$RUN_ID ($(du -sh $S | cut -f1))"
   ;;

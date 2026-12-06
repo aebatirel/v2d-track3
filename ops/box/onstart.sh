@@ -21,7 +21,13 @@ die() {  # label the instance, then self-destroy in 20 min unless /workspace/HOL
 }
 R=https://github.com/${V2D_REPO:-aebatirel/v2d-track3}.git
 H="http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-[ -d v2d-track3/.git ] || git -c "$H" clone -q $R v2d-track3 || die CLONE-FAIL
-git -C v2d-track3 -c "$H" fetch -q origin "$V2D_COMMIT" && git -C v2d-track3 checkout -q "$V2D_COMMIT" || die CHECKOUT-FAIL
+if ! { { [ -d v2d-track3/.git ] || git -c "$H" clone -q $R v2d-track3; } &&
+        git -C v2d-track3 -c "$H" fetch -q origin "$V2D_COMMIT" && git -C v2d-track3 checkout -q "$V2D_COMMIT"; }; then
+  # GitHub failed (e.g. the box PAT expired, 2026-12): use the code tarball the agent put in the store (ops/code_to_store.sh)
+  echo "onstart: GitHub clone/checkout failed; fetching code/$V2D_COMMIT.tar.gz from the HF store"
+  rm -rf v2d-track3; mkdir v2d-track3
+  curl -sfL -H "Authorization: Bearer $HF_TOKEN" "https://huggingface.co/datasets/$HF_STORE/resolve/main/code/$V2D_COMMIT.tar.gz" \
+    | tar xz -C v2d-track3 || die CODE-FAIL
+fi
 setsid nohup bash v2d-track3/ops/box/run_job.sh >> /workspace/run_job.log 2>&1 < /dev/null &
 echo "onstart: started run_job.sh for ${RUN_ID:-?} at $(date -u +%FT%TZ)"

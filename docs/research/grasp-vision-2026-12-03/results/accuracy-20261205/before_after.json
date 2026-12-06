@@ -1,0 +1,326 @@
+[
+ {
+  "ep": 0,
+  "object": "white_pot",
+  "before_mm": 3.1,
+  "before_over20": 0.005,
+  "before_tracked": true,
+  "after_mm": 3.09,
+  "after_over20": 0.005,
+  "after_tracked": true
+ },
+ {
+  "ep": 0,
+  "object": "white_pot_lid",
+  "before_mm": 61.27,
+  "before_over20": 1.0,
+  "before_tracked": false,
+  "after_mm": 2.53,
+  "after_over20": 0.011,
+  "after_tracked": true
+ },
+ {
+  "ep": 2,
+  "object": "white_pot",
+  "before_mm": 3.44,
+  "before_over20": 0.009,
+  "before_tracked": true,
+  "after_mm": 3.44,
+  "after_over20": 0.009,
+  "after_tracked": true
+ },
+ {
+  "ep": 2,
+  "object": "white_pot_lid",
+  "before_mm": 1.76,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 1.76,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 11,
+  "object": "blue_cup",
+  "before_mm": 24.8,
+  "before_over20": 0.905,
+  "before_tracked": false,
+  "after_mm": 8.71,
+  "after_over20": 0.182,
+  "after_tracked": false
+ },
+ {
+  "ep": 11,
+  "object": "beige_cup",
+  "before_mm": 34.47,
+  "before_over20": 0.956,
+  "before_tracked": false,
+  "after_mm": 4.07,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 13,
+  "object": "blue_cup",
+  "before_mm": 8.79,
+  "before_over20": 0.079,
+  "before_tracked": true,
+  "after_mm": 8.79,
+  "after_over20": 0.079,
+  "after_tracked": true
+ },
+ {
+  "ep": 13,
+  "object": "plastic_dish_rack",
+  "before_mm": 2.05,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 1.99,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 21,
+  "object": "blue_cup",
+  "before_mm": 2.86,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 2.86,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 21,
+  "object": "water_pitcher",
+  "before_mm": 3.95,
+  "before_over20": 0.016,
+  "before_tracked": true,
+  "after_mm": 3.84,
+  "after_over20": 0.016,
+  "after_tracked": true
+ },
+ {
+  "ep": 22,
+  "object": "blue_cup",
+  "before_mm": 3.25,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 3.25,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 22,
+  "object": "water_pitcher",
+  "before_mm": 3.45,
+  "before_over20": 0.011,
+  "before_tracked": true,
+  "after_mm": 3.44,
+  "after_over20": 0.011,
+  "after_tracked": true
+ },
+ {
+  "ep": 23,
+  "object": "wooden_piece_1",
+  "before_mm": 31.07,
+  "before_over20": 0.828,
+  "before_tracked": false,
+  "after_mm": 3.5,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 23,
+  "object": "wooden_piece_2",
+  "before_mm": 27.26,
+  "before_over20": 0.932,
+  "before_tracked": false,
+  "after_mm": 3.3,
+  "after_over20": 0.006,
+  "after_tracked": true
+ },
+ {
+  "ep": 24,
+  "object": "wooden_piece_1",
+  "before_mm": 46.57,
+  "before_over20": 0.898,
+  "before_tracked": false,
+  "after_mm": 3.42,
+  "after_over20": 0.007,
+  "after_tracked": true
+ },
+ {
+  "ep": 24,
+  "object": "wooden_piece_2",
+  "before_mm": 47.07,
+  "before_over20": 1.0,
+  "before_tracked": false,
+  "after_mm": 4.49,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 26,
+  "object": "plastic_dish_rack",
+  "before_mm": 3.8,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 3.94,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 26,
+  "object": "white_pot",
+  "before_mm": 4.57,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 4.57,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 31,
+  "object": "mini_sweeper",
+  "before_mm": 3.94,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 3.92,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 31,
+  "object": "plastic_dish_rack",
+  "before_mm": 3.34,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 3.34,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 39,
+  "object": "mini_dust_pan",
+  "before_mm": 3.83,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 3.83,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 40,
+  "object": "mini_dust_pan",
+  "before_mm": 3.38,
+  "before_over20": 0.042,
+  "before_tracked": true,
+  "after_mm": 3.38,
+  "after_over20": 0.042,
+  "after_tracked": true
+ },
+ {
+  "ep": 41,
+  "object": "white_pot",
+  "before_mm": 4.49,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 4.49,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 42,
+  "object": "white_pot",
+  "before_mm": 4.06,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 4.1,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 43,
+  "object": "white_pot",
+  "before_mm": 4.21,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 4.21,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 44,
+  "object": "white_pot",
+  "before_mm": 2.67,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 2.67,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 45,
+  "object": "white_pot",
+  "before_mm": 4.34,
+  "before_over20": 0.0,
+  "before_tracked": true,
+  "after_mm": 4.34,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 12,
+  "object": "blue_cup",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 6.55,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 12,
+  "object": "plastic_dish_rack",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 2.62,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 18,
+  "object": "mini_sweeper",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 3.07,
+  "after_over20": 0.003,
+  "after_tracked": true
+ },
+ {
+  "ep": 18,
+  "object": "mini_dust_pan",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 1.93,
+  "after_over20": 0.003,
+  "after_tracked": true
+ },
+ {
+  "ep": 27,
+  "object": "plastic_dish_rack",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 2.15,
+  "after_over20": 0.0,
+  "after_tracked": true
+ },
+ {
+  "ep": 27,
+  "object": "white_pot",
+  "before_mm": null,
+  "before_tracked": null,
+  "after_mm": 4.63,
+  "after_over20": 0.016,
+  "after_tracked": true
+ }
+]

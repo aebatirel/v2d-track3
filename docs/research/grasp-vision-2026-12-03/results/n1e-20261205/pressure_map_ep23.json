@@ -1,0 +1,219 @@
+{
+ "definitions": "Descriptive (stepN1e_prereg.md): pressure_map.py (--anchor default) on the N1e ep 23 reference (refs/perc2hgrec/ep23 of run 20261205-handrecover3-3e47e62, identity-fixed poses, G1 hands) vs the N3 run on the step-3 track (pm_anchor_ep23). Spearman of Fmin_mu1 ours vs truth-side (contacts carried into the mocap pose), pooled and split by board 2 carry frames 149-242. Computed 2026-12-05 ~17:22 UTC.",
+ "old_step3_track": {
+  "holds": [
+   {
+    "hand": "l",
+    "object": "wooden_piece_1",
+    "frames": [
+     14,
+     222
+    ],
+    "matched": 208,
+    "path_error_mm": 3.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 4.8
+   },
+   {
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "frames": [
+     34,
+     51
+    ],
+    "matched": 17,
+    "path_error_mm": 3.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 5.2
+   },
+   {
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "frames": [
+     125,
+     147
+    ],
+    "matched": 22,
+    "path_error_mm": 17.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 4.5
+   },
+   {
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "frames": [
+     171,
+     245
+    ],
+    "matched": 74,
+    "path_error_mm": 17.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 6.0
+   },
+   {
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "frames": [
+     245,
+     272
+    ],
+    "matched": 27,
+    "path_error_mm": 17.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 5.4
+   }
+  ],
+  "summary": {
+   "holds": 5,
+   "holds_tracked": 5,
+   "lifted_tracked_frames": 293,
+   "H-pm": {
+    "frames": 293,
+    "feasibility_agreement": 0.881,
+    "feasible_D": 0.881,
+    "spearman_Fmin_mu1": 0.915,
+    "pairs": 258,
+    "share_total_variation_median": 0.19
+   },
+   "H-mu": {
+    "share_mu_min_le_1": 1.0,
+    "mu_min_median": 0.05,
+    "feasible_mu1": 1.0
+   },
+   "contacts_within10_true_median": 0.74,
+   "Fmin_mu1_N_per_kg": {
+    "p10": 9.553834432887482,
+    "median": 35.91795301666553,
+    "p90": 57.564619274845676
+   }
+  },
+  "verdict": {
+   "H-hd": "INVALID: needs failed and tracked holds",
+   "H-hd-b": "INVALID: needs >= 2 misplaced and >= 1 tracked hold",
+   "H-mu": "not falsified",
+   "H-pm": "not falsified"
+  },
+  "fmin_spearman": {
+   "pooled": {
+    "spearman": 0.915,
+    "pairs": 258
+   },
+   "excluding_board2_carry": {
+    "spearman": 0.839,
+    "pairs": 188
+   },
+   "board2_carry_only": {
+    "spearman": -0.115,
+    "pairs": 70
+   }
+  },
+  "board2_carry": {
+   "rows": 72,
+   "within10_true_median": 0.0,
+   "Fmin_ours_median": 9.8,
+   "Fmin_true_side_median": 7.3
+  }
+ },
+ "new_n1e": {
+  "holds": [
+   {
+    "hand": "l",
+    "object": "wooden_piece_1",
+    "frames": [
+     14,
+     222
+    ],
+    "matched": 208,
+    "path_error_mm": 3.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 4.8
+   },
+   {
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "frames": [
+     34,
+     51
+    ],
+    "matched": 17,
+    "path_error_mm": 3.6,
+    "tracked": true,
+    "hand_gap_pen_mm": 5.2
+   },
+   {
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "frames": [
+     125,
+     245
+    ],
+    "matched": 120,
+    "path_error_mm": 17.3,
+    "tracked": true,
+    "hand_gap_pen_mm": 4.8
+   },
+   {
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "frames": [
+     245,
+     272
+    ],
+    "matched": 27,
+    "path_error_mm": 17.3,
+    "tracked": true,
+    "hand_gap_pen_mm": 5.4
+   }
+  ],
+  "summary": {
+   "holds": 4,
+   "holds_tracked": 4,
+   "lifted_tracked_frames": 317,
+   "H-pm": {
+    "frames": 317,
+    "feasibility_agreement": 0.902,
+    "feasible_D": 0.902,
+    "spearman_Fmin_mu1": 0.359,
+    "pairs": 286,
+    "share_total_variation_median": 0.246
+   },
+   "H-mu": {
+    "share_mu_min_le_1": 1.0,
+    "mu_min_median": 0.05,
+    "feasible_mu1": 1.0
+   },
+   "contacts_within10_true_median": 0.719,
+   "Fmin_mu1_N_per_kg": {
+    "p10": 29.989341691891454,
+    "median": 39.940600048104166,
+    "p90": 57.617496699345494
+   }
+  },
+  "verdict": {
+   "H-hd": "INVALID: needs failed and tracked holds",
+   "H-hd-b": "INVALID: needs >= 2 misplaced and >= 1 tracked hold",
+   "H-mu": "not falsified",
+   "H-pm": "falsified: Spearman of Fmin < 0.5"
+  },
+  "fmin_spearman": {
+   "pooled": {
+    "spearman": 0.359,
+    "pairs": 286
+   },
+   "excluding_board2_carry": {
+    "spearman": 0.776,
+    "pairs": 192
+   },
+   "board2_carry_only": {
+    "spearman": 0.43,
+    "pairs": 94
+   }
+  },
+  "board2_carry": {
+   "rows": 94,
+   "within10_true_median": 0.171,
+   "Fmin_ours_median": 39.7,
+   "Fmin_true_side_median": 156.5
+  }
+ }
+}

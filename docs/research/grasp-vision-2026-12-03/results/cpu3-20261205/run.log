@@ -1,0 +1,16 @@
+2026-12-05T21:27:37Z code 253b4109; ep 39
+2026-12-05T21:28:16Z load_grasp rc=0 38 s
+2026-12-05T21:30:12Z arm ep39 lg rc=0 116 s: zero: sim_vs_ref 0.1699 
+2026-12-05T21:30:43Z rescore ep39 lg phase 0 rc=0 30 s: {"rescore": "unedited", "K": 8, "mean": 0.1513, "cvar": 0.1513, "cvar_q": 0.0, "exact": 0.1711, "copies": [0.1711, 0.1464, 0.15, 0.1382, 0.1476, 0.1472, 0.154, 0.1562], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1], "window": [0, 312]}
+2026-12-05T21:32:40Z arm ep39 lgfd rc=0 117 s: zero: sim_vs_ref 0.1740 
+2026-12-05T21:33:11Z rescore ep39 lgfd phase 0 rc=0 31 s: {"rescore": "unedited", "K": 8, "mean": 0.1718, "cvar": 0.1718, "cvar_q": 0.0, "exact": 0.1951, "copies": [0.1951, 0.1488, 0.2061, 0.1438, 0.1338, 0.1617, 0.2388, 0.1466], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1], "window": [0, 312]}
+2026-12-05T21:33:11Z CPU3 ep39 DONE
+2026-12-05T21:27:37Z code 253b4109; ep 18
+2026-12-05T21:28:53Z load_grasp rc=0 75 s
+2026-12-05T21:31:24Z arm ep18 lg rc=0 151 s: zero: sim_vs_ref 0.1665 
+2026-12-05T21:31:52Z rescore ep18 lg phase 0 rc=0 28 s: {"rescore": "unedited", "K": 8, "mean": 0.2493, "cvar": 0.2493, "cvar_q": 0.0, "exact": 0.2865, "copies": [0.2865, 0.2145, 0.3855, 0.3812, 0.2638, 0.0975, 0.2269, 0.1388], "rise_cm_at_lift_frame": [2.7, -0.1, -0.0, 2.5, 3.1, 4.1, -0.2, 2.3], "window": [0, 207]}
+2026-12-05T21:32:30Z rescore ep18 lg phase 1 rc=0 38 s: {"rescore": "unedited", "K": 8, "mean": 0.1485, "cvar": 0.1485, "cvar_q": 0.0, "exact": 0.1732, "copies": [0.1732, 0.1562, 0.1605, 0.1567, 0.1279, 0.1101, 0.1642, 0.1394], "rise_cm_at_lift_frame": [-0.2, -0.4, -0.6, -0.2, -4.7, -4.7, -0.3, -0.3], "window": [0, 343]}
+2026-12-05T21:35:03Z arm ep18 lgfd rc=0 153 s: zero: sim_vs_ref 0.1870 
+2026-12-05T21:35:32Z rescore ep18 lgfd phase 0 rc=0 29 s: {"rescore": "unedited", "K": 8, "mean": 0.2998, "cvar": 0.2998, "cvar_q": 0.0, "exact": 0.3083, "copies": [0.3083, 0.3301, 0.3705, 0.3625, 0.2321, 0.3714, 0.1895, 0.2344], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.2, 1.0, 1.0, -0.1], "window": [0, 207]}
+2026-12-05T21:36:09Z rescore ep18 lgfd phase 1 rc=0 37 s: {"rescore": "unedited", "K": 8, "mean": 0.233, "cvar": 0.233, "cvar_q": 0.0, "exact": 0.1864, "copies": [0.1864, 0.2003, 0.355, 0.1999, 0.1609, 0.3236, 0.2224, 0.2158], "rise_cm_at_lift_frame": [-0.1, -0.1, -4.7, -4.6, 0.0, 0.0, -0.1, -0.2], "window": [0, 343]}
+2026-12-05T21:36:09Z CPU3 ep18 DONE

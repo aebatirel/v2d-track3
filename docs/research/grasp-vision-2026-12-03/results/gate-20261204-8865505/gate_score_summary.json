@@ -1,0 +1,2367 @@
+{
+ "definitions": "Step 1 of the redesign (owner go-ahead 2026-12-04): test H-gate. CPU only, no rental.\n\nPRE-REGISTERED: written and committed on 2026-12-04 before this script ran on any episode. Nothing below may change\nafter the first run without a dated note in docs/work-log.md and in the results README.\n\nH-gate (results/p1mano-20261204-gcpP1mano2-717e879/README.md): keeping only the HACO contact vertices that lie within\nd mm of OUR tracked object surface after the fit puts the contacts on the true surface and makes the physics consistent\nmore often than the MediaPipe proximity contacts. Primary d = 10 mm (\"gate10\").\n\nSplit.\n- TEST (verdict): public episodes 2, 12, 21, 27, 31. These are the public episodes, other than 18 / 24 / 39, that have\n  our perceived references (MediaPipe stereo hands, our object poses, the reference parquet) in the HF store:\n  2 (20261024-e3, perc2mck), 21 and 31 (20261024-e2, perc2mck), 12 and 27 (20261024-w2, perc2mc).\n  The other 12 public episodes have no references, so the \"other 17 episodes\" named in the hypothesis are not\n  available without new perception runs.\n- DEV (reported, no verdict): episodes 18, 24, 39. H-gate was conceived after seeing them.\nHolds: hold_list on our references, >= 15 frames, ANY object (C1 / C2 used thin objects only; the test split has few).\n\nPer hold frame (inference side, no ground truth):\n- hand match, placement B (stereo wrist fix, else A) and the translation fit to our tracked object are exactly as in\n  score_c1_mano.py (the fit is driven by HACO's mask: probability > 0.52, small components removed). Frames whose\n  HACO mask is empty keep placement B without a fit (C1 skipped them; here PROX still uses them).\n- d_our(v): distance of each of the 778 fitted MANO vertices to our perceived scan surface (2 mm samples), in our\n  object frame.\n- Contact sets (MANO vertex masks):\n    haco      HACO mask (as C1 / C2);\n    gate10    haco AND d_our <= 10 mm          <- PRIMARY;\n    prox10    d_our <= 10 mm, all 778 vertices: a control with no HACO labels (same fitted hand);\n    MP        the reference's MediaPipe contact slots (as C2; thumb slots as C1).\n  Exploratory (no verdict, reported as such): gate5 / gate15 / gate20, prox5 / prox15 / prox20;\n    p03gate10, p07gate10 (HACO probability > 0.3 / > 0.7 instead of the mask, AND d_our <= 10 mm);\n    rigid_gate10: after the translation fit, up to 10 rigid ICP steps (Kabsch of the HACO-mask vertices onto their\n    nearest scan points); stop before the total rotation exceeds 20 degrees or the HACO centroid moves > 30 mm;\n    then the HACO mask AND d_our <= 10 mm on that placement.\n\nMetrics (ground truth read only here, after inference):\n- (a) PHYSICS: LP feasibility on lifted frames, exactly score_c2_lp.py (object lifted >= 2 cm above its rest height in\n  mocap; wrench from mocap motion; mu 1.0, 8-edge inscribed pyramid; contacts of every hand whose hold covers the\n  frame, merged per 1 cm; force along the inward normal of the nearest scan sample; no contact -> infeasible).\n  Pooled over the test split's lifted frames.\n- (b) PLACEMENT: share of the set's vertices within 10 mm of the mocap-posed scan (registration G as C1), pooled over\n  holds with a registration residual <= 20 mm. For gate10 this is partly true by construction (its vertices are\n  within 10 mm of OUR surface), so (b) mostly measures our object tracking; it can still fail.\n- (c) THUMB: per hold, the share of hold frames with >= 1 vertex of the set in the thumb region (as C1: Thumb_2 /\n  Thumb_3 dominant skinning); MediaPipe: the C1 baseline (thumb slots on the held object). Median over test holds.\nVerdict (test split, gate10): H-gate is NOT FALSIFIED only if all three hold:\n  (a) feasibility(gate10) > feasibility(MP);\n  (b) placement share(gate10) >= 0.50;\n  (c) median thumb share(gate10) - median thumb share(MP) >= 0.20 (C1 (i)'s margin).\n  Otherwise falsified, naming the failed parts. (b) with no registered hold: INVALID.\nReading rule for the control, fixed now: if prox10 is at least as good as gate10 on both (a) and (c), HACO's labels add\nnothing measurable over the placed hand's geometry here.\nAlso reported: per hold, per object, contacts per frame (after merging), feasibility without holds whose registration\nresidual is > 20 mm, and every exploratory variant.\n",
+ "test": {
+  "summary": {
+   "holds": 10,
+   "holds_registered": 10,
+   "lifted_frames": 608,
+   "lifted_frames_registered": 608,
+   "mp": {
+    "feasibility": 0.75,
+    "feasibility_registered": 0.75,
+    "median_thumb_share": 0.833,
+    "contacts_per_frame_p50": 8.0
+   },
+   "haco": {
+    "feasibility": 0.882,
+    "feasibility_registered": 0.882,
+    "within10_registered": 0.459,
+    "median_thumb_share": 0.964,
+    "contacts_per_frame_p50": 73.0
+   },
+   "gate5": {
+    "feasibility": 0.824,
+    "feasibility_registered": 0.824,
+    "within10_registered": 0.935,
+    "median_thumb_share": 0.438,
+    "contacts_per_frame_p50": 27.0
+   },
+   "gate10": {
+    "feasibility": 0.862,
+    "feasibility_registered": 0.862,
+    "within10_registered": 0.84,
+    "median_thumb_share": 0.505,
+    "contacts_per_frame_p50": 43.0
+   },
+   "gate15": {
+    "feasibility": 0.868,
+    "feasibility_registered": 0.868,
+    "within10_registered": 0.719,
+    "median_thumb_share": 0.71,
+    "contacts_per_frame_p50": 53.0
+   },
+   "gate20": {
+    "feasibility": 0.868,
+    "feasibility_registered": 0.868,
+    "within10_registered": 0.63,
+    "median_thumb_share": 0.827,
+    "contacts_per_frame_p50": 60.0
+   },
+   "prox5": {
+    "feasibility": 0.854,
+    "feasibility_registered": 0.854,
+    "within10_registered": 0.918,
+    "median_thumb_share": 0.546,
+    "contacts_per_frame_p50": 46.0
+   },
+   "prox10": {
+    "feasibility": 0.88,
+    "feasibility_registered": 0.88,
+    "within10_registered": 0.814,
+    "median_thumb_share": 0.553,
+    "contacts_per_frame_p50": 78.0
+   },
+   "prox15": {
+    "feasibility": 0.882,
+    "feasibility_registered": 0.882,
+    "within10_registered": 0.674,
+    "median_thumb_share": 0.72,
+    "contacts_per_frame_p50": 116.0
+   },
+   "prox20": {
+    "feasibility": 0.882,
+    "feasibility_registered": 0.882,
+    "within10_registered": 0.556,
+    "median_thumb_share": 0.857,
+    "contacts_per_frame_p50": 153.0
+   },
+   "p03gate10": {
+    "feasibility": 0.877,
+    "feasibility_registered": 0.877,
+    "within10_registered": 0.834,
+    "median_thumb_share": 0.553,
+    "contacts_per_frame_p50": 50.0
+   },
+   "p07gate10": {
+    "feasibility": 0.859,
+    "feasibility_registered": 0.859,
+    "within10_registered": 0.845,
+    "median_thumb_share": 0.553,
+    "contacts_per_frame_p50": 36.0
+   },
+   "rigid_gate10": {
+    "feasibility": 0.865,
+    "feasibility_registered": 0.865,
+    "within10_registered": 0.87,
+    "median_thumb_share": 0.549,
+    "contacts_per_frame_p50": 49.0
+   }
+  },
+  "verdict_gate10": "falsified: (c) thumb margin < 0.20",
+  "control_prox10_at_least_as_good": true,
+  "holds": [
+   {
+    "episode": 2,
+    "hand": "r",
+    "object": "white_pot_lid",
+    "frames": [
+     52,
+     122
+    ],
+    "hold_frames": 70,
+    "registration_residual_mm": 12.8,
+    "mp_thumb_share": 0.971,
+    "matched": 70,
+    "B_fallback": 51,
+    "thumb": {
+     "haco": 67,
+     "gate5": 21,
+     "gate10": 25,
+     "gate15": 25,
+     "gate20": 28,
+     "prox5": 22,
+     "prox10": 27,
+     "prox15": 28,
+     "prox20": 31,
+     "p03gate10": 25,
+     "p07gate10": 25,
+     "rigid_gate10": 25
+    },
+    "within": {
+     "haco": [
+      2187,
+      10777
+     ],
+     "gate5": [
+      1327,
+      1713
+     ],
+     "gate10": [
+      1956,
+      2855
+     ],
+     "gate15": [
+      2141,
+      3514
+     ],
+     "gate20": [
+      2172,
+      3880
+     ],
+     "prox5": [
+      3774,
+      4463
+     ],
+     "prox10": [
+      5817,
+      7423
+     ],
+     "prox15": [
+      6661,
+      9441
+     ],
+     "prox20": [
+      6892,
+      11047
+     ],
+     "p03gate10": [
+      2601,
+      3577
+     ],
+     "p07gate10": [
+      1673,
+      2493
+     ],
+     "rigid_gate10": [
+      2806,
+      3650
+     ]
+    },
+    "n_vertices": {
+     "haco": 10777,
+     "gate5": 1713,
+     "gate10": 2855,
+     "gate15": 3514,
+     "gate20": 3880,
+     "prox5": 4463,
+     "prox10": 7423,
+     "prox15": 9441,
+     "prox20": 11047,
+     "p03gate10": 3577,
+     "p07gate10": 2493,
+     "rigid_gate10": 3650
+    },
+    "thumb_share": {
+     "haco": 0.957,
+     "gate5": 0.3,
+     "gate10": 0.357,
+     "gate15": 0.357,
+     "gate20": 0.4,
+     "prox5": 0.314,
+     "prox10": 0.386,
+     "prox15": 0.4,
+     "prox20": 0.443,
+     "p03gate10": 0.357,
+     "p07gate10": 0.357,
+     "rigid_gate10": 0.357
+    },
+    "within10": {
+     "haco": 0.203,
+     "gate5": 0.775,
+     "gate10": 0.685,
+     "gate15": 0.609,
+     "gate20": 0.56,
+     "prox5": 0.846,
+     "prox10": 0.784,
+     "prox15": 0.706,
+     "prox20": 0.624,
+     "p03gate10": 0.727,
+     "p07gate10": 0.671,
+     "rigid_gate10": 0.769
+    }
+   },
+   {
+    "episode": 2,
+    "hand": "l",
+    "object": "white_pot",
+    "frames": [
+     108,
+     234
+    ],
+    "hold_frames": 126,
+    "registration_residual_mm": 6.0,
+    "mp_thumb_share": 0.881,
+    "matched": 125,
+    "B_fallback": 0,
+    "thumb": {
+     "haco": 123,
+     "gate5": 18,
+     "gate10": 56,
+     "gate15": 121,
+     "gate20": 122,
+     "prox5": 18,
+     "prox10": 56,
+     "prox15": 121,
+     "prox20": 122,
+     "p03gate10": 56,
+     "p07gate10": 55,
+     "rigid_gate10": 61
+    },
+    "within": {
+     "haco": [
+      16078,
+      41115
+     ],
+     "gate5": [
+      8608,
+      8998
+     ],
+     "gate10": [
+      13748,
+      16259
+     ],
+     "gate15": [
+      15754,
+      22814
+     ],
+     "gate20": [
+      16071,
+      29314
+     ],
+     "prox5": [
+      15284,
+      16216
+     ],
+     "prox10": [
+      23927,
+      30313
+     ],
+     "prox15": [
+      26995,
+      42921
+     ],
+     "prox20": [
+      27608,
+      55739
+     ],
+     "p03gate10": [
+      17976,
+      21807
+     ],
+     "p07gate10": [
+      10960,
+      12673
+     ],
+     "rigid_gate10": [
+      14878,
+      17688
+     ]
+    },
+    "n_vertices": {
+     "haco": 41115,
+     "gate5": 8998,
+     "gate10": 16259,
+     "gate15": 22814,
+     "gate20": 29314,
+     "prox5": 16216,
+     "prox10": 30313,
+     "prox15": 42921,
+     "prox20": 55739,
+     "p03gate10": 21807,
+     "p07gate10": 12673,
+     "rigid_gate10": 17688
+    },
+    "thumb_share": {
+     "haco": 0.976,
+     "gate5": 0.143,
+     "gate10": 0.444,
+     "gate15": 0.96,
+     "gate20": 0.968,
+     "prox5": 0.143,
+     "prox10": 0.444,
+     "prox15": 0.96,
+     "prox20": 0.968,
+     "p03gate10": 0.444,
+     "p07gate10": 0.437,
+     "rigid_gate10": 0.484
+    },
+    "within10": {
+     "haco": 0.391,
+     "gate5": 0.957,
+     "gate10": 0.846,
+     "gate15": 0.691,
+     "gate20": 0.548,
+     "prox5": 0.943,
+     "prox10": 0.789,
+     "prox15": 0.629,
+     "prox20": 0.495,
+     "p03gate10": 0.824,
+     "p07gate10": 0.865,
+     "rigid_gate10": 0.841
+    }
+   },
+   {
+    "episode": 2,
+    "hand": "r",
+    "object": "white_pot_lid",
+    "frames": [
+     235,
+     304
+    ],
+    "hold_frames": 69,
+    "registration_residual_mm": 5.3,
+    "mp_thumb_share": 0.812,
+    "matched": 69,
+    "B_fallback": 27,
+    "thumb": {
+     "haco": 69,
+     "gate5": 38,
+     "gate10": 54,
+     "gate15": 58,
+     "gate20": 61,
+     "prox5": 55,
+     "prox10": 61,
+     "prox15": 63,
+     "prox20": 65,
+     "p03gate10": 58,
+     "p07gate10": 58,
+     "rigid_gate10": 55
+    },
+    "within": {
+     "haco": [
+      6852,
+      12717
+     ],
+     "gate5": [
+      4353,
+      4647
+     ],
+     "gate10": [
+      6382,
+      7145
+     ],
+     "gate15": [
+      6782,
+      8432
+     ],
+     "gate20": [
+      6839,
+      9438
+     ],
+     "prox5": [
+      11548,
+      12051
+     ],
+     "prox10": [
+      17090,
+      18890
+     ],
+     "prox15": [
+      18197,
+      23300
+     ],
+     "prox20": [
+      18364,
+      27326
+     ],
+     "p03gate10": [
+      7876,
+      8776
+     ],
+     "p07gate10": [
+      5531,
+      6142
+     ],
+     "rigid_gate10": [
+      7082,
+      7869
+     ]
+    },
+    "n_vertices": {
+     "haco": 12717,
+     "gate5": 4647,
+     "gate10": 7145,
+     "gate15": 8432,
+     "gate20": 9438,
+     "prox5": 12051,
+     "prox10": 18890,
+     "prox15": 23300,
+     "prox20": 27326,
+     "p03gate10": 8776,
+     "p07gate10": 6142,
+     "rigid_gate10": 7869
+    },
+    "thumb_share": {
+     "haco": 1.0,
+     "gate5": 0.551,
+     "gate10": 0.783,
+     "gate15": 0.841,
+     "gate20": 0.884,
+     "prox5": 0.797,
+     "prox10": 0.884,
+     "prox15": 0.913,
+     "prox20": 0.942,
+     "p03gate10": 0.841,
+     "p07gate10": 0.841,
+     "rigid_gate10": 0.797
+    },
+    "within10": {
+     "haco": 0.539,
+     "gate5": 0.937,
+     "gate10": 0.893,
+     "gate15": 0.804,
+     "gate20": 0.725,
+     "prox5": 0.958,
+     "prox10": 0.905,
+     "prox15": 0.781,
+     "prox20": 0.672,
+     "p03gate10": 0.897,
+     "p07gate10": 0.901,
+     "rigid_gate10": 0.9
+    }
+   },
+   {
+    "episode": 2,
+    "hand": "l",
+    "object": "white_pot",
+    "frames": [
+     269,
+     337
+    ],
+    "hold_frames": 68,
+    "registration_residual_mm": 6.1,
+    "mp_thumb_share": 0.853,
+    "matched": 68,
+    "B_fallback": 35,
+    "thumb": {
+     "haco": 66,
+     "gate5": 34,
+     "gate10": 36,
+     "gate15": 37,
+     "gate20": 58,
+     "prox5": 35,
+     "prox10": 36,
+     "prox15": 37,
+     "prox20": 58,
+     "p03gate10": 36,
+     "p07gate10": 36,
+     "rigid_gate10": 36
+    },
+    "within": {
+     "haco": [
+      4901,
+      24676
+     ],
+     "gate5": [
+      2772,
+      2825
+     ],
+     "gate10": [
+      4636,
+      5600
+     ],
+     "gate15": [
+      4881,
+      8116
+     ],
+     "gate20": [
+      4901,
+      10897
+     ],
+     "prox5": [
+      3862,
+      3923
+     ],
+     "prox10": [
+      6755,
+      8114
+     ],
+     "prox15": [
+      7255,
+      11946
+     ],
+     "prox20": [
+      7309,
+      16730
+     ],
+     "p03gate10": [
+      5661,
+      6921
+     ],
+     "p07gate10": [
+      3669,
+      4271
+     ],
+     "rigid_gate10": [
+      6388,
+      7293
+     ]
+    },
+    "n_vertices": {
+     "haco": 24676,
+     "gate5": 2825,
+     "gate10": 5600,
+     "gate15": 8116,
+     "gate20": 10897,
+     "prox5": 3923,
+     "prox10": 8114,
+     "prox15": 11946,
+     "prox20": 16730,
+     "p03gate10": 6921,
+     "p07gate10": 4271,
+     "rigid_gate10": 7293
+    },
+    "thumb_share": {
+     "haco": 0.971,
+     "gate5": 0.5,
+     "gate10": 0.529,
+     "gate15": 0.544,
+     "gate20": 0.853,
+     "prox5": 0.515,
+     "prox10": 0.529,
+     "prox15": 0.544,
+     "prox20": 0.853,
+     "p03gate10": 0.529,
+     "p07gate10": 0.529,
+     "rigid_gate10": 0.529
+    },
+    "within10": {
+     "haco": 0.199,
+     "gate5": 0.981,
+     "gate10": 0.828,
+     "gate15": 0.601,
+     "gate20": 0.45,
+     "prox5": 0.984,
+     "prox10": 0.833,
+     "prox15": 0.607,
+     "prox20": 0.437,
+     "p03gate10": 0.818,
+     "p07gate10": 0.859,
+     "rigid_gate10": 0.876
+    }
+   },
+   {
+    "episode": 12,
+    "hand": "r",
+    "object": "blue_cup",
+    "frames": [
+     28,
+     144
+    ],
+    "hold_frames": 116,
+    "registration_residual_mm": 16.6,
+    "mp_thumb_share": 0.948,
+    "matched": 116,
+    "B_fallback": 8,
+    "thumb": {
+     "haco": 103,
+     "gate5": 26,
+     "gate10": 28,
+     "gate15": 34,
+     "gate20": 48,
+     "prox5": 26,
+     "prox10": 30,
+     "prox15": 34,
+     "prox20": 51,
+     "p03gate10": 29,
+     "p07gate10": 28,
+     "rigid_gate10": 66
+    },
+    "within": {
+     "haco": [
+      10185,
+      23550
+     ],
+     "gate5": [
+      6424,
+      7513
+     ],
+     "gate10": [
+      9104,
+      12211
+     ],
+     "gate15": [
+      9879,
+      15019
+     ],
+     "gate20": [
+      10138,
+      17232
+     ],
+     "prox5": [
+      12882,
+      14585
+     ],
+     "prox10": [
+      19721,
+      25368
+     ],
+     "prox15": [
+      23032,
+      33962
+     ],
+     "prox20": [
+      24112,
+      41827
+     ],
+     "p03gate10": [
+      12318,
+      16335
+     ],
+     "p07gate10": [
+      6907,
+      9271
+     ],
+     "rigid_gate10": [
+      11971,
+      15313
+     ]
+    },
+    "n_vertices": {
+     "haco": 23550,
+     "gate5": 7513,
+     "gate10": 12211,
+     "gate15": 15019,
+     "gate20": 17232,
+     "prox5": 14585,
+     "prox10": 25368,
+     "prox15": 33962,
+     "prox20": 41827,
+     "p03gate10": 16335,
+     "p07gate10": 9271,
+     "rigid_gate10": 15313
+    },
+    "thumb_share": {
+     "haco": 0.888,
+     "gate5": 0.224,
+     "gate10": 0.241,
+     "gate15": 0.293,
+     "gate20": 0.414,
+     "prox5": 0.224,
+     "prox10": 0.259,
+     "prox15": 0.293,
+     "prox20": 0.44,
+     "p03gate10": 0.25,
+     "p07gate10": 0.241,
+     "rigid_gate10": 0.569
+    },
+    "within10": {
+     "haco": 0.432,
+     "gate5": 0.855,
+     "gate10": 0.746,
+     "gate15": 0.658,
+     "gate20": 0.588,
+     "prox5": 0.883,
+     "prox10": 0.777,
+     "prox15": 0.678,
+     "prox20": 0.576,
+     "p03gate10": 0.754,
+     "p07gate10": 0.745,
+     "rigid_gate10": 0.782
+    }
+   },
+   {
+    "episode": 12,
+    "hand": "l",
+    "object": "blue_cup",
+    "frames": [
+     33,
+     85
+    ],
+    "hold_frames": 52,
+    "registration_residual_mm": 7.8,
+    "mp_thumb_share": 0.288,
+    "matched": 52,
+    "B_fallback": 33,
+    "thumb": {
+     "haco": 44,
+     "gate5": 18,
+     "gate10": 25,
+     "gate15": 33,
+     "gate20": 34,
+     "prox5": 30,
+     "prox10": 30,
+     "prox15": 33,
+     "prox20": 34,
+     "p03gate10": 30,
+     "p07gate10": 30,
+     "rigid_gate10": 26
+    },
+    "within": {
+     "haco": [
+      1726,
+      9120
+     ],
+     "gate5": [
+      908,
+      937
+     ],
+     "gate10": [
+      1532,
+      1734
+     ],
+     "gate15": [
+      1717,
+      2475
+     ],
+     "gate20": [
+      1726,
+      2984
+     ],
+     "prox5": [
+      1306,
+      1368
+     ],
+     "prox10": [
+      2339,
+      2706
+     ],
+     "prox15": [
+      2689,
+      4273
+     ],
+     "prox20": [
+      2705,
+      5664
+     ],
+     "p03gate10": [
+      1794,
+      2029
+     ],
+     "p07gate10": [
+      1341,
+      1504
+     ],
+     "rigid_gate10": [
+      1882,
+      2072
+     ]
+    },
+    "n_vertices": {
+     "haco": 9120,
+     "gate5": 937,
+     "gate10": 1734,
+     "gate15": 2475,
+     "gate20": 2984,
+     "prox5": 1368,
+     "prox10": 2706,
+     "prox15": 4273,
+     "prox20": 5664,
+     "p03gate10": 2029,
+     "p07gate10": 1504,
+     "rigid_gate10": 2072
+    },
+    "thumb_share": {
+     "haco": 0.846,
+     "gate5": 0.346,
+     "gate10": 0.481,
+     "gate15": 0.635,
+     "gate20": 0.654,
+     "prox5": 0.577,
+     "prox10": 0.577,
+     "prox15": 0.635,
+     "prox20": 0.654,
+     "p03gate10": 0.577,
+     "p07gate10": 0.577,
+     "rigid_gate10": 0.5
+    },
+    "within10": {
+     "haco": 0.189,
+     "gate5": 0.969,
+     "gate10": 0.884,
+     "gate15": 0.694,
+     "gate20": 0.578,
+     "prox5": 0.955,
+     "prox10": 0.864,
+     "prox15": 0.629,
+     "prox20": 0.478,
+     "p03gate10": 0.884,
+     "p07gate10": 0.892,
+     "rigid_gate10": 0.908
+    }
+   },
+   {
+    "episode": 21,
+    "hand": "l",
+    "object": "blue_cup",
+    "frames": [
+     30,
+     158
+    ],
+    "hold_frames": 128,
+    "registration_residual_mm": 6.5,
+    "mp_thumb_share": 0.961,
+    "matched": 128,
+    "B_fallback": 28,
+    "thumb": {
+     "haco": 125,
+     "gate5": 86,
+     "gate10": 95,
+     "gate15": 102,
+     "gate20": 119,
+     "prox5": 86,
+     "prox10": 96,
+     "prox15": 103,
+     "prox20": 120,
+     "p03gate10": 96,
+     "p07gate10": 95,
+     "rigid_gate10": 124
+    },
+    "within": {
+     "haco": [
+      28206,
+      51976
+     ],
+     "gate5": [
+      17012,
+      17080
+     ],
+     "gate10": [
+      26334,
+      29444
+     ],
+     "gate15": [
+      28090,
+      37334
+     ],
+     "gate20": [
+      28206,
+      42918
+     ],
+     "prox5": [
+      21319,
+      21404
+     ],
+     "prox10": [
+      33777,
+      38575
+     ],
+     "prox15": [
+      35854,
+      51728
+     ],
+     "prox20": [
+      35972,
+      62554
+     ],
+     "p03gate10": [
+      30087,
+      33834
+     ],
+     "p07gate10": [
+      22182,
+      24737
+     ],
+     "rigid_gate10": [
+      43519,
+      45776
+     ]
+    },
+    "n_vertices": {
+     "haco": 51976,
+     "gate5": 17080,
+     "gate10": 29444,
+     "gate15": 37334,
+     "gate20": 42918,
+     "prox5": 21404,
+     "prox10": 38575,
+     "prox15": 51728,
+     "prox20": 62554,
+     "p03gate10": 33834,
+     "p07gate10": 24737,
+     "rigid_gate10": 45776
+    },
+    "thumb_share": {
+     "haco": 0.977,
+     "gate5": 0.672,
+     "gate10": 0.742,
+     "gate15": 0.797,
+     "gate20": 0.93,
+     "prox5": 0.672,
+     "prox10": 0.75,
+     "prox15": 0.805,
+     "prox20": 0.938,
+     "p03gate10": 0.75,
+     "p07gate10": 0.742,
+     "rigid_gate10": 0.969
+    },
+    "within10": {
+     "haco": 0.543,
+     "gate5": 0.996,
+     "gate10": 0.894,
+     "gate15": 0.752,
+     "gate20": 0.657,
+     "prox5": 0.996,
+     "prox10": 0.876,
+     "prox15": 0.693,
+     "prox20": 0.575,
+     "p03gate10": 0.889,
+     "p07gate10": 0.897,
+     "rigid_gate10": 0.951
+    }
+   },
+   {
+    "episode": 21,
+    "hand": "r",
+    "object": "water_pitcher",
+    "frames": [
+     34,
+     135
+    ],
+    "hold_frames": 101,
+    "registration_residual_mm": 11.6,
+    "mp_thumb_share": 0.663,
+    "matched": 51,
+    "B_fallback": 21,
+    "thumb": {
+     "haco": 47,
+     "gate5": 38,
+     "gate10": 38,
+     "gate15": 38,
+     "gate20": 38,
+     "prox5": 41,
+     "prox10": 41,
+     "prox15": 42,
+     "prox20": 42,
+     "p03gate10": 41,
+     "p07gate10": 41,
+     "rigid_gate10": 38
+    },
+    "within": {
+     "haco": [
+      8727,
+      15524
+     ],
+     "gate5": [
+      6095,
+      6142
+     ],
+     "gate10": [
+      8346,
+      9066
+     ],
+     "gate15": [
+      8724,
+      10426
+     ],
+     "gate20": [
+      8727,
+      10957
+     ],
+     "prox5": [
+      9379,
+      9452
+     ],
+     "prox10": [
+      13844,
+      15102
+     ],
+     "prox15": [
+      14924,
+      18835
+     ],
+     "prox20": [
+      14940,
+      21615
+     ],
+     "p03gate10": [
+      10775,
+      11691
+     ],
+     "p07gate10": [
+      6646,
+      7153
+     ],
+     "rigid_gate10": [
+      9132,
+      9760
+     ]
+    },
+    "n_vertices": {
+     "haco": 15524,
+     "gate5": 6142,
+     "gate10": 9066,
+     "gate15": 10426,
+     "gate20": 10957,
+     "prox5": 9452,
+     "prox10": 15102,
+     "prox15": 18835,
+     "prox20": 21615,
+     "p03gate10": 11691,
+     "p07gate10": 7153,
+     "rigid_gate10": 9760
+    },
+    "thumb_share": {
+     "haco": 0.465,
+     "gate5": 0.376,
+     "gate10": 0.376,
+     "gate15": 0.376,
+     "gate20": 0.376,
+     "prox5": 0.406,
+     "prox10": 0.406,
+     "prox15": 0.416,
+     "prox20": 0.416,
+     "p03gate10": 0.406,
+     "p07gate10": 0.406,
+     "rigid_gate10": 0.376
+    },
+    "within10": {
+     "haco": 0.562,
+     "gate5": 0.992,
+     "gate10": 0.921,
+     "gate15": 0.837,
+     "gate20": 0.796,
+     "prox5": 0.992,
+     "prox10": 0.917,
+     "prox15": 0.792,
+     "prox20": 0.691,
+     "p03gate10": 0.922,
+     "p07gate10": 0.929,
+     "rigid_gate10": 0.936
+    }
+   },
+   {
+    "episode": 27,
+    "hand": "r",
+    "object": "white_pot",
+    "frames": [
+     20,
+     221
+    ],
+    "hold_frames": 201,
+    "registration_residual_mm": 7.8,
+    "mp_thumb_share": 0.652,
+    "matched": 201,
+    "B_fallback": 30,
+    "thumb": {
+     "haco": 184,
+     "gate5": 123,
+     "gate10": 153,
+     "gate15": 158,
+     "gate20": 161,
+     "prox5": 132,
+     "prox10": 165,
+     "prox15": 170,
+     "prox20": 173,
+     "p03gate10": 165,
+     "p07gate10": 156,
+     "rigid_gate10": 151
+    },
+    "within": {
+     "haco": [
+      15915,
+      38680
+     ],
+     "gate5": [
+      8745,
+      11414
+     ],
+     "gate10": [
+      13130,
+      19316
+     ],
+     "gate15": [
+      15139,
+      24274
+     ],
+     "gate20": [
+      15853,
+      27589
+     ],
+     "prox5": [
+      19242,
+      25610
+     ],
+     "prox10": [
+      30750,
+      46658
+     ],
+     "prox15": [
+      38871,
+      65874
+     ],
+     "prox20": [
+      43637,
+      83832
+     ],
+     "p03gate10": [
+      17864,
+      26080
+     ],
+     "p07gate10": [
+      10272,
+      15095
+     ],
+     "rigid_gate10": [
+      15456,
+      21751
+     ]
+    },
+    "n_vertices": {
+     "haco": 38680,
+     "gate5": 11414,
+     "gate10": 19316,
+     "gate15": 24274,
+     "gate20": 27589,
+     "prox5": 25610,
+     "prox10": 46658,
+     "prox15": 65874,
+     "prox20": 83832,
+     "p03gate10": 26080,
+     "p07gate10": 15095,
+     "rigid_gate10": 21751
+    },
+    "thumb_share": {
+     "haco": 0.915,
+     "gate5": 0.612,
+     "gate10": 0.761,
+     "gate15": 0.786,
+     "gate20": 0.801,
+     "prox5": 0.657,
+     "prox10": 0.821,
+     "prox15": 0.846,
+     "prox20": 0.861,
+     "p03gate10": 0.821,
+     "p07gate10": 0.776,
+     "rigid_gate10": 0.751
+    },
+    "within10": {
+     "haco": 0.411,
+     "gate5": 0.766,
+     "gate10": 0.68,
+     "gate15": 0.624,
+     "gate20": 0.575,
+     "prox5": 0.751,
+     "prox10": 0.659,
+     "prox15": 0.59,
+     "prox20": 0.521,
+     "p03gate10": 0.685,
+     "p07gate10": 0.68,
+     "rigid_gate10": 0.711
+    }
+   },
+   {
+    "episode": 31,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": [
+     25,
+     265
+    ],
+    "hold_frames": 240,
+    "registration_residual_mm": 6.7,
+    "mp_thumb_share": 0.029,
+    "matched": 240,
+    "B_fallback": 5,
+    "thumb": {
+     "haco": 239,
+     "gate5": 177,
+     "gate10": 233,
+     "gate15": 239,
+     "gate20": 239,
+     "prox5": 179,
+     "prox10": 236,
+     "prox15": 239,
+     "prox20": 239,
+     "p03gate10": 235,
+     "p07gate10": 233,
+     "rigid_gate10": 235
+    },
+    "within": {
+     "haco": [
+      30475,
+      44461
+     ],
+     "gate5": [
+      20240,
+      20554
+     ],
+     "gate10": [
+      28789,
+      32069
+     ],
+     "gate15": [
+      30429,
+      39350
+     ],
+     "gate20": [
+      30475,
+      43310
+     ],
+     "prox5": [
+      22979,
+      23330
+     ],
+     "prox10": [
+      35234,
+      39214
+     ],
+     "prox15": [
+      39927,
+      55728
+     ],
+     "prox20": [
+      40519,
+      72926
+     ],
+     "p03gate10": [
+      32659,
+      36384
+     ],
+     "p07gate10": [
+      23576,
+      26397
+     ],
+     "rigid_gate10": [
+      34018,
+      37912
+     ]
+    },
+    "n_vertices": {
+     "haco": 44461,
+     "gate5": 20554,
+     "gate10": 32069,
+     "gate15": 39350,
+     "gate20": 43310,
+     "prox5": 23330,
+     "prox10": 39214,
+     "prox15": 55728,
+     "prox20": 72926,
+     "p03gate10": 36384,
+     "p07gate10": 26397,
+     "rigid_gate10": 37912
+    },
+    "thumb_share": {
+     "haco": 0.996,
+     "gate5": 0.738,
+     "gate10": 0.971,
+     "gate15": 0.996,
+     "gate20": 0.996,
+     "prox5": 0.746,
+     "prox10": 0.983,
+     "prox15": 0.996,
+     "prox20": 0.996,
+     "p03gate10": 0.979,
+     "p07gate10": 0.971,
+     "rigid_gate10": 0.979
+    },
+    "within10": {
+     "haco": 0.685,
+     "gate5": 0.985,
+     "gate10": 0.898,
+     "gate15": 0.773,
+     "gate20": 0.704,
+     "prox5": 0.985,
+     "prox10": 0.899,
+     "prox15": 0.716,
+     "prox20": 0.556,
+     "p03gate10": 0.898,
+     "p07gate10": 0.893,
+     "rigid_gate10": 0.897
+    }
+   }
+  ]
+ },
+ "dev": {
+  "summary": {
+   "holds": 8,
+   "holds_registered": 5,
+   "lifted_frames": 571,
+   "lifted_frames_registered": 357,
+   "mp": {
+    "feasibility": 0.813,
+    "feasibility_registered": 0.829,
+    "median_thumb_share": 0.298,
+    "contacts_per_frame_p50": 6.0
+   },
+   "haco": {
+    "feasibility": 0.772,
+    "feasibility_registered": 0.664,
+    "within10_registered": 0.492,
+    "median_thumb_share": 0.99,
+    "contacts_per_frame_p50": 82.0
+   },
+   "gate5": {
+    "feasibility": 0.771,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.946,
+    "median_thumb_share": 0.546,
+    "contacts_per_frame_p50": 33.0
+   },
+   "gate10": {
+    "feasibility": 0.771,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.839,
+    "median_thumb_share": 0.661,
+    "contacts_per_frame_p50": 52.0
+   },
+   "gate15": {
+    "feasibility": 0.771,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.704,
+    "median_thumb_share": 0.733,
+    "contacts_per_frame_p50": 63.0
+   },
+   "gate20": {
+    "feasibility": 0.771,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.639,
+    "median_thumb_share": 0.824,
+    "contacts_per_frame_p50": 72.0
+   },
+   "prox5": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.942,
+    "median_thumb_share": 0.548,
+    "contacts_per_frame_p50": 37.0
+   },
+   "prox10": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.82,
+    "median_thumb_share": 0.664,
+    "contacts_per_frame_p50": 63.0
+   },
+   "prox15": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.647,
+    "median_thumb_share": 0.733,
+    "contacts_per_frame_p50": 83.0
+   },
+   "prox20": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.53,
+    "median_thumb_share": 0.824,
+    "contacts_per_frame_p50": 103.0
+   },
+   "p03gate10": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.83,
+    "median_thumb_share": 0.664,
+    "contacts_per_frame_p50": 57.0
+   },
+   "p07gate10": {
+    "feasibility": 0.772,
+    "feasibility_registered": 0.661,
+    "within10_registered": 0.85,
+    "median_thumb_share": 0.661,
+    "contacts_per_frame_p50": 47.0
+   },
+   "rigid_gate10": {
+    "feasibility": 0.774,
+    "feasibility_registered": 0.667,
+    "within10_registered": 0.849,
+    "median_thumb_share": 0.73,
+    "contacts_per_frame_p50": 58.0
+   }
+  },
+  "dev_reading_gate10": "falsified: (a) physics: feasibility not above MediaPipe",
+  "control_prox10_at_least_as_good": true,
+  "holds": [
+   {
+    "episode": 18,
+    "hand": "l",
+    "object": "mini_dust_pan",
+    "frames": [
+     11,
+     187
+    ],
+    "hold_frames": 176,
+    "registration_residual_mm": 3.9,
+    "mp_thumb_share": 0.188,
+    "matched": 176,
+    "B_fallback": 4,
+    "thumb": {
+     "haco": 175,
+     "gate5": 162,
+     "gate10": 168,
+     "gate15": 171,
+     "gate20": 171,
+     "prox5": 162,
+     "prox10": 168,
+     "prox15": 171,
+     "prox20": 171,
+     "p03gate10": 168,
+     "p07gate10": 168,
+     "rigid_gate10": 171
+    },
+    "within": {
+     "haco": [
+      31699,
+      54748
+     ],
+     "gate5": [
+      15126,
+      16158
+     ],
+     "gate10": [
+      27892,
+      33553
+     ],
+     "gate15": [
+      31332,
+      45906
+     ],
+     "gate20": [
+      31657,
+      50749
+     ],
+     "prox5": [
+      16196,
+      17283
+     ],
+     "prox10": [
+      30038,
+      36428
+     ],
+     "prox15": [
+      33645,
+      52229
+     ],
+     "prox20": [
+      33981,
+      62754
+     ],
+     "p03gate10": [
+      29441,
+      35578
+     ],
+     "p07gate10": [
+      24884,
+      29431
+     ],
+     "rigid_gate10": [
+      30030,
+      35972
+     ]
+    },
+    "n_vertices": {
+     "haco": 54748,
+     "gate5": 16158,
+     "gate10": 33553,
+     "gate15": 45906,
+     "gate20": 50749,
+     "prox5": 17283,
+     "prox10": 36428,
+     "prox15": 52229,
+     "prox20": 62754,
+     "p03gate10": 35578,
+     "p07gate10": 29431,
+     "rigid_gate10": 35972
+    },
+    "thumb_share": {
+     "haco": 0.994,
+     "gate5": 0.92,
+     "gate10": 0.955,
+     "gate15": 0.972,
+     "gate20": 0.972,
+     "prox5": 0.92,
+     "prox10": 0.955,
+     "prox15": 0.972,
+     "prox20": 0.972,
+     "p03gate10": 0.955,
+     "p07gate10": 0.955,
+     "rigid_gate10": 0.972
+    },
+    "within10": {
+     "haco": 0.579,
+     "gate5": 0.936,
+     "gate10": 0.831,
+     "gate15": 0.683,
+     "gate20": 0.624,
+     "prox5": 0.937,
+     "prox10": 0.825,
+     "prox15": 0.644,
+     "prox20": 0.541,
+     "p03gate10": 0.828,
+     "p07gate10": 0.846,
+     "rigid_gate10": 0.835
+    }
+   },
+   {
+    "episode": 18,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": [
+     61,
+     219
+    ],
+    "hold_frames": 158,
+    "registration_residual_mm": 5.8,
+    "mp_thumb_share": 0.152,
+    "matched": 158,
+    "B_fallback": 48,
+    "thumb": {
+     "haco": 158,
+     "gate5": 50,
+     "gate10": 76,
+     "gate15": 94,
+     "gate20": 111,
+     "prox5": 51,
+     "prox10": 76,
+     "prox15": 94,
+     "prox20": 111,
+     "p03gate10": 76,
+     "p07gate10": 75,
+     "rigid_gate10": 110
+    },
+    "within": {
+     "haco": [
+      15693,
+      37795
+     ],
+     "gate5": [
+      9994,
+      10468
+     ],
+     "gate10": [
+      14714,
+      17072
+     ],
+     "gate15": [
+      15605,
+      21382
+     ],
+     "gate20": [
+      15664,
+      23847
+     ],
+     "prox5": [
+      11989,
+      12504
+     ],
+     "prox10": [
+      18589,
+      21605
+     ],
+     "prox15": [
+      20487,
+      29566
+     ],
+     "prox20": [
+      20788,
+      36768
+     ],
+     "p03gate10": [
+      17307,
+      20006
+     ],
+     "p07gate10": [
+      11792,
+      13872
+     ],
+     "rigid_gate10": [
+      17450,
+      19767
+     ]
+    },
+    "n_vertices": {
+     "haco": 37795,
+     "gate5": 10468,
+     "gate10": 17072,
+     "gate15": 21382,
+     "gate20": 23847,
+     "prox5": 12504,
+     "prox10": 21605,
+     "prox15": 29566,
+     "prox20": 36768,
+     "p03gate10": 20006,
+     "p07gate10": 13872,
+     "rigid_gate10": 19767
+    },
+    "thumb_share": {
+     "haco": 1.0,
+     "gate5": 0.316,
+     "gate10": 0.481,
+     "gate15": 0.595,
+     "gate20": 0.703,
+     "prox5": 0.323,
+     "prox10": 0.481,
+     "prox15": 0.595,
+     "prox20": 0.703,
+     "p03gate10": 0.481,
+     "p07gate10": 0.475,
+     "rigid_gate10": 0.696
+    },
+    "within10": {
+     "haco": 0.415,
+     "gate5": 0.955,
+     "gate10": 0.862,
+     "gate15": 0.73,
+     "gate20": 0.657,
+     "prox5": 0.959,
+     "prox10": 0.86,
+     "prox15": 0.693,
+     "prox20": 0.565,
+     "p03gate10": 0.865,
+     "p07gate10": 0.85,
+     "rigid_gate10": 0.883
+    }
+   },
+   {
+    "episode": 18,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": [
+     251,
+     323
+    ],
+    "hold_frames": 72,
+    "registration_residual_mm": 3.1,
+    "mp_thumb_share": 0.028,
+    "matched": 72,
+    "B_fallback": 0,
+    "thumb": {
+     "haco": 72,
+     "gate5": 0,
+     "gate10": 2,
+     "gate15": 34,
+     "gate20": 66,
+     "prox5": 1,
+     "prox10": 10,
+     "prox15": 35,
+     "prox20": 67,
+     "p03gate10": 9,
+     "p07gate10": 2,
+     "rigid_gate10": 15
+    },
+    "within": {
+     "haco": [
+      6655,
+      14572
+     ],
+     "gate5": [
+      3686,
+      3688
+     ],
+     "gate10": [
+      6213,
+      6697
+     ],
+     "gate15": [
+      6654,
+      9269
+     ],
+     "gate20": [
+      6655,
+      11093
+     ],
+     "prox5": [
+      3775,
+      3777
+     ],
+     "prox10": [
+      6601,
+      7124
+     ],
+     "prox15": [
+      7159,
+      10661
+     ],
+     "prox20": [
+      7164,
+      14270
+     ],
+     "p03gate10": [
+      6474,
+      6982
+     ],
+     "p07gate10": [
+      5651,
+      6071
+     ],
+     "rigid_gate10": [
+      6544,
+      7059
+     ]
+    },
+    "n_vertices": {
+     "haco": 14572,
+     "gate5": 3688,
+     "gate10": 6697,
+     "gate15": 9269,
+     "gate20": 11093,
+     "prox5": 3777,
+     "prox10": 7124,
+     "prox15": 10661,
+     "prox20": 14270,
+     "p03gate10": 6982,
+     "p07gate10": 6071,
+     "rigid_gate10": 7059
+    },
+    "thumb_share": {
+     "haco": 1.0,
+     "gate5": 0.0,
+     "gate10": 0.028,
+     "gate15": 0.472,
+     "gate20": 0.917,
+     "prox5": 0.014,
+     "prox10": 0.139,
+     "prox15": 0.486,
+     "prox20": 0.931,
+     "p03gate10": 0.125,
+     "p07gate10": 0.028,
+     "rigid_gate10": 0.208
+    },
+    "within10": {
+     "haco": 0.457,
+     "gate5": 0.999,
+     "gate10": 0.928,
+     "gate15": 0.718,
+     "gate20": 0.6,
+     "prox5": 0.999,
+     "prox10": 0.927,
+     "prox15": 0.672,
+     "prox20": 0.502,
+     "p03gate10": 0.927,
+     "p07gate10": 0.931,
+     "rigid_gate10": 0.927
+    }
+   },
+   {
+    "episode": 24,
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "frames": [
+     3,
+     202
+    ],
+    "hold_frames": 199,
+    "registration_residual_mm": 155.3,
+    "mp_thumb_share": 0.322,
+    "matched": 199,
+    "B_fallback": 28,
+    "thumb": {
+     "haco": 195,
+     "gate5": 134,
+     "gate10": 137,
+     "gate15": 146,
+     "gate20": 149,
+     "prox5": 134,
+     "prox10": 138,
+     "prox15": 146,
+     "prox20": 150,
+     "p03gate10": 138,
+     "p07gate10": 137,
+     "rigid_gate10": 140
+    },
+    "within": {
+     "haco": [
+      192,
+      50855
+     ],
+     "gate5": [
+      40,
+      17155
+     ],
+     "gate10": [
+      80,
+      26254
+     ],
+     "gate15": [
+      108,
+      33680
+     ],
+     "gate20": [
+      124,
+      38743
+     ],
+     "prox5": [
+      62,
+      24813
+     ],
+     "prox10": [
+      111,
+      40622
+     ],
+     "prox15": [
+      156,
+      57345
+     ],
+     "prox20": [
+      200,
+      71604
+     ],
+     "p03gate10": [
+      95,
+      30902
+     ],
+     "p07gate10": [
+      77,
+      23096
+     ],
+     "rigid_gate10": [
+      96,
+      28934
+     ]
+    },
+    "n_vertices": {
+     "haco": 50855,
+     "gate5": 17155,
+     "gate10": 26254,
+     "gate15": 33680,
+     "gate20": 38743,
+     "prox5": 24813,
+     "prox10": 40622,
+     "prox15": 57345,
+     "prox20": 71604,
+     "p03gate10": 30902,
+     "p07gate10": 23096,
+     "rigid_gate10": 28934
+    },
+    "thumb_share": {
+     "haco": 0.98,
+     "gate5": 0.673,
+     "gate10": 0.688,
+     "gate15": 0.734,
+     "gate20": 0.749,
+     "prox5": 0.673,
+     "prox10": 0.693,
+     "prox15": 0.734,
+     "prox20": 0.754,
+     "p03gate10": 0.693,
+     "p07gate10": 0.688,
+     "rigid_gate10": 0.704
+    },
+    "within10": {
+     "haco": 0.004,
+     "gate5": 0.002,
+     "gate10": 0.003,
+     "gate15": 0.003,
+     "gate20": 0.003,
+     "prox5": 0.002,
+     "prox10": 0.003,
+     "prox15": 0.003,
+     "prox20": 0.003,
+     "p03gate10": 0.003,
+     "p07gate10": 0.003,
+     "rigid_gate10": 0.003
+    }
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "frames": [
+     37,
+     78
+    ],
+    "hold_frames": 41,
+    "registration_residual_mm": 182.9,
+    "mp_thumb_share": 0.634,
+    "matched": 41,
+    "B_fallback": 1,
+    "thumb": {
+     "haco": 38,
+     "gate5": 10,
+     "gate10": 26,
+     "gate15": 30,
+     "gate20": 31,
+     "prox5": 10,
+     "prox10": 26,
+     "prox15": 30,
+     "prox20": 31,
+     "p03gate10": 26,
+     "p07gate10": 26,
+     "rigid_gate10": 31
+    },
+    "within": {
+     "haco": [
+      0,
+      11135
+     ],
+     "gate5": [
+      0,
+      5230
+     ],
+     "gate10": [
+      0,
+      7194
+     ],
+     "gate15": [
+      0,
+      8573
+     ],
+     "gate20": [
+      0,
+      9667
+     ],
+     "prox5": [
+      0,
+      6112
+     ],
+     "prox10": [
+      0,
+      8896
+     ],
+     "prox15": [
+      0,
+      11421
+     ],
+     "prox20": [
+      0,
+      13998
+     ],
+     "p03gate10": [
+      0,
+      8329
+     ],
+     "p07gate10": [
+      0,
+      5881
+     ],
+     "rigid_gate10": [
+      0,
+      7790
+     ]
+    },
+    "n_vertices": {
+     "haco": 11135,
+     "gate5": 5230,
+     "gate10": 7194,
+     "gate15": 8573,
+     "gate20": 9667,
+     "prox5": 6112,
+     "prox10": 8896,
+     "prox15": 11421,
+     "prox20": 13998,
+     "p03gate10": 8329,
+     "p07gate10": 5881,
+     "rigid_gate10": 7790
+    },
+    "thumb_share": {
+     "haco": 0.927,
+     "gate5": 0.244,
+     "gate10": 0.634,
+     "gate15": 0.732,
+     "gate20": 0.756,
+     "prox5": 0.244,
+     "prox10": 0.634,
+     "prox15": 0.732,
+     "prox20": 0.756,
+     "p03gate10": 0.634,
+     "p07gate10": 0.634,
+     "rigid_gate10": 0.756
+    },
+    "within10": {
+     "haco": 0.0,
+     "gate5": 0.0,
+     "gate10": 0.0,
+     "gate15": 0.0,
+     "gate20": 0.0,
+     "prox5": 0.0,
+     "prox10": 0.0,
+     "prox15": 0.0,
+     "prox20": 0.0,
+     "p03gate10": 0.0,
+     "p07gate10": 0.0,
+     "rigid_gate10": 0.0
+    }
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "frames": [
+     105,
+     244
+    ],
+    "hold_frames": 139,
+    "registration_residual_mm": 172.1,
+    "mp_thumb_share": 0.36,
+    "matched": 139,
+    "B_fallback": 8,
+    "thumb": {
+     "haco": 137,
+     "gate5": 99,
+     "gate10": 115,
+     "gate15": 122,
+     "gate20": 124,
+     "prox5": 99,
+     "prox10": 115,
+     "prox15": 122,
+     "prox20": 124,
+     "p03gate10": 115,
+     "p07gate10": 113,
+     "rigid_gate10": 121
+    },
+    "within": {
+     "haco": [
+      1782,
+      32605
+     ],
+     "gate5": [
+      1137,
+      15992
+     ],
+     "gate10": [
+      1506,
+      22940
+     ],
+     "gate15": [
+      1697,
+      27285
+     ],
+     "gate20": [
+      1779,
+      29441
+     ],
+     "prox5": [
+      1591,
+      19013
+     ],
+     "prox10": [
+      2279,
+      29298
+     ],
+     "prox15": [
+      2854,
+      38336
+     ],
+     "prox20": [
+      3242,
+      46260
+     ],
+     "p03gate10": [
+      1747,
+      25677
+     ],
+     "p07gate10": [
+      1231,
+      19648
+     ],
+     "rigid_gate10": [
+      1650,
+      24779
+     ]
+    },
+    "n_vertices": {
+     "haco": 32605,
+     "gate5": 15992,
+     "gate10": 22940,
+     "gate15": 27285,
+     "gate20": 29441,
+     "prox5": 19013,
+     "prox10": 29298,
+     "prox15": 38336,
+     "prox20": 46260,
+     "p03gate10": 25677,
+     "p07gate10": 19648,
+     "rigid_gate10": 24779
+    },
+    "thumb_share": {
+     "haco": 0.986,
+     "gate5": 0.712,
+     "gate10": 0.827,
+     "gate15": 0.878,
+     "gate20": 0.892,
+     "prox5": 0.712,
+     "prox10": 0.827,
+     "prox15": 0.878,
+     "prox20": 0.892,
+     "p03gate10": 0.827,
+     "p07gate10": 0.813,
+     "rigid_gate10": 0.871
+    },
+    "within10": {
+     "haco": 0.055,
+     "gate5": 0.071,
+     "gate10": 0.066,
+     "gate15": 0.062,
+     "gate20": 0.06,
+     "prox5": 0.084,
+     "prox10": 0.078,
+     "prox15": 0.074,
+     "prox20": 0.07,
+     "p03gate10": 0.068,
+     "p07gate10": 0.063,
+     "rigid_gate10": 0.067
+    }
+   },
+   {
+    "episode": 39,
+    "hand": "l",
+    "object": "mini_dust_pan",
+    "frames": [
+     44,
+     103
+    ],
+    "hold_frames": 59,
+    "registration_residual_mm": 7.1,
+    "mp_thumb_share": 0.593,
+    "matched": 59,
+    "B_fallback": 0,
+    "thumb": {
+     "haco": 59,
+     "gate5": 55,
+     "gate10": 57,
+     "gate15": 57,
+     "gate20": 59,
+     "prox5": 55,
+     "prox10": 57,
+     "prox15": 57,
+     "prox20": 59,
+     "p03gate10": 57,
+     "p07gate10": 57,
+     "rigid_gate10": 57
+    },
+    "within": {
+     "haco": [
+      6708,
+      10862
+     ],
+     "gate5": [
+      3442,
+      3681
+     ],
+     "gate10": [
+      5905,
+      7243
+     ],
+     "gate15": [
+      6626,
+      9410
+     ],
+     "gate20": [
+      6708,
+      10415
+     ],
+     "prox5": [
+      4231,
+      4566
+     ],
+     "prox10": [
+      7534,
+      9444
+     ],
+     "prox15": [
+      8970,
+      13725
+     ],
+     "prox20": [
+      9234,
+      17159
+     ],
+     "p03gate10": [
+      6615,
+      8199
+     ],
+     "p07gate10": [
+      5108,
+      6279
+     ],
+     "rigid_gate10": [
+      6268,
+      7743
+     ]
+    },
+    "n_vertices": {
+     "haco": 10862,
+     "gate5": 3681,
+     "gate10": 7243,
+     "gate15": 9410,
+     "gate20": 10415,
+     "prox5": 4566,
+     "prox10": 9444,
+     "prox15": 13725,
+     "prox20": 17159,
+     "p03gate10": 8199,
+     "p07gate10": 6279,
+     "rigid_gate10": 7743
+    },
+    "thumb_share": {
+     "haco": 1.0,
+     "gate5": 0.932,
+     "gate10": 0.966,
+     "gate15": 0.966,
+     "gate20": 1.0,
+     "prox5": 0.932,
+     "prox10": 0.966,
+     "prox15": 0.966,
+     "prox20": 1.0,
+     "p03gate10": 0.966,
+     "p07gate10": 0.966,
+     "rigid_gate10": 0.966
+    },
+    "within10": {
+     "haco": 0.618,
+     "gate5": 0.935,
+     "gate10": 0.815,
+     "gate15": 0.704,
+     "gate20": 0.644,
+     "prox5": 0.927,
+     "prox10": 0.798,
+     "prox15": 0.654,
+     "prox20": 0.538,
+     "p03gate10": 0.807,
+     "p07gate10": 0.814,
+     "rigid_gate10": 0.81
+    }
+   },
+   {
+    "episode": 39,
+    "hand": "r",
+    "object": "mini_dust_pan",
+    "frames": [
+     70,
+     292
+    ],
+    "hold_frames": 222,
+    "registration_residual_mm": 7.2,
+    "mp_thumb_share": 0.275,
+    "matched": 205,
+    "B_fallback": 61,
+    "thumb": {
+     "haco": 192,
+     "gate5": 93,
+     "gate10": 126,
+     "gate15": 131,
+     "gate20": 131,
+     "prox5": 94,
+     "prox10": 126,
+     "prox15": 132,
+     "prox20": 132,
+     "p03gate10": 126,
+     "p07gate10": 126,
+     "rigid_gate10": 130
+    },
+    "within": {
+     "haco": [
+      26637,
+      59662
+     ],
+     "gate5": [
+      16038,
+      17063
+     ],
+     "gate10": [
+      24189,
+      29537
+     ],
+     "gate15": [
+      26361,
+      37070
+     ],
+     "gate20": [
+      26633,
+      40501
+     ],
+     "prox5": [
+      18156,
+      19579
+     ],
+     "prox10": [
+      27910,
+      35998
+     ],
+     "prox15": [
+      30899,
+      50060
+     ],
+     "prox20": [
+      31306,
+      62465
+     ],
+     "p03gate10": [
+      26365,
+      33041
+     ],
+     "p07gate10": [
+      20253,
+      23940
+     ],
+     "rigid_gate10": [
+      28002,
+      33515
+     ]
+    },
+    "n_vertices": {
+     "haco": 59662,
+     "gate5": 17063,
+     "gate10": 29537,
+     "gate15": 37070,
+     "gate20": 40501,
+     "prox5": 19579,
+     "prox10": 35998,
+     "prox15": 50060,
+     "prox20": 62465,
+     "p03gate10": 33041,
+     "p07gate10": 23940,
+     "rigid_gate10": 33515
+    },
+    "thumb_share": {
+     "haco": 0.865,
+     "gate5": 0.419,
+     "gate10": 0.568,
+     "gate15": 0.59,
+     "gate20": 0.59,
+     "prox5": 0.423,
+     "prox10": 0.568,
+     "prox15": 0.595,
+     "prox20": 0.595,
+     "p03gate10": 0.568,
+     "p07gate10": 0.568,
+     "rigid_gate10": 0.586
+    },
+    "within10": {
+     "haco": 0.446,
+     "gate5": 0.94,
+     "gate10": 0.819,
+     "gate15": 0.711,
+     "gate20": 0.658,
+     "prox5": 0.927,
+     "prox10": 0.775,
+     "prox15": 0.617,
+     "prox20": 0.501,
+     "p03gate10": 0.798,
+     "p07gate10": 0.846,
+     "rigid_gate10": 0.836
+    }
+   }
+  ]
+ }
+}

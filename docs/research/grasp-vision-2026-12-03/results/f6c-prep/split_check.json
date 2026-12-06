@@ -1,0 +1,430 @@
+{
+ "1": {
+  "run": "20261025-std0116-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-std0116-ee7ba8e",
+    "fit": {
+     "white_pot": {
+      "travel_cm": 16.0,
+      "rigid_fit_rms_mm": 4.17
+     },
+     "white_pot_lid": {
+      "travel_cm": 26.2,
+      "rigid_fit_rms_mm": 3.7
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "3": {
+  "run": "20261024-seed43-61101f5",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-seed43-61101f5",
+    "fit": {
+     "white_pot": {
+      "travel_cm": 8.7,
+      "rigid_fit_rms_mm": 13.73
+     },
+     "wooden_spoon": {
+      "travel_cm": 27.9,
+      "rigid_fit_rms_mm": 2.66
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "5": {
+  "run": "20261024-seed43-61101f5",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-seed43-61101f5",
+    "fit": {
+     "white_pot": {
+      "travel_cm": 24.1,
+      "rigid_fit_rms_mm": 2.36
+     },
+     "wooden_spoon": {
+      "travel_cm": 30.9,
+      "rigid_fit_rms_mm": 5.66
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "6": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "white_pot": {
+      "travel_cm": 14.8,
+      "rigid_fit_rms_mm": 8.89
+     },
+     "wooden_spoon": {
+      "travel_cm": 25.1,
+      "rigid_fit_rms_mm": 2.54
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "8": {
+  "run": "20261025-evb0810-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-evb0810-ee7ba8e",
+    "fit": {
+     "beige_cup": {
+      "travel_cm": 20.9,
+      "rigid_fit_rms_mm": 8.08
+     },
+     "white_pot": {
+      "travel_cm": 9.6,
+      "rigid_fit_rms_mm": 2.13
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "10": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "blue_cup": {
+      "travel_cm": 5.1,
+      "rigid_fit_rms_mm": 3.62
+     },
+     "beige_cup": {
+      "travel_cm": 23.5,
+      "rigid_fit_rms_mm": 0.13
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "14": {
+  "run": "20261025-evb1420-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-evb1420-ee7ba8e",
+    "fit": {
+     "blue_cup": {
+      "travel_cm": 22.0,
+      "rigid_fit_rms_mm": 3.66
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "15": {
+  "run": "20261024-seed43-61101f5",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-seed43-61101f5",
+    "fit": {
+     "wooden_spoon": {
+      "travel_cm": 32.0,
+      "rigid_fit_rms_mm": 1.5
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "16": {
+  "run": "20261024-seed43-61101f5",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-seed43-61101f5",
+    "fit": {
+     "wooden_spoon": {
+      "travel_cm": 29.6,
+      "rigid_fit_rms_mm": 5.09
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "19": {
+  "run": "20261025-std1928-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-std1928-ee7ba8e",
+    "fit": {
+     "mini_sweeper": {
+      "travel_cm": 15.8,
+      "rigid_fit_rms_mm": 7.92
+     },
+     "mini_dust_pan": {
+      "travel_cm": 14.4,
+      "rigid_fit_rms_mm": 3.41
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "20": {
+  "run": "20261025-evb1420-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-evb1420-ee7ba8e",
+    "fit": {
+     "blue_cup": {
+      "travel_cm": 10.0,
+      "rigid_fit_rms_mm": 8.82
+     },
+     "water_pitcher": {
+      "travel_cm": 36.8,
+      "rigid_fit_rms_mm": 0.84
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "25": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "wooden_piece_1": {
+      "travel_cm": 25.7,
+      "rigid_fit_rms_mm": 3.2
+     },
+     "wooden_piece_2": {
+      "travel_cm": 21.8,
+      "rigid_fit_rms_mm": 5.55
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "28": {
+  "run": "20261025-std1928-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-std1928-ee7ba8e",
+    "fit": {
+     "white_pot": {
+      "travel_cm": 36.0,
+      "rigid_fit_rms_mm": 10.64
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "30": {
+  "run": "20261025-std30-ee7ba8e",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261025-std30-ee7ba8e",
+    "fit": {
+     "mini_sweeper": {
+      "travel_cm": 25.5,
+      "rigid_fit_rms_mm": 0.96
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "32": {
+  "run": "20261026-fr32s46b-5e0e100",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261026-fr32s46b-5e0e100",
+    "fit": {
+     "blue_cup": {
+      "travel_cm": 21.6,
+      "rigid_fit_rms_mm": 7.3
+     },
+     "wooden_spoon": {
+      "travel_cm": 25.4,
+      "rigid_fit_rms_mm": 7.26
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "33": {
+  "run": "20261029-rcB-34bf6ae",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261029-rcB-34bf6ae",
+    "missing": true
+   },
+   {
+    "run": "20261025-fr3233-043275f",
+    "fit": {
+     "blue_cup": {
+      "travel_cm": 14.6,
+      "rigid_fit_rms_mm": 4.0
+     },
+     "wooden_spoon": {
+      "travel_cm": 32.4,
+      "rigid_fit_rms_mm": 4.29
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "35": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "wooden_spoon": {
+      "travel_cm": 23.4,
+      "rigid_fit_rms_mm": 4.42
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "36": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "wooden_spoon": {
+      "travel_cm": 31.8,
+      "rigid_fit_rms_mm": 3.71
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "37": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "wooden_spoon": {
+      "travel_cm": 30.4,
+      "rigid_fit_rms_mm": 2.92
+     }
+    },
+    "accepted": true
+   }
+  ]
+ },
+ "38": {
+  "run": "20261024-pack-31ef267",
+  "perc2mck": {
+   "max_dpos_mm": 0.0
+  },
+  "base": "perc2mck",
+  "poses_check": [
+   {
+    "run": "20261024-pack-31ef267",
+    "fit": {
+     "mini_dust_pan": {
+      "travel_cm": 21.4,
+      "rigid_fit_rms_mm": 1.75
+     }
+    },
+    "accepted": true
+   }
+  ]
+ }
+}

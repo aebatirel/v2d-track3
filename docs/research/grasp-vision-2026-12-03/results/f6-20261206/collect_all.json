@@ -1,0 +1,1552 @@
+{
+ "verdicts": {
+  "H7a": {
+   "pots": {
+    "ep2": {
+     "contacts_before_close": 5,
+     "first_contact_rel_g": -13,
+     "moved_cm": 1.38,
+     "turned_deg": 12.7,
+     "ok": false
+    },
+    "ep27": {
+     "contacts_before_close": 1,
+     "first_contact_rel_g": -9,
+     "moved_cm": 0.53,
+     "turned_deg": 4.3,
+     "ok": false
+    },
+    "ep42": {
+     "contacts_before_close": 1,
+     "first_contact_rel_g": -9,
+     "moved_cm": 0.24,
+     "turned_deg": 1.9,
+     "ok": false
+    }
+   },
+   "verdict": "falsified (G1 unchanged; see amendment 1)"
+  },
+  "H7'a": {
+   "pots": {
+    "ep2": {
+     "contacts_before_close": 0,
+     "first_contact_rel_g": null,
+     "moved_cm": 0.0,
+     "turned_deg": 0.0,
+     "ok": true
+    },
+    "ep27": {
+     "contacts_before_close": 0,
+     "first_contact_rel_g": null,
+     "moved_cm": 0.0,
+     "turned_deg": 0.0,
+     "ok": true
+    },
+    "ep42": {
+     "contacts_before_close": 0,
+     "first_contact_rel_g": null,
+     "moved_cm": 0.04,
+     "turned_deg": 0.3,
+     "ok": true
+    }
+   },
+   "ok": 3,
+   "verdict": "not falsified"
+  },
+  "H7b": {
+   "holds": [
+    [
+     0,
+     "white_pot_lid",
+     7,
+     7
+    ],
+    [
+     22,
+     "blue_cup",
+     8,
+     8
+    ],
+    [
+     22,
+     "water_pitcher",
+     7,
+     7
+    ],
+    [
+     41,
+     "white_pot",
+     8,
+     8
+    ],
+    [
+     45,
+     "white_pot",
+     8,
+     8
+    ],
+    [
+     21,
+     "blue_cup",
+     7,
+     7
+    ]
+   ],
+   "harmed": [],
+   "verdict": "not falsified"
+  },
+  "H7'b": {
+   "holds": [
+    [
+     0,
+     "white_pot_lid",
+     7,
+     7
+    ],
+    [
+     22,
+     "blue_cup",
+     8,
+     7
+    ],
+    [
+     22,
+     "water_pitcher",
+     7,
+     7
+    ],
+    [
+     41,
+     "white_pot",
+     8,
+     7
+    ],
+    [
+     45,
+     "white_pot",
+     8,
+     8
+    ],
+    [
+     21,
+     "blue_cup",
+     7,
+     6
+    ]
+   ],
+   "harmed": [],
+   "verdict": "not falsified"
+  },
+  "H8a": {
+   "holds": [
+    [
+     0,
+     "white_pot_lid",
+     7,
+     7
+    ],
+    [
+     22,
+     "blue_cup",
+     8,
+     8
+    ],
+    [
+     22,
+     "water_pitcher",
+     7,
+     7
+    ],
+    [
+     41,
+     "white_pot",
+     8,
+     8
+    ],
+    [
+     45,
+     "white_pot",
+     8,
+     8
+    ],
+    [
+     21,
+     "blue_cup",
+     7,
+     7
+    ]
+   ],
+   "harmed": [],
+   "verdict": "not falsified"
+  },
+  "H8b": {
+   "pots": [
+    [
+     26,
+     0
+    ],
+    [
+     41,
+     8
+    ],
+    [
+     42,
+     8
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     45,
+     8
+    ],
+    [
+     27,
+     8
+    ],
+    [
+     44,
+     2
+    ]
+   ],
+   "successes": 4,
+   "verdict": "falsified"
+  }
+ },
+ "descriptive": {
+  "rows": [
+   {
+    "set": "f3",
+    "ep": 0,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 0,
+    "G2_plain": 4,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 1.55,
+     "Fmin_N": 34.88,
+     "width_mm": 28.4,
+     "approach_up": 0.622,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 361,
+     "path_rejected": 9,
+     "thin_kept": 151
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 1.55,
+     "Fmin_N": 34.88,
+     "width_mm": 28.4,
+     "approach_up": 0.622,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 1.55,
+     "Fmin_N": 34.88,
+     "width_mm": 28.4,
+     "approach_up": 0.622,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8_cand": {
+     "kept": 370,
+     "path_rejected": null,
+     "thin_kept": 152
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 1.55,
+     "Fmin_N": 34.88,
+     "width_mm": 28.4,
+     "approach_up": 0.622,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 1.55,
+     "Fmin_N": 34.88,
+     "width_mm": 28.4,
+     "approach_up": 0.622,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 0,
+    "phase": 1,
+    "object": "white_pot_lid",
+    "G1_plain": 7,
+    "G2_plain": 0,
+    "P7": 7,
+    "P7_sel": {
+     "D_cm": 6.62,
+     "Fmin_N": 9.41,
+     "width_mm": 15.9,
+     "approach_up": 0.869,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 149,
+     "path_rejected": 2,
+     "thin_kept": 0
+    },
+    "R7": 7,
+    "R7_sel": {
+     "D_cm": 6.62,
+     "Fmin_N": 9.41,
+     "width_mm": 15.9,
+     "approach_up": 0.869,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 7,
+    "B8_sel": {
+     "D_cm": 6.62,
+     "Fmin_N": 9.41,
+     "width_mm": 15.9,
+     "approach_up": 0.869,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 151,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 7,
+    "B8P_sel": {
+     "D_cm": 6.62,
+     "Fmin_N": 9.41,
+     "width_mm": 15.9,
+     "approach_up": 0.869,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 6.62,
+     "Fmin_N": 9.41,
+     "width_mm": 15.9,
+     "approach_up": 0.869,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 11,
+    "phase": 0,
+    "object": "beige_cup",
+    "G1_plain": 0,
+    "G2_plain": 0,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 5.85,
+     "Fmin_N": 7.31,
+     "width_mm": 9.8,
+     "approach_up": 0.851,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 186,
+     "path_rejected": 58,
+     "thin_kept": 18
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 5.83,
+     "Fmin_N": 5.46,
+     "width_mm": 9.8,
+     "approach_up": -0.342,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 5.83,
+     "Fmin_N": 5.46,
+     "width_mm": 9.8,
+     "approach_up": -0.342,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 244,
+     "path_rejected": null,
+     "thin_kept": 27
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 5.85,
+     "Fmin_N": 7.31,
+     "width_mm": 9.8,
+     "approach_up": 0.851,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 5.83,
+     "Fmin_N": 5.46,
+     "width_mm": 9.8,
+     "approach_up": -0.342,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": true,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 11,
+    "phase": 1,
+    "object": "blue_cup",
+    "G1_plain": 3,
+    "G2_plain": 7,
+    "P7": 3,
+    "P7_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 2.55,
+     "width_mm": 69.5,
+     "approach_up": 0.496,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 90,
+     "path_rejected": 15,
+     "thin_kept": 0
+    },
+    "R7": 2,
+    "R7_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 2.55,
+     "width_mm": 69.5,
+     "approach_up": 0.496,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 3,
+    "B8_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 2.55,
+     "width_mm": 69.5,
+     "approach_up": 0.496,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 105,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 3,
+    "B8P_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 2.55,
+     "width_mm": 69.5,
+     "approach_up": 0.496,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 2,
+    "B8R_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 2.55,
+     "width_mm": 69.5,
+     "approach_up": 0.496,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 13,
+    "phase": 0,
+    "object": "blue_cup",
+    "G1_plain": 0,
+    "G2_plain": 3,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 6.31,
+     "Fmin_N": 2.91,
+     "width_mm": 69.6,
+     "approach_up": 0.494,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 123,
+     "path_rejected": 11,
+     "thin_kept": 0
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 6.31,
+     "Fmin_N": 2.91,
+     "width_mm": 69.6,
+     "approach_up": 0.494,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 6.31,
+     "Fmin_N": 2.91,
+     "width_mm": 69.6,
+     "approach_up": 0.494,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 134,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 6.31,
+     "Fmin_N": 2.91,
+     "width_mm": 69.6,
+     "approach_up": 0.494,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 6.31,
+     "Fmin_N": 2.91,
+     "width_mm": 69.6,
+     "approach_up": 0.494,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 22,
+    "phase": 0,
+    "object": "blue_cup",
+    "G1_plain": 8,
+    "G2_plain": 1,
+    "P7": 8,
+    "P7_sel": {
+     "D_cm": 7.13,
+     "Fmin_N": 3.34,
+     "width_mm": 7.7,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 98,
+     "path_rejected": 9,
+     "thin_kept": 0
+    },
+    "R7": 7,
+    "R7_sel": {
+     "D_cm": 7.13,
+     "Fmin_N": 3.34,
+     "width_mm": 7.7,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 8,
+    "B8_sel": {
+     "D_cm": 7.13,
+     "Fmin_N": 3.34,
+     "width_mm": 7.7,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 107,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 8,
+    "B8P_sel": {
+     "D_cm": 7.13,
+     "Fmin_N": 3.34,
+     "width_mm": 7.7,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 7.13,
+     "Fmin_N": 3.34,
+     "width_mm": 7.7,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 22,
+    "phase": 1,
+    "object": "water_pitcher",
+    "G1_plain": 7,
+    "G2_plain": 0,
+    "P7": 7,
+    "P7_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 7.03,
+     "width_mm": 15.9,
+     "approach_up": 0.63,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 167,
+     "path_rejected": 6,
+     "thin_kept": 70
+    },
+    "R7": 7,
+    "R7_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 7.03,
+     "width_mm": 15.9,
+     "approach_up": 0.63,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 7,
+    "B8_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 7.03,
+     "width_mm": 15.9,
+     "approach_up": 0.63,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 173,
+     "path_rejected": null,
+     "thin_kept": 73
+    },
+    "B8P": 7,
+    "B8P_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 7.03,
+     "width_mm": 15.9,
+     "approach_up": 0.63,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 7.03,
+     "width_mm": 15.9,
+     "approach_up": 0.63,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 23,
+    "phase": 0,
+    "object": "wooden_piece_1",
+    "G1_plain": null,
+    "G2_plain": null,
+    "P7": null,
+    "P7_sel": null,
+    "P7_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "R7": null,
+    "R7_sel": null,
+    "B8": null,
+    "B8_sel": null,
+    "B8_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": null,
+    "B8P_sel": null,
+    "B8R": null,
+    "B8R_sel": null,
+    "P7_G1_changed": null,
+    "G5_is_G1": null
+   },
+   {
+    "set": "f3",
+    "ep": 24,
+    "phase": 0,
+    "object": "wooden_piece_1",
+    "G1_plain": null,
+    "G2_plain": null,
+    "P7": null,
+    "P7_sel": null,
+    "P7_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "R7": null,
+    "R7_sel": null,
+    "B8": null,
+    "B8_sel": null,
+    "B8_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": null,
+    "B8P_sel": null,
+    "B8R": null,
+    "B8R_sel": null,
+    "P7_G1_changed": null,
+    "G5_is_G1": null
+   },
+   {
+    "set": "f3",
+    "ep": 24,
+    "phase": 1,
+    "object": "wooden_piece_2",
+    "G1_plain": null,
+    "G2_plain": null,
+    "P7": null,
+    "P7_sel": null,
+    "P7_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "R7": null,
+    "R7_sel": null,
+    "B8": null,
+    "B8_sel": null,
+    "B8_cand": {
+     "kept": 0,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": null,
+    "B8P_sel": null,
+    "B8R": null,
+    "B8R_sel": null,
+    "P7_G1_changed": null,
+    "G5_is_G1": null
+   },
+   {
+    "set": "f3",
+    "ep": 26,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 0,
+    "G2_plain": 2,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 32.49,
+     "width_mm": 29.8,
+     "approach_up": 0.915,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 18,
+     "path_rejected": null,
+     "thin_kept": 18
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 32.49,
+     "width_mm": 29.8,
+     "approach_up": 0.915,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 32.49,
+     "width_mm": 29.8,
+     "approach_up": 0.915,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8_cand": {
+     "kept": 18,
+     "path_rejected": null,
+     "thin_kept": 18
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 32.49,
+     "width_mm": 29.8,
+     "approach_up": 0.915,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 3.96,
+     "Fmin_N": 32.49,
+     "width_mm": 29.8,
+     "approach_up": 0.915,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 40,
+    "phase": 0,
+    "object": "mini_dust_pan",
+    "G1_plain": 0,
+    "G2_plain": 0,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 1.67,
+     "Fmin_N": 6.46,
+     "width_mm": 15.5,
+     "approach_up": 0.849,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 49,
+     "path_rejected": null,
+     "thin_kept": 36
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 1.67,
+     "Fmin_N": 6.46,
+     "width_mm": 15.5,
+     "approach_up": 0.849,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 3,
+    "B8_sel": {
+     "D_cm": 6.05,
+     "Fmin_N": 0.0,
+     "width_mm": 10.3,
+     "approach_up": 0.856,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 49,
+     "path_rejected": null,
+     "thin_kept": 36
+    },
+    "B8P": 3,
+    "B8P_sel": {
+     "D_cm": 6.05,
+     "Fmin_N": 0.0,
+     "width_mm": 10.3,
+     "approach_up": 0.856,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 6.05,
+     "Fmin_N": 0.0,
+     "width_mm": 10.3,
+     "approach_up": 0.856,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": false
+   },
+   {
+    "set": "f3",
+    "ep": 41,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 8,
+    "G2_plain": 7,
+    "P7": 8,
+    "P7_sel": {
+     "D_cm": 8.66,
+     "Fmin_N": 19.01,
+     "width_mm": 12.9,
+     "approach_up": 0.957,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 359,
+     "path_rejected": 8,
+     "thin_kept": 149
+    },
+    "R7": 7,
+    "R7_sel": {
+     "D_cm": 8.66,
+     "Fmin_N": 19.01,
+     "width_mm": 12.9,
+     "approach_up": 0.957,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 8,
+    "B8_sel": {
+     "D_cm": 8.66,
+     "Fmin_N": 19.01,
+     "width_mm": 12.9,
+     "approach_up": 0.957,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 367,
+     "path_rejected": null,
+     "thin_kept": 149
+    },
+    "B8P": 8,
+    "B8P_sel": {
+     "D_cm": 8.66,
+     "Fmin_N": 19.01,
+     "width_mm": 12.9,
+     "approach_up": 0.957,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 8.66,
+     "Fmin_N": 19.01,
+     "width_mm": 12.9,
+     "approach_up": 0.957,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 42,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 0,
+    "G2_plain": 8,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 3.19,
+     "Fmin_N": 15.9,
+     "width_mm": 29.7,
+     "approach_up": 0.051,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 376,
+     "path_rejected": 10,
+     "thin_kept": 166
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 3.19,
+     "Fmin_N": 15.9,
+     "width_mm": 29.7,
+     "approach_up": 0.051,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 8,
+    "B8_sel": {
+     "D_cm": 22.14,
+     "Fmin_N": 0.0,
+     "width_mm": 11.3,
+     "approach_up": 0.983,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 386,
+     "path_rejected": null,
+     "thin_kept": 168
+    },
+    "B8P": 8,
+    "B8P_sel": {
+     "D_cm": 22.14,
+     "Fmin_N": 0.0,
+     "width_mm": 11.3,
+     "approach_up": 0.983,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 22.14,
+     "Fmin_N": 0.0,
+     "width_mm": 11.3,
+     "approach_up": 0.983,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": false
+   },
+   {
+    "set": "f3",
+    "ep": 43,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 2,
+    "G2_plain": 0,
+    "P7": 2,
+    "P7_sel": {
+     "D_cm": 2.18,
+     "Fmin_N": 32.23,
+     "width_mm": 30.6,
+     "approach_up": 0.768,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 23,
+     "path_rejected": null,
+     "thin_kept": 23
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 2.18,
+     "Fmin_N": 32.23,
+     "width_mm": 30.6,
+     "approach_up": 0.768,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 2,
+    "B8_sel": {
+     "D_cm": 2.18,
+     "Fmin_N": 32.23,
+     "width_mm": 30.6,
+     "approach_up": 0.768,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8_cand": {
+     "kept": 23,
+     "path_rejected": null,
+     "thin_kept": 23
+    },
+    "B8P": 2,
+    "B8P_sel": {
+     "D_cm": 2.18,
+     "Fmin_N": 32.23,
+     "width_mm": 30.6,
+     "approach_up": 0.768,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 2.18,
+     "Fmin_N": 32.23,
+     "width_mm": 30.6,
+     "approach_up": 0.768,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f3",
+    "ep": 45,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 8,
+    "G2_plain": 7,
+    "P7": 8,
+    "P7_sel": {
+     "D_cm": 5.73,
+     "Fmin_N": 8.25,
+     "width_mm": 13.5,
+     "approach_up": 0.982,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 353,
+     "path_rejected": 8,
+     "thin_kept": 143
+    },
+    "R7": 8,
+    "R7_sel": {
+     "D_cm": 5.73,
+     "Fmin_N": 8.25,
+     "width_mm": 13.5,
+     "approach_up": 0.982,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 8,
+    "B8_sel": {
+     "D_cm": 5.73,
+     "Fmin_N": 8.25,
+     "width_mm": 13.5,
+     "approach_up": 0.982,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 361,
+     "path_rejected": null,
+     "thin_kept": 143
+    },
+    "B8P": 8,
+    "B8P_sel": {
+     "D_cm": 5.73,
+     "Fmin_N": 8.25,
+     "width_mm": 13.5,
+     "approach_up": 0.982,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 8,
+    "B8R_sel": {
+     "D_cm": 5.73,
+     "Fmin_N": 8.25,
+     "width_mm": 13.5,
+     "approach_up": 0.982,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f4",
+    "ep": 2,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 0,
+    "G2_plain": 1,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 5.54,
+     "Fmin_N": 28.03,
+     "width_mm": 31.9,
+     "approach_up": 0.745,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 351,
+     "path_rejected": 8,
+     "thin_kept": 141
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 5.54,
+     "Fmin_N": 28.03,
+     "width_mm": 31.9,
+     "approach_up": 0.745,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 5.54,
+     "Fmin_N": 28.03,
+     "width_mm": 31.9,
+     "approach_up": 0.745,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8_cand": {
+     "kept": 359,
+     "path_rejected": null,
+     "thin_kept": 141
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 5.54,
+     "Fmin_N": 28.03,
+     "width_mm": 31.9,
+     "approach_up": 0.745,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 5.54,
+     "Fmin_N": 28.03,
+     "width_mm": 31.9,
+     "approach_up": 0.745,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f4",
+    "ep": 2,
+    "phase": 1,
+    "object": "white_pot_lid",
+    "G1_plain": 2,
+    "G2_plain": 0,
+    "P7": 2,
+    "P7_sel": {
+     "D_cm": 3.21,
+     "Fmin_N": 9.65,
+     "width_mm": 15.9,
+     "approach_up": 0.861,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 160,
+     "path_rejected": 2,
+     "thin_kept": 0
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 3.21,
+     "Fmin_N": 9.65,
+     "width_mm": 15.9,
+     "approach_up": 0.861,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 2,
+    "B8_sel": {
+     "D_cm": 3.21,
+     "Fmin_N": 9.65,
+     "width_mm": 15.9,
+     "approach_up": 0.861,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 162,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 2,
+    "B8P_sel": {
+     "D_cm": 3.21,
+     "Fmin_N": 9.65,
+     "width_mm": 15.9,
+     "approach_up": 0.861,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 3.21,
+     "Fmin_N": 9.65,
+     "width_mm": 15.9,
+     "approach_up": 0.861,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f4",
+    "ep": 12,
+    "phase": 0,
+    "object": "blue_cup",
+    "G1_plain": 0,
+    "G2_plain": 1,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 8.68,
+     "Fmin_N": 0.27,
+     "width_mm": 5.9,
+     "approach_up": 0.984,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 130,
+     "path_rejected": 14,
+     "thin_kept": 0
+    },
+    "R7": 0,
+    "R7_sel": {
+     "D_cm": 8.68,
+     "Fmin_N": 0.27,
+     "width_mm": 5.9,
+     "approach_up": 0.984,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 0,
+    "B8_sel": {
+     "D_cm": 8.68,
+     "Fmin_N": 0.27,
+     "width_mm": 5.9,
+     "approach_up": 0.984,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 144,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 0,
+    "B8P_sel": {
+     "D_cm": 8.68,
+     "Fmin_N": 0.27,
+     "width_mm": 5.9,
+     "approach_up": 0.984,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 0,
+    "B8R_sel": {
+     "D_cm": 8.68,
+     "Fmin_N": 0.27,
+     "width_mm": 5.9,
+     "approach_up": 0.984,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f4",
+    "ep": 21,
+    "phase": 0,
+    "object": "blue_cup",
+    "G1_plain": 7,
+    "G2_plain": 6,
+    "P7": 7,
+    "P7_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 6.98,
+     "width_mm": 8.5,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_cand": {
+     "kept": 91,
+     "path_rejected": 15,
+     "thin_kept": 0
+    },
+    "R7": 6,
+    "R7_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 6.98,
+     "width_mm": 8.5,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8": 7,
+    "B8_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 6.98,
+     "width_mm": 8.5,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 106,
+     "path_rejected": null,
+     "thin_kept": 0
+    },
+    "B8P": 7,
+    "B8P_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 6.98,
+     "width_mm": 8.5,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 6,
+    "B8R_sel": {
+     "D_cm": 6.85,
+     "Fmin_N": 6.98,
+     "width_mm": 8.5,
+     "approach_up": 1.0,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": true
+   },
+   {
+    "set": "f4",
+    "ep": 27,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": 0,
+    "G2_plain": 8,
+    "P7": 0,
+    "P7_sel": {
+     "D_cm": 1.79,
+     "Fmin_N": 28.27,
+     "width_mm": 27.8,
+     "approach_up": 0.651,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "P7_cand": {
+     "kept": 285,
+     "path_rejected": 12,
+     "thin_kept": 109
+    },
+    "R7": 2,
+    "R7_sel": {
+     "D_cm": 1.79,
+     "Fmin_N": 28.27,
+     "width_mm": 27.8,
+     "approach_up": 0.651,
+     "pen_other_mm": -0.0,
+     "thin": true
+    },
+    "B8": 8,
+    "B8_sel": {
+     "D_cm": 17.76,
+     "Fmin_N": 0.0,
+     "width_mm": 9.2,
+     "approach_up": 0.966,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 297,
+     "path_rejected": null,
+     "thin_kept": 110
+    },
+    "B8P": 8,
+    "B8P_sel": {
+     "D_cm": 17.76,
+     "Fmin_N": 0.0,
+     "width_mm": 9.2,
+     "approach_up": 0.966,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 7,
+    "B8R_sel": {
+     "D_cm": 17.76,
+     "Fmin_N": 0.0,
+     "width_mm": 9.2,
+     "approach_up": 0.966,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": false,
+    "G5_is_G1": false
+   },
+   {
+    "set": "f3",
+    "ep": 44,
+    "phase": 0,
+    "object": "white_pot",
+    "G1_plain": null,
+    "G2_plain": null,
+    "P7": null,
+    "P7_sel": null,
+    "R7": null,
+    "R7_sel": null,
+    "B8": 2,
+    "B8_sel": {
+     "D_cm": 0.0,
+     "Fmin_N": 0.0,
+     "width_mm": 15.7,
+     "approach_up": 0.996,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8_cand": {
+     "kept": 349,
+     "path_rejected": null,
+     "thin_kept": 131
+    },
+    "B8P": 2,
+    "B8P_sel": {
+     "D_cm": 0.0,
+     "Fmin_N": 0.0,
+     "width_mm": 15.7,
+     "approach_up": 0.996,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "B8R": 3,
+    "B8R_sel": {
+     "D_cm": 0.0,
+     "Fmin_N": 0.0,
+     "width_mm": 15.7,
+     "approach_up": 0.996,
+     "pen_other_mm": -0.0,
+     "thin": false
+    },
+    "P7_G1_changed": null,
+    "G5_is_G1": null
+   }
+  ],
+  "totals_21": {
+   "G1_plain": 52,
+   "P7": 52,
+   "R7": 46,
+   "B8": 71,
+   "B8P": 71,
+   "B8R": 58
+  },
+  "G1_on_thin": [
+   [
+    40,
+    0,
+    "mini_dust_pan"
+   ],
+   [
+    42,
+    0,
+    "white_pot"
+   ],
+   [
+    27,
+    0,
+    "white_pot"
+   ]
+  ]
+ }
+}

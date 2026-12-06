@@ -1,0 +1,37 @@
+2026-12-06T13:19:09Z ep1 code d539bdb6
+2026-12-06T13:19:09Z ep1 support_fill (stored record) copied from 20261025-std0116-ee7ba8e
+2026-12-06T13:24:37Z ep1 glock rc=0 zero: sim_vs_ref 0.1934 
+2026-12-06T13:24:37Z ep1 pm_targets: none (CPU tier)
+2026-12-06T13:24:50Z ep1 scene rc=0
+2026-12-06T13:24:50Z ep1 DONE
+2026-12-06T13:24:50Z ep3 code eab6532f
+2026-12-06T13:24:50Z ep3 support_fill (stored record) copied from 20261024-seed43-61101f5
+2026-12-06T13:29:42Z ep3 glock rc=0 zero: sim_vs_ref 0.6310 
+2026-12-06T13:29:42Z ep3 pm_targets: none (CPU tier)
+2026-12-06T13:29:55Z ep3 scene rc=0
+2026-12-06T13:29:55Z ep3 DONE
+2026-12-06T13:29:55Z ep5 code 23b22d8a
+2026-12-06T13:29:55Z ep5 support_fill (stored record) copied from 20261024-seed43-61101f5
+2026-12-06T13:34:36Z ep5 glock rc=0 zero: sim_vs_ref 0.4958 
+2026-12-06T13:34:36Z ep5 pm_targets: none (CPU tier)
+2026-12-06T13:34:49Z ep5 scene rc=0
+2026-12-06T13:34:49Z ep5 DONE
+2026-12-06T13:34:49Z ep6 code 23b22d8a
+2026-12-06T13:34:49Z ep6 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T13:38:37Z ep6 glock rc=0 zero: sim_vs_ref 0.5172 
+2026-12-06T13:38:37Z ep6 pm_targets: none (CPU tier)
+2026-12-06T13:38:50Z ep6 scene rc=0
+2026-12-06T13:38:50Z ep6 DONE
+2026-12-06T13:38:50Z ep8 code 23b22d8a
+2026-12-06T13:38:50Z ep8 support_fill (stored record) copied from 20261025-evb0810-ee7ba8e
+2026-12-06T13:44:08Z ep8 glock rc=0 zero: sim_vs_ref 0.3954 
+2026-12-06T13:44:08Z ep8 pm_targets: none (CPU tier)
+2026-12-06T13:44:20Z ep8 scene rc=0
+2026-12-06T13:44:20Z ep8 DONE
+2026-12-06T13:44:20Z ep28 code 79aadd64
+2026-12-06T13:44:20Z ep28 support_fill (stored record) copied from 20261025-std1928-ee7ba8e
+2026-12-06T13:47:53Z ep28 glock rc=0 zero: sim_vs_ref 0.5068 
+2026-12-06T13:47:53Z ep28 pm_targets: none (CPU tier)
+2026-12-06T13:48:05Z ep28 scene rc=0
+2026-12-06T13:48:05Z ep28 DONE
+2026-12-06T13:48:05Z ALLDONE

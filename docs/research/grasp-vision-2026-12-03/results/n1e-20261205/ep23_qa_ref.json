@@ -1,0 +1,14 @@
+{
+ "kind": "ref",
+ "reasons": [],
+ "wrist_p95_mm": {
+  "left": 11.1,
+  "right": 19.2
+ },
+ "max_step_cm": {
+  "left": 4.0,
+  "right": 4.2
+ },
+ "pass": true,
+ "score": 19.2
+}

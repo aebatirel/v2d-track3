@@ -1,0 +1,137 @@
+{
+ "H2a": {
+  "holds": [
+   {
+    "width_mm": 7.7,
+    "contacts_g3": 11,
+    "jaw_mm_g3": 8.6,
+    "pen_mm_g3": -0.9,
+    "contacts_mid": 13,
+    "jaw_mm_mid": 8.3,
+    "ep": 22,
+    "object": "blue_cup",
+    "arm": "R70",
+    "on_path": 8,
+    "bad": false
+   },
+   {
+    "width_mm": 12.9,
+    "contacts_g3": 8,
+    "jaw_mm_g3": 12.6,
+    "pen_mm_g3": 0.3,
+    "contacts_mid": 7,
+    "jaw_mm_mid": 12.4,
+    "ep": 41,
+    "object": "white_pot",
+    "arm": "R70",
+    "on_path": 8,
+    "bad": false
+   },
+   {
+    "width_mm": 15.9,
+    "contacts_g3": 20,
+    "jaw_mm_g3": -3.1,
+    "pen_mm_g3": 19.0,
+    "contacts_mid": 1,
+    "jaw_mm_mid": -0.9,
+    "ep": 0,
+    "object": "white_pot_lid",
+    "arm": "R0",
+    "on_path": 5,
+    "bad": true
+   },
+   {
+    "width_mm": 28.4,
+    "contacts_g3": 5,
+    "jaw_mm_g3": 27.2,
+    "pen_mm_g3": 1.2,
+    "contacts_mid": 0,
+    "jaw_mm_mid": -1.4,
+    "ep": 0,
+    "object": "white_pot",
+    "arm": "R0",
+    "on_path": 0,
+    "bad": false
+   }
+  ],
+  "verdict": "falsified"
+ },
+ "H2b": {
+  "totals": {
+   "R0": {
+    "cap_10ms": 39,
+    "f3_2ms": 43
+   },
+   "R70": {
+    "cap_10ms": 43,
+    "f3_2ms": 43
+   }
+  },
+  "verdict": "falsified"
+ },
+ "H3a": {
+  "pots": [
+   [
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    42,
+    0,
+    8,
+    0
+   ],
+   [
+    43,
+    2,
+    0,
+    6
+   ]
+  ],
+  "verdict": "not falsified"
+ },
+ "H3b": {
+  "G1": 43,
+  "G3": 43,
+  "G2": 39,
+  "holds": 13,
+  "harmed": [
+   [
+    11,
+    "blue_cup",
+    3,
+    0
+   ]
+  ],
+  "verdict": "falsified"
+ },
+ "H1": {
+  "flagged": [
+   [
+    2,
+    "white_pot_lid",
+    2
+   ]
+  ],
+  "rate_flagged": 0.0,
+  "rate_unflagged": 0.25,
+  "verdict": "not falsified",
+  "flagged_without_G1": []
+ },
+ "H3c": {
+  "G1": 9,
+  "G3": 12,
+  "G2": 16,
+  "holds": 5,
+  "verdict": "not falsified"
+ }
+}
+FRESH ep 2 h0 white_pot       rise  10.6 g 113 drift   1.0 flag 0 | G1 0/8 G2 1/8 G3 4/8 | 10ms cap G1 0 G3 6 | G1: D 5.54 Fmin 28.03 F 56.1 G2: D 19.4 Fmin 0.0 F 10.0 G3: D 8.97 Fmin 12.08 F 24.2
+FRESH ep 2 h1 white_pot_lid   rise   5.6 g  58 drift   5.3 flag 1 | G1 2/8 G2 0/8 G3 0/8 | 10ms cap G1 7 G3 4 | G1: D 3.21 Fmin 9.65 F 19.3 G2: D 13.75 Fmin 0.0 F 10.0 G3: D 6.7 Fmin 0.38 F 10.0
+FRESH ep12 h0 blue_cup        rise  17.4 g  27 drift   0.0 flag 0 | G1 0/8 G2 1/8 G3 1/8 | 10ms cap G1 5 G3 1 | G1: D 8.68 Fmin 0.27 F 10.0 G2: D 8.82 Fmin 0.0 F 10.0 G3: D 8.82 Fmin 0.0 F 10.0
+FRESH ep21 h0 blue_cup        rise   8.6 g  33 drift   0.4 flag 0 | G1 7/8 G2 6/8 G3 6/8 | 10ms cap G1 7 G3 6 | G1: D 6.85 Fmin 6.98 F 14.0 G2: D 8.91 Fmin 0.0 F 10.0 G3: D 8.91 Fmin 0.0 F 10.0
+FRESH {'ep': 21, 'phase': 1, 'object': 'water_pitcher', 'included': False, 'why': 'no thumb + index target'}
+FRESH ep27 h0 white_pot       rise  29.7 g  22 drift   0.0 flag 0 | G1 0/8 G2 8/8 G3 1/8 | 10ms cap G1 0 G3 0 | G1: D 1.79 Fmin 28.27 F 56.5 G2: D 17.76 Fmin 0.0 F 10.0 G3: D 6.78 Fmin 12.66 F 25.3
+FRESH {'ep': 31, 'phase': 0, 'object': 'mini_sweeper', 'included': False, 'why': 'no thumb + index target'}

@@ -1,0 +1,76 @@
+test 2
+test 12
+test 21
+test 27
+test 31
+test {
+ "holds_registered": 10,
+ "haco_within10": 0.459,
+ "oracle_within10": 0.665,
+ "frames": 1120,
+ "thumb_to_our_surface_mm_p25_50_75": [
+  0.6,
+  3.3,
+  12.5
+ ],
+ "thumb_to_mocap_surface_mm_p25_50_75": [
+  0.7,
+  4.4,
+  13.2
+ ],
+ "thumb_to_mocap_when_MP_thumb_contact": [
+  0.7,
+  4.3,
+  17.8
+ ],
+ "thumb_to_mocap_when_MP_no_thumb": [
+  0.8,
+  4.4,
+  8.2
+ ],
+ "hand_to_mocap_surface_mm_p25_50_75": [
+  0.2,
+  0.3,
+  0.4
+ ],
+ "share_thumb_within10_our": 0.695,
+ "share_thumb_within10_mocap": 0.713,
+ "share_thumb_within20_mocap": 0.817
+}
+dev 18
+dev 24
+dev 39
+dev {
+ "holds_registered": 5,
+ "haco_within10": 0.492,
+ "oracle_within10": 0.568,
+ "frames": 670,
+ "thumb_to_our_surface_mm_p25_50_75": [
+  0.5,
+  3.2,
+  16.2
+ ],
+ "thumb_to_mocap_surface_mm_p25_50_75": [
+  0.7,
+  5.7,
+  18.0
+ ],
+ "thumb_to_mocap_when_MP_thumb_contact": [
+  1.9,
+  5.7,
+  12.4
+ ],
+ "thumb_to_mocap_when_MP_no_thumb": [
+  0.6,
+  5.6,
+  18.6
+ ],
+ "hand_to_mocap_surface_mm_p25_50_75": [
+  0.2,
+  0.2,
+  0.4
+ ],
+ "share_thumb_within10_our": 0.652,
+ "share_thumb_within10_mocap": 0.625,
+ "share_thumb_within20_mocap": 0.781
+}

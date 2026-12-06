@@ -1,0 +1,102 @@
+{
+ "0": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep0/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep0/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261204-meshtrack2-3c18f06/refs/perc2mc/ep0/table_frame.npz"
+ },
+ "2": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep2/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep2/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261024-e3-e49e83d/refs/perc2mck/ep2/table_frame.npz"
+ },
+ "11": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep11/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep11/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261204-meshtrack2-3c18f06/refs/perc2mc/ep11/table_frame.npz"
+ },
+ "12": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep12/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/gate/in/runs/20261024-w2-37cc551/refs/perc2mc/ep12/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/gate/in/runs/20261024-w2-37cc551/refs/perc2mc/ep12/table_frame.npz"
+ },
+ "13": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep13/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep13/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep13/table_frame.npz"
+ },
+ "18": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep18/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mano/in/runs/20261024-e1-e49e83d/refs/perc2mckfid/ep18/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mano/in/runs/20261024-e1-e49e83d/refs/perc2mckfid/ep18/table_frame.npz"
+ },
+ "21": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep21/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep21/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261024-e2-e49e83d/refs/perc2mck/ep21/table_frame.npz"
+ },
+ "22": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep22/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep22/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep22/table_frame.npz"
+ },
+ "23": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/n1f/dl/runs/20261205-n1f-54eb9c4/results/n1f/ep23/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep23/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep23/table_frame.npz"
+ },
+ "24": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/idfix/v2_ep24/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261024-w1-37cc551/refs/perc2mck/ep24/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep24/table_frame.npz"
+ },
+ "26": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep26/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep26/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep26/table_frame.npz"
+ },
+ "27": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep27/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/gate/in/runs/20261024-w2-37cc551/refs/perc2mc/ep27/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/gate/in/runs/20261024-w2-37cc551/refs/perc2mc/ep27/table_frame.npz"
+ },
+ "31": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep31/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep31/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261024-e2-e49e83d/refs/perc2mck/ep31/table_frame.npz"
+ },
+ "39": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep39/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep39/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261024-std39-1f306be/refs/perc2mck/ep39/table_frame.npz"
+ },
+ "40": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep40/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep40/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep40/table_frame.npz"
+ },
+ "41": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep41/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep41/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep41/table_frame.npz"
+ },
+ "42": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep42/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep42/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep42/table_frame.npz"
+ },
+ "43": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep43/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep43/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep43/table_frame.npz"
+ },
+ "44": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep44/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep44/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep44/table_frame.npz"
+ },
+ "45": {
+  "poses": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep45/poses.npz",
+  "hands": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261025-g1-022fece/refs/perc2m/ep45/hands.npz",
+  "table": "/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/hc/in/runs/20261205-refsv2-7a819df/refs/perc2v2c/ep45/table_frame.npz"
+ }
+}

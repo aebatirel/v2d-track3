@@ -1,0 +1,6 @@
+ep18_copied {"mini_sweeper": {"auc": 0.149, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": 0.6, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 10.6}, "mini_dust_pan": {"auc": 0.125, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 8.9, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 7.7}}
+ep18_ik {"mini_sweeper": {"auc": 0.089, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": -3.5, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 14.1}, "mini_dust_pan": {"auc": 0.158, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 5.1, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 6.5}}
+ep18_ikforce {"mini_sweeper": {"auc": 0.085, "hold": [29, 323], "hand": "right", "sim_rise_max_cm": -1.6, "ref_rise_max_cm": 8.4, "hold_add_median_cm": 19.9}, "mini_dust_pan": {"auc": 0.624, "hold": [8, 187], "hand": "left", "sim_rise_max_cm": 1.7, "ref_rise_max_cm": 16.3, "hold_add_median_cm": 6.4}}
+ep39_copied {"mini_dust_pan": {"auc": 0.229, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 10.0, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 15.9}}
+ep39_ik {"mini_dust_pan": {"auc": 0.159, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 2.7, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 20.9}}
+ep39_ikforce {"mini_dust_pan": {"auc": 0.167, "hold": [41, 292], "hand": "right", "sim_rise_max_cm": 8.2, "ref_rise_max_cm": 26.9, "hold_add_median_cm": 17.7}}

@@ -1,0 +1,8 @@
+cd /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/regscore
+for e in 0 2 11 12 13 18 21 22 23 24 26 27 31 39 40 41 42 43 44 45; do
+  src=/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/mt2dl/runs/20261204-meshtrack2-3c18f06/results/meshtrack/v2/ep$e/poses.npz; [ $e = 24 ] && src=/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/idfix/v2_ep24/poses.npz; [ $e = 23 ] && src=/tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/n1f/dl/runs/20261205-n1f-54eb9c4/results/n1f/ep23/poses.npz
+  /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/venv/bin/python mk_vo.py $src now/ep$e.npz; /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/venv/bin/python mk_vo.py /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/sweep25/runs/20261025-sweep-a894083/results/sweep/base/ep$e/poses.npz sweep/ep$e.npz
+  for s in now sweep; do /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/venv/bin/python /home/user/v2d-track3/pipeline/score_registered.py $e $s/ep$e.npz --meshes /home/user/v2d-track3/meshes/library_v2 --t3 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/regscore/t3 --kit /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/n1f/dry/kit/v2d_submission_kit --out $s/ep$e.json > $s/ep$e.log 2>&1 || echo "FAIL $s $e"; done
+  echo ep$e done
+done
+echo ALLDONE

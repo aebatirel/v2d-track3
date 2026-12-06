@@ -1,0 +1,39 @@
+2026-12-05T21:39:59Z code ed540131 ep 39
+2026-12-05T21:40:31Z ep39 lg phase 0 rc=0 32 s
+2026-12-05T21:41:03Z ep39 gpu phase 0 rc=0 32 s
+2026-12-05T21:41:34Z ep39 copied phase 0 rc=0 31 s
+2026-12-05T21:42:05Z ep39 lgfd phase 0 rc=0 31 s
+2026-12-05T21:42:37Z ep39 cpu phase 0 rc=0 32 s
+2026-12-05T21:42:37Z DETAIL ep39 DONE
+2026-12-05T21:52:23Z code ce49e653 ep 39
+2026-12-05T21:52:53Z ep39 ik phase 0 rc=0 30 s
+2026-12-05T21:53:23Z ep39 ikforce phase 0 rc=0 30 s
+2026-12-05T21:53:53Z ep39 cik phase 0 rc=0 30 s
+2026-12-05T21:54:24Z ep39 cikf phase 0 rc=0 31 s
+2026-12-05T21:54:24Z DETAIL ep39 DONE
+2026-12-05T21:39:59Z code ed540131 ep 18
+2026-12-05T21:40:38Z ep18 lg phase 0 rc=0 39 s
+2026-12-05T21:41:17Z ep18 lg phase 1 rc=0 39 s
+2026-12-05T21:41:54Z ep18 gpu phase 0 rc=0 37 s
+2026-12-05T21:42:32Z ep18 gpu phase 1 rc=0 38 s
+2026-12-05T21:43:09Z ep18 copied phase 0 rc=0 37 s
+2026-12-05T21:43:46Z ep18 copied phase 1 rc=0 37 s
+2026-12-05T21:44:22Z ep18 lgfd phase 0 rc=0 36 s
+2026-12-05T21:44:59Z ep18 lgfd phase 1 rc=0 37 s
+2026-12-05T21:45:36Z ep18 cpu phase 0 rc=0 37 s
+2026-12-05T21:46:16Z ep18 cpu phase 1 rc=0 40 s
+2026-12-05T21:46:16Z DETAIL ep18 DONE
+2026-12-05T21:52:23Z code ce49e653 ep 18
+2026-12-05T21:53:00Z ep18 ik phase 0 rc=0 37 s
+2026-12-05T21:53:38Z ep18 ik phase 1 rc=0 38 s
+2026-12-05T21:54:16Z ep18 ikforce phase 0 rc=0 38 s
+2026-12-05T21:54:53Z ep18 ikforce phase 1 rc=0 37 s
+2026-12-05T21:55:29Z ep18 a3 phase 0 rc=0 36 s
+2026-12-05T21:56:03Z ep18 a3 phase 1 rc=0 34 s
+2026-12-05T21:56:03Z DETAIL ep18 DONE
+2026-12-05T21:52:23Z code ce49e653 ep 18
+2026-12-05T21:53:00Z ep18 cik phase 0 rc=0 37 s
+2026-12-05T21:53:37Z ep18 cik phase 1 rc=0 37 s
+2026-12-05T21:54:12Z ep18 cikf phase 0 rc=0 35 s
+2026-12-05T21:54:48Z ep18 cikf phase 1 rc=0 36 s
+2026-12-05T21:54:48Z DETAIL ep18 DONE

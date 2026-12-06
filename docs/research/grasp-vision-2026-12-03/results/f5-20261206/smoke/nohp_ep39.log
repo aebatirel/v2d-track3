@@ -1,0 +1,3 @@
+FLOOR {"auc": 0.1754, "per_object": {"mini_dust_pan": 0.1754}, "max_drift_cm": {"mini_dust_pan": 0.13}, "settle_dz_mm": {"mini_dust_pan": -0.86}} 0s
+SELECT {"object": "mini_dust_pan", "hand": "right", "g": 46, "onset_recomputed": 47, "hold": [41, 292], "load_frames": 12, "load_N_max": 3.4, "cand_stats": {"samples": 800, "inner": 0, "no_exit": 3, "width": 52, "exit_angle": 442, "poses": 3636, "kept": 32, "load_feasible": 32, "Fmin_le_35": 32}, "human": null, "arms": {"G2": {"D_cm": 0.0, "Fmin_N": 0.0, "F_N": 10.0, "width_mm": 10.3, "approach_up": 0.852, "pen_other_mm": -0.0}, "G4": {"D_cm": 0.0, "Fmin_N": 0.0, "F_N": 10.0, "width_mm": 10.3, "approach_up": 0.852, "pen_other_mm": -0.0}}} 4s
+DONE 4.1

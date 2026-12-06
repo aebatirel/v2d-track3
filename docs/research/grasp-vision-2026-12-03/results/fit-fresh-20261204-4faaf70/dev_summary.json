@@ -1,0 +1,1931 @@
+{
+ "v0": {
+  "cfg": {},
+  "summary": {
+   "holds": 8,
+   "holds_registered": 5,
+   "lifted_frames": 571,
+   "mp": {
+    "feasibility": 0.813,
+    "median_thumb_share": 0.298
+   },
+   "prox10_T": {
+    "feasibility": 0.774,
+    "within10_registered": 0.821,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 64.0
+   },
+   "prox10_A": {
+    "feasibility": 0.926,
+    "within10_registered": 0.849,
+    "median_thumb_share": 0.894,
+    "contacts_per_frame_p50": 71.0
+   },
+   "gate10_T": {
+    "feasibility": 0.771,
+    "within10_registered": 0.84,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 53.0
+   },
+   "gate10_A": {
+    "feasibility": 0.926,
+    "within10_registered": 0.878,
+    "median_thumb_share": 0.88,
+    "contacts_per_frame_p50": 56.0
+   },
+   "grasp_T": {
+    "opposition": 0.628,
+    "penetration": 0.0,
+    "plausible": 0.628,
+    "frames": 670
+   },
+   "image_px_T_median_over_holds": 38.24,
+   "grasp_A": {
+    "opposition": 0.89,
+    "penetration": 0.0,
+    "plausible": 0.89,
+    "frames": 670
+   },
+   "image_px_A_median_over_holds": 24.1
+  },
+  "holds": [
+   {
+    "episode": 18,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     11,
+     187
+    ],
+    "matched": 176,
+    "B_fallback": 4,
+    "registration_residual_mm": 3.9,
+    "grasp": {
+     "T": {
+      "frames": 176,
+      "opposition": 169,
+      "penetration": 0,
+      "plausible": 169
+     },
+     "A": {
+      "frames": 176,
+      "opposition": 176,
+      "penetration": 0,
+      "plausible": 176
+     }
+    },
+    "image_px": {
+     "T": 37.93,
+     "A": 22.89
+    },
+    "fit": {
+     "first": {
+      "2d": 4.8318,
+      "3d": 1.0562,
+      "pen": 0.1599,
+      "con": 3.4341,
+      "temp": 8.4807,
+      "prior": 1.0207
+     },
+     "last": {
+      "2d": 3.2911,
+      "3d": 0.9582,
+      "pen": 0.0,
+      "con": 1.0809,
+      "temp": 0.2882,
+      "prior": 0.9921
+     },
+     "mean_root_deg": 3.45,
+     "mean_t_mm": 12.03,
+     "mean_joint_deg": 4.05,
+     "seconds": 82.7
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     61,
+     219
+    ],
+    "matched": 158,
+    "B_fallback": 48,
+    "registration_residual_mm": 5.8,
+    "grasp": {
+     "T": {
+      "frames": 158,
+      "opposition": 61,
+      "penetration": 0,
+      "plausible": 61
+     },
+     "A": {
+      "frames": 158,
+      "opposition": 154,
+      "penetration": 0,
+      "plausible": 154
+     }
+    },
+    "image_px": {
+     "T": 30.55,
+     "A": 21.83
+    },
+    "fit": {
+     "first": {
+      "2d": 3.8094,
+      "3d": 1.1111,
+      "pen": 0.2579,
+      "con": 3.6204,
+      "temp": 6.2622,
+      "prior": 1.6392
+     },
+     "last": {
+      "2d": 2.9596,
+      "3d": 1.0465,
+      "pen": 0.0309,
+      "con": 1.2618,
+      "temp": 0.5653,
+      "prior": 1.58
+     },
+     "mean_root_deg": 7.08,
+     "mean_t_mm": 22.47,
+     "mean_joint_deg": 3.75,
+     "seconds": 71.4
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     251,
+     323
+    ],
+    "matched": 72,
+    "B_fallback": 0,
+    "registration_residual_mm": 3.1,
+    "grasp": {
+     "T": {
+      "frames": 72,
+      "opposition": 11,
+      "penetration": 0,
+      "plausible": 11
+     },
+     "A": {
+      "frames": 72,
+      "opposition": 37,
+      "penetration": 0,
+      "plausible": 37
+     }
+    },
+    "image_px": {
+     "T": 26.27,
+     "A": 14.32
+    },
+    "fit": {
+     "first": {
+      "2d": 2.9162,
+      "3d": 0.8511,
+      "pen": 0.0897,
+      "con": 4.3148,
+      "temp": 2.8047,
+      "prior": 0.8834
+     },
+     "last": {
+      "2d": 1.7902,
+      "3d": 0.5963,
+      "pen": 0.0241,
+      "con": 1.2931,
+      "temp": 0.242,
+      "prior": 0.7366
+     },
+     "mean_root_deg": 3.04,
+     "mean_t_mm": 13.92,
+     "mean_joint_deg": 3.78,
+     "seconds": 27.0
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "l",
+    "frames": [
+     3,
+     202
+    ],
+    "matched": 199,
+    "B_fallback": 28,
+    "registration_residual_mm": 155.3,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 55.25,
+     "A": 43.98
+    },
+    "fit": {
+     "first": {
+      "2d": 8.9548,
+      "3d": 2.3227,
+      "pen": 5.6699,
+      "con": 32.2774,
+      "temp": 872.5526,
+      "prior": 49.9749
+     },
+     "last": {
+      "2d": 12.9204,
+      "3d": 4.2844,
+      "pen": 0.0243,
+      "con": 1.3938,
+      "temp": 38.229,
+      "prior": 120.8907
+     },
+     "mean_root_deg": 14.68,
+     "mean_t_mm": 143.24,
+     "mean_joint_deg": 6.81,
+     "seconds": 82.6
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "r",
+    "frames": [
+     37,
+     78
+    ],
+    "matched": 41,
+    "B_fallback": 1,
+    "registration_residual_mm": 182.9,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 56.03,
+     "A": 84.79
+    },
+    "fit": {
+     "first": {
+      "2d": 10.0909,
+      "3d": 2.9407,
+      "pen": 61.198,
+      "con": 14.1965,
+      "temp": 2669.9209,
+      "prior": 36.9058
+     },
+     "last": {
+      "2d": 21.894,
+      "3d": 5.4822,
+      "pen": 0.0405,
+      "con": 1.1575,
+      "temp": 56.5431,
+      "prior": 101.2757
+     },
+     "mean_root_deg": 9.51,
+     "mean_t_mm": 141.02,
+     "mean_joint_deg": 6.73,
+     "seconds": 12.6
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_1",
+    "hand": "r",
+    "frames": [
+     105,
+     244
+    ],
+    "matched": 139,
+    "B_fallback": 8,
+    "registration_residual_mm": 172.1,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 38.55,
+     "A": 25.31
+    },
+    "fit": {
+     "first": {
+      "2d": 5.0456,
+      "3d": 1.1666,
+      "pen": 0.377,
+      "con": 4.1021,
+      "temp": 6.5548,
+      "prior": 1.7045
+     },
+     "last": {
+      "2d": 3.5497,
+      "3d": 0.9414,
+      "pen": 0.0167,
+      "con": 1.0961,
+      "temp": 0.467,
+      "prior": 1.597
+     },
+     "mean_root_deg": 5.89,
+     "mean_t_mm": 15.14,
+     "mean_joint_deg": 3.97,
+     "seconds": 56.9
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     44,
+     103
+    ],
+    "matched": 59,
+    "B_fallback": 0,
+    "registration_residual_mm": 7.1,
+    "grasp": {
+     "T": {
+      "frames": 59,
+      "opposition": 52,
+      "penetration": 0,
+      "plausible": 52
+     },
+     "A": {
+      "frames": 59,
+      "opposition": 59,
+      "penetration": 0,
+      "plausible": 59
+     }
+    },
+    "image_px": {
+     "T": 36.11,
+     "A": 19.08
+    },
+    "fit": {
+     "first": {
+      "2d": 3.6032,
+      "3d": 0.5224,
+      "pen": 0.1183,
+      "con": 3.7226,
+      "temp": 5.4564,
+      "prior": 0.6291
+     },
+     "last": {
+      "2d": 2.7354,
+      "3d": 0.5244,
+      "pen": 0.0,
+      "con": 1.4589,
+      "temp": 0.2785,
+      "prior": 0.5815
+     },
+     "mean_root_deg": 3.89,
+     "mean_t_mm": 11.37,
+     "mean_joint_deg": 3.31,
+     "seconds": 22.4
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "r",
+    "frames": [
+     70,
+     292
+    ],
+    "matched": 205,
+    "B_fallback": 61,
+    "registration_residual_mm": 7.2,
+    "grasp": {
+     "T": {
+      "frames": 205,
+      "opposition": 128,
+      "penetration": 0,
+      "plausible": 128
+     },
+     "A": {
+      "frames": 205,
+      "opposition": 170,
+      "penetration": 0,
+      "plausible": 170
+     }
+    },
+    "image_px": {
+     "T": 44.34,
+     "A": 27.0
+    },
+    "fit": {
+     "first": {
+      "2d": 5.8095,
+      "3d": 1.2831,
+      "pen": 0.2452,
+      "con": 3.7761,
+      "temp": 10.9346,
+      "prior": 4.215
+     },
+     "last": {
+      "2d": 4.1524,
+      "3d": 1.1025,
+      "pen": 0.0001,
+      "con": 1.4001,
+      "temp": 1.956,
+      "prior": 4.8127
+     },
+     "mean_root_deg": 10.07,
+     "mean_t_mm": 39.28,
+     "mean_joint_deg": 4.6,
+     "seconds": 98.7
+    }
+   }
+  ]
+ },
+ "v1": {
+  "cfg": {
+   "w2d": 4.0
+  },
+  "summary": {
+   "holds": 8,
+   "holds_registered": 5,
+   "lifted_frames": 571,
+   "mp": {
+    "feasibility": 0.813,
+    "median_thumb_share": 0.298
+   },
+   "prox10_T": {
+    "feasibility": 0.774,
+    "within10_registered": 0.821,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 64.0
+   },
+   "prox10_A": {
+    "feasibility": 0.925,
+    "within10_registered": 0.841,
+    "median_thumb_share": 0.979,
+    "contacts_per_frame_p50": 66.0
+   },
+   "gate10_T": {
+    "feasibility": 0.771,
+    "within10_registered": 0.84,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 53.0
+   },
+   "gate10_A": {
+    "feasibility": 0.921,
+    "within10_registered": 0.865,
+    "median_thumb_share": 0.972,
+    "contacts_per_frame_p50": 51.0
+   },
+   "grasp_T": {
+    "opposition": 0.628,
+    "penetration": 0.0,
+    "plausible": 0.628,
+    "frames": 670
+   },
+   "image_px_T_median_over_holds": 38.24,
+   "grasp_A": {
+    "opposition": 0.934,
+    "penetration": 0.0,
+    "plausible": 0.934,
+    "frames": 670
+   },
+   "image_px_A_median_over_holds": 15.385
+  },
+  "holds": [
+   {
+    "episode": 18,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     11,
+     187
+    ],
+    "matched": 176,
+    "B_fallback": 4,
+    "registration_residual_mm": 3.9,
+    "grasp": {
+     "T": {
+      "frames": 176,
+      "opposition": 169,
+      "penetration": 0,
+      "plausible": 169
+     },
+     "A": {
+      "frames": 176,
+      "opposition": 175,
+      "penetration": 0,
+      "plausible": 175
+     }
+    },
+    "image_px": {
+     "T": 37.93,
+     "A": 16.2
+    },
+    "fit": {
+     "first": {
+      "2d": 3.7796,
+      "3d": 0.9544,
+      "pen": 0.2103,
+      "con": 3.4289,
+      "temp": 3.6615,
+      "prior": 1.1775
+     },
+     "last": {
+      "2d": 2.395,
+      "3d": 0.9188,
+      "pen": 0.0,
+      "con": 1.0681,
+      "temp": 0.4861,
+      "prior": 2.0863
+     },
+     "mean_root_deg": 7.65,
+     "mean_t_mm": 13.44,
+     "mean_joint_deg": 6.94,
+     "seconds": 83.1
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     61,
+     219
+    ],
+    "matched": 158,
+    "B_fallback": 48,
+    "registration_residual_mm": 5.8,
+    "grasp": {
+     "T": {
+      "frames": 158,
+      "opposition": 61,
+      "penetration": 0,
+      "plausible": 61
+     },
+     "A": {
+      "frames": 158,
+      "opposition": 158,
+      "penetration": 0,
+      "plausible": 158
+     }
+    },
+    "image_px": {
+     "T": 30.55,
+     "A": 14.82
+    },
+    "fit": {
+     "first": {
+      "2d": 3.1935,
+      "3d": 1.0943,
+      "pen": 0.2852,
+      "con": 3.2168,
+      "temp": 5.0139,
+      "prior": 1.7201
+     },
+     "last": {
+      "2d": 1.7343,
+      "3d": 1.0211,
+      "pen": 0.0323,
+      "con": 1.3399,
+      "temp": 0.9829,
+      "prior": 2.6307
+     },
+     "mean_root_deg": 14.17,
+     "mean_t_mm": 27.26,
+     "mean_joint_deg": 5.18,
+     "seconds": 69.7
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     251,
+     323
+    ],
+    "matched": 72,
+    "B_fallback": 0,
+    "registration_residual_mm": 3.1,
+    "grasp": {
+     "T": {
+      "frames": 72,
+      "opposition": 11,
+      "penetration": 0,
+      "plausible": 11
+     },
+     "A": {
+      "frames": 72,
+      "opposition": 70,
+      "penetration": 0,
+      "plausible": 70
+     }
+    },
+    "image_px": {
+     "T": 26.27,
+     "A": 10.73
+    },
+    "fit": {
+     "first": {
+      "2d": 2.1472,
+      "3d": 0.7911,
+      "pen": 0.0825,
+      "con": 2.392,
+      "temp": 1.9867,
+      "prior": 0.8649
+     },
+     "last": {
+      "2d": 1.1218,
+      "3d": 0.6812,
+      "pen": 0.0176,
+      "con": 1.5818,
+      "temp": 0.3096,
+      "prior": 1.6716
+     },
+     "mean_root_deg": 8.93,
+     "mean_t_mm": 21.26,
+     "mean_joint_deg": 5.64,
+     "seconds": 26.4
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "l",
+    "frames": [
+     3,
+     202
+    ],
+    "matched": 199,
+    "B_fallback": 28,
+    "registration_residual_mm": 155.3,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 55.25,
+     "A": 24.57
+    },
+    "fit": {
+     "first": {
+      "2d": 7.1971,
+      "3d": 2.2403,
+      "pen": 5.4644,
+      "con": 31.449,
+      "temp": 873.8768,
+      "prior": 50.1439
+     },
+     "last": {
+      "2d": 7.9576,
+      "3d": 3.9361,
+      "pen": 0.0433,
+      "con": 1.4526,
+      "temp": 43.1762,
+      "prior": 121.3068
+     },
+     "mean_root_deg": 20.09,
+     "mean_t_mm": 141.18,
+     "mean_joint_deg": 9.98,
+     "seconds": 81.9
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "r",
+    "frames": [
+     37,
+     78
+    ],
+    "matched": 41,
+    "B_fallback": 1,
+    "registration_residual_mm": 182.9,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 56.03,
+     "A": 48.21
+    },
+    "fit": {
+     "first": {
+      "2d": 8.9623,
+      "3d": 2.8663,
+      "pen": 61.0761,
+      "con": 13.8201,
+      "temp": 2669.022,
+      "prior": 37.1192
+     },
+     "last": {
+      "2d": 15.1939,
+      "3d": 4.3571,
+      "pen": 0.0972,
+      "con": 1.1323,
+      "temp": 63.8561,
+      "prior": 97.0911
+     },
+     "mean_root_deg": 10.98,
+     "mean_t_mm": 122.41,
+     "mean_joint_deg": 9.44,
+     "seconds": 16.3
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_1",
+    "hand": "r",
+    "frames": [
+     105,
+     244
+    ],
+    "matched": 139,
+    "B_fallback": 8,
+    "registration_residual_mm": 172.1,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 38.55,
+     "A": 15.95
+    },
+    "fit": {
+     "first": {
+      "2d": 3.9869,
+      "3d": 1.137,
+      "pen": 0.3444,
+      "con": 4.1677,
+      "temp": 4.6012,
+      "prior": 1.9541
+     },
+     "last": {
+      "2d": 2.2445,
+      "3d": 0.8874,
+      "pen": 0.0192,
+      "con": 1.2416,
+      "temp": 0.7707,
+      "prior": 2.8946
+     },
+     "mean_root_deg": 12.42,
+     "mean_t_mm": 17.17,
+     "mean_joint_deg": 7.1,
+     "seconds": 59.5
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     44,
+     103
+    ],
+    "matched": 59,
+    "B_fallback": 0,
+    "registration_residual_mm": 7.1,
+    "grasp": {
+     "T": {
+      "frames": 59,
+      "opposition": 52,
+      "penetration": 0,
+      "plausible": 52
+     },
+     "A": {
+      "frames": 59,
+      "opposition": 56,
+      "penetration": 0,
+      "plausible": 56
+     }
+    },
+    "image_px": {
+     "T": 36.11,
+     "A": 13.08
+    },
+    "fit": {
+     "first": {
+      "2d": 3.102,
+      "3d": 0.483,
+      "pen": 0.1199,
+      "con": 3.1381,
+      "temp": 2.5705,
+      "prior": 0.995
+     },
+     "last": {
+      "2d": 1.8709,
+      "3d": 0.6342,
+      "pen": 0.0,
+      "con": 1.8179,
+      "temp": 0.5287,
+      "prior": 1.3142
+     },
+     "mean_root_deg": 8.31,
+     "mean_t_mm": 15.62,
+     "mean_joint_deg": 4.49,
+     "seconds": 21.4
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "r",
+    "frames": [
+     70,
+     292
+    ],
+    "matched": 205,
+    "B_fallback": 61,
+    "registration_residual_mm": 7.2,
+    "grasp": {
+     "T": {
+      "frames": 205,
+      "opposition": 128,
+      "penetration": 0,
+      "plausible": 128
+     },
+     "A": {
+      "frames": 205,
+      "opposition": 167,
+      "penetration": 0,
+      "plausible": 167
+     }
+    },
+    "image_px": {
+     "T": 44.34,
+     "A": 13.37
+    },
+    "fit": {
+     "first": {
+      "2d": 4.8205,
+      "3d": 1.2201,
+      "pen": 0.3011,
+      "con": 3.7693,
+      "temp": 9.7419,
+      "prior": 4.5624
+     },
+     "last": {
+      "2d": 2.1871,
+      "3d": 1.075,
+      "pen": 0.0001,
+      "con": 1.5677,
+      "temp": 2.4975,
+      "prior": 6.9012
+     },
+     "mean_root_deg": 18.54,
+     "mean_t_mm": 44.76,
+     "mean_joint_deg": 7.5,
+     "seconds": 96.9
+    }
+   }
+  ]
+ },
+ "v2": {
+  "cfg": {
+   "w2d": 4.0,
+   "tcap_mm": 30
+  },
+  "summary": {
+   "holds": 8,
+   "holds_registered": 5,
+   "lifted_frames": 571,
+   "mp": {
+    "feasibility": 0.813,
+    "median_thumb_share": 0.298
+   },
+   "prox10_T": {
+    "feasibility": 0.774,
+    "within10_registered": 0.821,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 64.0
+   },
+   "prox10_A": {
+    "feasibility": 0.935,
+    "within10_registered": 0.842,
+    "median_thumb_share": 0.971,
+    "contacts_per_frame_p50": 66.0
+   },
+   "gate10_T": {
+    "feasibility": 0.771,
+    "within10_registered": 0.84,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 53.0
+   },
+   "gate10_A": {
+    "feasibility": 0.932,
+    "within10_registered": 0.864,
+    "median_thumb_share": 0.964,
+    "contacts_per_frame_p50": 51.0
+   },
+   "grasp_T": {
+    "opposition": 0.628,
+    "penetration": 0.0,
+    "plausible": 0.628,
+    "frames": 670
+   },
+   "image_px_T_median_over_holds": 38.24,
+   "grasp_A": {
+    "opposition": 0.946,
+    "penetration": 0.0,
+    "plausible": 0.946,
+    "frames": 670
+   },
+   "image_px_A_median_over_holds": 15.455
+  },
+  "holds": [
+   {
+    "episode": 18,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     11,
+     187
+    ],
+    "matched": 176,
+    "B_fallback": 4,
+    "registration_residual_mm": 3.9,
+    "grasp": {
+     "T": {
+      "frames": 176,
+      "opposition": 169,
+      "penetration": 0,
+      "plausible": 169
+     },
+     "A": {
+      "frames": 176,
+      "opposition": 175,
+      "penetration": 0,
+      "plausible": 175
+     }
+    },
+    "image_px": {
+     "T": 37.93,
+     "A": 16.21
+    },
+    "fit": {
+     "first": {
+      "2d": 4.2729,
+      "3d": 0.9914,
+      "pen": 0.1354,
+      "con": 3.0661,
+      "temp": 4.7201,
+      "cap": 0.0,
+      "prior": 1.138
+     },
+     "last": {
+      "2d": 2.4025,
+      "3d": 0.9191,
+      "pen": 0.0,
+      "con": 1.0744,
+      "temp": 0.4861,
+      "cap": 0.0,
+      "prior": 2.0713
+     },
+     "mean_root_deg": 7.52,
+     "mean_t_mm": 13.4,
+     "mean_joint_deg": 6.92,
+     "share_t_over_50mm": 0.023,
+     "seconds": 82.1
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     61,
+     219
+    ],
+    "matched": 158,
+    "B_fallback": 48,
+    "registration_residual_mm": 5.8,
+    "grasp": {
+     "T": {
+      "frames": 158,
+      "opposition": 61,
+      "penetration": 0,
+      "plausible": 61
+     },
+     "A": {
+      "frames": 158,
+      "opposition": 158,
+      "penetration": 0,
+      "plausible": 158
+     }
+    },
+    "image_px": {
+     "T": 30.55,
+     "A": 14.7
+    },
+    "fit": {
+     "first": {
+      "2d": 3.2743,
+      "3d": 1.0918,
+      "pen": 0.3056,
+      "con": 3.668,
+      "temp": 5.8477,
+      "cap": 0.0,
+      "prior": 1.8206
+     },
+     "last": {
+      "2d": 1.7339,
+      "3d": 1.0075,
+      "pen": 0.0318,
+      "con": 1.3318,
+      "temp": 1.0011,
+      "cap": 0.0,
+      "prior": 2.6655
+     },
+     "mean_root_deg": 14.07,
+     "mean_t_mm": 27.46,
+     "mean_joint_deg": 5.14,
+     "share_t_over_50mm": 0.133,
+     "seconds": 73.9
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     251,
+     323
+    ],
+    "matched": 72,
+    "B_fallback": 0,
+    "registration_residual_mm": 3.1,
+    "grasp": {
+     "T": {
+      "frames": 72,
+      "opposition": 11,
+      "penetration": 0,
+      "plausible": 11
+     },
+     "A": {
+      "frames": 72,
+      "opposition": 70,
+      "penetration": 0,
+      "plausible": 70
+     }
+    },
+    "image_px": {
+     "T": 26.27,
+     "A": 10.72
+    },
+    "fit": {
+     "first": {
+      "2d": 2.3603,
+      "3d": 0.9421,
+      "pen": 0.0561,
+      "con": 4.3928,
+      "temp": 2.4093,
+      "cap": 0.0,
+      "prior": 1.0542
+     },
+     "last": {
+      "2d": 1.1196,
+      "3d": 0.692,
+      "pen": 0.0158,
+      "con": 1.5904,
+      "temp": 0.2791,
+      "cap": 0.0,
+      "prior": 1.6464
+     },
+     "mean_root_deg": 8.88,
+     "mean_t_mm": 20.96,
+     "mean_joint_deg": 5.63,
+     "share_t_over_50mm": 0.0,
+     "seconds": 26.3
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "l",
+    "frames": [
+     3,
+     202
+    ],
+    "matched": 199,
+    "B_fallback": 28,
+    "registration_residual_mm": 155.3,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 55.25,
+     "A": 22.9
+    },
+    "fit": {
+     "first": {
+      "2d": 5.072,
+      "3d": 1.2742,
+      "pen": 3.1214,
+      "con": 12.6408,
+      "temp": 1185.9185,
+      "cap": 1.8486,
+      "prior": 43.8269
+     },
+     "last": {
+      "2d": 3.4228,
+      "3d": 1.6828,
+      "pen": 0.0204,
+      "con": 1.47,
+      "temp": 29.4211,
+      "cap": 0.0409,
+      "prior": 148.4407
+     },
+     "mean_root_deg": 18.58,
+     "mean_t_mm": 109.8,
+     "mean_joint_deg": 10.04,
+     "share_t_over_50mm": 0.141,
+     "seconds": 82.2
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "r",
+    "frames": [
+     37,
+     78
+    ],
+    "matched": 41,
+    "B_fallback": 1,
+    "registration_residual_mm": 182.9,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 56.03,
+     "A": 40.59
+    },
+    "fit": {
+     "first": {
+      "2d": 6.8649,
+      "3d": 1.5204,
+      "pen": 3.8879,
+      "con": 3.7206,
+      "temp": 3452.5023,
+      "cap": 5.3628,
+      "prior": 28.1037
+     },
+     "last": {
+      "2d": 4.568,
+      "3d": 1.3196,
+      "pen": 0.0636,
+      "con": 1.0985,
+      "temp": 21.5516,
+      "cap": 0.0112,
+      "prior": 112.442
+     },
+     "mean_root_deg": 9.38,
+     "mean_t_mm": 66.84,
+     "mean_joint_deg": 9.35,
+     "share_t_over_50mm": 0.024,
+     "seconds": 11.5
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_1",
+    "hand": "r",
+    "frames": [
+     105,
+     244
+    ],
+    "matched": 139,
+    "B_fallback": 8,
+    "registration_residual_mm": 172.1,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 38.55,
+     "A": 16.26
+    },
+    "fit": {
+     "first": {
+      "2d": 4.1874,
+      "3d": 1.0999,
+      "pen": 0.3772,
+      "con": 4.5496,
+      "temp": 5.9215,
+      "cap": 0.0001,
+      "prior": 2.0127
+     },
+     "last": {
+      "2d": 2.2523,
+      "3d": 0.8779,
+      "pen": 0.0191,
+      "con": 1.2336,
+      "temp": 0.7853,
+      "cap": 0.0002,
+      "prior": 2.9596
+     },
+     "mean_root_deg": 12.44,
+     "mean_t_mm": 16.81,
+     "mean_joint_deg": 7.13,
+     "share_t_over_50mm": 0.058,
+     "seconds": 57.4
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     44,
+     103
+    ],
+    "matched": 59,
+    "B_fallback": 0,
+    "registration_residual_mm": 7.1,
+    "grasp": {
+     "T": {
+      "frames": 59,
+      "opposition": 52,
+      "penetration": 0,
+      "plausible": 52
+     },
+     "A": {
+      "frames": 59,
+      "opposition": 55,
+      "penetration": 0,
+      "plausible": 55
+     }
+    },
+    "image_px": {
+     "T": 36.11,
+     "A": 13.08
+    },
+    "fit": {
+     "first": {
+      "2d": 3.2074,
+      "3d": 0.4895,
+      "pen": 0.1825,
+      "con": 3.7628,
+      "temp": 3.2331,
+      "cap": 0.0,
+      "prior": 1.0497
+     },
+     "last": {
+      "2d": 1.8697,
+      "3d": 0.6369,
+      "pen": 0.0,
+      "con": 1.8114,
+      "temp": 0.5329,
+      "cap": 0.0,
+      "prior": 1.3011
+     },
+     "mean_root_deg": 8.2,
+     "mean_t_mm": 15.47,
+     "mean_joint_deg": 4.49,
+     "share_t_over_50mm": 0.0,
+     "seconds": 21.0
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "r",
+    "frames": [
+     70,
+     292
+    ],
+    "matched": 205,
+    "B_fallback": 61,
+    "registration_residual_mm": 7.2,
+    "grasp": {
+     "T": {
+      "frames": 205,
+      "opposition": 128,
+      "penetration": 0,
+      "plausible": 128
+     },
+     "A": {
+      "frames": 205,
+      "opposition": 176,
+      "penetration": 0,
+      "plausible": 176
+     }
+    },
+    "image_px": {
+     "T": 44.34,
+     "A": 13.66
+    },
+    "fit": {
+     "first": {
+      "2d": 4.9787,
+      "3d": 1.2335,
+      "pen": 0.3131,
+      "con": 4.15,
+      "temp": 10.1639,
+      "cap": 0.0,
+      "prior": 4.5779
+     },
+     "last": {
+      "2d": 2.2365,
+      "3d": 1.0079,
+      "pen": 0.0001,
+      "con": 1.5397,
+      "temp": 2.5235,
+      "cap": 0.0009,
+      "prior": 7.189
+     },
+     "mean_root_deg": 18.17,
+     "mean_t_mm": 44.33,
+     "mean_joint_deg": 7.49,
+     "share_t_over_50mm": 0.293,
+     "seconds": 89.9
+    }
+   }
+  ]
+ },
+ "v3": {
+  "cfg": {
+   "w2d": 4.0,
+   "tcap_mm": 30,
+   "w3d": 1.0
+  },
+  "summary": {
+   "holds": 8,
+   "holds_registered": 5,
+   "lifted_frames": 571,
+   "mp": {
+    "feasibility": 0.813,
+    "median_thumb_share": 0.298
+   },
+   "prox10_T": {
+    "feasibility": 0.774,
+    "within10_registered": 0.821,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 64.0
+   },
+   "prox10_A": {
+    "feasibility": 0.939,
+    "within10_registered": 0.841,
+    "median_thumb_share": 0.946,
+    "contacts_per_frame_p50": 66.0
+   },
+   "gate10_T": {
+    "feasibility": 0.771,
+    "within10_registered": 0.84,
+    "median_thumb_share": 0.666,
+    "contacts_per_frame_p50": 53.0
+   },
+   "gate10_A": {
+    "feasibility": 0.933,
+    "within10_registered": 0.864,
+    "median_thumb_share": 0.946,
+    "contacts_per_frame_p50": 51.0
+   },
+   "grasp_T": {
+    "opposition": 0.628,
+    "penetration": 0.0,
+    "plausible": 0.628,
+    "frames": 670
+   },
+   "image_px_T_median_over_holds": 38.24,
+   "grasp_A": {
+    "opposition": 0.933,
+    "penetration": 0.0,
+    "plausible": 0.933,
+    "frames": 670
+   },
+   "image_px_A_median_over_holds": 15.435
+  },
+  "holds": [
+   {
+    "episode": 18,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     11,
+     187
+    ],
+    "matched": 176,
+    "B_fallback": 4,
+    "registration_residual_mm": 3.9,
+    "grasp": {
+     "T": {
+      "frames": 176,
+      "opposition": 169,
+      "penetration": 0,
+      "plausible": 169
+     },
+     "A": {
+      "frames": 176,
+      "opposition": 175,
+      "penetration": 0,
+      "plausible": 175
+     }
+    },
+    "image_px": {
+     "T": 37.93,
+     "A": 15.82
+    },
+    "fit": {
+     "first": {
+      "2d": 4.2533,
+      "3d": 0.9855,
+      "pen": 0.1335,
+      "con": 3.074,
+      "temp": 4.6995,
+      "cap": 0.0,
+      "prior": 1.1431
+     },
+     "last": {
+      "2d": 2.3927,
+      "3d": 0.8996,
+      "pen": 0.0,
+      "con": 1.0773,
+      "temp": 0.4907,
+      "cap": 0.0,
+      "prior": 2.1044
+     },
+     "mean_root_deg": 8.02,
+     "mean_t_mm": 13.75,
+     "mean_joint_deg": 6.91,
+     "share_t_over_50mm": 0.023,
+     "seconds": 81.8
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     61,
+     219
+    ],
+    "matched": 158,
+    "B_fallback": 48,
+    "registration_residual_mm": 5.8,
+    "grasp": {
+     "T": {
+      "frames": 158,
+      "opposition": 61,
+      "penetration": 0,
+      "plausible": 61
+     },
+     "A": {
+      "frames": 158,
+      "opposition": 158,
+      "penetration": 0,
+      "plausible": 158
+     }
+    },
+    "image_px": {
+     "T": 30.55,
+     "A": 15.05
+    },
+    "fit": {
+     "first": {
+      "2d": 3.3015,
+      "3d": 1.0821,
+      "pen": 0.3182,
+      "con": 3.6653,
+      "temp": 5.8869,
+      "cap": 0.0,
+      "prior": 1.844
+     },
+     "last": {
+      "2d": 1.7432,
+      "3d": 0.9168,
+      "pen": 0.0323,
+      "con": 1.3282,
+      "temp": 0.999,
+      "cap": 0.0,
+      "prior": 2.7422
+     },
+     "mean_root_deg": 14.21,
+     "mean_t_mm": 28.56,
+     "mean_joint_deg": 5.15,
+     "share_t_over_50mm": 0.133,
+     "seconds": 73.3
+    }
+   },
+   {
+    "episode": 18,
+    "object": "mini_sweeper",
+    "hand": "r",
+    "frames": [
+     251,
+     323
+    ],
+    "matched": 72,
+    "B_fallback": 0,
+    "registration_residual_mm": 3.1,
+    "grasp": {
+     "T": {
+      "frames": 72,
+      "opposition": 11,
+      "penetration": 0,
+      "plausible": 11
+     },
+     "A": {
+      "frames": 72,
+      "opposition": 58,
+      "penetration": 0,
+      "plausible": 58
+     }
+    },
+    "image_px": {
+     "T": 26.27,
+     "A": 11.31
+    },
+    "fit": {
+     "first": {
+      "2d": 2.351,
+      "3d": 0.9092,
+      "pen": 0.0568,
+      "con": 4.2526,
+      "temp": 2.3724,
+      "cap": 0.0,
+      "prior": 1.0488
+     },
+     "last": {
+      "2d": 1.1345,
+      "3d": 0.5949,
+      "pen": 0.018,
+      "con": 1.5245,
+      "temp": 0.2821,
+      "cap": 0.0,
+      "prior": 1.6668
+     },
+     "mean_root_deg": 8.82,
+     "mean_t_mm": 21.97,
+     "mean_joint_deg": 5.47,
+     "share_t_over_50mm": 0.0,
+     "seconds": 26.8
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "l",
+    "frames": [
+     3,
+     202
+    ],
+    "matched": 199,
+    "B_fallback": 28,
+    "registration_residual_mm": 155.3,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 55.25,
+     "A": 22.85
+    },
+    "fit": {
+     "first": {
+      "2d": 5.056,
+      "3d": 1.2471,
+      "pen": 3.1228,
+      "con": 12.6904,
+      "temp": 1186.0074,
+      "cap": 1.8511,
+      "prior": 43.8162
+     },
+     "last": {
+      "2d": 3.433,
+      "3d": 1.5316,
+      "pen": 0.0191,
+      "con": 1.495,
+      "temp": 29.4611,
+      "cap": 0.0403,
+      "prior": 148.3755
+     },
+     "mean_root_deg": 18.49,
+     "mean_t_mm": 108.5,
+     "mean_joint_deg": 9.95,
+     "share_t_over_50mm": 0.141,
+     "seconds": 82.4
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_2",
+    "hand": "r",
+    "frames": [
+     37,
+     78
+    ],
+    "matched": 41,
+    "B_fallback": 1,
+    "registration_residual_mm": 182.9,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 56.03,
+     "A": 40.97
+    },
+    "fit": {
+     "first": {
+      "2d": 6.8535,
+      "3d": 1.5062,
+      "pen": 3.8822,
+      "con": 3.7322,
+      "temp": 3452.8817,
+      "cap": 5.3556,
+      "prior": 28.104
+     },
+     "last": {
+      "2d": 4.5578,
+      "3d": 1.2783,
+      "pen": 0.0653,
+      "con": 1.0824,
+      "temp": 21.6049,
+      "cap": 0.0103,
+      "prior": 112.4773
+     },
+     "mean_root_deg": 9.43,
+     "mean_t_mm": 66.19,
+     "mean_joint_deg": 9.47,
+     "share_t_over_50mm": 0.024,
+     "seconds": 11.1
+    }
+   },
+   {
+    "episode": 24,
+    "object": "wooden_piece_1",
+    "hand": "r",
+    "frames": [
+     105,
+     244
+    ],
+    "matched": 139,
+    "B_fallback": 8,
+    "registration_residual_mm": 172.1,
+    "grasp": {
+     "T": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     },
+     "A": {
+      "frames": 0,
+      "opposition": 0,
+      "penetration": 0,
+      "plausible": 0
+     }
+    },
+    "image_px": {
+     "T": 38.55,
+     "A": 16.6
+    },
+    "fit": {
+     "first": {
+      "2d": 4.1768,
+      "3d": 1.0738,
+      "pen": 0.3643,
+      "con": 4.5454,
+      "temp": 6.1209,
+      "cap": 0.0001,
+      "prior": 2.0169
+     },
+     "last": {
+      "2d": 2.2514,
+      "3d": 0.7837,
+      "pen": 0.0189,
+      "con": 1.2436,
+      "temp": 0.7873,
+      "cap": 0.0002,
+      "prior": 3.0474
+     },
+     "mean_root_deg": 12.65,
+     "mean_t_mm": 17.67,
+     "mean_joint_deg": 7.21,
+     "share_t_over_50mm": 0.058,
+     "seconds": 56.0
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "l",
+    "frames": [
+     44,
+     103
+    ],
+    "matched": 59,
+    "B_fallback": 0,
+    "registration_residual_mm": 7.1,
+    "grasp": {
+     "T": {
+      "frames": 59,
+      "opposition": 52,
+      "penetration": 0,
+      "plausible": 52
+     },
+     "A": {
+      "frames": 59,
+      "opposition": 57,
+      "penetration": 0,
+      "plausible": 57
+     }
+    },
+    "image_px": {
+     "T": 36.11,
+     "A": 13.29
+    },
+    "fit": {
+     "first": {
+      "2d": 3.1952,
+      "3d": 0.4849,
+      "pen": 0.1782,
+      "con": 3.7623,
+      "temp": 3.3977,
+      "cap": 0.0,
+      "prior": 1.052
+     },
+     "last": {
+      "2d": 1.8934,
+      "3d": 0.572,
+      "pen": 0.0,
+      "con": 1.8005,
+      "temp": 0.529,
+      "cap": 0.0,
+      "prior": 1.2647
+     },
+     "mean_root_deg": 7.99,
+     "mean_t_mm": 14.23,
+     "mean_joint_deg": 4.51,
+     "share_t_over_50mm": 0.0,
+     "seconds": 21.7
+    }
+   },
+   {
+    "episode": 39,
+    "object": "mini_dust_pan",
+    "hand": "r",
+    "frames": [
+     70,
+     292
+    ],
+    "matched": 205,
+    "B_fallback": 61,
+    "registration_residual_mm": 7.2,
+    "grasp": {
+     "T": {
+      "frames": 205,
+      "opposition": 128,
+      "penetration": 0,
+      "plausible": 128
+     },
+     "A": {
+      "frames": 205,
+      "opposition": 177,
+      "penetration": 0,
+      "plausible": 177
+     }
+    },
+    "image_px": {
+     "T": 44.34,
+     "A": 13.96
+    },
+    "fit": {
+     "first": {
+      "2d": 4.9573,
+      "3d": 1.2283,
+      "pen": 0.3155,
+      "con": 4.1454,
+      "temp": 10.1517,
+      "cap": 0.0,
+      "prior": 4.5844
+     },
+     "last": {
+      "2d": 2.2358,
+      "3d": 0.9621,
+      "pen": 0.0001,
+      "con": 1.5352,
+      "temp": 2.5402,
+      "cap": 0.0006,
+      "prior": 7.2942
+     },
+     "mean_root_deg": 18.37,
+     "mean_t_mm": 44.8,
+     "mean_joint_deg": 7.51,
+     "share_t_over_50mm": 0.298,
+     "seconds": 90.8
+    }
+   }
+  ]
+ }
+}

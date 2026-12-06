@@ -1,0 +1,92 @@
+2026-12-06T08:27:53Z ep40 code 47bd39a6
+2026-12-06T08:27:54Z ep40 support_fill ok
+2026-12-06T08:31:31Z ep40 glock rc=0 zero: sim_vs_ref 0.1745 
+2026-12-06T08:38:11Z ep0 code 47bd39a6
+2026-12-06T08:38:11Z ep11 code 47bd39a6
+2026-12-06T08:38:12Z ep0 support_fill ok
+2026-12-06T08:38:12Z ep11 support_fill ok
+2026-12-06T08:41:56Z ep11 glock rc=0 zero: sim_vs_ref 0.0798 
+2026-12-06T08:45:09Z ep0 glock rc=0 zero: sim_vs_ref 0.1940 
+2026-12-06T08:45:27Z ep11 pressure_map rc=0 }
+2026-12-06T08:45:49Z ep11 pm_targets rc=0
+2026-12-06T08:46:01Z ep11 scene rc=0
+2026-12-06T08:46:01Z ep11 DONE
+2026-12-06T08:46:01Z ep13 code dc8aa59a
+2026-12-06T08:46:03Z ep13 support_fill ok
+2026-12-06T08:46:29Z ep40 pressure_map rc=0 }
+2026-12-06T08:47:06Z ep40 pm_targets rc=0
+2026-12-06T08:47:17Z ep40 scene rc=0
+2026-12-06T08:47:17Z ep40 DONE
+2026-12-06T08:51:39Z ep13 glock rc=0 zero: sim_vs_ref 0.7010 
+2026-12-06T08:52:56Z ep0 pressure_map rc=0 }
+2026-12-06T08:53:40Z ep0 pm_targets rc=0
+2026-12-06T08:53:52Z ep0 scene rc=0
+2026-12-06T08:53:52Z ep0 DONE
+2026-12-06T08:53:52Z ep22 code 5f5e263c
+2026-12-06T08:53:54Z ep22 support_fill ok
+2026-12-06T08:53:55Z ep13 pressure_map rc=0 }
+2026-12-06T08:54:12Z ep13 pm_targets rc=0
+2026-12-06T08:54:24Z ep13 scene rc=0
+2026-12-06T08:54:24Z ep13 DONE
+2026-12-06T08:54:24Z ep23 code 5f5e263c
+2026-12-06T08:58:07Z ep23 support_fill ok
+2026-12-06T09:00:41Z ep22 glock rc=0 zero: sim_vs_ref 0.4125 
+2026-12-06T09:01:48Z ep23 glock rc=0 zero: sim_vs_ref 0.2424 
+2026-12-06T09:05:31Z ep22 pressure_map rc=0 }
+2026-12-06T09:05:59Z ep22 pm_targets rc=0
+2026-12-06T09:06:11Z ep22 scene rc=0
+2026-12-06T09:06:11Z ep22 DONE
+2026-12-06T09:06:11Z ep24 code 14b7c36d
+2026-12-06T09:06:12Z ep24 support_fill ok
+2026-12-06T09:09:14Z ep24 glock rc=0 zero: sim_vs_ref 0.4117 
+2026-12-06T09:10:34Z ep23 pressure_map rc=0 }
+2026-12-06T09:12:08Z ep23 pm_targets rc=0
+2026-12-06T09:12:20Z ep23 scene rc=0
+2026-12-06T09:12:20Z ep23 DONE
+2026-12-06T09:12:20Z ep26 code 14b7c36d
+2026-12-06T09:12:35Z ep26 support_fill ok
+2026-12-06T09:16:30Z ep26 glock rc=0 zero: sim_vs_ref 0.1228 
+2026-12-06T09:18:10Z ep26 pressure_map rc=0 }
+2026-12-06T09:18:24Z ep26 pm_targets rc=0
+2026-12-06T09:18:36Z ep26 scene rc=0
+2026-12-06T09:18:36Z ep26 DONE
+2026-12-06T09:18:36Z ep41 code 225c2fbd
+2026-12-06T09:18:37Z ep41 support_fill ok
+2026-12-06T09:20:30Z ep24 pressure_map rc=0 }
+2026-12-06T09:21:56Z ep24 pm_targets rc=0
+2026-12-06T09:22:09Z ep24 scene rc=0
+2026-12-06T09:22:09Z ep24 DONE
+2026-12-06T09:22:09Z ep42 code 225c2fbd
+2026-12-06T09:22:11Z ep42 support_fill ok
+2026-12-06T09:22:59Z ep41 glock rc=0 zero: sim_vs_ref 0.3949 
+2026-12-06T09:26:37Z ep42 glock rc=0 zero: sim_vs_ref 0.3213 
+2026-12-06T09:42:00Z ep41 pressure_map rc=0 }
+2026-12-06T09:42:01Z ep42 pressure_map rc=0 }
+2026-12-06T09:42:58Z ep41 pm_targets rc=0
+2026-12-06T09:43:05Z ep42 pm_targets rc=0
+2026-12-06T09:43:10Z ep41 scene rc=0
+2026-12-06T09:43:10Z ep41 DONE
+2026-12-06T09:43:10Z ep43 code 225c2fbd
+2026-12-06T09:43:12Z ep43 support_fill ok
+2026-12-06T09:43:18Z ep42 scene rc=0
+2026-12-06T09:43:18Z ep42 DONE
+2026-12-06T09:43:18Z ep44 code 25987275
+2026-12-06T09:43:19Z ep44 support_fill ok
+2026-12-06T09:47:22Z ep44 glock rc=0 zero: sim_vs_ref 0.5515 
+2026-12-06T09:48:59Z ep43 glock rc=0 zero: sim_vs_ref 0.1465 
+2026-12-06T09:53:48Z ep44 pressure_map rc=0 }
+2026-12-06T09:54:01Z ep44 pm_targets rc=0
+2026-12-06T09:54:13Z ep44 scene rc=0
+2026-12-06T09:54:13Z ep44 DONE
+2026-12-06T09:54:13Z ep45 code 25987275
+2026-12-06T09:54:14Z ep45 support_fill ok
+2026-12-06T09:58:34Z ep45 glock rc=0 zero: sim_vs_ref 0.2373 
+2026-12-06T10:02:45Z ep43 pressure_map rc=0 }
+2026-12-06T10:04:00Z ep43 pm_targets rc=0
+2026-12-06T10:04:11Z ep43 scene rc=0
+2026-12-06T10:04:11Z ep43 DONE
+2026-12-06T10:06:36Z ep45 pressure_map rc=0 }
+2026-12-06T10:07:28Z ep45 pm_targets rc=0
+2026-12-06T10:07:40Z ep45 scene rc=0
+2026-12-06T10:07:40Z ep45 DONE
+ALLDONE

@@ -1,0 +1,311 @@
+{
+ "definitions": "Measures and verdicts of stepN1b_prereg.md (candidate dump + grip-consistent acceptance, ep 23). DIAGNOSTIC SIDE\n(mocap). Written 2026-12-05 ~13:17 UTC while the N1b run was going (no output seen).\nAlignment: W (mocap world <- our world) from physical board 1 of the N1 off arm (tracked, 3.5 mm); physical board 2's\nbody offset X2 from frames 0-99 of the N1 off arm's fixed track. Candidates (raw perc2 object, camera frame) are mapped\nto physical board 2 by the identity fix's flip F, read numerically from the arm's as-tracked and fixed poses.\nnear = centroid error <= 20 mm.\n- Q1: dumped frames with >= 1 near candidate; per-frame best error; near candidates' rank, table test, d, wrist.\n- Q2: precision / recall over dumped candidates with a measured hand: R0 = plausible & d <= 3 cm; R1 = R0 & wrist <= 5 cm.\n- H-g1: no accepted re-detection in grip/ep23 is > 50 mm off.\n- H-g2: physical board 2 in grip/ep23 near in >= 20 % of frames 146-244.\n- H-g3: physical board 2 tracked by path_metrics.\nUsage: python score_n1b.py N1_RUN_DIR N1B_RUN_DIR DATA_ROOT OUT.json   (DATA_ROOT: t3/, t3mesh/)",
+ "arms": {
+  "off": {
+   "window_146_244": {
+    "near_share": 0.0,
+    "median_mm": 182.4
+   },
+   "all_frames": {
+    "near_share": 0.692,
+    "median_mm": 12.4
+   },
+   "path_metric": {
+    "adds_median_mm": 16.12,
+    "adds_p90_mm": 55.09,
+    "centre_median_mm": 34.91,
+    "centre_p90_mm": 87.27,
+    "centre_max_mm": 211.5,
+    "centre_frac_over_20mm": 0.843,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 325
+   }
+  },
+  "on": {
+   "window_146_244": {
+    "near_share": 0.04,
+    "median_mm": 211.4
+   },
+   "all_frames": {
+    "near_share": 0.705,
+    "median_mm": 12.2
+   },
+   "path_metric": {
+    "adds_median_mm": 44.55,
+    "adds_p90_mm": 83.1,
+    "centre_median_mm": 69.12,
+    "centre_p90_mm": 124.52,
+    "centre_max_mm": 219.4,
+    "centre_frac_over_20mm": 0.991,
+    "tracked_adds": false,
+    "tracked": false,
+    "frames": 325
+   }
+  },
+  "grip": {
+   "window_146_244": {
+    "near_share": 0.0,
+    "median_mm": 222.5
+   },
+   "all_frames": {
+    "near_share": 0.446,
+    "median_mm": 192.9
+   },
+   "path_metric": {
+    "adds_median_mm": 34.07,
+    "adds_p90_mm": 66.44,
+    "centre_median_mm": 42.25,
+    "centre_p90_mm": 147.79,
+    "centre_max_mm": 213.5,
+    "centre_frac_over_20mm": 0.671,
+    "tracked_adds": false,
+    "tracked": false,
+    "frames": 325
+   }
+  }
+ },
+ "identity": {
+  "raw_source_of_physical_board_2": "wooden_piece_1",
+  "flip_F": [
+   [
+    1.0,
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "grip_events": [
+  {
+   "object": "wooden_piece_1",
+   "event": "separated",
+   "frame": 149,
+   "hand": "right",
+   "held_at": 146,
+   "d_cm": 18.3,
+   "move_cm": 16.2
+  }
+ ],
+ "grip_candidates_tested": 72,
+ "Q1": {
+  "dumped_frames": 34,
+  "candidates": 272,
+  "frames_with_near_candidate": 6,
+  "best_err_mm_per_frame": {
+   "149": 17.0,
+   "152": 2.1,
+   "155": 5.9,
+   "158": 135.1,
+   "161": 128.5,
+   "164": 122.7,
+   "167": 115.6,
+   "170": 110.8,
+   "173": 111.9,
+   "176": 110.1,
+   "179": 110.8,
+   "182": 112.4,
+   "185": 108.9,
+   "188": 101.1,
+   "191": 93.0,
+   "194": 91.6,
+   "197": 80.0,
+   "200": 74.1,
+   "203": 63.8,
+   "206": 64.8,
+   "209": 55.1,
+   "212": 52.1,
+   "215": 45.9,
+   "218": 46.6,
+   "221": 46.6,
+   "224": 45.9,
+   "227": 45.8,
+   "230": 45.8,
+   "233": 34.3,
+   "236": 35.1,
+   "239": 26.6,
+   "242": 11.3,
+   "245": 10.4,
+   "248": 8.4
+  },
+  "near_candidates": [
+   {
+    "frame": 149,
+    "rank": 0,
+    "assigned": 0,
+    "score": 0.483,
+    "plausible": 1,
+    "d_cm": 0.4,
+    "wrist_cm": 5.7,
+    "err_mm": 17.0
+   },
+   {
+    "frame": 152,
+    "rank": 0,
+    "assigned": 1,
+    "score": 0.489,
+    "plausible": 1,
+    "d_cm": 0.3,
+    "wrist_cm": 5.2,
+    "err_mm": 2.1
+   },
+   {
+    "frame": 152,
+    "rank": 1,
+    "assigned": 0,
+    "score": 0.358,
+    "plausible": 1,
+    "d_cm": 0.2,
+    "wrist_cm": 5.9,
+    "err_mm": 4.9
+   },
+   {
+    "frame": 155,
+    "rank": 0,
+    "assigned": 0,
+    "score": 0.376,
+    "plausible": 1,
+    "d_cm": 0.2,
+    "wrist_cm": 5.4,
+    "err_mm": 5.9
+   },
+   {
+    "frame": 242,
+    "rank": 0,
+    "assigned": 1,
+    "score": 0.504,
+    "plausible": 1,
+    "d_cm": 10.0,
+    "wrist_cm": 20.5,
+    "err_mm": 11.3
+   },
+   {
+    "frame": 242,
+    "rank": 1,
+    "assigned": 0,
+    "score": 0.443,
+    "plausible": 1,
+    "d_cm": 10.0,
+    "wrist_cm": 20.5,
+    "err_mm": 12.1
+   },
+   {
+    "frame": 242,
+    "rank": 2,
+    "assigned": 0,
+    "score": 0.427,
+    "plausible": 1,
+    "d_cm": 10.0,
+    "wrist_cm": 20.5,
+    "err_mm": 11.3
+   },
+   {
+    "frame": 242,
+    "rank": 5,
+    "assigned": 0,
+    "score": 0.281,
+    "plausible": 1,
+    "d_cm": 10.0,
+    "wrist_cm": 20.5,
+    "err_mm": 11.5
+   },
+   {
+    "frame": 245,
+    "rank": 0,
+    "assigned": 1,
+    "score": 0.47,
+    "plausible": 1,
+    "d_cm": 9.6,
+    "wrist_cm": 20.7,
+    "err_mm": 10.9
+   },
+   {
+    "frame": 245,
+    "rank": 1,
+    "assigned": 0,
+    "score": 0.402,
+    "plausible": 1,
+    "d_cm": 9.6,
+    "wrist_cm": 20.8,
+    "err_mm": 11.1
+   },
+   {
+    "frame": 245,
+    "rank": 2,
+    "assigned": 0,
+    "score": 0.387,
+    "plausible": 1,
+    "d_cm": 9.6,
+    "wrist_cm": 20.7,
+    "err_mm": 11.1
+   },
+   {
+    "frame": 245,
+    "rank": 5,
+    "assigned": 0,
+    "score": 0.279,
+    "plausible": 1,
+    "d_cm": 9.6,
+    "wrist_cm": 20.7,
+    "err_mm": 10.4
+   },
+   {
+    "frame": 248,
+    "rank": 2,
+    "assigned": 0,
+    "score": 0.282,
+    "plausible": 1,
+    "d_cm": 9.6,
+    "wrist_cm": 20.5,
+    "err_mm": 8.4
+   }
+  ]
+ },
+ "Q2": {
+  "candidates_with_measured_hand": 272,
+  "near_with_measured_hand": 13,
+  "R0": {
+   "accepted": 15,
+   "precision": 0.267,
+   "recall": 0.308
+  },
+  "R1": {
+   "accepted": 0,
+   "precision": null,
+   "recall": 0.0
+  }
+ },
+ "verdicts": {
+  "H-g1": {
+   "accepted": [],
+   "verdict": "not falsified",
+   "note": "vacuous (nothing accepted)"
+  },
+  "H-g2": {
+   "near_share_146_244": 0.0,
+   "verdict": "falsified"
+  },
+  "H-g3": {
+   "tracked": false,
+   "verdict": "falsified"
+  }
+ }
+}

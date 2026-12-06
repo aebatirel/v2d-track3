@@ -1,0 +1,19 @@
+ ep ph object           hand   rise | R0: D  Fmin  F  on/lift own | R70: D  Fmin  F  on/lift own | RS: D  Fmin  F  on/lift own
+  0  0 white_pot        left   16.9 | 1.6 34.9 70 0/0 0.49 | 1.6 34.9 70 0/0 0.49 | 1.6 34.5 69 0/0 0.54
+  0  1 white_pot_lid    right   5.7 | 6.6 9.4 19 6/8 0.55 | 6.6 9.4 70 5/5 0.62 | 6.6 0.0 10 7/8 0.55
+ 11  0 beige_cup        right  20.6 | 5.8 5.5 11 0/0 0.04 | 5.8 5.5 70 0/0 0.04 | 5.8 10.9 22 0/0 0.04
+ 11  1 blue_cup         left    5.4 | 4.0 2.5 10 4/5 0.56 | 4.0 2.5 70 6/7 0.60 | 4.0 3.0 10 6/6 0.60
+ 13  0 blue_cup         right  18.2 | 6.3 2.9 10 0/2 0.01 | 6.3 2.9 70 0/0 0.03 | 6.3 22.3 44 0/3 0.02
+ 22  0 blue_cup         left    8.4 | 7.1 3.3 10 8/8 0.90 | 7.1 3.3 70 8/8 0.89 | 7.1 8.0 16 8/8 0.86
+ 22  1 water_pitcher    right  31.9 | 6.8 7.0 14 8/8 0.61 | 6.8 7.0 70 8/8 0.67 | 6.8 18.8 38 7/8 0.69
+ 23  0 wooden_piece_1   left   13.6 | no G1 | no G1 | no G1
+ 24  0 wooden_piece_1   left   23.1 | no G1 | no G1 | no G1
+ 24  1 wooden_piece_2   right  26.1 | no G1 | no G1 | no G1
+ 26  0 white_pot        right  17.7 | 4.0 32.5 65 0/0 0.04 | 4.0 32.5 70 0/0 0.04 | 4.0 1.5 10 0/1 0.06
+ 40  0 mini_dust_pan    right  26.8 | 1.7 6.5 13 0/0 0.27 | 1.7 6.5 70 0/6 0.29 | 1.7 10.1 20 0/1 0.27
+ 41  0 white_pot        right  19.5 | 8.7 19.0 38 7/8 0.74 | 8.7 19.0 70 7/8 0.74 | 8.7 31.9 64 5/8 0.65
+ 42  0 white_pot        right  17.0 | 3.2 15.9 32 0/0 0.24 | 3.2 15.9 70 0/0 0.21 | 3.2 30.8 62 0/0 0.23
+ 43  0 white_pot        right  20.4 | 2.2 32.2 64 1/7 0.31 | 2.2 32.2 70 0/7 0.31 | 3.2 27.9 56 0/7 0.28
+ 45  0 white_pot        right  27.5 | 5.7 8.2 16 8/8 0.95 | 5.7 8.2 70 8/8 0.94 | 5.7 13.3 27 8/8 0.95
+VERDICTS {"H-F70a": {"R0": 42, "R70": 42, "holds": 13, "verdict": "falsified"}, "H-F70b": {"harmed": [], "verdict": "not falsified"}, "H-RS": {"R0": 42, "RS": 41, "holds": 13, "verdict": "falsified"}}
+DESCRIPTIVE {"sign_R70_vs_R0": {"better": 1, "worse": 2, "ties": 10, "p_two_sided": 1.0}, "share_ge6": {"R0": "5/16", "R70": "5/16", "RS": "5/16"}, "no_G1": {"R0": [[23, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}], [24, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}], [24, "wooden_piece_2", {"samples": 800, "inner": 0, "no_exit": 0, "width": 96, "exit_angle": 175, "poses": 6348, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}]], "R70": [[23, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}], [24, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}], [24, "wooden_piece_2", {"samples": 800, "inner": 0, "no_exit": 0, "width": 96, "exit_angle": 175, "poses": 6348, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}]], "RS": [[23, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0, "settled_feasible": 0, "settled_Fmin_le_35": 0, "settled_contacts_median_LR": null}], [24, "wooden_piece_1", {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0, "settled_feasible": 0, "settled_Fmin_le_35": 0, "settled_contacts_median_LR": null}], [24, "wooden_piece_2", {"samples": 800, "inner": 0, "no_exit": 0, "width": 96, "exit_angle": 175, "poses": 6348, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0, "settled_feasible": 0, "settled_Fmin_le_35": 0, "settled_contacts_median_LR": null}]]}, "missing_runs": []}

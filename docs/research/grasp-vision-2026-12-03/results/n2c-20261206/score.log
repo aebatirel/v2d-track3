@@ -1,0 +1,89 @@
+[]
+[]
+[{"object": "white_pot", "occluder": "white_pot_lid", "start": 271, "end": 343, "frames": 72, "release": "episode end"}]
+[{"object": "plastic_dish_rack", "occluder": "blue_cup", "start": 126, "end": 181, "frames": 55, "release": "episode end"}]
+[{"object": "plastic_dish_rack", "occluder": "blue_cup", "start": 105, "end": 190, "frames": 85, "release": "episode end"}]
+[{"object": "mini_dust_pan", "occluder": "mini_sweeper", "start": 62, "end": 62, "frames": 0, "release": "carried by left hand (seen at 68)"}, {"object": "mini_dust_pan", "occluder": "mini_sweeper", "start": 88, "end": 92, "frames": 4, "release": "occluder left"}]
+[]
+[]
+[{"object": "wooden_piece_1", "occluder": "wooden_piece_2", "start": 187, "end": 325, "frames": 138, "release": "episode end"}]
+[{"object": "wooden_piece_1", "occluder": "wooden_piece_2", "start": 162, "end": 275, "frames": 113, "release": "episode end"}]
+[]
+[{"object": "plastic_dish_rack", "occluder": "white_pot", "start": 191, "end": 246, "frames": 55, "release": "episode end"}, {"object": "white_pot", "occluder": "plastic_dish_rack", "start": 233, "end": 233, "frames": 0, "release": "occluder left"}, {"object": "white_pot", "occluder": "plastic_dish_rack", "start": 243, "end": 246, "frames": 3, "release": "episode end"}]
+[{"object": "plastic_dish_rack", "occluder": "mini_sweeper", "start": 78, "end": 113, "frames": 35, "release": "occluder left"}, {"object": "plastic_dish_rack", "occluder": "mini_sweeper", "start": 118, "end": 185, "frames": 67, "release": "occluder left"}]
+{
+ "H-C1": {
+  "blue_cup": {
+   "arm": {
+    "adds_median_mm": 8.71,
+    "adds_p90_mm": 10.28,
+    "centre_median_mm": 15.86,
+    "centre_p90_mm": 21.88,
+    "centre_max_mm": 37.0,
+    "centre_frac_over_20mm": 0.182,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 137
+   },
+   "base": {
+    "adds_median_mm": 8.71,
+    "adds_p90_mm": 10.28,
+    "centre_median_mm": 15.86,
+    "centre_p90_mm": 21.88,
+    "centre_max_mm": 37.0,
+    "centre_frac_over_20mm": 0.182,
+    "tracked_adds": true,
+    "tracked": false,
+    "frames": 137
+   }
+  },
+  "beige_cup": {
+   "arm": {
+    "adds_median_mm": 4.07,
+    "adds_p90_mm": 6.17,
+    "centre_median_mm": 3.98,
+    "centre_p90_mm": 5.99,
+    "centre_max_mm": 16.4,
+    "centre_frac_over_20mm": 0.0,
+    "tracked_adds": true,
+    "tracked": true,
+    "frames": 137
+   },
+   "base": {
+    "adds_median_mm": 4.07,
+    "adds_p90_mm": 6.17,
+    "centre_median_mm": 3.98,
+    "centre_p90_mm": 5.99,
+    "centre_max_mm": 16.4,
+    "centre_frac_over_20mm": 0.0,
+    "tracked_adds": true,
+    "tracked": true,
+    "frames": 137
+   }
+  },
+  "verdict": "falsified"
+ },
+ "H-C2": {
+  "objects": 24,
+  "tracked_to_untracked": [],
+  "worse_than_1mm": [
+   [
+    23,
+    "wooden_piece_1",
+    3.5,
+    4.53
+   ],
+   [
+    24,
+    "wooden_piece_1",
+    3.42,
+    5.1
+   ]
+  ],
+  "mean_adds_change_mm": 0.096,
+  "missing_episodes": [],
+  "verdict": "falsified"
+ }
+}
+blue_cup arm {'0-59': {'centre_median_mm': 16.82, 'centre_over_20mm': 2, 'frames': 60}, '60-104': {'centre_median_mm': 20.01, 'centre_over_20mm': 23, 'frames': 45}, '105-136': {'centre_median_mm': 7.5, 'centre_over_20mm': 0, 'frames': 32}} base {'0-59': {'centre_median_mm': 16.82, 'centre_over_20mm': 2, 'frames': 60}, '60-104': {'centre_median_mm': 20.01, 'centre_over_20mm': 23, 'frames': 45}, '105-136': {'centre_median_mm': 7.5, 'centre_over_20mm': 0, 'frames': 32}}
+beige_cup arm {'0-59': {'centre_median_mm': 4.57, 'centre_over_20mm': 0, 'frames': 60}, '60-104': {'centre_median_mm': 2.54, 'centre_over_20mm': 0, 'frames': 45}, '105-136': {'centre_median_mm': 4.13, 'centre_over_20mm': 0, 'frames': 32}} base {'0-59': {'centre_median_mm': 4.57, 'centre_over_20mm': 0, 'frames': 60}, '60-104': {'centre_median_mm': 2.54, 'centre_over_20mm': 0, 'frames': 45}, '105-136': {'centre_median_mm': 4.13, 'centre_over_20mm': 0, 'frames': 32}}

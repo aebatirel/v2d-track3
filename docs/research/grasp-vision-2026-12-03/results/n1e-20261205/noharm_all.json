@@ -1,0 +1,268 @@
+{
+ "0": {
+  "frames": 373,
+  "world_T_cam_max_diff": 3.496071332431683e-08,
+  "max_translation_diff_mm": {
+   "white_pot": 2.7861006259918213,
+   "white_pot_lid": 0.0
+  },
+  "frames_over_1mm": {
+   "white_pot": 4,
+   "white_pot_lid": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover-696629c"
+ },
+ "2": {
+  "frames": 343,
+  "world_T_cam_max_diff": 3.860973963459857e-08,
+  "max_translation_diff_mm": {
+   "white_pot": 1.1737457513809204,
+   "white_pot_lid": 0.0
+  },
+  "frames_over_1mm": {
+   "white_pot": 2,
+   "white_pot_lid": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover-696629c"
+ },
+ "11": {
+  "frames": 137,
+  "world_T_cam_max_diff": 3.162171682900665e-08,
+  "max_translation_diff_mm": {
+   "blue_cup": 0.0,
+   "beige_cup": 0.0
+  },
+  "frames_over_1mm": {
+   "blue_cup": 0,
+   "beige_cup": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover-696629c"
+ },
+ "13": {
+  "frames": 190,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "blue_cup": 0.0,
+   "plastic_dish_rack": 2.4360482692718506
+  },
+  "frames_over_1mm": {
+   "blue_cup": 0,
+   "plastic_dish_rack": 1
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "21": {
+  "frames": 186,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "blue_cup": 0.0,
+   "water_pitcher": 1.49921452999115
+  },
+  "frames_over_1mm": {
+   "blue_cup": 0,
+   "water_pitcher": 3
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "22": {
+  "frames": 189,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "blue_cup": 0.0,
+   "water_pitcher": 0.0
+  },
+  "frames_over_1mm": {
+   "blue_cup": 0,
+   "water_pitcher": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "23": {
+  "frames": 325,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "wooden_piece_1": 369.0613359500135,
+   "wooden_piece_2": 0.0
+  },
+  "frames_over_1mm": {
+   "wooden_piece_1": 94,
+   "wooden_piece_2": 0
+  },
+  "separations": [
+   {
+    "object": "wooden_piece_1",
+    "event": "separated",
+    "frame": 149,
+    "hand": "right",
+    "held_at": 146,
+    "d_cm": 18.3,
+    "move_cm": 16.2
+   }
+  ],
+  "recover": [
+   {
+    "object": "wooden_piece_1",
+    "frame": 149,
+    "hand": "right",
+    "held_at": 146,
+    "start": 147,
+    "end": 248,
+    "accepted": 94,
+    "first": 149,
+    "last": 242,
+    "interpolated": 0,
+    "registrations": 579,
+    "sec": 1176.9
+   }
+  ],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "24": {
+  "frames": 275,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "wooden_piece_1": 0.0,
+   "wooden_piece_2": 0.0
+  },
+  "frames_over_1mm": {
+   "wooden_piece_1": 0,
+   "wooden_piece_2": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "26": {
+  "frames": 158,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "plastic_dish_rack": 1.0726360082626343,
+   "white_pot": 0.0
+  },
+  "frames_over_1mm": {
+   "plastic_dish_rack": 2,
+   "white_pot": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "31": {
+  "frames": 290,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "mini_sweeper": 0.0,
+   "plastic_dish_rack": 1.533205270767212
+  },
+  "frames_over_1mm": {
+   "mini_sweeper": 0,
+   "plastic_dish_rack": 5
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "39": {
+  "frames": 319,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "mini_dust_pan": 0.0
+  },
+  "frames_over_1mm": {
+   "mini_dust_pan": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "40": {
+  "frames": 260,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "mini_dust_pan": 0.0
+  },
+  "frames_over_1mm": {
+   "mini_dust_pan": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "41": {
+  "frames": 299,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "white_pot": 1.4692609310150146
+  },
+  "frames_over_1mm": {
+   "white_pot": 6
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "42": {
+  "frames": 257,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "white_pot": 1.254807472229004
+  },
+  "frames_over_1mm": {
+   "white_pot": 4
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "43": {
+  "frames": 326,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "white_pot": 4.896895408630371
+  },
+  "frames_over_1mm": {
+   "white_pot": 13
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "44": {
+  "frames": 249,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "white_pot": 0.6007245182991028
+  },
+  "frames_over_1mm": {
+   "white_pot": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ },
+ "45": {
+  "frames": 290,
+  "world_T_cam_max_diff": 0.0,
+  "max_translation_diff_mm": {
+   "white_pot": 0.0
+  },
+  "frames_over_1mm": {
+   "white_pot": 0
+  },
+  "separations": [],
+  "recover": [],
+  "run": "20261205-handrecover3-3e47e62"
+ }
+}

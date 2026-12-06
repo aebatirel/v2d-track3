@@ -1,0 +1,161 @@
+{
+ "0": {
+  "pairs": 96,
+  "rho": 0.81,
+  "D_median": 36.33,
+  "D_iqr": 14.32,
+  "D_p90_over_p10": 6.6,
+  "ours_iqr": 16.31,
+  "abs_log_ratio_median": 0.044,
+  "within_20pct": 0.833,
+  "objects": [
+   "white_pot",
+   "white_pot_lid"
+  ]
+ },
+ "11": {
+  "pairs": 64,
+  "rho": 0.829,
+  "D_median": 10.36,
+  "D_iqr": 2.39,
+  "D_p90_over_p10": 1.52,
+  "ours_iqr": 1.11,
+  "abs_log_ratio_median": 0.057,
+  "within_20pct": 0.969,
+  "objects": [
+   "beige_cup"
+  ]
+ },
+ "13": {
+  "pairs": 73,
+  "rho": 0.858,
+  "D_median": 11.24,
+  "D_iqr": 7.19,
+  "D_p90_over_p10": 3.3,
+  "ours_iqr": 9.1,
+  "abs_log_ratio_median": 0.099,
+  "within_20pct": 0.699,
+  "objects": [
+   "blue_cup"
+  ]
+ },
+ "22": {
+  "pairs": 78,
+  "rho": 0.459,
+  "D_median": 9.66,
+  "D_iqr": 0.43,
+  "D_p90_over_p10": 2.42,
+  "ours_iqr": 0.63,
+  "abs_log_ratio_median": 0.106,
+  "within_20pct": 0.949,
+  "objects": [
+   "blue_cup",
+   "water_pitcher"
+  ]
+ },
+ "23": {
+  "pairs": 258,
+  "rho": 0.916,
+  "D_median": 32.22,
+  "D_iqr": 30.06,
+  "D_p90_over_p10": 5.97,
+  "ours_iqr": 36.39,
+  "abs_log_ratio_median": 0.213,
+  "within_20pct": 0.438,
+  "objects": [
+   "wooden_piece_1",
+   "wooden_piece_2"
+  ]
+ },
+ "26": {
+  "pairs": 28,
+  "rho": 0.768,
+  "D_median": 42.37,
+  "D_iqr": 23.9,
+  "D_p90_over_p10": 2.58,
+  "ours_iqr": 21.47,
+  "abs_log_ratio_median": 0.098,
+  "within_20pct": 0.786,
+  "objects": [
+   "white_pot"
+  ]
+ },
+ "40": {
+  "pairs": 156,
+  "rho": 0.557,
+  "D_median": 20.51,
+  "D_iqr": 7.34,
+  "D_p90_over_p10": 1.79,
+  "ours_iqr": 7.8,
+  "abs_log_ratio_median": 0.124,
+  "within_20pct": 0.667,
+  "objects": [
+   "mini_dust_pan"
+  ]
+ },
+ "41": {
+  "pairs": 187,
+  "rho": 0.954,
+  "D_median": 11.28,
+  "D_iqr": 16.68,
+  "D_p90_over_p10": 5.6,
+  "ours_iqr": 9.29,
+  "abs_log_ratio_median": 0.033,
+  "within_20pct": 0.674,
+  "objects": [
+   "white_pot"
+  ]
+ },
+ "42": {
+  "pairs": 119,
+  "rho": 0.702,
+  "D_median": 31.44,
+  "D_iqr": 11.34,
+  "D_p90_over_p10": 2.24,
+  "ours_iqr": 9.69,
+  "abs_log_ratio_median": 0.073,
+  "within_20pct": 0.782,
+  "objects": [
+   "white_pot"
+  ]
+ },
+ "43": {
+  "pairs": 186,
+  "rho": 0.834,
+  "D_median": 27.63,
+  "D_iqr": 12.61,
+  "D_p90_over_p10": 1.81,
+  "ours_iqr": 12.87,
+  "abs_log_ratio_median": 0.051,
+  "within_20pct": 0.919,
+  "objects": [
+   "white_pot"
+  ]
+ },
+ "44": {
+  "pairs": 90,
+  "rho": 0.424,
+  "D_median": 7.35,
+  "D_iqr": 0.29,
+  "D_p90_over_p10": 1.08,
+  "ours_iqr": 0.37,
+  "abs_log_ratio_median": 0.136,
+  "within_20pct": 0.933,
+  "objects": [
+   "white_pot"
+  ]
+ },
+ "45": {
+  "pairs": 131,
+  "rho": 0.967,
+  "D_median": 13.55,
+  "D_iqr": 7.74,
+  "D_p90_over_p10": 2.6,
+  "ours_iqr": 5.26,
+  "abs_log_ratio_median": 0.085,
+  "within_20pct": 0.916,
+  "objects": [
+   "white_pot"
+  ]
+ }
+}

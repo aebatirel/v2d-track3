@@ -1,0 +1,31 @@
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+0fdcd; conf [REC_CONTINUE=1 REC_BACK=6 FP_SEED=0]; eps [1 3 5 6 8 10 14 15 16 19 | 20 25 28 30 32 33 35 36 37 38]
+[2026-12-05T19:33:28Z] host check: python loop / numpy matmul seconds: 0.23 0.11
+[2026-12-05T19:37:34Z] env: ENV-RESTORE-OK pt2.11-cu130-py313-20261020 in 246 s  (4 min)
+[2026-12-05T19:37:55Z] data: DATA-OK (4 min)
+[2026-12-05T19:37:55Z] kit roster ok
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-05T19:38:38Z] installed transformers 5.20.2 (Grounding DINO)
+[2026-12-05T19:40:53Z] n1g ep20 rc=0 96 s: {"frames": 202, "vo_max_diff_vs_oct24": 2.5937852561955244e-08, "separations": [], "recover": []}
+[2026-12-05T19:41:11Z] n1g ep1 rc=0 99 s: {"frames": 335, "vo_max_diff_vs_oct24": 0.0, "separations": [], "recover": []}
+[2026-12-05T19:42:46Z] n1g ep25 rc=0 105 s: {"frames": 356, "vo_max_diff_vs_oct24": 2.8292685170811654e-08, "separations": [], "recover": []}
+[2026-12-05T19:43:00Z] n1g ep3 rc=0 101 s: {"frames": 313, "vo_max_diff_vs_oct24": 0.0, "separations": [], "recover": []}
+[2026-12-05T19:44:12Z] n1g ep28 rc=0 79 s: {"frames": 220, "vo_max_diff_vs_oct24": 3.507918054646009e-08, "separations": [], "recover": []}
+[2026-12-05T19:44:32Z] n1g ep5 rc=0 86 s: {"frames": 288, "vo_max_diff_vs_oct24": 0.0, "separations": [], "recover": []}
+[2026-12-05T19:46:11Z] n1g ep30 rc=0 114 s: {"frames": 263, "vo_max_diff_vs_oct24": 1.4444448399528187e-08, "separations": [], "recover": []}
+[2026-12-05T19:46:13Z] n1g ep6 rc=0 82 s: {"frames": 243, "vo_max_diff_vs_oct24": 1.1102230246251565e-16, "separations": [], "recover": []}
+[2026-12-05T19:48:11Z] n1g ep8 rc=0 111 s: {"frames": 219, "vo_max_diff_vs_oct24": 2.7755575615628914e-17, "separations": [], "recover": []}
+[2026-12-05T19:49:52Z] n1g ep10 rc=0 63 s: {"frames": 161, "vo_max_diff_vs_oct24": 1.1102230246251565e-16, "separations": [], "recover": []}
+[2026-12-05T19:51:10Z] n1g ep14 rc=0 73 s: {"frames": 158, "vo_max_diff_vs_oct24": 1.7218288822506977e-08, "separations": [], "recover": []}
+[2026-12-05T19:52:21Z] n1g ep15 rc=0 64 s: {"frames": 166, "vo_max_diff_vs_oct24": 3.1586161894359144e-08, "separations": [], "recover": []}
+[2026-12-05T19:53:42Z] n1g ep16 rc=0 69 s: {"frames": 173, "vo_max_diff_vs_oct24": 1.8888470808275937e-08, "separations": [], "recover": []}
+[2026-12-05T19:55:08Z] n1g ep19 rc=0 79 s: {"frames": 235, "vo_max_diff_vs_oct24": 2.4337757097842028e-08, "separations": [], "recover": []}
+[2026-12-05T19:55:22Z] n1g ep32 rc=0 538 s: {"frames": 259, "vo_max_diff_vs_oct24": 4.1260050973046525e-08, "separations": [{"object": "wooden_spoon", "event": "separated", "frame": 94, "hand": "left", "held_at": 92, "d_cm": 13.4, "move_cm": 13.7}], "recover": [{"object": "wooden_spoon", "frame": 94, "hand": "left", "held_at": 92, "start": 87, "end": 124, "accepted": 0, "first": null, "last": null, "interpolated": 0, "registrations": 241, "sec": 433.8, "continued": null}]}
+[2026-12-05T20:05:04Z] n1g ep33 rc=0 546 s: {"frames": 348, "vo_max_diff_vs_oct24": 3.832433839202898e-08, "separations": [{"object": "wooden_spoon", "event": "separated", "frame": 186, "hand": "right", "held_at": 183, "d_cm": 12.9, "move_cm": 12.3}], "recover": [{"object": "wooden_spoon", "frame": 186, "hand": "right", "held_at": 183, "start": 178, "end": 225, "accepted": 23, "first": 178, "last": 219, "interpolated": 19, "registrations": 270, "sec": 457.7, "continued": {"from": 219, "to": 347, "frames": 128, "held": 0, "sec": 6.3}}]}
+[2026-12-05T20:06:47Z] n1g ep33: base and video_fit done: rec {"episode":33,"mesh_dir":"/content/v2d-track3/meshes/library_v2","objects":{"blue_cup":{"score":0.8015900449360526,"p10":0.30531440907629415,"frames":343,"step":1,"per_frame":[[0,0.9077],[1,0.9183],[2,0.9094],[3,0.9275],[4,0.9211],[5,0.911],[6,0.9282],[7,0.9189],[8,0.9008],[9,0.7508],[10,0.8793],[11; base {"episode":33,"mesh_dir":"/content/v2d-track3/meshes/library_v2","objects":{"blue_cup":{"score":0.8015900449360526,"p10":0.30531440907629415,"frames":343,"step":1,"per_frame":[[0,0.9077],[1,0.9183],[2,0.9094],[3,0.9275],[4,0.9211],[5,0.911],[6,0.9282],[7,0.9189],[8,0.9008],[9,0.7508],[10,0.8793],[11
+[2026-12-05T20:09:04Z] n1g ep35 rc=0 85 s: {"frames": 421, "vo_max_diff_vs_oct24": 3.639064093119426e-08, "separations": [], "recover": []}
+[2026-12-05T20:11:02Z] n1g ep36 rc=0 82 s: {"frames": 407, "vo_max_diff_vs_oct24": 6.160554841434795e-08, "separations": [], "recover": []}
+[2026-12-05T20:12:24Z] n1g ep37 rc=0 46 s: {"frames": 151, "vo_max_diff_vs_oct24": 0.0, "separations": [], "recover": []}
+[2026-12-05T20:13:56Z] n1g ep38 rc=0 85 s: {"frames": 263, "vo_max_diff_vs_oct24": 2.96481066919263e-08, "separations": [], "recover": []}
+[2026-12-05T20:14:12Z] n1g done: 20 episodes; 18 without separation (40 min)

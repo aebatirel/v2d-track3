@@ -1,0 +1,348 @@
+{
+ "definitions": "Zero-shot hand-object contact of EgoTac and Hands23 on the Track 2 exo video vs the SOMA-X hand surface (10 mm).\nDescriptive (fixed 2026-12-03 before results; no pass/fail threshold). CPU only.\n\nReference per frame and hand: SOMA-X contact = any hand vertex within 10 mm of the object scan (visible frames only),\nfrom soma_t2_contact.py. Foot-task episodes 13 and 29 are kept: the reference handles them.\nEgoTac (h4, exo video is out of its egocentric domain): contact_prob (T, 1556) = 2 x 778 MANO vertices; the first\n778 are assumed to be the left hand [I, from the repo's visualiser]; the swapped order is scored too, as a check.\n  frame contact = max vertex probability > 0.5; also AUROC of that max probability; total force per hand.\nHands23 (every 3rd frame): per hand side, the highest-scoring detection; contact = contact_state == 'object_contact'.\n  A hand side with no detection counts as no contact (and the detection rate is reported).\n",
+ "episodes": {
+  "ep0": {
+   "egotac_frames": [
+    778,
+    778
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -0.56,
+    -31.21
+   ]
+  },
+  "ep1": {
+   "egotac_frames": [
+    747,
+    747
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -3.61,
+    -126.14
+   ]
+  },
+  "ep2": {
+   "egotac_frames": [
+    980,
+    980
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -34.88,
+    -38.38
+   ]
+  },
+  "ep3": {
+   "egotac_frames": [
+    781,
+    781
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -88.48,
+    -63.2
+   ]
+  },
+  "ep4": {
+   "egotac_frames": [
+    803,
+    803
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -80.24,
+    -69.31
+   ]
+  },
+  "ep5": {
+   "egotac_frames": [
+    1003,
+    1003
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -28.77,
+    -58.14
+   ]
+  },
+  "ep6": {
+   "egotac_frames": [
+    546,
+    546
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -29.16,
+    -22.01
+   ]
+  },
+  "ep7": {
+   "egotac_frames": [
+    896,
+    896
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -134.89,
+    -4.73
+   ]
+  },
+  "ep8": {
+   "egotac_frames": [
+    708,
+    708
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    0.34,
+    -33.82
+   ]
+  },
+  "ep9": {
+   "egotac_frames": [
+    870,
+    870
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -12.69,
+    -10.7
+   ]
+  },
+  "ep10": {
+   "egotac_frames": [
+    794,
+    794
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -43.95,
+    -40.17
+   ]
+  },
+  "ep11": {
+   "egotac_frames": [
+    901,
+    901
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -86.55,
+    -86.14
+   ]
+  },
+  "ep12": {
+   "egotac_frames": [
+    700,
+    700
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    3.62,
+    -2.59
+   ]
+  },
+  "ep13": {
+   "egotac_frames": [
+    922,
+    922
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -42.27,
+    -48.62
+   ]
+  },
+  "ep14": {
+   "egotac_frames": [
+    993,
+    993
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    4.99,
+    2.03
+   ]
+  },
+  "ep15": {
+   "egotac_frames": [
+    715,
+    715
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -69.78,
+    -14.51
+   ]
+  },
+  "ep16": {
+   "egotac_frames": [
+    477,
+    477
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -14.14,
+    4.04
+   ]
+  },
+  "ep17": {
+   "egotac_frames": [
+    440,
+    440
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -70.04,
+    -72.99
+   ]
+  },
+  "ep18": {
+   "egotac_frames": [
+    858,
+    858
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -26.79,
+    -36.26
+   ]
+  },
+  "ep19": {
+   "egotac_frames": [
+    886,
+    886
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -36.43,
+    -108.82
+   ]
+  },
+  "ep20": {
+   "egotac_frames": [
+    553,
+    553
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -152.9,
+    -4.65
+   ]
+  },
+  "ep21": {
+   "egotac_frames": [
+    678,
+    678
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -20.74,
+    -14.99
+   ]
+  },
+  "ep22": {
+   "egotac_frames": [
+    719,
+    719
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -63.32,
+    -36.69
+   ]
+  },
+  "ep23": {
+   "egotac_frames": [
+    946,
+    946
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -37.01,
+    -36.16
+   ]
+  },
+  "ep24": {
+   "egotac_frames": [
+    748,
+    748
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -28.24,
+    -27.38
+   ]
+  },
+  "ep25": {
+   "egotac_frames": [
+    859,
+    859
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    4.32,
+    4.29
+   ]
+  },
+  "ep26": {
+   "egotac_frames": [
+    669,
+    669
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -13.41,
+    -24.28
+   ]
+  },
+  "ep27": {
+   "egotac_frames": [
+    565,
+    565
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    -83.25,
+    -70.88
+   ]
+  },
+  "ep28": {
+   "egotac_frames": [
+    988,
+    988
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    3.91,
+    5.75
+   ]
+  },
+  "ep29": {
+   "egotac_frames": [
+    467,
+    467
+   ],
+   "egotac_force_sum_p50_contact_vs_not": [
+    null,
+    -38.78
+   ]
+  }
+ },
+ "egotac_as_is": {
+  "n": 45978,
+  "ref_pos": 23070,
+  "precision": 0.471,
+  "recall": 0.373,
+  "f1": 0.416,
+  "accuracy": 0.475,
+  "auroc": 0.48
+ },
+ "egotac_swapped": {
+  "n": 45978,
+  "ref_pos": 23070,
+  "precision": 0.548,
+  "recall": 0.434,
+  "f1": 0.485,
+  "accuracy": 0.537,
+  "auroc": 0.569
+ },
+ "hands23": {
+  "n": 15348,
+  "ref_pos": 7695,
+  "precision": 0.775,
+  "recall": 0.677,
+  "f1": 0.723,
+  "accuracy": 0.74,
+  "detection_rate": 0.754,
+  "detected_only": {
+   "n": 11577,
+   "ref_pos": 5851,
+   "precision": 0.775,
+   "recall": 0.891,
+   "f1": 0.829,
+   "accuracy": 0.814
+  }
+ },
+ "hands23_grasp_classes_in_reference_contact": {
+  "Pow-Pris": 4054,
+  "Pre-Pris": 918,
+  "NP-Fin": 552,
+  "NP-Palm": 295,
+  "Pow-Circ": 31,
+  "Pre-Circ": 1
+ }
+}

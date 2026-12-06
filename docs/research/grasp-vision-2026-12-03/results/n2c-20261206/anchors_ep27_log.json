@@ -1,0 +1,40 @@
+{
+ "constants": {
+  "NEAR_CM": 1.0,
+  "APART": 5,
+  "STILL": 10,
+  "STILL_MM": 5.0,
+  "STILL_DEG": 3.0,
+  "LEAVE": 5,
+  "HAND_CM": 3.0,
+  "CARRY_CM": 2.0,
+  "CARRY_TOL": 0.5
+ },
+ "frames": 246,
+ "anchors": [
+  {
+   "object": "plastic_dish_rack",
+   "occluder": "white_pot",
+   "start": 191,
+   "end": 246,
+   "frames": 55,
+   "release": "episode end"
+  },
+  {
+   "object": "white_pot",
+   "occluder": "plastic_dish_rack",
+   "start": 233,
+   "end": 233,
+   "frames": 0,
+   "release": "occluder left"
+  },
+  {
+   "object": "white_pot",
+   "occluder": "plastic_dish_rack",
+   "start": 243,
+   "end": 246,
+   "frames": 3,
+   "release": "episode end"
+  }
+ ]
+}

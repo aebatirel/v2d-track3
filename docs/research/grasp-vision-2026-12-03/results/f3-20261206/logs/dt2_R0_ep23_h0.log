@@ -1,0 +1,3 @@
+FLOOR {"auc": 0.233, "per_object": {"wooden_piece_1": 0.0846, "wooden_piece_2": 0.3813}, "max_drift_cm": {"wooden_piece_1": 0.46, "wooden_piece_2": 0.58}, "settle_dz_mm": {"wooden_piece_1": -3.38, "wooden_piece_2": -4.1}} 1s
+SELECT {"object": "wooden_piece_1", "hand": "left", "g": 18, "onset_recomputed": 19, "hold": [11, 222], "load_frames": 12, "load_N_max": 3.02, "cand_stats": {"samples": 800, "inner": 0, "no_exit": 2, "width": 105, "exit_angle": 252, "poses": 5292, "kept": 0, "load_feasible": 0, "Fmin_le_35": 0}, "human": {"thumb_force_N": 69.07, "vf_sep_mm": 27.0}, "arms": {"G0": {"D_cm": 4.7, "Fmin_N": 1.42, "F_N": 10.0, "width_mm": 18.8, "approach_up": -0.27, "pen_other_mm": -0.0, "pen_mm": 56.78, "pen_pre_mm": -0.0}}} 4s
+DONE 4.2

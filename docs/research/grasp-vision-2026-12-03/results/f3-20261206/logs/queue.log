@@ -1,0 +1,176 @@
+2026-12-06T08:48:58Z start 11 0 17 0.01 R0
+2026-12-06T08:48:58Z start 11 0 17 0.01 R70 --F_fixed 70
+2026-12-06T08:49:09Z end rc=0 11 0 17 0.01 R70 --F_fixed 70
+2026-12-06T08:49:09Z start 11 0 17 0.01 RS --torsion --settle
+2026-12-06T08:49:10Z end rc=0 11 0 17 0.01 R0
+2026-12-06T08:49:10Z start 11 1 23 0.01 R0
+2026-12-06T08:49:22Z end rc=0 11 1 23 0.01 R0
+2026-12-06T08:49:22Z start 11 1 23 0.01 R70 --F_fixed 70
+2026-12-06T08:49:23Z end rc=0 11 0 17 0.01 RS --torsion --settle
+2026-12-06T08:49:23Z start 11 1 23 0.01 RS --torsion --settle
+2026-12-06T08:49:33Z end rc=0 11 1 23 0.01 R70 --F_fixed 70
+2026-12-06T08:49:33Z start 40 0 40 0.01 R0
+2026-12-06T08:49:37Z end rc=0 11 1 23 0.01 RS --torsion --settle
+2026-12-06T08:49:37Z start 40 0 40 0.01 R70 --F_fixed 70
+2026-12-06T08:49:45Z end rc=0 40 0 40 0.01 R0
+2026-12-06T08:49:45Z start 40 0 40 0.01 RS --torsion --settle
+2026-12-06T08:49:48Z end rc=0 40 0 40 0.01 R70 --F_fixed 70
+2026-12-06T08:49:56Z end rc=0 40 0 40 0.01 RS --torsion --settle
+2026-12-06T08:49:56Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs1.txt
+2026-12-06T08:54:01Z start 0 0 110 0.01 R0
+2026-12-06T08:54:23Z end rc=0 0 0 110 0.01 R0
+2026-12-06T08:54:23Z start 0 0 110 0.01 R70 --F_fixed 70
+2026-12-06T08:54:32Z start 13 0 2 0.01 R0
+2026-12-06T08:54:44Z end rc=0 0 0 110 0.01 R70 --F_fixed 70
+2026-12-06T08:54:44Z start 0 0 110 0.01 RS --torsion --settle
+2026-12-06T08:54:44Z end rc=0 13 0 2 0.01 R0
+2026-12-06T08:54:44Z start 13 0 2 0.01 R70 --F_fixed 70
+2026-12-06T08:54:58Z end rc=0 13 0 2 0.01 R70 --F_fixed 70
+2026-12-06T08:54:58Z start 13 0 2 0.01 RS --torsion --settle
+2026-12-06T08:55:13Z end rc=0 0 0 110 0.01 RS --torsion --settle
+2026-12-06T08:55:13Z start 0 1 54 0.01 R0
+2026-12-06T08:55:15Z end rc=0 13 0 2 0.01 RS --torsion --settle
+2026-12-06T08:55:15Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep13.txt
+2026-12-06T08:55:33Z end rc=0 0 1 54 0.01 R0
+2026-12-06T08:55:33Z start 0 1 54 0.01 R70 --F_fixed 70
+2026-12-06T08:55:51Z end rc=0 0 1 54 0.01 R70 --F_fixed 70
+2026-12-06T08:55:51Z start 0 1 54 0.01 RS --torsion --settle
+2026-12-06T08:56:13Z end rc=0 0 1 54 0.01 RS --torsion --settle
+2026-12-06T08:56:13Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep0.txt
+2026-12-06T09:06:22Z start 22 0 43 0.01 R0
+2026-12-06T09:06:36Z end rc=0 22 0 43 0.01 R0
+2026-12-06T09:06:36Z start 22 0 43 0.01 R70 --F_fixed 70
+2026-12-06T09:06:50Z end rc=0 22 0 43 0.01 R70 --F_fixed 70
+2026-12-06T09:06:50Z start 22 0 43 0.01 RS --torsion --settle
+2026-12-06T09:07:03Z end rc=0 22 0 43 0.01 RS --torsion --settle
+2026-12-06T09:07:03Z start 22 1 36 0.01 R0
+2026-12-06T09:07:16Z end rc=0 22 1 36 0.01 R0
+2026-12-06T09:07:16Z start 22 1 36 0.01 R70 --F_fixed 70
+2026-12-06T09:07:30Z end rc=0 22 1 36 0.01 R70 --F_fixed 70
+2026-12-06T09:07:30Z start 22 1 36 0.01 RS --torsion --settle
+2026-12-06T09:07:46Z end rc=0 22 1 36 0.01 RS --torsion --settle
+2026-12-06T09:07:46Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep22.txt
+2026-12-06T09:12:27Z start 23 0 18 0.01 R0
+2026-12-06T09:12:32Z end rc=0 23 0 18 0.01 R0
+2026-12-06T09:12:32Z start 23 0 18 0.01 R70 --F_fixed 70
+2026-12-06T09:12:38Z end rc=0 23 0 18 0.01 R70 --F_fixed 70
+2026-12-06T09:12:38Z start 23 0 18 0.01 RS --torsion --settle
+2026-12-06T09:12:43Z end rc=0 23 0 18 0.01 RS --torsion --settle
+2026-12-06T09:12:43Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep23.txt
+2026-12-06T09:18:44Z start 26 0 43 0.01 R0
+2026-12-06T09:18:54Z end rc=0 26 0 43 0.01 R0
+2026-12-06T09:18:54Z start 26 0 43 0.01 R70 --F_fixed 70
+2026-12-06T09:19:05Z end rc=0 26 0 43 0.01 R70 --F_fixed 70
+2026-12-06T09:19:05Z start 26 0 43 0.01 RS --torsion --settle
+2026-12-06T09:19:17Z end rc=0 26 0 43 0.01 RS --torsion --settle
+2026-12-06T09:19:17Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep26.txt
+2026-12-06T09:22:18Z start 24 0 9 0.01 R0
+2026-12-06T09:22:23Z end rc=0 24 0 9 0.01 R0
+2026-12-06T09:22:23Z start 24 0 9 0.01 R70 --F_fixed 70
+2026-12-06T09:22:28Z end rc=0 24 0 9 0.01 R70 --F_fixed 70
+2026-12-06T09:22:28Z start 24 0 9 0.01 RS --torsion --settle
+2026-12-06T09:22:33Z end rc=0 24 0 9 0.01 RS --torsion --settle
+2026-12-06T09:22:33Z start 24 1 35 0.01 R0
+2026-12-06T09:22:38Z end rc=0 24 1 35 0.01 R0
+2026-12-06T09:22:38Z start 24 1 35 0.01 R70 --F_fixed 70
+2026-12-06T09:22:43Z end rc=0 24 1 35 0.01 R70 --F_fixed 70
+2026-12-06T09:22:43Z start 24 1 35 0.01 RS --torsion --settle
+2026-12-06T09:22:48Z end rc=0 24 1 35 0.01 RS --torsion --settle
+2026-12-06T09:22:48Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep24.txt
+2026-12-06T09:43:30Z start 41 0 28 0.01 R0
+2026-12-06T09:43:48Z end rc=0 41 0 28 0.01 R0
+2026-12-06T09:43:48Z start 41 0 28 0.01 R70 --F_fixed 70
+2026-12-06T09:44:04Z end rc=0 41 0 28 0.01 R70 --F_fixed 70
+2026-12-06T09:44:04Z start 41 0 28 0.01 RS --torsion --settle
+2026-12-06T09:44:27Z end rc=0 41 0 28 0.01 RS --torsion --settle
+2026-12-06T09:44:27Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep41.txt
+2026-12-06T09:44:28Z start 42 0 31 0.01 R0
+2026-12-06T09:44:42Z end rc=0 42 0 31 0.01 R0
+2026-12-06T09:44:42Z start 42 0 31 0.01 R70 --F_fixed 70
+2026-12-06T09:44:56Z end rc=0 42 0 31 0.01 R70 --F_fixed 70
+2026-12-06T09:44:56Z start 42 0 31 0.01 RS --torsion --settle
+2026-12-06T09:45:15Z end rc=0 42 0 31 0.01 RS --torsion --settle
+2026-12-06T09:45:15Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep42.txt
+2026-12-06T09:54:17Z start 
+2026-12-06T09:54:17Z end rc=0 
+2026-12-06T09:54:17Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep44.txt
+2026-12-06T10:04:19Z start 43 0 20 0.01 R0
+2026-12-06T10:04:32Z end rc=0 43 0 20 0.01 R0
+2026-12-06T10:04:32Z start 43 0 20 0.01 R70 --F_fixed 70
+2026-12-06T10:04:46Z end rc=0 43 0 20 0.01 R70 --F_fixed 70
+2026-12-06T10:04:46Z start 43 0 20 0.01 RS --torsion --settle
+2026-12-06T10:04:59Z end rc=0 43 0 20 0.01 RS --torsion --settle
+2026-12-06T10:04:59Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep43.txt
+2026-12-06T10:08:00Z start 45 0 46 0.01 R0
+2026-12-06T10:08:14Z end rc=0 45 0 46 0.01 R0
+2026-12-06T10:08:14Z start 45 0 46 0.01 R70 --F_fixed 70
+2026-12-06T10:08:29Z end rc=0 45 0 46 0.01 R70 --F_fixed 70
+2026-12-06T10:08:29Z start 45 0 46 0.01 RS --torsion --settle
+2026-12-06T10:08:48Z end rc=0 45 0 46 0.01 RS --torsion --settle
+2026-12-06T10:08:48Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_ep45.txt
+2026-12-06T10:08:48Z AUTODONE
+2026-12-06T10:09:08Z start 11 0 17 0.002 dt2_R0
+2026-12-06T10:09:08Z start 11 0 17 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:08Z start 11 1 23 0.002 dt2_R0
+2026-12-06T10:09:24Z end rc=0 11 0 17 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:24Z start 11 1 23 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:25Z end rc=0 11 0 17 0.002 dt2_R0
+2026-12-06T10:09:25Z start 40 0 40 0.002 dt2_R0
+2026-12-06T10:09:25Z end rc=0 11 1 23 0.002 dt2_R0
+2026-12-06T10:09:25Z start 40 0 40 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:42Z end rc=0 11 1 23 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:42Z start 0 0 110 0.002 dt2_R0
+2026-12-06T10:09:47Z end rc=0 40 0 40 0.002 dt2_R0
+2026-12-06T10:09:47Z start 0 0 110 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:47Z end rc=0 40 0 40 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:09:47Z start 0 1 54 0.002 dt2_R0
+2026-12-06T10:10:30Z end rc=0 0 0 110 0.002 dt2_R0
+2026-12-06T10:10:30Z start 0 1 54 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:10:34Z end rc=0 0 1 54 0.002 dt2_R0
+2026-12-06T10:10:34Z start 13 0 2 0.002 dt2_R0
+2026-12-06T10:10:36Z end rc=0 0 0 110 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:10:36Z start 13 0 2 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:04Z end rc=0 13 0 2 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:04Z start 22 0 43 0.002 dt2_R0
+2026-12-06T10:11:04Z end rc=0 13 0 2 0.002 dt2_R0
+2026-12-06T10:11:04Z start 22 0 43 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:22Z end rc=0 0 1 54 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:22Z start 22 1 36 0.002 dt2_R0
+2026-12-06T10:11:29Z end rc=0 22 0 43 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:29Z start 22 1 36 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:30Z end rc=0 22 0 43 0.002 dt2_R0
+2026-12-06T10:11:30Z start 23 0 18 0.002 dt2_R0
+2026-12-06T10:11:34Z end rc=0 23 0 18 0.002 dt2_R0
+2026-12-06T10:11:34Z start 23 0 18 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:39Z end rc=0 23 0 18 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:39Z start 24 0 9 0.002 dt2_R0
+2026-12-06T10:11:44Z end rc=0 24 0 9 0.002 dt2_R0
+2026-12-06T10:11:44Z start 24 0 9 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:49Z end rc=0 24 0 9 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:49Z start 24 1 35 0.002 dt2_R0
+2026-12-06T10:11:51Z end rc=0 22 1 36 0.002 dt2_R0
+2026-12-06T10:11:51Z start 24 1 35 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:54Z end rc=0 24 1 35 0.002 dt2_R0
+2026-12-06T10:11:54Z start 26 0 43 0.002 dt2_R0
+2026-12-06T10:11:56Z end rc=0 24 1 35 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:56Z start 26 0 43 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:58Z end rc=0 22 1 36 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:11:58Z start 41 0 28 0.002 dt2_R0
+2026-12-06T10:12:15Z end rc=0 26 0 43 0.002 dt2_R0
+2026-12-06T10:12:15Z start 41 0 28 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:12:17Z end rc=0 26 0 43 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:12:17Z start 42 0 31 0.002 dt2_R0
+2026-12-06T10:12:29Z end rc=0 41 0 28 0.002 dt2_R0
+2026-12-06T10:12:29Z start 42 0 31 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:12:47Z end rc=0 41 0 28 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:12:47Z start 43 0 20 0.002 dt2_R0
+2026-12-06T10:12:48Z end rc=0 42 0 31 0.002 dt2_R0
+2026-12-06T10:12:48Z start 43 0 20 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:13:01Z end rc=0 42 0 31 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:13:01Z start 45 0 46 0.002 dt2_R0
+2026-12-06T10:13:22Z end rc=0 43 0 20 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:13:22Z start 45 0 46 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:13:22Z end rc=0 43 0 20 0.002 dt2_R0
+2026-12-06T10:13:31Z end rc=0 45 0 46 0.002 dt2_R0
+2026-12-06T10:13:53Z end rc=0 45 0 46 0.002 dt2_R70 --F_fixed 70
+2026-12-06T10:13:53Z QDONE /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3/jobs_dt2.txt

@@ -1,0 +1,9890 @@
+{
+ "definitions": "Score C2 (README \u00a76): do HACO contacts make the physics consistent more often than MediaPipe proximity contacts?\nCPU only. Inputs: the C1 dump (score_c1_mano.py --dump: fitted placement-B HACO contact vertices in our perceived\nobject frame), our references (MediaPipe contact slots), the public scans, and mocap (scoring only).\n\nDefinitions fixed on 2026-12-04, before any WiLoR / HACO output existed:\n- Frames: per object o, the frames of the C1 holds on o (8 thin-object holds, episodes 18, 24, 39) in which mocap\n  shows o lifted off the table: origin height >= rest height + 2 cm (rest = median of the episode's first 10 frames;\n  mocap z is up). Lifted frames have no table support, so the hands carry the whole load.\n- Required wrench in o's frame: F = R^T (a - g) per unit mass (mocap positions, Savitzky-Golay window 9, order 2,\n  20.25 fps; g = (0, 0, -9.81)); torque about the centre of mass 0 (inertial torque neglected, as\n  hand-biomech-scripts/grasp_lp.py). Without a force cap, feasibility does not depend on the mass, so the README's\n  \"mass band\" does not enter.\n- Contacts on o at frame k, from every hand whose hold on o covers k:\n  HACO: the dumped vertices, merged per 1 cm voxel (mean position); force direction = minus the outward face normal of\n    the nearest scan sample (scan winding is consistent; normals mostly outward).\n  MediaPipe: the reference's contact slots with part id = o + 1 (positions and its \"into the object\" normals), moved\n    into the reference's object frame.\n- Centre of mass: the scan's area-weighted centroid (HACO, scan frame); library_v3's centroid (reference frame; within\n  5 mm of the scan frame for these objects).\n- Friction: mu = 1.0, 8-edge pyramid inscribed in the cone (conservative). LP (HiGHS): exists f_i in the cones with\n  sum f_i = F and sum (p_i - c) x f_i = 0. No contact -> infeasible.\n- C2 falsified if the pooled feasibility rate with HACO contacts is not higher than with MediaPipe contacts. Also\n  reported: per hold, and pooled without episode 24 (whose object tracking failed, 15-18 cm).\n- P3 (with --egotac): the LP's objective is the total normal force, so its optimum F_min (per unit mass; the mass\n  is constant within a hold, so ranks do not depend on it) is the physics minimum on HACO contacts. Per hold, over\n  its lifted frames where the HACO LP is feasible (>= 10 frames), Spearman rho between F_min(k) and EgoTac's total\n  force (all 1556 vertices, colour frame k + 1). P3 falsified if the median rho over holds <= 0.3. The same with\n  MediaPipe-contact F_min is reported as a second reference.\n",
+ "frames": 571,
+ "feasibility_rate": {
+  "haco": 0.772,
+  "mp": 0.813,
+  "haco_no24": 0.664,
+  "mp_no24": 0.829
+ },
+ "per_object": {
+  "ep18 mini_dust_pan": {
+   "frames": 74,
+   "haco": 71,
+   "mp": 65,
+   "n_haco_p50": 91.5,
+   "n_mp_p50": 6.5
+  },
+  "ep18 mini_sweeper": {
+   "frames": 90,
+   "haco": 42,
+   "mp": 78,
+   "n_haco_p50": 70.0,
+   "n_mp_p50": 6.0
+  },
+  "ep24 wooden_piece_1": {
+   "frames": 139,
+   "haco": 129,
+   "mp": 93,
+   "n_haco_p50": 67.0,
+   "n_mp_p50": 5.0
+  },
+  "ep24 wooden_piece_2": {
+   "frames": 75,
+   "haco": 75,
+   "mp": 75,
+   "n_haco_p50": 87.0,
+   "n_mp_p50": 8.0
+  },
+  "ep39 mini_dust_pan": {
+   "frames": 193,
+   "haco": 124,
+   "mp": 153,
+   "n_haco_p50": 86.0,
+   "n_mp_p50": 6.0
+  }
+ },
+ "C2": "falsified",
+ "P3": {
+  "holds": {
+   "ep18 hold0": {
+    "haco": {
+     "frames": 71,
+     "rho": 0.224
+    },
+    "mp": {
+     "frames": 65,
+     "rho": -0.251
+    }
+   },
+   "ep18 hold1": {
+    "haco": {
+     "frames": 42,
+     "rho": -0.241
+    },
+    "mp": {
+     "frames": 78,
+     "rho": 0.191
+    }
+   },
+   "ep24 hold0": {
+    "haco": {
+     "frames": 75,
+     "rho": -0.247
+    },
+    "mp": {
+     "frames": 75,
+     "rho": 0.176
+    }
+   },
+   "ep24 hold2": {
+    "haco": {
+     "frames": 129,
+     "rho": -0.69
+    },
+    "mp": {
+     "frames": 93,
+     "rho": -0.369
+    }
+   },
+   "ep39 hold0": {
+    "haco": {
+     "frames": 51,
+     "rho": -0.774
+    },
+    "mp": {
+     "frames": 44,
+     "rho": 0.014
+    }
+   },
+   "ep39 hold1": {
+    "haco": {
+     "frames": 106,
+     "rho": -0.248
+    },
+    "mp": {
+     "frames": 140,
+     "rho": -0.227
+    }
+   }
+  },
+  "median_rho_haco": -0.248,
+  "median_rho_mp": -0.107,
+  "P3": "falsified"
+ },
+ "per_frame": [
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 20,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 67,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.73160773277945,
+   "fmin_mp": 115.1980743444685
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 21,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.242409436030783,
+   "fmin_mp": 1112.0200198651532
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 22,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 78,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 18.080774863845466,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 23,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 81,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.62643536088886,
+   "fmin_mp": 20.789453198298304
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 24,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 16.926735199422147,
+   "fmin_mp": 7842.153011007912
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 25,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 68,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.23762900658806,
+   "fmin_mp": 35.00554750983289
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 26,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.182199078177963,
+   "fmin_mp": 81.07271551327472
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 27,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.512727286431154,
+   "fmin_mp": 93.23436655156091
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 28,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 57,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.717934389081758,
+   "fmin_mp": 72.76103087651128
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 29,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 60,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.78371968219616,
+   "fmin_mp": 48.91702992069497
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 30,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 55,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.453383978200417,
+   "fmin_mp": 33.0581158575081
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 31,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 57,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.865977206196437,
+   "fmin_mp": 36.22506317166942
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 32,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 62,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.550455684472254,
+   "fmin_mp": 33.710751866640784
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 33,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 55,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.944481921696724,
+   "fmin_mp": 32.32652241852765
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 34,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 51,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.272461412506715,
+   "fmin_mp": 37.366433275443114
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 35,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 62,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.237029295006593,
+   "fmin_mp": 24.81939398842296
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 36,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 60,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.80566773934808,
+   "fmin_mp": 32.31278259158069
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 37,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 68,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.87463340145751,
+   "fmin_mp": 42.67880203605541
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 38,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 69,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.321775232462794,
+   "fmin_mp": 32.99435209584035
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 39,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 64,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.69626812086892,
+   "fmin_mp": 24.4099766783961
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 40,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 73,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.477284695782984,
+   "fmin_mp": 19.68745128173803
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 41,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 73,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.874060438026298,
+   "fmin_mp": 18.84608967127829
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 42,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 75,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.375799194114542,
+   "fmin_mp": 20.365761308530857
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 43,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.041069323623166,
+   "fmin_mp": 23.00982007944903
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 116,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.721037217337404,
+   "fmin_mp": 24.652251175155236
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 117,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.94266614730117,
+   "fmin_mp": 43.6660443628614
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 118,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.279938678817764,
+   "fmin_mp": 36.37441503234628
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 119,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 96,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.905203417424026,
+   "fmin_mp": 25.633156684080188
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 120,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.277699083111038,
+   "fmin_mp": 41.12715380002349
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 121,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 91,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.94752503773588,
+   "fmin_mp": 12.825824450720862
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 122,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 95,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.4415525578611,
+   "fmin_mp": 13.274469724431174
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 123,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 93,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.263393885316596,
+   "fmin_mp": 13.776735548706236
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 124,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.422566977858438,
+   "fmin_mp": 12.98210757674112
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 125,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 81,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.081365104535227,
+   "fmin_mp": 18.034841767782147
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 126,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 92,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.763402125972295,
+   "fmin_mp": 11.68546497075822
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 127,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 85,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 28.19067511803062,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 128,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.502248965257955,
+   "fmin_mp": 19.952083042016593
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 129,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 23.087964384114713,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 130,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.261836331801838,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 131,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.23270043900354,
+   "fmin_mp": 13.666254011611104
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 132,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.337288316132263,
+   "fmin_mp": 12.231010521104464
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 133,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 99,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.03123250756161,
+   "fmin_mp": 12.6978080653389
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 134,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 102,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.50656791532907,
+   "fmin_mp": 47.386886256383335
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 135,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 96,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.854759491115612,
+   "fmin_mp": 15.182945824311695
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 136,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 98,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 31.0764562762403,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 137,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 102,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.793996416165324,
+   "fmin_mp": 32.39918380740838
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 138,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 99,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.474913944912778,
+   "fmin_mp": 15.410329858966652
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 139,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 119,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 17.34352840017449,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 140,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 132,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.695146858186428,
+   "fmin_mp": 73.26467303008482
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 141,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 130,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.646414224473828,
+   "fmin_mp": 17.559531618758943
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 142,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 134,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.07151740358248,
+   "fmin_mp": 21.006112977993187
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 143,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 128,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 9.657852947992165,
+   "fmin_mp": 37.175064515526714
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 144,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 117,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 9.975585306013523,
+   "fmin_mp": 73.89847496247592
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 145,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 133,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 10.29319632387563,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 146,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 120,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.377252898797794,
+   "fmin_mp": 456.88145102440876
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 147,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 127,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 12.447033609371122,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 148,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 141,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 12.806225230630947,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 149,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 127,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.1193682917736,
+   "fmin_mp": 36.67505784409072
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 150,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 134,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 62.88722802647354
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 151,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 128,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 220.90223970572873
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 152,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 135,
+   "n_mp": 10,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.187397535195466
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 153,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 156,
+   "n_mp": 10,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.923672722162078,
+   "fmin_mp": 11.709515033239683
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 154,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 148,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.14498567103319,
+   "fmin_mp": 49.815962677674534
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 155,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 127,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.829528543043423,
+   "fmin_mp": 65.94137949200777
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 156,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 130,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.430074826548108,
+   "fmin_mp": 68.2171110137511
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 157,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 132,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.931308555431116,
+   "fmin_mp": 27.357135115763434
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 158,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 116,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.49015999633749,
+   "fmin_mp": 27.176168769823445
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 159,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 131,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.02031957573375,
+   "fmin_mp": 16.42920483104477
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 160,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 136,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.69467482118734,
+   "fmin_mp": 15.15050529377473
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 161,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 129,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.75438966696109,
+   "fmin_mp": 13.189465689221734
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 162,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 128,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.633194663381413,
+   "fmin_mp": 16.582627923375398
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 163,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 132,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.373046699461405,
+   "fmin_mp": 18.26714355934133
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 164,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 122,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.09448842671302,
+   "fmin_mp": 17.4465249810305
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "k": 165,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 115,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.5400049689929,
+   "fmin_mp": 21.21737839908552
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 64,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 51,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 13.87110697323541,
+   "fmin_mp": 27.954177770656614
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 65,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 33,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.119568460648587,
+   "fmin_mp": 27.890369291440614
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 66,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 45,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.868141624435708,
+   "fmin_mp": 39.24204578086273
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 67,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.975182976520788,
+   "fmin_mp": 30.612639127293228
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 68,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 97,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 10.369670978889346,
+   "fmin_mp": 52.56761787399045
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 69,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 64,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 17.159170273331686,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 70,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.52228598982505,
+   "fmin_mp": 36.35853598786942
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 71,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 73,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 14.557856765503459,
+   "fmin_mp": 41.26560368402598
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 72,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 76,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 16.050702293766328,
+   "fmin_mp": 26.372820012376202
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 73,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.87677914461808,
+   "fmin_mp": 13.734513395323336
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 74,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 59,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.32169885304861,
+   "fmin_mp": 16.670813967116672
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 91,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 41,
+   "n_mp": 10,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.854820546693766,
+   "fmin_mp": 9.941415620904502
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 92,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 38,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.134930698921117,
+   "fmin_mp": 10.811756152938147
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 93,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 101,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.775983235394682,
+   "fmin_mp": 8.74173149636008
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 94,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 85,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 9.019943738609188,
+   "fmin_mp": 9.812670359174586
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 95,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 9.03079078455122,
+   "fmin_mp": 14.531551980732301
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 96,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 84,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 9.841216440512683,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 97,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.755490101272535,
+   "fmin_mp": 53.918144759338965
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 98,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 45,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.649235726123976,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 99,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 49,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 21.236902759182158,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 115,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 40,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.907777533824916,
+   "fmin_mp": 12.686480593329726
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 116,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 44,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.44396355206056,
+   "fmin_mp": 10.942481035028779
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 117,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 88,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 11.667552094475845,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 118,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 98,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 13.607691699944386,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 119,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 114,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.78399344741909,
+   "fmin_mp": 19.561811929322808
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 120,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 101,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.314427420707423,
+   "fmin_mp": 54.80161851892623
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 121,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 14.017611832715897,
+   "fmin_mp": 70.92394697383675
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 122,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.55995686362024,
+   "fmin_mp": 38.953807860716715
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 123,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.717523071039537
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 124,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 24.00381142026727
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 125,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 69,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 27.688521181019407
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 126,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 30.45679910119719
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 127,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 28.256314609101217
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 128,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 69,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 41.47741182865861
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 129,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 68,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 37.37169226876014
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 130,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 81,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 30.331566546307982
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 131,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 31.12076798179546
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 132,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.535702667115658
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 133,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.48771016618778,
+   "fmin_mp": 75.30988152955692
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 134,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 95,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.334723434129463,
+   "fmin_mp": 26.85019397237393
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 135,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 34.897261316362396
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 136,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 27.05089538434651
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 137,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 25.230163701096533
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 138,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 74,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.469483128473232
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 139,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 64,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 19.04639404755102
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 140,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.999149570068298
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 141,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 74,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.586820448387723
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 142,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 70,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.24806207896786
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 143,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 74,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.58961068174281
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 144,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 73,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.645002373097817
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 145,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.047166574302995
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 146,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 75,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.492066845969768,
+   "fmin_mp": 21.42084618164239
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 147,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 25.243416389702404
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 148,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 82,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 26.15724038781108
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 149,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 30.127211420911706
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 150,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 93,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 14.543599928782184,
+   "fmin_mp": 29.683125719775315
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 151,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 89,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 27.342520561778844
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 152,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 74,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.171453360835084,
+   "fmin_mp": 21.17707939079813
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 153,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 89,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.808266615189073
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 154,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 75,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.76235034802025
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 155,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 73,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.495945536204747
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 156,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 69,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.442069097181072
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 157,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.959652524397626
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 158,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 68,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 19.286586436511946
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 159,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 19.738690395914084
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 160,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.10927174233888
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 161,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 62,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.664683747778454
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 162,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.439588066999328
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 163,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 56,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 23.39651413047669
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 164,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 23.60103326715715
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 165,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 23.91023281553626
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 166,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 24.17937665670183
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 167,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 24.65813536026389
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 168,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 58,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 24.89652603871518
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 169,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 57,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 25.319680452941075
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 170,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 58,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 38.933336507656676
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 171,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 26.938807495871796
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 172,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 7,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 173,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 7,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 174,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 7,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 175,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 57,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 1685.5793753345079
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 176,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 55,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.598886041286455,
+   "fmin_mp": 999.1493271510647
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 177,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 49,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 14.178716977117034,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 178,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 54,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 19.337115983576,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 179,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 92,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 10.635614118466272,
+   "fmin_mp": 17.767115105151518
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 180,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 75,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.836781115591146,
+   "fmin_mp": 22.92909154408186
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 181,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 73,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.344664329470913,
+   "fmin_mp": 17.88660814988876
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 182,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 78,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 13.019807157452055,
+   "fmin_mp": 25.77686262586255
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 183,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 70,
+   "n_mp": 7,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 12.019223177021955,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "k": 184,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 72,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 13.346740411490346,
+   "fmin_mp": 59.329323889919905
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 105,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 18,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 53.52565127228054
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 106,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 15,
+   "n_mp": 3,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 107,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 28,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 77.83495479987475,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 108,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 41,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 74.29270718341779,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 109,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 46,
+   "n_mp": 4,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 110,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 42,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 34.25803658192625
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 111,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 73,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.713376747822657
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 112,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 47,
+   "n_mp": 2,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 113,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 70,
+   "n_mp": 1,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 114,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 81,
+   "n_mp": 2,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 115,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 72,
+   "n_mp": 2,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 116,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 68,
+   "n_mp": 2,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.41947042776627,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 117,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 62,
+   "n_mp": 2,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 31.94060113860281,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 118,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 49,
+   "n_mp": 3,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.40209137745673,
+   "fmin_mp": 74.09534799506962
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 119,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 67,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 37.935891500267424,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 120,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 78,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.24946927971498,
+   "fmin_mp": 47.691169713408804
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 121,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 72,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.85971902096285,
+   "fmin_mp": 53.412871375265276
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 122,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 77,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.920383218869084,
+   "fmin_mp": 72.87976917963275
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 123,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 89,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.0031829296599,
+   "fmin_mp": 68.67728956718027
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 124,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 105,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.937284265017105,
+   "fmin_mp": 62.891208568147526
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 125,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 112,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.447851112231852,
+   "fmin_mp": 36.26995383178571
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 126,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 89,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 27.79474703431905,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 127,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 77,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 31.101248051995125,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 128,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 101,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 23.658581724305353,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 129,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 128,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 23.200588861365816,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 130,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 113,
+   "n_mp": 2,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 23.056541787161695,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 131,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 119,
+   "n_mp": 1,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 21.46590374563872,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 132,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 127,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 22.231986558582985,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 133,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 109,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 21.257007625657785,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 134,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 116,
+   "n_mp": 7,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 135,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 127,
+   "n_mp": 10,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.66583305130073,
+   "fmin_mp": 29.556628466876717
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 136,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 128,
+   "n_mp": 10,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.921359614231122,
+   "fmin_mp": 33.777623966902595
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 137,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 117,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.669681542455372,
+   "fmin_mp": 34.20868091556407
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 138,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 107,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.76601809446077,
+   "fmin_mp": 66.73283796771709
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 139,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 111,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.46186441219599,
+   "fmin_mp": 103.46590909481824
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 140,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 120,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.451223465390008,
+   "fmin_mp": 62.34678515355057
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 141,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 124,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.56342384183124,
+   "fmin_mp": 79.66872417120467
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 142,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 106,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.337501576705026,
+   "fmin_mp": 112.94813781610537
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 143,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 97,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.85912875812076,
+   "fmin_mp": 77.10379349607898
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 144,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 96,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.846404554395413,
+   "fmin_mp": 110.0365400841363
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 145,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 95,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.994226554682612,
+   "fmin_mp": 64.3155588285778
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 146,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 98,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.29984675456081,
+   "fmin_mp": 75.27754327112251
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 147,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 89,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.69629332909127,
+   "fmin_mp": 133.16286703847243
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 148,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 79,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.834157298557166,
+   "fmin_mp": 85.99631641884903
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 149,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 79,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.742291509036193,
+   "fmin_mp": 92.68209874690922
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 150,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 76,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.819359497834895,
+   "fmin_mp": 71.87324393892196
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 151,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 72,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.322325877854205,
+   "fmin_mp": 81.32542473386961
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 152,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 71,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.08067731691978,
+   "fmin_mp": 278.3481508918807
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 153,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 75,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.72104962805902,
+   "fmin_mp": 89.29796031354431
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 154,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 73,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.41374793476169,
+   "fmin_mp": 82.36501482613272
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 155,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 73,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.28694625646145,
+   "fmin_mp": 160.2089479325801
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 156,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 76,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.97867730993022,
+   "fmin_mp": 90.22665257593349
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 157,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 82,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.10977306154983,
+   "fmin_mp": 96.16684272545062
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 158,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 85,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.331798346159644,
+   "fmin_mp": 196.79933631702937
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 159,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 84,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.78361824372131,
+   "fmin_mp": 116.56135136635538
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 160,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 84,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.38686859870247,
+   "fmin_mp": 81.04313664066845
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 161,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 86,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.67425811627429,
+   "fmin_mp": 97.1765409523466
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 162,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 79,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.21410781514885,
+   "fmin_mp": 88.56920475803418
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 163,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 84,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.90413263449776,
+   "fmin_mp": 88.15843788688525
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 164,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 86,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.98384232572748,
+   "fmin_mp": 162.45730090964116
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 165,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 80,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.865239052566324,
+   "fmin_mp": 195.03528027115553
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 166,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 83,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.61446819855594,
+   "fmin_mp": 90.46063592579401
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 167,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 80,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.90066780955779,
+   "fmin_mp": 172.43934080139223
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 168,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 76,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.95490778306272,
+   "fmin_mp": 88.69941803587218
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 169,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 74,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.24965034819685,
+   "fmin_mp": 178.73770302596031
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 170,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 76,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.16217863388759,
+   "fmin_mp": 195.70274594148768
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 171,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 77,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.33923398592415,
+   "fmin_mp": 195.42332976269984
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 172,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 74,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.944009610861855,
+   "fmin_mp": 194.57311656964748
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 173,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 64,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.12696960367469,
+   "fmin_mp": 187.66358773312416
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 174,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 70,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.656365543257714,
+   "fmin_mp": 217.24991357548433
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 175,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 78,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.70663438707765,
+   "fmin_mp": 213.03211789891859
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 176,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 62,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.303808818838604,
+   "fmin_mp": 544.5954583749191
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 177,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 72,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.56828481770134,
+   "fmin_mp": 73.3556070205589
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 178,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.565238203194085,
+   "fmin_mp": 6646.972724463431
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 179,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 67,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.58963397739157,
+   "fmin_mp": 415.93508888374964
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 180,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 38.80518031547693,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 181,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 68,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 42.11372431612464,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 182,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 64,
+   "n_mp": 0,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 42.808079244108725,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 183,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 68,
+   "n_mp": 0,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 40.61690644928787,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 184,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 0,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 41.67677017711208,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 185,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 43.52038612457388,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 186,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.541887498890866,
+   "fmin_mp": 186.07389476638684
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 187,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 62,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 45.17419968295456,
+   "fmin_mp": 107.00588308252662
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 188,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 45.17573608649893,
+   "fmin_mp": 110.42692464223411
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 189,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 43.08953137248103,
+   "fmin_mp": 107.06817676240573
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 190,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 62,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.412844735264486,
+   "fmin_mp": 89.68057647990175
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 191,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.93068455028096,
+   "fmin_mp": 88.62194745921414
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 192,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.6361964790657,
+   "fmin_mp": 116.9748853541833
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 193,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.54449545013009,
+   "fmin_mp": 116.65288161584803
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 194,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.563177333255716,
+   "fmin_mp": 117.78337837205498
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 195,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 56,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 43.716042931601436,
+   "fmin_mp": 127.7449061217209
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 196,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.906234017966774,
+   "fmin_mp": 126.31759500554332
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 197,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.20609253796766,
+   "fmin_mp": 120.85177060935168
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 198,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.30685484865475,
+   "fmin_mp": 192.33109360826168
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 199,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.433113204274825,
+   "fmin_mp": 103.17333360661299
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 200,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.862310540416026,
+   "fmin_mp": 106.92940197136625
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 201,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.526094589614466,
+   "fmin_mp": 93.08503595872088
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 202,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.365396547886526,
+   "fmin_mp": 114.66918785184629
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 203,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.9623406903383,
+   "fmin_mp": 130.8389448696244
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 204,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 56,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.96185890661929,
+   "fmin_mp": 190.40728820952583
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 205,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 54,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.41014658589561,
+   "fmin_mp": 180.05186726164686
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 206,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.37284747392138,
+   "fmin_mp": 165.44052706225983
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 207,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.30098756788251,
+   "fmin_mp": 252.77521672903686
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 208,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 64,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.089357633389962,
+   "fmin_mp": 123.18055647438307
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 209,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 54,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.300250142988915,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 210,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.94873470842974,
+   "fmin_mp": 613.1262395957121
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 211,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 39.676698240638686,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 212,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.76028039398919,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 213,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 67,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 29.48014599293489,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 214,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 68,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 29.476152338577172,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 215,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 33.13345084908418,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 216,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.74001347718652,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 217,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.51021183021505,
+   "fmin_mp": 387.5545759998507
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 218,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 31.258997580715562,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 219,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 65,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 30.92396879121563,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 220,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 69,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 28.988872508000014,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 221,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 62,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.38445243399152,
+   "fmin_mp": 121.89936725074418
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 222,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 64,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.27305873008929,
+   "fmin_mp": 103.91011295480507
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 223,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.01040479484044,
+   "fmin_mp": 81.54808107933735
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 224,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 68,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 30.679606507870627,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 225,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.904046424282285,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 226,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 71,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 30.52426995193252,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 227,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 74,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 30.860191481191656,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 228,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 30.692905659090503,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 229,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.243449017119204,
+   "fmin_mp": 278.8663227014651
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 230,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 66,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.45281534587127,
+   "fmin_mp": 171.26709396547102
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 231,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 58,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.36962138092668,
+   "fmin_mp": 145.77503946557442
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 232,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.616935742548314,
+   "fmin_mp": 150.2023306102779
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 233,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 59,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.52153797122009,
+   "fmin_mp": 217.2993344979729
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 234,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 58,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.74468636953272,
+   "fmin_mp": 339.64867662590785
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 235,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 56,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 43.28219203143373,
+   "fmin_mp": 1066.1219674540366
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 236,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 60,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.83849508307924,
+   "fmin_mp": 171.43606372009629
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 237,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 56,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 34.47519362303917,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 238,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 58,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.86354872464413,
+   "fmin_mp": 853.2755737914891
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 239,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 50,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.447063912427616,
+   "fmin_mp": 154.21072926741186
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 240,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 27,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 40.001947393860576,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 241,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 42,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 47.87894588848498,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 242,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 58,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 41.022466049331044,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "k": 243,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    2
+   ],
+   "n_haco": 114,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 42.00706462169563,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 127,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 98,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.54961206767308,
+   "fmin_mp": 137.3385692782159
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 128,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.109769217590994,
+   "fmin_mp": 144.9201361640554
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 129,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 92,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.77619765877279,
+   "fmin_mp": 90.2094100827012
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 130,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 93,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.991706779280584,
+   "fmin_mp": 109.38168245343921
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 131,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 30.8555843775872,
+   "fmin_mp": 73.51764831888364
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 132,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.79778909841824,
+   "fmin_mp": 102.99172447829602
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 133,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.109744371711773,
+   "fmin_mp": 79.4578882237718
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 134,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 93,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.028535936576706,
+   "fmin_mp": 77.54426467409336
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 135,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.018388709861085,
+   "fmin_mp": 58.636361595348795
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 136,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 81,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.750870386408,
+   "fmin_mp": 56.14029619667715
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 137,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.690483789278623,
+   "fmin_mp": 78.19765201287902
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 138,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.778559756156003,
+   "fmin_mp": 90.37364390482662
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 139,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.281485769138175,
+   "fmin_mp": 70.0230187377502
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 140,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.430947644244636,
+   "fmin_mp": 104.18244136270383
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 141,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.7827860740094,
+   "fmin_mp": 71.24213434435325
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 142,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.784062737024847,
+   "fmin_mp": 66.25845753037754
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 143,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 78,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.27600286961519,
+   "fmin_mp": 55.497447755612285
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 144,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.39861409454329,
+   "fmin_mp": 54.05342764673518
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 145,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 110,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.674659504855214,
+   "fmin_mp": 62.22776627352967
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 146,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 105,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.577809664233055,
+   "fmin_mp": 58.90817490302753
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 147,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 107,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.320749589836602,
+   "fmin_mp": 60.999758672946285
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 148,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.48759436592123,
+   "fmin_mp": 54.3444746160154
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 149,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 72,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.48892013822918,
+   "fmin_mp": 59.71585718871374
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 150,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.75601044088766,
+   "fmin_mp": 50.15501373670546
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 151,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.161325329366505,
+   "fmin_mp": 61.49465262069639
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 152,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.0737058959598,
+   "fmin_mp": 49.77438067129829
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 153,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.332619822205885,
+   "fmin_mp": 49.750010022050546
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 154,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 41.697376924427594,
+   "fmin_mp": 47.71031552046145
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 155,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 41.75775084517925,
+   "fmin_mp": 51.08479760392186
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 156,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.965531309215024,
+   "fmin_mp": 67.4580678944941
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 157,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.65860882107144,
+   "fmin_mp": 87.6105061566981
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 158,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.0466071640562,
+   "fmin_mp": 61.221647858601735
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 159,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.68884245709539,
+   "fmin_mp": 48.43081362687812
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 160,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.26049776182877,
+   "fmin_mp": 56.0414151550133
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 161,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.527947705548954,
+   "fmin_mp": 44.525260562696836
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 162,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.96572400725307,
+   "fmin_mp": 43.685594455735355
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 163,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.041104944480395,
+   "fmin_mp": 46.889836906130014
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 164,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.79621338663822,
+   "fmin_mp": 65.09328154399395
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 165,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 81,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.27372880416244,
+   "fmin_mp": 72.05813433169816
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 166,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 91,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.82046142143256,
+   "fmin_mp": 53.67515010023769
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 167,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 81,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.02396331851507,
+   "fmin_mp": 58.251639527956556
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 168,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 86,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.85922280369405,
+   "fmin_mp": 41.21084200542447
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 169,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.78069310962165,
+   "fmin_mp": 42.56385713872987
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 170,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.38921099252827,
+   "fmin_mp": 47.04869274160366
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 171,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.648623541638756,
+   "fmin_mp": 42.65042941174549
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 172,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.482528897447224,
+   "fmin_mp": 40.41489394557916
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 173,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.23281406530903,
+   "fmin_mp": 36.58668200122588
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 174,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.36787578048427,
+   "fmin_mp": 38.327407889874614
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 175,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.76770939401626,
+   "fmin_mp": 39.455953489315796
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 176,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.83155837161734,
+   "fmin_mp": 38.34795301336196
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 177,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 84,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.3416438915264,
+   "fmin_mp": 40.87094912476908
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 178,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.006763383883005,
+   "fmin_mp": 41.38499295728889
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 179,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 83,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.69597237861134,
+   "fmin_mp": 73.7153747168266
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 180,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.47782283658279,
+   "fmin_mp": 166.788304308229
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 181,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.88482836683226,
+   "fmin_mp": 215.6197984331489
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 182,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 87,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.587438305816754,
+   "fmin_mp": 59.22318974491026
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 183,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 91,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.4122541235061,
+   "fmin_mp": 64.1805016562767
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 184,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 94,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 36.04023911892851,
+   "fmin_mp": 132.69384197014378
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 185,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.90205033482178,
+   "fmin_mp": 148.9044041536965
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 186,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.82202865794315,
+   "fmin_mp": 64.34573955968402
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 187,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 85,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.40245915484373,
+   "fmin_mp": 62.73580315594401
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 188,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.91399871104856,
+   "fmin_mp": 75.1475145191559
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 189,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 85,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.26306761469495,
+   "fmin_mp": 126.5987984814015
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 190,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.00477985262405,
+   "fmin_mp": 169.00927332923715
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 191,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 85,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.69187087527986,
+   "fmin_mp": 163.4188021382633
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 192,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 95,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.137754772290315,
+   "fmin_mp": 73.39341481460532
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 193,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 91,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.234108117434026,
+   "fmin_mp": 34.76352154957803
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 194,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 89,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.69048741455001,
+   "fmin_mp": 38.173743477596055
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 195,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.76995814369006,
+   "fmin_mp": 33.50230598981572
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 196,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 82,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.98092519457424,
+   "fmin_mp": 33.513683175514025
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 197,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 34.07037449661309,
+   "fmin_mp": 34.1297933477928
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 198,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 88,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.94791911460924,
+   "fmin_mp": 34.76045716562355
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 199,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 91,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.748708350382564,
+   "fmin_mp": 38.020363110849736
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 200,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 90,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.31314342499472,
+   "fmin_mp": 33.12150529547311
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "k": 201,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 92,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 33.80126717447721,
+   "fmin_mp": 35.66967304964103
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 52,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 55,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.57413273561815,
+   "fmin_mp": 53.56311945127922
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 53,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 51,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.66105603998294,
+   "fmin_mp": 53.11721901362512
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 54,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 51,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.639360904064276,
+   "fmin_mp": 43.0689553949876
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 55,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 50,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 42.026058749889536,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 56,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 63,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.13107324647849,
+   "fmin_mp": 34.03341795768979
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 57,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 53,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.79021189964012,
+   "fmin_mp": 94.2996816280776
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 58,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 45,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 42.29731091405093,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 59,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 46,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.35920563997824,
+   "fmin_mp": 34.66884066658835
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 60,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 47,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 37.73914889648135,
+   "fmin_mp": 122.58613681830411
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 61,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 57,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 37.63768526011346,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 62,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 42,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 39.967394410294276,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 63,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 42,
+   "n_mp": 6,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 37.5752578735887,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 64,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 59,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 45.01463776825114,
+   "fmin_mp": 54.27839499798336
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 65,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 44,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 38.97175388739218,
+   "fmin_mp": 54.2893589509491
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 66,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 43,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.00201509682239,
+   "fmin_mp": 52.5555151338773
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 67,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 37,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 39.902034995854294,
+   "fmin_mp": 44.02346159133971
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 68,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 48,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 42.99848753188352,
+   "fmin_mp": 50.85062401381415
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 69,
+   "hands": [
+    "left"
+   ],
+   "holds": [
+    0
+   ],
+   "n_haco": 47,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 40.2754685578503,
+   "fmin_mp": 84.82336872177498
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 70,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 59,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 31.586787818419886,
+   "fmin_mp": 15.280632080846097
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 71,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 76,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.593377829085984,
+   "fmin_mp": 94.47477416870278
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 72,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 72,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.58450492513945,
+   "fmin_mp": 40.436369646884216
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 73,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 68,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.389287567243183,
+   "fmin_mp": 38.47541571548583
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 74,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 10,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.779366579871063,
+   "fmin_mp": 75.36627775789971
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 75,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 93,
+   "n_mp": 11,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.63458284557535,
+   "fmin_mp": 29.082591134224316
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 76,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 90,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 19.57556234496193,
+   "fmin_mp": 29.931471033625435
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 77,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 82,
+   "n_mp": 11,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.780986664545093,
+   "fmin_mp": 18.41399690879235
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 78,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 11,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.250205534114592,
+   "fmin_mp": 15.573249554044406
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 79,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.404098339251977,
+   "fmin_mp": 24.08139557677452
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 80,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 109,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.011054444611943,
+   "fmin_mp": 50.76529908275022
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 81,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 106,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.96255416438735,
+   "fmin_mp": 42.50184851613728
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 82,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 103,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.324682952547317,
+   "fmin_mp": 96.2058133930968
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 83,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 107,
+   "n_mp": 7,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.085457180661315,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 84,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 115,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.390946244535264,
+   "fmin_mp": 26.731151805138197
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 85,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 123,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.816572749544868,
+   "fmin_mp": 18.634472879386266
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 86,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 144,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 15.93935424442993,
+   "fmin_mp": 21.22641917766632
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 87,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 154,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 16.693337828662425,
+   "fmin_mp": 47.87594743820317
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 88,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 174,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.611378714439685,
+   "fmin_mp": 26.81387686997985
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 89,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 147,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.474856749172865,
+   "fmin_mp": 23.44590461773229
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 90,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 146,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.812201852796191,
+   "fmin_mp": 119.57301447177424
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 91,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 141,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.05801158065903,
+   "fmin_mp": 167.35217272566956
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 92,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 139,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.510501738441608,
+   "fmin_mp": 127.5014374116348
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 93,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 136,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.392312836932973,
+   "fmin_mp": 103.02144298614262
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 94,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 131,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.42492443049781,
+   "fmin_mp": 34.35650820558421
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 95,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 147,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.512653271524556,
+   "fmin_mp": 36.439197675523125
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 96,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 178,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 10.57968877620594,
+   "fmin_mp": 53.221934913224516
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 97,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 174,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 10.782134326024575,
+   "fmin_mp": 38.87637791176891
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 98,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 150,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 13.799839094248696,
+   "fmin_mp": 41.673267783384915
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 99,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 160,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.101778242932195,
+   "fmin_mp": 41.28992409202321
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 100,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 150,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 11.637558836596646,
+   "fmin_mp": 44.10933698962167
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 101,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 139,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 12.862074703631325,
+   "fmin_mp": 93.39035100754917
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 102,
+   "hands": [
+    "left",
+    "right"
+   ],
+   "holds": [
+    0,
+    1
+   ],
+   "n_haco": 120,
+   "n_mp": 2,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 12.533996785281749,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 103,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 59,
+   "n_mp": 0,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 104,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 66,
+   "n_mp": 1,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 105,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 69,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.62256897694572,
+   "fmin_mp": 155.18388356488205
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 106,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 35.46760239881358,
+   "fmin_mp": 299.29014695155945
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 107,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 74,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.34891670852577,
+   "fmin_mp": 105.95452286401424
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 108,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.692818078689122,
+   "fmin_mp": 927.7875391705501
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 109,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 72,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.93206105302173,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 110,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.805753928630324,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 111,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 27.06922803049319,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 112,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 105,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 28.314282733509675,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 113,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 108,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.48914046199593,
+   "fmin_mp": 363.59144967391194
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 114,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 93,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.558534211776987,
+   "fmin_mp": 118.05760981682755
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 115,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 112,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.03017909915801,
+   "fmin_mp": 92.27727186041392
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 116,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 112,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.221692133803515,
+   "fmin_mp": 171.39097098597196
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 117,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 108,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.51482094638008,
+   "fmin_mp": 201.96591143372592
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 118,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 116,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 26.48761475858969,
+   "fmin_mp": 74.10814595923932
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 119,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 116,
+   "n_mp": 5,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 120,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 108,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.088755784396575,
+   "fmin_mp": 62.806915960494216
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 121,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 89,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.739138379139906,
+   "fmin_mp": 45.118174273401124
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 122,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 95,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 27.484227386141747,
+   "fmin_mp": 25.91240219343283
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 123,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 88,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.669740257219047,
+   "fmin_mp": 22.135977716200962
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 124,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 27.848247939644967
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 125,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 87,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.049148738866897,
+   "fmin_mp": 21.440154519906347
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 126,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 60,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 29.435994515905378,
+   "fmin_mp": 24.09137034215561
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 127,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 99,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.97420794406672,
+   "fmin_mp": 22.39925085321029
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 128,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.8825907346556,
+   "fmin_mp": 71.26601074697072
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 129,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 66,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 52.98146014998696
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 130,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 78,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 34.51362497072404
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 131,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 28.759613987136063
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 132,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 82,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 18.265632420151928,
+   "fmin_mp": 719.826129356735
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 133,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 75,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 100.6860534620808
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 134,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 76,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.362736607649683,
+   "fmin_mp": 31.573312595982166
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 135,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 98,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 40.862902050847126
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 136,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 103,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.24022445903673
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 137,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 87,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 200.92095612786818
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 138,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 7484.975459689117
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 139,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 75,
+   "n_mp": 3,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 140,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 3,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 1350.8083046362553
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 141,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 440.3402322761945
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 142,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 1090.5552545794583
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 143,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 67,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 160.2404084453138
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 144,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 180.59738385220328
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 145,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 68,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 45.84128600637168
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 146,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.42129465393483
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 147,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 64,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.001594911956598
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 148,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 53,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.92984627477417,
+   "fmin_mp": 18.08169921018684
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 149,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 61,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.143573677466588,
+   "fmin_mp": 18.894774121879223
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 150,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 17.895812098332037,
+   "fmin_mp": 24.724495131680282
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 171,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 104,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.467936355685772,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 172,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.0113770725415,
+   "fmin_mp": 97.872497074536
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 173,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 87,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.00871551734435,
+   "fmin_mp": 157.7411816414667
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 174,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 79,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 28.31699556041188,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 175,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 85,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 29.744151604001857,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 176,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 82,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 32.31689644746426,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 177,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 65,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 173.0342810428246
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 178,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 58,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 151.15559289057367
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 179,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 99.9618242360259
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 180,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 88,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 359.9941788287643
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 181,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 94,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 112.41005970579573
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 182,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 6,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 127.2468296792254
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 183,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 404.4333656035441
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 184,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 89,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 151.89225076330598
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 185,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 85,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.881999561252506,
+   "fmin_mp": 161.71070132514606
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 186,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 21.552409294438025,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 187,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 22.556015355010725,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 188,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 103,
+   "n_mp": 4,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 189,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 28.48431782379945,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 190,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 100,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.744377728276433,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 191,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 98,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.568094442818243,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 192,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 99,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.658458301709825,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 193,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 99,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.2573216913408,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 194,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 92,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 27.400530941374328,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 195,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 85,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 27.382696129047012,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 196,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 100,
+   "n_mp": 2,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 197,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.57235118786756,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 198,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 90,
+   "n_mp": 4,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 199,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 95,
+   "n_mp": 4,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 26.029904014332146,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 200,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 5,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 25.642465543933746,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 201,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 91,
+   "n_mp": 5,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 130.00455282762076
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 202,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 85,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.630913423294146,
+   "fmin_mp": 218.84834589505343
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 203,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.12752525106424,
+   "fmin_mp": 44.14377379926895
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 204,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 97,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.32583504496732,
+   "fmin_mp": 10.075494627877859
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 205,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 101,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.109898745121072,
+   "fmin_mp": 9.676363257734812
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 206,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 106,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.17228724235921,
+   "fmin_mp": 21.96408036255847
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 207,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 100,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.02433999371525,
+   "fmin_mp": 25.509763614325493
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 208,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 102,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.1830566984503,
+   "fmin_mp": 118.53663798516035
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 209,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 126,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.740898565106775,
+   "fmin_mp": 171.6561800245904
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 210,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 114,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.596938102627945,
+   "fmin_mp": 42.524629683684545
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 211,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 128,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.56839143541453,
+   "fmin_mp": 31.362528699244017
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 212,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 88,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.231056611701927,
+   "fmin_mp": 18.72522235176839
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 213,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 106,
+   "n_mp": 4,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.031238867074673,
+   "fmin_mp": 1185.340354107458
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 214,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 136,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.708710428642757,
+   "fmin_mp": 55.002535712281755
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 215,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 108,
+   "n_mp": 6,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.219354150839948,
+   "fmin_mp": 46.907897906725985
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 216,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 113,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 22.351789053228813,
+   "fmin_mp": 171.44167606313619
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 217,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 113,
+   "n_mp": 7,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 20.95260379478329,
+   "fmin_mp": 60.21808588102223
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 218,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 83,
+   "n_mp": 9,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 21.302426331515008,
+   "fmin_mp": 19.080036731470113
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 219,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.60658707765117
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 220,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 80,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.22814736793536
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 221,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 73,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 22.628796153750717
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 222,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 70,
+   "n_mp": 7,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.601226858191367
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 223,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 77,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.70110131915161
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 224,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 71,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.70738118138955
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 225,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 56,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.092616571862264
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 226,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 52,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 15.00517886404221
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 227,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 63,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 13.536201264231433
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 228,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 8,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 17.129169083714583
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 229,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 17.647654600018047
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 230,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 16.661471361996362
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 231,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 10,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 16.53763944089497
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 232,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 11,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 15.689913806583746
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 233,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 11,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.48883216374413
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 234,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 11,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.755137610863613
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 235,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 11,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 14.611017150747355
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 236,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 10,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 15.915122740747456
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 237,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 15.907402062923353
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 238,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 18.115499780398824
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 239,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.27028649247439
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 240,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 20.05543701761646
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 241,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 21.14248189232518
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 242,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 23.394856381923184
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 243,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 25.581794415423545
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 244,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 0,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 27.58448399946004
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 245,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 90,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 29.067431697615625
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 246,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 95,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 30.354526044611916
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 247,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 103,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 31.30071461455358
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 248,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 111,
+   "n_mp": 9,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 31.25900247732661
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 249,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 120,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.359628693750278,
+   "fmin_mp": 31.805518626667695
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 250,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 116,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 23.00776355165665,
+   "fmin_mp": 42.8403150153923
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 251,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 117,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.37695813623773,
+   "fmin_mp": 92.9049207009669
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 252,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 104,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 25.0835937150972,
+   "fmin_mp": 79.33878238268626
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 253,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 92,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 24.189784329584715,
+   "fmin_mp": 173.9151399984056
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 254,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 109,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 88.52508166303414
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 255,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 103,
+   "n_mp": 4,
+   "haco": false,
+   "mp": true,
+   "fmin_haco": NaN,
+   "fmin_mp": 120.82115279352631
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 256,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 96,
+   "n_mp": 3,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 257,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 90,
+   "n_mp": 3,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 258,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 101,
+   "n_mp": 2,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 259,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 95,
+   "n_mp": 1,
+   "haco": false,
+   "mp": false,
+   "fmin_haco": NaN,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 260,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 2,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 29.28429490260372,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 261,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 88,
+   "n_mp": 3,
+   "haco": true,
+   "mp": false,
+   "fmin_haco": 31.55995618609386,
+   "fmin_mp": NaN
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 262,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 86,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 28.044635875275087,
+   "fmin_mp": 279.92543253278797
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 263,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 64,
+   "n_mp": 8,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 32.818825999167515,
+   "fmin_mp": 34.42226642663916
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "k": 264,
+   "hands": [
+    "right"
+   ],
+   "holds": [
+    1
+   ],
+   "n_haco": 58,
+   "n_mp": 5,
+   "haco": true,
+   "mp": true,
+   "fmin_haco": 41.19599570217953,
+   "fmin_mp": 41.89043853538408
+  }
+ ]
+}

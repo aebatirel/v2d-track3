@@ -1,0 +1,489 @@
+{
+ "objects": [
+  {
+   "ep": 0,
+   "object": "white_pot",
+   "sweep_mm": 3.11,
+   "sweep_over20": 0.005,
+   "sweep_tracked": true,
+   "now_mm": 3.09,
+   "now_over20": 0.005,
+   "now_tracked": true
+  },
+  {
+   "ep": 0,
+   "object": "white_pot_lid",
+   "sweep_mm": 61.27,
+   "sweep_over20": 1.0,
+   "sweep_tracked": false,
+   "now_mm": 2.53,
+   "now_over20": 0.011,
+   "now_tracked": true
+  },
+  {
+   "ep": 2,
+   "object": "white_pot",
+   "sweep_mm": 3.47,
+   "sweep_over20": 0.009,
+   "sweep_tracked": true,
+   "now_mm": 3.44,
+   "now_over20": 0.009,
+   "now_tracked": true
+  },
+  {
+   "ep": 2,
+   "object": "white_pot_lid",
+   "sweep_mm": 1.76,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 1.76,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 11,
+   "object": "blue_cup",
+   "sweep_mm": 8.71,
+   "sweep_over20": 0.182,
+   "sweep_tracked": false,
+   "now_mm": 8.71,
+   "now_over20": 0.182,
+   "now_tracked": false
+  },
+  {
+   "ep": 11,
+   "object": "beige_cup",
+   "sweep_mm": 4.07,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.07,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 12,
+   "object": "blue_cup",
+   "sweep_mm": 6.55,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 6.55,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 12,
+   "object": "plastic_dish_rack",
+   "sweep_mm": 2.62,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 2.62,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 13,
+   "object": "blue_cup",
+   "sweep_mm": 8.79,
+   "sweep_over20": 0.079,
+   "sweep_tracked": true,
+   "now_mm": 8.79,
+   "now_over20": 0.079,
+   "now_tracked": true
+  },
+  {
+   "ep": 13,
+   "object": "plastic_dish_rack",
+   "sweep_mm": 2.04,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 1.99,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 18,
+   "object": "mini_sweeper",
+   "sweep_mm": 3.07,
+   "sweep_over20": 0.003,
+   "sweep_tracked": true,
+   "now_mm": 3.07,
+   "now_over20": 0.003,
+   "now_tracked": true
+  },
+  {
+   "ep": 18,
+   "object": "mini_dust_pan",
+   "sweep_mm": 1.93,
+   "sweep_over20": 0.003,
+   "sweep_tracked": true,
+   "now_mm": 1.93,
+   "now_over20": 0.003,
+   "now_tracked": true
+  },
+  {
+   "ep": 21,
+   "object": "blue_cup",
+   "sweep_mm": 2.86,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 2.86,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 21,
+   "object": "water_pitcher",
+   "sweep_mm": 3.95,
+   "sweep_over20": 0.016,
+   "sweep_tracked": true,
+   "now_mm": 3.84,
+   "now_over20": 0.016,
+   "now_tracked": true
+  },
+  {
+   "ep": 22,
+   "object": "blue_cup",
+   "sweep_mm": 3.25,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 3.25,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 22,
+   "object": "water_pitcher",
+   "sweep_mm": 3.42,
+   "sweep_over20": 0.011,
+   "sweep_tracked": true,
+   "now_mm": 3.44,
+   "now_over20": 0.011,
+   "now_tracked": true
+  },
+  {
+   "ep": 23,
+   "object": "wooden_piece_1",
+   "sweep_mm": 31.07,
+   "sweep_over20": 0.828,
+   "sweep_tracked": false,
+   "now_mm": 3.5,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 23,
+   "object": "wooden_piece_2",
+   "sweep_mm": 27.26,
+   "sweep_over20": 0.932,
+   "sweep_tracked": false,
+   "now_mm": 3.3,
+   "now_over20": 0.006,
+   "now_tracked": true
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_1",
+   "sweep_mm": 3.42,
+   "sweep_over20": 0.007,
+   "sweep_tracked": true,
+   "now_mm": 3.42,
+   "now_over20": 0.007,
+   "now_tracked": true
+  },
+  {
+   "ep": 24,
+   "object": "wooden_piece_2",
+   "sweep_mm": 4.49,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.49,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 26,
+   "object": "plastic_dish_rack",
+   "sweep_mm": 3.94,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 3.94,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 26,
+   "object": "white_pot",
+   "sweep_mm": 4.57,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.57,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 27,
+   "object": "plastic_dish_rack",
+   "sweep_mm": 2.1,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 2.15,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 27,
+   "object": "white_pot",
+   "sweep_mm": 4.63,
+   "sweep_over20": 0.016,
+   "sweep_tracked": true,
+   "now_mm": 4.63,
+   "now_over20": 0.016,
+   "now_tracked": true
+  },
+  {
+   "ep": 31,
+   "object": "mini_sweeper",
+   "sweep_mm": 3.92,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 3.92,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 31,
+   "object": "plastic_dish_rack",
+   "sweep_mm": 3.38,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 3.34,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 39,
+   "object": "mini_dust_pan",
+   "sweep_mm": 3.83,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 3.83,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 40,
+   "object": "mini_dust_pan",
+   "sweep_mm": 3.38,
+   "sweep_over20": 0.042,
+   "sweep_tracked": true,
+   "now_mm": 3.38,
+   "now_over20": 0.042,
+   "now_tracked": true
+  },
+  {
+   "ep": 41,
+   "object": "white_pot",
+   "sweep_mm": 4.53,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.49,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 42,
+   "object": "white_pot",
+   "sweep_mm": 4.06,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.1,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 43,
+   "object": "white_pot",
+   "sweep_mm": 4.21,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.21,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 44,
+   "object": "white_pot",
+   "sweep_mm": 2.67,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 2.67,
+   "now_over20": 0.0,
+   "now_tracked": true
+  },
+  {
+   "ep": 45,
+   "object": "white_pot",
+   "sweep_mm": 4.34,
+   "sweep_over20": 0.0,
+   "sweep_tracked": true,
+   "now_mm": 4.34,
+   "now_over20": 0.0,
+   "now_tracked": true
+  }
+ ],
+ "auc": {
+  "0": {
+   "sweep_auc": 0.4968163538873994,
+   "sweep_obj": {
+    "white_pot": 0.994,
+    "white_pot_lid": 0.0
+   },
+   "now_auc": 0.9905328418230563
+  },
+  "2": {
+   "sweep_auc": 0.9792274052478134,
+   "sweep_obj": {
+    "white_pot": 0.992,
+    "white_pot_lid": 0.966
+   },
+   "now_auc": 0.993713556851312
+  },
+  "11": {
+   "sweep_auc": 0.6656021897810219,
+   "sweep_obj": {
+    "blue_cup": 0.835,
+    "beige_cup": 0.496
+   },
+   "now_auc": 0.6656021897810219
+  },
+  "12": {
+   "sweep_auc": 0.9487223756906078,
+   "sweep_obj": {
+    "blue_cup": 0.912,
+    "plastic_dish_rack": 0.986
+   },
+   "now_auc": 0.9490676795580111
+  },
+  "13": {
+   "sweep_auc": 0.06036184210526316,
+   "sweep_obj": {
+    "blue_cup": 0.121,
+    "plastic_dish_rack": 0.0
+   },
+   "now_auc": 0.06036184210526316
+  },
+  "18": {
+   "sweep_auc": 0.9712287535410764,
+   "sweep_obj": {
+    "mini_sweeper": 0.996,
+    "mini_dust_pan": 0.947
+   },
+   "now_auc": 0.9712287535410764
+  },
+  "21": {
+   "sweep_auc": 0.923891129032258,
+   "sweep_obj": {
+    "blue_cup": 1.0,
+    "water_pitcher": 0.848
+   },
+   "now_auc": 0.923891129032258
+  },
+  "22": {
+   "sweep_auc": 0.972718253968254,
+   "sweep_obj": {
+    "blue_cup": 0.999,
+    "water_pitcher": 0.947
+   },
+   "now_auc": 0.97255291005291
+  },
+  "23": {
+   "sweep_auc": 0.04086538461538461,
+   "sweep_obj": {
+    "wooden_piece_1": 0.082,
+    "wooden_piece_2": 0.0
+   },
+   "now_auc": 0.9069230769230769
+  },
+  "24": {
+   "sweep_auc": 0.7948863636363637,
+   "sweep_obj": {
+    "wooden_piece_1": 0.76,
+    "wooden_piece_2": 0.83
+   },
+   "now_auc": 0.7948863636363637
+  },
+  "26": {
+   "sweep_auc": 0.9460047468354431,
+   "sweep_obj": {
+    "plastic_dish_rack": 0.993,
+    "white_pot": 0.899
+   },
+   "now_auc": 0.9460047468354431
+  },
+  "27": {
+   "sweep_auc": 0.9369918699186992,
+   "sweep_obj": {
+    "plastic_dish_rack": 1.0,
+    "white_pot": 0.874
+   },
+   "now_auc": 0.9357215447154472
+  },
+  "31": {
+   "sweep_auc": 0.8814655172413792,
+   "sweep_obj": {
+    "mini_sweeper": 0.949,
+    "plastic_dish_rack": 0.814
+   },
+   "now_auc": 0.8814655172413792
+  },
+  "39": {
+   "sweep_auc": 0.9815830721003135,
+   "sweep_obj": {
+    "mini_dust_pan": 0.982
+   },
+   "now_auc": 0.9815830721003135
+  },
+  "40": {
+   "sweep_auc": 0.9798076923076923,
+   "sweep_obj": {
+    "mini_dust_pan": 0.98
+   },
+   "now_auc": 0.9798076923076923
+  },
+  "41": {
+   "sweep_auc": 0.9880852842809364,
+   "sweep_obj": {
+    "white_pot": 0.988
+   },
+   "now_auc": 0.9866220735785953
+  },
+  "42": {
+   "sweep_auc": 0.9863813229571985,
+   "sweep_obj": {
+    "white_pot": 0.986
+   },
+   "now_auc": 0.9905155642023347
+  },
+  "43": {
+   "sweep_auc": 0.9823619631901841,
+   "sweep_obj": {
+    "white_pot": 0.982
+   },
+   "now_auc": 0.9823619631901841
+  },
+  "44": {
+   "sweep_auc": 0.9982429718875502,
+   "sweep_obj": {
+    "white_pot": 0.998
+   },
+   "now_auc": 0.9982429718875502
+  },
+  "45": {
+   "sweep_auc": 0.9745689655172414,
+   "sweep_obj": {
+    "white_pot": 0.975
+   },
+   "now_auc": 0.9745689655172414
+  }
+ }
+}

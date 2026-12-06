@@ -1,0 +1,17 @@
+ 0 white_pot       R0: 0/8 on path, lift 0/8, mean 0.306 | R70: 0/8 on path, lift 0/8, mean 0.295
+ 0 white_pot_lid   R0: 7/8 on path, lift 7/8, mean 0.776 | R70: 7/8 on path, lift 7/8, mean 0.719
+11 beige_cup       R0: 0/8 on path, lift 0/8, mean 0.321 | R70: 0/8 on path, lift 0/8, mean 0.327
+11 blue_cup        R0: 3/8 on path, lift 3/8, mean 0.237 | R70: 4/8 on path, lift 4/8, mean 0.251
+13 blue_cup        R0: 0/8 on path, lift 0/8, mean 0.319 | R70: 0/8 on path, lift 0/8, mean 0.365
+22 blue_cup        R0: 8/8 on path, lift 8/8, mean 0.684 | R70: 7/8 on path, lift 8/8, mean 0.635
+22 water_pitcher   R0: 7/8 on path, lift 8/8, mean 0.592 | R70: 7/8 on path, lift 8/8, mean 0.645
+23 wooden_piece_1  R0: no G1 | R70: no G1
+24 wooden_piece_1  R0: no G1 | R70: no G1
+24 wooden_piece_2  R0: no G1 | R70: no G1
+26 white_pot       R0: 0/8 on path, lift 0/8, mean 0.174 | R70: 0/8 on path, lift 0/8, mean 0.174
+40 mini_dust_pan   R0: 0/8 on path, lift 0/8, mean 0.264 | R70: 0/8 on path, lift 6/8, mean 0.291
+41 white_pot       R0: 8/8 on path, lift 8/8, mean 0.783 | R70: 8/8 on path, lift 8/8, mean 0.795
+42 white_pot       R0: 0/8 on path, lift 0/8, mean 0.239 | R70: 0/8 on path, lift 0/8, mean 0.224
+43 white_pot       R0: 2/8 on path, lift 7/8, mean 0.373 | R70: 2/8 on path, lift 7/8, mean 0.361
+45 white_pot       R0: 8/8 on path, lift 8/8, mean 0.894 | R70: 8/8 on path, lift 8/8, mean 0.873
+TOTAL on path (2 ms): {'R0': 43, 'R70': 43}

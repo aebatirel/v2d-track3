@@ -1,0 +1,847 @@
+{
+ "definitions": "POST-HOC diagnostic (written 2026-12-04 after the H-gate test verdict; it changes no verdict). CPU only.\n\nscore_gate.py found gate10 on the surface (0.84 within 10 mm of mocap) and better than MediaPipe on the physics, but it\nlost the thumb (median thumb share 0.51 vs MediaPipe 0.83), and prox10 (no HACO labels) did as well. Two questions:\n\nQ1, what limits placement (the literature review's H1): the hand's pose, or HACO's choice of vertices?\n  Per matched hold frame with n >= 1 HACO contact vertices, on the same placed and fitted hand as score_gate.py:\n  - HACO: share of its n vertices within 10 mm of the mocap-posed scan;\n  - ORACLE: the n vertices of the same hand nearest the mocap surface, share within 10 mm (a ceiling for any vertex\n    classifier on this hand pose).\n  Reading: oracle >> HACO -> the vertex choice limits; oracle about equal to HACO and well below 1 -> the pose limits.\nQ2, why does gating lose the thumb?\n  Per matched hold frame: the distance of the nearest thumb-region vertex (C1's region: Thumb_2 / Thumb_3) to our\n  perceived surface after the fit (what the gate sees) and to the mocap surface. Medians per hold, split by whether the\n  MediaPipe reference has a thumb contact slot on the held object in that frame.\n  Also the distance of the hand's nearest vertex of any kind (does the hand reach the surface at all).\nMocap is read only here, after inference. Holds with a registration residual > 20 mm are left out of every\nmocap-based number (episode 24's three holds).\nPlacement, hand match and fit are copied from score_gate.py (which is pre-registered and not edited).\n",
+ "test": {
+  "summary": {
+   "holds_registered": 10,
+   "haco_within10": 0.459,
+   "oracle_within10": 0.665,
+   "frames": 1120,
+   "thumb_to_our_surface_mm_p25_50_75": [
+    0.6,
+    3.3,
+    12.5
+   ],
+   "thumb_to_mocap_surface_mm_p25_50_75": [
+    0.7,
+    4.4,
+    13.2
+   ],
+   "thumb_to_mocap_when_MP_thumb_contact": [
+    0.7,
+    4.3,
+    17.8
+   ],
+   "thumb_to_mocap_when_MP_no_thumb": [
+    0.8,
+    4.4,
+    8.2
+   ],
+   "hand_to_mocap_surface_mm_p25_50_75": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "share_thumb_within10_our": 0.695,
+   "share_thumb_within10_mocap": 0.713,
+   "share_thumb_within20_mocap": 0.817
+  },
+  "holds": [
+   {
+    "episode": 2,
+    "hand": "r",
+    "object": "white_pot_lid",
+    "frames": 70,
+    "registration_residual_mm": 12.8,
+    "haco": [
+     2187,
+     10777
+    ],
+    "oracle": [
+     4387,
+     10777
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.203,
+    "oracle_within10": 0.407,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     1.9,
+     28.6,
+     34.8
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     4.9,
+     19.5,
+     25.8
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     4.2,
+     18.8,
+     25.5
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     521.5,
+     536.4,
+     551.3
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.3,
+     14.9,
+     22.4
+    ],
+    "share_thumb_within10_our": 0.386,
+    "share_thumb_within10_mocap": 0.329,
+    "share_thumb_within20_mocap": 0.5
+   },
+   {
+    "episode": 2,
+    "hand": "l",
+    "object": "white_pot",
+    "frames": 125,
+    "registration_residual_mm": 6.0,
+    "haco": [
+     16078,
+     41115
+    ],
+    "oracle": [
+     26660,
+     41115
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.391,
+    "oracle_within10": 0.648,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     7.0,
+     10.4,
+     12.1
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     2.5,
+     5.3,
+     7.0
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     2.7,
+     5.3,
+     7.0
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.9,
+     5.0,
+     7.7
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     0.4
+    ],
+    "share_thumb_within10_our": 0.448,
+    "share_thumb_within10_mocap": 0.888,
+    "share_thumb_within20_mocap": 0.96
+   },
+   {
+    "episode": 2,
+    "hand": "r",
+    "object": "white_pot_lid",
+    "frames": 69,
+    "registration_residual_mm": 5.3,
+    "haco": [
+     6852,
+     12717
+    ],
+    "oracle": [
+     11186,
+     12717
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.539,
+    "oracle_within10": 0.88,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.4,
+     0.5,
+     2.3
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.4,
+     0.5,
+     0.8
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.4,
+     0.5,
+     0.7
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.6,
+     5.9,
+     9.8
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.884,
+    "share_thumb_within10_mocap": 0.913,
+    "share_thumb_within20_mocap": 0.957
+   },
+   {
+    "episode": 2,
+    "hand": "l",
+    "object": "white_pot",
+    "frames": 68,
+    "registration_residual_mm": 6.1,
+    "haco": [
+     4901,
+     24676
+    ],
+    "oracle": [
+     6990,
+     24676
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.199,
+    "oracle_within10": 0.283,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     2.4,
+     4.4,
+     18.8
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     4.6,
+     5.9,
+     17.6
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     4.1,
+     5.2,
+     16.4
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     15.3,
+     18.8,
+     20.6
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.4,
+     0.5,
+     0.7
+    ],
+    "share_thumb_within10_our": 0.529,
+    "share_thumb_within10_mocap": 0.529,
+    "share_thumb_within20_mocap": 0.897
+   },
+   {
+    "episode": 12,
+    "hand": "r",
+    "object": "blue_cup",
+    "frames": 116,
+    "registration_residual_mm": 16.6,
+    "haco": [
+     10185,
+     23550
+    ],
+    "oracle": [
+     19181,
+     23550
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.432,
+    "oracle_within10": 0.814,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     7.5,
+     21.8,
+     30.9
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     18.3,
+     30.5,
+     39.0
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     17.5,
+     30.1,
+     38.3
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     43.6,
+     61.0,
+     76.9
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.259,
+    "share_thumb_within10_mocap": 0.181,
+    "share_thumb_within20_mocap": 0.267
+   },
+   {
+    "episode": 12,
+    "hand": "l",
+    "object": "blue_cup",
+    "frames": 52,
+    "registration_residual_mm": 7.8,
+    "haco": [
+     1726,
+     9120
+    ],
+    "oracle": [
+     2648,
+     9120
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.189,
+    "oracle_within10": 0.29,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.5,
+     0.8,
+     27.4
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.6,
+     1.4,
+     27.3
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.4,
+     0.6,
+     25.3
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.6,
+     2.8,
+     28.4
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.4,
+     0.7,
+     22.1
+    ],
+    "share_thumb_within10_our": 0.577,
+    "share_thumb_within10_mocap": 0.596,
+    "share_thumb_within20_mocap": 0.654
+   },
+   {
+    "episode": 21,
+    "hand": "l",
+    "object": "blue_cup",
+    "frames": 128,
+    "registration_residual_mm": 6.5,
+    "haco": [
+     28206,
+     51976
+    ],
+    "oracle": [
+     33737,
+     51976
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.543,
+    "oracle_within10": 0.649,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.4,
+     0.7,
+     9.9
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.5,
+     1.3,
+     11.5
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.5,
+     1.1,
+     11.9
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     1.3,
+     5.0,
+     5.9
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.75,
+    "share_thumb_within10_mocap": 0.719,
+    "share_thumb_within20_mocap": 0.906
+   },
+   {
+    "episode": 21,
+    "hand": "r",
+    "object": "water_pitcher",
+    "frames": 51,
+    "registration_residual_mm": 11.6,
+    "haco": [
+     8727,
+     15524
+    ],
+    "oracle": [
+     10741,
+     15524
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.562,
+    "oracle_within10": 0.692,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.5,
+     0.6,
+     1.1
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.4,
+     0.6,
+     1.5
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.4,
+     0.6,
+     1.0
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.6,
+     0.8,
+     8.0
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     0.5
+    ],
+    "share_thumb_within10_our": 0.804,
+    "share_thumb_within10_mocap": 0.824,
+    "share_thumb_within20_mocap": 0.824
+   },
+   {
+    "episode": 27,
+    "hand": "r",
+    "object": "white_pot",
+    "frames": 201,
+    "registration_residual_mm": 7.8,
+    "haco": [
+     15915,
+     38680
+    ],
+    "oracle": [
+     26790,
+     38680
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.411,
+    "oracle_within10": 0.693,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.5,
+     1.1,
+     6.8
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.6,
+     1.9,
+     6.5
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.7,
+     1.9,
+     5.2
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.5,
+     1.8,
+     18.4
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     0.5
+    ],
+    "share_thumb_within10_our": 0.821,
+    "share_thumb_within10_mocap": 0.786,
+    "share_thumb_within20_mocap": 0.851
+   },
+   {
+    "episode": 31,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": 240,
+    "registration_residual_mm": 6.7,
+    "haco": [
+     30475,
+     44461
+    ],
+    "oracle": [
+     38902,
+     44461
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.685,
+    "oracle_within10": 0.875,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.7,
+     2.8,
+     5.0
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     1.5,
+     4.2,
+     6.6
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     1.4,
+     1.8,
+     3.6
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     1.5,
+     4.3,
+     6.6
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.983,
+    "share_thumb_within10_mocap": 0.925,
+    "share_thumb_within20_mocap": 0.996
+   }
+  ]
+ },
+ "dev": {
+  "summary": {
+   "holds_registered": 5,
+   "haco_within10": 0.492,
+   "oracle_within10": 0.568,
+   "frames": 670,
+   "thumb_to_our_surface_mm_p25_50_75": [
+    0.5,
+    3.2,
+    16.2
+   ],
+   "thumb_to_mocap_surface_mm_p25_50_75": [
+    0.7,
+    5.7,
+    18.0
+   ],
+   "thumb_to_mocap_when_MP_thumb_contact": [
+    1.9,
+    5.7,
+    12.4
+   ],
+   "thumb_to_mocap_when_MP_no_thumb": [
+    0.6,
+    5.6,
+    18.6
+   ],
+   "hand_to_mocap_surface_mm_p25_50_75": [
+    0.2,
+    0.2,
+    0.4
+   ],
+   "share_thumb_within10_our": 0.652,
+   "share_thumb_within10_mocap": 0.625,
+   "share_thumb_within20_mocap": 0.781
+  },
+  "holds": [
+   {
+    "episode": 18,
+    "hand": "l",
+    "object": "mini_dust_pan",
+    "frames": 176,
+    "registration_residual_mm": 3.9,
+    "haco": [
+     31699,
+     54748
+    ],
+    "oracle": [
+     33791,
+     54748
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.579,
+    "oracle_within10": 0.617,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.3,
+     0.5,
+     0.8
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     0.4,
+     0.6,
+     2.9
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.6,
+     2.9,
+     7.7
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.3,
+     0.5,
+     1.8
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.955,
+    "share_thumb_within10_mocap": 0.955,
+    "share_thumb_within20_mocap": 0.972
+   },
+   {
+    "episode": 18,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": 158,
+    "registration_residual_mm": 5.8,
+    "haco": [
+     15693,
+     37795
+    ],
+    "oracle": [
+     19989,
+     37795
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.415,
+    "oracle_within10": 0.529,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     1.7,
+     10.9,
+     23.9
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     3.2,
+     13.6,
+     21.4
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     0.4,
+     2.4,
+     5.8
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     8.2,
+     17.5,
+     22.9
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     19.3
+    ],
+    "share_thumb_within10_our": 0.481,
+    "share_thumb_within10_mocap": 0.386,
+    "share_thumb_within20_mocap": 0.658
+   },
+   {
+    "episode": 18,
+    "hand": "r",
+    "object": "mini_sweeper",
+    "frames": 72,
+    "registration_residual_mm": 3.1,
+    "haco": [
+     6655,
+     14572
+    ],
+    "oracle": [
+     7164,
+     14572
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.457,
+    "oracle_within10": 0.492,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     12.3,
+     15.3,
+     17.1
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     12.0,
+     13.7,
+     18.5
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     9.4,
+     10.3,
+     11.3
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     12.1,
+     14.0,
+     18.5
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     0.7
+    ],
+    "share_thumb_within10_our": 0.139,
+    "share_thumb_within10_mocap": 0.139,
+    "share_thumb_within20_mocap": 0.806
+   },
+   {
+    "episode": 24,
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "frames": 0,
+    "registration_residual_mm": 155.3,
+    "haco": [
+     192,
+     50855
+    ],
+    "oracle": [
+     726,
+     50855
+    ],
+    "holds_registered": 0,
+    "haco_within10": null,
+    "oracle_within10": null,
+    "thumb_to_our_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_when_MP_thumb_contact": null,
+    "thumb_to_mocap_when_MP_no_thumb": null,
+    "hand_to_mocap_surface_mm_p25_50_75": null,
+    "share_thumb_within10_our": null,
+    "share_thumb_within10_mocap": null,
+    "share_thumb_within20_mocap": null
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "frames": 0,
+    "registration_residual_mm": 182.9,
+    "haco": [
+     0,
+     11135
+    ],
+    "oracle": [
+     0,
+     11135
+    ],
+    "holds_registered": 0,
+    "haco_within10": null,
+    "oracle_within10": null,
+    "thumb_to_our_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_when_MP_thumb_contact": null,
+    "thumb_to_mocap_when_MP_no_thumb": null,
+    "hand_to_mocap_surface_mm_p25_50_75": null,
+    "share_thumb_within10_our": null,
+    "share_thumb_within10_mocap": null,
+    "share_thumb_within20_mocap": null
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "frames": 0,
+    "registration_residual_mm": 172.1,
+    "haco": [
+     1782,
+     32605
+    ],
+    "oracle": [
+     4063,
+     32605
+    ],
+    "holds_registered": 0,
+    "haco_within10": null,
+    "oracle_within10": null,
+    "thumb_to_our_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_surface_mm_p25_50_75": null,
+    "thumb_to_mocap_when_MP_thumb_contact": null,
+    "thumb_to_mocap_when_MP_no_thumb": null,
+    "hand_to_mocap_surface_mm_p25_50_75": null,
+    "share_thumb_within10_our": null,
+    "share_thumb_within10_mocap": null,
+    "share_thumb_within20_mocap": null
+   },
+   {
+    "episode": 39,
+    "hand": "l",
+    "object": "mini_dust_pan",
+    "frames": 59,
+    "registration_residual_mm": 7.1,
+    "haco": [
+     6708,
+     10862
+    ],
+    "oracle": [
+     9081,
+     10862
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.618,
+    "oracle_within10": 0.836,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     3.3,
+     6.3,
+     8.4
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     5.1,
+     7.1,
+     8.8
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.7,
+     4.3,
+     7.7
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "share_thumb_within10_our": 0.966,
+    "share_thumb_within10_mocap": 0.881,
+    "share_thumb_within20_mocap": 0.983
+   },
+   {
+    "episode": 39,
+    "hand": "r",
+    "object": "mini_dust_pan",
+    "frames": 205,
+    "registration_residual_mm": 7.2,
+    "haco": [
+     26637,
+     59662
+    ],
+    "oracle": [
+     30800,
+     59662
+    ],
+    "holds_registered": 1,
+    "haco_within10": 0.446,
+    "oracle_within10": 0.516,
+    "thumb_to_our_surface_mm_p25_50_75": [
+     0.8,
+     6.0,
+     45.3
+    ],
+    "thumb_to_mocap_surface_mm_p25_50_75": [
+     1.4,
+     4.7,
+     44.9
+    ],
+    "thumb_to_mocap_when_MP_thumb_contact": [
+     3.4,
+     32.4,
+     159.1
+    ],
+    "thumb_to_mocap_when_MP_no_thumb": [
+     0.8,
+     4.1,
+     41.7
+    ],
+    "hand_to_mocap_surface_mm_p25_50_75": [
+     0.2,
+     0.3,
+     36.7
+    ],
+    "share_thumb_within10_our": 0.615,
+    "share_thumb_within10_mocap": 0.624,
+    "share_thumb_within20_mocap": 0.644
+   }
+  ]
+ }
+}

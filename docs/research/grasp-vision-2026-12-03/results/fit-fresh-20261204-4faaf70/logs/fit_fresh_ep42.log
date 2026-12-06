@@ -1,0 +1,52 @@
+42 holds 3 lifted 130 [81.7, 31.8, 23.2]
+{
+ "holds": 3,
+ "holds_registered": 3,
+ "lifted_frames": 130,
+ "mp": {
+  "feasibility": 0.562,
+  "median_thumb_share": 0.093
+ },
+ "prox10_T": {
+  "feasibility": 1.0,
+  "within10_registered": 0.75,
+  "median_thumb_share": 0.854,
+  "contacts_per_frame_p50": 116.0
+ },
+ "prox10_A": {
+  "feasibility": 1.0,
+  "within10_registered": 0.776,
+  "median_thumb_share": 0.975,
+  "contacts_per_frame_p50": 133.0
+ },
+ "gate10_T": {
+  "feasibility": 1.0,
+  "within10_registered": 0.837,
+  "median_thumb_share": 0.839,
+  "contacts_per_frame_p50": 89.0
+ },
+ "gate10_A": {
+  "feasibility": 0.969,
+  "within10_registered": 0.844,
+  "median_thumb_share": 0.96,
+  "contacts_per_frame_p50": 87.5
+ },
+ "grasp_T": {
+  "opposition": 0.857,
+  "penetration": 0.218,
+  "plausible": 0.67,
+  "frames": 349
+ },
+ "image_px_T_median_over_holds": 51.86,
+ "grasp_A": {
+  "opposition": 0.974,
+  "penetration": 0.123,
+  "plausible": 0.851,
+  "frames": 349
+ },
+ "image_px_A_median_over_holds": 20.89
+}
+{
+ "H-fit": "falsified: (a) physics: feasibility gain < 0.05",
+ "H-prox": "not falsified"
+}
