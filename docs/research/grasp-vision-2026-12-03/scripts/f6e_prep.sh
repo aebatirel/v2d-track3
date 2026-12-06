@@ -21,7 +21,8 @@ case $ep in 1) RUN=20261025-std0116-ee7ba8e;; 3|5) RUN=20261024-seed43-61101f5;;
 SRC=$W/in/runs/$RUN/refs/sf/ep$ep; SFT=$W/sf/ep$ep; mkdir -p $W/sf; rm -rf $SFT; cp -r $SRC $SFT
 P0=$(ls $SFT/processed/*/*/ref_sf.parquet | head -1); hive=$(dirname ${P0#$SFT/})
 cp $SFT/$hive/ref_sf_support_fill.json $W/sf_ep$ep.log; log "support_fill (stored record) copied from $RUN"
-mkdir -p /content/refs/sf_eval; ln -sfn $SFT /content/refs/sf_eval/ep$ep; IN=/content/refs/sf_eval/ep$ep/$hive/ref_sf.parquet; ARM=$W/arms/ep${ep}_copied
+# the stored parquet names its URDFs under /content/refs/sf/ep<N>/assets (eval numbers do not collide with public ones)
+ln -sfn $SFT /content/refs/sf/ep$ep; IN=/content/refs/sf/ep$ep/$hive/ref_sf.parquet; ARM=$W/arms/ep${ep}_copied
 KIT=$KIT SPY=$SPY bash $REPO/tools/cpu_glock_zero.sh $IN $ARM "$GA" > /dev/null 2>&1
 log "glock rc=$? $(grep -E 'sim_vs_ref|FAIL' $ARM/run.log | tr '\n' ' ')"
 GLJ=$ARM/$hive/ref_gl_grasp_lock.json; [ -s $GLJ ] || { log "no grasp lock json"; exit 1; }
