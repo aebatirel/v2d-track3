@@ -1464,3 +1464,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - The ep18 pan slides out along the fingers in every G1 condition. A grasp 15.6 cm from the human pair carries it
     (G2 under T0S1C0, 5 / 8).
   - The loop sits at its limits and adds ≤ 0.065. CPU, $0.
+- **07:36 N2b fix B RESULT** (`docs/research/grasp-vision-2026-12-03/results/n2b-B-20261206/`): both hypotheses are
+  falsified; not adopted.
+  - The box ran 07:09–07:29 (19 min) and destroyed itself. Cost about $0.5 at its hourly price; credit $7.42 → $6.45
+    at 07:35, with billing still being posted.
+  - **H-B1:** the ep 11 blue cup is still untracked. The centroid is > 20 mm off in 29 % of frames (base 18 %), worse
+    in the stacking segment (frames 60–104). The beige cup is unchanged.
+  - **H-B2:** the ep 18 sweeper goes from tracked to untracked (3.07 → 8.12 mm); mean +0.244 mm. The other 23 objects
+    are within 1 mm.
+  - [H] The ownership test renders the occluded cup at its own already-slid estimate, so the occluder's pixels are
+    kept. The CPU check before the run used mocap for that pose.
+  - No machine running. No further N2b GPU spend proposed.
