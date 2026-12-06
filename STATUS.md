@@ -1592,3 +1592,11 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
     contact per pad.
 - **Held-out data:** these pots are now seen for G2 / G4 / G5. G1 on the eval episodes needs the GPU tier (about $1),
   which waits for the owner's go-ahead.
+
+## 2026-12-06 14:33 UTC: owner "Go ahead" (14:29): H9 pad-model squeeze (CPU) + eval WiLoR / HACO box (GPU, about $1)
+- **GPU box running:** instance 64414518, RTX 4080, Pennsylvania, $0.264/h; run `20261206-evalmano-dac634a`.
+  - Job `ops/jobs/gcp_p1_mano_eval.sh` (commit dac634a): WiLoR + HACO on the 20 eval cam-a videos, videos only.
+  - Expected about 1.5 h, about $0.40 (estimate). Ledger planned line $0.60. Credit before: $6.45.
+  - Output: HF store `runs/20261206-evalmano-dac634a/results/gcp_p1_mano_eval/wilor_haco/`. The box destroys itself.
+- **CPU, in parallel:** H9 (each pad as one soft contact in the squeeze rule), pre-registered and tested on development
+  holds only; then Franka prep of the 14 other eval episodes and the F6c pre-registration.

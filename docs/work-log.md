@@ -7493,3 +7493,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - eval pressure maps on CPU;
   - F6c pre-registered and frozen before any eval rollout, using arms not yet seen on eval: G1 everywhere, and every
     arm on the 14 unseen episodes.
+
+## 2026-12-06 14:33 UTC: eval WiLoR / HACO box launched (F6c input)
+- **Job:** `ops/jobs/gcp_p1_mano.sh` gained `MANO_SPLIT=evaluation`. The wrapper is `ops/jobs/gcp_p1_mano_eval.sh`.
+  - The data stage downloads only the 20 eval cam-a videos (563 MB). The rest of the job is unchanged.
+  - Output folder: `/content/results/gcp_p1_mano_eval`.
+  - The public default is unchanged. The data-stage link loop was tested here on 20 empty files.
+- **Checks before create:** 0 instances. Credit $6.45. Ledger read; planned line added: $0.60, approval "owner
+  2026-12-06 14:29 Go ahead (~$1)".
+- **Offer:** 49416072, RTX 4080, 16 GB, Pennsylvania. All-in $0.265/h, 32 cores, 63 GB RAM, $4/TB download.
+  - Not a 10 GB card: peak GPU memory of WiLoR + HACO was never measured (the public run used 24 GB).
+- **Command:**
+  `V2D_COMMIT=dac634a8b0c02e528e5962cf614fb475cadfff19 SETUP=none DISK=80 ops/vast.sh create 49416072 20261206-evalmano-dac634a 'bash ops/jobs/gcp_p1_mano_eval.sh'`
+  - Instance 64414518, $0.264/h.
