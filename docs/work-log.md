@@ -7413,3 +7413,25 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep 44: G2 = G4 on the body from above: lift 7, on path 2.
 - **H6:** the selection is identical on all 21 holds. Totals: 50 with torsion, 52 without.
 - **Post-hoc tables:** `twist_pots.txt`, `where_pots_G4.txt`.
+
+## 2026-12-06 13:20 UTC: F6 started (owner "go ahead with all" after F5): H7, H8, held-out eval check
+- **Reading of the reply:** "all" = H7 on the development pots, H8, and a held-out test. The held-out test uses the
+  eval episodes, GT-free and one-shot, with rules frozen in F6b before any eval rollout and nothing tuned on them.
+  - The GPU tier (WiLoR + HACO on the eval videos for pressure maps, about $1) waits for the owner's explicit go-ahead
+    on cost.
+- **Pre-registration:** `stepF6_prereg.md` (e5bf8bff, 13:15).
+  - `--path_check` (H7);
+  - arm G5, body-first, with a generic thin-part label (H8).
+  - Label check against `f4_where.py`: 58 / 58 agree (`f6_label_check.py`).
+- **Runs:** 65, CPU here, three at a time, from 13:15 (`$G/f6/runner/jobs.txt`, `runq6.sh`).
+- **H7a falsified** (13:17):
+  - the path check removes 8–12 candidates per pot, never G1;
+  - the pots are still 1.7–3.5 cm off at g − 8.
+  - Diagnosis: the simulated pot settles 0.8–0.9 cm and 4° away from our reference before the approach (ep 2). At the
+    handle, that exceeds the 5 mm finger clearance, so one finger touches at g − 12 / g − 9 with the jaws open.
+- **Amendment 1** (5885f3ea, 13:20): H7' `--reanchor` (look, then move: the approach is carried by the object's
+  simulated pose until g − 8). 43 more runs are queued after the first batch.
+- **Eval prep (F6b, inference only, no rollouts):**
+  - `f6e_prep.sh` on eval eps 1, 3, 5, 6, 8, 28, using the support-filled references named by the October pack's
+    policies.
+  - First attempt failed at URDF load (wrong link path); fixed in d539bdb6 and restarted at 13:19.
