@@ -7555,3 +7555,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   Pre-registered rule → F6c uses patch.
 - **Post-hoc twist** (`twist_changed.txt`): ep 44 pot swing at g + 20 26° → 6° (patch); ep 40 dust pan still drops.
 - **Cost:** $0.
+
+## 2026-12-06 14:58 UTC: F6c pre-registered and frozen (d6772592)
+- `stepF6c_prereg.md`, `scripts/f6c_collect.py` (dry-run on F6b's outputs only: no determinism mismatch), runner
+  `results/f6c-20261206/runner/runq6c.sh`.
+- Frozen before any eval pressure map, eval human-pair hold list, or rollout on the 14 unused eval episodes.
+- Tests: C1 part rule (body vs thin grips, unseen cells), C2 G5 vs G1, C3 / C4 patch squeeze no harm / helps (unseen
+  episodes, G5). The patch squeeze on F6b's six pots is descriptive only.
+- Waiting on: GPU box 64414518 (WiLoR + HACO stage), Franka prep of the 14 episodes (4 done at 14:56).
