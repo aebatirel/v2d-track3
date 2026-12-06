@@ -7275,3 +7275,22 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - e2 for eps 21 and 31.
   - Base references, hands and tracks are downloaded into `$G/f4/in`; split files are in `$G/f4/e2e`.
 - **Time:** about an hour went into finding these references in the store (the October runs hold many variants).
+
+## 2026-12-06 11:52 UTC: F4 partial: H2 and H3 on F3's 16 holds (all 48 runs done 11:50)
+- **Runs:** `scripts/f4_run.sh` at c8804fc4, via `runq4.sh` (two at a time, CPU here), 11:39–11:50.
+  - H2: `--close_speed 0.05`, 10 ms, R0 and R70, G1.
+  - H3: `--arms G1,G2,G3`, 2 ms.
+- **Collector:** `scripts/f4_collect.py` (12055b00), run with an empty fresh-hold list.
+  - Output: `results/f4-20261206/collect_f3holds.json`.
+- **H2a falsified:** the ep 0 lid at R0 penetrates 19.0 mm at g + 3, with the jaw at −3.1 mm and 20 contacts. It is on
+  path 5 / 8 (7 at 2 ms).
+  - Post-hoc trace: contact from g − 5 at 22 mm (planned width 15.9). At g + 1 the jaws close from 20.6 to −9.7 mm.
+  - **Hypothesis:** the cap stops at the first touch, and a later slip releases the full squeeze. A cap that stays
+    active during the squeeze would test this.
+- **H2b falsified:** R0 39 against 43; R70 43 against 43.
+- **H3a not falsified:**
+  - ep 42 pot: G2 8 / 8 (11.3 mm part from above, D 22 cm, F_min 0);
+  - ep 43 pot: G3 6 / 8 (D 3.2 cm, F_min 26.8 against G1's 32.2; more vertical approach, 0.91 against 0.77);
+  - ep 0 pot: G2 4 / 8, but its pose passes 25.4 mm into the lid (`pen_other_mm`), so it is not trustworthy.
+- **H3b falsified:** G3 43, G1 43, G2 39 over 13 holds. The ep 11 blue cup goes 3 → 0 (both grasps on the 65–70 mm
+  body).
