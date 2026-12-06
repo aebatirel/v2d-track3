@@ -203,6 +203,35 @@ def ray_exit(p, a, planes_list, tol=2e-4):
     return (cur, n) if started else None
 
 
+def thin_part(ob, n=20000, seed=0, ratio=0.5, step=0.01):
+    """F6 H8: generic, object-agnostic part label. n area-weighted surface points of the object's collision hulls are cut
+    into `step` slices along the object's first principal axis; a slice is thin when its largest extent across that axis
+    is < ratio x the largest slice's. Returns f(c) -> True when the object-frame point c falls in a thin slice (nearest
+    populated slice)."""
+    rng = np.random.default_rng(seed); tris, area = [], []
+    for h in ob['hulls']:
+        ch = ConvexHull(h)
+        for s in ch.simplices:
+            v = ch.points[s]; ar = 0.5 * np.linalg.norm(np.cross(v[1] - v[0], v[2] - v[0]))
+            if ar > 1e-10: tris.append(v); area.append(ar)
+    area = np.array(area); pick = rng.choice(len(tris), size=n, p=area / area.sum()); r = rng.random((n, 2))
+    r[r.sum(1) > 1] = 1 - r[r.sum(1) > 1]
+    pts = np.array([tris[i][0] + r[k, 0] * (tris[i][1] - tris[i][0]) + r[k, 1] * (tris[i][2] - tris[i][0]) for k, i in enumerate(pick)])
+    mu = pts.mean(0); X = pts - mu; E = np.linalg.svd(X, full_matrices=False)[2]
+    t = X @ E[0]; lo = t.min(); k = np.floor((t - lo) / step).astype(int); nb = k.max() + 1
+    wid = np.full(nb, np.nan)
+    for b in range(nb):
+        m = k == b
+        if m.sum() >= 3: wid[b] = max(np.ptp(X[m] @ E[1]), np.ptp(X[m] @ E[2]))
+    thin = wid < ratio * np.nanmax(wid); pop = np.flatnonzero(~np.isnan(wid))
+
+    def f(c):
+        b = int(np.floor(((np.asarray(c) - mu) @ E[0] - lo) / step)); b = pop[np.argmin(np.abs(pop - b))]
+        return bool(thin[b])
+    f.widths_cm = [None if np.isnan(w) else round(100 * float(w), 1) for w in wid]
+    return f
+
+
 def frame_from(a, dvec):
     y = a / np.linalg.norm(a); z = dvec - y * (dvec @ y); z /= np.linalg.norm(z); x = np.cross(y, z)
     return np.stack([x, y, z], 1)
@@ -326,6 +355,8 @@ def main():
     p.add_argument('--grasp_speed', type=float, default=None, help="F5 H2': from g-8 to the hold end, squeeze at F only while both pads "
                    "touch (checked every physics step); otherwise the position target closes at this speed (m/s per finger)")
     p.add_argument('--g4_overlap_mm', type=float, default=2.0, help='F5 H5: G4 = min F_min among candidates overlapping other objects <= this')
+    p.add_argument('--path_check', type=float, default=0.0, help='F6 H7: also require the 0.5 mm object / support clearance '
+                   'every this many metres along the 10 cm approach line (0 = off)')
     p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
@@ -555,6 +586,8 @@ def main():
             if pg > 5e-4: continue
             pp, _ = pen(cand, q_open, back=0.10)
             if pp > 5e-4: continue
+            if a.path_check > 0 and any(pen(cand, q_open, back=b)[0] > 5e-4 for b in np.arange(a.path_check, 0.10 - 1e-9, a.path_check)):
+                cst['path_rejected'] = cst.get('path_rejected', 0) + 1; continue   # F6 H7: the approach line hits the object
             cand['q_open'] = q_open; cand['pen_other_mm'] = 1000 * po; kept.append(cand)
         for cand in kept:
             cand['D'] = dist_D(cand['c'], cand['a'], hp) if hp is not None else 0.0
@@ -589,6 +622,14 @@ def main():
         if fr and hp is not None: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['D']))
         fo = [c for c in fe if c.get('pen_other_mm', 0.0) <= a.g4_overlap_mm]   # F5 H5: lowest F_min, no other-object overlap
         if fo: arms['G4'] = min(fo, key=lambda c: (round(c[FK], 6), c['D']))
+        thin = thin_part(ob)                                          # F6 H8: G5 body-first
+        for c in kept: c['thin'] = thin(c['c'])
+        cst['thin_kept'] = int(sum(c['thin'] for c in kept)); cst['slice_widths_cm'] = thin.widths_cm
+        g1 = arms.get('G1'); fb = [c for c in fo if not c['thin']]
+        if g1 is not None and not g1['thin']: arms['G5'] = g1
+        elif fb: arms['G5'] = min(fb, key=lambda c: (round(c[FK], 6), c['D']))
+        elif g1 is not None: arms['G5'] = g1
+        elif 'G4' in arms: arms['G5'] = arms['G4']
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
             c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
@@ -602,7 +643,7 @@ def main():
                                  arms={k: dict(D_cm=round(100 * c['D'], 2), Fmin_N=(round(c['Fmin'], 2) if np.isfinite(c['Fmin']) else None),
                                                F_N=round(c['F'], 1), width_mm=round(1000 * c['w'], 1),
                                                approach_up=round(float((RO @ c['R'][:, 2]) @ [0, 0, -1]), 3),
-                                               pen_other_mm=round(c.get('pen_other_mm', 0.0), 2),
+                                               pen_other_mm=round(c.get('pen_other_mm', 0.0), 2), thin=c.get('thin'),
                                                **({'Fmin_settled_N': (round(c['Fmin_s'], 2) if np.isfinite(c['Fmin_s']) else None),
                                                    'settled_contacts_LR': c['nc_s'], 'settle_moved_mm': round(c['moved_mm'], 1),
                                                    'settle_jaw_mm': round(c['jaw_s_mm'], 1)} if 'Fmin_s' in c else {}),
