@@ -7189,3 +7189,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Cost:** about $0.5 by the hourly price (21 min × $1.422/h). Vast credit 7.42 (before) → 6.531 (07:29) → 6.455
   (07:34 and 07:35) with no instance or volume left. [Guess] The drop past $0.5 is billing posted late, possibly
   including the earlier lost box's tail. Recheck later.
+
+## 2026-12-06 08:43 UTC: owner "Sure go ahead" (about 08:23); F3 prep running; N2c pre-registered
+- **Owner:** "Sure go ahead" to both proposed next steps. Both are CPU work, $0.
+- **F3 (squeeze rule on fresh holds):**
+  - Fresh hold set: the 13 E2E episodes (0, 11, 13, 22, 23, 24, 26, 40–45). They have consistent references, tracks,
+    hands and WiLoR/HACO fits; the store's glock refs exist only for ep 2, 18, 24 and 39.
+  - Prep chain per episode (`scripts/f3_prep.sh`, code 47bd39a6), the same chain that built F1's inputs:
+    - `make_assets.py` of library_v2 into /content/assets (as refs_v2.sh);
+    - support_fill, then grasp lock + ILC + zero replay (`tools/cpu_glock_zero.sh`, the recipe's GL args);
+    - `pressure_map.py --dump`, then `pm_targets.py`;
+    - `franka_scene_export.py`.
+  - ep 40 started 08:27; the other 12 run detached, two at a time (`f3/prep_all.sh`) since 08:38.
+  - The pre-registration follows before any Franka rollout on these holds.
+- **N2c (occluder-arrival anchor):** `stepN2c_prereg.md`, `scripts/anchor_occluded.py`, `scripts/score_n2c.py`
+  (adapted from score_n2b_B.py, same criteria).
+  - Design evidence (GT-free, ep 11): the left hand touches the blue cup from frame 40 to 100. So the rule cannot
+    require "no hand on A". It releases only when a hand moves with A's surface.
+  - Smoke test on two synthetic cases only.
