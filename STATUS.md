@@ -1624,3 +1624,10 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   episodes (cups, spoons, pitcher, sweepers, dust pans, wooden pieces; no pot).
 - **Running:** `pressure_map.py --gt none`, one process per episode, four at a time, since 15:28 (about an hour,
   estimate). Then `pm_targets.py`, the hold table appendix, and 62 Franka runs (C6 contact, P6 patch) on CPU.
+
+## 2026-12-06 17:30 UTC: F6c runs started (62 Franka runs, CPU, $0); all inputs GT-free
+- Eval pressure maps done for all 20 episodes (17:09), pm targets 17:27. 31 included holds, 28 with a thumb + index
+  pair. Hold table appended to `stepF6c_prereg.md` before any rollout (95d9fa18).
+- Runs: C6 (contact squeeze) and P6 (patch squeeze), `--arms G1,G2,G4,G5`, three at a time from 17:28. Queue log
+  `$G/f6c/queue.log`; collector `scripts/f6c_collect.py`.
+- No machine rented. Vast credit $6.27.
