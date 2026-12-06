@@ -7343,7 +7343,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     parsing and created `/runs4/_ep_h.log` outside the repo.
   - The safety check refused the removal; the file is harmless and stays in this container.
 
-## 2026-12-06 12:40 UTC: owner "go ahead with all" (H5, H6, H2'); F5 pre-registered (`stepF5_prereg.md`)
+## 2026-12-06 12:39 UTC: owner "go ahead with all" (H5, H6, H2'); F5 pre-registered (`stepF5_prereg.md`)
 - **Code** (`franka_grasp.py`, default behaviour unchanged):
   - `--grasp_speed`: squeeze only while both pads touch, checked every physics step; otherwise close at the set speed;
   - arm G4: lowest F_min with other-object overlap ≤ `--g4_overlap_mm`;
@@ -7356,3 +7356,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Data limit:** all 20 public episodes have been used by a Franka test. The only pot hold never run is ep 44's.
   H5 and H6 are therefore development tests plus ep 44, as stated in the pre-registration.
 - **Jobs:** 117 (`$G/f5/jobs.txt`, primary tests first): H2' 74, H5 22, H6 21. Run three at a time on CPU here.
+
+## 2026-12-06 12:44 UTC: F5 H2'a falsified (first four runs, 10 ms, gated squeeze)
+- ep 22 cup: −0.9 mm, 8 / 8. ep 41 pot: 0.3 mm, 8 / 8. ep 0 pot: 1.2 mm, 0 / 8.
+- **ep 0 lid (R0, 19 N): 5.5 mm at g + 3, on path 4 / 8.**
+  - Trace (contacts / jaw mm): the pads touch from g − 6 at about 22–23 mm. From g − 1 to g the jaws go from 21.2 to
+    4.4 mm while both pads keep touching parts of the lid. At g + 4 they are at −12.8 mm.
+- **Reading (hypothesis):** closing speed is not the cause on this lid. A sustained squeeze at the 10 ms step pushes
+  the pads through the lid's thin part while they touch it. At 2 ms the same 19 N penetrates 0.6 mm (F3).
+  - Falsified if the lid also tunnels at a smaller step with the same law, which the GS2 run on this hold checks.
+- **Collector:** `scripts/f5_collect.py`, tested on the partial outputs.
