@@ -7436,7 +7436,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     policies.
   - First attempt failed at URDF load (wrong link path); fixed in d539bdb6 and restarted at 13:19.
 
-## 2026-12-06 13:30 UTC: F6a first batch done (65 runs, all exit 0, 13:15–13:29)
+## 2026-12-06 13:29 UTC: F6a first batch done (65 runs, all exit 0, 13:15–13:29)
 - **H7b not falsified:** the path check harms nothing (G1 on-path summed over the 21 holds: 52, the same as without).
   It changes G1 on one hold only (ep 11 beige cup, 0 → 0).
 - **H8 (G5, body-first):**
