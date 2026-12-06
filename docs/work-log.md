@@ -7647,3 +7647,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     inertia torque).
 - **Added (uncommitted until the check runs):** `--tiebreak {D, com}` and `--no_pair`. Running selection only for
   three conditions (no pair + order, no pair + COM, pair + COM) on the same 22 holds, to count where the grip changes.
+
+## 2026-12-06 22:24 UTC: F8a result (tie census, development holds, CPU, $0)
+- **Pre-registration:** `stepF8a_prereg.md`, frozen at 22:14 (d97b2f68). Census: 15 holds, 99 tied candidates × 8
+  copies, no-pair condition, patch squeeze. Runs 22:15–22:23 on this container, all exit 0. Outputs
+  `$G/f[34]/runs4/K8_*`; scalars in `results/f8a-20261206/`.
+- **Verdicts:**
+  - T1a, COM beats order: 66 vs 64, not falsified;
+  - T1a', without the pots: 28 vs 29, **falsified**;
+  - T1b, COM beats random: 66 vs 65.7, not falsified;
+  - T1c, F_min_q worse than COM: 65 vs 66, not falsified;
+  - T1d, no harm with the pair: 76 vs F7 74, not falsified;
+  - determinism: ok.
+- **Decision (pre-registered): `--tiebreak com` adopted** and made the default in `franka_grasp.py` (D reproduces
+  F1–F7). The gain is only on pots. Elsewhere it is no better than chance.
+- **Headroom:** the best tied candidate per hold totals 86 copies against 66. No selection-time scalar predicts it
+  (post-hoc). New hypothesis H10: a planning-time robustness check in simulation (perturbation seed different from the
+  scoring copies).
+- F6c README corrected: its F_min_q tie-break claim was wrong in the useful direction.

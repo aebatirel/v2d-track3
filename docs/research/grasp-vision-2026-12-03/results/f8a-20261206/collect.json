@@ -1,0 +1,403 @@
+{
+ "verdicts": {
+  "T1a_com_gt_order": {
+   "com": 66,
+   "order": 64,
+   "verdict": "not falsified"
+  },
+  "T1a_nonpot_com_gt_order": {
+   "com": 28,
+   "order": 29,
+   "verdict": "falsified"
+  },
+  "T1b_com_gt_random": {
+   "com": 66,
+   "random": 65.738,
+   "verdict": "not falsified"
+  },
+  "T1c_fminq_lt_com": {
+   "fmin_q": 65,
+   "com": 66,
+   "verdict": "not falsified"
+  },
+  "T1d_no_harm_with_pair": {
+   "total": 76,
+   "F7": 74,
+   "verdict": "not falsified"
+  },
+  "determinism_mismatches": [],
+  "missing": [],
+  "decision": "adopt --tiebreak com"
+ },
+ "totals": {
+  "all": {
+   "order": 64,
+   "com": 66,
+   "fmin_q": 65,
+   "random": 65.738,
+   "holds": 15
+  },
+  "non_pot": {
+   "order": 29,
+   "com": 28,
+   "fmin_q": 30,
+   "random": 29.738,
+   "holds": 10
+  }
+ },
+ "successes": {
+  "all": {
+   "order": 7,
+   "com": 6,
+   "fmin_q": 6,
+   "random": 7.55
+  },
+  "non_pot": {
+   "order": 2,
+   "com": 1,
+   "fmin_q": 1,
+   "random": 2.56
+  }
+ },
+ "rows": [
+  {
+   "hold": "ep0_h1",
+   "object": "white_pot_lid",
+   "pot": false,
+   "n_tie": 3,
+   "on_path": {
+    "67": 0,
+    "69": 0,
+    "126": 1
+   },
+   "random": 0.333,
+   "random_success": 0.0,
+   "order": 0,
+   "order_rank": 2,
+   "com": 0,
+   "com_rank": 2,
+   "fmin_q": 1,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep11_h0",
+   "object": "beige_cup",
+   "pot": false,
+   "n_tie": 21,
+   "on_path": {
+    "1": 0,
+    "2": 0,
+    "37": 0,
+    "49": 0,
+    "100": 0,
+    "101": 0,
+    "114": 0,
+    "152": 0,
+    "157": 0,
+    "163": 0,
+    "164": 0,
+    "165": 0,
+    "166": 0,
+    "191": 0,
+    "199": 0,
+    "203": 0,
+    "212": 0,
+    "214": 0,
+    "217": 0,
+    "219": 0,
+    "221": 0
+   },
+   "random": 0.0,
+   "random_success": 0.0,
+   "order": 0,
+   "order_rank": 1,
+   "com": 0,
+   "com_rank": 1,
+   "fmin_q": 0,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep11_h1",
+   "object": "blue_cup",
+   "pot": false,
+   "n_tie": 13,
+   "on_path": {
+    "1": 7,
+    "24": 7,
+    "25": 5,
+    "26": 5,
+    "46": 7,
+    "60": 8,
+    "61": 7,
+    "74": 6,
+    "75": 8,
+    "78": 7,
+    "84": 7,
+    "87": 5,
+    "90": 8
+   },
+   "random": 6.692,
+   "random_success": 0.769,
+   "order": 7,
+   "order_rank": 4,
+   "com": 5,
+   "com_rank": 11,
+   "fmin_q": 5,
+   "fmin_q_rank": 11
+  },
+  {
+   "hold": "ep13_h0",
+   "object": "blue_cup",
+   "pot": false,
+   "n_tie": 10,
+   "on_path": {
+    "8": 0,
+    "21": 0,
+    "30": 1,
+    "59": 0,
+    "63": 1,
+    "83": 1,
+    "93": 5,
+    "117": 5,
+    "119": 2,
+    "124": 0
+   },
+   "random": 1.5,
+   "random_success": 0.0,
+   "order": 0,
+   "order_rank": 7,
+   "com": 1,
+   "com_rank": 4,
+   "fmin_q": 5,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep22_h0",
+   "object": "blue_cup",
+   "pot": false,
+   "n_tie": 7,
+   "on_path": {
+    "0": 4,
+    "37": 2,
+    "51": 7,
+    "53": 2,
+    "76": 4,
+    "95": 1,
+    "96": 6
+   },
+   "random": 3.714,
+   "random_success": 0.286,
+   "order": 4,
+   "order_rank": 3,
+   "com": 2,
+   "com_rank": 5,
+   "fmin_q": 2,
+   "fmin_q_rank": 5
+  },
+  {
+   "hold": "ep22_h1",
+   "object": "water_pitcher",
+   "pot": false,
+   "n_tie": 3,
+   "on_path": {
+    "37": 5,
+    "59": 6,
+    "105": 5
+   },
+   "random": 5.333,
+   "random_success": 0.333,
+   "order": 5,
+   "order_rank": 2,
+   "com": 5,
+   "com_rank": 2,
+   "fmin_q": 6,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep40_h0",
+   "object": "mini_dust_pan",
+   "pot": false,
+   "n_tie": 6,
+   "on_path": {
+    "5": 5,
+    "12": 2,
+    "26": 0,
+    "28": 0,
+    "46": 1,
+    "48": 1
+   },
+   "random": 1.5,
+   "random_success": 0.0,
+   "order": 5,
+   "order_rank": 1,
+   "com": 2,
+   "com_rank": 2,
+   "fmin_q": 1,
+   "fmin_q_rank": 3
+  },
+  {
+   "hold": "ep41_h0",
+   "object": "white_pot",
+   "pot": true,
+   "n_tie": 2,
+   "on_path": {
+    "12": 7,
+    "347": 7
+   },
+   "random": 7.0,
+   "random_success": 1.0,
+   "order": 7,
+   "order_rank": 1,
+   "com": 7,
+   "com_rank": 1,
+   "fmin_q": 7,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep42_h0",
+   "object": "white_pot",
+   "pot": true,
+   "n_tie": 2,
+   "on_path": {
+    "12": 7,
+    "366": 8
+   },
+   "random": 7.5,
+   "random_success": 1.0,
+   "order": 7,
+   "order_rank": 2,
+   "com": 8,
+   "com_rank": 1,
+   "fmin_q": 7,
+   "fmin_q_rank": 2
+  },
+  {
+   "hold": "ep44_h0",
+   "object": "white_pot",
+   "pot": true,
+   "n_tie": 2,
+   "on_path": {
+    "12": 6,
+    "329": 8
+   },
+   "random": 7.0,
+   "random_success": 1.0,
+   "order": 6,
+   "order_rank": 2,
+   "com": 8,
+   "com_rank": 1,
+   "fmin_q": 6,
+   "fmin_q_rank": 2
+  },
+  {
+   "hold": "ep45_h0",
+   "object": "white_pot",
+   "pot": true,
+   "n_tie": 2,
+   "on_path": {
+    "12": 7,
+    "341": 7
+   },
+   "random": 7.0,
+   "random_success": 1.0,
+   "order": 7,
+   "order_rank": 1,
+   "com": 7,
+   "com_rank": 1,
+   "fmin_q": 7,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep12_h0",
+   "object": "blue_cup",
+   "pot": false,
+   "n_tie": 12,
+   "on_path": {
+    "25": 2,
+    "26": 4,
+    "28": 4,
+    "29": 4,
+    "46": 8,
+    "47": 7,
+    "68": 0,
+    "69": 3,
+    "80": 6,
+    "81": 6,
+    "83": 6,
+    "124": 5
+   },
+   "random": 4.583,
+   "random_success": 0.417,
+   "order": 2,
+   "order_rank": 11,
+   "com": 8,
+   "com_rank": 1,
+   "fmin_q": 5,
+   "fmin_q_rank": 6
+  },
+  {
+   "hold": "ep21_h0",
+   "object": "blue_cup",
+   "pot": false,
+   "n_tie": 12,
+   "on_path": {
+    "1": 6,
+    "24": 7,
+    "25": 3,
+    "26": 2,
+    "46": 7,
+    "60": 7,
+    "61": 7,
+    "74": 7,
+    "75": 6,
+    "84": 8,
+    "87": 5,
+    "90": 8
+   },
+   "random": 6.083,
+   "random_success": 0.75,
+   "order": 6,
+   "order_rank": 8,
+   "com": 5,
+   "com_rank": 10,
+   "fmin_q": 5,
+   "fmin_q_rank": 10
+  },
+  {
+   "hold": "ep27_h0",
+   "object": "white_pot",
+   "pot": true,
+   "n_tie": 2,
+   "on_path": {
+    "58": 8,
+    "207": 7
+   },
+   "random": 7.5,
+   "random_success": 1.0,
+   "order": 8,
+   "order_rank": 1,
+   "com": 8,
+   "com_rank": 1,
+   "fmin_q": 8,
+   "fmin_q_rank": 1
+  },
+  {
+   "hold": "ep2_h1",
+   "object": "white_pot_lid",
+   "pot": false,
+   "n_tie": 2,
+   "on_path": {
+    "84": 0,
+    "88": 0
+   },
+   "random": 0.0,
+   "random_success": 0.0,
+   "order": 0,
+   "order_rank": 1,
+   "com": 0,
+   "com_rank": 1,
+   "fmin_q": 0,
+   "fmin_q_rank": 1
+  }
+ ]
+}

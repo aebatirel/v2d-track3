@@ -91,6 +91,10 @@
 - **New hypothesis (post-hoc, untested):** among candidates the load check cannot tell apart, the grip location decides
   success. Break ties with the patch-model F_min_q (it separates the 15.7 and 11.3 mm pinches) or with a learned or
   physical stability score, instead of candidate order or distance to the human pair.
+  - **Correction (2026-12-06 22:24 UTC, F8a):** the F_min_q claim above was untested, and it is wrong in the useful
+    direction. F_min_q ranks the 15.7 mm pinch *better* on every development pot (11.6–13.9 N against 15.3–16.4 N), so
+    it would pick the failing grip. The tie on pots is two candidates, not hundreds. Distance to the COM separates them
+    the right way. See `../f8a-20261206/README.md`.
   - Falsifying experiment: select on F_min_q on the development holds. No harm (≥ 71 − 3) and ep 44 improves, or it
     is dropped.
   - **There is no held-out Track 3 data left.** All 20 eval episodes are now seen for every arm. A new test needs new

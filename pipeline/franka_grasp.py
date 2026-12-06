@@ -384,7 +384,7 @@ def main():
     p.add_argument('--squeeze_model', choices=['contact', 'patch', 'soft'], default='contact', help='F7 H9: load check behind '
                    'the squeeze clip(2 F_min, 10, 70): contact = MuJoCo contact normals (as before); patch / soft = pad_contacts(); '
                    'selection is unchanged (it still uses the contact-normal F_min)')
-    p.add_argument('--tiebreak', choices=['D', 'com'], default='D', help='F8 T1: among candidates with equal F_min, G2 / G3 / G4 / G5 '
+    p.add_argument('--tiebreak', choices=['D', 'com'], default='com', help='F8 T1 (default com since F8a, 2026-12-06; D reproduces F1-F7): among candidates with equal F_min, G2 / G3 / G4 / G5 '
                    'take the nearest the human pair (D; candidate order without a pair) or the nearest the object COM (com: '
                    'grasp centre to COM distance, Roa & Suarez 2015 Q_DCC)')
     p.add_argument('--cand_arms', default=None, help='F8 census: comma-separated kept-candidate indices (as in cands_h0.json); '
