@@ -7563,3 +7563,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Tests: C1 part rule (body vs thin grips, unseen cells), C2 G5 vs G1, C3 / C4 patch squeeze no harm / helps (unseen
   episodes, G5). The patch squeeze on F6b's six pots is descriptive only.
 - Waiting on: GPU box 64414518 (WiLoR + HACO stage), Franka prep of the 14 episodes (4 done at 14:56).
+
+## 2026-12-06 15:08 UTC: eval GPU box done; eval pressure maps started (CPU)
+- **Box 64414518** (RTX 4080, $0.264/h), run `20261206-evalmano-dac634a`, commit dac634a8: every stage OK
+  (data 14:35, env, weights, smoke, wilor_haco 14:40–15:00). Job exit 0 after 25 min; self-destroyed at 15:00.
+  0 instances at 15:07.
+- **Cost (measured):** Vast credit 6.45 → 6.27, $0.18. Ledger actual line added.
+- **Output:** HF store `runs/20261206-evalmano-dac634a/results/gcp_p1_mano_eval/wilor_haco/` (20 `ep<N>.npz` + `mano_aux.npz`,
+  116 MB). Copied to the scratchpad only (MANO-derived).
+  - Per-video log (scalars): every frame has a hand on all 20; HACO "hands with any contact" 0.42–0.99. ep 37 and ep 38
+    have a median of 0 contact vertices per hand (0.48 and 0.42 with any contact), so their human pairs may be missing.
+- **Pressure map:** `pressure_map.py --box <wilor_haco> --split $G/f6c/split.json --gt none --scans $G/f6c/scans
+  --lib meshes/library_v2 --out $G/f6c/pm_eval.json --dump $G/f6c/pm_dump`, started 15:08, CPU here.
+- Franka prep: 8 of 14 episodes done at 15:07, all grasp-lock rc 0.
