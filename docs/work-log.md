@@ -7319,3 +7319,26 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **ep 2 pot lid** (rise 5.6 cm, g 58, floor drift 5.35 cm at 2 ms and 6.04 cm at 10 ms, **flagged** unstable):
   - 2 ms: G1 2 / 8, G2 0, G3 0.
   - 10 ms with the cap: G1 7, G2 0, G3 4. The step changes this hold's outcome again.
+
+## 2026-12-06 12:18 UTC: F4 RESULT (`results/f4-20261206/README.md`)
+- **Fresh holds:** 7 phases on eps 2, 12, 21, 27, 31; 5 included. The ep 21 pitcher and the ep 31 sweeper have no
+  thumb + index target.
+  - Rollouts at 2 ms (`F`) and 10 ms with the cap (`FC`), 11:53–12:15, via `auto4.sh`.
+  - Collector: `f4_collect.py` (12055b00) → `collect_all.json`.
+- **Verdicts:**
+  - H2a falsified;
+  - H2b falsified;
+  - H3a not falsified;
+  - H3b falsified;
+  - H3c not falsified (G3 12, G1 9, G2 16);
+  - H1 not falsified (1 flagged, fails; unflagged 1 / 4).
+- **Post-hoc `scripts/f4_where.py`** (scene hulls plus our selection; scalars only): the white pot has a body and a
+  long handle.
+  - Body grips with no overlap succeed in 8 / 8 arm-holds; handle grips in 1 / 14.
+  - G1, near the human pair, lands on the handle on 6 of 8 pots and fails on all of them.
+  - The load check's F_min does not separate them: G3 brings F_min on the handle down to 12–13 N, and those grips
+    still fail.
+- **Housekeeping:** runner scripts copied into `results/f4-20261206/runner/`.
+  - With an empty job list (ep 31), `runq4.sh` ran `f4_run.sh` once with no arguments. That call failed at argument
+    parsing and created `/runs4/_ep_h.log` outside the repo.
+  - The safety check refused the removal; the file is harmless and stays in this container.

@@ -1513,18 +1513,28 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - H3: a load-aware grasp choice for heavy pots.
 - No machine running. Cost $0.
 
-## 2026-12-06 11:52 UTC: F4 running (owner "Yes" to H1 / H2 / H3; `stepF4_prereg.md`, 11:38), CPU, $0
-- **H2 (speed-limited close at 10 ms) is falsified on F3's holds.**
-  - H2a: the ep 0 lid (R0) still penetrates 19.0 mm at g + 3. The other three tunnelled holds are fixed
-    (−0.9, 0.3 and 1.2 mm).
-  - Post-hoc trace: the pads touch the lid at about 22 mm from g − 5, so the cap hands over to the force squeeze.
-    Between g and g + 1 the jaws then go from 20.6 mm to −9.7 mm in one frame.
-  - H2b: R0 39 against 43 at 2 ms (off by 4); R70 43 against 43.
-- **H3 on F3's holds (2 ms):**
-  - H3a not falsified: G2 8 / 8 on the ep 42 pot (its 11 mm handle from above, 22 cm from the human pair); G3 6 / 8 on
-    the ep 43 pot.
-    - The ep 0 pot: G2 4 / 8, but G2's grasp passes 25 mm through the lid, so that score is not trustworthy.
-  - H3b falsified: G3 43 = G1 43 in total, but the ep 11 blue cup loses 3 copies (3 → 0).
-- **Fresh episodes 2, 12, 21, 27, 31:** prep running (ep 12 done). The H1 and H3c runs follow.
-- Partial results: `docs/research/grasp-vision-2026-12-03/results/f4-20261206/` (collector output on F3's holds,
-  scores, logs).
+## 2026-12-06 12:18 UTC: F4 RESULT: a speed cap does not make 10 ms trustworthy; grip the pot's body, not its handle (`docs/research/grasp-vision-2026-12-03/results/f4-20261206/`)
+- **H2 (speed-limited close) falsified:**
+  - the ep 0 lid still tunnels 19 mm (the pads slip after the first touch);
+  - R0 at 10 ms with the cap totals 39 against 43 at 2 ms;
+  - on fresh holds, 10 ms with the cap differs from 2 ms by ≥ 2 copies on 4 of 5.
+  - Keep 2 ms for decisions.
+- **H3 (load-aware choice):**
+  - H3a not falsified (ep 42 pot G2 8 / 8; ep 43 pot G3 6 / 8);
+  - H3b falsified (ep 11 blue cup 3 → 0; totals 43 = 43);
+  - H3c (held out) not falsified: G3 12 against G1 9; G2 16.
+- **H1 (screen) not falsified, very weak:** one fresh hold flagged (ep 2 lid, fails). Pooled with F3: flagged 0 / 4,
+  unflagged 6 / 14 succeed (p 0.16). It catches 4 of 12 failures.
+- **Post-hoc (`where_pots.txt`):**
+  - On 8 pot holds, body grips succeed in 8 of 8 arm-holds when nothing overlaps.
+  - Handle grips succeed in 1 of 14. G1 follows the human's handle grip and fails on all 6 pots where it lands on the
+    handle.
+  - G2's body grip passes through the lid when one is on (eps 0 and 2): selection reports `pen_other_mm` but does not
+    reject on it.
+- **Proposed, not run:**
+  - H5: lowest F_min among collision-free candidates, no distance limit;
+  - H6: torsional pads on handle grips;
+  - H2': keep the cap through the squeeze.
+- No machine running. Cost $0.
+- **Stray file:** `/runs4/_ep_h.log` is outside the repo, from an empty-job-list call. The safety check refused the
+  `rmdir`, so it is left in this disposable container.

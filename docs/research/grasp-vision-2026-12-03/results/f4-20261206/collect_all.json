@@ -109,16 +109,23 @@
    "verdict": "falsified"
   },
   "H1": {
-   "flagged": 0,
-   "unflagged": 0,
-   "verdict": "untested (no flagged fresh hold with a G1)",
+   "flagged": [
+    [
+     2,
+     "white_pot_lid",
+     2
+    ]
+   ],
+   "rate_flagged": 0.0,
+   "rate_unflagged": 0.25,
+   "verdict": "not falsified",
    "flagged_without_G1": []
   },
   "H3c": {
-   "G1": 0,
-   "G3": 0,
-   "G2": 0,
-   "holds": 0,
+   "G1": 9,
+   "G3": 12,
+   "G2": 16,
+   "holds": 5,
    "verdict": "not falsified"
   }
  },
@@ -822,6 +829,286 @@
     }
    }
   ],
-  "fresh_rows": []
+  "fresh_rows": [
+   {
+    "ep": 2,
+    "phase": 0,
+    "object": "white_pot",
+    "hand": "left",
+    "rise_cm": 10.6,
+    "g": 113,
+    "included": true,
+    "run": true,
+    "floor_drift_cm": 0.96,
+    "flag_unstable": false,
+    "flag_g8": false,
+    "has_G1": true,
+    "G1": 0,
+    "G2": 1,
+    "G3": 4,
+    "has_G3": true,
+    "G1_10ms_cap": 0,
+    "G3_10ms_cap": 6,
+    "sel": {
+     "G1": {
+      "D_cm": 5.54,
+      "Fmin_N": 28.03,
+      "F_N": 56.1,
+      "width_mm": 31.9
+     },
+     "G2": {
+      "D_cm": 19.4,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 11.3
+     },
+     "G3": {
+      "D_cm": 8.97,
+      "Fmin_N": 12.08,
+      "F_N": 24.2,
+      "width_mm": 31.1
+     }
+    },
+    "cand": {
+     "samples": 800,
+     "inner": 0,
+     "no_exit": 1,
+     "width": 39,
+     "exit_angle": 394,
+     "poses": 4392,
+     "kept": 359,
+     "load_feasible": 359,
+     "Fmin_le_35": 294
+    },
+    "flagged": false,
+    "success": false
+   },
+   {
+    "ep": 2,
+    "phase": 1,
+    "object": "white_pot_lid",
+    "hand": "right",
+    "rise_cm": 5.6,
+    "g": 58,
+    "included": true,
+    "run": true,
+    "floor_drift_cm": 5.35,
+    "flag_unstable": true,
+    "flag_g8": false,
+    "has_G1": true,
+    "G1": 2,
+    "G2": 0,
+    "G3": 0,
+    "has_G3": true,
+    "G1_10ms_cap": 7,
+    "G3_10ms_cap": 4,
+    "sel": {
+     "G1": {
+      "D_cm": 3.21,
+      "Fmin_N": 9.65,
+      "F_N": 19.3,
+      "width_mm": 15.9
+     },
+     "G2": {
+      "D_cm": 13.75,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 14.7
+     },
+     "G3": {
+      "D_cm": 6.7,
+      "Fmin_N": 0.38,
+      "F_N": 10.0,
+      "width_mm": 16.5
+     }
+    },
+    "cand": {
+     "samples": 800,
+     "inner": 3,
+     "no_exit": 1,
+     "width": 74,
+     "exit_angle": 408,
+     "poses": 3768,
+     "kept": 162,
+     "load_feasible": 162,
+     "Fmin_le_35": 160
+    },
+    "flagged": true,
+    "success": false
+   },
+   {
+    "ep": 12,
+    "phase": 0,
+    "object": "blue_cup",
+    "hand": "right",
+    "rise_cm": 17.4,
+    "g": 27,
+    "included": true,
+    "run": true,
+    "floor_drift_cm": 0.0,
+    "flag_unstable": false,
+    "flag_g8": false,
+    "has_G1": true,
+    "G1": 0,
+    "G2": 1,
+    "G3": 1,
+    "has_G3": true,
+    "G1_10ms_cap": 5,
+    "G3_10ms_cap": 1,
+    "sel": {
+     "G1": {
+      "D_cm": 8.68,
+      "Fmin_N": 0.27,
+      "F_N": 10.0,
+      "width_mm": 5.9
+     },
+     "G2": {
+      "D_cm": 8.82,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 5.7
+     },
+     "G3": {
+      "D_cm": 8.82,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 5.7
+     }
+    },
+    "cand": {
+     "samples": 800,
+     "inner": 0,
+     "no_exit": 4,
+     "width": 98,
+     "exit_angle": 371,
+     "poses": 3924,
+     "kept": 144,
+     "load_feasible": 144,
+     "Fmin_le_35": 143
+    },
+    "flagged": false,
+    "success": false
+   },
+   {
+    "ep": 21,
+    "phase": 0,
+    "object": "blue_cup",
+    "hand": "left",
+    "rise_cm": 8.6,
+    "g": 33,
+    "included": true,
+    "run": true,
+    "floor_drift_cm": 0.36,
+    "flag_unstable": false,
+    "flag_g8": false,
+    "has_G1": true,
+    "G1": 7,
+    "G2": 6,
+    "G3": 6,
+    "has_G3": true,
+    "G1_10ms_cap": 7,
+    "G3_10ms_cap": 6,
+    "sel": {
+     "G1": {
+      "D_cm": 6.85,
+      "Fmin_N": 6.98,
+      "F_N": 14.0,
+      "width_mm": 8.5
+     },
+     "G2": {
+      "D_cm": 8.91,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 7.8
+     },
+     "G3": {
+      "D_cm": 8.91,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 7.8
+     }
+    },
+    "cand": {
+     "samples": 800,
+     "inner": 0,
+     "no_exit": 1,
+     "width": 117,
+     "exit_angle": 383,
+     "poses": 3588,
+     "kept": 106,
+     "load_feasible": 106,
+     "Fmin_le_35": 105
+    },
+    "flagged": false,
+    "success": true
+   },
+   {
+    "ep": 21,
+    "phase": 1,
+    "object": "water_pitcher",
+    "included": false,
+    "why": "no thumb + index target"
+   },
+   {
+    "ep": 27,
+    "phase": 0,
+    "object": "white_pot",
+    "hand": "right",
+    "rise_cm": 29.7,
+    "g": 22,
+    "included": true,
+    "run": true,
+    "floor_drift_cm": 0.0,
+    "flag_unstable": false,
+    "flag_g8": false,
+    "has_G1": true,
+    "G1": 0,
+    "G2": 8,
+    "G3": 1,
+    "has_G3": true,
+    "G1_10ms_cap": 0,
+    "G3_10ms_cap": 0,
+    "sel": {
+     "G1": {
+      "D_cm": 1.79,
+      "Fmin_N": 28.27,
+      "F_N": 56.5,
+      "width_mm": 27.8
+     },
+     "G2": {
+      "D_cm": 17.76,
+      "Fmin_N": 0.0,
+      "F_N": 10.0,
+      "width_mm": 9.2
+     },
+     "G3": {
+      "D_cm": 6.78,
+      "Fmin_N": 12.66,
+      "F_N": 25.3,
+      "width_mm": 28.1
+     }
+    },
+    "cand": {
+     "samples": 800,
+     "inner": 4,
+     "no_exit": 1,
+     "width": 71,
+     "exit_angle": 353,
+     "poses": 4452,
+     "kept": 297,
+     "load_feasible": 297,
+     "Fmin_le_35": 224
+    },
+    "flagged": false,
+    "success": false
+   },
+   {
+    "ep": 31,
+    "phase": 0,
+    "object": "mini_sweeper",
+    "included": false,
+    "why": "no thumb + index target"
+   }
+  ]
  }
 }
