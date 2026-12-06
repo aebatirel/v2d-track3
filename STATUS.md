@@ -1491,3 +1491,5 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - **08:54 running:** rollouts done for eps 11 / 40; ep 0 and 13 queued.
   - `$G/f3/auto.sh` starts each remaining episode once its prep is DONE. It writes AUTODONE to `$G/f3/runs/queue.log`.
   - Collect with `scripts/f3_collect.py` after merging the `holds_ep*.json`.
+  - **09:43:** prep and rollouts done for eps 0, 11, 13, 22, 23, 24, 26, 40 and 41 (ep 41's rollouts starting).
+    Eps 42–45 are still in prep. No failures so far.
