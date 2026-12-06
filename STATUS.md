@@ -1613,7 +1613,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Still running: GPU box 64414518 (WiLoR + HACO on the eval videos) and the Franka prep of the 14 other eval episodes.
   Next: F6c pre-registration, frozen before any eval rollout.
 
-## 2026-12-06 15:31 UTC: F6c frozen (d6772592); eval GPU box done ($0.18); eval pressure maps running (CPU)
+## 2026-12-06 15:29 UTC: F6c frozen (d6772592); eval GPU box done ($0.18); eval pressure maps running (CPU)
 - **F6c pre-registration** (`docs/research/grasp-vision-2026-12-03/stepF6c_prereg.md`), frozen before any eval pressure
   map or eval rollout. Tests on unseen cells only: C1 part rule (body vs thin grips), C2 G5 vs G1, C3 / C4 patch squeeze
   no harm / helps. Collector `scripts/f6c_collect.py`.
