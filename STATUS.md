@@ -1445,7 +1445,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   92761c85, started 07:08. Expected about $1.4–1.7. Credit $7.42 before.
 - **F2 pre-registered** (`stepF2_prereg.md`): torsional pads, settled-contact selection, closed loop; factorial. Building
   on CPU.
-- **07:22 F2 at 10 ms done (16 runs, fef8dc49); all four primary hypotheses falsified.** T0S0C0 reproduces F1. G1,
+- **07:21 F2 at 10 ms done (16 runs, fef8dc49); all four primary hypotheses falsified.** T0S0C0 reproduces F1. G1,
   on path out of 8 (ep39 pan / ep18 pan / ep18 sweeper):
   - F1 (T0S0C0) 0 / 1 / 6; torsional pads (T1S0C0) 0 / 2 / 4; settled selection (T0S1C0) 1 / 0 / 5;
     closed loop (T0S0C1) 0 / 2 / 5; all three (T1S1C1) **4** / 2 / 4.

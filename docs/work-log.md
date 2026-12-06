@@ -7139,7 +7139,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - torsional pad friction (T), settled-contact grasp selection (S), closed loop on the object pose (C);
   - an 8-condition factorial over G0 / G1 / G2. CPU, $0.
 
-## 2026-12-06 07:22 UTC: F2 10 ms factorial done; all four primary hypotheses falsified
+## 2026-12-06 07:21 UTC: F2 10 ms factorial done; all four primary hypotheses falsified
 - **Runs:** 8 conditions × ep39 / ep18 at 10 ms, `f2_run.sh` at fef8dc49, CPU here, 07:12–07:18, $0. Logs and scores in
   `results/f2-20261206/` (`run_dt10_*`, `scores_dt10_*`); table `table_dt10.txt` from `scripts/f2_collect.py`.
 - **T0S0C0 reproduces F1 v2** to the last digit.

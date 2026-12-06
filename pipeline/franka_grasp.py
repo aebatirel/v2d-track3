@@ -311,6 +311,7 @@ def main():
     # F2 factors (stepF2_prereg.md): T torsional pads, S settled-contact selection, C closed loop on the object pose
     p.add_argument('--torsion', action='store_true'); p.add_argument('--settle', action='store_true')
     p.add_argument('--loop', action='store_true')
+    p.add_argument('--F_fixed', type=float, default=None, help='F2 probe: squeeze of every arm fixed to this value (N)')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
     t = pq.read_table(a.ref); names = t.column('object_body_names')[0].as_py()
@@ -550,6 +551,7 @@ def main():
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
             c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
+            if a.F_fixed is not None: c['F'] = float(a.F_fixed)        # F2 probe P1/P2 (twist capacity vs squeeze)
             c['grasp'] = (c['c'] - TCP * c['R'][:, 2], c['R'])
         sel[h] = dict(object=o, j=j, g=g, end=end, hold_from=h0, onset=on, hp=hp, arms=arms, cand_stats=cst, LF=LF)
         dvh = RO @ (c0 - wr)

@@ -60,3 +60,15 @@
 
 ## Cost
 - CPU here, $0. F1 took 20–80 s per episode at 10 ms. S1's settling adds about 0.05 s per candidate [E].
+
+## Addendum 1 (2026-12-06 07:23 UTC): post-hoc probe of the ep39 result, written after the 10 ms factorial
+- **Seen:** T1S1C0 and T1S1C1 carry the ep39 pan (3 / 8 and 4 / 8 on path); T1S0C0 (0 / 8) and T0S1C0 (1 / 8) do not.
+  T1S1 picks F1's G1 grasp but squeezes 56.8 N instead of 26.5 N.
+- **[H] Twist capacity:** with condim-4 pads each finger resists a twist of up to 0.005 m × its squeeze. That is
+  0.27 N·m at 26.5 N and 0.57 N·m at 56.8 N, against a load torque of about 0.26 N·m (3.4 N × 76 mm). So pads and the
+  higher squeeze are both needed.
+- **Probe** (flag `--F_fixed`, which sets every arm's squeeze; S0 selection, C0, 10 ms, both episodes, 8 copies):
+  - **P1:** T1, 57 N. Prediction: G1 carries the ep39 pan, on path in ≥ 3 / 8 copies.
+  - **P2:** T0, 57 N. Prediction: G1 does not carry the ep39 pan, on path in ≤ 1 / 8 copies.
+- **Falsified if** P1 gives ≤ 1 / 8, or P2 gives ≥ 3 / 8 (then the squeeze alone explains it, not the pads).
+- ep18 results are descriptive. This is a probe, not a new verdict on H-T / H-S / H-C / H-ALL.
