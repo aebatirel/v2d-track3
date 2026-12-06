@@ -7138,3 +7138,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **F2 pre-registered** (`stepF2_prereg.md`, caba0e63) before any code:
   - torsional pad friction (T), settled-contact grasp selection (S), closed loop on the object pose (C);
   - an 8-condition factorial over G0 / G1 / G2. CPU, $0.
+
+## 2026-12-06 07:22 UTC: F2 10 ms factorial done; all four primary hypotheses falsified
+- **Runs:** 8 conditions × ep39 / ep18 at 10 ms, `f2_run.sh` at fef8dc49, CPU here, 07:12–07:18, $0. Logs and scores in
+  `results/f2-20261206/` (`run_dt10_*`, `scores_dt10_*`); table `table_dt10.txt` from `scripts/f2_collect.py`.
+- **T0S0C0 reproduces F1 v2** to the last digit.
+- **Verdicts (G1):** H-T falsified (pads alone: on path 0 / 8 and 2 / 8 on the pans); H-S falsified (settled selection
+  alone: 1 + 0); H-C falsified (closed loop: +0.065 / +0.003 / +0.010 against F1, needs > 0.05 everywhere); H-ALL
+  falsified (4 / 2 / 4, needs ≥ 6 each).
+- **Interaction, post-hoc:** T1S1 (pads + settled selection with the torsion-aware LP) holds the ep39 pan in the exact
+  copy for the whole hold (rotation error ≤ 7° with the loop, ≤ 29° without). It picks the same grasp as F1 but
+  squeezes 56.8 N (settled F_min 28.4 N) instead of 26.5 N.
+  - [H, post-hoc arithmetic] Twist capacity with pads = 0.005 m × squeeze per finger: 0.27 N·m at 26.5 N, 0.57 N·m at
+    56.8 N, against a load torque of about 3.4 N × 76 mm = 0.26 N·m. Falsify: F1's grasp with pads at a fixed 57 N
+    squeeze and S0 selection does not carry the ep39 pan in the exact copy.
+- **ep18 pan (`scripts/f2_slipframe.py`, open-loop exact copies):** during the first 2–3 cm of lift the pan slides
+  10–15 mm toward the fingertips and turns 15–20° about the approach axis, then drops when the reference lowers it near
+  the table (frames 44–60). Not the ep39 pivot.
+- **Next:** 2 ms sensitivity (4 primary conditions) running; then the README.

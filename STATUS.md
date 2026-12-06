@@ -1445,3 +1445,12 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   92761c85, started 07:08. Expected about $1.4–1.7. Credit $7.42 before.
 - **F2 pre-registered** (`stepF2_prereg.md`): torsional pads, settled-contact selection, closed loop; factorial. Building
   on CPU.
+- **07:22 F2 at 10 ms done (16 runs, fef8dc49); all four primary hypotheses falsified.** T0S0C0 reproduces F1. G1,
+  on path out of 8 (ep39 pan / ep18 pan / ep18 sweeper):
+  - F1 (T0S0C0) 0 / 1 / 6; torsional pads (T1S0C0) 0 / 2 / 4; settled selection (T0S1C0) 1 / 0 / 5;
+    closed loop (T0S0C1) 0 / 2 / 5; all three (T1S1C1) **4** / 2 / 4.
+  - Pads plus settled selection carry the ep39 pan (T1S1C0 3 / 8, 0.441; T1S1C1 4 / 8, 0.569; F1 0.244). It is the
+    F1 grasp with a squeeze of 57 N instead of 27 N, which the twist check asks for. Neither change alone helps.
+  - The ep18 pan still drops in every condition: it slides about 13 mm toward the fingertips as it is lifted and turns
+    about the approach axis, not the jaw axis (post-hoc).
+  - 2 ms sensitivity running on CPU. N2b box at episode 13 of 18.

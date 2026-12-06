@@ -1,0 +1,6 @@
+FLOOR {"auc": 0.1754, "per_object": {"mini_dust_pan": 0.1754}, "max_drift_cm": {"mini_dust_pan": 0.13}, "settle_dz_mm": {"mini_dust_pan": -0.86}} 0s
+SELECT {"object": "mini_dust_pan", "hand": "right", "g": 46, "onset_recomputed": 47, "hold": [41, 292], "load_frames": 12, "load_N_max": 3.4, "cand_stats": {"samples": 800, "inner": 0, "no_exit": 3, "width": 52, "exit_angle": 442, "poses": 3636, "kept": 32, "load_feasible": 32, "Fmin_le_35": 32}, "human": {"thumb_force_N": 14.74, "vf_sep_mm": 18.7}, "arms": {"G0": {"D_cm": 8.0, "Fmin_N": 0.0, "F_N": 10.0, "width_mm": 8.4, "approach_up": 0.309, "pen_other_mm": -0.0, "pen_mm": 25.27, "pen_pre_mm": -0.0}, "G1": {"D_cm": 4.67, "Fmin_N": 13.26, "F_N": 26.5, "width_mm": 16.7, "approach_up": 0.79, "pen_other_mm": -0.0}, "G2": {"D_cm": 7.83, "Fmin_N": 0.0, "F_N": 10.0, "width_mm": 13.4, "approach_up": 0.593, "pen_other_mm": -0.0}}} 4s
+ROLL G0 mini_dust_pan {"mean": 0.1754, "worst2": 0.1754, "exact": 0.1754, "lift": 0, "on_path": 0, "ref_rise_cm": 26.9} 10s
+ROLL G1 mini_dust_pan {"mean": 0.309, "worst2": 0.1794, "exact": 0.4099, "lift": 5, "on_path": 0, "ref_rise_cm": 26.9} 16s
+ROLL G2 mini_dust_pan {"mean": 0.1991, "worst2": 0.1672, "exact": 0.1761, "lift": 2, "on_path": 0, "ref_rise_cm": 26.9} 22s
+DONE 22.2
