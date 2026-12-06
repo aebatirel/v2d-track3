@@ -7584,3 +7584,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   ep 3, with ep 1's dump complete; restarted as one process per episode, four at a time (`pm_par.sh`, OMP 1), all 20
   episodes including ep 1 again. Expected about an hour (estimate).
 - Same code and arguments; only `--eps N` and per-episode output files differ.
+
+## 2026-12-06 16:09 UTC: eval pressure maps slower on pot episodes; ep 1 rerun skipped
+- Done: ep 8 (20 min), ep 10 (11 min), ep 14 (6 min). Eps 3, 5, 6 (pot + spoon) still running after 40 min.
+- Stack samples (py-spy, installed in the scratch venv): normal work, the hand fit's torch backward and the monocular
+  depth anchor's signed distance to the white-pot scan (8.9 MB mesh). The unseen episodes have no pot and run faster.
+- ep 1 is last in the queue. Its dump from the serial run (same code and arguments, 15:20–15:21) is complete, so a
+  watcher (`skip_ep1.sh`) stops the rerun at start and keeps that dump. pm_targets reads only the dump.
