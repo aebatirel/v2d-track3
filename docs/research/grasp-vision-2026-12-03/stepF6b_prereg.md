@@ -1,4 +1,4 @@
-# Pre-registration: F6b, held-out GT-free Franka check on the eval episodes with a pot (written 2026-12-06 13:4x UTC, CPU, $0)
+# Pre-registration: F6b, held-out GT-free Franka check on the eval episodes with a pot (written 2026-12-06 13:40 UTC, frozen 13:48 UTC, CPU, $0)
 
 - **Owner:** "go ahead with all" after F5. `stepF6_prereg.md` records how I read it:
   - eval episodes may be used for a GT-free, one-shot check;
@@ -32,8 +32,13 @@
 | 5 | 1 | wooden_spoon | 35 | 30.6 |
 | 6 | 0 | white_pot | 32 | 14.6 |
 | 6 | 1 | wooden_spoon | 26 | 25.0 |
-| 8 | FILL | | | |
-| 28 | FILL | | | |
+| 8 | 0 | beige_cup | 0 | 20.8 |
+| 8 | 1 | white_pot | 95 | 7.9 |
+| 28 | 0 | white_pot | 15 | 35.9 |
+
+- **Six pot holds** form the test set (eps 1, 3, 5, 6, 8 phase 1, 28).
+- The ep 8 beige cup moves from frame 1 (g = 0), so it has no approach time. It runs and is reported, as F3's
+  ep 13 (g = 2) was.
 
 ## Arms and configuration (frozen from F6a)
 - **G5**, body-first (F6a's best development total: 71 against G1's 52). Comparators: G2 (lowest F_min) and G4 (lowest
@@ -73,4 +78,4 @@
   - They run only after the owner's explicit go-ahead on that cost, under a separate pre-registration (F6c).
 
 ## Cost
-- CPU, $0. About 10–12 holds × 3 arms, one run per hold: roughly 10 minutes.
+- CPU, $0. 11 holds, one run each with 3 arms: roughly 10 minutes.
