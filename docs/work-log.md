@@ -7366,3 +7366,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   the pads through the lid's thin part while they touch it. At 2 ms the same 19 N penetrates 0.6 mm (F3).
   - Falsified if the lid also tunnels at a smaller step with the same law, which the GS2 run on this hold checks.
 - **Collector:** `scripts/f5_collect.py`, tested on the partial outputs.
+
+## 2026-12-06 12:43 UTC: F5 H6 falsified; H5b falsified (primary runs done; rest of the queue running)
+- **H6** (G1 with `--torsion`, 2 ms, the 6 handle pots): ep 0 0, ep 26 0, ep 42 0, ep 43 2, ep 2 0, ep 27 0. These are
+  the same on-path counts as without torsion. AUC changes only in the third decimal, so condim 4 is active but does
+  not rescue a handle grip. **Falsified.**
+- **H5** (G4, 2 ms):
+  - **Lid on (ep 0, ep 2):** G4 = the handle root, 0.8 cm from the body (F_min 8.3 N, 27.8 mm wide, no overlap). It
+    scores 3 / 8 and 0 / 8, so **H5b is falsified**. Even at its root, the handle fails; the body is reachable only
+    through the lid.
+  - **ep 26:** G4 = G1, the handle grip at 4 cm (F_min 32.5 N); 0 / 8. The floor-only drift is 13.8 cm at 2 ms.
+  - **ep 44 (never run before):** G2 = G4, a 15.7 mm body grip from above (F_min 0). Lifted 7 / 8, on path 2 / 8.
+  - H5a needs 5 of 9 pots: 4 are known G2 successes (ep 41, 42, 45, 27), and none of the new pots succeeds. It will be
+    falsified, 4 of 9, unless a rerun of a known pot differs, which a deterministic rerun should not.
