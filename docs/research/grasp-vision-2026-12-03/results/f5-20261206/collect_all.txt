@@ -1,0 +1,304 @@
+{
+ "H2pa": {
+  "holds": [
+   {
+    "width_mm": 7.7,
+    "contacts_g3": 11,
+    "jaw_mm_g3": 8.6,
+    "pen_mm_g3": -0.9,
+    "ep": 22,
+    "object": "blue_cup",
+    "arm": "R70",
+    "on_path_10": 8,
+    "bad": false
+   },
+   {
+    "width_mm": 12.9,
+    "contacts_g3": 8,
+    "jaw_mm_g3": 12.6,
+    "pen_mm_g3": 0.3,
+    "ep": 41,
+    "object": "white_pot",
+    "arm": "R70",
+    "on_path_10": 8,
+    "bad": false
+   },
+   {
+    "width_mm": 15.9,
+    "contacts_g3": 12,
+    "jaw_mm_g3": 10.4,
+    "pen_mm_g3": 5.5,
+    "ep": 0,
+    "object": "white_pot_lid",
+    "arm": "R0",
+    "on_path_10": 4,
+    "bad": true
+   },
+   {
+    "width_mm": 28.4,
+    "contacts_g3": 5,
+    "jaw_mm_g3": 27.2,
+    "pen_mm_g3": 1.2,
+    "ep": 0,
+    "object": "white_pot",
+    "arm": "R0",
+    "on_path_10": 0,
+    "bad": false
+   }
+  ],
+  "verdict": "falsified"
+ },
+ "H2pb": {
+  "totals": {
+   "R0": {
+    "gs10": 36,
+    "gs2": 42,
+    "plain2": 43
+   },
+   "R70": {
+    "gs10": 41,
+    "gs2": 45,
+    "plain2": 43
+   }
+  },
+  "verdict": "falsified"
+ },
+ "H5a": {
+  "pots": [
+   [
+    0,
+    3
+   ],
+   [
+    26,
+    0
+   ],
+   [
+    41,
+    7
+   ],
+   [
+    42,
+    8
+   ],
+   [
+    43,
+    0
+   ],
+   [
+    45,
+    7
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    27,
+    8
+   ],
+   [
+    44,
+    2
+   ]
+  ],
+  "successes": 4,
+  "verdict": "falsified"
+ },
+ "H5b": {
+  "pots": [
+   [
+    0,
+    3
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "verdict": "falsified"
+ },
+ "H5c": {
+  "holds": [
+   [
+    0,
+    "white_pot_lid",
+    7,
+    0
+   ],
+   [
+    22,
+    "blue_cup",
+    8,
+    1
+   ],
+   [
+    22,
+    "water_pitcher",
+    7,
+    0
+   ],
+   [
+    41,
+    "white_pot",
+    8,
+    7
+   ],
+   [
+    45,
+    "white_pot",
+    8,
+    7
+   ],
+   [
+    21,
+    "blue_cup",
+    7,
+    6
+   ]
+  ],
+  "harmed": [
+   [
+    0,
+    "white_pot_lid",
+    7,
+    0
+   ],
+   [
+    22,
+    "blue_cup",
+    8,
+    1
+   ],
+   [
+    22,
+    "water_pitcher",
+    7,
+    0
+   ]
+  ],
+  "verdict": "falsified"
+ },
+ "ep44": {
+  "G2": 2,
+  "G4": 2,
+  "floor_drift_cm": 0.38
+ },
+ "H6": {
+  "pots": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    26,
+    0,
+    0
+   ],
+   [
+    42,
+    0,
+    0
+   ],
+   [
+    43,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0
+   ]
+  ],
+  "verdict": "falsified"
+ }
+}
+H2p fresh {'gs10': 15, 'gs2': 9, 'plain2': 9, 'diff_ge2': 2, 'flips': 1} all {'diff_ge2': 4, 'flips': 3, 'n': 37, 'law_flips_2ms': 0}
+H2p f3 ep 0 h0 white_pot       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep 0 h1 white_pot_lid   R0  gated 10ms 4 gated 2ms 6 plain 2ms 7
+H2p f3 ep11 h0 beige_cup       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep11 h1 blue_cup        R0  gated 10ms 2 gated 2ms 3 plain 2ms 3
+H2p f3 ep13 h0 blue_cup        R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep22 h0 blue_cup        R0  gated 10ms 8 gated 2ms 8 plain 2ms 8
+H2p f3 ep22 h1 water_pitcher   R0  gated 10ms 6 gated 2ms 7 plain 2ms 7
+H2p f3 ep23 h0 wooden_piece_1  R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep24 h0 wooden_piece_1  R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep24 h1 wooden_piece_2  R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep26 h0 white_pot       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep40 h0 mini_dust_pan   R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep41 h0 white_pot       R0  gated 10ms 8 gated 2ms 8 plain 2ms 8
+H2p f3 ep42 h0 white_pot       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep43 h0 white_pot       R0  gated 10ms 1 gated 2ms 2 plain 2ms 2
+H2p f3 ep45 h0 white_pot       R0  gated 10ms 7 gated 2ms 8 plain 2ms 8
+H2p f3 ep 0 h0 white_pot       R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep 0 h1 white_pot_lid   R70 gated 10ms 5 gated 2ms 7 plain 2ms 7
+H2p f3 ep11 h0 beige_cup       R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep11 h1 blue_cup        R70 gated 10ms 5 gated 2ms 5 plain 2ms 4
+H2p f3 ep13 h0 blue_cup        R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep22 h0 blue_cup        R70 gated 10ms 8 gated 2ms 8 plain 2ms 7
+H2p f3 ep22 h1 water_pitcher   R70 gated 10ms 7 gated 2ms 8 plain 2ms 7
+H2p f3 ep23 h0 wooden_piece_1  R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep24 h0 wooden_piece_1  R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep24 h1 wooden_piece_2  R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep26 h0 white_pot       R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep40 h0 mini_dust_pan   R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep41 h0 white_pot       R70 gated 10ms 8 gated 2ms 8 plain 2ms 8
+H2p f3 ep42 h0 white_pot       R70 gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f3 ep43 h0 white_pot       R70 gated 10ms 0 gated 2ms 1 plain 2ms 2
+H2p f3 ep45 h0 white_pot       R70 gated 10ms 8 gated 2ms 8 plain 2ms 8
+H2p f4 ep 2 h0 white_pot       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H2p f4 ep 2 h1 white_pot_lid   R0  gated 10ms 6 gated 2ms 2 plain 2ms 2
+H2p f4 ep12 h0 blue_cup        R0  gated 10ms 2 gated 2ms 0 plain 2ms 0
+H2p f4 ep21 h0 blue_cup        R0  gated 10ms 7 gated 2ms 7 plain 2ms 7
+H2p f4 ep27 h0 white_pot       R0  gated 10ms 0 gated 2ms 0 plain 2ms 0
+H5 f3 ep 0 h0 white_pot       G1 0 G2 4 G4 3 | G4 D 13.72 Fmin 8.35 w 27.8 up 0.65 other -0.0 | G4=G2 False
+H5 f3 ep 0 h1 white_pot_lid   G1 7 G2 0 G4 0 | G4 D 16.9 Fmin 0.0 w 13.3 up 0.149 other -0.0 | G4=G2 False
+H5 f3 ep11 h0 beige_cup       G1 0 G2 0 G4 0 | G4 D 6.41 Fmin 0.0 w 8.2 up 0.938 other -0.0 | G4=G2 True
+H5 f3 ep11 h1 blue_cup        G1 3 G2 7 G4 7 | G4 D 12.03 Fmin 0.0 w 7.8 up 0.81 other -0.0 | G4=G2 True
+H5 f3 ep13 h0 blue_cup        G1 0 G2 3 G4 3 | G4 D 15.15 Fmin 0.0 w 6.9 up 0.868 other -0.0 | G4=G2 True
+H5 f3 ep22 h0 blue_cup        G1 8 G2 1 G4 1 | G4 D 11.78 Fmin 0.0 w 7.7 up 0.846 other -0.0 | G4=G2 True
+H5 f3 ep22 h1 water_pitcher   G1 7 G2 0 G4 0 | G4 D 11.42 Fmin 0.0 w 65.0 up 0.279 other -0.0 | G4=G2 True
+H5 f3 ep23 h0 wooden_piece_1  G1 None G2 None G4 None | G4 D None Fmin None w None up None other None | G4=G2 False
+H5 f3 ep24 h0 wooden_piece_1  G1 None G2 None G4 None | G4 D None Fmin None w None up None other None | G4=G2 False
+H5 f3 ep24 h1 wooden_piece_2  G1 None G2 None G4 None | G4 D None Fmin None w None up None other None | G4=G2 False
+H5 f3 ep26 h0 white_pot       G1 0 G2 2 G4 0 | G4 D 3.96 Fmin 32.49 w 29.8 up 0.915 other -0.0 | G4=G2 False
+H5 f3 ep40 h0 mini_dust_pan   G1 0 G2 0 G4 0 | G4 D 4.51 Fmin 0.0 w 12.0 up 0.759 other -0.0 | G4=G2 True
+H5 f3 ep41 h0 white_pot       G1 8 G2 7 G4 7 | G4 D 12.94 Fmin 0.0 w 11.3 up 0.982 other -0.0 | G4=G2 True
+H5 f3 ep42 h0 white_pot       G1 0 G2 8 G4 8 | G4 D 22.14 Fmin 0.0 w 11.3 up 0.983 other -0.0 | G4=G2 True
+H5 f3 ep43 h0 white_pot       G1 2 G2 0 G4 0 | G4 D 10.04 Fmin 13.99 w 28.4 up 0.369 other -0.0 | G4=G2 True
+H5 f3 ep45 h0 white_pot       G1 8 G2 7 G4 7 | G4 D 9.75 Fmin 0.0 w 11.3 up 0.979 other -0.0 | G4=G2 True
+H5 f4 ep 2 h0 white_pot       G1 0 G2 1 G4 0 | G4 D 13.69 Fmin 8.34 w 27.8 up 0.633 other -0.0 | G4=G2 False
+H5 f4 ep 2 h1 white_pot_lid   G1 2 G2 0 G4 0 | G4 D 15.31 Fmin 0.0 w 14.5 up 0.255 other 0.21 | G4=G2 False
+H5 f4 ep12 h0 blue_cup        G1 0 G2 1 G4 1 | G4 D 8.82 Fmin 0.0 w 5.7 up 0.879 other -0.0 | G4=G2 True
+H5 f4 ep21 h0 blue_cup        G1 7 G2 6 G4 6 | G4 D 8.91 Fmin 0.0 w 7.8 up 0.794 other -0.0 | G4=G2 True
+H5 f4 ep27 h0 white_pot       G1 0 G2 8 G4 8 | G4 D 17.76 Fmin 0.0 w 9.2 up 0.966 other -0.0 | G4=G2 True
+H5 f3 ep44 h0 white_pot       G1 None G2 2 G4 2 | G4 D 0.0 Fmin 0.0 w 15.7 up 0.996 other -0.0 | G4=G2 None
+H6 f3 ep 0 h0 white_pot       G1 plain 0 torsion 0 same_sel True
+H6 f3 ep 0 h1 white_pot_lid   G1 plain 7 torsion 7 same_sel True
+H6 f3 ep11 h0 beige_cup       G1 plain 0 torsion 0 same_sel True
+H6 f3 ep11 h1 blue_cup        G1 plain 3 torsion 3 same_sel True
+H6 f3 ep13 h0 blue_cup        G1 plain 0 torsion 0 same_sel True
+H6 f3 ep22 h0 blue_cup        G1 plain 8 torsion 7 same_sel True
+H6 f3 ep22 h1 water_pitcher   G1 plain 7 torsion 8 same_sel True
+H6 f3 ep23 h0 wooden_piece_1  G1 plain None torsion None same_sel True
+H6 f3 ep24 h0 wooden_piece_1  G1 plain None torsion None same_sel True
+H6 f3 ep24 h1 wooden_piece_2  G1 plain None torsion None same_sel True
+H6 f3 ep26 h0 white_pot       G1 plain 0 torsion 0 same_sel True
+H6 f3 ep40 h0 mini_dust_pan   G1 plain 0 torsion 0 same_sel True
+H6 f3 ep41 h0 white_pot       G1 plain 8 torsion 8 same_sel True
+H6 f3 ep42 h0 white_pot       G1 plain 0 torsion 0 same_sel True
+H6 f3 ep43 h0 white_pot       G1 plain 2 torsion 2 same_sel True
+H6 f3 ep45 h0 white_pot       G1 plain 8 torsion 8 same_sel True
+H6 f4 ep 2 h0 white_pot       G1 plain 0 torsion 0 same_sel True
+H6 f4 ep 2 h1 white_pot_lid   G1 plain 2 torsion 1 same_sel True
+H6 f4 ep12 h0 blue_cup        G1 plain 0 torsion 0 same_sel True
+H6 f4 ep21 h0 blue_cup        G1 plain 7 torsion 6 same_sel True
+H6 f4 ep27 h0 white_pot       G1 plain 0 torsion 0 same_sel True
+H6 totals {'torsion': 50, 'plain': 52, 'selection_changed': []}

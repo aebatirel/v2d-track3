@@ -1538,3 +1538,24 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - No machine running. Cost $0.
 - **Stray file:** `/runs4/_ep_h.log` is outside the repo, from an empty-job-list call. The safety check refused the
   `rmdir`, so it is left in this disposable container.
+
+## 2026-12-06 13:00 UTC: F5 RESULT: all three fixes falsified; pots fail on the handle, and the body is out of reach under a lid (`docs/research/grasp-vision-2026-12-03/results/f5-20261206/`)
+- **H2' (squeeze only while both pads touch, checked every physics step) falsified.**
+  - The ep 0 lid still tunnels 5.5 mm at 10 ms.
+  - Gated 10 ms against gated 2 ms: R0 36 vs 42, R70 41 vs 45.
+  - The gated law flips no verdict at 2 ms.
+  - **Use 2 ms for anything decided by a rollout.**
+- **H5 (G4: lowest F_min, no overlap with other objects) falsified** on all three parts.
+  - With the lid on, G4 falls back to the handle root and fails (3 and 0 of 8).
+  - The ep 44 pot (never run before) gets a body grip from above: lifted 7 / 8, on path 2 / 8.
+- **H6 (torsional pads) falsified:** the handle pots score the same as without torsion (0, 0, 0, 2, 0, 0).
+- **Post-hoc** (`twist_pots.txt`, GT-free): handle grips fail in two ways.
+  - Twisted out about the jaw axis while held (33–35° by g + 20).
+  - Pushed 1.7–3.5 cm by a finger on the approach, before the jaws close. Selection does not check collisions along
+    the path to the grasp.
+  - Body grips with no overlap succeed 8 of 9; handle grips 1 of 16.
+- **Proposed, not run:**
+  - H7: collision check along the approach path;
+  - H8: a body-first part rule.
+  - No held-out public data remains. A real test needs new recordings or the owner's decision on eval episodes.
+- No machine running. Cost $0.

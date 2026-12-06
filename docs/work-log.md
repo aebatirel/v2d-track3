@@ -7397,3 +7397,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   under 16° while held.
 - **ep 44 G2** (body, from above): no push, but the pot tilts 26° off the jaw axis by g + 20 and is dropped by
   mid-hold.
+
+## 2026-12-06 13:00 UTC: F5 RESULT (`results/f5-20261206/README.md`)
+- 117 runs, all exit 0, 12:39–12:58 on CPU here. Collector: `f5_collect.py`.
+- **Verdicts:** H2'a, H2'b, H5a, H5b, H5c and H6 are all falsified. H5c was expected to fail, as stated in the
+  pre-registration.
+- **H2':**
+  - Gated 10 ms against gated 2 ms: R0 36 / 42, R70 41 / 45; 3 of 37 verdicts flip.
+  - Gated against plain at 2 ms: 0 of 37 flip.
+  - Fresh holds: 10 ms 15, 2 ms 9.
+- **H5:**
+  - G4 = G2 on 14 of 21 holds.
+  - On the lid-on pots, G4 = the handle root (F_min 8.3 N): 3 and 0 of 8.
+  - ep 26: G4 = G1, 0 of 8. ep 43: G4 = G2 on the handle, 0 of 8.
+  - ep 44: G2 = G4 on the body from above: lift 7, on path 2.
+- **H6:** the selection is identical on all 21 holds. Totals: 50 with torsion, 52 without.
+- **Post-hoc tables:** `twist_pots.txt`, `where_pots_G4.txt`.

@@ -1,0 +1,43 @@
+H5_ep0_h0 objects ['white_pot', 'white_pot_lid'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 8.8, "width_mm": 28.4, "F_min_N": 34.88, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": 25.42, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 2.9, "width_mm": 31.1, "F_min_N": 13.47, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "handle", "along_handle_cm": 0.8, "width_mm": 27.8, "F_min_N": 8.35, "pen_other_mm": -0.0, "on_path": 3}
+H5_ep26_h0 objects ['plastic_dish_rack', 'white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 5.3, "width_mm": 29.8, "F_min_N": 32.49, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "handle", "along_handle_cm": 4.9, "width_mm": 30.9, "F_min_N": 30.77, "pen_other_mm": 2.35, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 4.9, "width_mm": 30.9, "F_min_N": 30.77, "pen_other_mm": 2.35, "on_path": null}
+   G4 {"part": "handle", "along_handle_cm": 5.3, "width_mm": 29.8, "F_min_N": 32.49, "pen_other_mm": -0.0, "on_path": 0}
+H5_ep41_h0 objects ['white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "body", "along_handle_cm": null, "width_mm": 12.9, "F_min_N": 19.01, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": null}
+   G3 {"part": "body", "along_handle_cm": null, "width_mm": 12.6, "F_min_N": 9.37, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 7}
+H5_ep42_h0 objects ['white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 9.3, "width_mm": 29.7, "F_min_N": 15.9, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 11.8, "width_mm": 27.3, "F_min_N": 14.7, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 8}
+H5_ep43_h0 objects ['white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 7.6, "width_mm": 30.6, "F_min_N": 32.23, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "handle", "along_handle_cm": 14.0, "width_mm": 28.4, "F_min_N": 13.99, "pen_other_mm": -0.0, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 4.8, "width_mm": 29.4, "F_min_N": 26.79, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "handle", "along_handle_cm": 14.0, "width_mm": 28.4, "F_min_N": 13.99, "pen_other_mm": -0.0, "on_path": 0}
+H5_ep45_h0 objects ['white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "body", "along_handle_cm": null, "width_mm": 13.5, "F_min_N": 8.25, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": null}
+   G3 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 7}
+H5_ep2_h0 objects ['white_pot', 'white_pot_lid'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 7.0, "width_mm": 31.9, "F_min_N": 28.03, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 11.3, "F_min_N": 0.0, "pen_other_mm": 22.25, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 2.9, "width_mm": 31.1, "F_min_N": 12.08, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "handle", "along_handle_cm": 0.8, "width_mm": 27.8, "F_min_N": 8.34, "pen_other_mm": -0.0, "on_path": 0}
+H5_ep27_h0 objects ['plastic_dish_rack', 'white_pot'] handle starts at z 20.0 cm
+   G1 {"part": "handle", "along_handle_cm": 6.5, "width_mm": 27.8, "F_min_N": 28.27, "pen_other_mm": -0.0, "on_path": null}
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 9.2, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": null}
+   G3 {"part": "handle", "along_handle_cm": 1.6, "width_mm": 28.1, "F_min_N": 12.66, "pen_other_mm": -0.0, "on_path": null}
+   G4 {"part": "body", "along_handle_cm": null, "width_mm": 9.2, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 8}
+H5_ep44_h0 objects ['white_pot'] handle starts at z 20.0 cm
+   G2 {"part": "body", "along_handle_cm": null, "width_mm": 15.7, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 2}
+   G4 {"part": "body", "along_handle_cm": null, "width_mm": 15.7, "F_min_N": 0.0, "pen_other_mm": -0.0, "on_path": 2}
