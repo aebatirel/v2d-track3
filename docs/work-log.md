@@ -7307,3 +7307,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - The water pitcher is excluded: no thumb + index target.
 - **Still running:** ep 2's pressure map, at 20+ min against about 5 min for the others; it is still using CPU and
   is left to run. ep 27 prep, then ep 31.
+
+## 2026-12-06 12:08 UTC: F4 fresh holds, ep 2 (descriptive until all five are in)
+- **Prep:** ep 2's pressure map took 18 min (11:43–12:02), against about 5 min for eps 12 and 21. It finished without
+  errors.
+- **ep 2 white pot** (rise 10.6 cm, g 113, floor drift 0.96 cm, not flagged):
+  - 2 ms: G1 0 / 8, G2 1 / 8, G3 4 / 8.
+  - G1: D 5.5 cm, F_min 28.0 N. G3: D 9.0 cm, F_min 12.1 N, a side approach (0.33). G2: the 11.3 mm handle from above,
+    but it overlaps the lid by 22 mm.
+  - 10 ms with the cap: G1 0, G2 3, G3 6.
+- **ep 2 pot lid** (rise 5.6 cm, g 58, floor drift 5.35 cm at 2 ms and 6.04 cm at 10 ms, **flagged** unstable):
+  - 2 ms: G1 2 / 8, G2 0, G3 0.
+  - 10 ms with the cap: G1 7, G2 0, G3 4. The step changes this hold's outcome again.
