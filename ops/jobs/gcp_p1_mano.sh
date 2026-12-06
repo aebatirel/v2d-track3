@@ -10,10 +10,16 @@
 # 2026-12-04 run 20261204-gcpP1mano2-717e879 needed hand fixes (work log 16:33-16:45); folded in afterwards: one store
 # file per download, prefetch_weights.sh, dill in the requirements, plain HTTP (no Xet) for the data stage.
 # Outputs: /content/results/gcp_p1_mano/ -> HF store runs/<run_id>/results/gcp_p1_mano/ (watchdog pushes every 30 min).
+# 2026-12-06: MANO_SPLIT=evaluation (wrapper gcp_p1_mano_eval.sh) runs the same models on the 20 EVAL colour videos
+# (ego_cam_a only, 563 MB) into /content/results/gcp_p1_mano_eval/. Owner go-ahead 2026-12-06 14:29 UTC ("Go ahead") for
+# a GT-free held-out check (F6c): eval episodes have no ground truth; only videos are read. Default stays public.
 . /content/v2d-track3/ops/box/lib.sh
 set -u
 G=$REPO_DIR/docs/research/grasp-vision-2026-12-03/scripts/box
-OUT=/content/results/gcp_p1_mano; mkdir -p $OUT/logs
+SPLIT=${MANO_SPLIT:-public}
+if [ "$SPLIT" = evaluation ]; then OUT=/content/results/gcp_p1_mano_eval; VDIR=/content/t3/eval/v; SMOKE=ep1_a.mp4
+else OUT=/content/results/gcp_p1_mano; VDIR=/content/t3/v; SMOKE=ep12_a.mp4; fi
+mkdir -p $OUT/logs
 export HF_HUB_DISABLE_PROGRESS_BARS=1 UV_LINK_MODE=copy PIP_DISABLE_PIP_VERSION_CHECK=1
 WILOR_SHA=fcb911312a38fa8badd30d9656a167485d61b8f9
 HACO_SHA=c774211b968bdf836f9511dbd5ff23bb19fe1c44
@@ -40,15 +46,27 @@ stage() {  # stage <name> <timeout_min> <command...>: logs to $OUT/logs/<name>.l
   fi
 }
 
-log "gcp_p1_mano start; commit $(cat $REPO_DIR/COMMIT 2> /dev/null || git -C $REPO_DIR rev-parse HEAD)"
+log "gcp_p1_mano start (split $SPLIT); commit $(cat $REPO_DIR/COMMIT 2> /dev/null || git -C $REPO_DIR rev-parse HEAD)"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 command -v uv > /dev/null || pip install -q uv
 
+if [ "$SPLIT" = evaluation ]; then   # only the 20 eval cam-a videos, not the whole 1.47 GB Track 3 tree
+EV=track_3/evaluation/videos/chunk-000/observation.images.ego_cam_a
+stage data 40 "
+  set -e
+  export HF_HUB_DISABLE_XET=1
+  hf download nvidia/video_to_data_challenge --repo-type dataset --include '$EV/*' --local-dir /content/hfds > /dev/null
+  mkdir -p $VDIR
+  for f in /content/hfds/$EV/episode_*.mp4; do n=\$(basename \$f .mp4); n=\$((10#\${n#episode_})); ln -f \$f $VDIR/ep\${n}_a.mp4; done
+  ls $VDIR/*_a.mp4 | wc -l
+  [ \$(ls $VDIR/*_a.mp4 | wc -l) -eq 20 ]"
+else
 stage data 40 "
   set -e
   export HF_HUB_DISABLE_XET=1   # 2026-12-04: Xet ran at ~0.8 MB/s on the box; plain HTTP fetched a 35 MB video in seconds
   bash $REPO_DIR/pipeline/fetch_data.sh
   ls /content/t3/v/*_a.mp4 | wc -l"
+fi
 
 stage env 60 "
   set -e
@@ -106,14 +124,14 @@ stage smoke 30 "
   [ -s $W/pretrained_models/wilor_final.ckpt ] || exit 3
   export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
   $PY $G/wilor_haco_t3.py --wilor $W --haco $H --haco-ckpt /content/haco_w/NeurIPS2025/haco_neurips_hamer_checkpoint.ckpt \
-     --out $OUT/wilor_haco --max-frames 40 /content/t3/v/ep12_a.mp4"
+     --out $OUT/wilor_haco --max-frames 40 $VDIR/$SMOKE"
 
 stage wilor_haco 240 "
   set -e
   [ -e $OUT/.done_smoke ] || exit 3
   export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
   $PY $G/wilor_haco_t3.py --wilor $W --haco $H --haco-ckpt /content/haco_w/NeurIPS2025/haco_neurips_hamer_checkpoint.ckpt \
-     --out $OUT/wilor_haco \$(ls -v /content/t3/v/ep*_a.mp4)"
+     --out $OUT/wilor_haco \$(ls -v $VDIR/ep*_a.mp4)"
 
 log "gcp_p1_mano done: $(grep -oE 'STAGE-[a-z0-9_]+-(OK|FAIL)' /content/job.log 2> /dev/null | tr '\n' ' ')"
 du -sh $OUT/* 2> /dev/null
