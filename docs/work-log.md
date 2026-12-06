@@ -7524,7 +7524,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Runs:** 50 (22 holds × G5 × patch / soft, plus G1 on ep 42 / 27 / 40), `runq7.sh`, three at a time, started 14:42.
 - **GPU box 64414518:** running its setup stages (watcher in the background).
 
-## 2026-12-06 14:52 UTC: F6c inputs (GT-free) under way
+## 2026-12-06 14:50 UTC: F6c inputs (GT-free) under way
 - **Eval GPU box 64414518:** its label reads `p1mano: wilor_haco` since about 14:49. Data, environment, weights and
   smoke took about 14 min.
   - The exec tunnel never published its access record (probably the Cloudflare quick tunnel). The weights stage reads
@@ -7542,6 +7542,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     97 mm off.
   - Check table: `results/f6c-prep/split_check.json`.
 - **Franka prep for the 14 other eval episodes:** `f6e_prep.sh` (all 20 now mapped), W = `$G/f6c`, two at a time,
-  from 14:51.
+  from 14:50.
   - Eps 10 and 25 use `20261024-pack-31ef267`'s support-filled references; their pack runs stored none.
   - The six F6b episodes are linked from `$G/f6e`, unchanged.
