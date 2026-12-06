@@ -7379,3 +7379,21 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - **ep 44 (never run before):** G2 = G4, a 15.7 mm body grip from above (F_min 0). Lifted 7 / 8, on path 2 / 8.
   - H5a needs 5 of 9 pots: 4 are known G2 successes (ep 41, 42, 45, 27), and none of the new pots succeeds. It will be
     falsified, 4 of 9, unless a rerun of a known pot differs, which a deterministic rerun should not.
+
+## 2026-12-06 12:44 UTC: F5 post-hoc: how pot grips fail (`scripts/f5_twist.py`, GT-free; output kept for the result write-up)
+- **Method:** the sim pot's rotation away from our reference, about the jaw axis (twist) and the rest, plus the
+  drift of the grip point. Measured at g − 28, g − 8, g, g + 5 … hold end, on the exact copy.
+- **Handle, twisted out while held:**
+  - ep 0 G1 (70 N): contacts kept, grip point within 1.5 cm, twist reaches 33° by g + 20, then the pot is lost.
+  - ep 0 G4 (handle root, 17 N): twist 35° by g + 20.
+- **Handle, pushed before the jaws close:**
+  - ep 2 G1: at g − 28 the pot is 1.1 cm from our reference; by g − 8 it is 3.5 cm off and twisted 12°, with one
+    finger touching.
+  - ep 27 G1: 0.0 cm at g − 28, 1.7 cm at g − 8.
+  - ep 42 G1: one finger touches at g − 8; 4.2 cm off at g, and the jaws close on nothing.
+  - **Hypothesis:** the open jaws hit the handle on the approach. Selection checks collisions only at the grasp pose
+    and 10 cm back, not along the path between them.
+- **Body grips** (ep 41 G1, ep 45 G1, ep 42 G2, ep 27 G2): the grip point is ≤ 0.6 cm off at g − 8; twist stays
+  under 16° while held.
+- **ep 44 G2** (body, from above): no push, but the pot tilts 26° off the jaw axis by g + 20 and is dropped by
+  mid-hold.
