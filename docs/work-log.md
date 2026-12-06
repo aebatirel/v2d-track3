@@ -7576,3 +7576,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Pressure map:** `pressure_map.py --box <wilor_haco> --split $G/f6c/split.json --gt none --scans $G/f6c/scans
   --lib meshes/library_v2 --out $G/f6c/pm_eval.json --dump $G/f6c/pm_dump`, started 15:08, CPU here.
 - Franka prep: 8 of 14 episodes done at 15:07, all grasp-lock rc 0.
+
+## 2026-12-06 15:30 UTC: eval Franka prep done; pressure map switched to per-episode runs
+- **Prep:** all 14 remaining eval episodes done at 15:18 (`results/f6c-20261206/prep/`). Grasp lock rc 0 on all; zero-replay
+  sim_vs_ref 0.08 (ep 25) to 0.88 (ep 37).
+- **Pressure map:** the single-process run (15:08) took about 13 min per episode (ep 1: 5 holds). Stopped at 15:29 during
+  ep 3, with ep 1's dump complete; restarted as one process per episode, four at a time (`pm_par.sh`, OMP 1), all 20
+  episodes including ep 1 again. Expected about an hour (estimate).
+- Same code and arguments; only `--eps N` and per-episode output files differ.
