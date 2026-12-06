@@ -1612,3 +1612,15 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - **Decision (pre-registered rule): F6c uses `--squeeze_model patch`.**
 - Still running: GPU box 64414518 (WiLoR + HACO on the eval videos) and the Franka prep of the 14 other eval episodes.
   Next: F6c pre-registration, frozen before any eval rollout.
+
+## 2026-12-06 15:31 UTC: F6c frozen (d6772592); eval GPU box done ($0.18); eval pressure maps running (CPU)
+- **F6c pre-registration** (`docs/research/grasp-vision-2026-12-03/stepF6c_prereg.md`), frozen before any eval pressure
+  map or eval rollout. Tests on unseen cells only: C1 part rule (body vs thin grips), C2 G5 vs G1, C3 / C4 patch squeeze
+  no harm / helps. Collector `scripts/f6c_collect.py`.
+- **GPU box 64414518:** all stages OK, exit 0 after 25 min, self-destroyed 15:00. Cost $0.18 measured (credit 6.45 →
+  6.27). 0 instances. WiLoR + HACO output for the 20 eval videos is in the HF store and the scratchpad only.
+- **Franka prep:** the 14 eval episodes F6b did not use are prepared (grasp lock rc 0 on all).
+- **Hold list preview** (no pressure map needed for inclusion): 31 included holds, F6b's 11 plus 20 on the 14 unseen
+  episodes (cups, spoons, pitcher, sweepers, dust pans, wooden pieces; no pot).
+- **Running:** `pressure_map.py --gt none`, one process per episode, four at a time, since 15:28 (about an hour,
+  estimate). Then `pm_targets.py`, the hold table appendix, and 62 Franka runs (C6 contact, P6 patch) on CPU.
