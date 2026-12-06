@@ -312,6 +312,7 @@ def main():
     p.add_argument('--torsion', action='store_true'); p.add_argument('--settle', action='store_true')
     p.add_argument('--loop', action='store_true')
     p.add_argument('--F_fixed', type=float, default=None, help='F2 probe: squeeze of every arm fixed to this value (N)')
+    p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
     t = pq.read_table(a.ref); names = t.column('object_body_names')[0].as_py()
@@ -320,7 +321,7 @@ def main():
     OQ = np.array(t.column('object_body_wxyz')[0].as_py(), float).reshape(T, len(names), 4)
     WP = {s: np.array(t.column(f'robot_{s}_wrist_position')[0].as_py(), float).reshape(T, 3) for s in ('left', 'right')}
     GL = json.load(open(a.gl)); PM = json.load(open(a.pm))
-    phases = GL['phases']; assert len(phases) == len(a.g)
+    phases = GL['phases'] if a.holds is None else [GL['phases'][i] for i in a.holds]; assert len(phases) == len(a.g)
     pose0 = {o: (OP[0, names.index(o)], OQ[0, names.index(o)]) for o in S['objects']}
     nsub = int(round(1.0 / FPS / a.dt))
     out = dict(args=vars(a), T=T, substeps=nsub, objects=names, holds=[], floor=None)
@@ -448,7 +449,8 @@ def main():
     for h, ph in enumerate(phases):
         o = ph['object']; j = names.index(o); g = a.g[h]; ob = S['objects'][o]
         on = onset(OP, OQ, j); end = min(int(ph['end']), T - 1); h0 = int(ph['hold_from'])
-        pm = [x for x in PM['holds'] if x['object'] == o][0]; hp = human_pair(pm['targets'])
+        pmo = [x for x in PM['holds'] if x['object'] == o]                # F3: an object can have several holds
+        pm = ([x for x in pmo if int(x['hold'][0]) == int(ph['hold_from'])] or pmo)[0]; hp = human_pair(pm['targets'])
         side = ph['hand']
         # load on lifted frames (as load_grasp.py / CPU3)
         from scipy.signal import savgol_filter

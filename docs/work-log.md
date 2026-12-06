@@ -7218,3 +7218,15 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     stillness test fails.
 - **H-C2:** board 1 is worse in ep 23 (3.50 → 4.53 mm) and ep 24 (3.42 → 5.10 mm). Mean +0.096 mm; nothing lost.
   - Containers: −0.4 to +0.3 mm. ep 18: the pan's arrival at frame 62 was released at once by the left hand's carry.
+
+## 2026-12-06 08:48 UTC: F3 pre-registered (`stepF3_prereg.md`), before any rollout on the fresh holds
+- **Code:**
+  - `pipeline/franka_grasp.py --holds` plans only the chosen grasp-lock phases and finds the pressure-map hold by its
+    start frame (an object can have several holds);
+  - `scripts/f3_holds.py` gives the GT-free hold list and grasp frames, and reproduces F1's 46 / 16 / 34;
+  - `scripts/f3_run.sh` runs one hold, G1 only.
+- **Hypotheses:**
+  - H-F70a: R70 > R0 in summed on-path copies;
+  - H-F70b: no hold loses ≥ 3 copies with 70 N;
+  - H-RS: RS > R0.
+- **Prep:** eps 11 and 40 done (08:47); the rest running.

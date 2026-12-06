@@ -1484,3 +1484,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - It harms board 1 in ep 23 / ep 24 (+1.0 / +1.7 mm). It is neutral on the containers.
   - Three ep 11 fixes are now falsified (A, B, C). No further work is proposed on this case without new evidence.
 - **F3 prep running** (`scripts/f3_prep.sh`, detached, two at a time): 13 fresh E2E episodes.
+- **F3 pre-registered (08:48)** (`docs/research/grasp-vision-2026-12-03/stepF3_prereg.md`), before any Franka rollout
+  on the fresh holds. Arms R0 (F1 rule), R70 (squeeze 70 N), RS (settled contacts + torsion), G1 only, 10 ms.
+  - Prep: eps 11 and 40 done at 08:47; the other 11 running detached (`$G/f3/prep.log`, ALLDONE when finished).
+  - Next: `f3_holds.py` on all 13 episodes, then `f3_run.sh` per included hold and arm.
