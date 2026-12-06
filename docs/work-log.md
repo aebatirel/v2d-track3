@@ -7619,3 +7619,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Pot tie-break finding** on F6b's pots: 11.3 mm vs 15.7 mm rim pinch; G5 38 / 48 contact vs F6b 9 / 48. Note
   appended to F6b's README.
 - **Cost:** GPU $0.18 (measured), CPU $0.
+
+## 2026-12-06 22:00 UTC: owner "go ahead with the tie-break fix and the input fixes" + "what did we achieve this weekend?"
+- Scope as I read it, all CPU ($0) unless stated otherwise:
+  1. a tie-break fix, so the selection stops picking arbitrarily among candidates the contact load check rates equal;
+  2. the input fixes: references that float objects above their support, and flat wooden pieces with no gripper
+     candidate.
+- No held-out Track 3 eval data is left. First check whether any public episodes were never used in the Franka work
+  (F1–F7); they would be the only fresh test set.
+- Then a weekend summary for the owner.
