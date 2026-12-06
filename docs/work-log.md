@@ -7451,3 +7451,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **G5 with `--path_check`** is identical to G5 on all 22 holds.
 - **Second batch** (R7 = G1 + `--reanchor`, B8R = G5 + `--reanchor`, 43 runs) started at 13:29.
 - **Eval prep:** ep 1 done (grasp lock zero-replay sim_vs_ref 0.19); the others are running in turn.
+
+## 2026-12-06 13:40 UTC: F6a RESULT (`results/f6-20261206/README.md`)
+- **Batch 2** (R7, B8R; 43 runs, all exit 0) ran 13:30–13:38. The chained start (`chain2.sh`) waited on the wrong text
+  (the queue logs a relative path) and never fired; I started it by hand at 13:30. The 13:29 entry's "started at
+  13:29" is therefore off by one minute.
+- **Verdicts:**
+  - H7'a not falsified (3 / 3 without contact before the close);
+  - H7'b not falsified;
+  - H7b and H8a not falsified;
+  - H7a and H8b falsified.
+- **Totals over the 21 holds:** G1 52, with path check 52, with re-anchor 46; G5 71, with path check 71, with
+  re-anchor 58.
+- **Re-anchored handle grips:**
+  - ep 27 lifts 8 / 8 but twists out (on path 2 / 8);
+  - ep 2 holds with a 1.2 cm median error but sags (rise 3.5 against 10.6 cm);
+  - ep 42 is squeezed out.
+- **F6b configuration:** G5 with no path check and no re-anchoring; comparators G2 and G4.

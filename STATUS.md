@@ -1559,3 +1559,19 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - H8: a body-first part rule.
   - No held-out public data remains. A real test needs new recordings or the owner's decision on eval episodes.
 - No machine running. Cost $0.
+
+## 2026-12-06 13:40 UTC: F6a RESULT (owner "go ahead with all" after F5): body-first wins on the pots; fixing the approach push does not rescue handle grips (`docs/research/grasp-vision-2026-12-03/results/f6-20261206/`)
+- 108 runs on development holds, CPU, $0.
+- **H7 (approach-path collision check) falsified:** it never changes G1.
+  - The pots were pushed because the simulated pot settles about 1 cm and 4° from our reference before the approach,
+    not because the path hits the pot.
+- **H7' (look, then move: carry the approach by the object's pose) removes the push** (3 / 3, no contact before the
+  close). But handle grips still fail by twist, sag or squeeze-out, and the totals fall (G1 52 → 46).
+- **H8 (G5, body-first: avoid thin parts, then lowest load with no overlap):**
+  - no harm (H8a);
+  - 4 of 7 lid-off pots, short of the 5 pre-registered (H8b falsified). The misses have no reachable body grip.
+  - Total 71 against G1's 52 on 21 holds, from 3 holds that switch from handle to body: two pots 0 → 8, the dust pan
+    0 → 3.
+- **Next: F6b**, a held-out GT-free check on the six eval episodes with a pot.
+  - G5 against G2 / G4, CPU tier, frozen before any eval rollout.
+  - The GPU tier (eval pressure maps, about $1) waits for the owner's go-ahead on cost.
