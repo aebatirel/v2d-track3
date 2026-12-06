@@ -1,5 +1,6 @@
 """F2 table: per condition, arm and hold, the 8-copy mean (worst-2), on path / lift counts and the held object's own
-AUC; plus the primary hypotheses' verdicts. Usage: f2_collect.py F2_DIR DT_TAG [OUT.json]"""
+AUC; plus the primary hypotheses' verdicts. Usage: f2_collect.py F2_DIR DT_TAG [OUT.json [F1_RESULTS_DIR]]
+Without a T0S0C0 run for DT_TAG, the baseline is F1's scores_<DT_TAG>_ep*.json (identical code path, F1 v2)."""
 import json, sys, os
 import numpy as np
 d, tag = sys.argv[1], sys.argv[2]
@@ -9,6 +10,7 @@ R = {}
 for c in CONDS:
     for ep, o, lab in HOLDS:
         f = f'{d}/{tag}_{c}_ep{ep}/scores.json'
+        if c == 'T0S0C0' and not os.path.exists(f) and len(sys.argv) > 4: f = f'{sys.argv[4]}/scores_{tag}_ep{ep}.json'
         if not os.path.exists(f): continue
         S = json.load(open(f))
         for arm, r in S['arms'].items():
@@ -22,6 +24,7 @@ for c in CONDS:
         if arm not in R[c]: continue
         print(f'{c} {arm}: ' + ' | '.join(f'{lab} {v["mean"]:.3f} ({v["worst2"]:.3f}) on {v["on_path"]}/8 lift {v["lift"]} own {v["own_auc"]:.3f}' for lab, v in R[c][arm].items()))
 b = R.get('T0S0C0', {}).get('G1', {})
+assert len(b) == 3, 'no T0S0C0 / F1 baseline for this step'
 def on(c, lab): return R.get(c, {}).get('G1', {}).get(lab, {}).get('on_path')
 V = {}
 if 'T1S0C0' in R: V['H-T'] = 'falsified' if all(on('T1S0C0', l) <= 2 for l in ('ep39 pan', 'ep18 pan')) else 'not falsified'

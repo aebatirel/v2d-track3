@@ -7156,3 +7156,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   10–15 mm toward the fingertips and turns 15–20° about the approach axis, then drops when the reference lowers it near
   the table (frames 44–60). Not the ep39 pivot.
 - **Next:** 2 ms sensitivity (4 primary conditions) running; then the README.
+
+## 2026-12-06 07:27 UTC: F2 RESULT (`results/f2-20261206/README.md`)
+- **2 ms sensitivity** (4 primary conditions, fef8dc49, 07:18–07:25, CPU), baseline F1's 2 ms scores.
+  - H-T and H-S are not falsified by their absolute criteria. F1 itself meets them at 2 ms: on path 0 + 4 on the pans,
+    against 0 + 4 (T) and 1 + 3 (S).
+  - H-C and H-ALL are falsified. T1S1C1 carries the ep39 pan in 5 / 8.
+  - `f2_collect.py` fix: the 2 ms batch has no T0S0C0, so the first verdict line compared against nothing. It now
+    reads F1's scores as the baseline and asserts that one exists.
+- **Probe (addendum 1, cf0dce35, 07:22–07:24):**
+  - `--F_fixed 57` with T1 (P1): ep39 G1 on path 3 / 8. With T0 (P2): 4 / 8, exact copy 0.756.
+  - The twist-capacity hypothesis is **falsified** (P2 ≥ 3 / 8). The squeeze alone explains the ep39 gain.
+  - First launch passed "ep39" as the episode argument; it crashed at load with no output and was relaunched.
+- **Loop statistics:** the correction is at its 5 cm / 30° limits in most copies over most of the hold.
+- **ep18 pan:**
+  - G2 under T0S1C0 (D 15.6 cm, 15 N) is on path in 5 / 8 (6 / 8 at 2 ms); own AUC 0.82–0.93 in four copies.
+  - G1 (D 2.6 cm) is never above 2 / 8 at 10 ms.

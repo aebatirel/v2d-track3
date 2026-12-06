@@ -1454,3 +1454,13 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - The ep18 pan still drops in every condition: it slides about 13 mm toward the fingertips as it is lifted and turns
     about the approach axis, not the jaw axis (post-hoc).
   - 2 ms sensitivity running on CPU. N2b box at episode 13 of 18.
+- **07:27 F2 RESULT** (`docs/research/grasp-vision-2026-12-03/results/f2-20261206/`):
+  - All four primary hypotheses are falsified at 10 ms. At 2 ms, H-T and H-S pass their absolute criteria, but only
+    because F1 itself does (0 + 4 copies on the pans at 2 ms).
+  - The ep39 pan gain (T1S1C1: 4 / 8 at 10 ms, 5 / 8 at 2 ms) comes from the squeeze, not the pads.
+    - Pre-registered probe (addendum 1): F1's grasp at a fixed 57 N carries it without pads (4 / 8) and with them
+      (3 / 8). My twist-capacity explanation is falsified.
+    - F1's squeeze rule was too low (26.5 N).
+  - The ep18 pan slides out along the fingers in every G1 condition. A grasp 15.6 cm from the human pair carries it
+    (G2 under T0S1C0, 5 / 8).
+  - The loop sits at its limits and adds ≤ 0.065. CPU, $0.
