@@ -61,7 +61,7 @@
 ## Cost
 - CPU here, $0. F1 took 20–80 s per episode at 10 ms. S1's settling adds about 0.05 s per candidate [E].
 
-## Addendum 1 (2026-12-06 07:23 UTC): post-hoc probe of the ep39 result, written after the 10 ms factorial
+## Addendum 1 (2026-12-06 07:22 UTC): post-hoc probe of the ep39 result, written after the 10 ms factorial
 - **Seen:** T1S1C0 and T1S1C1 carry the ep39 pan (3 / 8 and 4 / 8 on path); T1S0C0 (0 / 8) and T0S1C0 (1 / 8) do not.
   T1S1 picks F1's G1 grasp but squeezes 56.8 N instead of 26.5 N.
 - **[H] Twist capacity:** with condim-4 pads each finger resists a twist of up to 0.005 m × its squeeze. That is
