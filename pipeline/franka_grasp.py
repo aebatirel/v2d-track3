@@ -357,6 +357,8 @@ def main():
     p.add_argument('--g4_overlap_mm', type=float, default=2.0, help='F5 H5: G4 = min F_min among candidates overlapping other objects <= this')
     p.add_argument('--path_check', type=float, default=0.0, help='F6 H7: also require the 0.5 mm object / support clearance '
                    'every this many metres along the 10 cm approach line (0 = off)')
+    p.add_argument('--reanchor', action='store_true', help="F6 H7': over the approach, carry the plan by the object's simulated "
+                   'pose (stands in for perceiving the object before grasping); frozen when the close starts at g-8')
     p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
@@ -368,6 +370,7 @@ def main():
     GL = json.load(open(a.gl)); PM = json.load(open(a.pm))
     phases = GL['phases'] if a.holds is None else [GL['phases'][i] for i in a.holds]; assert len(phases) == len(a.g)
     assert not (a.close_speed and a.grasp_speed), 'F4 --close_speed and F5 --grasp_speed are alternatives'
+    assert not (a.reanchor and a.loop), 'F6 --reanchor and F2 --loop are alternatives'
     pose0 = {o: (OP[0, names.index(o)], OQ[0, names.index(o)]) for o in S['objects']}
     nsub = int(round(1.0 / FPS / a.dt))
     out = dict(args=vars(a), T=T, substeps=nsub, objects=names, holds=[], floor=None)
@@ -421,6 +424,14 @@ def main():
             nxt = {}
             for i, (h, sc) in enumerate(sched.items()):
                 Pp, qp = sc['pose'](f + 1); pl = plans[h]
+                if a.reanchor:                       # F6 H7': look, then move. Over the approach (g-28 .. g-8) the plan is
+                    g_ = pl['g']                     # carried by D = T_sim(object, now) T_ref(object, g)^-1, frozen at g-8
+                    if max(0, g_ - 28) <= f + 1 <= g_ - 8:
+                        b_ = sim.obj_b[names[pl['j']]]; pO_, RO_ = obj_T(OP, OQ, g_, pl['j'])
+                        Rd = sim.d.xmat[b_].reshape(3, 3) @ RO_.T; sc['delta'] = (Rd, sim.d.xpos[b_] - Rd @ pO_)
+                    if sc.get('delta') is not None:
+                        Rd, td = sc['delta']; Pp = Rd @ Pp + td
+                        qp = quat_wxyz(Rd @ Rot.from_quat(qp[[1, 2, 3, 0]]).as_matrix())
                 if not pl.get('loop'): nxt[h] = (Pp, qp); continue
                 jaw = 2 * float(np.mean([sim.d.qpos[sim.H[h]['jq'][s]] for s in 'LR']))
                 Rp = Rot.from_quat(qp[[1, 2, 3, 0]]).as_matrix()
