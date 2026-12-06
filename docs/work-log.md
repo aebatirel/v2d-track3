@@ -7452,7 +7452,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Second batch** (R7 = G1 + `--reanchor`, B8R = G5 + `--reanchor`, 43 runs) started at 13:29.
 - **Eval prep:** ep 1 done (grasp lock zero-replay sim_vs_ref 0.19); the others are running in turn.
 
-## 2026-12-06 13:40 UTC: F6a RESULT (`results/f6-20261206/README.md`)
+## 2026-12-06 13:39 UTC: F6a RESULT (`results/f6-20261206/README.md`)
 - **Batch 2** (R7, B8R; 43 runs, all exit 0) ran 13:30–13:38. The chained start (`chain2.sh`) waited on the wrong text
   (the queue logs a relative path) and never fired; I started it by hand at 13:30. The 13:29 entry's "started at
   13:29" is therefore off by one minute.

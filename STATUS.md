@@ -1560,7 +1560,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - No held-out public data remains. A real test needs new recordings or the owner's decision on eval episodes.
 - No machine running. Cost $0.
 
-## 2026-12-06 13:40 UTC: F6a RESULT (owner "go ahead with all" after F5): body-first wins on the pots; fixing the approach push does not rescue handle grips (`docs/research/grasp-vision-2026-12-03/results/f6-20261206/`)
+## 2026-12-06 13:39 UTC: F6a RESULT (owner "go ahead with all" after F5): body-first wins on the pots; fixing the approach push does not rescue handle grips (`docs/research/grasp-vision-2026-12-03/results/f6-20261206/`)
 - 108 runs on development holds, CPU, $0.
 - **H7 (approach-path collision check) falsified:** it never changes G1.
   - The pots were pushed because the simulated pot settles about 1 cm and 4° from our reference before the approach,
