@@ -1,0 +1,190 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "beige_cup": {
+   "rest_frames": [
+    0,
+    4,
+    202,
+    218
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -1.0,
+     "as_is": {
+      "settle_deg": "> 3.0",
+      "contacts_cm": [
+       1.0,
+       1.8
+      ],
+      "inside": false,
+      "margin_mm": 0.0,
+      "tip_deg": 0.0,
+      "ok": false,
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      4.2,
+      5.5
+     ],
+     "inside": false,
+     "margin_mm": 0.0,
+     "tip_deg": 0.0,
+     "arc": {
+      "r_cm": 3.05,
+      "rms_cm": 0.27,
+      "arc_deg": 144.4,
+      "centre_to_com_cm": 0.46,
+      "inside": true,
+      "margin_mm": 25.7,
+      "tip_deg": 13.7,
+      "ok": true
+     },
+     "status": "CERTIFIED BY ARC FOOT"
+    },
+    {
+     "frame": 4,
+     "lowest_above_table_mm": 0.3,
+     "as_is": {
+      "settle_deg": "> 3.0",
+      "contacts_cm": [
+       0.6,
+       2.0
+      ],
+      "inside": false,
+      "margin_mm": 0.0,
+      "tip_deg": 0.0,
+      "ok": false,
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      3.6,
+      5.9
+     ],
+     "inside": false,
+     "margin_mm": 0.0,
+     "tip_deg": 0.0,
+     "arc": {
+      "r_cm": 3.04,
+      "rms_cm": 0.27,
+      "arc_deg": 144.4,
+      "centre_to_com_cm": 0.45,
+      "inside": true,
+      "margin_mm": 25.7,
+      "tip_deg": 13.5,
+      "ok": true
+     },
+     "status": "CERTIFIED BY ARC FOOT"
+    },
+    {
+     "frame": 202,
+     "lowest_above_table_mm": -0.3,
+     "as_is": {
+      "settle_deg": "> 3.0",
+      "contacts_cm": [
+       0.1,
+       2.1
+      ],
+      "inside": false,
+      "margin_mm": 0.0,
+      "tip_deg": 0.0,
+      "ok": false,
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      2.5,
+      6.3
+     ],
+     "inside": false,
+     "margin_mm": 0.0,
+     "tip_deg": 0.0,
+     "arc": {
+      "r_cm": 3.04,
+      "rms_cm": 0.28,
+      "arc_deg": 144.5,
+      "centre_to_com_cm": 0.52,
+      "inside": true,
+      "margin_mm": 25.0,
+      "tip_deg": 13.1,
+      "ok": true,
+      "blocked": "would stand under its own resting pose at frame 0"
+     },
+     "status": "UNSTABLE (no fill up to 2.0 cm certifies it)"
+    }
+   ],
+   "filled": false,
+   "arc_feet": 2,
+   "volume_cm3": [
+    163.4,
+    163.4
+   ]
+  },
+  "white_pot": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    31,
+    46,
+    56,
+    66,
+    191,
+    201,
+    218
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": 0.2,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       12.7,
+       13.2
+      ],
+      "inside": true,
+      "margin_mm": 51.0,
+      "tip_deg": 47.0,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 191,
+     "lowest_above_table_mm": 0.0,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       12.9,
+       13.2
+      ],
+      "inside": true,
+      "margin_mm": 52.6,
+      "tip_deg": 47.9,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "arc_feet": 0,
+   "volume_cm3": [
+    624.6,
+    624.6
+   ]
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "white_pot": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    34,
+    56,
+    66,
+    76,
+    311,
+    321,
+    334
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.3,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       12.9,
+       11.3
+      ],
+      "inside": true,
+      "margin_mm": 41.0,
+      "tip_deg": 40.8,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 311,
+     "lowest_above_table_mm": 0.1,
+     "as_is": {
+      "settle_deg": 0.2,
+      "contacts_cm": [
+       12.5,
+       9.4
+      ],
+      "inside": true,
+      "margin_mm": 18.1,
+      "tip_deg": 20.8,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    624.6,
+    624.6
+   ]
+  },
+  "white_pot_lid": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    97,
+    107,
+    117,
+    127,
+    137,
+    147,
+    157,
+    167,
+    177,
+    187,
+    197,
+    207,
+    217,
+    227,
+    301,
+    311,
+    321,
+    334
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "skipped": "lowest point 7.8 cm above the table (resting on something else)"
+    },
+    {
+     "frame": 97,
+     "lowest_above_table_mm": -0.7,
+     "as_is": {
+      "settle_deg": 0.1,
+      "contacts_cm": [
+       13.3,
+       13.9
+      ],
+      "inside": true,
+      "margin_mm": 0.3,
+      "tip_deg": 1.5,
+      "ok": false
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      18.5,
+      17.4
+     ],
+     "inside": true,
+     "margin_mm": 82.2,
+     "tip_deg": 81.6,
+     "blocked": "white_pot from frame 0 (121 frames)",
+     "status": "BLOCKED"
+    },
+    {
+     "frame": 301,
+     "skipped": "lowest point 8.0 cm above the table (resting on something else)"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    288.0,
+    288.0
+   ]
+  }
+ }
+}

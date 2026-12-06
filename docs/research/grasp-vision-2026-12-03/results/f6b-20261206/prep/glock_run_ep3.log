@@ -1,0 +1,4 @@
+2026-12-06T13:24:50Z code eab6532f in /content/refs/sf/ep3/processed/sequence_id=t3_ep003/robot_name=sharpa_wave/ref_sf.parquet args [--single_hand 1 --mcp_first 1 --close 10 --palm_clear -0.001 --wrap_where_held 1 --snap 1 --approach_cm 15 --onset_anchor 1]
+floor_vs_ref 0.4570
+zero: sim_vs_ref 0.6310
+2026-12-06T13:29:42Z DONE

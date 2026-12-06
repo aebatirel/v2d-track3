@@ -1575,3 +1575,20 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - **Next: F6b**, a held-out GT-free check on the six eval episodes with a pot.
   - G5 against G2 / G4, CPU tier, frozen before any eval rollout.
   - The GPU tier (eval pressure maps, about $1) waits for the owner's go-ahead on cost.
+
+## 2026-12-06 13:55 UTC: F6b RESULT (held-out eval pots, GT-free): body-first succeeds once in five; the pot is lifted, then swings out of a 10 N rim pinch (`docs/research/grasp-vision-2026-12-03/results/f6b-20261206/`)
+- **Setup:**
+  - the six eval episodes with a pot (1, 3, 5, 6, 8, 28); 11 holds, 6 of them pots;
+  - October pack references; pre-registration frozen at 13:48 before any eval rollout;
+  - CPU, $0. No ground truth exists or was read.
+- **E1 falsified:** G5 on the body reaches ≥ 6 / 8 on 1 of 5 pots (ep 3 6; ep 5 0; ep 6 2; ep 8 1; ep 28 0).
+  - F6a's development result (body grips 8 of 9) does not transfer.
+- **E2 untestable:** G2 = G4 = G5 on every lid-off pot.
+- **E3 not falsified:** ep 1, lid on, falls back to the handle: 0 / 8.
+- **Failure mode** (post-hoc, not tuned on):
+  - every rim pinch has a load-check F_min of 0, so it squeezes at the 10 N floor;
+  - the pot lifts (4–7 / 8) but swings 15–56° about the pinch by g + 20, then drops.
+  - **Hypothesis:** the LP reads the curved rim as resting on the pads. Next test, on development holds: one soft
+    contact per pad.
+- **Held-out data:** these pots are now seen for G2 / G4 / G5. G1 on the eval episodes needs the GPU tier (about $1),
+  which waits for the owner's go-ahead.

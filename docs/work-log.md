@@ -7468,3 +7468,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep 2 holds with a 1.2 cm median error but sags (rise 3.5 against 10.6 cm);
   - ep 42 is squeezed out.
 - **F6b configuration:** G5 with no path check and no re-anchoring; comparators G2 and G4.
+
+## 2026-12-06 13:55 UTC: F6b RESULT (`results/f6b-20261206/README.md`)
+- **Prep:** `f6e_prep.sh` on eval eps 1, 3, 5, 6, 8, 28 (13:19–13:48; all grasp locks rc 0). 11 holds via
+  `f3_holds.py --no_pm`.
+- **Pre-registration:** frozen at 13:48 (8cc7a0f7). Collector committed before any result was read (0d6aec45).
+- **Runs:** `f4_run.sh $G/f6e EP PH G 0.002 E6 --arms G2,G4,G5`, 11 runs, all exit 0, 13:48–13:54.
+- **Verdicts:** E1 falsified (1 / 5); E2 untestable; E3 not falsified. Pot totals: G2 9, G4 9, G5 9 of 48.
+- **Post-hoc** (`twist_pots.txt`): all rim pinches have F_min 0, so F = 10 N. They lift but swing 15–56° by g + 20 and
+  drop. ep 3 holds (6 / 8). Spoons are gripped by the handle (all candidates thin): they lift, 0 on path.
+- Not tuned on. The next fix has to be developed on development holds; held-out data for it would need new
+  recordings.

@@ -1,0 +1,119 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "plastic_dish_rack": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    31,
+    41,
+    54,
+    64,
+    74,
+    84,
+    94,
+    104,
+    114,
+    124,
+    134,
+    144,
+    154,
+    164,
+    174,
+    184,
+    194,
+    204,
+    219
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -1.1,
+     "as_is": {
+      "settle_deg": "> 3.0",
+      "contacts_cm": [
+       6.4,
+       33.6
+      ],
+      "inside": false,
+      "margin_mm": 0.0,
+      "tip_deg": 0.0,
+      "ok": false,
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      20.3,
+      48.3
+     ],
+     "inside": true,
+     "margin_mm": 73.8,
+     "tip_deg": 67.4,
+     "blocked": "white_pot from frame 0 (48 frames)",
+     "status": "BLOCKED"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    866.4,
+    866.4
+   ]
+  },
+  "white_pot": {
+   "rest_frames": [
+    0,
+    207,
+    219
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": 0.2,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       10.7,
+       15.2
+      ],
+      "inside": true,
+      "margin_mm": 44.1,
+      "tip_deg": 42.8,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 207,
+     "lowest_above_table_mm": 1.4,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       32.2,
+       18.0
+      ],
+      "inside": true,
+      "margin_mm": 15.2,
+      "tip_deg": 14.8,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    624.6,
+    624.6
+   ]
+  }
+ }
+}
