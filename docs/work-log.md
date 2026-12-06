@@ -7628,3 +7628,22 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - No held-out Track 3 eval data is left. First check whether any public episodes were never used in the Franka work
   (F1–F7); they would be the only fresh test set.
 - Then a weekend summary for the owner.
+
+## 2026-12-06 22:10 UTC: F8a tie-break diagnostic (development holds, selection only, CPU)
+- **No fresh episodes:** all 20 public and all 20 eval episodes were used in F1–F7 / F6b / F6c. Any new test is on seen
+  data. Fixes are developed on development holds; eval reruns will be labelled seen replications.
+- **Code:** 0f480c33 adds `--dump_cands` (per-candidate scalars to scratch) and `--select_only` (stop after selection)
+  to `pipeline/franka_grasp.py`. Selection is unchanged.
+- **Run:** the 22 F7 development holds, tag D8 (patch squeeze, with the human pair), via `runq8.sh` (F7's runner),
+  4 at a time, 22:07–22:08, all exit 0. Outputs `$G/f[34]/runs4/D8_*` (scratch). Every G5 grip matches F7's.
+- **Finding:** the pot "ties" are exactly two candidates, not hundreds. In every development pot (ep 27, 41, 42, 44, 45),
+  the contact F_min = 0 set is one 15.7 mm rim pinch, 111.5 mm from the COM, and one 11.3 mm pinch, 73.6 mm from it
+  (ep 27: 9.2 / 9.7 mm, 79 / 105 mm).
+  - The patch F_min_q ranks the 15.7 mm pinch lower (better) on every pot: 11.6–13.9 N against 15.3–16.4 N.
+  - So "break ties on F_min_q" would pick the grip that failed at 10 N (ep 44). The F6c README's untested claim
+    ("F_min_q separates the 15.7 and 11.3 mm pinches") is wrong in the useful direction. It will be corrected.
+  - Grasp-centre-to-COM distance separates them the other way. This is a standard geometric grasp-quality measure
+    (QB1 in the review literature: distance between the contact centroid and the COM; smaller means less gravity and
+    inertia torque).
+- **Added (uncommitted until the check runs):** `--tiebreak {D, com}` and `--no_pair`. Running selection only for
+  three conditions (no pair + order, no pair + COM, pair + COM) on the same 22 holds, to count where the grip changes.
