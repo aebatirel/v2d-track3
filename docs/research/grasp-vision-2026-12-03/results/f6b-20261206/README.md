@@ -75,3 +75,11 @@ Pot totals: G2 9, G4 9, G5 9 of 48.
 - `logs/`: run logs and `queue.log`.
 - `prep/`: prep logs, support-fill records, grasp-lock run logs, scene export logs, and the failed first attempt.
 - `runner/`: `jobs.txt`, `runq6e.sh`, `prep_all.sh`, `dl.py` (store download; the proxy injects the key).
+
+## Note added 2026-12-06 18:03 UTC (after F6c; the results above are unchanged)
+- F6c re-ran these six pots with a human pair from the eval pressure maps. The arms then break ties among the many
+  zero-F_min rim pinches by distance to that pair. They pick an 11.3 mm pinch instead of this run's 15.7 mm one, and
+  with the same 10 N squeeze G5 holds 38 of 48 copies (here 9 of 48).
+- So the reading above ("the squeeze is the next weak link") is incomplete: among candidates the load check cannot tell
+  apart, the rim location mattered at least as much, and the tie-break here was candidate order. See
+  `../f6c-20261206/README.md`.

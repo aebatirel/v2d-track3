@@ -1,0 +1,5273 @@
+{
+ "verdicts": {
+  "C1_part_rule": {
+   "body": [
+    20,
+    2,
+    0.1,
+    [
+     0.028,
+     0.301
+    ]
+   ],
+   "thin": [
+    26,
+    2,
+    0.077,
+    [
+     0.021,
+     0.241
+    ]
+   ],
+   "verdict": "not falsified"
+  },
+  "C2_body_first_vs_pair": {
+   "holds": [
+    [
+     19,
+     0,
+     5,
+     2
+    ],
+    [
+     32,
+     1,
+     0,
+     0
+    ],
+    [
+     38,
+     0,
+     0,
+     0
+    ]
+   ],
+   "G5": 5,
+   "G1": 2,
+   "verdict": "not falsified"
+  },
+  "C3_patch_no_harm": {
+   "contact": 31,
+   "patch": 37,
+   "big_losses": [],
+   "one_sided_missing": [],
+   "verdict": "not falsified"
+  },
+  "C4_patch_helps": {
+   "contact": 31,
+   "patch": 37,
+   "changed": [
+    [
+     15,
+     0,
+     5,
+     4
+    ],
+    [
+     19,
+     0,
+     5,
+     6
+    ],
+    [
+     37,
+     0,
+     3,
+     7
+    ],
+    [
+     38,
+     0,
+     0,
+     2
+    ]
+   ],
+   "verdict": "not falsified"
+  }
+ },
+ "descriptive": {
+  "final_pipeline_G5_patch_unseen": {
+   "holds": 18,
+   "on_path_copies": 37,
+   "copies": 144,
+   "holds_ge6": 3,
+   "holds_ge6_wilson": [
+    0.058,
+    0.392
+   ],
+   "lift_copies": 90
+  },
+  "totals_unseen": {
+   "C6": {
+    "G1": 14,
+    "G2": 35,
+    "G4": 35,
+    "G5": 31
+   },
+   "P6": {
+    "G1": 17,
+    "G2": 37,
+    "G4": 37,
+    "G5": 37
+   }
+  },
+  "G1_seen_eps": [
+   [
+    1,
+    0,
+    "white_pot",
+    true,
+    6,
+    6
+   ],
+   [
+    1,
+    1,
+    "white_pot_lid",
+    true,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    "white_pot",
+    true,
+    3,
+    3
+   ],
+   [
+    3,
+    1,
+    "wooden_spoon",
+    true,
+    0,
+    0
+   ],
+   [
+    5,
+    0,
+    "white_pot",
+    true,
+    0,
+    0
+   ],
+   [
+    5,
+    1,
+    "wooden_spoon",
+    true,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    "white_pot",
+    true,
+    0,
+    0
+   ],
+   [
+    6,
+    1,
+    "wooden_spoon",
+    true,
+    0,
+    0
+   ],
+   [
+    8,
+    0,
+    "beige_cup",
+    true,
+    0,
+    0
+   ],
+   [
+    8,
+    1,
+    "white_pot",
+    true,
+    0,
+    0
+   ],
+   [
+    28,
+    0,
+    "white_pot",
+    true,
+    0,
+    0
+   ]
+  ],
+  "determinism_mismatches_seen": [],
+  "pair_coverage": {
+   "included": 31,
+   "thumb_index": 28,
+   "G1_selected": 26
+  }
+ },
+ "grips_C1": [
+  {
+   "ep": 1,
+   "phase": 0,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 6
+  },
+  {
+   "ep": 1,
+   "phase": 1,
+   "object": "white_pot_lid",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 3,
+   "phase": 0,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 3
+  },
+  {
+   "ep": 3,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 5,
+   "phase": 0,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 5,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 6,
+   "phase": 0,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 6,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 8,
+   "phase": 0,
+   "object": "beige_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 8,
+   "phase": 1,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 10,
+   "phase": 0,
+   "object": "beige_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 7
+  },
+  {
+   "ep": 10,
+   "phase": 1,
+   "object": "blue_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 4
+  },
+  {
+   "ep": 10,
+   "phase": 1,
+   "object": "blue_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 7
+  },
+  {
+   "ep": 14,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 14,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 15,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 5
+  },
+  {
+   "ep": 15,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 4
+  },
+  {
+   "ep": 16,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 16,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 4
+  },
+  {
+   "ep": 19,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 2
+  },
+  {
+   "ep": 19,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 19,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G5",
+   "thin": false,
+   "on_path": 5
+  },
+  {
+   "ep": 19,
+   "phase": 1,
+   "object": "mini_sweeper",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 2
+  },
+  {
+   "ep": 20,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 20,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 20,
+   "phase": 1,
+   "object": "water_pitcher",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 20,
+   "phase": 1,
+   "object": "water_pitcher",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 28,
+   "phase": 0,
+   "object": "white_pot",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 30,
+   "phase": 0,
+   "object": "mini_sweeper",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 5
+  },
+  {
+   "ep": 32,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 32,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 32,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 32,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 33,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G1",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 33,
+   "phase": 0,
+   "object": "blue_cup",
+   "arm": "G2",
+   "thin": false,
+   "on_path": 0
+  },
+  {
+   "ep": 33,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 33,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 35,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 35,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 36,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 36,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 37,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 3
+  },
+  {
+   "ep": 37,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 6
+  },
+  {
+   "ep": 38,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G1",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 38,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G2",
+   "thin": true,
+   "on_path": 0
+  },
+  {
+   "ep": 38,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "arm": "G5",
+   "thin": false,
+   "on_path": 0
+  }
+ ],
+ "rows": [
+  {
+   "ep": 1,
+   "phase": 0,
+   "object": "white_pot",
+   "g": 100,
+   "ref_rise_cm": 12.8,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.998,
+      8.78
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      8.79,
+      27.8,
+      0.63,
+      0.26
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      8.79,
+      27.8,
+      0.63,
+      0.26
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 6,
+     "lift": 7,
+     "id": [
+      33.0,
+      28.4,
+      0.609,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 33.0,
+     "Fmin_q_N": null,
+     "F_N": 66.0,
+     "width_mm": 28.4,
+     "D_cm": 2.1
+    },
+    "G2": {
+     "on_path": 1,
+     "lift": 5,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      26.3
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 19.11
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.79,
+      27.8,
+      0.63,
+      0.26
+     ],
+     "thin": true,
+     "Fmin_N": 8.79,
+     "Fmin_q_N": null,
+     "F_N": 17.6,
+     "width_mm": 27.8,
+     "D_cm": 15.0
+    },
+    "G5": {
+     "on_path": 6,
+     "lift": 7,
+     "id": [
+      33.0,
+      28.4,
+      0.609,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 33.0,
+     "Fmin_q_N": null,
+     "F_N": 66.0,
+     "width_mm": 28.4,
+     "D_cm": 2.1
+    }
+   },
+   "C6_cand": {
+    "kept": 359,
+    "load_feasible": 359,
+    "thin_kept": 141
+   },
+   "P6": {
+    "G1": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      33.0,
+      28.4,
+      0.609,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 33.0,
+     "Fmin_q_N": 30.3,
+     "F_N": 60.6,
+     "width_mm": 28.4,
+     "D_cm": 2.1
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 4,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      26.3
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 16.68,
+     "F_N": 33.4,
+     "width_mm": 11.3,
+     "D_cm": 19.11
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.79,
+      27.8,
+      0.63,
+      0.26
+     ],
+     "thin": true,
+     "Fmin_N": 8.79,
+     "Fmin_q_N": 13.68,
+     "F_N": 27.4,
+     "width_mm": 27.8,
+     "D_cm": 15.0
+    },
+    "G5": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      33.0,
+      28.4,
+      0.609,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 33.0,
+     "Fmin_q_N": 30.3,
+     "F_N": 60.6,
+     "width_mm": 28.4,
+     "D_cm": 2.1
+    }
+   },
+   "P6_cand": {
+    "kept": 359,
+    "load_feasible": 359,
+    "thin_kept": 141
+   }
+  },
+  {
+   "ep": 1,
+   "phase": 1,
+   "object": "white_pot_lid",
+   "g": 44,
+   "ref_rise_cm": 5.6,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      14.4,
+      0.277,
+      8.27
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      13.3,
+      0.163,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      13.3,
+      0.163,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.31,
+      16.5,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.31,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 16.5,
+     "D_cm": 3.41
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.7,
+      0.357,
+      14.21
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 14.7,
+     "D_cm": 11.58
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 4,
+     "id": [
+      0.0,
+      13.3,
+      0.163,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 13.3,
+     "D_cm": 17.22
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.31,
+      16.5,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.31,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 16.5,
+     "D_cm": 3.41
+    }
+   },
+   "C6_cand": {
+    "kept": 169,
+    "load_feasible": 169,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.31,
+      16.5,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.31,
+     "Fmin_q_N": 9.2,
+     "F_N": 18.4,
+     "width_mm": 16.5,
+     "D_cm": 3.41
+    },
+    "G2": {
+     "on_path": 4,
+     "lift": 5,
+     "id": [
+      0.0,
+      14.7,
+      0.357,
+      14.21
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 19.46,
+     "F_N": 38.9,
+     "width_mm": 14.7,
+     "D_cm": 11.58
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      13.3,
+      0.163,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 9.41,
+     "F_N": 18.8,
+     "width_mm": 13.3,
+     "D_cm": 17.22
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.31,
+      16.5,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.31,
+     "Fmin_q_N": 9.2,
+     "F_N": 18.4,
+     "width_mm": 16.5,
+     "D_cm": 3.41
+    }
+   },
+   "P6_cand": {
+    "kept": 169,
+    "load_feasible": 169,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 3,
+   "phase": 0,
+   "object": "white_pot",
+   "g": 56,
+   "ref_rise_cm": 8.4,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.997,
+      -0.0
+     ],
+     "on_path": 6
+    },
+    "G4": {
+     "id": [
+      0.0,
+      15.7,
+      0.997,
+      -0.0
+     ],
+     "on_path": 6
+    },
+    "G5": {
+     "id": [
+      0.0,
+      15.7,
+      0.997,
+      -0.0
+     ],
+     "on_path": 6
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 3,
+     "lift": 4,
+     "id": [
+      20.91,
+      29.8,
+      0.54,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 20.91,
+     "Fmin_q_N": null,
+     "F_N": 41.8,
+     "width_mm": 29.8,
+     "D_cm": 5.06
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    }
+   },
+   "C6_cand": {
+    "kept": 368,
+    "load_feasible": 368,
+    "thin_kept": 150
+   },
+   "P6": {
+    "G1": {
+     "on_path": 3,
+     "lift": 4,
+     "id": [
+      20.91,
+      29.8,
+      0.54,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 20.91,
+     "Fmin_q_N": 20.69,
+     "F_N": 41.4,
+     "width_mm": 29.8,
+     "D_cm": 5.06
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.36,
+     "F_N": 30.7,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.36,
+     "F_N": 30.7,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.36,
+     "F_N": 30.7,
+     "width_mm": 11.3,
+     "D_cm": 20.22
+    }
+   },
+   "P6_cand": {
+    "kept": 368,
+    "load_feasible": 368,
+    "thin_kept": 150
+   }
+  },
+  {
+   "ep": 3,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "g": 37,
+   "ref_rise_cm": 27.8,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      19.2,
+      23.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 19.2,
+     "Fmin_q_N": null,
+     "F_N": 38.4,
+     "width_mm": 23.0,
+     "D_cm": 6.31
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    }
+   },
+   "C6_cand": {
+    "kept": 57,
+    "load_feasible": 57,
+    "thin_kept": 23
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      19.2,
+      23.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 19.2,
+     "Fmin_q_N": 21.27,
+     "F_N": 42.5,
+     "width_mm": 23.0,
+     "D_cm": 6.31
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": 2.27,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": 2.27,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      1.72,
+      66.7,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.72,
+     "Fmin_q_N": 2.27,
+     "F_N": 10.0,
+     "width_mm": 66.7,
+     "D_cm": 14.99
+    }
+   },
+   "P6_cand": {
+    "kept": 57,
+    "load_feasible": 57,
+    "thin_kept": 23
+   }
+  },
+  {
+   "ep": 5,
+   "phase": 0,
+   "object": "white_pot",
+   "g": 26,
+   "ref_rise_cm": 24.0,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 4,
+     "id": [
+      34.65,
+      28.4,
+      0.423,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 34.65,
+     "Fmin_q_N": null,
+     "F_N": 69.3,
+     "width_mm": 28.4,
+     "D_cm": 3.62
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    }
+   },
+   "C6_cand": {
+    "kept": 363,
+    "load_feasible": 363,
+    "thin_kept": 145
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      34.65,
+      28.4,
+      0.423,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 34.65,
+     "Fmin_q_N": 33.32,
+     "F_N": 66.6,
+     "width_mm": 28.4,
+     "D_cm": 3.62
+    },
+    "G2": {
+     "on_path": 7,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 19.07,
+     "F_N": 38.1,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    },
+    "G4": {
+     "on_path": 7,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 19.07,
+     "F_N": 38.1,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    },
+    "G5": {
+     "on_path": 7,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.987,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 19.07,
+     "F_N": 38.1,
+     "width_mm": 11.3,
+     "D_cm": 21.15
+    }
+   },
+   "P6_cand": {
+    "kept": 363,
+    "load_feasible": 363,
+    "thin_kept": 145
+   }
+  },
+  {
+   "ep": 5,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "g": 35,
+   "ref_rise_cm": 30.6,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      15.5,
+      21.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 15.5,
+     "Fmin_q_N": null,
+     "F_N": 31.0,
+     "width_mm": 21.0,
+     "D_cm": 6.82
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.66
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.66
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      15.5,
+      21.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 15.5,
+     "Fmin_q_N": null,
+     "F_N": 31.0,
+     "width_mm": 21.0,
+     "D_cm": 6.82
+    }
+   },
+   "C6_cand": {
+    "kept": 36,
+    "load_feasible": 36,
+    "thin_kept": 36
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      15.5,
+      21.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 15.5,
+     "Fmin_q_N": 23.07,
+     "F_N": 46.1,
+     "width_mm": 21.0,
+     "D_cm": 6.82
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.9,
+     "F_N": 11.8,
+     "width_mm": 19.9,
+     "D_cm": 16.66
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.493,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.9,
+     "F_N": 11.8,
+     "width_mm": 19.9,
+     "D_cm": 16.66
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      15.5,
+      21.0,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 15.5,
+     "Fmin_q_N": 23.07,
+     "F_N": 46.1,
+     "width_mm": 21.0,
+     "D_cm": 6.82
+    }
+   },
+   "P6_cand": {
+    "kept": 36,
+    "load_feasible": 36,
+    "thin_kept": 36
+   }
+  },
+  {
+   "ep": 6,
+   "phase": 0,
+   "object": "white_pot",
+   "g": 32,
+   "ref_rise_cm": 14.6,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 2
+    },
+    "G4": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 2
+    },
+    "G5": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 2
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      24.05,
+      29.8,
+      0.533,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 24.05,
+     "Fmin_q_N": null,
+     "F_N": 48.1,
+     "width_mm": 29.8,
+     "D_cm": 6.23
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    }
+   },
+   "C6_cand": {
+    "kept": 358,
+    "load_feasible": 358,
+    "thin_kept": 140
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      24.05,
+      29.8,
+      0.533,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 24.05,
+     "Fmin_q_N": 23.65,
+     "F_N": 47.3,
+     "width_mm": 29.8,
+     "D_cm": 6.23
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 18.14,
+     "F_N": 36.3,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 18.14,
+     "F_N": 36.3,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 18.14,
+     "F_N": 36.3,
+     "width_mm": 11.3,
+     "D_cm": 18.83
+    }
+   },
+   "P6_cand": {
+    "kept": 358,
+    "load_feasible": 358,
+    "thin_kept": 140
+   }
+  },
+  {
+   "ep": 6,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "g": 26,
+   "ref_rise_cm": 25.0,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      21.95,
+      21.0,
+      0.859,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.95,
+     "Fmin_q_N": null,
+     "F_N": 43.9,
+     "width_mm": 21.0,
+     "D_cm": 6.25
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.94
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.94
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      21.95,
+      21.0,
+      0.859,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.95,
+     "Fmin_q_N": null,
+     "F_N": 43.9,
+     "width_mm": 21.0,
+     "D_cm": 6.25
+    }
+   },
+   "C6_cand": {
+    "kept": 56,
+    "load_feasible": 56,
+    "thin_kept": 56
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      21.95,
+      21.0,
+      0.859,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.95,
+     "Fmin_q_N": 22.18,
+     "F_N": 44.4,
+     "width_mm": 21.0,
+     "D_cm": 6.25
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.01,
+     "F_N": 12.0,
+     "width_mm": 19.9,
+     "D_cm": 16.94
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.488,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.01,
+     "F_N": 12.0,
+     "width_mm": 19.9,
+     "D_cm": 16.94
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      21.95,
+      21.0,
+      0.859,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.95,
+     "Fmin_q_N": 22.18,
+     "F_N": 44.4,
+     "width_mm": 21.0,
+     "D_cm": 6.25
+    }
+   },
+   "P6_cand": {
+    "kept": 56,
+    "load_feasible": 56,
+    "thin_kept": 56
+   }
+  },
+  {
+   "ep": 8,
+   "phase": 0,
+   "object": "beige_cup",
+   "g": 0,
+   "ref_rise_cm": 20.8,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      5.2,
+      0.883,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      5.2,
+      0.883,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      5.2,
+      0.883,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.08,
+      9.4,
+      -0.058,
+      32.47
+     ],
+     "thin": false,
+     "Fmin_N": 0.08,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 9.4,
+     "D_cm": 5.69
+    },
+    "G2": {
+     "on_path": 1,
+     "lift": 4,
+     "id": [
+      0.0,
+      7.2,
+      0.842,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.2,
+     "D_cm": 9.16
+    },
+    "G4": {
+     "on_path": 1,
+     "lift": 4,
+     "id": [
+      0.0,
+      7.2,
+      0.842,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.2,
+     "D_cm": 9.16
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.08,
+      9.4,
+      -0.058,
+      32.47
+     ],
+     "thin": false,
+     "Fmin_N": 0.08,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 9.4,
+     "D_cm": 5.69
+    }
+   },
+   "C6_cand": {
+    "kept": 83,
+    "load_feasible": 83,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.08,
+      9.4,
+      -0.058,
+      32.47
+     ],
+     "thin": false,
+     "Fmin_N": 0.08,
+     "Fmin_q_N": 10.88,
+     "F_N": 21.8,
+     "width_mm": 9.4,
+     "D_cm": 5.69
+    },
+    "G2": {
+     "on_path": 2,
+     "lift": 3,
+     "id": [
+      0.0,
+      7.2,
+      0.842,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 12.06,
+     "F_N": 24.1,
+     "width_mm": 7.2,
+     "D_cm": 9.16
+    },
+    "G4": {
+     "on_path": 2,
+     "lift": 3,
+     "id": [
+      0.0,
+      7.2,
+      0.842,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 12.06,
+     "F_N": 24.1,
+     "width_mm": 7.2,
+     "D_cm": 9.16
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.08,
+      9.4,
+      -0.058,
+      32.47
+     ],
+     "thin": false,
+     "Fmin_N": 0.08,
+     "Fmin_q_N": 10.88,
+     "F_N": 21.8,
+     "width_mm": 9.4,
+     "D_cm": 5.69
+    }
+   },
+   "P6_cand": {
+    "kept": 83,
+    "load_feasible": 83,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 8,
+   "phase": 1,
+   "object": "white_pot",
+   "g": 95,
+   "ref_rise_cm": 7.9,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 1
+    },
+    "G4": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 1
+    },
+    "G5": {
+     "id": [
+      0.0,
+      15.7,
+      0.995,
+      -0.0
+     ],
+     "on_path": 1
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      28.66,
+      31.9,
+      0.743,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 28.66,
+     "Fmin_q_N": null,
+     "F_N": 57.3,
+     "width_mm": 31.9,
+     "D_cm": 6.03
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    }
+   },
+   "C6_cand": {
+    "kept": 362,
+    "load_feasible": 362,
+    "thin_kept": 144
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      28.66,
+      31.9,
+      0.743,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 28.66,
+     "Fmin_q_N": 28.84,
+     "F_N": 57.7,
+     "width_mm": 31.9,
+     "D_cm": 6.03
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.78,
+     "F_N": 31.6,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.78,
+     "F_N": 31.6,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.988,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.78,
+     "F_N": 31.6,
+     "width_mm": 11.3,
+     "D_cm": 19.35
+    }
+   },
+   "P6_cand": {
+    "kept": 362,
+    "load_feasible": 362,
+    "thin_kept": 144
+   }
+  },
+  {
+   "ep": 10,
+   "phase": 0,
+   "object": "beige_cup",
+   "g": 9,
+   "ref_rise_cm": 23.3,
+   "thumb_index": false,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": null,
+    "G2": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    }
+   },
+   "C6_cand": {
+    "kept": 246,
+    "load_feasible": 246,
+    "thin_kept": 32
+   },
+   "P6": {
+    "G1": null,
+    "G2": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.65,
+     "F_N": 15.3,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.65,
+     "F_N": 15.3,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      12.1,
+      0.91,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.65,
+     "F_N": 15.3,
+     "width_mm": 12.1,
+     "D_cm": 0.0
+    }
+   },
+   "P6_cand": {
+    "kept": 246,
+    "load_feasible": 246,
+    "thin_kept": 32
+   }
+  },
+  {
+   "ep": 10,
+   "phase": 1,
+   "object": "blue_cup",
+   "g": 30,
+   "ref_rise_cm": 3.7,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 4,
+     "lift": 4,
+     "id": [
+      2.86,
+      69.5,
+      0.501,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 2.86,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 69.5,
+     "D_cm": 6.02
+    },
+    "G2": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      7.8,
+      0.803,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.8,
+     "D_cm": 10.55
+    },
+    "G4": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      7.8,
+      0.803,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.8,
+     "D_cm": 10.55
+    },
+    "G5": {
+     "on_path": 4,
+     "lift": 4,
+     "id": [
+      2.86,
+      69.5,
+      0.501,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 2.86,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 69.5,
+     "D_cm": 6.02
+    }
+   },
+   "C6_cand": {
+    "kept": 105,
+    "load_feasible": 105,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 4,
+     "lift": 4,
+     "id": [
+      2.86,
+      69.5,
+      0.501,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 2.86,
+     "Fmin_q_N": 3.29,
+     "F_N": 10.0,
+     "width_mm": 69.5,
+     "D_cm": 6.02
+    },
+    "G2": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      7.8,
+      0.803,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.31,
+     "F_N": 10.6,
+     "width_mm": 7.8,
+     "D_cm": 10.55
+    },
+    "G4": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      0.0,
+      7.8,
+      0.803,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.31,
+     "F_N": 10.6,
+     "width_mm": 7.8,
+     "D_cm": 10.55
+    },
+    "G5": {
+     "on_path": 4,
+     "lift": 4,
+     "id": [
+      2.86,
+      69.5,
+      0.501,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 2.86,
+     "Fmin_q_N": 3.29,
+     "F_N": 10.0,
+     "width_mm": 69.5,
+     "D_cm": 6.02
+    }
+   },
+   "P6_cand": {
+    "kept": 105,
+    "load_feasible": 105,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 14,
+   "phase": 0,
+   "object": "blue_cup",
+   "g": 17,
+   "ref_rise_cm": 14.4,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.82,
+      66.6,
+      0.523,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.82,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 66.6,
+     "D_cm": 7.59
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      5.9,
+      0.983,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 5.9,
+     "D_cm": 8.63
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      5.9,
+      0.983,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 5.9,
+     "D_cm": 8.63
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.82,
+      66.6,
+      0.523,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.82,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 66.6,
+     "D_cm": 7.59
+    }
+   },
+   "C6_cand": {
+    "kept": 106,
+    "load_feasible": 106,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 2,
+     "id": [
+      0.82,
+      66.6,
+      0.523,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.82,
+     "Fmin_q_N": 8.99,
+     "F_N": 18.0,
+     "width_mm": 66.6,
+     "D_cm": 7.59
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.0,
+      5.9,
+      0.983,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 32.92,
+     "F_N": 65.8,
+     "width_mm": 5.9,
+     "D_cm": 8.63
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 1,
+     "id": [
+      0.0,
+      5.9,
+      0.983,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 32.92,
+     "F_N": 65.8,
+     "width_mm": 5.9,
+     "D_cm": 8.63
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 2,
+     "id": [
+      0.82,
+      66.6,
+      0.523,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.82,
+     "Fmin_q_N": 8.99,
+     "F_N": 18.0,
+     "width_mm": 66.6,
+     "D_cm": 7.59
+    }
+   },
+   "P6_cand": {
+    "kept": 106,
+    "load_feasible": 106,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 15,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "g": 23,
+   "ref_rise_cm": 31.7,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      13.66,
+      20.1,
+      0.876,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 13.66,
+     "Fmin_q_N": null,
+     "F_N": 27.3,
+     "width_mm": 20.1,
+     "D_cm": 9.21
+    },
+    "G2": {
+     "on_path": 4,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.483,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 9.36
+    },
+    "G4": {
+     "on_path": 4,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.483,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 9.36
+    },
+    "G5": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      13.66,
+      20.1,
+      0.876,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 13.66,
+     "Fmin_q_N": null,
+     "F_N": 27.3,
+     "width_mm": 20.1,
+     "D_cm": 9.21
+    }
+   },
+   "C6_cand": {
+    "kept": 58,
+    "load_feasible": 58,
+    "thin_kept": 58
+   },
+   "P6": {
+    "G1": {
+     "on_path": 4,
+     "lift": 5,
+     "id": [
+      13.66,
+      20.1,
+      0.876,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 13.66,
+     "Fmin_q_N": 10.09,
+     "F_N": 20.2,
+     "width_mm": 20.1,
+     "D_cm": 9.21
+    },
+    "G2": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.483,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.99,
+     "F_N": 12.0,
+     "width_mm": 19.9,
+     "D_cm": 9.36
+    },
+    "G4": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.483,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.99,
+     "F_N": 12.0,
+     "width_mm": 19.9,
+     "D_cm": 9.36
+    },
+    "G5": {
+     "on_path": 4,
+     "lift": 5,
+     "id": [
+      13.66,
+      20.1,
+      0.876,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 13.66,
+     "Fmin_q_N": 10.09,
+     "F_N": 20.2,
+     "width_mm": 20.1,
+     "D_cm": 9.21
+    }
+   },
+   "P6_cand": {
+    "kept": 58,
+    "load_feasible": 58,
+    "thin_kept": 58
+   }
+  },
+  {
+   "ep": 16,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "g": 24,
+   "ref_rise_cm": 29.6,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.28,
+      19.6,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.28,
+     "Fmin_q_N": null,
+     "F_N": 20.6,
+     "width_mm": 19.6,
+     "D_cm": 6.53
+    },
+    "G2": {
+     "on_path": 4,
+     "lift": 7,
+     "id": [
+      0.0,
+      19.9,
+      0.487,
+      1.57
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 14.7
+    },
+    "G4": {
+     "on_path": 4,
+     "lift": 7,
+     "id": [
+      0.0,
+      19.9,
+      0.487,
+      1.57
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 14.7
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.28,
+      19.6,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.28,
+     "Fmin_q_N": null,
+     "F_N": 20.6,
+     "width_mm": 19.6,
+     "D_cm": 6.53
+    }
+   },
+   "C6_cand": {
+    "kept": 63,
+    "load_feasible": 63,
+    "thin_kept": 63
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.28,
+      19.6,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.28,
+     "Fmin_q_N": 10.71,
+     "F_N": 21.4,
+     "width_mm": 19.6,
+     "D_cm": 6.53
+    },
+    "G2": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.487,
+      1.57
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.18,
+     "F_N": 12.4,
+     "width_mm": 19.9,
+     "D_cm": 14.7
+    },
+    "G4": {
+     "on_path": 5,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.487,
+      1.57
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.18,
+     "F_N": 12.4,
+     "width_mm": 19.9,
+     "D_cm": 14.7
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.28,
+      19.6,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.28,
+     "Fmin_q_N": 10.71,
+     "F_N": 21.4,
+     "width_mm": 19.6,
+     "D_cm": 6.53
+    }
+   },
+   "P6_cand": {
+    "kept": 63,
+    "load_feasible": 63,
+    "thin_kept": 63
+   }
+  },
+  {
+   "ep": 19,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "g": 16,
+   "ref_rise_cm": 14.1,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      18.18,
+      19.5,
+      0.981,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 18.18,
+     "Fmin_q_N": null,
+     "F_N": 36.4,
+     "width_mm": 19.5,
+     "D_cm": 3.13
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.608,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 13.4,
+     "D_cm": 7.79
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.608,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 13.4,
+     "D_cm": 7.79
+    },
+    "G5": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      10.3,
+      0.864,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 10.3,
+     "D_cm": 14.17
+    }
+   },
+   "C6_cand": {
+    "kept": 47,
+    "load_feasible": 47,
+    "thin_kept": 39
+   },
+   "P6": {
+    "G1": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      18.18,
+      19.5,
+      0.981,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 18.18,
+     "Fmin_q_N": 19.73,
+     "F_N": 39.5,
+     "width_mm": 19.5,
+     "D_cm": 3.13
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.608,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 11.63,
+     "F_N": 23.3,
+     "width_mm": 13.4,
+     "D_cm": 7.79
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.608,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 11.63,
+     "F_N": 23.3,
+     "width_mm": 13.4,
+     "D_cm": 7.79
+    },
+    "G5": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      0.0,
+      10.3,
+      0.864,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.02,
+     "F_N": 14.0,
+     "width_mm": 10.3,
+     "D_cm": 14.17
+    }
+   },
+   "P6_cand": {
+    "kept": 47,
+    "load_feasible": 47,
+    "thin_kept": 39
+   }
+  },
+  {
+   "ep": 19,
+   "phase": 1,
+   "object": "mini_sweeper",
+   "g": 23,
+   "ref_rise_cm": 9.9,
+   "thumb_index": false,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": null,
+    "G2": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    }
+   },
+   "C6_cand": {
+    "kept": 295,
+    "load_feasible": 295,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": null,
+    "G2": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.0,
+     "F_N": 14.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.0,
+     "F_N": 14.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 2,
+     "lift": 2,
+     "id": [
+      0.0,
+      14.5,
+      0.404,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.0,
+     "F_N": 14.0,
+     "width_mm": 14.5,
+     "D_cm": 0.0
+    }
+   },
+   "P6_cand": {
+    "kept": 295,
+    "load_feasible": 295,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 20,
+   "phase": 0,
+   "object": "blue_cup",
+   "g": 0,
+   "ref_rise_cm": 4.9,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      3.42,
+      8.9,
+      0.015,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 3.42,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 8.9,
+     "D_cm": 6.51
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      9.0,
+      0.997,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 9.0,
+     "D_cm": 9.65
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      9.0,
+      0.997,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 9.0,
+     "D_cm": 9.65
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      3.42,
+      8.9,
+      0.015,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 3.42,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 8.9,
+     "D_cm": 6.51
+    }
+   },
+   "C6_cand": {
+    "kept": 130,
+    "load_feasible": 130,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      3.42,
+      8.9,
+      0.015,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 3.42,
+     "Fmin_q_N": 6.78,
+     "F_N": 13.6,
+     "width_mm": 8.9,
+     "D_cm": 6.51
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      9.0,
+      0.997,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.34,
+     "F_N": 12.7,
+     "width_mm": 9.0,
+     "D_cm": 9.65
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      9.0,
+      0.997,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.34,
+     "F_N": 12.7,
+     "width_mm": 9.0,
+     "D_cm": 9.65
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      3.42,
+      8.9,
+      0.015,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 3.42,
+     "Fmin_q_N": 6.78,
+     "F_N": 13.6,
+     "width_mm": 8.9,
+     "D_cm": 6.51
+    }
+   },
+   "P6_cand": {
+    "kept": 130,
+    "load_feasible": 130,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 20,
+   "phase": 1,
+   "object": "water_pitcher",
+   "g": 26,
+   "ref_rise_cm": 36.4,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.96,
+      15.4,
+      0.776,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.96,
+     "Fmin_q_N": null,
+     "F_N": 17.9,
+     "width_mm": 15.4,
+     "D_cm": 8.15
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      24.7,
+      0.119,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 24.7,
+     "D_cm": 8.93
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      24.7,
+      0.119,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 24.7,
+     "D_cm": 8.93
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.96,
+      15.4,
+      0.776,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.96,
+     "Fmin_q_N": null,
+     "F_N": 17.9,
+     "width_mm": 15.4,
+     "D_cm": 8.15
+    }
+   },
+   "C6_cand": {
+    "kept": 240,
+    "load_feasible": 240,
+    "thin_kept": 155
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.96,
+      15.4,
+      0.776,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.96,
+     "Fmin_q_N": 8.76,
+     "F_N": 17.5,
+     "width_mm": 15.4,
+     "D_cm": 8.15
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      24.7,
+      0.119,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 24.5,
+     "F_N": 49.0,
+     "width_mm": 24.7,
+     "D_cm": 8.93
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      24.7,
+      0.119,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 24.5,
+     "F_N": 49.0,
+     "width_mm": 24.7,
+     "D_cm": 8.93
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      8.96,
+      15.4,
+      0.776,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.96,
+     "Fmin_q_N": 8.76,
+     "F_N": 17.5,
+     "width_mm": 15.4,
+     "D_cm": 8.15
+    }
+   },
+   "P6_cand": {
+    "kept": 240,
+    "load_feasible": 240,
+    "thin_kept": 155
+   }
+  },
+  {
+   "ep": 25,
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "g": 0,
+   "ref_rise_cm": 20.5,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": null,
+    "G2": null,
+    "G4": null,
+    "G5": null
+   },
+   "C6_cand": {
+    "kept": 0,
+    "load_feasible": 0,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": null,
+    "G2": null,
+    "G4": null,
+    "G5": null
+   },
+   "P6_cand": {
+    "kept": 0,
+    "load_feasible": 0,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 25,
+   "phase": 1,
+   "object": "wooden_piece_2",
+   "g": 35,
+   "ref_rise_cm": 19.0,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": null,
+    "G2": null,
+    "G4": null,
+    "G5": null
+   },
+   "C6_cand": {
+    "kept": 0,
+    "load_feasible": 0,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": null,
+    "G2": null,
+    "G4": null,
+    "G5": null
+   },
+   "P6_cand": {
+    "kept": 0,
+    "load_feasible": 0,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 28,
+   "phase": 0,
+   "object": "white_pot",
+   "g": 15,
+   "ref_rise_cm": 35.9,
+   "thumb_index": true,
+   "seen_ep": true,
+   "f6b": {
+    "G2": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G4": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 0
+    },
+    "G5": {
+     "id": [
+      0.0,
+      15.7,
+      0.996,
+      -0.0
+     ],
+     "on_path": 0
+    }
+   },
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      27.24,
+      31.4,
+      0.738,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 27.24,
+     "Fmin_q_N": null,
+     "F_N": 54.5,
+     "width_mm": 31.4,
+     "D_cm": 1.33
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    }
+   },
+   "C6_cand": {
+    "kept": 354,
+    "load_feasible": 354,
+    "thin_kept": 136
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      27.24,
+      31.4,
+      0.738,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 27.24,
+     "Fmin_q_N": 27.08,
+     "F_N": 54.2,
+     "width_mm": 31.4,
+     "D_cm": 1.33
+    },
+    "G2": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.17,
+     "F_N": 30.3,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    },
+    "G4": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.17,
+     "F_N": 30.3,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    },
+    "G5": {
+     "on_path": 8,
+     "lift": 8,
+     "id": [
+      0.0,
+      11.3,
+      0.985,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 15.17,
+     "F_N": 30.3,
+     "width_mm": 11.3,
+     "D_cm": 18.1
+    }
+   },
+   "P6_cand": {
+    "kept": 354,
+    "load_feasible": 354,
+    "thin_kept": 136
+   }
+  },
+  {
+   "ep": 30,
+   "phase": 0,
+   "object": "mini_sweeper",
+   "g": 29,
+   "ref_rise_cm": 11.7,
+   "thumb_index": false,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": null,
+    "G2": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    }
+   },
+   "C6_cand": {
+    "kept": 296,
+    "load_feasible": 296,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": null,
+    "G2": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 1.52,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    },
+    "G4": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 1.52,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    },
+    "G5": {
+     "on_path": 5,
+     "lift": 5,
+     "id": [
+      0.0,
+      17.2,
+      0.074,
+      0.19
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 1.52,
+     "F_N": 10.0,
+     "width_mm": 17.2,
+     "D_cm": 0.0
+    }
+   },
+   "P6_cand": {
+    "kept": 296,
+    "load_feasible": 296,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 32,
+   "phase": 0,
+   "object": "blue_cup",
+   "g": 4,
+   "ref_rise_cm": 9.2,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      8.61,
+      8.5,
+      0.999,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.61,
+     "Fmin_q_N": null,
+     "F_N": 17.2,
+     "width_mm": 8.5,
+     "D_cm": 6.06
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 2,
+     "id": [
+      0.0,
+      11.1,
+      0.887,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.1,
+     "D_cm": 9.91
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 2,
+     "id": [
+      0.0,
+      11.1,
+      0.887,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 11.1,
+     "D_cm": 9.91
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      8.61,
+      8.5,
+      0.999,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.61,
+     "Fmin_q_N": null,
+     "F_N": 17.2,
+     "width_mm": 8.5,
+     "D_cm": 6.06
+    }
+   },
+   "C6_cand": {
+    "kept": 108,
+    "load_feasible": 108,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      8.61,
+      8.5,
+      0.999,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.61,
+     "Fmin_q_N": 8.55,
+     "F_N": 17.1,
+     "width_mm": 8.5,
+     "D_cm": 6.06
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      11.1,
+      0.887,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 14.51,
+     "F_N": 29.0,
+     "width_mm": 11.1,
+     "D_cm": 9.91
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      11.1,
+      0.887,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 14.51,
+     "F_N": 29.0,
+     "width_mm": 11.1,
+     "D_cm": 9.91
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      8.61,
+      8.5,
+      0.999,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.61,
+     "Fmin_q_N": 8.55,
+     "F_N": 17.1,
+     "width_mm": 8.5,
+     "D_cm": 6.06
+    }
+   },
+   "P6_cand": {
+    "kept": 108,
+    "load_feasible": 108,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 32,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "g": 45,
+   "ref_rise_cm": 25.3,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.08,
+      19.3,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.08,
+     "Fmin_q_N": null,
+     "F_N": 20.2,
+     "width_mm": 19.3,
+     "D_cm": 6.59
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    }
+   },
+   "C6_cand": {
+    "kept": 15,
+    "load_feasible": 15,
+    "thin_kept": 12
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      10.08,
+      19.3,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 10.08,
+     "Fmin_q_N": 10.09,
+     "F_N": 20.2,
+     "width_mm": 19.3,
+     "D_cm": 6.59
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": 7.57,
+     "F_N": 15.1,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": 7.57,
+     "F_N": 15.1,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      1.49,
+      34.2,
+      0.863,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 1.49,
+     "Fmin_q_N": 7.57,
+     "F_N": 15.1,
+     "width_mm": 34.2,
+     "D_cm": 13.42
+    }
+   },
+   "P6_cand": {
+    "kept": 15,
+    "load_feasible": 15,
+    "thin_kept": 12
+   }
+  },
+  {
+   "ep": 33,
+   "phase": 0,
+   "object": "blue_cup",
+   "g": 14,
+   "ref_rise_cm": 9.5,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      8.16,
+      8.5,
+      0.998,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.16,
+     "Fmin_q_N": null,
+     "F_N": 16.3,
+     "width_mm": 8.5,
+     "D_cm": 5.5
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      7.8,
+      0.775,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.8,
+     "D_cm": 7.0
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      7.8,
+      0.775,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 7.8,
+     "D_cm": 7.0
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      8.16,
+      8.5,
+      0.998,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.16,
+     "Fmin_q_N": null,
+     "F_N": 16.3,
+     "width_mm": 8.5,
+     "D_cm": 5.5
+    }
+   },
+   "C6_cand": {
+    "kept": 107,
+    "load_feasible": 107,
+    "thin_kept": 0
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      8.16,
+      8.5,
+      0.998,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.16,
+     "Fmin_q_N": 6.92,
+     "F_N": 13.8,
+     "width_mm": 8.5,
+     "D_cm": 5.5
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      7.8,
+      0.775,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.28,
+     "F_N": 12.6,
+     "width_mm": 7.8,
+     "D_cm": 7.0
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      7.8,
+      0.775,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.28,
+     "F_N": 12.6,
+     "width_mm": 7.8,
+     "D_cm": 7.0
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      8.16,
+      8.5,
+      0.998,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 8.16,
+     "Fmin_q_N": 6.92,
+     "F_N": 13.8,
+     "width_mm": 8.5,
+     "D_cm": 5.5
+    }
+   },
+   "P6_cand": {
+    "kept": 107,
+    "load_feasible": 107,
+    "thin_kept": 0
+   }
+  },
+  {
+   "ep": 33,
+   "phase": 1,
+   "object": "wooden_spoon",
+   "g": 52,
+   "ref_rise_cm": 28.0,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      14.43,
+      19.6,
+      0.867,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 14.43,
+     "Fmin_q_N": null,
+     "F_N": 28.9,
+     "width_mm": 19.6,
+     "D_cm": 8.62
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.502,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.8
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.502,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 16.8
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      14.43,
+      19.6,
+      0.867,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 14.43,
+     "Fmin_q_N": null,
+     "F_N": 28.9,
+     "width_mm": 19.6,
+     "D_cm": 8.62
+    }
+   },
+   "C6_cand": {
+    "kept": 68,
+    "load_feasible": 68,
+    "thin_kept": 68
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      14.43,
+      19.6,
+      0.867,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 14.43,
+     "Fmin_q_N": 9.92,
+     "F_N": 19.8,
+     "width_mm": 19.6,
+     "D_cm": 8.62
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.502,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.95,
+     "F_N": 11.9,
+     "width_mm": 19.9,
+     "D_cm": 16.8
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      19.9,
+      0.502,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.95,
+     "F_N": 11.9,
+     "width_mm": 19.9,
+     "D_cm": 16.8
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      14.43,
+      19.6,
+      0.867,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 14.43,
+     "Fmin_q_N": 9.92,
+     "F_N": 19.8,
+     "width_mm": 19.6,
+     "D_cm": 8.62
+    }
+   },
+   "P6_cand": {
+    "kept": 68,
+    "load_feasible": 68,
+    "thin_kept": 68
+   }
+  },
+  {
+   "ep": 35,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "g": 23,
+   "ref_rise_cm": 22.1,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      16.05,
+      20.4,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 16.05,
+     "Fmin_q_N": null,
+     "F_N": 32.1,
+     "width_mm": 20.4,
+     "D_cm": 6.66
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      19.9,
+      0.494,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 15.81
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      19.9,
+      0.494,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 15.81
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      16.05,
+      20.4,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 16.05,
+     "Fmin_q_N": null,
+     "F_N": 32.1,
+     "width_mm": 20.4,
+     "D_cm": 6.66
+    }
+   },
+   "C6_cand": {
+    "kept": 78,
+    "load_feasible": 78,
+    "thin_kept": 78
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      16.05,
+      20.4,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 16.05,
+     "Fmin_q_N": 18.02,
+     "F_N": 36.0,
+     "width_mm": 20.4,
+     "D_cm": 6.66
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      19.9,
+      0.494,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.92,
+     "F_N": 11.8,
+     "width_mm": 19.9,
+     "D_cm": 15.81
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 3,
+     "id": [
+      0.0,
+      19.9,
+      0.494,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 5.92,
+     "F_N": 11.8,
+     "width_mm": 19.9,
+     "D_cm": 15.81
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      16.05,
+      20.4,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 16.05,
+     "Fmin_q_N": 18.02,
+     "F_N": 36.0,
+     "width_mm": 20.4,
+     "D_cm": 6.66
+    }
+   },
+   "P6_cand": {
+    "kept": 78,
+    "load_feasible": 78,
+    "thin_kept": 78
+   }
+  },
+  {
+   "ep": 36,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "g": 28,
+   "ref_rise_cm": 17.9,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      9.27,
+      19.6,
+      0.999,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 9.27,
+     "Fmin_q_N": null,
+     "F_N": 18.5,
+     "width_mm": 19.6,
+     "D_cm": 7.1
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.485,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 15.43
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.485,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 15.43
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      9.27,
+      19.6,
+      0.999,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 9.27,
+     "Fmin_q_N": null,
+     "F_N": 18.5,
+     "width_mm": 19.6,
+     "D_cm": 7.1
+    }
+   },
+   "C6_cand": {
+    "kept": 38,
+    "load_feasible": 38,
+    "thin_kept": 38
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      9.27,
+      19.6,
+      0.999,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 9.27,
+     "Fmin_q_N": 10.88,
+     "F_N": 21.8,
+     "width_mm": 19.6,
+     "D_cm": 7.1
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      0.0,
+      19.9,
+      0.485,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.28,
+     "F_N": 12.6,
+     "width_mm": 19.9,
+     "D_cm": 15.43
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      0.0,
+      19.9,
+      0.485,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.28,
+     "F_N": 12.6,
+     "width_mm": 19.9,
+     "D_cm": 15.43
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 7,
+     "id": [
+      9.27,
+      19.6,
+      0.999,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 9.27,
+     "Fmin_q_N": 10.88,
+     "F_N": 21.8,
+     "width_mm": 19.6,
+     "D_cm": 7.1
+    }
+   },
+   "P6_cand": {
+    "kept": 38,
+    "load_feasible": 38,
+    "thin_kept": 38
+   }
+  },
+  {
+   "ep": 37,
+   "phase": 0,
+   "object": "wooden_spoon",
+   "g": 26,
+   "ref_rise_cm": 30.3,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 3,
+     "lift": 6,
+     "id": [
+      21.92,
+      20.9,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.92,
+     "Fmin_q_N": null,
+     "F_N": 43.8,
+     "width_mm": 20.9,
+     "D_cm": 2.81
+    },
+    "G2": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.49,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 14.21
+    },
+    "G4": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.49,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 19.9,
+     "D_cm": 14.21
+    },
+    "G5": {
+     "on_path": 3,
+     "lift": 6,
+     "id": [
+      21.92,
+      20.9,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.92,
+     "Fmin_q_N": null,
+     "F_N": 43.8,
+     "width_mm": 20.9,
+     "D_cm": 2.81
+    }
+   },
+   "C6_cand": {
+    "kept": 55,
+    "load_feasible": 55,
+    "thin_kept": 55
+   },
+   "P6": {
+    "G1": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      21.92,
+      20.9,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.92,
+     "Fmin_q_N": 32.15,
+     "F_N": 64.3,
+     "width_mm": 20.9,
+     "D_cm": 2.81
+    },
+    "G2": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.49,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.05,
+     "F_N": 12.1,
+     "width_mm": 19.9,
+     "D_cm": 14.21
+    },
+    "G4": {
+     "on_path": 6,
+     "lift": 6,
+     "id": [
+      0.0,
+      19.9,
+      0.49,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.05,
+     "F_N": 12.1,
+     "width_mm": 19.9,
+     "D_cm": 14.21
+    },
+    "G5": {
+     "on_path": 7,
+     "lift": 7,
+     "id": [
+      21.92,
+      20.9,
+      1.0,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 21.92,
+     "Fmin_q_N": 32.15,
+     "F_N": 64.3,
+     "width_mm": 20.9,
+     "D_cm": 2.81
+    }
+   },
+   "P6_cand": {
+    "kept": 55,
+    "load_feasible": 55,
+    "thin_kept": 55
+   }
+  },
+  {
+   "ep": 38,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "g": 42,
+   "ref_rise_cm": 21.1,
+   "thumb_index": true,
+   "seen_ep": false,
+   "f6b": {},
+   "C6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 4,
+     "id": [
+      12.83,
+      16.7,
+      0.802,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 12.83,
+     "Fmin_q_N": null,
+     "F_N": 25.7,
+     "width_mm": 16.7,
+     "D_cm": 5.6
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.62,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 13.4,
+     "D_cm": 9.49
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 0,
+     "id": [
+      0.0,
+      13.4,
+      0.62,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 13.4,
+     "D_cm": 9.49
+    },
+    "G5": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      10.3,
+      0.87,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 10.0,
+     "width_mm": 10.3,
+     "D_cm": 13.03
+    }
+   },
+   "C6_cand": {
+    "kept": 58,
+    "load_feasible": 58,
+    "thin_kept": 43
+   },
+   "P6": {
+    "G1": {
+     "on_path": 0,
+     "lift": 4,
+     "id": [
+      12.83,
+      16.7,
+      0.802,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 12.83,
+     "Fmin_q_N": 21.46,
+     "F_N": 42.9,
+     "width_mm": 16.7,
+     "D_cm": 5.6
+    },
+    "G2": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      13.4,
+      0.62,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 11.76,
+     "F_N": 23.5,
+     "width_mm": 13.4,
+     "D_cm": 9.49
+    },
+    "G4": {
+     "on_path": 0,
+     "lift": 5,
+     "id": [
+      0.0,
+      13.4,
+      0.62,
+      -0.0
+     ],
+     "thin": true,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 11.76,
+     "F_N": 23.5,
+     "width_mm": 13.4,
+     "D_cm": 9.49
+    },
+    "G5": {
+     "on_path": 2,
+     "lift": 6,
+     "id": [
+      0.0,
+      10.3,
+      0.87,
+      -0.0
+     ],
+     "thin": false,
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 6.98,
+     "F_N": 14.0,
+     "width_mm": 10.3,
+     "D_cm": 13.03
+    }
+   },
+   "P6_cand": {
+    "kept": 58,
+    "load_feasible": 58,
+    "thin_kept": 43
+   }
+  }
+ ]
+}
