@@ -7342,3 +7342,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - With an empty job list (ep 31), `runq4.sh` ran `f4_run.sh` once with no arguments. That call failed at argument
     parsing and created `/runs4/_ep_h.log` outside the repo.
   - The safety check refused the removal; the file is harmless and stays in this container.
+
+## 2026-12-06 12:40 UTC: owner "go ahead with all" (H5, H6, H2'); F5 pre-registered (`stepF5_prereg.md`)
+- **Code** (`franka_grasp.py`, default behaviour unchanged):
+  - `--grasp_speed`: squeeze only while both pads touch, checked every physics step; otherwise close at the set speed;
+  - arm G4: lowest F_min with other-object overlap ≤ `--g4_overlap_mm`;
+  - holds with no human pair now run, forming only G2 and G4 (for the ep 44 pot).
+- **Smoke tests**, all on the ep 39 dust pan, which is in no F5 set:
+  - The first H2' design, force = −F − (F/v)·q̇, closed through the pan (jaw 1.7 mm against 16.7). The large implicit
+    damping softens the contacts, as F4's damping attempt did. Discarded.
+  - The final gated design stops at 15.7–16.8 mm and carries the pan.
+  - A selection-only run checked the no-human-pair path, with the thumb removed from a copy of the targets.
+- **Data limit:** all 20 public episodes have been used by a Franka test. The only pot hold never run is ep 44's.
+  H5 and H6 are therefore development tests plus ep 44, as stated in the pre-registration.
+- **Jobs:** 117 (`$G/f5/jobs.txt`, primary tests first): H2' 74, H5 22, H6 21. Run three at a time on CPU here.

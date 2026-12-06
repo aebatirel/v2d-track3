@@ -149,6 +149,15 @@ class Sim:
             a = self.H[h]['act'][s]; self.m.actuator_gainprm[a, :3] = (1, 0, 0); self.m.actuator_biasprm[a, :3] = 0
             self.d.ctrl[a] = -F
 
+    def both_touch(self, h, allobj):
+        """F5 H2': both fingers of gripper h have a contact with an object geom (current contact list)."""
+        t = {'L': False, 'R': False}
+        for c in self.d.contact[:self.d.ncon]:
+            for s in 'LR':
+                fg = self.H[h]['fgeoms'][s]
+                if (c.geom1 in fg and c.geom2 in allobj) or (c.geom2 in fg and c.geom1 in allobj): t[s] = True
+        return t['L'] and t['R']
+
     def servo(self, h, q):
         for s in 'LR':
             a = self.H[h]['act'][s]; self.m.actuator_gainprm[a, :3] = (KP_OPEN, 0, 0)
@@ -314,6 +323,9 @@ def main():
     p.add_argument('--F_fixed', type=float, default=None, help='F2 probe: squeeze of every arm fixed to this value (N)')
     p.add_argument('--close_speed', type=float, default=None, help='F4 H2: speed-limited close (m/s per finger) until both pads touch, then the squeeze')
     p.add_argument('--g3_radius', type=float, default=0.10, help='F4 H3: G3 = min F_min among candidates with D <= this (m)')
+    p.add_argument('--grasp_speed', type=float, default=None, help="F5 H2': from g-8 to the hold end, squeeze at F only while both pads "
+                   "touch (checked every physics step); otherwise the position target closes at this speed (m/s per finger)")
+    p.add_argument('--g4_overlap_mm', type=float, default=2.0, help='F5 H5: G4 = min F_min among candidates overlapping other objects <= this')
     p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
@@ -324,6 +336,7 @@ def main():
     WP = {s: np.array(t.column(f'robot_{s}_wrist_position')[0].as_py(), float).reshape(T, 3) for s in ('left', 'right')}
     GL = json.load(open(a.gl)); PM = json.load(open(a.pm))
     phases = GL['phases'] if a.holds is None else [GL['phases'][i] for i in a.holds]; assert len(phases) == len(a.g)
+    assert not (a.close_speed and a.grasp_speed), 'F4 --close_speed and F5 --grasp_speed are alternatives'
     pose0 = {o: (OP[0, names.index(o)], OQ[0, names.index(o)]) for o in S['objects']}
     nsub = int(round(1.0 / FPS / a.dt))
     out = dict(args=vars(a), T=T, substeps=nsub, objects=names, holds=[], floor=None)
@@ -357,7 +370,10 @@ def main():
                     SPR[f, i, k_] = float(np.max(np.linalg.norm(P_[:, None] - P_[None], axis=-1))) if len(P_) > 1 else 0.0
             if f == T - 1: break
             for h, sc in sched.items():
-                kind, val = sc['finger'](f); sc['vc'] = False
+                kind, val = sc['finger'](f); sc['vc'] = False; sc['gs'] = None
+                if a.grasp_speed and kind == 'motor':                            # F5 H2': gated per physics step below
+                    sc['gs'] = val; mode[h] = 'gated'; continue
+                sc['qg'] = None
                 if a.close_speed and kind == 'motor' and not sc.get('touched'):   # F4 H2: close at a capped speed
                     i_ = list(plans).index(h)                                     # until both pads touch the object,
                     if NC[f, i_, 0] > 0 and NC[f, i_, 1] > 0: sc['touched'] = True   # then the scheduled squeeze
@@ -394,6 +410,11 @@ def main():
                 for h, sc in sched.items():
                     if sc.get('vc'):                                        # F4 H2: the servo target closes at close_speed
                         sc['qv'] = max(0.0, sc['qv'] - a.close_speed * sim.m.opt.timestep); sim.servo(h, sc['qv'])
+                    if sc.get('gs') is not None:                            # F5 H2': squeeze only while both pads touch;
+                        if sim.both_touch(h, allobj): sim.motor(h, sc['gs']); sc['qg'] = None
+                        else:                                               # else close from here at grasp_speed
+                            if sc.get('qg') is None: sc['qg'] = float(np.mean([sim.d.qpos[sim.H[h]['jq'][s_]] for s_ in 'LR']))
+                            sc['qg'] = max(0.0, sc['qg'] - a.grasp_speed * sim.m.opt.timestep); sim.servo(h, sc['qg'])
                     pa, qa_ = tgt[h]; pb, qb = nxt[h]
                     sim.d.mocap_pos[sim.H[h]['mocap']] = (1 - s) * pa + s * pb
                     sim.d.mocap_quat[sim.H[h]['mocap']] = slerp(qa_, qb, s)
@@ -460,7 +481,9 @@ def main():
         o = ph['object']; j = names.index(o); g = a.g[h]; ob = S['objects'][o]
         on = onset(OP, OQ, j); end = min(int(ph['end']), T - 1); h0 = int(ph['hold_from'])
         pmo = [x for x in PM['holds'] if x['object'] == o]                # F3: an object can have several holds
-        pm = ([x for x in pmo if int(x['hold'][0]) == int(ph['hold_from'])] or pmo)[0]; hp = human_pair(pm['targets'])
+        try:                                                              # F5: a hold without a thumb + index target
+            pm = ([x for x in pmo if int(x['hold'][0]) == int(ph['hold_from'])] or pmo)[0]; hp = human_pair(pm['targets'])
+        except (IndexError, KeyError): hp = None                         # has no human pair: only G2 and G4 exist
         side = ph['hand']
         # load on lifted frames (as load_grasp.py / CPU3)
         from scipy.signal import savgol_filter
@@ -534,7 +557,7 @@ def main():
             if pp > 5e-4: continue
             cand['q_open'] = q_open; cand['pen_other_mm'] = 1000 * po; kept.append(cand)
         for cand in kept:
-            cand['D'] = dist_D(cand['c'], cand['a'], hp)
+            cand['D'] = dist_D(cand['c'], cand['a'], hp) if hp is not None else 0.0
             cand['Fmin'] = fmin_lp(jaw_contacts(cand), ob['com'], s_dir(cand), Ws)
         cst['kept'] = len(kept); cst['load_feasible'] = int(sum(np.isfinite(c['Fmin']) for c in kept))
         cst['Fmin_le_35'] = int(sum(c['Fmin'] <= 35 for c in kept))
@@ -546,32 +569,36 @@ def main():
             cst['settled_feasible'] = int(sum(np.isfinite(c['Fmin_s']) for c in kept))
             cst['settled_Fmin_le_35'] = int(sum(c['Fmin_s'] <= 35 for c in kept))
             cst['settled_contacts_median_LR'] = [float(np.median([c['nc_s'][k] for c in kept])) for k in (0, 1)] if kept else None
-        # G0: thumb-index midpoint, axis along them, approach from our reference wrist at g
-        th = hp['vf1']; ix = hp['index']; a0 = (ix - th) / np.linalg.norm(ix - th); c0 = (th + ix) / 2
-        wr = RO.T @ (WP[side][g] - pO); dv = c0 - wr
-        R0 = frame_from(a0, dv); w0 = float(np.linalg.norm(ix - th))
-        G0 = dict(c=c0, a=a0, d=R0[:, 2], w=w0, R=R0, q_open=min(QMAX, (w0 + 0.010) / 2))
-        G0['D'] = dist_D(c0, a0, hp); G0['Fmin'] = fmin_lp(jaw_contacts(G0), ob['com'], s_dir(G0), Ws)
-        G0['pen_mm'], G0['pen_other_mm'] = [1000 * x for x in pen(G0, G0['q_open'])]
-        G0['pen_pre_mm'] = 1000 * pen(G0, G0['q_open'], back=0.10)[0]
-        arms = {'G0': G0}
+        arms = {}
+        if hp is not None:
+            # G0: thumb-index midpoint, axis along them, approach from our reference wrist at g
+            th = hp['vf1']; ix = hp['index']; a0 = (ix - th) / np.linalg.norm(ix - th); c0 = (th + ix) / 2
+            wr = RO.T @ (WP[side][g] - pO); dv = c0 - wr
+            R0 = frame_from(a0, dv); w0 = float(np.linalg.norm(ix - th))
+            G0 = dict(c=c0, a=a0, d=R0[:, 2], w=w0, R=R0, q_open=min(QMAX, (w0 + 0.010) / 2))
+            G0['D'] = dist_D(c0, a0, hp); G0['Fmin'] = fmin_lp(jaw_contacts(G0), ob['com'], s_dir(G0), Ws)
+            G0['pen_mm'], G0['pen_other_mm'] = [1000 * x for x in pen(G0, G0['q_open'])]
+            G0['pen_pre_mm'] = 1000 * pen(G0, G0['q_open'], back=0.10)[0]
+            arms['G0'] = G0
         FK = 'Fmin_s' if a.settle else 'Fmin'                       # F2 S1: select on the settled-contact LP
         f1 = [c for c in kept if c[FK] <= 35]
-        if f1: arms['G1'] = min(f1, key=lambda c: c['D'])
+        if f1 and hp is not None: arms['G1'] = min(f1, key=lambda c: c['D'])
         fe = [c for c in kept if np.isfinite(c[FK])]
         if fe: arms['G2'] = min(fe, key=lambda c: (round(c[FK], 6), c['D']))
         fr = [c for c in fe if c['D'] <= a.g3_radius]                # F4 H3: load-aware within a radius of the human pair
-        if fr: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['D']))
+        if fr and hp is not None: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['D']))
+        fo = [c for c in fe if c.get('pen_other_mm', 0.0) <= a.g4_overlap_mm]   # F5 H5: lowest F_min, no other-object overlap
+        if fo: arms['G4'] = min(fo, key=lambda c: (round(c[FK], 6), c['D']))
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
             c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
             if a.F_fixed is not None: c['F'] = float(a.F_fixed)        # F2 probe P1/P2 (twist capacity vs squeeze)
             c['grasp'] = (c['c'] - TCP * c['R'][:, 2], c['R'])
         sel[h] = dict(object=o, j=j, g=g, end=end, hold_from=h0, onset=on, hp=hp, arms=arms, cand_stats=cst, LF=LF)
-        dvh = RO @ (c0 - wr)
+        
         out['holds'].append(dict(object=o, hand=side, g=g, onset_recomputed=on, hold=[h0, end], load_frames=len(LF),
                                  load_N_max=round(float(max(np.linalg.norm(W) for W in Ws)), 2), cand_stats=cst,
-                                 human=dict(thumb_force_N=hp['thumb_force'], vf_sep_mm=round(hp['sep_mm'], 1)),
+                                 human=(dict(thumb_force_N=hp['thumb_force'], vf_sep_mm=round(hp['sep_mm'], 1)) if hp is not None else None),
                                  arms={k: dict(D_cm=round(100 * c['D'], 2), Fmin_N=(round(c['Fmin'], 2) if np.isfinite(c['Fmin']) else None),
                                                F_N=round(c['F'], 1), width_mm=round(1000 * c['w'], 1),
                                                approach_up=round(float((RO @ c['R'][:, 2]) @ [0, 0, -1]), 3),
