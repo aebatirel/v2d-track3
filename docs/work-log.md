@@ -7294,3 +7294,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - ep 0 pot: G2 4 / 8, but its pose passes 25.4 mm into the lid (`pen_other_mm`), so it is not trustworthy.
 - **H3b falsified:** G3 43, G1 43, G2 39 over 13 holds. The ep 11 blue cup goes 3 → 0 (both grasps on the 65–70 mm
   body).
+
+## 2026-12-06 12:03 UTC: F4 fresh holds, first two episodes (descriptive until all five are in)
+- **Runner:** `$G/f4/auto4.sh` and `doep4.sh` (`f3_holds.py`, then `runq4.sh` with P=1). They wait for each
+  episode's prep `DONE`.
+- **ep 12:** one included hold, the blue cup (rise 17.4 cm, g 27, floor drift 0.0 cm, not flagged).
+  - 2 ms: G1 0 / 8 on path, lifted 7 / 8; G2 = G3 1 / 8.
+  - 10 ms with the cap: G1 5 / 8, G2 = G3 1 / 8. The step changes this hold's outcome.
+- **ep 21:**
+  - The blue cup (rise 8.6 cm, g 33, drift 0.36 cm, not flagged): 2 ms G1 7 / 8 and G2 = G3 6 / 8; 10 ms with the
+    cap gives the same.
+  - The water pitcher is excluded: no thumb + index target.
+- **Still running:** ep 2's pressure map, at 20+ min against about 5 min for the others; it is still using CPU and
+  is left to run. ep 27 prep, then ep 31.
