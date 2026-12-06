@@ -7208,7 +7208,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     require "no hand on A". It releases only when a hand moves with A's surface.
   - Smoke test on two synthetic cases only.
 
-## 2026-12-06 08:45 UTC: N2c RESULT: H-C1 and H-C2 falsified (`results/n2c-20261206/README.md`)
+## 2026-12-06 08:44 UTC: N2c RESULT: H-C1 and H-C2 falsified (`results/n2c-20261206/README.md`)
 - **Run:** `score_n2c.py` at 028a1d4c, 08:42–08:44, CPU here.
   ```
   score_n2c.py inputs_now.json <n1f run> <step3 v2 tree> <T3 public> <scans> meshes/library_v2 n2c/arm results/n2c-20261206/scores.json

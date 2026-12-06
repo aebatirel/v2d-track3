@@ -1476,7 +1476,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
     kept. The CPU check before the run used mocap for that pose.
   - No machine running. No further N2b GPU spend proposed.
 
-## 2026-12-06 08:45 UTC: owner "Sure go ahead" (about 08:23): F3 on fresh holds and N2c, both CPU, $0
+## 2026-12-06 08:44 UTC: owner "Sure go ahead" (about 08:23): F3 on fresh holds and N2c, both CPU, $0
 - **N2c RESULT** (`docs/research/grasp-vision-2026-12-03/results/n2c-20261206/`): both hypotheses falsified; not
   adopted.
   - The anchor never fired on the ep 11 blue cup: its track already jitters 10–15 mm and 3–28° before the beige cup
