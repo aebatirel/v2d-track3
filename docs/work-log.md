@@ -7258,3 +7258,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   not on squeeze. Even on the 8 holds where the jaws touch the object, the totals are 42 / 42 / 41.
 - **New caveat:** 10 ms jaw tunnelling on thin parts (ep 22 cup 9.1 mm, ep 41 pot 14.3 mm, ep 0 lid 17.1 mm at
   19 N). It is gone at 2 ms. The F2 ep 39 pan probe at 57 N shows 0.7 mm.
+
+## 2026-12-06 11:39 UTC: owner "Yes" to F4 (H1 screen, H2 speed-limited close, H3 load-aware grasp); pre-registered
+- **Pre-registration:** `stepF4_prereg.md`.
+- **Code:**
+  - `franka_grasp.py --close_speed` (servo target closes at the set speed until both pads touch, then the squeeze);
+  - `--g3_radius` (G3 = lowest F_min within D ≤ 10 cm);
+  - `f4_prep.sh`, `f4_run.sh`.
+- **Smoke tests before the pre-registration** (disclosed there):
+  - A first damping-based close was discarded. Heavy implicit finger damping let the jaws go 9.7 mm past closed on the
+    ep 22 cup.
+  - The final close on the ep 39 pan: contact at about 1 mm penetration, carried at 70 N on the 10 ms step.
+- **Fresh episodes 2, 12, 21, 27, 31:** October recipe references, support-filled, from the store:
+  - ev3 for ep 2;
+  - ev2 for eps 12 and 27;
+  - e2 for eps 21 and 31.
+  - Base references, hands and tracks are downloaded into `$G/f4/in`; split files are in `$G/f4/e2e`.
+- **Time:** about an hour went into finding these references in the store (the October runs hold many variants).

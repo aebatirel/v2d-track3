@@ -312,6 +312,8 @@ def main():
     p.add_argument('--torsion', action='store_true'); p.add_argument('--settle', action='store_true')
     p.add_argument('--loop', action='store_true')
     p.add_argument('--F_fixed', type=float, default=None, help='F2 probe: squeeze of every arm fixed to this value (N)')
+    p.add_argument('--close_speed', type=float, default=None, help='F4 H2: speed-limited close (m/s per finger) until both pads touch, then the squeeze')
+    p.add_argument('--g3_radius', type=float, default=0.10, help='F4 H3: G3 = min F_min among candidates with D <= this (m)')
     p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
@@ -355,7 +357,13 @@ def main():
                     SPR[f, i, k_] = float(np.max(np.linalg.norm(P_[:, None] - P_[None], axis=-1))) if len(P_) > 1 else 0.0
             if f == T - 1: break
             for h, sc in sched.items():
-                kind, val = sc['finger'](f)
+                kind, val = sc['finger'](f); sc['vc'] = False
+                if a.close_speed and kind == 'motor' and not sc.get('touched'):   # F4 H2: close at a capped speed
+                    i_ = list(plans).index(h)                                     # until both pads touch the object,
+                    if NC[f, i_, 0] > 0 and NC[f, i_, 1] > 0: sc['touched'] = True   # then the scheduled squeeze
+                    else:
+                        if 'qv' not in sc: sc['qv'] = float(np.mean([sim.d.qpos[sim.H[h]['jq'][s]] for s in 'LR']))
+                        sc['vc'] = True; mode[h] = 'vclose'; continue
                 if kind == 'motor': sim.motor(h, val)
                 else:
                     if kind == 'open_ramp':                   # ramp from the q held at the end of the hold to open
@@ -384,6 +392,8 @@ def main():
             for k in range(nsub):
                 s = (k + 1) / nsub
                 for h, sc in sched.items():
+                    if sc.get('vc'):                                        # F4 H2: the servo target closes at close_speed
+                        sc['qv'] = max(0.0, sc['qv'] - a.close_speed * sim.m.opt.timestep); sim.servo(h, sc['qv'])
                     pa, qa_ = tgt[h]; pb, qb = nxt[h]
                     sim.d.mocap_pos[sim.H[h]['mocap']] = (1 - s) * pa + s * pb
                     sim.d.mocap_quat[sim.H[h]['mocap']] = slerp(qa_, qb, s)
@@ -550,6 +560,8 @@ def main():
         if f1: arms['G1'] = min(f1, key=lambda c: c['D'])
         fe = [c for c in kept if np.isfinite(c[FK])]
         if fe: arms['G2'] = min(fe, key=lambda c: (round(c[FK], 6), c['D']))
+        fr = [c for c in fe if c['D'] <= a.g3_radius]                # F4 H3: load-aware within a radius of the human pair
+        if fr: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['D']))
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
             c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
