@@ -7556,7 +7556,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Post-hoc twist** (`twist_changed.txt`): ep 44 pot swing at g + 20 26° → 6° (patch); ep 40 dust pan still drops.
 - **Cost:** $0.
 
-## 2026-12-06 14:58 UTC: F6c pre-registered and frozen (d6772592)
+## 2026-12-06 14:57 UTC: F6c pre-registered and frozen (d6772592)
 - `stepF6c_prereg.md`, `scripts/f6c_collect.py` (dry-run on F6b's outputs only: no determinism mismatch), runner
   `results/f6c-20261206/runner/runq6c.sh`.
 - Frozen before any eval pressure map, eval human-pair hold list, or rollout on the 14 unused eval episodes.
