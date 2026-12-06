@@ -7122,7 +7122,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   where the load LP assumed 4–15.
 - **Unit check:** the gripper holds and tilts a 0.3 kg box with ≤ 2.3 mm slip.
 
-## 2026-12-06 07:11 UTC: owner go-ahead for all three F1 follow-ups and the N2b re-rent; N2b box launched
+## 2026-12-06 07:10 UTC: owner go-ahead for all three F1 follow-ups and the N2b re-rent; N2b box launched
 - **Owner, about 07:05:** "You can do all and for N2b you have my go ahead".
 - **N2b fix B re-rent** (`stepN2b_B_prereg.md`, unchanged hypotheses; job `ops/jobs/n2b_mask.sh`).
   - Code 92761c85 includes be478897 (env extraction writes progress, so the stall watchdog sees it). Uploaded to the

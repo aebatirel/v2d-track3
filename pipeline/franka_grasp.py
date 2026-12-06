@@ -55,7 +55,7 @@ def load_scene(path):
     return S
 
 
-def build_xml(S, hands, hand_dir, dt, obj_pose0):
+def build_xml(S, hands, hand_dir, dt, obj_pose0, torsion=False):
     """hands: list of hold indices that get a gripper (one gripper per hold)."""
     A, W, C, E, ACT = [], [], [], [], []
     A.append(f'<mesh name="hand_c" file="{hand_dir}/assets/hand.stl"/>')
@@ -81,8 +81,9 @@ def build_xml(S, hands, hand_dir, dt, obj_pose0):
     for h in hands:
         fing = []
         for side, quat in (('L', '1 0 0 0'), ('R', '0 0 0 1')):
-            geoms = f'<geom name="f{side}{h}_mesh" type="mesh" mesh="finger_0" solref="{HAND_SOLREF}"/>' + ''.join(
-                f'<geom name="f{side}{h}_pad{i}" type="box" {pd} solref="{HAND_SOLREF}"/>' for i, pd in enumerate(pads))
+            cd = ' condim="4"' if torsion else ''                                  # F2 factor T: torsional pads
+            geoms = f'<geom name="f{side}{h}_mesh" type="mesh" mesh="finger_0" solref="{HAND_SOLREF}"{cd}/>' + ''.join(
+                f'<geom name="f{side}{h}_pad{i}" type="box" {pd} solref="{HAND_SOLREF}"{cd}/>' for i, pd in enumerate(pads))
             fing.append(f'<body name="f{side}{h}" pos="0 0 0.0584" quat="{quat}" gravcomp="1">'
                         f'<inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>'
                         f'<joint name="j{side}{h}" type="slide" axis="0 1 0" range="0 {QMAX}" armature="0.1" damping="1" '
@@ -112,8 +113,8 @@ def build_xml(S, hands, hand_dir, dt, obj_pose0):
 
 
 class Sim:
-    def __init__(self, S, hands, hand_dir, dt, obj_pose0):
-        self.m = mujoco.MjModel.from_xml_string(build_xml(S, hands, hand_dir, dt, obj_pose0))
+    def __init__(self, S, hands, hand_dir, dt, obj_pose0, torsion=False):
+        self.m = mujoco.MjModel.from_xml_string(build_xml(S, hands, hand_dir, dt, obj_pose0, torsion))
         self.d = mujoco.MjData(self.m); self.hands = hands; self.objs = list(S['objects'])
         m = self.m; nm = lambda t, n: mujoco.mj_name2id(m, t, n)
         self.obj_b = {o: nm(mujoco.mjtObj.mjOBJ_BODY, o) for o in self.objs}
@@ -233,7 +234,7 @@ def pyramid(n):
     return np.stack([n + MU * t1, n - MU * t1, n + MU * t2, n - MU * t2])
 
 
-def fmin_lp(con, com, s_dir, Ws):
+def fmin_lp(con, com, s_dir, Ws, mu_t=0.0):
     """con: list of (finger 'L'/'R', point_obj, normal_obj into the object). Smallest per-finger actuator force F such
     that the contact forces equal W on every frame (torque about the COM zero). The fingers are coupled (amendment 2):
     the two fingers' contact forces along their closing directions sum to 2F. Both fingers must touch. Returns F or inf."""
@@ -242,6 +243,10 @@ def fmin_lp(con, com, s_dir, Ws):
     Rr = np.concatenate([np.repeat((p - com)[None], 4, 0) for _, p, _ in con])
     Tq = np.cross(Rr, E)
     fing = np.concatenate([[f] * 4 for f, _, _ in con])
+    if mu_t > 0:              # F2 (T1): two torsional edges per contact, normal force with a spin torque +-mu_t about n
+        Et = np.concatenate([np.stack([n, n]) for _, _, n in con])
+        Tt = np.concatenate([np.stack([np.cross(p - com, n) + mu_t * n, np.cross(p - com, n) - mu_t * n]) for _, p, n in con])
+        E = np.concatenate([E, Et]); Tq = np.concatenate([Tq, Tt]); fing = np.concatenate([fing, np.concatenate([[f] * 2 for f, _, _ in con])])
     nv = E.shape[0]; nf = len(Ws); N = 1 + nf * nv
     Aeq, beq = [], []
     for i, W in enumerate(Ws):
@@ -303,6 +308,9 @@ def main():
     p.add_argument('--dt', type=float, default=SUBSTEP_DT_FC); p.add_argument('--samples', type=int, default=800)
     p.add_argument('--copies', type=int, default=8); p.add_argument('--floor_only', action='store_true')
     p.add_argument('--arms', default='G0,G1,G2')
+    # F2 factors (stepF2_prereg.md): T torsional pads, S settled-contact selection, C closed loop on the object pose
+    p.add_argument('--torsion', action='store_true'); p.add_argument('--settle', action='store_true')
+    p.add_argument('--loop', action='store_true')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
     t = pq.read_table(a.ref); names = t.column('object_body_names')[0].as_py()
@@ -315,6 +323,7 @@ def main():
     pose0 = {o: (OP[0, names.index(o)], OQ[0, names.index(o)]) for o in S['objects']}
     nsub = int(round(1.0 / FPS / a.dt))
     out = dict(args=vars(a), T=T, substeps=nsub, objects=names, holds=[], floor=None)
+    MU_T = 0.005 if a.torsion else 0.0                     # the scene's torsional coefficient (m); used by the S1 LP only
 
     def rollout(sim, plans):
         """plans: {h: dict(grasp=(p_obj, R_obj) or None ...)}; returns per-frame object poses and gripper q."""
@@ -329,6 +338,8 @@ def main():
         NC = np.zeros((T, len(plans), 2)); SPR = np.zeros((T, len(plans), 2))   # logging only: jaw-object contacts per finger, spread (m)
         allobj = set().union(*sim.obj_geoms.values()) if sim.obj_geoms else set()
         mode = {h: None for h in plans}
+        tgt = {h: sc['pose'](0) for h, sc in sched.items()}            # mocap target at the start of frame f
+        CL = np.zeros((T, len(plans), 3))                                # F2 C1 log: active, correction cm, deg
         for f in range(T):
             for j, o in enumerate(names):
                 b = sim.obj_b[o]; SP[f, j] = sim.d.xpos[b]; SQ[f, j] = sim.d.xquat[b]
@@ -350,14 +361,33 @@ def main():
                         val = sc['q_rel'] + val * (sc['q_open'] - sc['q_rel'])
                     sim.servo(h, val)
                 mode[h] = kind
+            nxt = {}
+            for i, (h, sc) in enumerate(sched.items()):
+                Pp, qp = sc['pose'](f + 1); pl = plans[h]
+                if not pl.get('loop'): nxt[h] = (Pp, qp); continue
+                jaw = 2 * float(np.mean([sim.d.qpos[sim.H[h]['jq'][s]] for s in 'LR']))
+                Rp = Rot.from_quat(qp[[1, 2, 3, 0]]).as_matrix()
+                if pl['g'] <= f + 1 <= pl['end'] and jaw > 0.001:          # closed loop while the jaws hold something
+                    bo = sim.obj_b[names[pl['j']]]; po = sim.d.xpos[bo]; Ro = sim.d.xmat[bo].reshape(3, 3)
+                    bh = sim.H[h]['b']['hand']; ph = sim.d.xpos[bh]; Rh = sim.d.xmat[bh].reshape(3, 3)
+                    pr, Rr = obj_T(OP, OQ, f + 1, pl['j'])
+                    dp = pr + Rr @ (Ro.T @ (ph - po)) - Pp; nd = np.linalg.norm(dp)
+                    if nd > 0.05: dp *= 0.05 / nd
+                    dr = Rot.from_matrix(Rr @ Ro.T @ Rh @ Rp.T).as_rotvec(); na = np.linalg.norm(dr)
+                    if na > np.radians(30): dr *= np.radians(30) / na
+                    sc['last'] = (dp, dr); CL[f + 1, i] = (1, 100 * np.linalg.norm(dp), np.degrees(np.linalg.norm(dr)))
+                elif f + 1 > pl['end'] and sc.get('last') is not None: dp, dr = sc['last']   # keep the last offset after the hold
+                else: nxt[h] = (Pp, qp); continue
+                nxt[h] = (Pp + dp, quat_wxyz(Rot.from_rotvec(dr).as_matrix() @ Rp))
             for k in range(nsub):
                 s = (k + 1) / nsub
                 for h, sc in sched.items():
-                    pa, qa_ = sc['pose'](f); pb, qb = sc['pose'](f + 1)
+                    pa, qa_ = tgt[h]; pb, qb = nxt[h]
                     sim.d.mocap_pos[sim.H[h]['mocap']] = (1 - s) * pa + s * pb
                     sim.d.mocap_quat[sim.H[h]['mocap']] = slerp(qa_, qb, s)
                 mujoco.mj_step(sim.m, sim.d)
-        rollout.log = (NC, SPR)
+            tgt = nxt
+        rollout.log = (NC, SPR, CL)
         return SP, SQ, JQ, HE
 
     def slerp(q0, q1, s):
@@ -392,7 +422,7 @@ def main():
             if f <= end: return 'motor', pl['F']
             if f <= end + 8: return 'open_ramp', (f - end) / 8.0
             return 'servo', pl['q_open']
-        return dict(pose=pose, finger=finger, q_open=pl['q_open'])
+        return dict(pose=pose, finger=finger, q_open=pl['q_open'], last=None)
 
     def score(SP, SQ):
         per = {}
@@ -412,7 +442,7 @@ def main():
 
     # ----------------------------------------------------------------------------------------- selection per hold
     hands = list(range(len(phases)))
-    sim = Sim(S, hands, a.hand_dir, a.dt, pose0)
+    sim = Sim(S, hands, a.hand_dir, a.dt, pose0, torsion=a.torsion)
     rng = np.random.default_rng(0); sel = {}
     for h, ph in enumerate(phases):
         o = ph['object']; j = names.index(o); g = a.g[h]; ob = S['objects'][o]
@@ -459,6 +489,28 @@ def main():
             return con
 
         s_dir = lambda cand: {'L': -cand['a'], 'R': cand['a']}       # finger L sits on +y = +a side, closes toward -a
+
+        def settle(cand, F_test=20.0):
+            """F2 S1: close the jaws with F_test on the free object at our reference pose at g; contacts after 0.5 s."""
+            sim.reset({**pose0, o: (pO, OQ[g, j])})
+            for x in other: sim.park(x)
+            P = pO + RO @ (cand['c'] - TCP * cand['R'][:, 2]); R = RO @ cand['R']
+            sim.set_hand(h, P, quat_wxyz(R), cand['q_open']); sim.servo(h, cand['q_open'])
+            n, nr = int(round(0.5 / a.dt)), max(1, int(round(0.1 / a.dt)))
+            for k in range(n):
+                sim.motor(h, F_test * min(1.0, (k + 1) / nr)); mujoco.mj_step(sim.m, sim.d)
+            b = sim.obj_b[o]; po = sim.d.xpos[b].copy(); Ro = sim.d.xmat[b].reshape(3, 3).copy(); con = []
+            for c in sim.d.contact[:sim.d.ncon]:
+                if c.dist >= 5e-4: continue
+                for s_ in 'LR':
+                    fg_ = sim.H[h]['fgeoms'][s_]
+                    if c.geom1 in fg_ and c.geom2 in sim.obj_geoms[o]: nw = c.frame[:3]
+                    elif c.geom2 in fg_ and c.geom1 in sim.obj_geoms[o]: nw = -c.frame[:3]
+                    else: continue
+                    con.append((s_, Ro.T @ (c.pos - po), Ro.T @ nw))
+            ah = Ro.T @ sim.d.xmat[sim.H[h]['b']['hand']].reshape(3, 3)[:, 1]
+            jaw = 2000 * float(np.mean([sim.d.qpos[sim.H[h]['jq'][s]] for s in 'LR']))
+            return con, {'L': -ah, 'R': ah}, 1000 * float(np.linalg.norm(po - pO)), jaw
         C, cst = candidates(ob, rng, a.samples)
         kept = []
         for cand in C:
@@ -473,6 +525,14 @@ def main():
             cand['Fmin'] = fmin_lp(jaw_contacts(cand), ob['com'], s_dir(cand), Ws)
         cst['kept'] = len(kept); cst['load_feasible'] = int(sum(np.isfinite(c['Fmin']) for c in kept))
         cst['Fmin_le_35'] = int(sum(c['Fmin'] <= 35 for c in kept))
+        if a.settle:
+            for cand in kept:
+                con, sd, mv, jw = settle(cand)
+                cand['Fmin_s'] = fmin_lp(con, ob['com'], sd, Ws, MU_T); cand['nc_s'] = [sum(x[0] == s_ for x in con) for s_ in 'LR']
+                cand['moved_mm'] = mv; cand['jaw_s_mm'] = jw
+            cst['settled_feasible'] = int(sum(np.isfinite(c['Fmin_s']) for c in kept))
+            cst['settled_Fmin_le_35'] = int(sum(c['Fmin_s'] <= 35 for c in kept))
+            cst['settled_contacts_median_LR'] = [float(np.median([c['nc_s'][k] for c in kept])) for k in (0, 1)] if kept else None
         # G0: thumb-index midpoint, axis along them, approach from our reference wrist at g
         th = hp['vf1']; ix = hp['index']; a0 = (ix - th) / np.linalg.norm(ix - th); c0 = (th + ix) / 2
         wr = RO.T @ (WP[side][g] - pO); dv = c0 - wr
@@ -482,12 +542,14 @@ def main():
         G0['pen_mm'], G0['pen_other_mm'] = [1000 * x for x in pen(G0, G0['q_open'])]
         G0['pen_pre_mm'] = 1000 * pen(G0, G0['q_open'], back=0.10)[0]
         arms = {'G0': G0}
-        f1 = [c for c in kept if c['Fmin'] <= 35]
+        FK = 'Fmin_s' if a.settle else 'Fmin'                       # F2 S1: select on the settled-contact LP
+        f1 = [c for c in kept if c[FK] <= 35]
         if f1: arms['G1'] = min(f1, key=lambda c: c['D'])
-        fe = [c for c in kept if np.isfinite(c['Fmin'])]
-        if fe: arms['G2'] = min(fe, key=lambda c: (round(c['Fmin'], 6), c['D']))
+        fe = [c for c in kept if np.isfinite(c[FK])]
+        if fe: arms['G2'] = min(fe, key=lambda c: (round(c[FK], 6), c['D']))
         for k, c in arms.items():
-            c['F'] = float(np.clip(2 * c['Fmin'], 10, 70)) if np.isfinite(c['Fmin']) else 70.0
+            fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
+            c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
             c['grasp'] = (c['c'] - TCP * c['R'][:, 2], c['R'])
         sel[h] = dict(object=o, j=j, g=g, end=end, hold_from=h0, onset=on, hp=hp, arms=arms, cand_stats=cst, LF=LF)
         dvh = RO @ (c0 - wr)
@@ -498,6 +560,9 @@ def main():
                                                F_N=round(c['F'], 1), width_mm=round(1000 * c['w'], 1),
                                                approach_up=round(float((RO @ c['R'][:, 2]) @ [0, 0, -1]), 3),
                                                pen_other_mm=round(c.get('pen_other_mm', 0.0), 2),
+                                               **({'Fmin_settled_N': (round(c['Fmin_s'], 2) if np.isfinite(c['Fmin_s']) else None),
+                                                   'settled_contacts_LR': c['nc_s'], 'settle_moved_mm': round(c['moved_mm'], 1),
+                                                   'settle_jaw_mm': round(c['jaw_s_mm'], 1)} if 'Fmin_s' in c else {}),
                                                **({'pen_mm': round(c['pen_mm'], 2), 'pen_pre_mm': round(c['pen_pre_mm'], 2)} if k == 'G0' else {}))
                                        for k, c in arms.items()}))
         print('SELECT', json.dumps(out['holds'][-1]), f'{time.time() - t_start:.0f}s', flush=True)
@@ -513,7 +578,7 @@ def main():
             out['arms'][arm] = dict(missing=[sel[h]['object'] for h in hands if arm not in sel[h]['arms']]); continue
         res = {}
         base = {h: dict(g=sel[h]['g'], end=sel[h]['end'], j=sel[h]['j'], grasp=sel[h]['arms'][arm]['grasp'],
-                        q_open=sel[h]['arms'][arm]['q_open'], F=sel[h]['arms'][arm]['F']) for h in hands}
+                        q_open=sel[h]['arms'][arm]['q_open'], F=sel[h]['arms'][arm]['F'], loop=a.loop) for h in hands}
         cache_exact = None
         for h in hands:
             j = sel[h]['j']; h0, end = sel[h]['hold_from'], sel[h]['end']
@@ -533,9 +598,13 @@ def main():
                 copies.append(dict(auc=round(sc, 4), per_object={o: round(v[0], 4) for o, v in per.items()}, rise_cm=round(rise, 1),
                                    hold_add_median_cm=round(hmed, 1), lift=bool(rise >= 0.5 * rr), on_path=bool(rise >= 0.5 * rr and hmed <= 5.0),
                                    jaw_mm_at_mid=round(2000 * float(JQ[(h0 + end) // 2, h].mean()), 1),
-                                   hand_track_err_mm_max=round(1000 * float(HE[sel[h]['g']:end + 1, h].max()), 1)))
+                                   hand_track_err_mm_max=round(1000 * float(HE[sel[h]['g']:end + 1, h].max()), 1),
+                                   **({'loop_frames': int(rollout.log[2][:, h, 0].sum()),
+                                       'loop_corr_cm_median': round(float(np.median(rollout.log[2][rollout.log[2][:, h, 0] > 0, h, 1])), 1) if rollout.log[2][:, h, 0].any() else None,
+                                       'loop_corr_deg_median': round(float(np.median(rollout.log[2][rollout.log[2][:, h, 0] > 0, h, 2])), 1) if rollout.log[2][:, h, 0].any() else None}
+                                      if a.loop else {})))
                 if c == 0:
-                    np.savez_compressed(f'{a.out}/trace_{arm}.npz', SP=SP, SQ=SQ, JQ=JQ, HE=HE, NC=rollout.log[0], SPR=rollout.log[1])
+                    np.savez_compressed(f'{a.out}/trace_{arm}.npz', SP=SP, SQ=SQ, JQ=JQ, HE=HE, NC=rollout.log[0], SPR=rollout.log[1], CL=rollout.log[2])
             v = np.array([x['auc'] for x in copies])
             res[sel[h]['object']] = dict(mean=round(float(v.mean()), 4), worst2=round(float(np.sort(v)[:2].mean()), 4), exact=copies[0]['auc'],
                                          lift=int(sum(x['lift'] for x in copies)), on_path=int(sum(x['on_path'] for x in copies)),
