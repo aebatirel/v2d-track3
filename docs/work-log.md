@@ -7606,3 +7606,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Holds: 31 included (identical to the preview without pressure maps), 28 with a thumb + index pair (no pair: ep 10 beige
   cup, ep 19 sweeper, ep 30 sweeper).
 - Jobs: 62 (C6 contact, P6 patch; `--arms G1,G2,G4,G5`), `runq6c.sh`, three at a time, CPU here.
+
+## 2026-12-06 18:04 UTC: F6c result
+- **Runs:** 62 (`results/f6c-20261206/runner/jobs.txt`), 17:28–18:01, all exit 0. Code 95d9fa18. Machine: this cloud
+  container (CPU). Outputs `$G/f6c/runs4`; scalars in `results/f6c-20261206/`.
+- **Collector:** `f6c_collect.py $G/f6c results/f6b-20261206/scores.json results/f6c-20261206/collect.json`.
+- **Verdicts:** C1 not falsified (2 / 20 vs 2 / 26; no real difference); C2 not falsified (5 vs 2, one hold); C3 and C4
+  not falsified (37 vs 31). Determinism check: no mismatch (no seen-episode arm repeated an F6b grip).
+- **Post-hoc** (`twist_posthoc.txt`; floor-run sensitivity):
+  - 5 scene-flagged holds, where the object drifts > 2 cm with no gripper;
+  - without them, C3 / C4 is 25 vs 19 and C1 is 1 / 13 vs 2 / 26.
+- **Pot tie-break finding** on F6b's pots: 11.3 mm vs 15.7 mm rim pinch; G5 38 / 48 contact vs F6b 9 / 48. Note
+  appended to F6b's README.
+- **Cost:** GPU $0.18 (measured), CPU $0.

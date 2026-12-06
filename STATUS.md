@@ -1631,3 +1631,24 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Runs: C6 (contact squeeze) and P6 (patch squeeze), `--arms G1,G2,G4,G5`, three at a time from 17:28. Queue log
   `$G/f6c/queue.log`; collector `scripts/f6c_collect.py`.
 - No machine rented. Vast credit $6.27.
+
+## 2026-12-06 18:04 UTC: F6c RESULT (held-out, all 20 eval episodes, GT-free): the patch squeeze helps (+6), but the pipeline carries 3 of 18 new holds; the part rule is not general (`docs/research/grasp-vision-2026-12-03/results/f6c-20261206/`)
+- **Cost:** GPU $0.18 measured (box 64414518, self-destroyed); CPU $0. 62 runs, all exit 0. No machine running; Vast
+  credit $6.27.
+- **Verdicts (unseen cells):**
+  - C1 part rule: body 2 / 20 vs thin 2 / 26. Formally not falsified, no real difference; equal without
+    scene-flagged holds.
+  - C2 G5 > G1: 5 vs 2, one hold decides.
+  - C3 / C4 patch squeeze: 37 vs 31 (no big loss), and 25 vs 19 without scene-flagged holds. Not falsified.
+- **Final pipeline (G5 + patch) on unseen holds:** 37 / 144 copies (26 %; development 51 %); 3 of 18 holds ≥ 6 / 8.
+  - Cups drop mid-hold; spoons twist out of the pinch.
+  - The ep 20 pitcher is a scene error: the reference puts it above its support.
+  - Flat wooden pieces have no candidate.
+- **Finding on F6b's six pots (descriptive):** with a human pair, ties among zero-F_min rim pinches break to an
+  11.3 mm pinch instead of F6b's 15.7 mm one. G5 then holds 38 of 48 at the same 10 N (F6b 9 of 48), 45 of 48 with
+  patch. The failing development pot ep 44 also used the 15.7 mm shape. F6b's "light squeeze" reading is incomplete
+  (note added to the F6b README).
+- **No held-out Track 3 data remains.** Next ideas need new episodes for a clean test:
+  - (hypothesis) break load-check ties by F_min_q or a stability score;
+  - fix references that float objects;
+  - give flat pieces a candidate.
