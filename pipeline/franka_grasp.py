@@ -384,6 +384,10 @@ def main():
     p.add_argument('--squeeze_model', choices=['contact', 'patch', 'soft'], default='contact', help='F7 H9: load check behind '
                    'the squeeze clip(2 F_min, 10, 70): contact = MuJoCo contact normals (as before); patch / soft = pad_contacts(); '
                    'selection is unchanged (it still uses the contact-normal F_min)')
+    p.add_argument('--tiebreak', choices=['D', 'com'], default='D', help='F8 T1: among candidates with equal F_min, G2 / G3 / G4 / G5 '
+                   'take the nearest the human pair (D; candidate order without a pair) or the nearest the object COM (com: '
+                   'grasp centre to COM distance, Roa & Suarez 2015 Q_DCC)')
+    p.add_argument('--no_pair', action='store_true', help='F8: ignore the human pair (as a hold without thumb + index targets)')
     p.add_argument('--dump_cands', action='store_true', help='F8 diagnostic: write cands_h<h>.json (per kept candidate: scalars only, '
                    'F_min, F_min_q, width, approach_up, thin, D, other-object overlap; which arm picked it)')
     p.add_argument('--select_only', action='store_true', help='F8 diagnostic: stop after selection (no rollouts)')
@@ -556,6 +560,7 @@ def main():
         try:                                                              # F5: a hold without a thumb + index target
             pm = ([x for x in pmo if int(x['hold'][0]) == int(ph['hold_from'])] or pmo)[0]; hp = human_pair(pm['targets'])
         except (IndexError, KeyError): hp = None                         # has no human pair: only G2 and G4 exist
+        if a.no_pair: hp = None                                           # F8: the no-pair condition
         side = ph['hand']
         # load on lifted frames (as load_grasp.py / CPU3)
         from scipy.signal import savgol_filter
@@ -632,6 +637,8 @@ def main():
             cand['q_open'] = q_open; cand['pen_other_mm'] = 1000 * po; kept.append(cand)
         for cand in kept:
             cand['D'] = dist_D(cand['c'], cand['a'], hp) if hp is not None else 0.0
+            cand['dcom'] = float(np.linalg.norm(cand['c'] - ob['com']))  # F8 T1: grasp centre to COM (object frame)
+            cand['tb'] = cand['D'] if a.tiebreak == 'D' else cand['dcom']
             con_, sd_ = jaw_contacts(cand), s_dir(cand)
             cand['Fmin'] = fmin_lp(con_, ob['com'], sd_, Ws)
             if a.squeeze_model != 'contact':                          # F7 H9: the squeeze's load check
@@ -665,17 +672,17 @@ def main():
         f1 = [c for c in kept if c[FK] <= 35]
         if f1 and hp is not None: arms['G1'] = min(f1, key=lambda c: c['D'])
         fe = [c for c in kept if np.isfinite(c[FK])]
-        if fe: arms['G2'] = min(fe, key=lambda c: (round(c[FK], 6), c['D']))
+        if fe: arms['G2'] = min(fe, key=lambda c: (round(c[FK], 6), c['tb']))
         fr = [c for c in fe if c['D'] <= a.g3_radius]                # F4 H3: load-aware within a radius of the human pair
-        if fr and hp is not None: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['D']))
+        if fr and hp is not None: arms['G3'] = min(fr, key=lambda c: (round(c[FK], 6), c['tb']))
         fo = [c for c in fe if c.get('pen_other_mm', 0.0) <= a.g4_overlap_mm]   # F5 H5: lowest F_min, no other-object overlap
-        if fo: arms['G4'] = min(fo, key=lambda c: (round(c[FK], 6), c['D']))
+        if fo: arms['G4'] = min(fo, key=lambda c: (round(c[FK], 6), c['tb']))
         thin = thin_part(ob)                                          # F6 H8: G5 body-first
         for c in kept: c['thin'] = thin(c['c'])
         cst['thin_kept'] = int(sum(c['thin'] for c in kept)); cst['slice_widths_cm'] = thin.widths_cm
         g1 = arms.get('G1'); fb = [c for c in fo if not c['thin']]
         if g1 is not None and not g1['thin']: arms['G5'] = g1
-        elif fb: arms['G5'] = min(fb, key=lambda c: (round(c[FK], 6), c['D']))
+        elif fb: arms['G5'] = min(fb, key=lambda c: (round(c[FK], 6), c['tb']))
         elif g1 is not None: arms['G5'] = g1
         elif 'G4' in arms: arms['G5'] = arms['G4']
         for k, c in arms.items():
