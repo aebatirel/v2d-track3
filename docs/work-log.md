@@ -7259,7 +7259,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **New caveat:** 10 ms jaw tunnelling on thin parts (ep 22 cup 9.1 mm, ep 41 pot 14.3 mm, ep 0 lid 17.1 mm at
   19 N). It is gone at 2 ms. The F2 ep 39 pan probe at 57 N shows 0.7 mm.
 
-## 2026-12-06 11:39 UTC: owner "Yes" to F4 (H1 screen, H2 speed-limited close, H3 load-aware grasp); pre-registered
+## 2026-12-06 11:38 UTC: owner "Yes" to F4 (H1 screen, H2 speed-limited close, H3 load-aware grasp); pre-registered
 - **Pre-registration:** `stepF4_prereg.md`.
 - **Code:**
   - `franka_grasp.py --close_speed` (servo target closes at the set speed until both pads touch, then the squeeze);
