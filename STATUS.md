@@ -1488,3 +1488,6 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   on the fresh holds. Arms R0 (F1 rule), R70 (squeeze 70 N), RS (settled contacts + torsion), G1 only, 10 ms.
   - Prep: eps 11 and 40 done at 08:47; the other 11 running detached (`$G/f3/prep.log`, ALLDONE when finished).
   - Next: `f3_holds.py` on all 13 episodes, then `f3_run.sh` per included hold and arm.
+  - **08:56 running:** rollouts done for eps 11 / 40; ep 0 and 13 queued.
+  - `$G/f3/auto.sh` starts each remaining episode once its prep is DONE. It writes AUTODONE to `$G/f3/runs/queue.log`.
+  - Collect with `scripts/f3_collect.py` after merging the `holds_ep*.json`.
