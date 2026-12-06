@@ -7357,7 +7357,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   H5 and H6 are therefore development tests plus ep 44, as stated in the pre-registration.
 - **Jobs:** 117 (`$G/f5/jobs.txt`, primary tests first): H2' 74, H5 22, H6 21. Run three at a time on CPU here.
 
-## 2026-12-06 12:44 UTC: F5 H2'a falsified (first four runs, 10 ms, gated squeeze)
+## 2026-12-06 12:41 UTC: F5 H2'a falsified (first four runs, 10 ms, gated squeeze)
 - ep 22 cup: −0.9 mm, 8 / 8. ep 41 pot: 0.3 mm, 8 / 8. ep 0 pot: 1.2 mm, 0 / 8.
 - **ep 0 lid (R0, 19 N): 5.5 mm at g + 3, on path 4 / 8.**
   - Trace (contacts / jaw mm): the pads touch from g − 6 at about 22–23 mm. From g − 1 to g the jaws go from 21.2 to
