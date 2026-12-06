@@ -1475,3 +1475,12 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - [H] The ownership test renders the occluded cup at its own already-slid estimate, so the occluder's pixels are
     kept. The CPU check before the run used mocap for that pose.
   - No machine running. No further N2b GPU spend proposed.
+
+## 2026-12-06 08:45 UTC: owner "Sure go ahead" (about 08:23): F3 on fresh holds and N2c, both CPU, $0
+- **N2c RESULT** (`docs/research/grasp-vision-2026-12-03/results/n2c-20261206/`): both hypotheses falsified; not
+  adopted.
+  - The anchor never fired on the ep 11 blue cup: its track already jitters 10–15 mm and 3–28° before the beige cup
+    arrives, so the "still" precondition fails.
+  - It harms board 1 in ep 23 / ep 24 (+1.0 / +1.7 mm). It is neutral on the containers.
+  - Three ep 11 fixes are now falsified (A, B, C). No further work is proposed on this case without new evidence.
+- **F3 prep running** (`scripts/f3_prep.sh`, detached, two at a time): 13 fresh E2E episodes.

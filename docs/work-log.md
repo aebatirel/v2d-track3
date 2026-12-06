@@ -7207,3 +7207,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Design evidence (GT-free, ep 11): the left hand touches the blue cup from frame 40 to 100. So the rule cannot
     require "no hand on A". It releases only when a hand moves with A's surface.
   - Smoke test on two synthetic cases only.
+
+## 2026-12-06 08:45 UTC: N2c RESULT: H-C1 and H-C2 falsified (`results/n2c-20261206/README.md`)
+- **Run:** `score_n2c.py` at 028a1d4c, 08:42–08:44, CPU here.
+  ```
+  score_n2c.py inputs_now.json <n1f run> <step3 v2 tree> <T3 public> <scans> meshes/library_v2 n2c/arm results/n2c-20261206/scores.json
+  ```
+- **H-C1:** no anchor on ep 11, so the blue cup is unchanged (8.71 mm; 18.2 % of frames off by more than 20 mm).
+  - Post-hoc: the blue cup's track moves 10–15 mm and 3–28° within the 10 frames before contact (frame 44), so the
+    stillness test fails.
+- **H-C2:** board 1 is worse in ep 23 (3.50 → 4.53 mm) and ep 24 (3.42 → 5.10 mm). Mean +0.096 mm; nothing lost.
+  - Containers: −0.4 to +0.3 mm. ep 18: the pan's arrival at frame 62 was released at once by the left hand's carry.
