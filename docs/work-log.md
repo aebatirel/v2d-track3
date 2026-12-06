@@ -7479,3 +7479,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   drop. ep 3 holds (6 / 8). Spoons are gripped by the handle (all candidates thin): they lift, 0 on path.
 - Not tuned on. The next fix has to be developed on development holds; held-out data for it would need new
   recordings.
+
+## 2026-12-06 14:00 UTC: owner "Go ahead" after the F6b report
+- The report proposed two steps:
+  - (1) the soft-contact force check, CPU, $0;
+  - (2) WiLoR + HACO on the eval videos, one GPU box, about $1, so that human-pair grips (G1) can be tested on eval
+    episodes, where no G1 has run yet.
+- I read "Go ahead" as approval of both, including the stated GPU cost.
+- **Plan:**
+  - H9 (pad-model squeeze), pre-registered and checked on development holds;
+  - in parallel, the GPU box for the 20 eval videos (self-destroying);
+  - Franka prep of the 14 eval episodes not yet prepared;
+  - eval pressure maps on CPU;
+  - F6c pre-registered and frozen before any eval rollout, using arms not yet seen on eval: G1 everywhere, and every
+    arm on the 14 unseen episodes.
