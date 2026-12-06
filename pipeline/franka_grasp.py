@@ -300,6 +300,27 @@ def fmin_lp(con, com, s_dir, Ws, mu_t=0.0):
     return float(r.x[0]) if r.status == 0 else float('inf')
 
 
+PAD_MU_T = 0.005   # F7 H9 soft model: torsion limit per unit normal force (m); (2/3) mu r for a uniform 7.5 mm patch, mu = 1
+
+
+def pad_contacts(con, s_dir, model):
+    """F7 H9 (stepF7_prereg.md): the squeeze's load check with the jaw pushing only along its closing direction.
+    MuJoCo's contact normals at the pad edges can point along the pad face (e.g. up, under a pot's rim), which lets the
+    LP carry the weight on the pad edge with no squeeze (F6b: every rim pinch had F_min 0).
+      patch: every contact point of a pad keeps its position; its normal becomes the pad's closing direction s_dir[s]
+             (REACH, Danielczuk et al. ISRR 2019: the jaw pushes along its approach, pressure weighted by n.a; the
+             pressure distribution over the patch is left free here, as the simulator's contact solver leaves it).
+      soft:  one soft point contact per pad at the centroid of its contact points, normal s_dir[s]; the caller adds the
+             torsion limit PAD_MU_T (Dex-Net-style soft-finger point contact)."""
+    out = []
+    for s in 'LR':
+        P = [p for f, p, _ in con if f == s]
+        if not P: return []
+        if model == 'soft': out.append((s, np.mean(P, 0), s_dir[s]))
+        else: out += [(s, p, s_dir[s]) for p in P]
+    return out
+
+
 # ------------------------------------------------------------------------------------------------------- helpers
 def quat_wxyz(R):
     q = Rot.from_matrix(R).as_quat(); return np.r_[q[3], q[:3]]
@@ -360,6 +381,11 @@ def main():
     p.add_argument('--reanchor', action='store_true', help="F6 H7': over the approach, carry the plan by the object's simulated "
                    'pose (stands in for perceiving the object before grasping); frozen when the close starts at g-8')
     p.add_argument('--holds', type=int, nargs='+', default=None, help='F3: plan only these grasp-lock phases (indices); --g per selected phase')
+    p.add_argument('--squeeze_model', choices=['contact', 'patch', 'soft'], default='contact', help='F7 H9: load check behind '
+                   'the squeeze clip(2 F_min, 10, 70): contact = MuJoCo contact normals (as before); patch / soft = pad_contacts(); '
+                   'selection is unchanged (it still uses the contact-normal F_min)')
+    p.add_argument('--dump_contacts', action='store_true', help='F7 diagnostic: write contacts.json (per selected arm: each jaw '
+                   'contact at the closed width, its normal against the closing direction, its place on the pad)')
     a = p.parse_args(); t_start = time.time(); os.makedirs(a.out, exist_ok=True)
     S = load_scene(a.scene)
     t = pq.read_table(a.ref); names = t.column('object_body_names')[0].as_py()
@@ -371,6 +397,7 @@ def main():
     phases = GL['phases'] if a.holds is None else [GL['phases'][i] for i in a.holds]; assert len(phases) == len(a.g)
     assert not (a.close_speed and a.grasp_speed), 'F4 --close_speed and F5 --grasp_speed are alternatives'
     assert not (a.reanchor and a.loop), 'F6 --reanchor and F2 --loop are alternatives'
+    assert not (a.settle and a.squeeze_model != 'contact'), 'F7 --squeeze_model applies to the unsettled LP only'
     pose0 = {o: (OP[0, names.index(o)], OQ[0, names.index(o)]) for o in S['objects']}
     nsub = int(round(1.0 / FPS / a.dt))
     out = dict(args=vars(a), T=T, substeps=nsub, objects=names, holds=[], floor=None)
@@ -602,9 +629,16 @@ def main():
             cand['q_open'] = q_open; cand['pen_other_mm'] = 1000 * po; kept.append(cand)
         for cand in kept:
             cand['D'] = dist_D(cand['c'], cand['a'], hp) if hp is not None else 0.0
-            cand['Fmin'] = fmin_lp(jaw_contacts(cand), ob['com'], s_dir(cand), Ws)
+            con_, sd_ = jaw_contacts(cand), s_dir(cand)
+            cand['Fmin'] = fmin_lp(con_, ob['com'], sd_, Ws)
+            if a.squeeze_model != 'contact':                          # F7 H9: the squeeze's load check
+                cand['Fmin_q'] = fmin_lp(pad_contacts(con_, sd_, a.squeeze_model), ob['com'], sd_, Ws,
+                                         PAD_MU_T if a.squeeze_model == 'soft' else 0.0)
         cst['kept'] = len(kept); cst['load_feasible'] = int(sum(np.isfinite(c['Fmin']) for c in kept))
         cst['Fmin_le_35'] = int(sum(c['Fmin'] <= 35 for c in kept))
+        if a.squeeze_model != 'contact':
+            cst['Fmin_q_feasible'] = int(sum(np.isfinite(c['Fmin_q']) for c in kept))
+            cst['Fmin_q_le_35'] = int(sum(c['Fmin_q'] <= 35 for c in kept))
         if a.settle:
             for cand in kept:
                 con, sd, mv, jw = settle(cand)
@@ -643,9 +677,22 @@ def main():
         elif 'G4' in arms: arms['G5'] = arms['G4']
         for k, c in arms.items():
             fm = c['Fmin'] if k == 'G0' else c[FK]                    # G0 is unchanged by S
+            if a.squeeze_model != 'contact' and k != 'G0': fm = c['Fmin_q']   # F7 H9: squeeze only; the choice is unchanged
             c['F'] = float(np.clip(2 * fm, 10, 70)) if np.isfinite(fm) else 70.0
             if a.F_fixed is not None: c['F'] = float(a.F_fixed)        # F2 probe P1/P2 (twist capacity vs squeeze)
             c['grasp'] = (c['c'] - TCP * c['R'][:, 2], c['R'])
+        if a.dump_contacts:                                           # F7 diagnostic (scalars per contact; no hand data)
+            dump = {}
+            for k, c in arms.items():
+                rows = []
+                for s_, p_, n_ in jaw_contacts(c):
+                    q_ = c['R'].T @ (p_ - c['c'])                         # gripper frame: x across the pad, y = jaw axis, z = approach
+                    rows.append(dict(finger=s_, n_dot_close=round(float(n_ @ s_dir(c)[s_]), 3),
+                                     n_world_z=round(float((RO @ n_)[2]), 3), pad_x_mm=round(1000 * q_[0], 1),
+                                     jaw_y_mm=round(1000 * q_[1], 1), pad_z_mm=round(1000 * q_[2], 1)))
+                dump[k] = dict(Fmin=(round(c['Fmin'], 2) if np.isfinite(c['Fmin']) else None), width_mm=round(1000 * c['w'], 1),
+                               com_obj_from_grip_mm=[round(1000 * float(x), 1) for x in c['R'].T @ (ob['com'] - c['c'])], contacts=rows)
+            json.dump(dump, open(f'{a.out}/contacts_h{h}.json', 'w'), indent=1)
         sel[h] = dict(object=o, j=j, g=g, end=end, hold_from=h0, onset=on, hp=hp, arms=arms, cand_stats=cst, LF=LF)
         
         out['holds'].append(dict(object=o, hand=side, g=g, onset_recomputed=on, hold=[h0, end], load_frames=len(LF),
@@ -655,6 +702,7 @@ def main():
                                                F_N=round(c['F'], 1), width_mm=round(1000 * c['w'], 1),
                                                approach_up=round(float((RO @ c['R'][:, 2]) @ [0, 0, -1]), 3),
                                                pen_other_mm=round(c.get('pen_other_mm', 0.0), 2), thin=c.get('thin'),
+                                               **({'Fmin_q_N': (round(c['Fmin_q'], 2) if np.isfinite(c['Fmin_q']) else None)} if 'Fmin_q' in c else {}),
                                                **({'Fmin_settled_N': (round(c['Fmin_s'], 2) if np.isfinite(c['Fmin_s']) else None),
                                                    'settled_contacts_LR': c['nc_s'], 'settle_moved_mm': round(c['moved_mm'], 1),
                                                    'settle_jaw_mm': round(c['jaw_s_mm'], 1)} if 'Fmin_s' in c else {}),
