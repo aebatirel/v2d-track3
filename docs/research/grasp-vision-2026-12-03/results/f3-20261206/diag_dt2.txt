@@ -1,0 +1,32 @@
+ 0 white_pot       R0  g110 drift   0.1 | sim-ref g-10  0.1 g  0.5 cm | w 28.4 F   70 up +0.62 | contacts [7, 5, 5, 4, 0, 1] jaw [27.2, 27.2, 27.0, 26.8, -1.4, -1.4] | pen@g+3 1.2 | on 0/8 lift 0/8
+ 0 white_pot       R70 g110 drift   0.1 | sim-ref g-10  0.1 g  0.5 cm | w 28.4 F   70 up +0.62 | contacts [7, 5, 5, 4, 0, 2] jaw [27.2, 27.2, 27.0, 26.8, -1.4, -1.6] | pen@g+3 1.2 | on 0/8 lift 0/8
+ 0 white_pot_lid   R0  g54  drift   2.3 | sim-ref g-10  1.5 g  1.5 cm | w 15.9 F   19 up +0.87 | contacts [2, 6, 6, 6, 7, 4] jaw [19.4, 15.3, 15.9, 16.0, 18.0, 16.2] | pen@g+3 0.6 | on 7/8 lift 7/8
+ 0 white_pot_lid   R70 g54  drift   2.3 | sim-ref g-10  1.5 g  1.6 cm | w 15.9 F   70 up +0.87 | contacts [6, 8, 7, 7, 6, 8] jaw [15.6, 15.4, 15.4, 15.3, 16.0, 15.1] | pen@g+3 0.5 | on 7/8 lift 7/8
+11 beige_cup       R0  g17  drift   9.8 | sim-ref g-10  9.6 g  6.6 cm | w  9.8 F   11 up -0.34 | contacts [0, 0, 0, 0, 0, 2] jaw [-0.6, -0.6, -0.6, -0.6, -0.6, -0.8] | pen@g+3 None | on 0/8 lift 0/8
+11 beige_cup       R70 g17  drift   9.8 | sim-ref g-10  9.6 g  6.6 cm | w  9.8 F   70 up -0.34 | contacts [0, 0, 0, 0, 0, 4] jaw [-1.3, -1.4, -1.4, -1.4, -1.4, -1.4] | pen@g+3 None | on 0/8 lift 0/8
+11 blue_cup        R0  g23  drift   0.2 | sim-ref g-10  0.6 g  0.3 cm | w 69.5 F   10 up +0.50 | contacts [4, 3, 3, 5, 2, 0] jaw [73.3, 72.3, 72.3, 72.3, 71.1, -0.6] | pen@g+3 -2.8 | on 3/8 lift 3/8
+11 blue_cup        R70 g23  drift   0.2 | sim-ref g-10  0.6 g  0.4 cm | w 69.5 F   70 up +0.50 | contacts [5, 6, 6, 5, 3, 0] jaw [71.6, 71.3, 71.2, 71.0, 68.1, -1.4] | pen@g+3 -1.8 | on 4/8 lift 4/8
+13 blue_cup        R0  g2   drift   0.0 | sim-ref g-10  0.0 g  3.3 cm | w 69.6 F   10 up +0.49 | contacts [13, 0, 0, 1, 0, 0] jaw [-13.0, -0.6, -0.6, -0.6, -0.6, -0.6] | pen@g+3 None | on 0/8 lift 0/8
+13 blue_cup        R70 g2   drift   0.0 | sim-ref g-10  0.0 g  5.5 cm | w 69.6 F   70 up +0.49 | contacts [0, 0, 0, 0, 0, 0] jaw [-13.9, -1.4, -1.4, -1.4, -1.4, -1.4] | pen@g+3 None | on 0/8 lift 0/8
+22 blue_cup        R0  g43  drift   0.3 | sim-ref g-10  0.6 g  0.2 cm | w  7.7 F   10 up +1.00 | contacts [7, 6, 10, 8, 6, 6] jaw [9.3, 9.3, 9.3, 9.3, 9.2, 8.8] | pen@g+3 -1.6 | on 8/8 lift 8/8
+22 blue_cup        R70 g43  drift   0.3 | sim-ref g-10  0.6 g  1.9 cm | w  7.7 F   70 up +1.00 | contacts [19, 11, 19, 17, 12, 10] jaw [10.1, 10.8, 10.6, 10.6, 7.6, 7.7] | pen@g+3 -3.1 | on 7/8 lift 8/8
+22 water_pitcher   R0  g36  drift   0.1 | sim-ref g-10  0.3 g  0.6 cm | w 15.9 F   14 up +0.63 | contacts [3, 4, 3, 6, 7, 5] jaw [19.4, 18.2, 17.1, 16.4, 16.5, 17.2] | pen@g+3 -2.3 | on 7/8 lift 8/8
+22 water_pitcher   R70 g36  drift   0.1 | sim-ref g-10  0.3 g  0.6 cm | w 15.9 F   70 up +0.63 | contacts [5, 6, 7, 7, 9, 6] jaw [16.9, 17.0, 15.5, 15.7, 15.4, 17.3] | pen@g+3 -1.1 | on 7/8 lift 8/8
+23 wooden_piece_1  R0  no G1 (floor drift 0.46 cm)
+23 wooden_piece_1  R70 no G1 (floor drift 0.46 cm)
+24 wooden_piece_1  R0  no G1 (floor drift 0.62 cm)
+24 wooden_piece_1  R70 no G1 (floor drift 0.62 cm)
+24 wooden_piece_2  R0  no G1 (floor drift 0.23 cm)
+24 wooden_piece_2  R70 no G1 (floor drift 0.23 cm)
+26 white_pot       R0  g43  drift  13.8 | sim-ref g-10 11.8 g 12.1 cm | w 29.8 F   65 up +0.92 | contacts [0, 0, 0, 0, 0, 0] jaw [-1.3, -1.3, -1.3, -1.3, -1.3, -1.3] | pen@g+3 None | on 0/8 lift 0/8
+26 white_pot       R70 g43  drift  13.8 | sim-ref g-10 11.8 g 12.1 cm | w 29.8 F   70 up +0.92 | contacts [0, 0, 0, 0, 0, 0] jaw [-1.3, -1.4, -1.4, -1.4, -1.4, -1.4] | pen@g+3 None | on 0/8 lift 0/8
+40 mini_dust_pan   R0  g40  drift   0.1 | sim-ref g-10  0.1 g  0.3 cm | w 15.5 F   13 up +0.85 | contacts [2, 2, 5, 0, 0, 0] jaw [20.3, 19.7, 15.5, -0.9, -0.7, -0.7] | pen@g+3 -4.2 | on 0/8 lift 0/8
+40 mini_dust_pan   R70 g40  drift   0.1 | sim-ref g-10  0.1 g  1.6 cm | w 15.5 F   70 up +0.85 | contacts [6, 6, 7, 5, 0, 0] jaw [15.8, 15.8, 15.5, 16.0, -1.4, -1.4] | pen@g+3 -0.3 | on 0/8 lift 6/8
+41 white_pot       R0  g28  drift   0.4 | sim-ref g-10  0.2 g  0.3 cm | w 12.9 F   38 up +0.96 | contacts [5, 7, 9, 9, 7, 6] jaw [13.9, 13.1, 12.9, 13.0, 12.8, 14.0] | pen@g+3 -0.2 | on 8/8 lift 8/8
+41 white_pot       R70 g28  drift   0.4 | sim-ref g-10  0.2 g  0.7 cm | w 12.9 F   70 up +0.96 | contacts [7, 9, 8, 10, 7, 4] jaw [13.0, 12.6, 12.5, 12.6, 12.4, 13.5] | pen@g+3 0.3 | on 8/8 lift 8/8
+42 white_pot       R0  g31  drift   0.4 | sim-ref g-10  0.4 g  1.2 cm | w 29.7 F   32 up +0.05 | contacts [0, 0, 0, 0, 0, 0] jaw [-1.0, -1.1, -1.1, -1.1, -1.1, -1.1] | pen@g+3 None | on 0/8 lift 0/8
+42 white_pot       R70 g31  drift   0.4 | sim-ref g-10  0.4 g  1.9 cm | w 29.7 F   70 up +0.05 | contacts [0, 0, 0, 0, 0, 0] jaw [-1.3, -1.4, -1.4, -1.4, -1.4, -1.4] | pen@g+3 None | on 0/8 lift 0/8
+43 white_pot       R0  g20  drift   0.0 | sim-ref g-10  0.3 g  1.1 cm | w 30.6 F   64 up +0.77 | contacts [6, 6, 6, 6, 8, 3] jaw [29.4, 29.3, 29.3, 29.2, 25.9, 32.3] | pen@g+3 1.3 | on 2/8 lift 7/8
+43 white_pot       R70 g20  drift   0.0 | sim-ref g-10  0.3 g  0.6 cm | w 30.6 F   70 up +0.77 | contacts [6, 12, 6, 6, 6, 3] jaw [29.7, 29.6, 29.7, 29.4, 26.1, 32.1] | pen@g+3 1.0 | on 2/8 lift 7/8
+45 white_pot       R0  g46  drift   0.3 | sim-ref g-10  0.2 g  0.1 cm | w 13.5 F   16 up +0.98 | contacts [5, 5, 3, 3, 6, 4] jaw [14.8, 14.4, 14.6, 14.5, 13.8, 13.8] | pen@g+3 -0.9 | on 8/8 lift 8/8
+45 white_pot       R70 g46  drift   0.3 | sim-ref g-10  0.2 g  0.3 cm | w 13.5 F   70 up +0.98 | contacts [6, 6, 7, 6, 10, 5] jaw [13.7, 13.5, 13.4, 13.4, 12.6, 11.8] | pen@g+3 0.0 | on 8/8 lift 8/8

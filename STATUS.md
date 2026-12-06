@@ -1493,3 +1493,22 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - Collect with `scripts/f3_collect.py` after merging the `holds_ep*.json`.
   - **09:43:** prep and rollouts done for eps 0, 11, 13, 22, 23, 24, 26, 40 and 41 (ep 41's rollouts starting).
     Eps 42–45 are still in prep. No failures so far.
+
+## 2026-12-06 10:17 UTC: F3 RESULT: the squeeze rule does not matter on 16 fresh holds (`docs/research/grasp-vision-2026-12-03/results/f3-20261206/`)
+- **H-F70a falsified:** R0 42 = R70 42 on-path copies. **H-RS falsified:** RS 41. H-F70b (no harm) holds.
+  - At 2 ms: R0 43 = R70 43.
+  - 5 / 16 holds reach ≥ 6 / 8 in every arm.
+- **Failures come before or after the squeeze:**
+  - no feasible two-jaw pose on flat boards (3 holds);
+  - our reference starts the object unstable (2; `support_fill` had flagged both);
+  - hold starts at frame 0 (1);
+  - jaws lose a heavy pot or miss a side-approached one (2);
+  - held, then lost or off the path (2);
+  - the ep 11 blue cup follows our track's false lift (1).
+- **Simulator caveat:** at 10 ms the 15 g fingers close in one or two frames and can tunnel through thin parts
+  (9–17 mm). At 2 ms penetration is ≤ 1.3 mm. F2's ep 39 pan probe is unaffected (0.7 mm).
+- **Proposed, not run:**
+  - H1: the existing flags predict failures;
+  - H2: cap the jaw closing speed;
+  - H3: a load-aware grasp choice for heavy pots.
+- No machine running. Cost $0.

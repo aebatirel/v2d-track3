@@ -7244,3 +7244,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     ramp from g − 8) has no room, so the gripper jumps 10 cm and closes in about one frame. Max hand-tracking error
     is about 37 mm and the jaws close empty.
   - **ep 0 white pot:** F_min 34.9 N, so the F1 rule already squeezes at 70 N, and nothing lifts.
+
+## 2026-12-06 10:17 UTC: F3 RESULT (`results/f3-20261206/README.md`)
+- **Runs:** `scripts/f3_run.sh` at 3d738ed0, one hold at a time, G1 only, 8 copies. 16 holds × R0 / R70 / RS at
+  10 ms (48 runs), plus R0 / R70 at 2 ms (32 runs).
+  - CPU here, 08:48–10:13. Prep via `f3_prep.sh`, 08:27–10:07.
+- **Verdicts:**
+  - H-F70a falsified (42 vs 42);
+  - H-F70b not falsified (largest loss is 1 copy);
+  - H-RS falsified (41 vs 42).
+  - Sign test, R70 vs R0: 1 better, 2 worse, 10 tied.
+- **Post-hoc (`f3_diag.py`, GT-free):** the 11 failing holds fail on reachability, start stability, timing or carry,
+  not on squeeze. Even on the 8 holds where the jaws touch the object, the totals are 42 / 42 / 41.
+- **New caveat:** 10 ms jaw tunnelling on thin parts (ep 22 cup 9.1 mm, ep 41 pot 14.3 mm, ep 0 lid 17.1 mm at
+  19 N). It is gone at 2 ms. The F2 ep 39 pan probe at 57 N shows 0.7 mm.

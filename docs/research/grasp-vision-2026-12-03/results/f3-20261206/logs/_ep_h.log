@@ -1,0 +1,6 @@
+usage: franka_grasp.py [-h] --scene SCENE --ref REF --gl GL --pm PM --hand_dir
+                       HAND_DIR --out OUT --g G [G ...] [--dt DT]
+                       [--samples SAMPLES] [--copies COPIES] [--floor_only]
+                       [--arms ARMS] [--torsion] [--settle] [--loop]
+                       [--F_fixed F_FIXED] [--holds HOLDS [HOLDS ...]]
+franka_grasp.py: error: argument --holds: expected at least one argument
