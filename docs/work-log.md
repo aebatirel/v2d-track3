@@ -7506,3 +7506,20 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **Command:**
   `V2D_COMMIT=dac634a8b0c02e528e5962cf614fb475cadfff19 SETUP=none DISK=80 ops/vast.sh create 49416072 20261206-evalmano-dac634a 'bash ops/jobs/gcp_p1_mano_eval.sh'`
   - Instance 64414518, $0.264/h.
+
+## 2026-12-06 14:42 UTC: F7 / H9 pre-registered and started (development holds, CPU, $0)
+- **Evidence first** (`results/f7-20261206/diag/contact_summary.txt`, selection only, `--arms NONE --dump_contacts`):
+  - the four development G5 grips with F_min 0 (ep 42, 27, 44 pots; ep 40 dust pan) each have 2–3 pad contacts whose
+    MuJoCo normal is almost perpendicular to the closing direction (n · a ≤ 0.12);
+  - the pot grips with F_min > 0 have none;
+  - ep 40's G1 has 5 and still needs 6.5 N, so such contacts are not sufficient on their own.
+- **Literature:** REACH (Danielczuk et al., ISRR 2019). The parallel-jaw pad is an area contact, pressure ∝ n̂ · â,
+  and a QP checks the gravity wrench. Recall 0.72 against 0.55 for a soft point contact, at similar precision.
+  - MuJoCo 3.8.1 has multi-contact convex collision on by default.
+- **Code:** `--squeeze_model {contact, patch, soft}` (default unchanged) and `--dump_contacts`.
+  - Synthetic LP check (`scripts/h9_lp_test.py`): patch 21 N, soft 70.5 N on a made-up 0.33 kg rim pinch.
+- **Pre-registration:** `stepF7_prereg.md`, frozen at 4f9891ad (14:42) with the collector `scripts/f7_collect.py`.
+  - H9a: mechanism. H9b: no harm, ≥ 68 of F6a's 71. H9c: ep 44 gains ≥ 3.
+  - F6c decision rule: patch if its H9b holds, else soft, else the old model.
+- **Runs:** 50 (22 holds × G5 × patch / soft, plus G1 on ep 42 / 27 / 40), `runq7.sh`, three at a time, started 14:42.
+- **GPU box 64414518:** running its setup stages (watcher in the background).
