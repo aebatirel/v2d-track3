@@ -46,7 +46,8 @@ is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Infer
 
 Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PUBLIC --scans SCAN_ROOT
        --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--anchor] [--eps 18,39]
---dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files."""
+--dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files.
+--gt none (F6c, 2026-12-06): eval episodes; the diagnostic side is skipped and no parquet's object poses are read."""
 import argparse
 import json
 import sys
@@ -329,6 +330,10 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                                         **{L + '_n': Nm for L, _, Nm in C})
             rows_out.append(r)
 
+    if str(gt_root) == 'none':   # F6c (2026-12-06): eval episodes; no ground truth exists or is read, no diagnostic side
+        for h in holds:
+            h['path_error_mm'] = h['tracked'] = None
+        return holds, rows_out
     # ---------------- diagnostic side [D]: ground truth, after inference ----------------
     rows = pq.read_table(Path(gt_root) / 'data' / 'chunk-000' / f'episode_{ep:06d}.parquet',
                          columns=['observation.objects']).column('observation.objects').to_pylist()
@@ -502,6 +507,11 @@ def main():
         Rs += r
         print(ep, 'holds', len(h), 'lifted', sum(x.get('lifted', False) for x in r),
               [x.get('fit_seconds') for x in h], flush=True)
+    if a.gt == 'none':   # F6c: inference only (eval episodes)
+        out = {'definitions': __doc__.split('Usage:')[0], 'summary': None, 'holds': Hs, 'per_frame': Rs, 'verdict': None}
+        json.dump(out, open(a.out, 'w'), indent=1, default=float)
+        print('GT-free run: holds', len(Hs), 'lifted frames', sum(x.get('lifted', False) for x in Rs))
+        return
     out = {'definitions': __doc__.split('Usage:')[0], 'summary': summarise(Hs, Rs), 'holds': Hs, 'per_frame': Rs}
     out['verdict'] = verdict(out['summary'])
     json.dump(out, open(a.out, 'w'), indent=1, default=float)
