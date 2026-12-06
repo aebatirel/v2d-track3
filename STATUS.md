@@ -1494,7 +1494,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - **09:43:** prep and rollouts done for eps 0, 11, 13, 22, 23, 24, 26, 40 and 41 (ep 41's rollouts starting).
     Eps 42–45 are still in prep. No failures so far.
 
-## 2026-12-06 10:17 UTC: F3 RESULT: the squeeze rule does not matter on 16 fresh holds (`docs/research/grasp-vision-2026-12-03/results/f3-20261206/`)
+## 2026-12-06 10:16 UTC: F3 RESULT: the squeeze rule does not matter on 16 fresh holds (`docs/research/grasp-vision-2026-12-03/results/f3-20261206/`)
 - **H-F70a falsified:** R0 42 = R70 42 on-path copies. **H-RS falsified:** RS 41. H-F70b (no harm) holds.
   - At 2 ms: R0 43 = R70 43.
   - 5 / 16 holds reach ≥ 6 / 8 in every arm.

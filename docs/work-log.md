@@ -7245,7 +7245,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
     is about 37 mm and the jaws close empty.
   - **ep 0 white pot:** F_min 34.9 N, so the F1 rule already squeezes at 70 N, and nothing lifts.
 
-## 2026-12-06 10:17 UTC: F3 RESULT (`results/f3-20261206/README.md`)
+## 2026-12-06 10:16 UTC: F3 RESULT (`results/f3-20261206/README.md`)
 - **Runs:** `scripts/f3_run.sh` at 3d738ed0, one hold at a time, G1 only, 8 copies. 16 holds × R0 / R70 / RS at
   10 ms (48 runs), plus R0 / R70 at 2 ms (32 runs).
   - CPU here, 08:48–10:13. Prep via `f3_prep.sh`, 08:27–10:07.
