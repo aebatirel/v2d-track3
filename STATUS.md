@@ -1600,3 +1600,15 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - Output: HF store `runs/20261206-evalmano-dac634a/results/gcp_p1_mano_eval/wilor_haco/`. The box destroys itself.
 - **CPU, in parallel:** H9 (each pad as one soft contact in the squeeze rule), pre-registered and tested on development
   holds only; then Franka prep of the 14 other eval episodes and the F6c pre-registration.
+
+## 2026-12-06 14:54 UTC: F7 / H9 RESULT (development, CPU, $0): the pad-normal load check raises rim-pinch squeezes; total 71 → 74; F6c will use the patch model (`docs/research/grasp-vision-2026-12-03/results/f7-20261206/`)
+- 50 runs, all exit 0, 14:42–14:53. Pre-registered in `stepF7_prereg.md` (4f9891ad).
+- **Patch** (each pad's contact points with the pad normal): H9a 3 of 4 (rim pinches now ask for 12–16 N, so a
+  23–33 N squeeze), H9b 74 vs 71 with no big loss, H9c ep 44 pot 2 → 6. All not falsified.
+- **Soft** (one soft point contact per pad): 4 of 4, 73, ep 44 2 → 7. Often hits the 70 N cap; the dust pan drops to 0.
+- Gains: ep 12 blue cup 0 → 4, ep 44 pot 2 → 6. Loss: ep 40 dust pan 3 → 2. Everything else identical.
+- Post-hoc: on ep 44 the pot no longer swings out (6–8° against 26–39° with the 10 N squeeze), the F6b failure mode.
+- G1 on the three handle grips stays 0 / 8 either way: squeeze does not rescue handle grips.
+- **Decision (pre-registered rule): F6c uses `--squeeze_model patch`.**
+- Still running: GPU box 64414518 (WiLoR + HACO on the eval videos) and the Franka prep of the 14 other eval episodes.
+  Next: F6c pre-registration, frozen before any eval rollout.

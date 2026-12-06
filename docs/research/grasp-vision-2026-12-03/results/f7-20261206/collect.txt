@@ -1,0 +1,93 @@
+{
+ "H9a_patch": {
+  "holds": [
+   [
+    40,
+    7.0
+   ],
+   [
+    42,
+    16.34
+   ],
+   [
+    27,
+    13.5
+   ],
+   [
+    44,
+    11.64
+   ]
+  ],
+  "hits": 3,
+  "verdict": "not falsified"
+ },
+ "H9b_patch": {
+  "total": 74,
+  "base_total": 71,
+  "big_losses": [],
+  "all_ran": true,
+  "verdict": "not falsified"
+ },
+ "H9c_patch": {
+  "base": 2,
+  "new": 6,
+  "verdict": "not falsified"
+ },
+ "H9a_soft": {
+  "holds": [
+   [
+    40,
+    61.81
+   ],
+   [
+    42,
+    null
+   ],
+   [
+    27,
+    106.37
+   ],
+   [
+    44,
+    27.47
+   ]
+  ],
+  "hits": 4,
+  "verdict": "not falsified"
+ },
+ "H9b_soft": {
+  "total": 73,
+  "base_total": 71,
+  "big_losses": [],
+  "all_ran": true,
+  "verdict": "not falsified"
+ },
+ "H9c_soft": {
+  "base": 2,
+  "new": 7,
+  "verdict": "not falsified"
+ },
+ "F6c_squeeze_model": "patch"
+}
+f3 ep 0 h0 white_pot       G5 base 0 (Fmin 34.88) | patch 0 (0) Fq 35.08 F 70.0 | soft 0 (0) Fq 60.69 F 70.0
+f3 ep 0 h1 white_pot_lid   G5 base 7 (Fmin 9.41) | patch 7 (7) Fq 8.99 F 18.0 | soft 7 (7) Fq 18.57 F 37.1
+f3 ep11 h0 beige_cup       G5 base 0 (Fmin 5.46) | patch 0 (0) Fq 5.45 F 10.9 | soft 0 (0) Fq 31.74 F 63.5
+f3 ep11 h1 blue_cup        G5 base 3 (Fmin 2.55) | patch 3 (3) Fq 2.9 F 10.0 | soft 4 (4) Fq 6.33 F 12.7
+f3 ep13 h0 blue_cup        G5 base 0 (Fmin 2.91) | patch 0 (0) Fq 13.24 F 26.5 | soft 0 (0) Fq 18.52 F 37.0
+f3 ep22 h0 blue_cup        G5 base 8 (Fmin 3.34) | patch 8 (8) Fq 2.91 F 10.0 | soft 8 (8) Fq 12.42 F 24.8
+f3 ep22 h1 water_pitcher   G5 base 7 (Fmin 7.03) | patch 7 (8) Fq 12.32 F 24.6 | soft 7 (8) Fq 72.11 F 70.0
+f3 ep23 h0 wooden_piece_1  G5 base None (Fmin None) | patch None (None) Fq None F None | soft None (None) Fq None F None
+f3 ep24 h0 wooden_piece_1  G5 base None (Fmin None) | patch None (None) Fq None F None | soft None (None) Fq None F None
+f3 ep24 h1 wooden_piece_2  G5 base None (Fmin None) | patch None (None) Fq None F None | soft None (None) Fq None F None
+f3 ep26 h0 white_pot       G5 base 0 (Fmin 32.49) | patch 0 (0) Fq 28.06 F 56.1 | soft 0 (0) Fq 55.77 F 70.0
+f3 ep40 h0 mini_dust_pan   G5 base 3 (Fmin 0.0) | patch 2 (6) Fq 7.0 F 14.0 | soft 0 (6) Fq 61.81 F 70.0 | G1 base 0 patch 0 (4) Fq 17.23 F 34.5 soft 0 (6) Fq 35.48 F 70.0
+f3 ep41 h0 white_pot       G5 base 8 (Fmin 19.01) | patch 8 (8) Fq 15.67 F 31.3 | soft 8 (8) Fq 66.29 F 70.0
+f3 ep42 h0 white_pot       G5 base 8 (Fmin 0.0) | patch 8 (8) Fq 16.34 F 32.7 | soft 8 (8) Fq None F 70.0 | G1 base 0 patch 0 (0) Fq 14.93 F 29.9 soft 0 (0) Fq 27.11 F 54.2
+f3 ep43 h0 white_pot       G5 base 2 (Fmin 32.23) | patch 2 (7) Fq 31.85 F 63.7 | soft 2 (7) Fq 62.64 F 70.0
+f3 ep45 h0 white_pot       G5 base 8 (Fmin 8.25) | patch 8 (8) Fq 8.26 F 16.5 | soft 8 (8) Fq 24.94 F 49.9
+f4 ep 2 h0 white_pot       G5 base 0 (Fmin 28.03) | patch 0 (0) Fq 28.3 F 56.6 | soft 0 (0) Fq 52.33 F 70.0
+f4 ep 2 h1 white_pot_lid   G5 base 2 (Fmin 9.65) | patch 2 (4) Fq 9.61 F 19.2 | soft 2 (4) Fq 19.66 F 39.3
+f4 ep12 h0 blue_cup        G5 base 0 (Fmin 0.27) | patch 4 (7) Fq 19.46 F 38.9 | soft 5 (7) Fq None F 70.0
+f4 ep21 h0 blue_cup        G5 base 7 (Fmin 6.98) | patch 7 (7) Fq 6.08 F 12.2 | soft 7 (7) Fq 118.22 F 70.0
+f4 ep27 h0 white_pot       G5 base 8 (Fmin 0.0) | patch 8 (8) Fq 13.5 F 27.0 | soft 7 (8) Fq 106.37 F 70.0 | G1 base 0 patch 0 (1) Fq 24.72 F 49.4 soft 0 (1) Fq 48.76 F 70.0
+f3 ep44 h0 white_pot       G5 base 2 (Fmin 0.0) | patch 6 (7) Fq 11.64 F 23.3 | soft 7 (7) Fq 27.47 F 54.9

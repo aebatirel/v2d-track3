@@ -1,0 +1,787 @@
+{
+ "verdicts": {
+  "H9a_patch": {
+   "holds": [
+    [
+     40,
+     7.0
+    ],
+    [
+     42,
+     16.34
+    ],
+    [
+     27,
+     13.5
+    ],
+    [
+     44,
+     11.64
+    ]
+   ],
+   "hits": 3,
+   "verdict": "not falsified"
+  },
+  "H9b_patch": {
+   "total": 74,
+   "base_total": 71,
+   "big_losses": [],
+   "all_ran": true,
+   "verdict": "not falsified"
+  },
+  "H9c_patch": {
+   "base": 2,
+   "new": 6,
+   "verdict": "not falsified"
+  },
+  "H9a_soft": {
+   "holds": [
+    [
+     40,
+     61.81
+    ],
+    [
+     42,
+     null
+    ],
+    [
+     27,
+     106.37
+    ],
+    [
+     44,
+     27.47
+    ]
+   ],
+   "hits": 4,
+   "verdict": "not falsified"
+  },
+  "H9b_soft": {
+   "total": 73,
+   "base_total": 71,
+   "big_losses": [],
+   "all_ran": true,
+   "verdict": "not falsified"
+  },
+  "H9c_soft": {
+   "base": 2,
+   "new": 7,
+   "verdict": "not falsified"
+  },
+  "F6c_squeeze_model": "patch"
+ },
+ "rows": [
+  {
+   "set": "f3",
+   "ep": 0,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 0,
+   "G5_base_Fmin": 34.88,
+   "G1_base": 0,
+   "patch": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 34.88,
+     "Fmin_q_N": 35.08,
+     "F_N": 70.0,
+     "width_mm": 28.4,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 34.88,
+     "Fmin_q_N": 60.69,
+     "F_N": 70.0,
+     "width_mm": 28.4,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 0,
+   "phase": 1,
+   "object": "white_pot_lid",
+   "G5_base": 7,
+   "G5_base_Fmin": 9.41,
+   "G1_base": 7,
+   "patch": {
+    "on": 7,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 9.41,
+     "Fmin_q_N": 8.99,
+     "F_N": 18.0,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 7,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 9.41,
+     "Fmin_q_N": 18.57,
+     "F_N": 37.1,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 11,
+   "phase": 0,
+   "object": "beige_cup",
+   "G5_base": 0,
+   "G5_base_Fmin": 5.46,
+   "G1_base": 0,
+   "patch": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 5.46,
+     "Fmin_q_N": 5.45,
+     "F_N": 10.9,
+     "width_mm": 9.8,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 5.46,
+     "Fmin_q_N": 31.74,
+     "F_N": 63.5,
+     "width_mm": 9.8,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 11,
+   "phase": 1,
+   "object": "blue_cup",
+   "G5_base": 3,
+   "G5_base_Fmin": 2.55,
+   "G1_base": 3,
+   "patch": {
+    "on": 3,
+    "lift": 3,
+    "sel": {
+     "Fmin_N": 2.55,
+     "Fmin_q_N": 2.9,
+     "F_N": 10.0,
+     "width_mm": 69.5,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 4,
+    "lift": 4,
+    "sel": {
+     "Fmin_N": 2.55,
+     "Fmin_q_N": 6.33,
+     "F_N": 12.7,
+     "width_mm": 69.5,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 13,
+   "phase": 0,
+   "object": "blue_cup",
+   "G5_base": 0,
+   "G5_base_Fmin": 2.91,
+   "G1_base": 0,
+   "patch": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 2.91,
+     "Fmin_q_N": 13.24,
+     "F_N": 26.5,
+     "width_mm": 69.6,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 2.91,
+     "Fmin_q_N": 18.52,
+     "F_N": 37.0,
+     "width_mm": 69.6,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 22,
+   "phase": 0,
+   "object": "blue_cup",
+   "G5_base": 8,
+   "G5_base_Fmin": 3.34,
+   "G1_base": 8,
+   "patch": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 3.34,
+     "Fmin_q_N": 2.91,
+     "F_N": 10.0,
+     "width_mm": 7.7,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 3.34,
+     "Fmin_q_N": 12.42,
+     "F_N": 24.8,
+     "width_mm": 7.7,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 22,
+   "phase": 1,
+   "object": "water_pitcher",
+   "G5_base": 7,
+   "G5_base_Fmin": 7.03,
+   "G1_base": 7,
+   "patch": {
+    "on": 7,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 7.03,
+     "Fmin_q_N": 12.32,
+     "F_N": 24.6,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 7,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 7.03,
+     "Fmin_q_N": 72.11,
+     "F_N": 70.0,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 23,
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "G5_base": null,
+   "G5_base_Fmin": null,
+   "G1_base": null,
+   "patch": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   },
+   "soft": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 24,
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "G5_base": null,
+   "G5_base_Fmin": null,
+   "G1_base": null,
+   "patch": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   },
+   "soft": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 24,
+   "phase": 1,
+   "object": "wooden_piece_2",
+   "G5_base": null,
+   "G5_base_Fmin": null,
+   "G1_base": null,
+   "patch": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   },
+   "soft": {
+    "on": null,
+    "lift": null,
+    "sel": null
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 26,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 0,
+   "G5_base_Fmin": 32.49,
+   "G1_base": 0,
+   "patch": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 32.49,
+     "Fmin_q_N": 28.06,
+     "F_N": 56.1,
+     "width_mm": 29.8,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 32.49,
+     "Fmin_q_N": 55.77,
+     "F_N": 70.0,
+     "width_mm": 29.8,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 40,
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "G5_base": 3,
+   "G5_base_Fmin": 0.0,
+   "G1_base": 0,
+   "patch": {
+    "on": 2,
+    "lift": 6,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 7.0,
+     "F_N": 14.0,
+     "width_mm": 10.3,
+     "thin": false
+    }
+   },
+   "patch_G1": {
+    "on": 0,
+    "lift": 4,
+    "sel": {
+     "Fmin_N": 6.46,
+     "Fmin_q_N": 17.23,
+     "F_N": 34.5,
+     "width_mm": 15.5,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 6,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 61.81,
+     "F_N": 70.0,
+     "width_mm": 10.3,
+     "thin": false
+    }
+   },
+   "soft_G1": {
+    "on": 0,
+    "lift": 6,
+    "sel": {
+     "Fmin_N": 6.46,
+     "Fmin_q_N": 35.48,
+     "F_N": 70.0,
+     "width_mm": 15.5,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 41,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 8,
+   "G5_base_Fmin": 19.01,
+   "G1_base": 8,
+   "patch": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 19.01,
+     "Fmin_q_N": 15.67,
+     "F_N": 31.3,
+     "width_mm": 12.9,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 19.01,
+     "Fmin_q_N": 66.29,
+     "F_N": 70.0,
+     "width_mm": 12.9,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 42,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 8,
+   "G5_base_Fmin": 0.0,
+   "G1_base": 0,
+   "patch": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 16.34,
+     "F_N": 32.7,
+     "width_mm": 11.3,
+     "thin": false
+    }
+   },
+   "patch_G1": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 15.9,
+     "Fmin_q_N": 14.93,
+     "F_N": 29.9,
+     "width_mm": 29.7,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": null,
+     "F_N": 70.0,
+     "width_mm": 11.3,
+     "thin": false
+    }
+   },
+   "soft_G1": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 15.9,
+     "Fmin_q_N": 27.11,
+     "F_N": 54.2,
+     "width_mm": 29.7,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 43,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 2,
+   "G5_base_Fmin": 32.23,
+   "G1_base": 2,
+   "patch": {
+    "on": 2,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 32.23,
+     "Fmin_q_N": 31.85,
+     "F_N": 63.7,
+     "width_mm": 30.6,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 2,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 32.23,
+     "Fmin_q_N": 62.64,
+     "F_N": 70.0,
+     "width_mm": 30.6,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 45,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 8,
+   "G5_base_Fmin": 8.25,
+   "G1_base": 8,
+   "patch": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 8.25,
+     "Fmin_q_N": 8.26,
+     "F_N": 16.5,
+     "width_mm": 13.5,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 8.25,
+     "Fmin_q_N": 24.94,
+     "F_N": 49.9,
+     "width_mm": 13.5,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f4",
+   "ep": 2,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 0,
+   "G5_base_Fmin": 28.03,
+   "G1_base": 0,
+   "patch": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 28.03,
+     "Fmin_q_N": 28.3,
+     "F_N": 56.6,
+     "width_mm": 31.9,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 0,
+    "lift": 0,
+    "sel": {
+     "Fmin_N": 28.03,
+     "Fmin_q_N": 52.33,
+     "F_N": 70.0,
+     "width_mm": 31.9,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f4",
+   "ep": 2,
+   "phase": 1,
+   "object": "white_pot_lid",
+   "G5_base": 2,
+   "G5_base_Fmin": 9.65,
+   "G1_base": 2,
+   "patch": {
+    "on": 2,
+    "lift": 4,
+    "sel": {
+     "Fmin_N": 9.65,
+     "Fmin_q_N": 9.61,
+     "F_N": 19.2,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 2,
+    "lift": 4,
+    "sel": {
+     "Fmin_N": 9.65,
+     "Fmin_q_N": 19.66,
+     "F_N": 39.3,
+     "width_mm": 15.9,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f4",
+   "ep": 12,
+   "phase": 0,
+   "object": "blue_cup",
+   "G5_base": 0,
+   "G5_base_Fmin": 0.27,
+   "G1_base": 0,
+   "patch": {
+    "on": 4,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 0.27,
+     "Fmin_q_N": 19.46,
+     "F_N": 38.9,
+     "width_mm": 5.9,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 5,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 0.27,
+     "Fmin_q_N": null,
+     "F_N": 70.0,
+     "width_mm": 5.9,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f4",
+   "ep": 21,
+   "phase": 0,
+   "object": "blue_cup",
+   "G5_base": 7,
+   "G5_base_Fmin": 6.98,
+   "G1_base": 7,
+   "patch": {
+    "on": 7,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 6.98,
+     "Fmin_q_N": 6.08,
+     "F_N": 12.2,
+     "width_mm": 8.5,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 7,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 6.98,
+     "Fmin_q_N": 118.22,
+     "F_N": 70.0,
+     "width_mm": 8.5,
+     "thin": false
+    }
+   }
+  },
+  {
+   "set": "f4",
+   "ep": 27,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 8,
+   "G5_base_Fmin": 0.0,
+   "G1_base": 0,
+   "patch": {
+    "on": 8,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 13.5,
+     "F_N": 27.0,
+     "width_mm": 9.2,
+     "thin": false
+    }
+   },
+   "patch_G1": {
+    "on": 0,
+    "lift": 1,
+    "sel": {
+     "Fmin_N": 28.27,
+     "Fmin_q_N": 24.72,
+     "F_N": 49.4,
+     "width_mm": 27.8,
+     "thin": true
+    }
+   },
+   "soft": {
+    "on": 7,
+    "lift": 8,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 106.37,
+     "F_N": 70.0,
+     "width_mm": 9.2,
+     "thin": false
+    }
+   },
+   "soft_G1": {
+    "on": 0,
+    "lift": 1,
+    "sel": {
+     "Fmin_N": 28.27,
+     "Fmin_q_N": 48.76,
+     "F_N": 70.0,
+     "width_mm": 27.8,
+     "thin": true
+    }
+   }
+  },
+  {
+   "set": "f3",
+   "ep": 44,
+   "phase": 0,
+   "object": "white_pot",
+   "G5_base": 2,
+   "G5_base_Fmin": 0.0,
+   "G1_base": null,
+   "patch": {
+    "on": 6,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 11.64,
+     "F_N": 23.3,
+     "width_mm": 15.7,
+     "thin": false
+    }
+   },
+   "soft": {
+    "on": 7,
+    "lift": 7,
+    "sel": {
+     "Fmin_N": 0.0,
+     "Fmin_q_N": 27.47,
+     "F_N": 54.9,
+     "width_mm": 15.7,
+     "thin": false
+    }
+   }
+  }
+ ]
+}

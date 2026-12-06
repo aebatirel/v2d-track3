@@ -7545,3 +7545,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   from 14:50.
   - Eps 10 and 25 use `20261024-pack-31ef267`'s support-filled references; their pack runs stored none.
   - The six F6b episodes are linked from `$G/f6e`, unchanged.
+
+## 2026-12-06 14:54 UTC: F7 / H9 result (development holds, CPU, $0)
+- **Runs:** 50 (`results/f7-20261206/runner/jobs.txt`), `runq7.sh`, three at a time, 14:42–14:53, all exit 0. Code
+  4f9891ad. Machine: this cloud container (CPU). Outputs `$G/f3/runs4`, `$G/f4/runs4` (tags Q9, S9, QG, SG); scalars in
+  `results/f7-20261206/`.
+- **Collector:** `f7_collect.py $G results/f6-20261206/collect_all.json results/f7-20261206/collect.json`.
+- **Verdicts:** patch H9a 3 / 4, H9b 74 (base 71), H9c 2 → 6; soft H9a 4 / 4, H9b 73, H9c 2 → 7. All not falsified.
+  Pre-registered rule → F6c uses patch.
+- **Post-hoc twist** (`twist_changed.txt`): ep 44 pot swing at g + 20 26° → 6° (patch); ep 40 dust pan still drops.
+- **Cost:** $0.
