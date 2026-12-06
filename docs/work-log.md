@@ -7591,3 +7591,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   depth anchor's signed distance to the white-pot scan (8.9 MB mesh). The unseen episodes have no pot and run faster.
 - ep 1 is last in the queue. Its dump from the serial run (same code and arguments, 15:20–15:21) is complete, so a
   watcher (`skip_ep1.sh`) stops the rerun at start and keeps that dump. pm_targets reads only the dump.
+
+## 2026-12-06 16:30 UTC: eval pressure maps 9 of 19 done; pm_targets tested on eps 8 and 10
+- Done by 16:27: eps 3, 5, 6, 8, 10, 14, 15, 16, 20, all rc 0 (pot episodes 20–60 min each, the others 6–11 min).
+- `pm_targets.py` run early on eps 8 and 10 to catch errors (inference input, no rollout): rc 0. Hold labels: ep 8
+  beige cup without an index label (no human pair), ep 8 pot thumb + index; ep 10 beige cup without index, blue cup
+  thumb + index.
+- **Slip:** that check tailed the pm_targets log, which printed two per-finger target points (object-frame position,
+  normal, force) into the session transcript. They are MANO-derived. Nothing went to git. Later checks print label
+  names and counts only.
