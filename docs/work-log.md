@@ -7703,3 +7703,23 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   (SECOND-Grasp), gripper-agnostic point-displacement policies (arXiv 2404.09150), a force-aware shared contact
   representation (arXiv 2606.15516, preprint). Search snippets only; full texts not read.
 - Franka score summary assembled for the owner (development and held-out; see STATUS 2026-12-07 entry).
+
+## 2026-12-07 09:42 UTC: G (owner "build all"): pre-registered, first three verdicts (CPU, $0)
+- Pre-registration `stepG_prereg.md` frozen at 635a0205 (09:38) before any G computation. October prior work read first
+  (approach 3: classifier, key-pinch seed, portfolio P1), so G4's prediction is stated there.
+- Sharpa searches started 09:39:55 in two lanes (`$G/gsharpa/lanes.sh`, runner `scripts/g_sharpa_run.sh` at 635a0205,
+  OMP 2 each): lane 1 S18, U18, T39; lane 2 T18, S39, U39. Outputs `$G/gsharpa/`.
+- E2E per-episode pressure maps fetched from the HF store (`runs/cpu-20261205-e2e-0a8c001`, store commit cda55be4) to
+  `$G/gspec/e2e_dl/` (scratch; per-frame records stay out of git).
+- **G1 / H13 falsified** (`scripts/g1_band.py`; `results/g-20261207/g1_band.*`): AUROC for tracking failure 0.529 on
+  step-1 holds (38 included, 9 failures) and 0.529 on E2E (39, 5). The 3g band flags pots held at the rim, boards, dust
+  pans held at the handle and the pitcher in both data sets, tracked or not: it measures how far the grasp is from the
+  COM, not whether the track is right.
+  - Collector fix before the B verdict: the E2E untracked list keys holds by length (end − start), not start frame;
+    the first run matched 0 of 5. Fixed in the script; the threshold and data are unchanged.
+- **G2 / H-G2a falsified** (`scripts/g2_type.py`): palm load share vs Hands23 power / precision AUROC 0.443 (38 holds:
+  17 / 21); κ −0.03; agreement 0.53. Our rule calls only 5 holds power: the minimum-force solution rarely loads the palm.
+  Post-hoc (labelled): palm CONTACT presence instead of load share, AUROC 0.518 (`g2_posthoc_palm_contact.txt`).
+- **G3 / H12-F falsified** (`scripts/g3_franka_d.py`): on F8a's 15 census holds (all aligned, all with a pair), the
+  rule "nearest the human's opposition pair" totals 63 against random 65.7, COM 66, order 64 (best 86). Successes
+  (≥ 6 / 8): D 8, COM 6, order 7 (descriptive).
