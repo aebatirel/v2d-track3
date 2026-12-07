@@ -7733,3 +7733,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   unedited wrap already beats C's best). ep18 p1: C 0.725, T 0.567 (never reaches C's best). ep39: C 0.151, S 0.464.
 - Interim, not verdicts. H12-S1 (S > C + 0.05 on >= 2 of 3): S finished all three holds and beats C on one (ep39), so
   H12-S1 is falsified once the collector runs on the complete set; H12-S2 and G4 wait for U and T ep39.
+
+## 2026-12-07 11:08 UTC: owner asked how to find labelled grasp-type / force data; catalogue re-checked
+- The verified catalogue is `docs/research/grasp-vision-2026-12-03/datasets.md` (2026-12-03). Re-checked today [M]:
+  HRDexDB unchanged since 2026-11-05 (grasp labels still unreleased); TouchScale's file listing opens, but a file
+  download returns 403, so the gate has not been accepted on the proxy's HF account; OpenTouch still has no licence
+  found (a third-party HF cache exists, not used). A web search found no new egocentric set with human-checked Feix labels.
+- In-domain need, measured: the G2 test covers 47 holds (35 hand-object pairs, 15 episodes). Labelling those holds
+  is far smaller than the 300–500 frame crops planned on 2026-12-03, which were for training a per-frame classifier.
