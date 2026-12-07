@@ -1732,3 +1732,15 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Reading: a robot grasp form chosen by the robot (wrap at the handle) is a good search seed and fixes the ep 39 copy
   failure; the human's place adds no clear value. n = 3.
 - **Owner asked next (during the collection):** classify our fitted hand poses into Feix grasp types (Feix et al. THMS 2016).
+
+## 2026-12-07 12:37 UTC: GC, Feix grasp types from the fitted hand poses — FROZEN, rerun running (CPU here, $0)
+- Owner: "based on the hand pose estimations we have can you tro to classify them" (Feix et al. THMS 2016).
+- `pressure_map.py --hand_dump` (41dc3dd6) writes the fitted hand of every matched frame (vertices, joints, signed
+  distances; MANO-derived, scratch only). Rerun of the 13 E2E + 3 dev episodes, same flags as G2 (`--gt none
+  --no-anchor`), 4 parallel, started 12:30 (`$G/gc/run.sh`, queue `$G/gc/queue.log`).
+- Frozen at cb6750ec before any label comparison: `stepGC_prereg.md`, `scripts/gc_classify.py` (Feix's factors from
+  the hand geometry: contact parts, opposed push directions, palm / side / pad opposition, functional thumb, 17-cell
+  prototype), `scripts/gc_score.py`. H-GC1: κ(coarse4 vs GL consensus) ≥ 0.40; H-GC2: power vs not ≥ 0.40.
+- Pre-freeze change, disclosed: the thumb metacarpal-angle rule (35°) called an unlabelled power wrap (H13) adducted
+  at 13–21°; replaced by Feix's functional definition. Smoke-test holds seen without labels: H07, H12, H13, H30, H43.
+- Next: rerun done → check it reproduces the original pm records → classify the 47 holds (+ 6 / 14 mm) → score → write up.

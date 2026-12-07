@@ -7764,3 +7764,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   falsified (2/3), G4 not falsified (2/3). Numbers in STATUS and the G README.
 - U ep 18: phase-0 rescore exact copy 0 (7 jittered 0.40–0.66, mean 0.455); phase-1 rescore all 8 copies 0, no lift.
   U's phase-1 search was also slow (300 s per generation vs about 80 s for T and S). Not diagnosed; H12-S2 marked fragile.
+
+## 2026-12-07 12:37 UTC: GC frozen (Feix classification of the fitted hand)
+- Owner (after 12:26): "based on the hand pose estimations we have can you tro to classify them:
+  https://www.eng.yale.edu/grablab/pubs/Feix_THMS2016.pdf". Paper read via pdftotext (opposition directions relative to
+  the palm, VFs, thumb abducted / adducted, power / intermediate / precision, 33 types in 17 cells).
+- 41dc3dd6: `pressure_map.py --hand_dump DIR` (per hold `hand_ep{ep}_{object}_{side}_{start}.npz`: V, J, signed
+  distance, mono flag). Pushed before 12:37.
+- Rerun started 12:30:27 UTC in this container (CPU): `bash $G/gc/run.sh` (16 splits: b 40 41 42 43 23 24 44 0 45 22
+  11 13 26, d 18 24 39; `--gt none --no-anchor --hand_dump $G/gc/hand_{b,d} --out $G/gc/pm_{t}{e}.json`, OMP 1,
+  4 parallel). Task bblnis6es.
+- Classifier smoke test (no labels looked at): H07 power/pad/31, H12 other, H13 power/palm/3, H30 power/palm/3, H43
+  power/pad/18. Thumb angle on H13 13–21° (p10–p90) → the angle rule was dropped for Feix's functional one before
+  freezing. Volar-sign check on H13: contact centroid on the +n side in 100 % of frames; bone lengths plausible.
+- Frozen at cb6750ec (12:37): `stepGC_prereg.md`, `gc_classify.py`, `gc_score.py` (scorer crash-tested on a constant
+  dummy input only).
