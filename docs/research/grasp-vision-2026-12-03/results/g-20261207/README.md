@@ -25,6 +25,13 @@
 - These are grasps far from the centre of mass. A grip there really does need several times the weight, because it
   must also resist the gravity torque. The pressure map's LP already includes that; a fixed human band does not. The
   literature numbers (Westling & Johansson) are for pinches at the centre of mass.
+- **Post-hoc check of that reading** (`g1_posthoc_lever.txt`, `scripts/g1_posthoc_lever.py`; 35 step-1 holds with a
+  spec): the lever (load-weighted contact centroid to COM) correlates with the band score, Spearman ρ 0.59
+  (p < 0.001), and with the minimum grip, ρ 0.66. Flagged holds have a median lever of 125 mm, the others 80 mm. Pots
+  are held 150–185 mm from their COM (rim, handles); cups 14–78 mm.
+- What a working load check would need: a band that scales with the lever, i.e. the human margin applied to the
+  layout's own slip limit. That is the LP itself times 1.1–1.4, so it adds no independent check. A real independent
+  check needs measured forces (a tactile glove dataset), not a literature band.
 - Descriptive: on the two step-1 holds where the force itself was badly off ([D], > 1.5× from the true-object value),
   the band score ranks them high (AUROC 0.767 on 32 holds), but two positives are too few to read.
 - Collector fix before the data B verdict: E2E's untracked list keys holds by their length; the first run matched none
@@ -48,8 +55,9 @@
   - the minimum grip the human contact layout needs (μ = 1 and 0.5);
   - contact regions per hand part (point, inward normal, load share) and the opposition pair;
   - the grasp class, marked not validated.
-- Spec files hold MANO-derived contact regions: scratch / HF store only. Built for development episodes 18 and 39 and
-  the 12 fresh episodes. Mass and COM come from the October reference URDFs.
+- Spec files hold MANO-derived contact regions: scratch only (regenerable from the contact dumps in the HF store).
+  Built for development episodes 18 and 39 and the 12 fresh episodes: 38 holds, 29 "weight" and 9 "interaction"
+  (`spec_summary.json`, scalars only). Mass and COM come from the October reference URDFs.
 - Example (scalars): ep 18 dust pan, left hand: "interaction" (on the table most of the hold), lever 88 mm, minimum grip
   34 N/kg; ep 18 sweeper: "weight", lever 64 mm, 16 N/kg; ep 39 dust pan, right: lever 79 mm, 31 N/kg.
 
