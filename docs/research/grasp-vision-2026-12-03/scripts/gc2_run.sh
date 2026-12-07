@@ -2,10 +2,12 @@
 # GC2 (stepGC2_prereg.md): refit arms over the 13 E2E + 3 dev episodes (the 47 GL holds), CPU, 4 parallel, OMP 1.
 #   B  --pull_region all (frozen fit, GC reproduction + fit report)   F0 --pull_region none
 #   FR --pull_region obman                                           FC --pull_by_hold $G/gc2/fc_map.json (Hands23 type)
-# Usage: G=<scratchpad>/grasp bash gc2_run.sh ARM [ARM ...]
+# Usage: G=<scratchpad>/grasp [SPLITS="d:18 b:0 ..."] bash gc2_run.sh ARM [ARM ...]
+#   SPLITS (added 20:24 after the first run hit the 2 h background limit): rerun only these splits; default all 16.
 # Outputs: $G/gc2/<ARM>/pm_{b,d}<ep>.json (+ .log), hand dumps $G/gc2/<ARM>/hand_{b,d}/ (MANO-derived: scratch only),
 # queue log $G/gc2/queue.log. Inference only: --gt none.
 set -u
+SPLITS=${SPLITS:-}
 . $G/e2e/env.sh
 HERE=$(cd "$(dirname "$0")" && pwd); PM=$HERE/pressure_map.py; LIB=$(cd "$HERE/../../../../meshes/library_v2" && pwd)
 job() {
@@ -21,6 +23,6 @@ job() {
 export -f job; export G PM LIB PY BOX SCANS W
 mkdir -p $G/gc2
 for a in "$@"; do
-  for s in b:40 b:41 b:42 b:43 b:23 b:24 b:44 d:18 d:24 b:0 b:45 b:22 b:11 b:13 b:26 d:39; do echo "$a $s"; done
+  for s in ${SPLITS:-b:40 b:41 b:42 b:43 b:23 b:24 b:44 d:18 d:24 b:0 b:45 b:22 b:11 b:13 b:26 d:39}; do echo "$a $s"; done
 done | xargs -P 4 -L 1 bash -c 'job $0 $1'
 echo "$(date -u +%FT%TZ) ALL DONE $*" >> $G/gc2/queue.log

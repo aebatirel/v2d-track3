@@ -7815,3 +7815,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   0.747; pass 1 vs 2 0.732; Hands23 vs Gemini (power) 0.343. Gemini never labels "other" in pass 1 (the 4 GL-other
   holds → precision). Feix cell agrees with GL on 21 of 32 GL-agreed holds.
 - Refit arms still running (F0 first wave).
+
+## 2026-12-07 20:25 UTC: GC2 arms B / F0 / FR scored; FC rerun after the 2 h limit
+- b6xnkfhv6 was stopped at the 2 h background limit (the 3 h timeout I passed is capped at 2 h) at 20:23: B, F0, FR
+  done (16 splits each, rc 0); FC 7 of 16 (b23 b24 b40-b44). `gc2_run.sh` got a SPLITS override (operational only);
+  rerun `SPLITS="d:18 d:24 b:0 b:45 b:22 b:11 b:13 b:26 d:39" bash scripts/gc2_run.sh FC` (b4xf8ez68, started 20:25).
+- B reproduces GC exactly (`gc_repro.py`: 0 mismatched fields; classifier output identical).
+- Frozen classifier + gc_score per arm, then gc2_score (FC missing): **H-GC3 falsified** (arm F0 = no pull:
+  precision-hold proximal contact 0.83 vs B 0.93; threshold 0.80). **H-GC4 falsified** (FR κ4 0.076 = B; F0 0.043).
+  No-harm passes for both (px 17.2 / 17.2 / 16.9, 3-D 29.9 / 29.5 / 33.7 mm, deep-2 mm share 0.042 / 0.040 / 0.027
+  for B / FR / F0). LP feasible on 100 % of lifted frames in all three arms.
+- Reading: the uniform pull adds some proximal contact (−0.10 without it) but most comes from the pose the fit starts
+  from (WiLoR articulation + translation onto our surface). Naming: arm "F0" (no pull) is not pressure_map's internal
+  image-only fit, also called F0.
