@@ -1692,7 +1692,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - **Owner's next question (open):** a pressure-map load check, the grasp-type seed for multi-finger hands, and "grasp
   translation" across embodiments. Literature notes: `lit-pressure.md` §9.
 
-## 2026-12-07 09:55 UTC: G (owner "build all"): load check, grasp type, grasp spec + translation, type seed (`docs/research/grasp-vision-2026-12-03/results/g-20261207/`)
+## 2026-12-07 09:54 UTC: G (owner "build all"): load check, grasp type, grasp spec + translation, type seed (`docs/research/grasp-vision-2026-12-03/results/g-20261207/`)
 - Pre-registered `stepG_prereg.md` (635a0205). CPU here, $0. Development and fresh public episodes only.
 - **G1 / H13 falsified:** a literature band (> 3× weight at μ = 1 = implausible) does not find wrong tracks (AUROC 0.53
   on both data sets). It flags grasps far from the COM; post-hoc, the lever correlates with the flag (ρ 0.59). A band
