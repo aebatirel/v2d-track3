@@ -5884,3 +5884,33 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - The original Kinect needs its USB + 12 V power adapter to work on a PC.
   - The kit doesn't use depth now.
 - **Cost:** CPU only.
+
+## 2026-12-07: home kit setup and shopping list; basic narrow webcam in simulation (so101-viz `v2d_demo/home/`)
+- **Ask (owner):** what else is needed besides the SO-101: colourful cups, a black or flat-colour tablecloth, a tripod
+  for the webcam.
+- **Answer, now in the kit README** ("What you need", "Choosing objects", "Webcam focus"; so101-viz 3d3c188):
+  - Objects: the gripper side must be under 5.4 cm, best under 4.5 cm. Ordinary drinking or party cups (7-9 cm) are
+    refused. Objects should also be rigid, weighted (20-80 g tested) and straight-sided (tapered cups untested). They
+    need one matte colour that appears nowhere else in view, because the detector takes the largest blob of that
+    colour within reach.
+  - Surface: matte, thin (under 2 mm) or with the robot on it too, so objects stand at base level.
+  - Mount: steady, not bumped after step 3; tripod legs more than 50 cm from the base.
+  - Webcam: lock the autofocus, because step 3 fits the focal length. The `Webcam` class does not lock it. The README
+    gives `v4l2-ctl` commands, which are untested here.
+  - Power: the arm's supply on a switched strip.
+  - Step 4's docstring now matches the tested size range (it said 2-6 cm wide, 3-8 cm tall).
+- **Measured in simulation** (CPU; code 3d3c188):
+  - Command: `python -m home.test_in_sim --trials 100 --seed0 200 --lens estimated --camera narrow`.
+  - Camera: a basic webcam with a 30° vertical field of view (about 55° diagonal), 1280×720, placed 0.50-0.83 m from
+    the workspace and 0.45-0.70 m up.
+  - Result: **94/100** (95% CI 87.5-97.2), against 93/100 for the standard webcam run.
+    - Placement median 4.0 mm, p90 8.0 mm.
+    - Detection median 1.7 mm.
+    - Camera leave-one-out median 2.8 mm.
+  - Failures:
+    - two cylinders refused as too wide;
+    - two cylinders knocked over or dropped (202, 291; they also failed with the standard webcam);
+    - two boxes aborted on joint lag (257, 260).
+  - Results: so101-viz `v2d_demo/results/home_sim/narrow_*` (91d465b).
+- **Not tested:** real lighting, cloth and focus behaviour; tapered cups.
+- **Cost:** CPU only.
