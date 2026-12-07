@@ -7695,3 +7695,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Fixed `scripts/f8a_collect.py` (computes F7's total from its scores) and regenerated `collect.json` / `collect.txt`
   from the same census scores: rows and totals identical, only T1d's entry changed. Notes added to the F8a README and
   (as an appended note, text unchanged) to the frozen `stepF8a_prereg.md`.
+
+## 2026-12-07 09:07 UTC: literature check for the owner's questions (force per grasp type; cross-embodiment transfer)
+- Feix et al. ToH 2014 parts I and II, full text: mass and size per grasp type, no measured forces; task force is a
+  qualitative "weight" (60 %) / "interaction" (40 %) label. Notes in `lit-pressure.md` §9.
+- Cross-embodiment: hand-agnostic contact maps (GenDexGrasp, CEDex), keep-the-contact-map-and-re-solve-IK
+  (SECOND-Grasp), gripper-agnostic point-displacement policies (arXiv 2404.09150), a force-aware shared contact
+  representation (arXiv 2606.15516, preprint). Search snippets only; full texts not read.
+- Franka score summary assembled for the owner (development and held-out; see STATUS 2026-12-07 entry).

@@ -362,3 +362,21 @@ not estimated; hardware quotes needed.
 - Europe PMC full text PMC3661894: HTTP 500.
 - GitHub API (`gh api`, licence fields): blocked for this session. Licences were read from README pages only.
 - humangrasp.io: frameset; followed to stag.csail.mit.edu.
+
+## 9. Addendum 2026-12-07 09:07 UTC: force by grasp type (owner question: "past papers on the grasp taxonomy also showing how much force there are for each grasp types")
+- **Feix, Bullock & Dollar, IEEE ToH 2014**, two parts ("Analysis of human grasping behavior: object characteristics and
+  grasp type", vol. 7 no. 3; "... correlating tasks, objects and grasps", vol. 7 no. 4). Full text read (Yale GRAB Lab PDFs).
+  - They report **object mass and grasp size per grasp type** (Part I, Fig. 10), **not measured forces**. "Power grasps are
+    generally applied to large and heavy objects"; intermediate and precision grasps are used for similar objects.
+  - 92 % of objects weigh ≤ 500 g. Heavy (> 350 g) and large (> 5 cm) objects: 89 % power grasps. Small (< 2 cm) and light
+    (< 20 g) objects: precision grasps only 61 % of the time.
+  - Task force is a qualitative label: "weight" (grip force set by the object's weight) in 60 % of instances,
+    "interaction" in the other 40 %, where "the mass of the object does not give any information on the grasp force".
+- **Measured force per grasp type** in daily use is scarce: normative data exist mainly for maximum cylindrical grip and
+  pinch strength (PMC10477324 says so). Glove studies give finger-segment force distributions for maximum power grip
+  (CDC/NIOSH report, stacks.cdc.gov/view/cdc/210725). Not found: a per-grasp-type table of forces used in everyday tasks.
+- **Physics prior for lifting (from memory, not re-read today):** grip force scales with load force with a safety margin
+  above the slip limit (Westling & Johansson 1984). Our pressure map's median, about 19 N per kg (2× weight), is in
+  that range for moderate friction. To verify before use.
+- **Use for us:** a magnitude check of pressure-map forces needs mass and friction (the "weight" holds), not grasp type.
+  Grasp type could check the spatial pattern instead (palm share for power grasps, fingertips only for precision).

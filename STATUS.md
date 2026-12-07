@@ -1677,3 +1677,17 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - Slid 45 mm to the table edge, ep 23 and ep 24 h1 get 43–52 candidates at a 47–54 N squeeze. ep 24 h0 (121 mm from
     the edge) and eval ep 25 h0 (no time before the lift) stay out of reach.
   - Proposed slide-to-edge primitive H11 (Hang et al. RA-L 2019): **not built**.
+
+## 2026-12-07 09:07 UTC: Franka score summary (CPU only, $0) and a correction
+- **Correction:** F8a's T1d baseline was F6a's 21-hold total (74). F7's G5 total over its 22 holds is **80**; T1d is
+  **82**, not 76. Verdict unchanged (`results/f8a-20261206/README.md`).
+- **Franka, development** (on-path copies against OUR reference; 19 holds with a candidate, 8 copies each):
+  - copy the human contact location (G1) 52 / 144 → simulator-checked pick (G5) 71 / 144 → patch squeeze 74 / 144
+    (18 holds, F6a's set);
+  - 80 / 152 with ep 44 (F7); 82 / 152 with the COM tie-break (F8a);
+  - about 87 / 152 with the scene fix as well (**estimate**: F8a and F8b were measured separately).
+  - The three flat boards have no candidate (F8c).
+- **Franka, held-out eval episodes** (frozen rules, F6c): 37 / 144 copies on path (26 %), 3 of 18 holds ≥ 6 / 8; lifted
+  in 90 / 144. F8 is untested there, and every episode has now been seen.
+- **Owner's next question (open):** a pressure-map load check, the grasp-type seed for multi-finger hands, and "grasp
+  translation" across embodiments. Literature notes: `lit-pressure.md` §9.
