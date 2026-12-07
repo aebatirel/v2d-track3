@@ -7741,3 +7741,18 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   found (a third-party HF cache exists, not used). A web search found no new egocentric set with human-checked Feix labels.
 - In-domain need, measured: the G2 test covers 47 holds (35 hand-object pairs, 15 episodes). Labelling those holds
   is far smaller than the 300–500 frame crops planned on 2026-12-03, which were for training a per-frame classifier.
+
+## 2026-12-07 11:44 UTC: GL done (grasp labels by a blinded model; H-G2c falsified)
+- Owner, 11:1x: "okay label the 47 hold with you(a vlm) but we gotta know what kind of grasp types are there first. I
+  can get the touchscale gate how can we do also the hogrspnet form".
+- Label guide + pre-registration + `gl_frames.py` / `gl_score.py` frozen at c6edcb76 (11:35 UTC) before labelling.
+- Sheets: 47 from the public ego_cam_a video (15 episodes downloaded to scratch, 414 MB), Hands23 hand boxes for the
+  crops (0 fallbacks). Four sub-sessions labelled (two passes); all outputs well formed, none re-requested.
+- Result: gate κ 0.801; H-G2c AUROC 0.484 → falsified. Per pass 0.479 / 0.498. Hands23 vs model κ 0.50; ours vs model
+  κ 0.07. Post-hoc `gl_posthoc.py`: palm share 0 on 23 of 30 holds; presence AUROC 0.556 (all), 0.905 (10 clear holds).
+- Record fix: G2's exact command was not in the G README; recovered from the transcript and written in the GL README.
+- HOGraspNet README read (web): the form yields a data URL to `urls.zip` (goes to `assets/urls/`), `download_data.py
+  --type 3` = annotations only, `--subject small` = 5 subjects; per-frame JSON with Feix class_id, 778-vertex contact,
+  MANO params, object pose; 30 scanned object models; raw data lost, processed data available; academic, no
+  redistribution. Dropbox reachable from this container (HTTP 200).
+- TouchScale: file list opens, a file download returns 403: the gate is not yet accepted on the proxy's HF account.

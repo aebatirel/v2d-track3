@@ -1,0 +1,801 @@
+{
+ "H01": {
+  "ep": 11,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   56,
+   101
+  ],
+  "video_frames": [
+   66,
+   79,
+   93
+  ],
+  "src": "B",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H02": {
+  "ep": 24,
+  "hand": "r",
+  "object": "wooden_piece_2",
+  "frames": [
+   103,
+   244
+  ],
+  "video_frames": [
+   132,
+   175,
+   217
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H03": {
+  "ep": 0,
+  "hand": "r",
+  "object": "white_pot_lid",
+  "frames": [
+   232,
+   278
+  ],
+  "video_frames": [
+   242,
+   256,
+   270
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H04": {
+  "ep": 24,
+  "hand": "l",
+  "object": "wooden_piece_2",
+  "frames": [
+   3,
+   202
+  ],
+  "video_frames": [
+   44,
+   103,
+   163
+  ],
+  "src": "A_dev",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H05": {
+  "ep": 40,
+  "hand": "r",
+  "object": "mini_dust_pan",
+  "frames": [
+   34,
+   230
+  ],
+  "video_frames": [
+   74,
+   133,
+   192
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H06": {
+  "ep": 45,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   44,
+   80
+  ],
+  "video_frames": [
+   52,
+   63,
+   74
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H07": {
+  "ep": 40,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   34,
+   225
+  ],
+  "video_frames": [
+   73,
+   131,
+   188
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H08": {
+  "ep": 23,
+  "hand": "l",
+  "object": "wooden_piece_1",
+  "frames": [
+   14,
+   222
+  ],
+  "video_frames": [
+   57,
+   119,
+   181
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H09": {
+  "ep": 0,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   107,
+   281
+  ],
+  "video_frames": [
+   143,
+   195,
+   247
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H10": {
+  "ep": 26,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   45,
+   118
+  ],
+  "video_frames": [
+   61,
+   83,
+   104
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H11": {
+  "ep": 22,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   37,
+   145
+  ],
+  "video_frames": [
+   60,
+   92,
+   124
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H12": {
+  "ep": 41,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   25,
+   258
+  ],
+  "video_frames": [
+   73,
+   143,
+   212
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H13": {
+  "ep": 43,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   22,
+   108
+  ],
+  "video_frames": [
+   40,
+   66,
+   92
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H14": {
+  "ep": 11,
+  "hand": "r",
+  "object": "blue_cup",
+  "frames": [
+   67,
+   87
+  ],
+  "video_frames": [
+   72,
+   78,
+   84
+  ],
+  "src": "B",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H15": {
+  "ep": 43,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   169,
+   195
+  ],
+  "video_frames": [
+   175,
+   183,
+   191
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H16": {
+  "ep": 11,
+  "hand": "r",
+  "object": "beige_cup",
+  "frames": [
+   18,
+   67
+  ],
+  "video_frames": [
+   29,
+   43,
+   58
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H17": {
+  "ep": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   117,
+   140
+  ],
+  "video_frames": [
+   123,
+   129,
+   136
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H18": {
+  "ep": 18,
+  "hand": "r",
+  "object": "mini_sweeper",
+  "frames": [
+   61,
+   219
+  ],
+  "video_frames": [
+   94,
+   141,
+   188
+  ],
+  "src": "A_dev",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H19": {
+  "ep": 24,
+  "hand": "l",
+  "object": "wooden_piece_1",
+  "frames": [
+   4,
+   240
+  ],
+  "video_frames": [
+   52,
+   123,
+   194
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H20": {
+  "ep": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   44,
+   83
+  ],
+  "video_frames": [
+   53,
+   65,
+   76
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H21": {
+  "ep": 24,
+  "hand": "r",
+  "object": "wooden_piece_1",
+  "frames": [
+   105,
+   244
+  ],
+  "video_frames": [
+   134,
+   175,
+   217
+  ],
+  "src": "A_dev",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H22": {
+  "ep": 41,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   37,
+   195
+  ],
+  "video_frames": [
+   70,
+   117,
+   164
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H23": {
+  "ep": 42,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   165,
+   230
+  ],
+  "video_frames": [
+   179,
+   199,
+   218
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H24": {
+  "ep": 13,
+  "hand": "r",
+  "object": "blue_cup",
+  "frames": [
+   46,
+   104
+  ],
+  "video_frames": [
+   59,
+   76,
+   93
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H25": {
+  "ep": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   154,
+   261
+  ],
+  "video_frames": [
+   176,
+   209,
+   241
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H26": {
+  "ep": 39,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   44,
+   103
+  ],
+  "video_frames": [
+   57,
+   75,
+   92
+  ],
+  "src": "A_dev",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H27": {
+  "ep": 24,
+  "hand": "r",
+  "object": "wooden_piece_1",
+  "frames": [
+   37,
+   78
+  ],
+  "video_frames": [
+   46,
+   59,
+   71
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H28": {
+  "ep": 0,
+  "hand": "r",
+  "object": "white_pot_lid",
+  "frames": [
+   49,
+   103
+  ],
+  "video_frames": [
+   61,
+   77,
+   93
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H29": {
+  "ep": 41,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   224,
+   257
+  ],
+  "video_frames": [
+   232,
+   241,
+   251
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H30": {
+  "ep": 42,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   31,
+   230
+  ],
+  "video_frames": [
+   72,
+   131,
+   191
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H31": {
+  "ep": 44,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   70,
+   201
+  ],
+  "video_frames": [
+   97,
+   137,
+   176
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H32": {
+  "ep": 42,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   68,
+   148
+  ],
+  "video_frames": [
+   85,
+   109,
+   133
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H33": {
+  "ep": 24,
+  "hand": "r",
+  "object": "wooden_piece_2",
+  "frames": [
+   37,
+   78
+  ],
+  "video_frames": [
+   46,
+   59,
+   71
+  ],
+  "src": "A_dev",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H34": {
+  "ep": 22,
+  "hand": "r",
+  "object": "water_pitcher",
+  "frames": [
+   35,
+   139
+  ],
+  "video_frames": [
+   57,
+   88,
+   119
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H35": {
+  "ep": 45,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   157,
+   261
+  ],
+  "video_frames": [
+   179,
+   210,
+   241
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H36": {
+  "ep": 18,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   11,
+   187
+  ],
+  "video_frames": [
+   47,
+   100,
+   153
+  ],
+  "src": "A_dev",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H37": {
+  "ep": 23,
+  "hand": "r",
+  "object": "wooden_piece_2",
+  "frames": [
+   125,
+   147
+  ],
+  "video_frames": [
+   130,
+   137,
+   144
+  ],
+  "src": "B",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H38": {
+  "ep": 23,
+  "hand": "r",
+  "object": "wooden_piece_1",
+  "frames": [
+   34,
+   51
+  ],
+  "video_frames": [
+   38,
+   43,
+   49
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H39": {
+  "ep": 13,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   19,
+   61
+  ],
+  "video_frames": [
+   28,
+   41,
+   54
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H40": {
+  "ep": 39,
+  "hand": "r",
+  "object": "mini_dust_pan",
+  "frames": [
+   70,
+   292
+  ],
+  "video_frames": [
+   115,
+   182,
+   249
+  ],
+  "src": "A_dev",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H41": {
+  "ep": 11,
+  "hand": "l",
+  "object": "beige_cup",
+  "frames": [
+   60,
+   90
+  ],
+  "video_frames": [
+   67,
+   76,
+   85
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H42": {
+  "ep": 23,
+  "hand": "r",
+  "object": "wooden_piece_2",
+  "frames": [
+   171,
+   245
+  ],
+  "video_frames": [
+   187,
+   209,
+   231
+  ],
+  "src": "B",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H43": {
+  "ep": 43,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   125,
+   296
+  ],
+  "video_frames": [
+   160,
+   211,
+   263
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H44": {
+  "ep": 18,
+  "hand": "r",
+  "object": "mini_sweeper",
+  "frames": [
+   251,
+   323
+  ],
+  "video_frames": [
+   266,
+   288,
+   310
+  ],
+  "src": "A_dev",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H45": {
+  "ep": 44,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   73,
+   201
+  ],
+  "video_frames": [
+   100,
+   138,
+   176
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ },
+ "H46": {
+  "ep": 23,
+  "hand": "l",
+  "object": "wooden_piece_2",
+  "frames": [
+   245,
+   272
+  ],
+  "video_frames": [
+   251,
+   259,
+   268
+  ],
+  "src": "B",
+  "tracked": false,
+  "crop_fallbacks": 0
+ },
+ "H47": {
+  "ep": 43,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   217,
+   292
+  ],
+  "video_frames": [
+   233,
+   255,
+   278
+  ],
+  "src": "B",
+  "tracked": true,
+  "crop_fallbacks": 0
+ }
+}

@@ -1,0 +1,472 @@
+{
+ "H01": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "not_visible",
+  "feix": 1,
+  "confidence": "medium",
+  "note": "Left hand wraps lower blue cup body, palm on side, fingers around front; thumb hidden."
+ },
+ "H02": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Right hand clamps end of upright board: thumb pad on front face, fingers behind. Possibly parallel extension #22."
+ },
+ "H03": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 7,
+  "confidence": "low",
+  "note": "Right hand pinches arched lid handle: fingers curled under bar, thumb on top, palm free; lifting lid."
+ },
+ "H04": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Left hand pinches board end, thumb one face, fingers other; board flat at 20%, upright later. Maybe #22."
+ },
+ "H05": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "intermediate",
+  "opposition": "side",
+  "thumb": "adducted",
+  "feix": 16,
+  "confidence": "low",
+  "note": "Right thumb pad presses dustpan ring rim against curled index side; both hands hold ring."
+ },
+ "H06": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "not_visible",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Left hand grips pot rim beside handle, fingers over rim, thumb hidden; both hands lift pot."
+ },
+ "H07": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "intermediate",
+  "opposition": "side",
+  "thumb": "adducted",
+  "feix": 16,
+  "confidence": "low",
+  "note": "Left thumb on dustpan ring rim, curled index beneath; lateral-like pinch, both hands holding ring."
+ },
+ "H08": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Left hand clamps bottom end of upright board between thumb and fingers; board still flat at 20%. Maybe #22."
+ },
+ "H09": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "adducted",
+  "feix": 5,
+  "confidence": "medium",
+  "note": "Left hand wraps pot handle, fingers around, thumb along top; pot lifted. Could be medium wrap #3."
+ },
+ "H10": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "adducted",
+  "feix": 5,
+  "confidence": "medium",
+  "note": "Right hand wraps pot handle end, thumb extended along top toward pot; pot lifted."
+ },
+ "H11": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "not_visible",
+  "feix": 1,
+  "confidence": "high",
+  "note": "Left hand wraps blue cup body with palm and fingers, lifting and tilting cup; thumb hidden."
+ },
+ "H12": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Frames differ: open hand 20%, rim pinch with thumb inside 50%, handle grip 80%. Labelled middle."
+ },
+ "H13": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Right hand wraps pot handle with whole hand, thumb around; swinging pot. Thumb along top at 80%."
+ },
+ "H14": {
+  "view": "partial",
+  "contact": "non_prehensile_fingers",
+  "power_class": null,
+  "opposition": null,
+  "thumb": "not_visible",
+  "feix": null,
+  "confidence": "low",
+  "note": "Right fingertips touch blue cup rim while holding nested beige cup; left hand holds blue cup."
+ },
+ "H15": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Left hand wraps pot handle near pot, thumb over top; right hand grips below. Pot lifted."
+ },
+ "H16": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "not_visible",
+  "feix": 1,
+  "confidence": "medium",
+  "note": "Right hand wraps upper beige cup, fingers across front, palm on side, lowering it into blue cup."
+ },
+ "H17": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "not_visible",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Right hand at pot rim near handle while pot tilted; fingers over rim, thumb hidden."
+ },
+ "H18": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 9,
+  "confidence": "medium",
+  "note": "Right thumb pad on front of sweeper wooden ring, index pad behind; palm free. Brush held up."
+ },
+ "H19": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Hand not visible at 20%. Left hand clamps upright board end between thumb and fingers. Maybe #22."
+ },
+ "H20": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "not_visible",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Right hand grips pot rim beside handle, fingers over rim, thumb hidden; both hands lift pot."
+ },
+ "H21": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Right hand clamps end of upright board: thumb pad on front face, fingers behind. Possibly parallel extension #22."
+ },
+ "H22": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 1,
+  "confidence": "low",
+  "note": "Left hand holds pot side near handle, thumb up near rim, fingers under; right hand holds other side."
+ },
+ "H23": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "not_visible",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Left hand wraps pot handle near pot, right hand wraps below; left thumb hidden."
+ },
+ "H24": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 12,
+  "confidence": "low",
+  "note": "Right hand grasps cup end: fingers over top and far side, thumb on near side; palm contact unclear."
+ },
+ "H25": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "not_visible",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Fingers over outside of pot rim, thumb hidden (likely inside); both hands hold pot; blurred frames."
+ },
+ "H26": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 8,
+  "confidence": "low",
+  "note": "Index and middle fingertips inside ring hole, thumb on ring top; pan largely resting on table."
+ },
+ "H27": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 18,
+  "confidence": "low",
+  "note": "Thumb flat on top face, fingers hidden under board edge; board lifted in air."
+ },
+ "H28": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 8,
+  "confidence": "low",
+  "note": "Pinches arched lid handle with thumb and index/middle; lifts lid off pot, then sets down."
+ },
+ "H29": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Thumb over rim, fingers on outside of wall near handle; steadies pot on table."
+ },
+ "H30": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "low",
+  "note": "Both hands clasp handle; right hand wraps handle and over left hand's fingers."
+ },
+ "H31": {
+  "view": "clear",
+  "contact": "non_prehensile_palm",
+  "power_class": null,
+  "opposition": null,
+  "thumb": "abducted",
+  "feix": null,
+  "confidence": "medium",
+  "note": "Bimanual lift: palm presses pot's left side, fingers spread upward, thumb on front."
+ },
+ "H32": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Left hand wraps handle near pot, right hand clasped over it; 80% frame blurred."
+ },
+ "H33": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 18,
+  "confidence": "low",
+  "note": "Thumb on top face, fingers under board edge, lifted; unclear which piece is piece 2."
+ },
+ "H34": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Fingers wrap curved pitcher handle, thumb over top; hand absent at 20%, blurred 50%."
+ },
+ "H35": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "not_visible",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Fingers over outside of pot rim, thumb hidden likely inside; both hands hold pot."
+ },
+ "H36": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 2,
+  "confidence": "low",
+  "note": "Fingers through ring handle, thumb presses ring band from outside; lifts pan at 80%."
+ },
+ "H37": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "low",
+  "note": "Pinches board corner, thumb on top face, flexed fingers underneath; lifts board."
+ },
+ "H38": {
+  "view": "partial",
+  "contact": "non_prehensile_fingers",
+  "power_class": null,
+  "opposition": null,
+  "thumb": "not_visible",
+  "feix": null,
+  "confidence": "low",
+  "note": "Fingers rest on top of board lying on table, sliding/rotating it."
+ },
+ "H39": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 1,
+  "confidence": "medium",
+  "note": "Wraps large cup body, thumb on top side, fingers underneath; right hand joins later."
+ },
+ "H40": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 2,
+  "confidence": "low",
+  "note": "Fingers through ring handle, thumb pressing ring band; lifts dust pan; 80% blurred."
+ },
+ "H41": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Wraps lower cup body from below/side; right hand holds rim."
+ },
+ "H42": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Pinches upright board's corner, thumb on front face, fingers behind."
+ },
+ "H43": {
+  "view": "partial",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "low",
+  "note": "Both hands on handle; right hand wraps handle end over left hand."
+ },
+ "H44": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 8,
+  "confidence": "low",
+  "note": "Pinches wooden ring handle: thumb inside ring, index and middle over top."
+ },
+ "H45": {
+  "view": "clear",
+  "contact": "non_prehensile_palm",
+  "power_class": null,
+  "opposition": null,
+  "thumb": "abducted",
+  "feix": null,
+  "confidence": "medium",
+  "note": "Bimanual lift: palm presses pot's right side, fingers spread up, thumb on front."
+ },
+ "H46": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "precision",
+  "opposition": "pad",
+  "thumb": "abducted",
+  "feix": 6,
+  "confidence": "medium",
+  "note": "Pinches end of upright narrow board, thumb on one face, flexed fingers on other."
+ },
+ "H47": {
+  "view": "clear",
+  "contact": "prehensile",
+  "power_class": "power",
+  "opposition": "palm",
+  "thumb": "abducted",
+  "feix": 3,
+  "confidence": "medium",
+  "note": "Left hand wraps handle near hole end; right hand clasped over it."
+ }
+}

@@ -1705,3 +1705,19 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - **Running:** Sharpa searches for H12-S (S: spec contact IK, T: power wrap at the human's place, U: power wrap at the
   COM, no human) and G4 (type seed), two lanes from 09:40, expected done about 11:30 (estimate). Outputs
   `$G/gsharpa/`; collector `scripts/g_sharpa_collect.py`. No machine rented.
+- **11:43 Sharpa update:** 5 of 6 arm-episode runs done; U ep18 (phase 1) and T ep39 remain, expected done about 12:25
+  (estimate). Interim, not verdicts: ep39 dust pan, U (wrap at the COM, no human) 0.797 vs C 0.167, S 0.370.
+
+## 2026-12-07 11:44 UTC: GL, grasp-type labels for the 47 G2 holds by a blinded model (`docs/research/grasp-vision-2026-12-03/results/gl-20261207/`)
+- Owner: "label the 47 hold with you (a vlm) but we gotta know what kind of grasp types are there first". Label set
+  `gl_label_guide.md` (Feix 33 + non-prehensile palm / fingers + hook, factorised); pre-registered `stepGL_prereg.md`
+  (c6edcb76) before any label. Public video only; $0.
+- Two blinded passes (sub-sessions that saw only the guide and image sheets) agree well: coarse κ 0.80, Feix exact
+  70 %. **H-G2c falsified:** palm load share vs model power / not-power AUROC 0.48 (30 holds).
+- **Types present:** mostly prehensile; #6 Prismatic 4 Finger (precision) most common, then power wraps (#3, #1);
+  no hooks; 4–6 non-prehensile. Confidence mostly low or medium.
+- **Post-hoc:** Hands23 agrees with the model labels (κ 0.50), so G2's disagreement came from the pressure map. The
+  minimum-force LP gives the palm zero load on 23 of 30 holds. Palm contact presence separates better on the 10
+  clear-view holds (AUROC 0.90, only 3 non-power): a new hypothesis, to test on owner labels or HOGraspNet.
+- **Owner actions:** 12-hold spot check (PDF sent; random seed 1); TouchScale gate; HOGraspNet form (URL into the
+  private HF store as `private/hograspnet_url.txt`).
