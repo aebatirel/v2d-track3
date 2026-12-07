@@ -7723,3 +7723,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - **G3 / H12-F falsified** (`scripts/g3_franka_d.py`): on F8a's 15 census holds (all aligned, all with a pair), the
   rule "nearest the human's opposition pair" totals 63 against random 65.7, COM 66, order 64 (best 86). Successes
   (≥ 6 / 8): D 8, COM 6, order 7 (descriptive).
+
+## 2026-12-07 10:51 UTC: G Sharpa searches, interim (3 of 6 arm-episode runs done)
+- Queue (CPU, $0; `scripts/g_sharpa_run.sh`, lanes in scratch): S ep18 done 10:24, T ep18 done 10:31, S ep39 done
+  10:49; U ep18 and U ep39 running; T ep39 pending. Expected done about 11:30.
+- 8-copy rescore means so far (C = CPU1, already run): ep39 dust pan R: C 0.167, S 0.370. ep18 dust pan L: C 0.658,
+  S 0.402, T 0.545. ep18 sweeper R: C 0.603, S 0.510, T 0.555.
+- Search best fitness: ep18 p0: C 0.401 (160 evaluations to reach it), T 0.517 at gen 0 (32 evaluations: the
+  unedited wrap already beats C's best). ep18 p1: C 0.725, T 0.567 (never reaches C's best). ep39: C 0.151, S 0.464.
+- Interim, not verdicts. H12-S1 (S > C + 0.05 on >= 2 of 3): S finished all three holds and beats C on one (ep39), so
+  H12-S1 is falsified once the collector runs on the complete set; H12-S2 and G4 wait for U and T ep39.
