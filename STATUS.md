@@ -1722,7 +1722,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - **Owner actions:** 12-hold spot check (PDF sent; random seed 1); TouchScale gate; HOGraspNet form (URL into the
   private HF store as `private/hograspnet_url.txt`).
 
-## 2026-12-07 12:31 UTC: G Sharpa verdicts (CPU here 09:40–12:25, $0; `results/g-20261207/README.md`)
+## 2026-12-07 12:26 UTC: G Sharpa verdicts (CPU here 09:40–12:25, $0; `results/g-20261207/README.md`)
 - 8-copy means, C (copy + search) / S (spec contact IK) / T (wrap at human's place) / U (wrap at COM, no human):
   ep 39 dust pan 0.167 / 0.370 / 0.667 / **0.797**; ep 18 dust pan **0.658** / 0.402 / 0.545 / 0.455; ep 18 sweeper
   **0.603** / 0.510 / 0.555 / 0.000.

@@ -7757,7 +7757,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   redistribution. Dropbox reachable from this container (HTTP 200).
 - TouchScale: file list opens, a file download returns 403: the gate is not yet accepted on the proxy's HF account.
 
-## 2026-12-07 12:31 UTC: G Sharpa verdicts
+## 2026-12-07 12:26 UTC: G Sharpa verdicts
 - Queue: S18 10:24, T18 10:31, S39 10:49, U39 11:11, U18 12:04, T39 12:24 (all rc 0). Waiter bklbq4pay hit its 30 min
   limit at about 11:50 and was restarted (bx06oqkoh, 2 h); the jobs were not affected.
 - `g_sharpa_collect.py $G/cpupol/cpu1 $G/gsharpa results/g-20261207/g_sharpa.json`: H12-S1 falsified (1/3), H12-S2 not
