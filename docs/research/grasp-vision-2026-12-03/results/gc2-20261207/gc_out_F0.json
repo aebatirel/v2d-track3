@@ -1,0 +1,764 @@
+{
+ "args": {
+  "aux": "<scratchpad>/grasp/mano/box/20261204-gcpP1mano2-717e879/wilor_haco/mano_aux.npz",
+  "holds": "results/gl-20261207/idmap.json",
+  "dump_b": "<scratchpad>/grasp/gc2/F0/hand_b",
+  "dump_dev": "<scratchpad>/grasp/gc2/F0/hand_d",
+  "out": "<scratchpad>/grasp/gc2/F0/gc_out.json",
+  "contact_mm": 10.0
+ },
+ "holds": {
+  "H01": {
+   "n_frames": 45,
+   "coarse": "other",
+   "coarse_share": 0.556,
+   "shares": {
+    "power": 0.067,
+    "precision": 0.378,
+    "intermediate": 0.0,
+    "other": 0.556
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.444,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 52.2
+  },
+  "H02": {
+   "n_frames": 141,
+   "coarse": "power",
+   "coarse_share": 0.468,
+   "shares": {
+    "power": 0.468,
+    "precision": 0.312,
+    "intermediate": 0.064,
+    "other": 0.156
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.78,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 38.3
+  },
+  "H03": {
+   "n_frames": 46,
+   "coarse": "power",
+   "coarse_share": 0.891,
+   "shares": {
+    "power": 0.891,
+    "precision": 0.043,
+    "intermediate": 0.0,
+    "other": 0.065
+   },
+   "opposition": "pad",
+   "cell": 28,
+   "thumb_abducted_share": 0.935,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 37.3
+  },
+  "H04": {
+   "n_frames": 199,
+   "coarse": "power",
+   "coarse_share": 0.613,
+   "shares": {
+    "power": 0.613,
+    "precision": 0.03,
+    "intermediate": 0.005,
+    "other": 0.352
+   },
+   "opposition": "pad",
+   "cell": 28,
+   "thumb_abducted_share": 0.643,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 35.9
+  },
+  "H05": {
+   "n_frames": 196,
+   "coarse": "other",
+   "coarse_share": 0.398,
+   "shares": {
+    "power": 0.383,
+    "precision": 0.031,
+    "intermediate": 0.189,
+    "other": 0.398
+   },
+   "opposition": "pad",
+   "cell": null,
+   "thumb_abducted_share": 0.413,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 34.4
+  },
+  "H06": {
+   "n_frames": 36,
+   "coarse": "power",
+   "coarse_share": 0.972,
+   "shares": {
+    "power": 0.972,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.028
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.972,
+   "vf2_median": 2.5,
+   "thumb_metacarpal_deg_median": 41.5
+  },
+  "H07": {
+   "n_frames": 191,
+   "coarse": "power",
+   "coarse_share": 0.419,
+   "shares": {
+    "power": 0.419,
+    "precision": 0.094,
+    "intermediate": 0.372,
+    "other": 0.115
+   },
+   "opposition": "pad",
+   "cell": 31,
+   "thumb_abducted_share": 0.513,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 29.4
+  },
+  "H08": {
+   "n_frames": 208,
+   "coarse": "other",
+   "coarse_share": 0.861,
+   "shares": {
+    "power": 0.13,
+    "precision": 0.01,
+    "intermediate": 0.0,
+    "other": 0.861
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.139,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 31.6
+  },
+  "H09": {
+   "n_frames": 173,
+   "coarse": "power",
+   "coarse_share": 0.78,
+   "shares": {
+    "power": 0.78,
+    "precision": 0.006,
+    "intermediate": 0.012,
+    "other": 0.202
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.786,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 20.5
+  },
+  "H10": {
+   "n_frames": 73,
+   "coarse": "power",
+   "coarse_share": 0.932,
+   "shares": {
+    "power": 0.932,
+    "precision": 0.0,
+    "intermediate": 0.014,
+    "other": 0.055
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.932,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 11.5
+  },
+  "H11": {
+   "n_frames": 108,
+   "coarse": "other",
+   "coarse_share": 0.722,
+   "shares": {
+    "power": 0.009,
+    "precision": 0.269,
+    "intermediate": 0.0,
+    "other": 0.722
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.278,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 53.8
+  },
+  "H12": {
+   "n_frames": 233,
+   "coarse": "other",
+   "coarse_share": 0.704,
+   "shares": {
+    "power": 0.275,
+    "precision": 0.009,
+    "intermediate": 0.013,
+    "other": 0.704
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.288,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 35.0
+  },
+  "H13": {
+   "n_frames": 86,
+   "coarse": "power",
+   "coarse_share": 0.93,
+   "shares": {
+    "power": 0.93,
+    "precision": 0.035,
+    "intermediate": 0.0,
+    "other": 0.035
+   },
+   "opposition": "pad",
+   "cell": 28,
+   "thumb_abducted_share": 0.965,
+   "vf2_median": 2.5,
+   "thumb_metacarpal_deg_median": 19.6
+  },
+  "H14": {
+   "n_frames": 20,
+   "coarse": "power",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 1.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.0
+   },
+   "opposition": "pad",
+   "cell": 28,
+   "thumb_abducted_share": 1.0,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 24.3
+  },
+  "H15": {
+   "n_frames": 26,
+   "coarse": "power",
+   "coarse_share": 0.615,
+   "shares": {
+    "power": 0.615,
+    "precision": 0.115,
+    "intermediate": 0.0,
+    "other": 0.269
+   },
+   "opposition": "palm",
+   "cell": 3,
+   "thumb_abducted_share": 0.731,
+   "vf2_median": 2.5,
+   "thumb_metacarpal_deg_median": 38.4
+  },
+  "H16": {
+   "n_frames": 49,
+   "coarse": "power",
+   "coarse_share": 0.673,
+   "shares": {
+    "power": 0.673,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.327
+   },
+   "opposition": "pad",
+   "cell": 3,
+   "thumb_abducted_share": 0.673,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 32.3
+  },
+  "H17": {
+   "n_frames": 23,
+   "coarse": "power",
+   "coarse_share": 0.957,
+   "shares": {
+    "power": 0.957,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.043
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.957,
+   "vf2_median": 4.0,
+   "thumb_metacarpal_deg_median": 19.0
+  },
+  "H18": {
+   "n_frames": 158,
+   "coarse": "other",
+   "coarse_share": 0.601,
+   "shares": {
+    "power": 0.266,
+    "precision": 0.133,
+    "intermediate": 0.0,
+    "other": 0.601
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.399,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 35.0
+  },
+  "H19": {
+   "n_frames": 236,
+   "coarse": "power",
+   "coarse_share": 0.678,
+   "shares": {
+    "power": 0.678,
+    "precision": 0.008,
+    "intermediate": 0.004,
+    "other": 0.309
+   },
+   "opposition": "pad",
+   "cell": 31,
+   "thumb_abducted_share": 0.674,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 35.9
+  },
+  "H20": {
+   "n_frames": 39,
+   "coarse": "power",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 1.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.0
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 1.0,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 33.2
+  },
+  "H21": {
+   "n_frames": 139,
+   "coarse": "power",
+   "coarse_share": 0.453,
+   "shares": {
+    "power": 0.453,
+    "precision": 0.259,
+    "intermediate": 0.007,
+    "other": 0.281
+   },
+   "opposition": "pad",
+   "cell": 31,
+   "thumb_abducted_share": 0.712,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 38.1
+  },
+  "H22": {
+   "n_frames": 142,
+   "coarse": "other",
+   "coarse_share": 0.69,
+   "shares": {
+    "power": 0.303,
+    "precision": 0.007,
+    "intermediate": 0.0,
+    "other": 0.69
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.31,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 46.1
+  },
+  "H23": {
+   "n_frames": 65,
+   "coarse": "power",
+   "coarse_share": 0.769,
+   "shares": {
+    "power": 0.769,
+    "precision": 0.046,
+    "intermediate": 0.0,
+    "other": 0.185
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.815,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 28.0
+  },
+  "H24": {
+   "n_frames": 58,
+   "coarse": "other",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 0.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 1.0
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.0,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 54.4
+  },
+  "H25": {
+   "n_frames": 107,
+   "coarse": "power",
+   "coarse_share": 0.953,
+   "shares": {
+    "power": 0.953,
+    "precision": 0.009,
+    "intermediate": 0.0,
+    "other": 0.037
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.963,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 35.1
+  },
+  "H26": {
+   "n_frames": 59,
+   "coarse": "other",
+   "coarse_share": 0.678,
+   "shares": {
+    "power": 0.322,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.678
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.322,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 27.0
+  },
+  "H27": {
+   "n_frames": 41,
+   "coarse": "power",
+   "coarse_share": 0.78,
+   "shares": {
+    "power": 0.78,
+    "precision": 0.098,
+    "intermediate": 0.0,
+    "other": 0.122
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.878,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 34.8
+  },
+  "H28": {
+   "n_frames": 54,
+   "coarse": "power",
+   "coarse_share": 0.593,
+   "shares": {
+    "power": 0.593,
+    "precision": 0.407,
+    "intermediate": 0.0,
+    "other": 0.0
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 1.0,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 34.2
+  },
+  "H29": {
+   "n_frames": 33,
+   "coarse": "power",
+   "coarse_share": 0.606,
+   "shares": {
+    "power": 0.606,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.394
+   },
+   "opposition": "pad",
+   "cell": 31,
+   "thumb_abducted_share": 0.606,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 30.9
+  },
+  "H30": {
+   "n_frames": 199,
+   "coarse": "power",
+   "coarse_share": 0.905,
+   "shares": {
+    "power": 0.905,
+    "precision": 0.04,
+    "intermediate": 0.0,
+    "other": 0.055
+   },
+   "opposition": "palm",
+   "cell": 3,
+   "thumb_abducted_share": 0.945,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 29.9
+  },
+  "H31": {
+   "n_frames": 131,
+   "coarse": "other",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 0.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 1.0
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.0,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 63.6
+  },
+  "H32": {
+   "n_frames": 80,
+   "coarse": "power",
+   "coarse_share": 0.637,
+   "shares": {
+    "power": 0.637,
+    "precision": 0.163,
+    "intermediate": 0.075,
+    "other": 0.125
+   },
+   "opposition": "pad",
+   "cell": 28,
+   "thumb_abducted_share": 0.8,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 23.3
+  },
+  "H33": {
+   "n_frames": 41,
+   "coarse": "power",
+   "coarse_share": 0.463,
+   "shares": {
+    "power": 0.463,
+    "precision": 0.317,
+    "intermediate": 0.0,
+    "other": 0.22
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.78,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 35.7
+  },
+  "H34": {
+   "n_frames": 79,
+   "coarse": "power",
+   "coarse_share": 0.62,
+   "shares": {
+    "power": 0.62,
+    "precision": 0.038,
+    "intermediate": 0.0,
+    "other": 0.342
+   },
+   "opposition": "palm",
+   "cell": 3,
+   "thumb_abducted_share": 0.658,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 48.4
+  },
+  "H35": {
+   "n_frames": 104,
+   "coarse": "power",
+   "coarse_share": 0.712,
+   "shares": {
+    "power": 0.712,
+    "precision": 0.115,
+    "intermediate": 0.0,
+    "other": 0.173
+   },
+   "opposition": "palm",
+   "cell": 3,
+   "thumb_abducted_share": 0.74,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 42.5
+  },
+  "H36": {
+   "n_frames": 176,
+   "coarse": "other",
+   "coarse_share": 0.966,
+   "shares": {
+    "power": 0.028,
+    "precision": 0.006,
+    "intermediate": 0.0,
+    "other": 0.966
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.034,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 36.6
+  },
+  "H37": {
+   "n_frames": 22,
+   "coarse": "other",
+   "coarse_share": 0.864,
+   "shares": {
+    "power": 0.091,
+    "precision": 0.045,
+    "intermediate": 0.0,
+    "other": 0.864
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.136,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 42.2
+  },
+  "H38": {
+   "n_frames": 17,
+   "coarse": "precision",
+   "coarse_share": 0.471,
+   "shares": {
+    "power": 0.118,
+    "precision": 0.471,
+    "intermediate": 0.0,
+    "other": 0.412
+   },
+   "opposition": "pad",
+   "cell": 14,
+   "thumb_abducted_share": 0.588,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 40.7
+  },
+  "H39": {
+   "n_frames": 38,
+   "coarse": "other",
+   "coarse_share": 0.868,
+   "shares": {
+    "power": 0.132,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.868
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.132,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 50.0
+  },
+  "H40": {
+   "n_frames": 205,
+   "coarse": "other",
+   "coarse_share": 0.615,
+   "shares": {
+    "power": 0.302,
+    "precision": 0.078,
+    "intermediate": 0.005,
+    "other": 0.615
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.371,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 32.3
+  },
+  "H41": {
+   "n_frames": 30,
+   "coarse": "power",
+   "coarse_share": 0.767,
+   "shares": {
+    "power": 0.767,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.233
+   },
+   "opposition": "pad",
+   "cell": 31,
+   "thumb_abducted_share": 0.767,
+   "vf2_median": 1.0,
+   "thumb_metacarpal_deg_median": 57.3
+  },
+  "H42": {
+   "n_frames": 74,
+   "coarse": "other",
+   "coarse_share": 0.878,
+   "shares": {
+    "power": 0.068,
+    "precision": 0.054,
+    "intermediate": 0.0,
+    "other": 0.878
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.122,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 39.7
+  },
+  "H43": {
+   "n_frames": 169,
+   "coarse": "other",
+   "coarse_share": 0.598,
+   "shares": {
+    "power": 0.266,
+    "precision": 0.095,
+    "intermediate": 0.041,
+    "other": 0.598
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.361,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 19.2
+  },
+  "H44": {
+   "n_frames": 72,
+   "coarse": "precision",
+   "coarse_share": 0.542,
+   "shares": {
+    "power": 0.444,
+    "precision": 0.542,
+    "intermediate": 0.0,
+    "other": 0.014
+   },
+   "opposition": "pad",
+   "cell": 14,
+   "thumb_abducted_share": 0.986,
+   "vf2_median": 2.0,
+   "thumb_metacarpal_deg_median": 38.5
+  },
+  "H45": {
+   "n_frames": 128,
+   "coarse": "other",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 0.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 1.0
+   },
+   "opposition": "none",
+   "cell": null,
+   "thumb_abducted_share": 0.0,
+   "vf2_median": 0.0,
+   "thumb_metacarpal_deg_median": 60.7
+  },
+  "H46": {
+   "n_frames": 27,
+   "coarse": "power",
+   "coarse_share": 1.0,
+   "shares": {
+    "power": 1.0,
+    "precision": 0.0,
+    "intermediate": 0.0,
+    "other": 0.0
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 1.0,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 29.3
+  },
+  "H47": {
+   "n_frames": 75,
+   "coarse": "power",
+   "coarse_share": 0.84,
+   "shares": {
+    "power": 0.84,
+    "precision": 0.12,
+    "intermediate": 0.0,
+    "other": 0.04
+   },
+   "opposition": "pad",
+   "cell": 18,
+   "thumb_abducted_share": 0.96,
+   "vf2_median": 3.0,
+   "thumb_metacarpal_deg_median": 39.7
+  }
+ }
+}

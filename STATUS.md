@@ -1770,3 +1770,17 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - (2) BLOCKED: HOGraspNet URL not in the store; attaching the YCB-Affordance repo (open substitute) was denied.
 - (3) FC arm (pull region from Hands23's image class) in the same queue; Gemini (`gemini-pro-latest` →
   gemini-3.1-pro-preview) two passes with the frozen GL guide on the GL sheets (task bw7u21h4b). H-GC6: κ ≥ 0.40.
+
+## 2026-12-07 20:44 UTC: GC2 done (`docs/research/grasp-vision-2026-12-03/results/gc2-20261207/README.md`)
+- (1) **H-GC3 falsified**: with the pull off (F0), precision holds keep proximal-finger contact (0.83 vs 0.93 with the
+  uniform pull; bar 0.80). **H-GC4 falsified**: classifier κ 0.076 with the ObMan-style fingertip + palm pull (FR),
+  0.043 with no pull. FR and the image-conditioned FC change no hold's coarse class. No-harm passes (FR ≈ B; F0 −35 %
+  deep vertices, +13 % 3-D error). The finger-wide contact comes mostly from the starting pose, not the pull.
+- (3) **H-GC6 not falsified**: Gemini (another model family; frozen GL guide and sheets) vs the GL consensus κ 0.50,
+  power vs not 0.75; Gemini pass-to-pass 0.73. Types: #6 Prismatic 4 Finger 16, #3 Medium Wrap 10, #1 4, #5 4, ...
+  Combined spec: by Gemini's type, the fitted palm touches in 0.51 (power) vs 0.04 (precision) of frames.
+- (2) **Blocked**: HOGraspNet URL not in the store; YCB-Affordance repo attach denied. H-GC5 pre-registered.
+- Cost: CPU here; Gemini ≈ $2.3 (95 calls; estimate from list prices).
+- Next (owner): option 2 access (HOGraspNet form URL, or allow attaching enriccorona/YCB_Affordance read-only);
+  H-GC7 (is WiLoR's articulation already closed? dump the starting hand, CPU ~35 min); use image type (Gemini /
+  Hands23) as the grasp-type source in the spec and the G4 seed.

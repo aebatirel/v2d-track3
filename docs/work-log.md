@@ -7828,3 +7828,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Reading: the uniform pull adds some proximal contact (−0.10 without it) but most comes from the pose the fit starts
   from (WiLoR articulation + translation onto our surface). Naming: arm "F0" (no pull) is not pressure_map's internal
   image-only fit, also called F0.
+
+## 2026-12-07 20:44 UTC: GC2 written up
+- FC rerun ALL DONE 20:43:12 (9 splits rc 0; FC total 16 of 16). FC classified + scored; gc2_score full run.
+- FC: κ4 0.076 (same coarse class as B on 47 of 47 holds, cell 46 of 47); FR same coarse 47 / 47 (cell 45); F0
+  differs on 9 holds (κ 0.043). Combined spec by Gemini type: palm touch median 0.51 (power, 20 holds) vs 0.04
+  (precision, 24); palm load > 0 on 14 of 20 vs 8 of 24.
+- Results: `results/gc2-20261207/` (scores, Gemini labels + tokens, per-arm classifier outputs, FC map, B repro).
+- H-GC7 proposed (starting-pose articulation), not run.
