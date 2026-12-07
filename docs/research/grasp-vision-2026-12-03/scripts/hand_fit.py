@@ -19,7 +19,9 @@ Fit of one hold (all its matched frames together), in OUR perceived object frame
   3d    our stereo 21 joints (frames with stereo depth): Huber, weak (they are MediaPipe's own hand shape fitted to
         depth, so the finger articulation in them is not measured);
   pen   no vertex deeper than 2 mm inside the scan (signed distance by the nearest surface sample's normal);
-  con   vertices within PULL_MM of the surface at the current iterate are pulled to within 2 mm of it;
+  con   vertices within PULL_MM of the surface at the current iterate are pulled to within 2 mm of it; cfg
+        'pull_verts' (GC2, 2026-12-07; bool per MANO vertex, default None = all vertices) limits which vertices may be
+        pulled, as ObMan's attraction is limited to frequent-contact regions (Hasson et al. 2019);
   temp  during a hold the hand is nearly still on the object: joint positions change little between consecutive frames;
   cap   (optional, tcap_mm) in frames with stereo depth the translation stays within tcap_mm of the start (added on
         dev 2026-12-04: on episode 24, whose object track is 15-18 cm off, the hand was dragged ~14 cm along the
@@ -41,7 +43,8 @@ THUMB = (13, 14, 15)
 
 DEFAULTS = dict(w2d=1.0, w3d=0.3, wpen=10.0, wcon=1.0, wtemp=1.0, wprior=1.0, sigma_px=8.0, sigma_3d=0.02,
                 pull_mm=15.0, tol_mm=2.0, sig_temp=0.005, sig_flex=0.6, sig_abd=0.15, sig_twist=0.08,
-                sig_thumb=0.4, sig_root=0.3, sig_t=0.03, outer=8, inner=25, lr=0.02, tcap_mm=None, wcap=10.0)
+                sig_thumb=0.4, sig_root=0.3, sig_t=0.03, outer=8, inner=25, lr=0.02, tcap_mm=None, wcap=10.0,
+                pull_verts=None)
 
 
 class ScanN:
@@ -143,6 +146,7 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
     th = torch.zeros(F, 16, 3, dtype=dt, requires_grad=True)
     opt = torch.optim.Adam([r0, t, th], lr=c['lr'])
     tol, pull = c['tol_mm'] / 1000, c['pull_mm'] / 1000
+    allow = np.ones(V0.shape[1], bool) if c['pull_verts'] is None else np.asarray(c['pull_verts'], bool)
 
     def huber(x, d):
         return torch.where(x < d, 0.5 * x ** 2, d * (x - 0.5 * d))
@@ -175,7 +179,7 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
         sdn, qn, nn = scan.signed(V.numpy().reshape(-1, 3))
         q = torch.tensor(qn.reshape(F, -1, 3), dtype=dt)
         nq = torch.tensor(nn.reshape(F, -1, 3), dtype=dt)
-        cand = torch.tensor(np.abs(sdn.reshape(F, -1)) <= pull, dtype=dt)
+        cand = torch.tensor((np.abs(sdn.reshape(F, -1)) <= pull) & allow[None], dtype=dt)
         for _ in range(c['inner']):
             opt.zero_grad()
             V, J = forward(V0t, J21t, Wt, Bt, r0, t, th)

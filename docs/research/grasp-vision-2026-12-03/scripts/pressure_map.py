@@ -26,6 +26,9 @@ INFERENCE SIDE (no ground truth; our own mesh, our own track, our own reference)
     Fmin_mu05     the same at mu = 0.5;
     share[label]  that minimum's split over (hand, part) labels;
     essential     labels whose removal makes the frame infeasible at mu = 1 (frame feasible with all contacts).
+- GC2 (2026-12-07, stepGC2_prereg.md): --pull_region {all, none, tips, obman} limits fit A's contact pull to those MANO
+  vertices (default all = the frozen fit); --pull_by_hold JSON sets it per hold; --fit_report adds fit_quality_A per
+  hold (2-D px and 3-D mm joint error, depth inside OUR surface). Default runs are unchanged.
 - Per hold: hand_gap_mm = median over matched frames of the smallest |signed distance| of F0's 778 vertices to OUR
   surface (object frame).
 
@@ -77,6 +80,35 @@ from score_c2_lp import G as GRAV  # noqa: E402
 FROZEN = {'w2d': 4.0, 'tcap_mm': 30}
 FREE = {**FROZEN, 'wcon': 0.0, 'wpen': 0.0, 'wtemp': 0.0}
 PARTS = ['palm', 'thumb', 'index', 'middle', 'ring', 'pinky']
+
+
+def pull_mask(aux, region):
+    """GC2 (stepGC2_prereg.md): MANO vertices the fit's contact pull may act on. all -> None (every vertex, the frozen
+    fit); none -> no vertex; tips -> the distal segments of the thumb and fingers (dominant joint *_3); obman -> tips plus
+    the palm (dominant joint wrist or thumb_1), after ObMan's fingertip + palm attraction regions."""
+    if region == 'all':
+        return None
+    names = [str(x).lower() for x in aux['joint_names']]
+    dj = [names[j] for j in aux['dominant_joint']]
+    tips = np.array([n.endswith('_3') for n in dj]); palm = np.array([n in ('wrist', 'thumb_1') for n in dj])
+    return {'none': np.zeros(len(dj), bool), 'tips': tips, 'obman': tips | palm}[region]
+
+
+def fit_quality(V, J, kw, S):
+    """GC2: per hold, how well fit A matches its inputs: 2-D joint error (px, frames with MediaPipe), 3-D joint error vs
+    our stereo joints (mm, frames with depth), and depth inside OUR surface (5th percentile of vertex signed distance,
+    mm, median over frames; share of vertices deeper than 2 mm)."""
+    R, t = kw['to_cam'][:, :3, :3], kw['to_cam'][:, :3, 3]
+    Jc = np.einsum('fij,fkj->fki', R, J) + t[:, None]
+    pr = Jc[..., :2] / np.clip(Jc[..., 2:], 1e-3, None)
+    e2 = kw['f_px'] * np.linalg.norm(pr - kw['uvn'], axis=-1)[kw['m2d']]
+    e3 = 1000 * np.linalg.norm(J - kw['J3d'], axis=-1)[kw['m3d']]
+    sd = np.stack([S.signed(v)[0] for v in V])
+    return dict(px_med=round(float(np.median(e2)), 2) if e2.size else None,
+                px_p90=round(float(np.percentile(e2, 90)), 2) if e2.size else None,
+                j3d_mm_med=round(float(np.median(e3)), 1) if e3.size else None,
+                sd_p5_mm=round(1000 * float(np.median(np.percentile(sd, 5, axis=1))), 2),
+                deep2mm_share=round(float((sd < -0.002).mean()), 4))
 
 
 def part_of(aux):
@@ -277,7 +309,11 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                           J3d=np.stack([x['J3'] for x in Fr]), m3d=np.array([x['m3'] for x in Fr]),
                           consec=np.r_[False, np.diff(ks) == 1])
             t0 = time.time()
-            fits = {'A': (np.stack([x['T'][0] for x in Fr]), np.stack([x['T'][1] for x in Fr]), surf[obj], FROZEN),
+            region = getattr(args, 'pull_by', {}).get(f'{ep}:{side}:{obj}:{a0}', getattr(args, 'pull_region', 'all'))
+            cfgA = FROZEN if region == 'all' else {**FROZEN, 'pull_verts': pull_mask(aux, region)}
+            if region != 'all':
+                h['pull_region'] = region
+            fits = {'A': (np.stack([x['T'][0] for x in Fr]), np.stack([x['T'][1] for x in Fr]), surf[obj], cfgA),
                     'F0': (np.stack([x['B'][0] for x in Fr]), np.stack([x['B'][1] for x in Fr]), surf[obj], FREE)}
             if args.scan_fit:
                 fits['A_scan'] = (np.stack([x['T_scan'][0] for x in Fr]), np.stack([x['T_scan'][1] for x in Fr]),
@@ -289,6 +325,8 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                     x[nm] = va
                     x[nm + '_J'] = ja
             h['fit_seconds'] = round(time.time() - t0, 1)
+            if getattr(args, 'fit_report', False):
+                h['fit_quality_A'] = fit_quality(np.stack([x['A'] for x in Fr]), np.stack([x['A_J'] for x in Fr]), kw, surf[obj])
             if getattr(args, 'hand_dump', ''):
                 hd = Path(args.hand_dump); hd.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(hd / f'hand_ep{ep}_{obj}_{side}_{a0}.npz', k=ks, frames=np.array([a0, a1]),
@@ -491,6 +529,10 @@ def main():
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--dump', default='')
     ap.add_argument('--hand_dump', default='')
+    ap.add_argument('--pull_region', default='all', choices=('all', 'none', 'tips', 'obman'),
+                    help='GC2: vertices the fit A contact pull may act on (default all = the frozen fit)')
+    ap.add_argument('--pull_by_hold', default='', help='GC2: JSON {"ep:side:object:start": region} overriding --pull_region')
+    ap.add_argument('--fit_report', action='store_true', help='GC2: add fit_quality_A per hold')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
                     help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames (default on; --no-anchor = earlier runs)')
@@ -499,6 +541,7 @@ def main():
                     'wooden_piece_2": compare our track of that name with that true object (an identity fix applied '
                     'to the name only; X absorbs any in-plane flip)')
     a = ap.parse_args()
+    a.pull_by = json.load(open(a.pull_by_hold)) if a.pull_by_hold else {}
     a.alias = {}
     for it in filter(None, a.gt_alias.split(';')):
         e_, rest = it.split(':'); o_, g_ = rest.split('=')
