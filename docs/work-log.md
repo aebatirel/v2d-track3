@@ -7743,7 +7743,7 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   is far smaller than the 300–500 frame crops planned on 2026-12-03, which were for training a per-frame classifier.
 
 ## 2026-12-07 11:44 UTC: GL done (grasp labels by a blinded model; H-G2c falsified)
-- Owner, 11:1x: "okay label the 47 hold with you(a vlm) but we gotta know what kind of grasp types are there first. I
+- Owner (message after 11:08): "okay label the 47 hold with you(a vlm) but we gotta know what kind of grasp types are there first. I
   can get the touchscale gate how can we do also the hogrspnet form".
 - Label guide + pre-registration + `gl_frames.py` / `gl_score.py` frozen at c6edcb76 (11:35 UTC) before labelling.
 - Sheets: 47 from the public ego_cam_a video (15 episodes downloaded to scratch, 414 MB), Hands23 hand boxes for the
