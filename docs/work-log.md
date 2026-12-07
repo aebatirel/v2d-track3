@@ -7806,3 +7806,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - f253d2ab frozen just before 18:24. Runs: `G=$G bash scripts/gc2_run.sh F0 FR B FC` (b6xnkfhv6, start 18:23:59);
   `gc2_gemini.py gl_label_guide.md $G/glab/label $G/gc2/gemini_p1.json --workers 3`, then p2 with `--reverse` (bw7u21h4b).
   FC map: `gc2_fc_map.py results/g-20261207/g2_type.json $G/gc2/fc_map.json` (tips 28, obman 19).
+
+## 2026-12-07 18:31 UTC: GC2 Gemini passes done (H-GC6 not falsified)
+- Pass 1 (sorted) 203 s, 47 calls, 0 retries; pass 2 (reverse) 210 s, 48 calls (H30 retried once), 0 failed. Served
+  model gemini-3.1-pro-preview. Tokens: input 145,641 + 148,739; output 4,808 + 4,979; thinking 65,112 + 70,773
+  → ≈ $2.3 at $2 / $12 per M (estimate; above the $1.5 pre-run estimate, under the $6 bound).
+- Frozen scorer on the Gemini part only (empty arms dir): H-GC6 κ4 0.502 (41 holds) → not falsified. Power vs not
+  0.747; pass 1 vs 2 0.732; Hands23 vs Gemini (power) 0.343. Gemini never labels "other" in pass 1 (the 4 GL-other
+  holds → precision). Feix cell agrees with GL on 21 of 32 GL-agreed holds.
+- Refit arms still running (F0 first wave).
