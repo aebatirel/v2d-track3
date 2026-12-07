@@ -1691,3 +1691,17 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   in 90 / 144. F8 is untested there, and every episode has now been seen.
 - **Owner's next question (open):** a pressure-map load check, the grasp-type seed for multi-finger hands, and "grasp
   translation" across embodiments. Literature notes: `lit-pressure.md` §9.
+
+## 2026-12-07 09:55 UTC: G (owner "build all"): load check, grasp type, grasp spec + translation, type seed (`docs/research/grasp-vision-2026-12-03/results/g-20261207/`)
+- Pre-registered `stepG_prereg.md` (635a0205). CPU here, $0. Development and fresh public episodes only.
+- **G1 / H13 falsified:** a literature band (> 3× weight at μ = 1 = implausible) does not find wrong tracks (AUROC 0.53
+  on both data sets). It flags grasps far from the COM; post-hoc, the lever correlates with the flag (ρ 0.59). A band
+  that scales with the lever is the LP itself, so no independent check exists without measured forces.
+- **G2 / H-G2a falsified:** pressure-map palm share vs Hands23 power / precision AUROC 0.44, κ −0.03. No validated
+  grasp-type signal exists; a grasp-type check needs labelled examples.
+- **G3:** `pipeline/grasp_spec.py` builds the object-centric job description per hold (mass, load, lever, task-force
+  class, minimum grip, contact regions, opposition pair); 38 holds built (scratch; summaries in git).
+  - **H12-F falsified:** the human's opposition pair as a Franka tie-break: 63 vs random 65.7 (COM 66).
+- **Running:** Sharpa searches for H12-S (S: spec contact IK, T: power wrap at the human's place, U: power wrap at the
+  COM, no human) and G4 (type seed), two lanes from 09:40, expected done about 11:30 (estimate). Outputs
+  `$G/gsharpa/`; collector `scripts/g_sharpa_collect.py`. No machine rented.
