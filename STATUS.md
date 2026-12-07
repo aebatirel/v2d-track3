@@ -24,6 +24,10 @@
   - a box that turns in the jaws counts as held;
   - a renderer memory leak in the test harness (it caused an OOM kill) is fixed.
 - **Not tested on hardware:** servo sag and backlash, grip, lighting, lens distortion.
+- **Kinect v1 (2026-12-07, owner's question):** as a colour camera it did as well as the webcam in simulation:
+  - 93/100 placed like the webcam, 92/100 at its 0.7-1 m depth range;
+  - median placement 5.3-5.5 mm, against 4.6 mm for the webcam.
+  It needs libfreenect plus an adapter class (not written) and its power supply. Depth is not used by the kit yet.
 - **Next:** the owner tries `--sim` and `test_lerobot` at home, then steps 1-5. Offered to attach their computer to
   help live; the robot moves only with their go-ahead.
 

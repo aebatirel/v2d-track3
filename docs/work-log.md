@@ -5856,3 +5856,31 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
 - **Next:** the owner runs `--sim` and `test_lerobot` at home, then steps 1-5 with a dry run first. Offered to attach
   their computer to this session (`request_computer_folder`) to help run it live. Nothing moves without their
   go-ahead.
+
+## 2026-12-07: would a Kinect v1 work for the home kit? (so101-viz e89c631)
+- **Ask (owner):** "would a kinect v1 work for this project?"
+- **Measured in simulation.** Seeds 200-299, focal length estimated from the markers.
+  - Command: `python -m home.test_in_sim --trials 100 --seed0 200 --lens estimated --camera {kinect1,kinect1_far}`.
+  - `SimRig` now takes a fixed resolution, field of view and placement. With the defaults, seed 200 reproduces the
+    final batch exactly.
+
+  | Camera | Distance | Success | Place error, median / p90 | Detection, median | Camera LOO, median |
+  |---|---|---|---|---|---|
+  | 1280×720 webcam (b4) | 0.50-0.84 m | 93/100 | 4.6 / 8.9 mm | 1.9 mm | 3.0 mm |
+  | Kinect v1 colour, 640×480, 48.6° vertical | 0.53-0.84 m | 93/100 | 5.3 / 9.8 mm | 2.4 mm | 3.6 mm |
+  | Same, placed for its depth sensor | 0.72-0.99 m | 92/100 | 5.5 / 10.5 mm | 2.5 mm | 4.2 mm |
+
+  - The new failures with the Kinect are mostly the gripper landing on the object: 2 + 2 runs, with detection
+    errors of up to 17-24 mm.
+  - The simulated image is sharp; a real Kinect v1 colour camera is softer and noisier, so these numbers are
+    optimistic.
+- **Specs** (sources: Microsoft's Kinect for Windows "near mode" blog; Khoshelham & Oude Elberink 2012):
+  - The Xbox 360 Kinect's depth works from about 0.8 m; Kinect for Windows near mode reaches about 0.4 m.
+  - Depth random error grows from a few mm near the sensor to about 4 cm at 5 m.
+  - My estimate from the sensor geometry (not measured): depth steps of about 2-3 mm at 0.8-1 m.
+- **Practical issues:**
+  - Not a UVC webcam. pip OpenCV can't open it; it needs libfreenect (OpenKinect) and a small adapter class in the
+    kit (not written).
+  - The original Kinect needs its USB + 12 V power adapter to work on a PC.
+  - The kit doesn't use depth now.
+- **Cost:** CPU only.
