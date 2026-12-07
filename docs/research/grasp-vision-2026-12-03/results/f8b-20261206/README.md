@@ -54,6 +54,16 @@
   for fixed objects. Part of any gain is by construction. Ground truth could check, on public episodes and after
   inference, whether the corrected poses are closer to the truth; that check was not done here.
 
+## Prior work in this repository (added 2026-12-07; missed when F8b was written)
+- October already found this failure class: overlapping collision pieces of stacked objects at frame 0, the ep 2 lid
+  "ejected from the pot's hulls" (`docs/work-log.md`, 22–24 Oct). It also built `tools/sim_settle.py`, which
+  settles the scene at frame 0, uses the settled pose until the first hold closes, then blends back to the perceived
+  path. Its CPU test on ep 2: the lid settles 20 mm / 27.6° and cannot sit flat on the pot's hulls.
+- The start audit `docs/research/grasp/audit-starts-ep21-ep2-ep26.md` covers the same three episodes (ep 21, 2, 26).
+- What F8b adds: a geometric projection before the settle (stable-pose snap, a vertical lift out of the pot), which
+  lets the ep 2 lid sit flat; a correction applied to the whole track instead of a blend; and a Franka test.
+  The October settle (`SETTLE=1`) was never compared with it.
+
 ## Files
 - `diag.txt`: per object not at rest, what the fix did and the floor drift before → after (17 episodes).
 - `reports/ep<N>_report.json`: the full per-episode reports (scalars; GT-free).

@@ -58,6 +58,12 @@
   - the carry blend makes early-hold error larger. The on-path metric uses the hold median, so it may tolerate that;
     unmeasured.
 
+## Prior work in this repository (added 2026-12-07; missed when F8c was written)
+- The slide-to-edge grasp for these boards was proposed in October. `docs/research/grasp/audit-boards-ep24-sweeper-rack-ep31.md`
+  reviews it, with Bimbo et al. and humans' "flip or slide-to-edge grasp". The work log lists boards as a known weak
+  class (TODO #24, slide-to-edge primitive; work log, 23–24 Oct).
+- What F8c adds is only the Franka feasibility table (the overhang needed and the squeeze), not the idea.
+
 ## Files
 - `feasibility.txt`: the selection-only table (scalars).
 - `../../scripts/f8c_shift_ref.py`: the shifted-reference tool.
