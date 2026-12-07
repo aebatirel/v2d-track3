@@ -7779,3 +7779,16 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   freezing. Volar-sign check on H13: contact centroid on the +n side in 100 % of frames; bone lengths plausible.
 - Frozen at cb6750ec (12:37): `stepGC_prereg.md`, `gc_classify.py`, `gc_score.py` (scorer crash-tested on a constant
   dummy input only).
+
+## 2026-12-07 13:05 UTC: GC result (H-GC1, H-GC2 falsified)
+- Rerun ALL DONE 13:03:01 (16 splits rc 0; 39 data B + 8 dev dumps, 52 MB, scratch). `run.sh` body: sources
+  `$G/e2e/env.sh`; per split `OMP_NUM_THREADS=1 $PY pressure_map.py --box $BOX --split {e2e_ep$e.json | mano/inputs.json}
+  --eps $e --gt none --scans $SCANS --lib meshes/library_v2 --no-anchor --hand_dump $G/gc/hand_{b,d} --out
+  $G/gc/pm_{b,d}$e.json`; `xargs -P 4` over b:40 41 42 43 23 24 44, d:18 24, b:0 45 22 11 13 26, d:39.
+- `gc_repro.py`: all 47 holds and 3,597 frames identical to the E2E / dev pm files; only GT diagnostics differ (by design).
+- Classifier at 10 / 6 / 14 mm, `gc_score.py`: H-GC1 κ 0.076 falsified; H-GC2 κ 0.061 falsified.
+- Scorer bug: the sensitivity block called `score(g)` on the whole file (n 0); fixed to `score(g['holds'])` and
+  rerun (6 mm κ 0.086, 14 mm 0.043). Verdicts unchanged.
+- `gc_posthoc.py` (post-hoc, labelled): near-total finger contact in both classes; palm presence AUROC 0.604; variants
+  V1 (pad → precision) κ 0.17, V2 (palm presence) κ 0.10. Likely mechanism: `hand_fit.py` con term (`pull_mm` 15).
+  H-GC3 proposed with a falsifier; not run.

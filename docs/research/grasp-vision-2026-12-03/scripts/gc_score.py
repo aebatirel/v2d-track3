@@ -106,7 +106,7 @@ R['classifier_distribution'] = dict(coarse=dict(Counter(gc[k]['coarse'] for k in
                                     opposition=dict(Counter(gc[k]['opposition'] for k in have)))
 R['sensitivity'] = {}
 for f in SENS:
-    g = json.load(open(f)); h2, c2, a2, b2 = score(g)
+    g = json.load(open(f)); h2, c2, a2, b2 = score(g['holds'])  # fixed after the first run: was score(g), n 0
     R['sensitivity'][f"{g['args'].get('contact_mm')} mm"] = dict(n=len(c2), kappa4=kappa(a2, b2), kappa_power=kappa([pw(x) for x in a2], [pw(x) for x in b2]),
                                                                  coarse=dict(Counter(x for x in a2)))
 R['per_hold'] = {k: dict(object=gl[k]['object'], hand=gl[k]['hand'], consensus=gl[k]['consensus'], coarse1=gl[k]['coarse1'],

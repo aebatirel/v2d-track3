@@ -1744,3 +1744,18 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Pre-freeze change, disclosed: the thumb metacarpal-angle rule (35°) called an unlabelled power wrap (H13) adducted
   at 13–21°; replaced by Feix's functional definition. Smoke-test holds seen without labels: H07, H12, H13, H30, H43.
 - Next: rerun done → check it reproduces the original pm records → classify the 47 holds (+ 6 / 14 mm) → score → write up.
+
+## 2026-12-07 13:05 UTC: GC result: the fitted hand does not carry Feix grasp type (`results/gc-20261207/README.md`)
+- **H-GC1 falsified:** classifier coarse class vs the GL consensus κ 0.076 (CI −0.06–0.22; 41 holds).
+  **H-GC2 falsified:** power vs not κ 0.061. Hands23 vs consensus κ 0.49; classifier vs Hands23 −0.20. Contact 6 / 14 mm: κ 0.09 / 0.04.
+- The fitted hands come out as power 31, other 14, precision 2. Cells: #18 / #26 pad power 19, none 14, #31 Ring 5,
+  #3 wrap 5, #14 2, #28 2. The labels' most common type (#6 Prismatic 4 Finger, cell 12) never comes out. The white
+  pot wraps are found (9 of 9), but nearly every precision hold is called power.
+- Post-hoc: the thumb, index and middle (including their proximal segments) touch in ~95–100 % of frames in BOTH
+  classes, 2–3 mm inside the mesh. Only the palm differs (0.67 vs 0.09 of frames; AUROC 0.60).
+- Hypothesis H-GC3: the fit's contact pull (`pull_mm` 15 → within 2 mm) manufactures contact. Falsifier: refit
+  with the pull off or restricted to the fingertips; falsified if precision holds keep proximal contact ≥ 80 % or κ < 0.20.
+- The rerun reproduces G2 / GL's records exactly (47 holds, 3,597 frames). Scorer sensitivity bug fixed after the
+  first run (verdicts unchanged).
+- Next options (owner): (1) H-GC3 refit test (CPU, $0, ~35 min); (2) the rules on HOGraspNet true hands (needs the
+  form URL); (3) take grasp type from images (Hands23 or VLM) instead of the fit.
