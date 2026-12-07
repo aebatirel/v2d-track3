@@ -1759,3 +1759,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   first run (verdicts unchanged).
 - Next options (owner): (1) H-GC3 refit test (CPU, $0, ~35 min); (2) the rules on HOGraspNet true hands (needs the
   form URL); (3) take grasp type from images (Hands23 or VLM) instead of the fit.
+
+## 2026-12-07 18:24 UTC: GC2 running (owner "You can do all 3"; CPU here + Gemini API, est. ≈ $1.5)
+- Frozen at f253d2ab: `stepGC2_prereg.md`; `hand_fit.py` `pull_verts`; `pressure_map.py --pull_region / --pull_by_hold
+  / --fit_report`; `gc2_run.sh`, `gc2_fc_map.py`, `gc2_gemini.py`, `gc2_score.py`.
+- Literature (read today): ObMan's attraction acts only on fingertip + palm regions; ContactOpt pulls toward a predicted
+  contact map; ours pulls every vertex within 15 mm.
+- (1) Refit arms B (frozen), F0 (no pull), FR (fingertips + palm), started 18:23:59 (task b6xnkfhv6, queue
+  `$G/gc2/queue.log`, ~2.2 h for the four arms). H-GC3: F0 precision-hold proximal contact < 0.80 (B 0.93). H-GC4: FR κ ≥ 0.40.
+- (2) BLOCKED: HOGraspNet URL not in the store; attaching the YCB-Affordance repo (open substitute) was denied.
+- (3) FC arm (pull region from Hands23's image class) in the same queue; Gemini (`gemini-pro-latest` →
+  gemini-3.1-pro-preview) two passes with the frozen GL guide on the GL sheets (task bw7u21h4b). H-GC6: κ ≥ 0.40.

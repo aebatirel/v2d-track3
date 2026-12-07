@@ -7792,3 +7792,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - `gc_posthoc.py` (post-hoc, labelled): near-total finger contact in both classes; palm presence AUROC 0.604; variants
   V1 (pad → precision) κ 0.17, V2 (palm presence) κ 0.10. Likely mechanism: `hand_fit.py` con term (`pull_mm` 15).
   H-GC3 proposed with a falsifier; not run.
+
+## 2026-12-07 18:24 UTC: GC2 frozen and started
+- Owner: "You can do all 3" (refit without the uniform pull; rules on correct hands; type from images).
+- Literature: arXiv 1904.05767 (ObMan §3.2: attraction only on regions in contact in ≥ 8 % of grasps, fingertips +
+  part of palm), 2108.07044 (HOMan: same local term), 2104.07267 (ContactOpt: predicted contact map). Read as HTML.
+- Option 2: HF store has no `private/` folder (no HOGraspNet URL). Found YCB-Affordance (Corona et al. CVPR 2020,
+  hand-posed MANO grasps with Feix labels, research-only): the 3.8 GB Drive zip holds only the YCB-Video transfers
+  (listed via HTTP range requests, nothing downloaded); the CAD grasp pickles live in the GitHub repo; `add_repo
+  enriccorona/YCB_Affordance` was denied by the session's permission classifier. Not retried.
+- Smoke tests: ep 26 `--pull_region none --fit_report` 50 s; one Gemini call on H01 (answer discarded; it returned a
+  list-wrapped object twice → parser fix before freezing); gc2_score crash test on GC outputs + dummy labels.
+- f253d2ab frozen just before 18:24. Runs: `G=$G bash scripts/gc2_run.sh F0 FR B FC` (b6xnkfhv6, start 18:23:59);
+  `gc2_gemini.py gl_label_guide.md $G/glab/label $G/gc2/gemini_p1.json --workers 3`, then p2 with `--reverse` (bw7u21h4b).
+  FC map: `gc2_fc_map.py results/g-20261207/g2_type.json $G/gc2/fc_map.json` (tips 28, obman 19).
