@@ -7756,3 +7756,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   MANO params, object pose; 30 scanned object models; raw data lost, processed data available; academic, no
   redistribution. Dropbox reachable from this container (HTTP 200).
 - TouchScale: file list opens, a file download returns 403: the gate is not yet accepted on the proxy's HF account.
+
+## 2026-12-07 12:31 UTC: G Sharpa verdicts
+- Queue: S18 10:24, T18 10:31, S39 10:49, U39 11:11, U18 12:04, T39 12:24 (all rc 0). Waiter bklbq4pay hit its 30 min
+  limit at about 11:50 and was restarted (bx06oqkoh, 2 h); the jobs were not affected.
+- `g_sharpa_collect.py $G/cpupol/cpu1 $G/gsharpa results/g-20261207/g_sharpa.json`: H12-S1 falsified (1/3), H12-S2 not
+  falsified (2/3), G4 not falsified (2/3). Numbers in STATUS and the G README.
+- U ep 18: phase-0 rescore exact copy 0 (7 jittered 0.40–0.66, mean 0.455); phase-1 rescore all 8 copies 0, no lift.
+  U's phase-1 search was also slow (300 s per generation vs about 80 s for T and S). Not diagnosed; H12-S2 marked fragile.

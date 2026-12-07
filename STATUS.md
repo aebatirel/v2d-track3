@@ -1721,3 +1721,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   clear-view holds (AUROC 0.90, only 3 non-power): a new hypothesis, to test on owner labels or HOGraspNet.
 - **Owner actions:** 12-hold spot check (PDF sent; random seed 1); TouchScale gate; HOGraspNet form (URL into the
   private HF store as `private/hograspnet_url.txt`).
+
+## 2026-12-07 12:31 UTC: G Sharpa verdicts (CPU here 09:40–12:25, $0; `results/g-20261207/README.md`)
+- 8-copy means, C (copy + search) / S (spec contact IK) / T (wrap at human's place) / U (wrap at COM, no human):
+  ep 39 dust pan 0.167 / 0.370 / 0.667 / **0.797**; ep 18 dust pan **0.658** / 0.402 / 0.545 / 0.455; ep 18 sweeper
+  **0.603** / 0.510 / 0.555 / 0.000.
+- **H12-S1 falsified** (spec "where" via IK beats the copy on 1 of 3). **G4 not falsified**: the unedited wrap reaches
+  C's best search fitness at 32 evaluations vs 128 / 160 on 2 holds. **H12-S2 not falsified but fragile**: one of T's
+  two wins is U's ep 18 collapse (all 8 copies 0); on ep 39 the no-human wrap is best of all.
+- Reading: a robot grasp form chosen by the robot (wrap at the handle) is a good search seed and fixes the ep 39 copy
+  failure; the human's place adds no clear value. n = 3.
+- **Owner asked next (during the collection):** classify our fitted hand poses into Feix grasp types (Feix et al. THMS 2016).
