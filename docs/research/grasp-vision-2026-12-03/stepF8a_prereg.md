@@ -72,3 +72,8 @@
 
 ## Cost
 - CPU here, $0. About 99 candidate rollouts of 8 copies, 20–40 s each, four at a time: about 15 minutes (estimate).
+
+## Note added after the run (2026-12-07 09:04 UTC; the text above is unchanged)
+- T1d's baseline "F7: 74" is wrong: 74 is F7's total over F6a's 21 holds, which exclude ep 44. F7's G5 total over
+  its own 22 holds is 80, so the formula should read 80 − 6 + census(ep 44, candidate 329). The verdict does not
+  change (82 ≥ 71, and ≥ 77 with the same margin). See `results/f8a-20261206/README.md`.

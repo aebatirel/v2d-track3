@@ -7685,3 +7685,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Literature read: Hang et al. RA-L 2019 (full text: rigid hands planned only 2 % of cases without compliance);
   arXiv 2602.12633 (physics-consistent real-to-sim; geometry stage, then physics stage; stability = < 5 cm, < 5°);
   QB1 COM-distance grasp measure (from snippets; the Roa & Suárez full text was unreachable: paywall / 403).
+
+## 2026-12-07 09:04 UTC: correction to F8a's T1d baseline (bookkeeping; verdict unchanged)
+- Found while assembling the Franka score summary for the owner. F8a's T1d used 74 as F7's total; 74 is F7's total over
+  F6a's 21 holds, which exclude ep 44. Recomputed from `results/f7-20261206/scores.json`: 22 Q9 runs, 19 with a G5
+  candidate, **total 80** (ep 44 = 6).
+- So T1d = 80 − 6 + 8 = **82**, not 76 (the 22:24 entry above). Verdict unchanged (≥ 71 pre-registered; ≥ 77 with
+  the same margin on the right baseline).
+- Fixed `scripts/f8a_collect.py` (computes F7's total from its scores) and regenerated `collect.json` / `collect.txt`
+  from the same census scores: rows and totals identical, only T1d's entry changed. Notes added to the F8a README and
+  (as an appended note, text unchanged) to the frozen `stepF8a_prereg.md`.

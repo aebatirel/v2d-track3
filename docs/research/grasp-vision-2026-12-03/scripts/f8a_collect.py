@@ -34,7 +34,16 @@ V['T1b_com_gt_random'] = dict(com=a['com'], random=a['random'], verdict='not fal
 V['T1c_fminq_lt_com'] = dict(fmin_q=a['fmin_q'], com=a['com'], verdict='not falsified' if a['fmin_q'] < a['com'] else 'falsified')
 e44 = [r for r in rows if r['hold'] == 'ep44_h0']
 if e44:
-    t = 74 - 6 + e44[0]['com']; V['T1d_no_harm_with_pair'] = dict(total=t, F7=74, verdict='not falsified' if t >= 71 else 'falsified')
+    # Correction 2026-12-07: the pre-registration used 74 as F7's total, but 74 is F7's total over F6a's 21 holds, which
+    # exclude ep 44. F7's G5 total over its own 22 Q9 holds (19 with a candidate) is computed here from F7's scores (80).
+    # The pre-registered threshold 71 (= 74 - 3) is kept and reported; the matching threshold on the right baseline is 77.
+    f7t = sum(x['on_path'] for k7, v7 in F7.items() if '_Q9_' in k7 and isinstance(v7['arms'].get('G5'), dict)
+              for x in v7['arms']['G5'].values() if isinstance(x, dict) and 'on_path' in x)
+    e44f7 = [x['on_path'] for k7, v7 in F7.items() if k7.endswith('_Q9_ep44_h0') for x in v7['arms']['G5'].values()][0]
+    t = f7t - e44f7 + e44[0]['com']
+    V['T1d_no_harm_with_pair'] = dict(total=t, F7=f7t, F7_ep44=e44f7, threshold_prereg=71, threshold_same_margin=f7t - 3,
+                                      prereg_text_baseline_wrong='74 (F6a 21 holds, no ep 44)',
+                                      verdict='not falsified' if t >= 71 and t >= f7t - 3 else 'falsified')
 V['determinism_mismatches'] = det; V['missing'] = missing
 V['decision'] = ('adopt --tiebreak com' if not det and not missing and all(V[x]['verdict'] == 'not falsified' for x in
                  ('T1a_com_gt_order', 'T1b_com_gt_random', 'T1d_no_harm_with_pair') if x in V) and 'T1d_no_harm_with_pair' in V

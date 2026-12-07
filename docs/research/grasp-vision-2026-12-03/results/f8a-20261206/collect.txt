@@ -20,8 +20,12 @@
   "verdict": "not falsified"
  },
  "T1d_no_harm_with_pair": {
-  "total": 76,
-  "F7": 74,
+  "total": 82,
+  "F7": 80,
+  "F7_ep44": 6,
+  "threshold_prereg": 71,
+  "threshold_same_margin": 77,
+  "prereg_text_baseline_wrong": "74 (F6a 21 holds, no ep 44)",
   "verdict": "not falsified"
  },
  "determinism_mismatches": [],

@@ -33,9 +33,18 @@
 | T1a': the same without the five motivating pots, 10 holds | 28 vs 29 | **falsified** |
 | T1b: COM beats a random pick (mean of the tie set) | 66 vs 65.7 | not falsified (by 0.3) |
 | T1c: F_min_q (F6c's suggestion) is worse than COM | 65 vs 66 | not falsified (by 1) |
-| T1d: no harm with the human pair, F7's 22 holds | 76 (F7 74; ep 44 6 → 8) | not falsified |
+| T1d: no harm with the human pair, F7's 22 holds | **82** (F7 80; ep 44 6 → 8; corrected 2026-12-07, see below) | not falsified |
 | Determinism: census reproduces F7 where the grip is the same (ep 27, 40, 42, 44) | no mismatch | ok |
 
+- **Correction (2026-12-07 09:04 UTC): T1d's baseline was wrong.**
+  - The pre-registration and the first version of this README used 74 as F7's total. 74 is F7's total over F6a's
+    21 holds, which exclude ep 44. F7's G5 total over its own 22 holds (19 with a candidate) is **80**, so T1d's
+    total is 80 − 6 + 8 = **82**, not 76.
+  - The verdict is unchanged: 82 ≥ 71 (the pre-registered threshold) and ≥ 77 (the same 3-copy margin on the right
+    baseline). No other number in this step changes.
+  - `scripts/f8a_collect.py` now computes F7's total from F7's `scores.json`; `collect.json` / `collect.txt` were
+    regenerated from the same census scores (rows and totals identical, only the T1d entry changed). The frozen
+    pre-registration keeps its text, with a note.
 - **Decision (pre-registered rule): adopt `--tiebreak com`.** T1a, T1b and T1d are not falsified.
 - **But the evidence is weak, and it says so:**
   - all of the gain is on pots (ep 42 +1, ep 44 +2);
