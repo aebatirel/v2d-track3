@@ -47,6 +47,9 @@ is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Infer
 Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PUBLIC --scans SCAN_ROOT
        --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--anchor] [--eps 18,39]
 --dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files.
+--hand_dump DIR (GC, grasp classification, 2026-12-07): per hold, the fitted hand A of every matched frame (778 vertices and 21 joints in OUR
+object frame, and each vertex's signed distance to OUR surface) as hand_ep{ep}_{object}_{side}_{start}.npz, for the
+grasp-type classifier (scripts/gc_classify.py). MANO-derived: scratch only. Changes no other output.
 --gt none (F6c, 2026-12-06): eval episodes; the diagnostic side is skipped and no parquet's object poses are read."""
 import argparse
 import json
@@ -280,11 +283,19 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                 fits['A_scan'] = (np.stack([x['T_scan'][0] for x in Fr]), np.stack([x['T_scan'][1] for x in Fr]),
                                   scan_s[obj], FROZEN)
             for nm, (V0, J0, S, cfg) in fits.items():
-                VA, _, _ = fit_hold(V0, J0, kw['W'], S, kw['to_cam'], kw['uvn'], kw['m2d'], kw['f_px'], kw['J3d'],
-                                    kw['m3d'], kw['consec'], cfg)
-                for x, va in zip(Fr, VA):
+                VA, JA, _ = fit_hold(V0, J0, kw['W'], S, kw['to_cam'], kw['uvn'], kw['m2d'], kw['f_px'], kw['J3d'],
+                                     kw['m3d'], kw['consec'], cfg)
+                for x, va, ja in zip(Fr, VA, JA):
                     x[nm] = va
+                    x[nm + '_J'] = ja
             h['fit_seconds'] = round(time.time() - t0, 1)
+            if getattr(args, 'hand_dump', ''):
+                hd = Path(args.hand_dump); hd.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(hd / f'hand_ep{ep}_{obj}_{side}_{a0}.npz', k=ks, frames=np.array([a0, a1]),
+                                    V=np.stack([x['A'] for x in Fr]).astype(np.float32),
+                                    J=np.stack([x['A_J'] for x in Fr]).astype(np.float32),
+                                    sd=np.stack([surf[obj].signed(x['A'])[0] for x in Fr]).astype(np.float32),
+                                    mono=np.array([x['mono'] for x in Fr]))
             gap = [float(np.abs(surf[obj].signed(x['F0'])[0]).min()) for x in Fr]
             h['hand_gap_mm'] = round(1000 * float(np.median(gap)), 1)
             # amendment 2026-12-04 ~22:20 (step1_prereg.md): penetration-aware gap = |smallest signed distance|
@@ -479,6 +490,7 @@ def main():
     for k in ('box', 'split', 'gt', 'scans', 'lib', 'out'):
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--dump', default='')
+    ap.add_argument('--hand_dump', default='')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
                     help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames (default on; --no-anchor = earlier runs)')
