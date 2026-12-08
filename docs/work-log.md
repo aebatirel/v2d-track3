@@ -6082,7 +6082,7 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   estimated $40-80.
 - **Cost:** CPU only.
 
-## 2026-12-08: slot second-look window fix (so101-viz 9fac21b; in progress)
+## 2026-12-08: slot second-look window fix (so101-viz 9fac21b, 4de795e; fresh confirmation running)
 - **Ask (owner):** "go ahead with the slot window fix".
 - **Hypothesis:** a window of half B's measured length + 12 mm (the largest along-B offset accepted) + 6 mm
   (`window='far_end'`) restores the along-B accuracy lost by the leak fix (0.6 x measured length cut off B's far end
@@ -6106,3 +6106,15 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - Possibly new: sensorless contact-rich tasks on a hobby arm (existing contact work uses force/torque sensors),
     and the ablation that the video numbers do not drive success.
 - **Consequence:** the planned tier test is a practical model choice, not a research first.
+- **Dev result (seeds 7500-7699, 9fac21b):**
+  - 198/200 in all three arms ('length', 'far_end', true-length reference), with the same two failures (7560, 7685:
+    twisted).
+  - The windows differ on 4 seeds only, against 7 of 100 on the published range.
+  - 'far_end' equals the true-length reference on all 200 seeds, results and logs.
+  - Along-B error on the 4 seeds: 'length' -1.64/-0.21/-0.21/+0.61 mm, 'far_end' -0.75/+0.92/+0.05/+0.94 mm, the
+    same as the reference.
+  - Not falsified: the 4 seeds are within about 1 mm and every other seed is identical. One seed (7585) has a larger
+    error than with 'length' (+0.92 against -0.21), as the true-length window also does: the shorter window's
+    under-measurement happened to cancel a bias there.
+- **Decision:** 'far_end' is the default (4de795e). Fresh confirmation, run once, on 17100-17199 (never used): all
+  three windows, plus 'far_end' on the published 17000-17099 for comparison.
