@@ -6132,3 +6132,15 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   (0.943-0.989). The twisted failures are a separate, open issue; dev seeds 7560 and 7685 fail the same way.
 - **Docs:** so101-viz `results/slot_window/README.md`, README section 5.
 - **Cost:** CPU only.
+
+## 2026-12-08: novelty for an industrial arm
+
+- Owner's question: the work moves to a larger industrial arm; is the approach novel there?
+- A research agent reviewed papers, vendor products and standards. I checked the ten key arXiv IDs with the arXiv API
+  and read the four closest abstracts.
+- Answer, in `docs/research/novelty-industrial-2026-12-08.md`:
+  - Not novel as research. RESET (2611.31894) covers almost the whole chain, with 97 % in simulation and 80 % real.
+  - The sensorless angle is lost on an industrial arm.
+  - Possible product gaps: video to qualified program (no vendor found does this); an acceptance report with trial
+    counts planned against targets such as 99.5 %; frozen, readable programs.
+  - Showing ≥ 99.5 % needs about 600 failure-free trials. Our 195/200 slot result tops out at 98.9 %.
