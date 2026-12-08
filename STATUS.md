@@ -1805,3 +1805,13 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Consequence: type from images (Gemini κ 0.50 / 0.75 power), not hand rules. Fix the finger pose for where-to-press.
   New hypotheses H-GC8 (per-type finger prior from HOGraspNet) and H-GC9 (learned classifier, subject-held-out), not
   run. $0.
+
+## 2026-12-08 12:25 UTC: owner "do whats neccessary" → GC7, GC8, GC9 (all CPU, $0)
+- **GC7 running** (frozen db232603, `stepGC7_prereg.md`): arm S = frozen fit + starting-hand dump, 16 splits, started
+  12:03 (bnzl66843); ~15 min per split under contention, ETA ~13:05.
+- **HOGraspNet fetch running** (`hog_fetch.sh`, started 12:01): 94 more subjects, batches of 10, compact extract to
+  `$S/hogx/npz`, raw deleted. S01–S09 need a manual extract (zero-padded folder names).
+- **GC8 / GC9 frozen** (ca3b3d03, `stepGC8_prereg.md`): a per-type finger bend-angle prior from HOGraspNet train
+  subjects, chosen by Gemini's image type, added to the fit (arm P); a HistGradientBoosting grasp classifier on
+  HOGraspNet hands, tested on held-out subjects (S5, S10, …, S95), then applied to our hands. Unit test of the prior
+  term passed (off = bit-identical to the frozen fit).
