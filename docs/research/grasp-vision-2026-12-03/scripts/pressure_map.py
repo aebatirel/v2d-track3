@@ -53,7 +53,10 @@ Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PU
 --type_prior JSON (GC8, 2026-12-08, stepGC8_prereg.md): per hold, a grasp-type finger prior (bend-angle mean and
 spread of the hold's image-type cell, from HOGraspNet hands) added to fit A (hand_fit cfg 'tprior').
 --start_dump DIR (GC7, 2026-12-08): as --hand_dump, but the hand fit A starts from (T: placement B + translation fit),
-before the articulated fit.
+before the articulated fit. GC10 adds per frame the HACO mask ('haco'), the placement vertices ('placed'), B's signed
+distances ('sdB') and the translation ('delta').
+--place_mask {haco, tips} (GC10, 2026-12-08, stepGC10_prereg.md): the translation fit T moves the HACO mask (default,
+frozen) or only its distal-segment vertices onto OUR surface; a frame with no such vertex keeps placement B.
 --hand_dump DIR (GC, grasp classification, 2026-12-07): per hold, the fitted hand A of every matched frame (778 vertices and 21 joints in OUR
 object frame, and each vertex's signed distance to OUR surface) as hand_ep{ep}_{object}_{side}_{start}.npz, for the
 grasp-type classifier (scripts/gc_classify.py). MANO-derived: scratch only. Changes no other output.
@@ -219,6 +222,7 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
     for i, j in enumerate(Z['frame']):
         by_frame.setdefault(int(j), []).append(i)
     mask = Z['haco_mask'].astype(bool)
+    place_v = pull_mask(aux, 'tips') if getattr(args, 'place_mask', 'haco') == 'tips' else None   # GC10 (stepGC10_prereg.md)
 
     def match(k, side):   # as score_fit.py
         cand = by_frame.get(k + off, [])
@@ -301,7 +305,8 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                  'uvn': undistort(H[f'uv_a_{sn}'][k], Ka, Da) if meas else np.zeros((21, 2)),
                  'J3': apply(to_obj @ np.linalg.inv(W_C[k] @ T_ra), H[f'joints_{sn}'][k].astype(float)),
                  'm3': meas and bool(H[f'depth_ok_{sn}'][k]), 'm': mask[i]}
-            x['T'] = tfit(Vo, Jo, mask[i], surf[obj])
+            x['mp'] = mask[i] if place_v is None else mask[i] & place_v   # GC10: placement vertices (default = HACO mask)
+            x['T'] = tfit(Vo, Jo, x['mp'], surf[obj])
             if args.scan_fit:
                 x['T_scan'] = tfit(Vo, Jo, mask[i], scan_s[obj])
             Fr.append(x)
@@ -318,7 +323,10 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                                     V=np.stack([x['T'][0] for x in Fr]).astype(np.float32),
                                     J=np.stack([x['T'][1] for x in Fr]).astype(np.float32),
                                     sd=np.stack([surf[obj].signed(x['T'][0])[0] for x in Fr]).astype(np.float32),
-                                    mono=np.array([x['mono'] for x in Fr]))
+                                    mono=np.array([x['mono'] for x in Fr]),
+                                    haco=np.stack([x['m'] for x in Fr]), placed=np.stack([x['mp'] for x in Fr]),   # GC10
+                                    sdB=np.stack([surf[obj].signed(x['B'][0])[0] for x in Fr]).astype(np.float32),
+                                    delta=np.stack([x['T'][0][0] - x['B'][0][0] for x in Fr]).astype(np.float32))
             t0 = time.time()
             region = getattr(args, 'pull_by', {}).get(f'{ep}:{side}:{obj}:{a0}', getattr(args, 'pull_region', 'all'))
             cfgA = FROZEN if region == 'all' else {**FROZEN, 'pull_verts': pull_mask(aux, region)}
@@ -551,6 +559,9 @@ def main():
     ap.add_argument('--fit_report', action='store_true', help='GC2: add fit_quality_A per hold')
     ap.add_argument('--type_prior', default='', help='GC8: JSON {"cells": {cell: {"mu", "sig"}}, "holds": {"ep:side:object:start": cell}}')
     ap.add_argument('--start_dump', default='', help='GC7: dump the starting hand of fit A (T = B + translation fit) per hold')
+    ap.add_argument('--place_mask', default='haco', choices=('haco', 'tips'),
+                    help='GC10: vertices the translation fit T places on the surface: the HACO mask (default, frozen) or '
+                         'its fingertip part only (distal segments, as pull_mask tips); no tip vertex -> no translation')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
                     help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames (default on; --no-anchor = earlier runs)')

@@ -1867,3 +1867,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - Falsifiers named in the README. Not run; a literature check comes first.
 - GC9 (13:31): H-GC9 not falsified (held-out κ 0.89); H-GC9b falsified (ours 0.34). Type stays from images.
 - All CPU, $0. No machine running.
+
+## 2026-12-08 14:47 UTC: owner "go ahead in all" → GC10 frozen (placement depth), runs next (CPU, $0)
+- `stepGC10_prereg.md`: does the contact-mask translation place the hand too deep?
+  - Arms: TT (primary; placement and pull on fingertip HACO vertices only), T (placement only), TTP (TT + GC8 prior).
+  - Mechanism checks: H-GC10a1 (HACO mask covers the proximal segments); H-GC10a2 (placement B before translation is
+    not yet in contact).
+- Literature: HACO labels at 10 mm, class-balanced loss raises non-fingertip recall; precision ~0.5. ObMan,
+  ContactOpt, CHOIR / EasyHOI.
+- Code: `pressure_map.py --place_mask {haco, tips}` (default unchanged; smoke on b26 bit-identical to GC2 B and GC7 S);
+  start dump gains the HACO mask, placement vertices, B's signed distances, translation. `gc2_run.sh` arms T / TT / TTP;
+  `scripts/gc10_score.py`.

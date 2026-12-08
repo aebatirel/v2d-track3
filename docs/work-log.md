@@ -7938,3 +7938,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Post-hoc `scripts/gc9_posthoc_objbase.py`: object-majority baseline κ 0.411.
 - Results: `results/gc8-gc9-20261208/` (README, gc8_score.json, gc9_train.json, gc9_apply.json, posthoc_place.json;
   aggregates and per-hold scalars or labels only).
+
+## 2026-12-08 14:47 UTC: GC10 frozen
+- Owner: "go ahead in all".
+- Literature: HACO paper read via a web-fetch agent (arXiv 2505.11152v2, first part verbatim) plus our `lit-contact.md`;
+  searches on ContactOpt and contact-driven HOI placement (CHOIR, EasyHOI).
+- `pressure_map.py --place_mask`.
+  - Smoke on b26: `--place_mask haco` reproduces GC2's B fitted dump and GC7's S start dump (max diff 0); `tips` runs.
+  - Outputs in `$S/gc10/smoke`, not inspected beyond equality and keys.
+- `gc10_score.py` crash-tested on stand-in data (`$S/gc10/crash`: arm S with random masks), output not inspected.
+- Pre-registration `stepGC10_prereg.md`. Next: `G=$G bash scripts/gc2_run.sh T TT`, then `TTP`.
