@@ -1852,3 +1852,18 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   - Pose-only on our hands: κ4 0.365, power κ 0.52 vs GL.
   - Starting hands (arm S): 0.296 (pose + contact), 0.367 (pose).
 - Arm P (GC8) running since 13:29:52, ETA ~14:15.
+
+## 2026-12-08 14:09 UTC: GC8 RESULT: the type prior opens the fingers but the contact stays (`docs/research/grasp-vision-2026-12-03/results/gc8-gc9-20261208/README.md`)
+- **H-GC8 falsified** on both counts.
+  - Contact: proximal contact on precision holds is 0.894 (B 0.928; needs < 0.80).
+  - No-harm: 2-D joint error 25.1 vs 17.2 px (1.46 × B, limit 1.2 ×); 3-D 32.3 vs 29.9 mm; deep share 0.038.
+  - P is not adopted; the frozen fit stays.
+- The prior did open the fingers: precision curl 116.6° → 83.2° (true 64°); cell 12 went 110° → 75°. Proximal
+  contact still only fell 0.89 → 0.84 there.
+- **Post-hoc [H-GC10, not pre-registered]:** our hands sit too deep.
+  - On precision holds the palm is 14–17 mm from the object (true precision grasps 26 mm). The proximal segments are
+    1–2 mm away (true 11 mm), already at the start, and still after the fingers open.
+  - Proposed mechanism: the placement step (`tfit`) pulls HACO's predicted contact vertices onto the surface.
+  - Falsifiers named in the README. Not run; a literature check comes first.
+- GC9 (13:31): H-GC9 not falsified (held-out κ 0.89); H-GC9b falsified (ours 0.34). Type stays from images.
+- All CPU, $0. No machine running.

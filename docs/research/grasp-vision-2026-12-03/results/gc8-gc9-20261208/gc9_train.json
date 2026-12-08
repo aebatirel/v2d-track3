@@ -1,0 +1,78 @@
+{
+ "n_train_frames": 419876,
+ "n_test_frames": 101516,
+ "train_subjects": 80,
+ "test_subjects": [
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95
+ ],
+ "models": {
+  "pose": {
+   "trial_kappa": 0.782,
+   "ci95": [
+    0.756,
+    0.809
+   ],
+   "trial_accuracy": 0.873,
+   "n_trials": 2830,
+   "n_sequences": 1366,
+   "frame_kappa": 0.665,
+   "power_vs_not_trial_kappa": 0.777,
+   "confusion": {
+    "intermediate|intermediate": 237,
+    "intermediate|power": 38,
+    "intermediate|precision": 5,
+    "power|intermediate": 53,
+    "power|power": 1260,
+    "power|precision": 133,
+    "precision|intermediate": 40,
+    "precision|power": 91,
+    "precision|precision": 973
+   }
+  },
+  "pose_contact": {
+   "trial_kappa": 0.89,
+   "ci95": [
+    0.871,
+    0.909
+   ],
+   "trial_accuracy": 0.936,
+   "n_trials": 2830,
+   "n_sequences": 1366,
+   "frame_kappa": 0.827,
+   "power_vs_not_trial_kappa": 0.895,
+   "confusion": {
+    "intermediate|intermediate": 293,
+    "intermediate|power": 2,
+    "intermediate|precision": 6,
+    "power|intermediate": 10,
+    "power|power": 1338,
+    "power|precision": 88,
+    "precision|intermediate": 27,
+    "precision|power": 49,
+    "precision|precision": 1017
+   }
+  }
+ },
+ "verdict": {
+  "kappa": 0.89,
+  "verdict": "not falsified"
+ }
+}

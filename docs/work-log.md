@@ -7922,3 +7922,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - S pose_contact 0.296; S pose 0.367.
 - Post-hoc (`$S/gc9/objbase.py`, scratch): object-majority class from train trials gives test κ 0.411, accuracy 0.663.
   The classifier's 0.89 is well above what object identity alone gives.
+
+## 2026-12-08 14:09 UTC: GC8 scored; GC8 / GC9 written up
+- Arm P: 13:29:52–14:07:02, 16 splits rc 0. The type prior cell was set on all 47 holds.
+- `gc_classify.py` / `gc_score.py` on P: rules κ4 0.145, power κ 0.154 (descriptive).
+- `gc8_score.py`: H-GC8 falsified.
+  - Contact 0.894 (needs < 0.80; B 0.928).
+  - No-harm failed on 2-D error: 25.1 vs 17.24 px. The 2-D keypoints are MediaPipe's (`pipeline/hands_mp.py`),
+    independent of WiLoR.
+  - Curl P − B −18.6°; proximal change −0.024.
+- GC9 apply on P (circular): κ4 0.187 (pose + contact), 0.234 (pose).
+- Post-hoc `scripts/gc8_posthoc_place.py` (after the verdict): palm and proximal-segment distance to the object.
+  - True precision grasps: 26.1 / 10.6 mm. Ours: S 15.4 / 2.4, B 14.2 / 1.0, P 17.1 / 1.6 mm.
+  - Hypothesis H-GC10: the hand is placed too deep; HACO mask placement (`tfit`) is the suspected mechanism. Not run.
+- Post-hoc `scripts/gc9_posthoc_objbase.py`: object-majority baseline κ 0.411.
+- Results: `results/gc8-gc9-20261208/` (README, gc8_score.json, gc9_train.json, gc9_apply.json, posthoc_place.json;
+  aggregates and per-hold scalars or labels only).
