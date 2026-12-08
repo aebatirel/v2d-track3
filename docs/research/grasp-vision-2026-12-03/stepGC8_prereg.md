@@ -117,5 +117,7 @@ CPU here, $0. Public episodes only; no ground truth of our episodes is read. HOG
 - **The analyst knows:**
   - GC, GC2 and GC5's results;
   - the HOGraspNet bend-angle and contact patterns as summarised in GC5's README.
+- **Scorer:** `scripts/gc8_score.py` was written after the freeze commit (ca3b3d03) but before any arm P output
+  existed. It implements the statistics above and was crash-tested with B standing in for P.
 - **A note on contention:** with other jobs on the 4 cores, HistGradientBoosting's OpenMP threads stalled. Classifier
   runs use `OMP_NUM_THREADS=1`.
