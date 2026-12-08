@@ -1,5 +1,26 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-08: action library, the pour, lid and slot tasks as short programs (so101-viz `v2d_demo/actions/`, `programs/`; done in sim)
+- **Ask (owner):** build the action library an LLM would write task programs against, rewrite the three tasks on it
+  and check that nothing changed.
+- **Built:**
+  - `actions/` (274 code lines): `Robot` with sensing, encoder state, kinematics, motion, encoder-checked grasp,
+    release, compliant insertion and logging, plus the perception functions.
+  - `actions/API.md` (9.5k characters, an estimated 2.5-4k tokens): the reference for the program writer.
+  - `programs/pour.py`, `lid.py`, `slot.py`: 152/172/166 code lines, against 253/241/286 for the same part of the
+    originals.
+  - `programs/harness.py`: scenes and scoring. It is the only code that reads ground truth.
+- **Check, published fresh seeds, CPU:** pour 100/100, lid 98/100, slot 99/100, the same as the originals.
+  - Pour and lid: identical on every seed, logs included.
+  - Slot: 7 seeds differ, all from one ground-truth leak found in the original and fixed in the program. The original
+    selected B's points at the second look with the true board length; the program uses the measured length.
+  - The 7 seeds still succeed. The along-B offset is under-measured on them (error up to 3.4 mm, against 0.9 mm with
+    the true length).
+  - `leak_check.py` (the program with that window put back) reproduces the original on all 100 seeds, results and logs, so the fix explains every difference.
+- **Not yet tested:** whether an LLM can write such programs. Proposed test: each model tier writes the programs from
+  `API.md` plus a task spec, scored on fresh seeds. It needs an Anthropic API key in this environment and the owner's
+  go-ahead; estimated $40-80.
+
 ## 2026-12-04: home kit, pick and place on the owner's own SO-101 with a webcam (so101-viz `v2d_demo/home/`; done in sim)
 - **Ask (owner):** run this at home on their LeRobot SO-101 with a basic webcam: detect the object and move it.
 - **Kit:** five steps, each with `--sim SEED`:

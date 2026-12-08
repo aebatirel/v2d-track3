@@ -6033,3 +6033,50 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
 - **Capability:** not tested below the model that ran the session. Proposed test: same spec, action library and
   simulator for each model tier, scored on fresh seeds. No runs made.
 - **Cost:** CPU only (log analysis).
+
+## 2026-12-08: action library; pour, lid and slot rewritten as short programs (so101-viz a81d425, 9b73c1e)
+- **Ask (owner):** after the library outline ("what would this action library include?"): "okay go ahead". Build
+  it, rewrite the three tasks on it, and check that the scores are unchanged on the same seeds.
+- **Built** (so101-viz `v2d_demo/`):
+  - `actions/` (274 code lines; `robot.py` 220). It holds what the three tasks shared, with the SO-101 quirks inside:
+    - the centring close (one moving jaw);
+    - the jaw encoder over-reading wide openings by 4-5 mm;
+    - the encoder grasp checks;
+    - the one-off relax with the integrator restored before release;
+    - the admittance descent with jam detection and side search.
+  - `actions/API.md` (9.5k characters, an estimated 2.5-4k tokens) for the program writer.
+  - `programs/<task>.py`, one `run(r, sk)` each.
+  - `programs/harness.py`: scenes, scoring, and ground-truth diagnostics through a log hook.
+  - `sim/run_trials.py`: tasks `pour_lib`, `lid_lib`, `slot_lib`.
+- **Method:** the programs keep the originals' random-number call order and floating-point operation order, so
+  every seed can be compared exactly. The originals were rerun first and matched the published runs on every seed.
+- **Runs** (cloud-session CPU, 4 workers, about 1.5-3 min each, no cost):
+  `python -m sim.run_trials --task <t>_lib --n 100 --seed0 <s> --workers 4 --out results/library/library_<t>_<s>`.
+
+  | task | original | library | identical seeds (results / logs) |
+  |---|---|---|---|
+  | pour 16000- | 100 | 100 | 100 / 100 |
+  | lid 15100- | 98 | 98 (same 2) | 100 / 100 |
+  | slot 17000- | 99 | 99 (same 1) | 95 / 93 |
+
+- **Slot difference, a ground-truth leak.** The original slot's second look selected B's points within 0.6 x the
+  TRUE board length (`s.L`). The program uses the measured length.
+  - The windows differ on 7 seeds; all 7 still succeed.
+  - On those 7, B hung 5-8 mm off along its length and the shorter window cut off B's far end. The along-B
+    measurement error was -3.4 to +0.4 mm, against -0.7 to +0.9 mm with the leak. The joint's clearance, lead-ins and
+    admittance absorbed it.
+  - `results/library/leak_check.py` puts the true-length window back: identical to the original on all 100 seeds, results and logs (ignoring the two
+    fields the program adds for the harness). So the leak fix accounts for every difference.
+- **Harness diagnostic fixed:** my first harness computed `true_off_before_mm` along the true A axis; the original
+  uses the measured axis, which can point the other way. Log only, no effect on the robot. Slot rerun with the fix:
+  `results/library/library_slot_17000_v2` (running at the time of writing).
+- **Size against my guesses:**
+  - The programs are 152-172 code lines (guessed 60-120). Logging and overlays are only 13-22 of them; the rest is
+    task-specific planning, checks and retries.
+  - The library is 274 lines of its own (guessed 800-1,200). About 500 lines counting the reused `sim/control.py` and
+    `tasks_common.py`.
+- **Hypothesis, not tried:** a second-look window of half the measured length + 12 mm + margin would restore the
+  along-B accuracy. Develop it on non-fresh seeds, then confirm once on a new fresh range.
+- **Next (needs the owner):** the LLM model-tier test. It needs an Anthropic API key here and spend approval;
+  estimated $40-80.
+- **Cost:** CPU only.
