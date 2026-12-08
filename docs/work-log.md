@@ -6180,3 +6180,58 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
 - **`step_off`, 5 mm instead of 2 (b2c78a0).** This centres the open jaws on B (gap 17 mm, board 7 mm). It fixed 7797
   (1.4°; 2.3° with 4 mm).
 - **Running:** dev arms `step_off=0.005` and `step_off=0.005` plus `verify`, on 7500-7999.
+
+## 2026-12-08: slot twist, dev decision and fresh confirmation (so101-viz 8c20678 dev, a22340b fresh)
+
+**Dev arms on 7500-7999, 500 seeds each** (`results/slot_twist/compare_all_dev.txt`):
+
+| arm | success | failures |
+|---|---|---|
+| default | 495 | twisted 7560, 7685, 7735, 7797; perception 7864 |
+| `push_max=0.002` | 492 | rejected |
+| `step_off=0.005` | 496 | fixes 7797 only |
+| + `verify` 2.5° | 496 | fixed 3, broke 7519, 7716, 7820 |
+| + `verify` 4° | 498 (Wilson 0.986-0.999) | twisted 7716; perception 7864 |
+
+- The 4° result was predicted before the run from the 2.5° run's logged decisions: 498, with 7716 breaking.
+- Why 7716 breaks: measured 4.6°, true 4.5°, so it was corrected. The re-grip tilts the seated board and the release
+  turns it to 8.7°.
+
+**Fresh confirmation, once, seeds 17200-17399, never used** (`compare_fresh.txt`):
+
+| arm | success | failures |
+|---|---|---|
+| default | 197/200 | perception 17343, not_seated 17374, jammed 17375 |
+| fix | 198/200 | perception 17343, jammed 17375 |
+
+- 17374 was rescued by the check. B was stuck on the lead-in, leaning 45°. The check misread the lean as a 6.5°
+  crossing error, and the re-grip seated B. Two corrections later B was at 3.6°.
+- There were no twisted seeds in this range (expected about 1.6). So the fresh run shows no regression, not the
+  twist fix itself.
+
+**Adopted as defaults** in `programs/slot.py`: `step_off=0.005`, `verify=True`, `verify_deg=4.0`.
+- Checked: seeds 17374 and 7685 with no options reproduce the fix arm.
+- Commands:
+  - `python -m sim.run_trials --task slot_lib --n 500 --seed0 7500 --workers 4 --opt step_off=0.005 verify=true verify_deg=4.0 --out results/slot_twist/dev_7500_step5_verify4`
+  - `python -m sim.run_trials --task slot_lib --n 200 --seed0 17200 --workers 4 [--opt ...] --out results/slot_twist/fresh_17200_{default,fix}`
+- Machine: the cloud session container, CPU (4 cores), cost $0.
+
+## 2026-12-08: LLM test, Qwen runs refused; free lid pilot
+
+**Owner asked to test Qwen 3.8 and Qwen 4** (edge-runnable) and to review open models.
+- On OpenRouter:
+  - `qwen/qwen3.8-27b`: 27B dense, $0.06/$1.96 per M tokens;
+  - `qwen/qwen4-35b-a3b`: 35B MoE with 3B active, $0.06/$0.36 per M tokens.
+- Both are fixed in `llm_test/README.md` with the expected cost: at most about $2.30 for 3 tasks × 2 repetitions.
+
+**The runs at 13:51 (code 18c870a) were all refused:** `402 requires more credits`.
+- The key is free tier with $0 credit. Tiny probe calls had passed on a leftover of about one cent.
+- Nothing ran. The logs are kept as `*_rep1_refused402.log`.
+- `run_llm.py` now lets a run refused before round 1 restart under the same repetition number.
+
+**Lid pilot (nemotron-3-ultra:free, pipeline check):**
+- Rounds 1-4 scored 0/20: perception, then unreachable, then grasp_miss twice.
+- The feedback works: the program now finds pot, lid and knob, but its knob grasp fails before moving.
+
+**Free edge-class models on OpenRouter now:** Gemma 4 26B-A4B, Gemma 4 31B, Nemotron 3 Nano 30B-A3B. The free tier
+allows 50 requests a day. A review of open models for this task is in progress (research agent).
