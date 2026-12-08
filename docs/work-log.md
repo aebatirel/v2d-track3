@@ -5914,3 +5914,45 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - Results: so101-viz `v2d_demo/results/home_sim/narrow_*` (91d465b).
 - **Not tested:** real lighting, cloth and focus behaviour; tapered cups.
 - **Cost:** CPU only.
+
+## 2026-12-08: printable test objects for the home kit; friction at the jaws (so101-viz `v2d_demo/home/printables/`)
+- **Ask (owner):** 3D print the cups and other objects so that they look clean and are what the kit wants.
+- **Made:** `home/printables` (code 4ebb1ed): `python -m home.printables.make` writes STLs (mm) and prints sizes,
+  weights and step-4 commands.
+  - Three open cups, 36x50, 40x60 and 42x72 mm, each with a 2.4 mm wall, 5 mm floor and 0.5-0.8 mm chamfers.
+  - A 32x60 mm peg and a 30x40x55 mm block, with 1 mm chamfers and 30% infill.
+  - Estimated PLA weights 20-34 g.
+  - README with print settings, `preview.png` (MuJoCo render).
+- **Sim changes** (4ebb1ed):
+  - `SimRig(objects='printed')` renders the actual mesh, uses its printed mass and inertia, and collides as the
+    outer cylinder or box.
+  - `SimRig(friction=(lo, hi))` gives the drawn coefficient to the object and both jaw pads.
+- **Found: a flaw in all earlier home-kit runs.** MuJoCo combines friction by taking the larger coefficient. The jaw
+  pads have 1.0, so the object's drawn 0.6-1.0 only reached the table, and every grasp ran at 1.0. The README claimed
+  "friction 0.6-1.0"; corrected.
+- **Failed first attempt:** I gave the object a higher contact priority. That also replaced the pads' stiff
+  solref 0.004 with the object's 0.02, so the jaws sank about 5 mm into the object and the grasp check failed at
+  every friction (μ 0.2-1.5, seeds 200, 201, 205). Fixed by writing the coefficient into the pads instead; the pads
+  keep their own stiffness.
+- **Literature:** PLA-on-PLA static friction is 0.12-0.38, depending on the printed-line angle (filament-angle study
+  in the friction literature search; a Prusa forum figure of 0.35-0.40 is anecdotal). Hence the 0.15-0.4 range.
+- **Runs** (this container, CPU, three in parallel). Command:
+  `python -m home.test_in_sim --trials 100 --seed0 200 --lens estimated --objects {printed_pla,random_pla,random_mu}`.
+  Data and `friction_summary.json` are in so101-viz `v2d_demo/results/home_sim/` (e248328).
+
+  | Objects | Jaw friction | Success | Under 4.5 cm | 4.5-5.4 cm | Place median / p90 |
+  |---|---|---|---|---|---|
+  | printable set | 0.15-0.4 | **99/100** (CI 94.6-99.8) | 99/100 | none | 4.1 / 8.3 mm |
+  | random | 0.15-0.4 | 77/100 (CI 67.8-84.2) | 60/66 | 17/32 | 4.1 / 8.0 mm |
+  | random | 0.6-1.0 | 93/100 | 65/66 | 28/32 | 4.3 / 8.6 mm |
+
+  - Legacy default (`friction=None`) still reproduces seed 200 of the final run exactly.
+  - Most random low-friction failures were the object swinging or slipping in the jaws and falling over at the
+    target (tilt 90°).
+  - Hypothesis "heavier objects slip": **falsified**. Failures under 4.5 cm span 21-70 g (16/18 at 20-35 g, 20/21 at
+    65-81 g), with no height trend.
+  - Why the printed set does better than random narrow objects at the same friction (99/100 vs 60/66) is not
+    isolated. Candidates: its narrower range of sizes and aspect ratios; the cups' low centre of mass.
+  - The single printed failure: seed 288, cup_40x60, μ 0.31, grasp_miss.
+- **Not tested:** the real jaw's contact model and squeeze force; fuzzy skin and grip tape (not needed in sim).
+- **Cost:** CPU only.

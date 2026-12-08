@@ -31,6 +31,10 @@
 - **Setup and shopping list (2026-12-07, owner's question):** README "What you need", "Choosing objects" and "Webcam
   focus" (so101-viz 3d3c188, 91d465b). Ordinary cups are too wide (gripper max 5.4 cm, best under 4.5 cm). A basic
   narrow webcam (30° vertical, 0.5-0.83 m away) scored 94/100 in simulation.
+- **Printable test set (2026-12-08):** so101-viz `v2d_demo/home/printables/` (4ebb1ed, e248328): three cups, a peg and a
+  block, 30-42 mm wide, 20-34 g. In sim at PLA friction (0.15-0.4 at the jaws): 99/100.
+- **Sim correction (2026-12-08):** in all earlier home-kit runs the jaw pads' friction of 1.0 acted at every grasp (MuJoCo
+  max rule). Measured properly, random objects scored 93/100 at 0.6-1.0 and 77/100 at 0.15-0.4.
 - **Next:** the owner tries `--sim` and `test_lerobot` at home, then steps 1-5. Offered to attach their computer to
   help live; the robot moves only with their go-ahead.
 
