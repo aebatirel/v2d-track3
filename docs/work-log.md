@@ -6014,3 +6014,22 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - Cup task (section 4): planner 98 = learned 98; edits change the shape as intended; a literal copy scored 21/100.
   - Limits: one generic set per task, 100 seeds, sim only.
 - **Cost:** CPU only.
+
+## 2026-12-08: how many tokens does writing a task program take? (measured from the 2026-12-02 session log)
+- **Ask (owner):** how long is the program an LLM writes, how many tokens, and how capable must the model be?
+- **Program size.** so101-viz `v2d_demo/sim/`: pour.py 25.7k characters, lid.py 21.0k, slot.py 29.0k,
+  tasks_common.py 5.7k. Measured from the log: the session's tokenizer gives about 2.2-2.3 characters per token for
+  Python (one tool call with no thinking: 6,462 characters, 2,905 output tokens). So about 11k, 9k and 13k tokens per
+  file; the first drafts were 18-20k characters (about 8-9k tokens) and grew with the fixes.
+- **Whole job, measured.** 2026-12-02 20:29-22:03 UTC (video motions for lid and slot, shared code, the three
+  programs, their test-and-fix loops, trials, commits): 234 model calls, 401k output tokens (code, reasoning,
+  commands), 51.2M cache-read and 0.78M cache-write input tokens. At the list prices of the model that ran the session
+  ($4 / $20 per M input / output, $0.20 cache read, $8 one-hour cache write) about $24.5; the session's own cost
+  counter rose about $30 over a slightly wider window.
+  - By time window: lid 30 calls, 78k output, ~$3.9; pour 71 calls, 129k output, ~$7.6; slot and wrap-up 92 calls,
+    112k output, ~$8.0; video motions and shared code 40 calls, 82k output, ~$5.0.
+  - Each call re-read ~220k tokens of context because this long session carried its whole history. A dedicated
+    pipeline would start nearer 20-40k, so cost per task should drop (estimate, not measured).
+- **Capability:** not tested below the model that ran the session. Proposed test: same spec, action library and
+  simulator for each model tier, scored on fresh seeds. No runs made.
+- **Cost:** CPU only (log analysis).
