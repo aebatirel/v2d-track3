@@ -50,6 +50,8 @@ is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Infer
 Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PUBLIC --scans SCAN_ROOT
        --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--anchor] [--eps 18,39]
 --dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files.
+--start_dump DIR (GC7, 2026-12-08): as --hand_dump, but the hand fit A starts from (T: placement B + translation fit),
+before the articulated fit.
 --hand_dump DIR (GC, grasp classification, 2026-12-07): per hold, the fitted hand A of every matched frame (778 vertices and 21 joints in OUR
 object frame, and each vertex's signed distance to OUR surface) as hand_ep{ep}_{object}_{side}_{start}.npz, for the
 grasp-type classifier (scripts/gc_classify.py). MANO-derived: scratch only. Changes no other output.
@@ -308,6 +310,13 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
                           uvn=np.stack([x['uvn'] for x in Fr]), m2d=np.array([x['meas'] for x in Fr]), f_px=f,
                           J3d=np.stack([x['J3'] for x in Fr]), m3d=np.array([x['m3'] for x in Fr]),
                           consec=np.r_[False, np.diff(ks) == 1])
+            if getattr(args, 'start_dump', ''):   # GC7 (stepGC7_prereg.md): the hand fit A starts from (T = B + translation)
+                sdd = Path(args.start_dump); sdd.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(sdd / f'hand_ep{ep}_{obj}_{side}_{a0}.npz', k=ks, frames=np.array([a0, a1]),
+                                    V=np.stack([x['T'][0] for x in Fr]).astype(np.float32),
+                                    J=np.stack([x['T'][1] for x in Fr]).astype(np.float32),
+                                    sd=np.stack([surf[obj].signed(x['T'][0])[0] for x in Fr]).astype(np.float32),
+                                    mono=np.array([x['mono'] for x in Fr]))
             t0 = time.time()
             region = getattr(args, 'pull_by', {}).get(f'{ep}:{side}:{obj}:{a0}', getattr(args, 'pull_region', 'all'))
             cfgA = FROZEN if region == 'all' else {**FROZEN, 'pull_verts': pull_mask(aux, region)}
@@ -533,6 +542,7 @@ def main():
                     help='GC2: vertices the fit A contact pull may act on (default all = the frozen fit)')
     ap.add_argument('--pull_by_hold', default='', help='GC2: JSON {"ep:side:object:start": region} overriding --pull_region')
     ap.add_argument('--fit_report', action='store_true', help='GC2: add fit_quality_A per hold')
+    ap.add_argument('--start_dump', default='', help='GC7: dump the starting hand of fit A (T = B + translation fit) per hold')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
                     help='N3 (stepN3_prereg.md): contact-anchored depth for monocular frames (default on; --no-anchor = earlier runs)')

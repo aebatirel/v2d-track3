@@ -7862,3 +7862,11 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Post-hoc `gc5_posthoc.py` (84 s): thumb–finger push-direction angle by class (power 136°, precision 96°,
   intermediate 154°); OPP_DEG sweep 70–110°: κ4 0.23 / 0.20 / 0.17 / 0.12 / 0.089 (tuned on test data; not adopted).
 - Results `results/gc5-hog-20261208/` (aggregates only); per-trial output in scratch (`$S/gc5/gc5_out.json`).
+
+## 2026-12-08 12:03 UTC: owner "do whats neccessary" → GC7 frozen; HOGraspNet fetch running
+- Plan: H-GC7 (starting pose), then H-GC8 (type-conditioned finger prior) and H-GC9 (learned classifier) on more
+  HOGraspNet subjects. All CPU, $0.
+- HOGraspNet fetch (bu6usomzc, 12:01): `E=$E G=$G X=$S/hogx bash scripts/hog_fetch.sh $(seq 1 99)` — batches of 10
+  subjects via the dataset's download_data.py --type 3 + unzip_data.py, `hog_extract.py` to compact npz
+  ($S/hogx/npz, scratch), raw deleted (GC5's 5 subjects kept). GC5's 5 subjects extracted first (182 npz, 34 MB).
+- GC7 frozen: `stepGC7_prereg.md`, `scripts/gc7_score.py`, `pressure_map.py --start_dump`, `gc2_run.sh` arm S.
