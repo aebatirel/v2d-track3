@@ -1833,3 +1833,11 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   afterwards.
 - Now: `gc9_features.py` on all subjects (`$S/gc9/feat_all.npz`), then `gc8_prior.py`, arm P (`gc2_run.sh P`) and
   `gc9_classifier.py train / apply`.
+
+## 2026-12-08 13:29 UTC: GC8 arm P and GC9 training running
+- Feature cache: 99 subjects, 6,687 sequences, 553,043 frames (9 min 20 s; scratch `$S/gc9/feat_all.npz`).
+- Prior (`gc8_prior.py`): 80 train subjects, 419,876 frames. All 47 holds got a cell from Gemini's Feix:
+  cell 12 ×18, 3 ×16, 5 ×4, 14 ×3, 16 ×3, 7 ×2, 9 ×1. Every used cell has its own frames (≥ 14,988), so no coarse
+  fallback.
+- Arm P (`G=$G bash scripts/gc2_run.sh P`, bbmhk0whn) started 13:29:52 at a5570e94. GC9 `train` (bln232jun) runs in
+  parallel.

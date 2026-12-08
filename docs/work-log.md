@@ -7897,3 +7897,14 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - The 9 "no sequences" lines are S1–S9 (zero-padded folders), extracted by hand at ~12:30.
 - `hog_fetch.sh`: glob now uses `printf %02d` (fix after the run; the running script was not edited).
 - Started `gc9_features.py $S/hogx/npz MANO_RIGHT.pkl $AUX $S/gc9/feat_all.npz` (bnla72o1c, OMP 1).
+
+## 2026-12-08 13:29 UTC: GC8 / GC9 inputs built; runs started
+- `OMP_NUM_THREADS=1 python -I scripts/gc9_features.py $S/hogx/npz MANO_RIGHT.pkl $AUX $S/gc9/feat_all.npz`:
+  6,687 sequences, 553,043 frames, 99 subjects, 9 min 20 s, rc 0 (code 4d59a34f).
+- `gc8_prior.py $S/gc9/feat_all.npz feix_taxonomy.csv $G/gc2/gemini_p1.json results/gl-20261207/idmap.json
+  $G/gc2/gc8_prior.json`: 80 train subjects, 419,876 frames.
+  - 47 holds got a prior; their cells are 12 ×18, 3 ×16, 5 ×4, 14 ×3, 16 ×3, 7 ×2, 9 ×1, all from their own frames.
+  - Cell 21 (no frames; HOGraspNet lacks its classes) falls back to the intermediate pool. No hold uses it.
+- Arm P: `G=$G bash scripts/gc2_run.sh P` (bbmhk0whn), started 13:29:52, commit a5570e94.
+- GC9: `OMP_NUM_THREADS=1 python -I scripts/gc9_classifier.py train $S/gc9/feat_all.npz feix_taxonomy.csv
+  $S/gc9/models $S/gc9/gc9_train.json` (bln232jun).
