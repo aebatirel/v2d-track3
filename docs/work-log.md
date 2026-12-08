@@ -5956,3 +5956,36 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - The single printed failure: seed 288, cup_40x60, μ 0.31, grasp_miss.
 - **Not tested:** the real jaw's contact model and squeeze force; fuzzy skin and grip tape (not needed in sim).
 - **Cost:** CPU only.
+
+## 2026-12-08: how real is the pour in the demo video? Grip check (so101-viz `v2d_demo/sim/pour.py`)
+- **Ask (owner):** how real is the demo video; can we really copy the pouring action, and is it custom?
+- **What comes from the video:** from ep21, video-only pipeline outputs (`skill_pour.json`):
+  - the tilt profile's shape (up 1.4 s, hold 0.85 s, back 1.1 s), played at half speed (TIME_SCALE 2);
+  - the lip height over the target.
+- **What is overridden or hand-written:**
+  - the peak tilt: the video's 81° poured nothing (0/40, dev run j); the robot goes to 92-100°;
+  - the lip position;
+  - the grasp from above, the pitch about the jaw axis, the clearance and encoder checks and the carry speed. All of
+    these are task code written for pouring.
+  - The robot is MuJoCo, and the liquid is 30-45 frictionless beads.
+- **New check:** `run_pour_trial(grip_friction=[lo,hi], grip_torsion=t)`, which writes μ (from its own random stream)
+  into the cup and both pads. Fresh seeds 16000-16099, 4 workers, CPU, about 2 min each. Command:
+  `python -m sim.run_trials --task pour --n 100 --seed0 16000 --workers 4 --out results/pour/fresh_16000_<name> --opt "grip_friction=[lo,hi]" "grip_torsion=t"`.
+
+  | μ | torsion per μ (m) | success |
+  |---|---|---|
+  | 1.0 (original model) | 0.01 | 100/100 |
+  | 0.6-1.0 | 0.01 / 0.0033 / 0 | 99 / 73 / 56 |
+  | 0.15-0.4 | 0.01 / 0.0033 / 0 | 98 / 73 / 53 |
+
+  - Mechanism, measured on seeds 16001 and 16004: the cup turned in the jaws by 2-3° at torsion 0.01, 9-10° at
+    0.0033 and 17-18° at 0. Its maximum tilt fell from 95-97° to 81-92°, and a straight cup empties only past ~90°.
+  - 0.0033 = (2/3)·a for a 5 mm contact patch: an estimate for hard pads, not measured.
+  - Results: so101-viz `v2d_demo/results/pour/` (69f846e) and its README "Grip check". Main README caveat added.
+- **Hypotheses (untested):**
+  - turn the wrist 90° so that the pour axis is not the jaw axis, and the pads hold the cup by normal force;
+  - soft, wide pads.
+  Falsifying test on hardware: tilt a rice-filled cup to 100° about the jaw axis and measure how far it turns in
+  the grip.
+- **Same pad-friction flaw, not re-measured:** pick-and-place (98/100), lid (98/100), slot (99/100).
+- **Cost:** CPU only.

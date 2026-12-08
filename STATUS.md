@@ -35,6 +35,10 @@
   block, 30-42 mm wide, 20-34 g. In sim at PLA friction (0.15-0.4 at the jaws): 99/100.
 - **Sim correction (2026-12-08):** in all earlier home-kit runs the jaw pads' friction of 1.0 acted at every grasp (MuJoCo
   max rule). Measured properly, random objects scored 93/100 at 0.6-1.0 and 77/100 at 0.15-0.4.
+- **Pour demo realism (2026-12-08, owner's question):** so101-viz 69f846e. The pour's 100/100 depends on an unmeasured
+  torsional grip (0.01 m per unit μ). At 0.0033 it scored 73/100, at 0 it scored 53-56/100: the cup turns 10-18° in the
+  jaws. Friction μ itself hardly matters (0.6-1.0: 99/100; 0.15-0.4: 98/100). The pick-and-place, lid and slot tasks
+  still use pad friction 1.0 and have not been re-measured.
 - **Next:** the owner tries `--sim` and `test_lerobot` at home, then steps 1-5. Offered to attach their computer to
   help live; the robot moves only with their go-ahead.
 
