@@ -14,7 +14,8 @@ for ((i = 0; i < ${#todo[@]}; i += BATCH)); do
   (cd "$W" && HOG_DIR=$W "$E/hogvenv/bin/python" scripts/unzip_data.py > "$X/unzip_$i.log" 2>&1)
   rm -f "$W"/data/zipped/annotations/*.zip
   for s in "${b[@]}"; do
-    seqs=$(ls -d "$W"/data/labeling_data/*_S${s}_obj_* 2>/dev/null)
+    p=$(printf %02d "$s")   # folders are zero-padded (_S01_ .. _S09_); fixed 2026-12-08 after S1-S9 were extracted by hand
+    seqs=$(ls -d "$W"/data/labeling_data/*_S${p}_obj_* 2>/dev/null)
     if [ -z "$seqs" ]; then echo "$(date -u +%H:%M:%S) S$s: no sequences (download failed?)"; continue; fi
     "$G/venv/bin/python" -I -W ignore "$SC/hog_extract.py" "$W/data/obj_scanned_models" "$E/mano_models/MANO_RIGHT.pkl" "$X/npz" $seqs \
       > "$X/ex_S$s.log" 2>&1

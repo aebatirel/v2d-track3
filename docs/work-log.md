@@ -7890,3 +7890,10 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   - Start: proximal share 0.918 on power holds; palm 0.536 (power) vs 0.128 (precision).
   - The fit closes the fingers by +9.1° from the start. By Gemini type, the start curl is ~100° for every class.
 - Results in `results/gc7-20261208/` (aggregates and per-hold scalars only).
+
+## 2026-12-08 13:20 UTC: HOGraspNet fetch finished
+- `E=$E G=$G X=$S/hogx bash scripts/hog_fetch.sh $(seq 1 99)`: 12:01 → 13:20:10, exit 0.
+  - 99 of 99 subjects have markers; 6,687 sequence npz (1.4 GB); no extract failures.
+  - The 9 "no sequences" lines are S1–S9 (zero-padded folders), extracted by hand at ~12:30.
+- `hog_fetch.sh`: glob now uses `printf %02d` (fix after the run; the running script was not edited).
+- Started `gc9_features.py $S/hogx/npz MANO_RIGHT.pkl $AUX $S/gc9/feat_all.npz` (bnla72o1c, OMP 1).

@@ -1826,3 +1826,10 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - By Gemini image type, the start curl is the same for every class (≈ 100°): WiLoR's articulation does not follow the
   type. So the decision rule points to H-GC8 (per-type finger prior).
 - Fetch: 49 of 99 subjects extracted at 12:51. GC8 and GC9 wait for the rest.
+
+## 2026-12-08 13:20 UTC: HOGraspNet fetch done; GC8 / GC9 inputs being built
+- Fetch (bu6usomzc, 12:01–13:20:10, exit 0): all 99 subjects extracted (6,687 sequences, 1.4 GB compact npz in scratch;
+  raw deleted except GC5's 5 subjects). S1–S9 were extracted by hand (zero-padded folders); `hog_fetch.sh` glob fixed
+  afterwards.
+- Now: `gc9_features.py` on all subjects (`$S/gc9/feat_all.npz`), then `gc8_prior.py`, arm P (`gc2_run.sh P`) and
+  `gc9_classifier.py train / apply`.
