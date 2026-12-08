@@ -1815,3 +1815,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   subjects, chosen by Gemini's image type, added to the fit (arm P); a HistGradientBoosting grasp classifier on
   HOGraspNet hands, tested on held-out subjects (S5, S10, …, S95), then applied to our hands. Unit test of the prior
   term passed (off = bit-identical to the frozen fit).
+
+## 2026-12-08 12:51 UTC: GC7 RESULT: the fit starts from closed fingers (`docs/research/grasp-vision-2026-12-03/results/gc7-20261208/README.md`)
+- Arm S (12:03–12:48, 16 splits rc 0) reproduces GC2's arm B fitted hands exactly (47 files, max diff 0).
+- **H-GC7a claim supported:** the starting hand's index/middle-proximal contact on GL-consensus precision holds is
+  already 0.872 (fitted 0.928; n 19).
+- **H-GC7b claim supported:** start curl 102.1° vs HOGraspNet precision 64.1° / power 73.8° (midpoint 68.9°). WiLoR
+  starts more closed than true grasps of either class (closest to Medium Wrap / Small Diameter). The fit then closes
+  them further, by +9.1° median.
+- By Gemini image type, the start curl is the same for every class (≈ 100°): WiLoR's articulation does not follow the
+  type. So the decision rule points to H-GC8 (per-type finger prior).
+- Fetch: 49 of 99 subjects extracted at 12:51. GC8 and GC9 wait for the rest.

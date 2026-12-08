@@ -7880,3 +7880,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   disk, extract by hand after the fetch (the running script is not edited while it runs). Download speed ~100 MB/s;
   extraction is CPU-bound and shares the 4 cores with arm S.
 - HistGradientBoosting stalled under CPU oversubscription (12 min for a 10k-frame crash test); OMP_NUM_THREADS=1 → 7 s.
+
+## 2026-12-08 12:51 UTC: GC7 run and scored
+- Arm S: `G=$G bash scripts/gc2_run.sh S`, 12:03:32–12:48:26, 16 splits rc 0, cloud container CPU, $0.
+  - Started at db232603.
+  - `pressure_map.py` / `hand_fit.py` gained GC8's inactive `--type_prior` at 12:05 (ca3b3d03) mid-run.
+  - The fitted dumps equal GC2 arm B exactly (47 files, max diff 0), so that edit had no effect.
+- `gc7_score.py` (frozen): H-GC7a 0.872 → claim supported; H-GC7b 102.1° vs midpoint 68.9° → claim supported.
+  - Start: proximal share 0.918 on power holds; palm 0.536 (power) vs 0.128 (precision).
+  - The fit closes the fingers by +9.1° from the start. By Gemini type, the start curl is ~100° for every class.
+- Results in `results/gc7-20261208/` (aggregates and per-hold scalars only).
