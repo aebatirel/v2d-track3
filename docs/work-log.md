@@ -6235,3 +6235,25 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
 
 **Free edge-class models on OpenRouter now:** Gemma 4 26B-A4B, Gemma 4 31B, Nemotron 3 Nano 30B-A3B. The free tier
 allows 50 requests a day. A review of open models for this task is in progress (research agent).
+
+## 2026-12-08: open-model review and the fixed open-weight list; free runs started
+
+**Review:** `docs/research/open-models-robot-code-2026-12-08.md`, by a research subagent.
+- Licences and parameter counts were spot-checked on the Hugging Face API for 4 models; all match.
+- No robot-code benchmark covers the edge-class models. The ranking is inferred from coding and agentic benchmarks:
+  Artificial Analysis and LiveBench independently, vendor figures as labelled.
+- Edge class, in order: Qwen4-35B-A3B, Qwen3.8-27B, Inkling-2-Mini, Qwen3.8-Flash (Thor), Nemotron 3.5 Super VL,
+  Gemma 4 31B.
+- Server class: Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM-5.3-Flash.
+- Robot-code papers: CaP-X, CodeActionBench, CaAP, Ro-SLM. Closed models lead. Multi-turn text feedback and
+  high-level primitives help. Fine-tuning a small model on the API is a fallback.
+
+**Fixed list:** these 9 open-weight models, in `llm_test/README.md` (so101-viz 73feff7).
+- Estimated cost for 3 tasks × 2 repetitions: typical about $3.50, worst about $11.
+- Closed models stay proposed only.
+
+**Free runs started (rep 1, all 3 tasks), code 73feff7:**
+- `google/gemma-4-31b-it:free`, log `llm_test/gemma-4-31b_rep1.log`;
+- `nvidia/nemotron-3.5-super-vl:free`, log `llm_test/nemotron-3.5-super-vl_rep1.log`.
+- Free quota before the runs: 40 of 50 requests left today.
+- The paid models wait for credit.

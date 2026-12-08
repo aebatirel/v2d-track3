@@ -44,11 +44,12 @@
     - at most about $2.30 for 3 tasks × 2 repetitions of both;
     - **blocked:** OpenRouter returns 402 because the key has $0 credit. Nothing ran.
     - The runner now lets a refused run restart.
-  - **Free edge-class models available now:** Gemma 4 26B-A4B, Gemma 4 31B, Nemotron 3 Nano 30B-A3B.
-    - The free tier allows 50 requests a day.
-    - A review of open models for this task is in progress.
+  - **Open-model review done:** `docs/research/open-models-robot-code-2026-12-08.md`.
+    - 9 open-weight models are fixed in the list: 6 edge-class, 3 server-class.
+    - Estimated cost for all of them: typical about $3.50, worst about $11.
+  - **Free runs, rep 1:** Gemma 4 31B and Nemotron 3.5 Super VL. Started 2026-12-08, running.
   - **Next:**
-    - the owner adds credit: about $5 for the Qwen runs, about $80-160 for the full list;
+    - the owner adds credit: about $15 covers all 9 open models; closed models would cost more;
     - then dev and final runs; the reference programs are scored on the final seeds.
 
 ## 2026-12-08: action library, the pour, lid and slot tasks as short programs (so101-viz `v2d_demo/actions/`, `programs/`; done in sim)
