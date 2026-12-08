@@ -7949,6 +7949,6 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - `gc10_score.py` crash-tested on stand-in data (`$S/gc10/crash`: arm S with random masks), output not inspected.
 - Pre-registration `stepGC10_prereg.md`. Next: `G=$G bash scripts/gc2_run.sh T TT`, then `TTP`.
 
-## 2026-12-08 15:55 UTC: GC10 arms T and TT done; TTP running
+## 2026-12-08 15:54 UTC: GC10 arms T and TT done; TTP running
 - `G=$G bash scripts/gc2_run.sh T TT` (b5vp3u8n3): 14:47–15:54:39, 32 splits, all rc 0, commit 5d147592.
-- `G=$G bash scripts/gc2_run.sh TTP` (b00f9g9fg) started 15:55. Scoring waits for TTP.
+- `G=$G bash scripts/gc2_run.sh TTP` (b00f9g9fg) started 15:54. Scoring waits for TTP.
