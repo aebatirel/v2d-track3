@@ -6082,7 +6082,7 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   estimated $40-80.
 - **Cost:** CPU only.
 
-## 2026-12-08: slot second-look window fix (so101-viz 9fac21b, 4de795e; fresh confirmation running)
+## 2026-12-08: slot second-look window fix (so101-viz 9fac21b, 4de795e, a7778f0; done)
 - **Ask (owner):** "go ahead with the slot window fix".
 - **Hypothesis:** a window of half B's measured length + 12 mm (the largest along-B offset accepted) + 6 mm
   (`window='far_end'`) restores the along-B accuracy lost by the leak fix (0.6 x measured length cut off B's far end
@@ -6118,3 +6118,17 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
     under-measurement happened to cancel a bias there.
 - **Decision:** 'far_end' is the default (4de795e). Fresh confirmation, run once, on 17100-17199 (never used): all
   three windows, plus 'far_end' on the published 17000-17099 for comparison.
+- **Fresh confirmation (17100-17199, run once, 4de795e):**
+  - All three windows score 96/100 with the same failures: 17112, 17152 and 17162 twisted (seated but turned 6-8°),
+    17130 jammed.
+  - The windows differ on 8 seeds. Along-B error: 'far_end' -0.79 to +1.07 mm, 'length' -3.57 to -0.15 mm,
+    true length -0.79 to +1.07 mm.
+  - 'far_end' equals the true length on 6 of the 8. On 17172 and 17198, B hung 8-10 mm out and even the true-length
+    window cut it.
+  - Hypothesis held.
+- **'far_end' on the published 17000-17099:** 99/100. Along-B error median 0.40, p95 1.44, max 2.06 mm, the same as the
+  original; 'length' reached 3.44 mm.
+- **New slot measurement:** the second fresh range gives 96/100 (Wilson 0.902-0.984). Both ranges: 195/200
+  (0.943-0.989). The twisted failures are a separate, open issue; dev seeds 7560 and 7685 fail the same way.
+- **Docs:** so101-viz `results/slot_window/README.md`, README section 5.
+- **Cost:** CPU only.

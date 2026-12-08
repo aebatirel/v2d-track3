@@ -17,6 +17,15 @@
   - The 7 seeds still succeed. The along-B offset is under-measured on them (error up to 3.4 mm, against 0.9 mm with
     the true length).
   - `leak_check.py` (the program with that window put back) reproduces the original on all 100 seeds, results and logs, so the fix explains every difference.
+- **Slot window fix (same day):** the leak-free window is now sized from B's far end (`window='far_end'`).
+  - Dev seeds 7500-7699: identical to the true-length window on all 200.
+  - Fresh 17100-17199, run once: 96/100 with every window, same failures. Along-B error within about 1 mm; the old
+    window reached 3.6 mm.
+  - Slot over both fresh ranges: 195/200. Three "twisted" failures (seated but turned 6-8°) are an open issue.
+- **Prior work (owner's question):** the approach is not novel as such: Code as Policies (2022) onward; CaP-X
+  (2026) benchmarks model tiers; SO-101 Bench (2026) puts LLM code on this arm. Sensorless contact tasks on a hobby
+  arm, and the finding that the video's numbers do not drive success, may be new.
+  `docs/research/novelty-action-library-2026-12-08.md`.
 - **Not yet tested:** whether an LLM can write such programs. Proposed test: each model tier writes the programs from
   `API.md` plus a task spec, scored on fresh seeds. It needs an Anthropic API key in this environment and the owner's
   go-ahead; estimated $40-80.
