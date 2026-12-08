@@ -1,0 +1,222 @@
+{
+ "g1_ep23": {
+  "frames": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "best": [
+   -33.3,
+   "swapped",
+   "Rx",
+   "I"
+  ],
+  "as_tracked": [
+   63.1,
+   "as tracked",
+   "I",
+   "I"
+  ],
+  "as_tracked_rank": 21,
+  "n": 32,
+  "top5": [
+   [
+    -33.3,
+    "swapped",
+    "Rx",
+    "I"
+   ],
+   [
+    -12.3,
+    "swapped",
+    "Rx",
+    "Rx"
+   ],
+   [
+    -8.5,
+    "swapped",
+    "Ry",
+    "I"
+   ],
+   [
+    -7.5,
+    "swapped",
+    "I",
+    "I"
+   ],
+   [
+    9.7,
+    "swapped",
+    "Rz",
+    "I"
+   ]
+  ],
+  "applied": true
+ },
+ "v2_ep23": {
+  "frames": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "best": [
+   -33.3,
+   "swapped",
+   "Rx",
+   "I"
+  ],
+  "as_tracked": [
+   63.1,
+   "as tracked",
+   "I",
+   "I"
+  ],
+  "as_tracked_rank": 21,
+  "n": 32,
+  "top5": [
+   [
+    -33.3,
+    "swapped",
+    "Rx",
+    "I"
+   ],
+   [
+    -12.3,
+    "swapped",
+    "Rx",
+    "Rx"
+   ],
+   [
+    -8.5,
+    "swapped",
+    "Ry",
+    "I"
+   ],
+   [
+    -7.5,
+    "swapped",
+    "I",
+    "I"
+   ],
+   [
+    9.7,
+    "swapped",
+    "Rz",
+    "I"
+   ]
+  ],
+  "applied": true
+ },
+ "v2_ep24": {
+  "frames": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "best": [
+   -79.9,
+   "as tracked",
+   "I",
+   "I"
+  ],
+  "as_tracked": [
+   -79.9,
+   "as tracked",
+   "I",
+   "I"
+  ],
+  "as_tracked_rank": 1,
+  "n": 32,
+  "top5": [
+   [
+    -79.9,
+    "as tracked",
+    "I",
+    "I"
+   ],
+   [
+    -52.6,
+    "as tracked",
+    "Rz",
+    "I"
+   ],
+   [
+    -41.4,
+    "as tracked",
+    "Rx",
+    "I"
+   ],
+   [
+    -24.7,
+    "as tracked",
+    "Ry",
+    "I"
+   ],
+   [
+    -23.3,
+    "as tracked",
+    "I",
+    "Rx"
+   ]
+  ],
+  "applied": false
+ },
+ "dev_ep24": {
+  "frames": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "best": [
+   -61.5,
+   "swapped",
+   "Rx",
+   "I"
+  ],
+  "as_tracked": [
+   64.7,
+   "as tracked",
+   "I",
+   "I"
+  ],
+  "as_tracked_rank": 22,
+  "n": 32,
+  "top5": [
+   [
+    -61.5,
+    "swapped",
+    "Rx",
+    "I"
+   ],
+   [
+    -39.7,
+    "swapped",
+    "Ry",
+    "I"
+   ],
+   [
+    -34.2,
+    "swapped",
+    "I",
+    "I"
+   ],
+   [
+    -27.7,
+    "swapped",
+    "Rx",
+    "Rx"
+   ],
+   [
+    -17.1,
+    "swapped",
+    "Rz",
+    "I"
+   ]
+  ],
+  "applied": true
+ }
+}

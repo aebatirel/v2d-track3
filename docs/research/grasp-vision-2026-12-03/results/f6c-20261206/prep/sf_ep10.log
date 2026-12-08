@@ -1,0 +1,104 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "blue_cup": {
+   "rest_frames": [
+    0,
+    17,
+    160
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": 0.0,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       5.9,
+       5.3
+      ],
+      "inside": true,
+      "margin_mm": 11.4,
+      "tip_deg": 7.5,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 160,
+     "lowest_above_table_mm": 0.4,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       6.0,
+       4.2
+      ],
+      "inside": true,
+      "margin_mm": 2.4,
+      "tip_deg": 1.6,
+      "ok": false
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      7.2,
+      8.0
+     ],
+     "inside": true,
+     "margin_mm": 34.3,
+     "tip_deg": 21.4,
+     "blocked": "beige_cup from frame 99 (46 frames)",
+     "status": "BLOCKED"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    400.3,
+    400.3
+   ]
+  },
+  "beige_cup": {
+   "rest_frames": [
+    0,
+    134,
+    160
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": 0.0,
+     "as_is": {
+      "ok": false,
+      "settle_deg": "> 3.0",
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      4.0,
+      4.5
+     ],
+     "inside": false,
+     "margin_mm": 0.0,
+     "tip_deg": 0.0,
+     "status": "UNSTABLE (no fill up to 2.0 cm certifies it)"
+    },
+    {
+     "frame": 134,
+     "skipped": "lowest point 3.1 cm above the table (resting on something else)"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    157.8,
+    157.8
+   ]
+  }
+ }
+}

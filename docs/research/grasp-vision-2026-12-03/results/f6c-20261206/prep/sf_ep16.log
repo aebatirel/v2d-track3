@@ -1,0 +1,107 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "plastic_dish_rack": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    39,
+    50,
+    60,
+    79,
+    91,
+    101,
+    111,
+    121,
+    136,
+    146,
+    156,
+    172
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.5,
+     "as_is": {
+      "settle_deg": "> 3.0",
+      "contacts_cm": [
+       6.4,
+       33.3
+      ],
+      "inside": false,
+      "margin_mm": 0.0,
+      "tip_deg": 0.0,
+      "ok": false,
+      "note": "still rocking"
+     },
+     "fill_cm": 2.0,
+     "patch_cm": [
+      17.1,
+      48.2
+     ],
+     "inside": true,
+     "margin_mm": 74.0,
+     "tip_deg": 67.8,
+     "blocked": "wooden_spoon from frame 90 (70 frames)",
+     "status": "BLOCKED"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    866.4,
+    866.4
+   ]
+  },
+  "wooden_spoon": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    128,
+    142,
+    172
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.1,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       2.0,
+       25.5
+      ],
+      "inside": true,
+      "margin_mm": 3.7,
+      "tip_deg": 19.4,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 128,
+     "skipped": "lowest point 1.9 cm above the table (resting on something else)"
+    },
+    {
+     "frame": 142,
+     "skipped": "lowest point 2.2 cm above the table (resting on something else)"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    84.8,
+    84.8
+   ]
+  }
+ }
+}

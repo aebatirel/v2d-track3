@@ -1,0 +1,13 @@
+POST-HOC (not pre-registered): within-tie association of selection-time scalars with on-path copies.
+Per-hold Spearman rho (holds with >= 3 tied candidates and outcome variance), then the mean over holds; and the
+oracle (best tied candidate per hold) for reference.
+ep0_h1   n  3 on [1, 0, 0] | width_mm -1.00 approach_up +0.87 Fmin_q -0.87 com_dist_mm +1.00
+ep11_h1  n 13 on [8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 5, 5, 5] | width_mm -0.14 approach_up +0.14 Fmin_q -0.09 com_dist_mm -0.16
+ep13_h0  n 10 on [5, 5, 2, 1, 1, 1, 0, 0, 0, 0] | width_mm +0.21 approach_up +0.66 Fmin_q -0.02 com_dist_mm -0.38
+ep22_h0  n  7 on [7, 6, 4, 4, 2, 2, 1] | width_mm +0.05 approach_up +0.22 Fmin_q -0.16 com_dist_mm +0.29
+ep22_h1  n  3 on [6, 5, 5] | width_mm +0.87 approach_up +0.87 Fmin_q -0.87 com_dist_mm +0.87
+ep40_h0  n  6 on [5, 2, 1, 1, 0, 0] | width_mm +0.77 approach_up -0.81 Fmin_q +0.15 com_dist_mm -0.73
+ep12_h0  n 12 on [8, 7, 6, 6, 6, 5, 4, 4, 4, 3, 2, 0] | width_mm +0.70 approach_up +0.84 Fmin_q -0.33 com_dist_mm -0.91
+ep21_h0  n 12 on [8, 8, 7, 7, 7, 7, 7, 6, 6, 5, 3, 2] | width_mm +0.22 approach_up -0.13 Fmin_q -0.22 com_dist_mm -0.14
+mean rho over holds: {'width_mm': 0.21, 'approach_up': 0.33, 'Fmin_q': -0.3, 'com_dist_mm': -0.02} holds 8
+oracle total 86 com 66 order 64 random 65.738

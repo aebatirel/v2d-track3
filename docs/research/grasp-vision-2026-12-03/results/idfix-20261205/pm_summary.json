@@ -1,0 +1,132 @@
+{
+ "fresh_pooled": {
+  "before": {
+   "holds": 33,
+   "tracked_holds": 25,
+   "H-pm": {
+    "frames": 1177,
+    "feasibility_agreement": 0.979,
+    "feasible_D": 0.955,
+    "spearman_Fmin_mu1": 0.927,
+    "pairs": 1124,
+    "share_total_variation_median": 0.283
+   }
+  },
+  "after_board_fix": {
+   "holds": 33,
+   "tracked_holds": 27,
+   "H-pm": {
+    "frames": 1363,
+    "feasibility_agreement": 0.982,
+    "feasible_D": 0.961,
+    "spearman_Fmin_mu1": 0.917,
+    "pairs": 1310,
+    "share_total_variation_median": 0.263
+   }
+  }
+ },
+ "ep23": {
+  "summary_H-pm": {
+   "frames": 186,
+   "feasibility_agreement": 1.0,
+   "feasible_D": 1.0,
+   "spearman_Fmin_mu1": 0.589,
+   "pairs": 186,
+   "share_total_variation_median": 0.152
+  },
+  "verdict_on_this_episode_only": "not falsified",
+  "holds": [
+   {
+    "episode": 23,
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "gt_name": "wooden_piece_1",
+    "frames": [
+     14,
+     222
+    ],
+    "hold_frames": 208,
+    "path_error_mm": 3.4,
+    "tracked": true
+   },
+   {
+    "episode": 23,
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "gt_name": "wooden_piece_1",
+    "frames": [
+     34,
+     52
+    ],
+    "hold_frames": 18,
+    "path_error_mm": 3.4,
+    "tracked": true
+   },
+   {
+    "episode": 23,
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "gt_name": "wooden_piece_2",
+    "frames": [
+     126,
+     147
+    ],
+    "hold_frames": 21,
+    "path_error_mm": 42.9,
+    "tracked": false
+   }
+  ]
+ },
+ "dev24": {
+  "summary_H-pm": {
+   "frames": 299,
+   "feasibility_agreement": 0.806,
+   "feasible_D": 0.773,
+   "spearman_Fmin_mu1": -0.323,
+   "pairs": 230,
+   "share_total_variation_median": 0.296
+  },
+  "verdict_on_this_episode_only": "falsified: feasibility agreement < 0.85; Spearman of Fmin < 0.5",
+  "holds": [
+   {
+    "episode": 24,
+    "hand": "l",
+    "object": "wooden_piece_2",
+    "gt_name": "wooden_piece_1",
+    "frames": [
+     3,
+     202
+    ],
+    "hold_frames": 199,
+    "path_error_mm": 16.6,
+    "tracked": true
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_2",
+    "gt_name": "wooden_piece_1",
+    "frames": [
+     37,
+     78
+    ],
+    "hold_frames": 41,
+    "path_error_mm": 16.6,
+    "tracked": true
+   },
+   {
+    "episode": 24,
+    "hand": "r",
+    "object": "wooden_piece_1",
+    "gt_name": "wooden_piece_2",
+    "frames": [
+     105,
+     244
+    ],
+    "hold_frames": 139,
+    "path_error_mm": 5.3,
+    "tracked": true
+   }
+  ]
+ }
+}

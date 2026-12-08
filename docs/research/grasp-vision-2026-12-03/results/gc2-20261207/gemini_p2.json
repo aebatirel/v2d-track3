@@ -1,0 +1,1644 @@
+{
+ "labels": {
+  "H47": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "high",
+   "note": "Left hand firmly wraps around the pot handle below the right hand."
+  },
+  "H46": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Left hand holds the board with a prismatic grasp; the exact number of opposing fingers is obscured."
+  },
+  "H45": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 12,
+   "confidence": "high",
+   "note": "Right hand pinches the rim of the pot with the thumb outside and fingers inside."
+  },
+  "H44": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "high",
+   "note": "Right hand holds the sweeper handle with fingers wrapped through it and thumb resting along the top."
+  },
+  "H43": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "high",
+   "note": "Right hand holds the pot handle with a medium wrap power grip, thumb abducted."
+  },
+  "H42": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Right hand pinches the edge of the wooden piece with thumb and multiple fingers."
+  },
+  "H41": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 1,
+   "confidence": "high",
+   "note": "The left hand holds the cup from the bottom with a large diameter power wrap."
+  },
+  "H40": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "medium",
+   "note": "Right hand holds the dustpan handle with fingers curled through the hole and thumb adducted along the edge."
+  },
+  "H39": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 1,
+   "confidence": "high",
+   "note": "Left hand grasps the blue cup with a large diameter power grip."
+  },
+  "H38": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "high",
+   "note": "The right hand holds the edge of the board between the thumb and fingers, palm free."
+  },
+  "H37": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "The right hand grasps the edge of the flat wooden piece between the thumb pad and finger pads."
+  },
+  "H36": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 14,
+   "confidence": "high",
+   "note": "Thumb pad on top of ring handle, index and middle fingers gripping from inside."
+  },
+  "H35": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Left hand grasps the rim of the pot with thumb on the outside and fingers on the inside."
+  },
+  "H34": {
+   "view": "partial",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "medium",
+   "note": "Right hand grasps pitcher handle. Grasp is blurry in the middle frame but clear in the last."
+  },
+  "H33": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 10,
+   "confidence": "high",
+   "note": "Right hand holds the edge of the flat wooden piece, thumb on top, fingers curled underneath."
+  },
+  "H32": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 2,
+   "confidence": "high",
+   "note": "Left hand grips the pot handle in a power grasp."
+  },
+  "H31": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 13,
+   "confidence": "medium",
+   "note": "Left hand holds the outer wall of the large pot with thumb and fingertips spread."
+  },
+  "H30": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "high",
+   "note": "Right hand grips the pot handle with a power wrap below the left hand."
+  },
+  "H29": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Left hand holding the rim of the pot with thumb outside and fingers inside."
+  },
+  "H28": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "high",
+   "note": "Right hand grasps the lid's handle with a cylindrical power grip."
+  },
+  "H27": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 18,
+   "confidence": "medium",
+   "note": "Right hand holds the wooden board by its edge, thumb on top and fingers wrapped underneath."
+  },
+  "H26": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 14,
+   "confidence": "high",
+   "note": "Left hand pinches the handle rim between the thumb outside and the index and middle fingers inside."
+  },
+  "H25": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 12,
+   "confidence": "high",
+   "note": "Right hand holds the rim of the pot with thumb inside and fingers outside."
+  },
+  "H24": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Right hand grasps the top of the blue cylinder with thumb and fingers in a precision prismatic grip."
+  },
+  "H23": {
+   "view": "partial",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 4,
+   "confidence": "medium",
+   "note": "Left hand grasps the pot handle with thumb adducted, partially obscured by the right hand."
+  },
+  "H22": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Left hand holds the rim of the pot between the thumb and fingers."
+  },
+  "H21": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "high",
+   "note": "Right hand holds the edge of the wooden piece with thumb opposing all four fingers."
+  },
+  "H20": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "high",
+   "note": "Right hand grasping the rim of the pot with thumb outside and fingers inside."
+  },
+  "H19": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "No contact at 20%; holds flat wooden piece with thumb and fingers at 50% and 80%."
+  },
+  "H18": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 14,
+   "confidence": "medium",
+   "note": "Right hand pinches the ring handle of the mini sweeper with thumb, index, and middle fingers."
+  },
+  "H17": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 12,
+   "confidence": "medium",
+   "note": "Right hand holds the rim of the pot with thumb outside and fingers inside."
+  },
+  "H16": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 12,
+   "confidence": "high",
+   "note": "Right hand grips the outside of the cup from the top rim using thumb and finger pads."
+  },
+  "H15": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "high",
+   "note": "Left hand holds the handle with a power grip, thumb pointing down along the object."
+  },
+  "H14": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 14,
+   "confidence": "high",
+   "note": "Right hand pinches the top rim of the cup with thumb inside and two fingers outside."
+  },
+  "H13": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "high",
+   "note": "Right hand holds the pot handle with the thumb extending along it."
+  },
+  "H12": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Middle frame shows precision grasp on rim; grasp changes to power on handle in 80% frame."
+  },
+  "H11": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 1,
+   "confidence": "high",
+   "note": "Left hand holding the blue cup with a large diameter power wrap."
+  },
+  "H10": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "high",
+   "note": "Right hand holds the pot handle with fingers wrapped around it and thumb resting straight along its top."
+  },
+  "H09": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "adducted",
+   "feix": 5,
+   "confidence": "high",
+   "note": "Left hand holds the pot handle with fingers wrapped around and the thumb resting along the top."
+  },
+  "H08": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "intermediate",
+   "opposition": "side",
+   "thumb": "adducted",
+   "feix": 16,
+   "confidence": "high",
+   "note": "Left hand holds wooden piece with a lateral pinch (thumb pad to index side)."
+  },
+  "H07": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 14,
+   "confidence": "medium",
+   "note": "Left hand pinches the rim of the dust pan between thumb and fingers."
+  },
+  "H06": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Left hand holds the pot rim with thumb inside and fingers outside."
+  },
+  "H05": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "intermediate",
+   "opposition": "side",
+   "thumb": "adducted",
+   "feix": 16,
+   "confidence": "high",
+   "note": "Right hand holds the edge with the thumb pad pressing against the side of the curled index finger."
+  },
+  "H04": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 3,
+   "confidence": "high",
+   "note": "Left hand holds the wooden board by its edge, resting it against the palm with fingers wrapped."
+  },
+  "H03": {
+   "view": "clear",
+   "contact": "hook",
+   "power_class": null,
+   "opposition": null,
+   "thumb": "adducted",
+   "feix": null,
+   "confidence": "high",
+   "note": "Fingers are hooked under the lid handle, with the thumb resting adducted on top."
+  },
+  "H02": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "precision",
+   "opposition": "pad",
+   "thumb": "abducted",
+   "feix": 6,
+   "confidence": "medium",
+   "note": "Right hand holds the edge of the flat wooden board."
+  },
+  "H01": {
+   "view": "clear",
+   "contact": "prehensile",
+   "power_class": "power",
+   "opposition": "palm",
+   "thumb": "abducted",
+   "feix": 1,
+   "confidence": "high",
+   "note": "Left hand holds the blue cup with a cylindrical power grasp."
+  }
+ },
+ "meta": {
+  "model": "gemini-pro-latest",
+  "model_versions": [
+   "gemini-3.1-pro-preview"
+  ],
+  "order": "reverse",
+  "seconds": 210,
+  "calls": 48,
+  "retried": [
+   "H30"
+  ],
+  "failed": [],
+  "tokens": {
+   "promptTokenCount": 148739,
+   "candidatesTokenCount": 4979,
+   "thoughtsTokenCount": 70773
+  },
+  "per_call": {
+   "H47": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4679,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1479,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H46": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 4731,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       }
+      ],
+      "thoughtsTokenCount": 1524,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H45": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 100,
+      "totalTokenCount": 4934,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1736,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H44": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4285,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       }
+      ],
+      "thoughtsTokenCount": 1084,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H43": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 4237,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1041,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H42": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 4311,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1107,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H41": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 4400,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1198,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H40": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 109,
+      "totalTokenCount": 5078,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       }
+      ],
+      "thoughtsTokenCount": 1869,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H39": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 3650,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 450,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H38": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 4236,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1030,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H37": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 3993,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 785,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H36": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 5201,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1996,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H35": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4526,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1326,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H34": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 109,
+      "totalTokenCount": 4643,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1436,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H33": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4586,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1384,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H32": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 99,
+      "totalTokenCount": 4327,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1130,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H31": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 99,
+      "totalTokenCount": 6743,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 3546,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H30": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 95,
+      "totalTokenCount": 5282,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 2089,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": "value outside the guide"
+    },
+    {
+     "attempt": 1,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 3887,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 686,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H29": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 4714,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1513,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H28": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 4374,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1172,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H27": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 4369,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       }
+      ],
+      "thoughtsTokenCount": 1162,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H26": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 4096,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       }
+      ],
+      "thoughtsTokenCount": 889,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H25": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 4023,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 821,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H24": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 5893,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 2687,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H23": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 4449,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1244,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H22": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4297,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1097,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H21": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 4519,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       }
+      ],
+      "thoughtsTokenCount": 1321,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H20": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 4452,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1251,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H19": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3101,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 5066,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2013
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1857,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H18": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 110,
+      "totalTokenCount": 3992,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 783,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H17": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 4062,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 860,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H16": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 7338,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 4133,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H15": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 5007,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1803,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H14": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 4585,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1380,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H13": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4474,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1274,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H12": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 109,
+      "totalTokenCount": 4921,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1713,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H11": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 3581,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 381,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H10": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 4442,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1237,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H09": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 4261,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1057,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H08": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3101,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 4108,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2013
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 901,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H07": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 4687,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 1484,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H06": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 4536,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1336,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H05": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 5269,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       }
+      ],
+      "thoughtsTokenCount": 2062,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H04": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 5551,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       }
+      ],
+      "thoughtsTokenCount": 2344,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H03": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3099,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 5412,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2011
+       }
+      ],
+      "thoughtsTokenCount": 2216,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H02": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3100,
+      "candidatesTokenCount": 93,
+      "totalTokenCount": 5730,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 2012
+       },
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       }
+      ],
+      "thoughtsTokenCount": 2537,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ],
+   "H01": [
+    {
+     "attempt": 0,
+     "usage": {
+      "promptTokenCount": 3098,
+      "candidatesTokenCount": 94,
+      "totalTokenCount": 4554,
+      "promptTokensDetails": [
+       {
+        "modality": "IMAGE",
+        "tokenCount": 1088
+       },
+       {
+        "modality": "TEXT",
+        "tokenCount": 2010
+       }
+      ],
+      "thoughtsTokenCount": 1362,
+      "serviceTier": "standard"
+     },
+     "model_version": "gemini-3.1-pro-preview",
+     "error": null
+    }
+   ]
+  }
+ }
+}

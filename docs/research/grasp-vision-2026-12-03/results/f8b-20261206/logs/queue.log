@@ -1,0 +1,23 @@
+2026-12-06T22:26:32Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 0 0 110 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:32Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 0 1 54 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:32Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 23 0 18 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:32Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 13 0 2 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:38Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 23 0 18 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:38Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 24 0 9 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:43Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 24 0 9 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:43Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 24 1 35 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:48Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 24 1 35 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:26:48Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 26 0 43 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:03Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 13 0 2 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:03Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 2 0 113 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:10Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 26 0 43 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:10Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 2 1 58 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:29Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 0 1 54 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:29Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 12 0 27 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:30Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f3 0 0 110 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:27:30Z start /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 27 0 22 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:28:07Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 2 0 113 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:28:09Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 2 1 58 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:28:12Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 12 0 27 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:28:17Z end rc=0 /tmp/claude-0/-home-user-v2d-track3/fba5b3dd-eab9-5fea-8215-3e84b3d3efdb/scratchpad/grasp/f4 27 0 22 0.002 SC8 --arms G5 --squeeze_model patch --tiebreak D
+2026-12-06T22:28:17Z QDONE jobs_sc8.txt

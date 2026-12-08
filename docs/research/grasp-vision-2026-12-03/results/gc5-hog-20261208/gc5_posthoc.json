@@ -1,0 +1,360 @@
+{
+ "note": "post-hoc, labelled; not tests",
+ "by_feix": {
+  "1 Large Diameter (Power, Palm)": {
+   "n_trials": 20,
+   "thumb_finger_deg": 93.55,
+   "palm_digit_deg": 74.15,
+   "thumb_finger_deg_nearest20": 112.29,
+   "share_ge110": 0.25,
+   "share_ge90": 0.51
+  },
+  "2 Small Diameter (Power, Palm)": {
+   "n_trials": 6,
+   "thumb_finger_deg": 154.01,
+   "palm_digit_deg": 123.23,
+   "thumb_finger_deg_nearest20": 157.68,
+   "share_ge110": 0.99,
+   "share_ge90": 1.0
+  },
+  "3 Medium Wrap (Power, Palm)": {
+   "n_trials": 2,
+   "thumb_finger_deg": 163.76,
+   "palm_digit_deg": 102.92,
+   "thumb_finger_deg_nearest20": 164.45,
+   "share_ge110": 0.95,
+   "share_ge90": 1.0
+  },
+  "4 Adducted Thumb (Power, Palm)": {
+   "n_trials": 14,
+   "thumb_finger_deg": 163.74,
+   "palm_digit_deg": 112.0,
+   "thumb_finger_deg_nearest20": 158.88,
+   "share_ge110": 1.0,
+   "share_ge90": 1.0
+  },
+  "5 Light Tool (Power, Palm)": {
+   "n_trials": 10,
+   "thumb_finger_deg": 158.14,
+   "palm_digit_deg": 114.41,
+   "thumb_finger_deg_nearest20": 156.17,
+   "share_ge110": 0.94,
+   "share_ge90": 1.0
+  },
+  "7 Prismatic 3 Finger (Precision, Pad)": {
+   "n_trials": 9,
+   "thumb_finger_deg": 101.97,
+   "palm_digit_deg": null,
+   "thumb_finger_deg_nearest20": 109.43,
+   "share_ge110": 0.32,
+   "share_ge90": 0.71
+  },
+  "9 Palmar Pinch (Precision, Pad)": {
+   "n_trials": 4,
+   "thumb_finger_deg": 85.82,
+   "palm_digit_deg": null,
+   "thumb_finger_deg_nearest20": 92.17,
+   "share_ge110": 0.22,
+   "share_ge90": 0.57
+  },
+  "10 Power Disk (Power, Palm)": {
+   "n_trials": 6,
+   "thumb_finger_deg": 121.65,
+   "palm_digit_deg": 91.33,
+   "thumb_finger_deg_nearest20": 133.47,
+   "share_ge110": 0.68,
+   "share_ge90": 0.93
+  },
+  "11 Power Sphere (Power, Palm)": {
+   "n_trials": 6,
+   "thumb_finger_deg": 136.23,
+   "palm_digit_deg": 86.85,
+   "thumb_finger_deg_nearest20": 147.23,
+   "share_ge110": 0.79,
+   "share_ge90": 0.95
+  },
+  "12 Precision Disk (Precision, Pad)": {
+   "n_trials": 36,
+   "thumb_finger_deg": 77.35,
+   "palm_digit_deg": 76.28,
+   "thumb_finger_deg_nearest20": 87.96,
+   "share_ge110": 0.04,
+   "share_ge90": 0.23
+  },
+  "13 Precision Sphere (Precision, Pad)": {
+   "n_trials": 8,
+   "thumb_finger_deg": 117.77,
+   "palm_digit_deg": 95.69,
+   "thumb_finger_deg_nearest20": 130.74,
+   "share_ge110": 0.65,
+   "share_ge90": 0.92
+  },
+  "14 Tripod (Precision, Pad)": {
+   "n_trials": 22,
+   "thumb_finger_deg": 102.85,
+   "palm_digit_deg": 108.18,
+   "thumb_finger_deg_nearest20": 117.36,
+   "share_ge110": 0.38,
+   "share_ge90": 0.79
+  },
+  "16 Lateral (Intermediate, Side)": {
+   "n_trials": 28,
+   "thumb_finger_deg": 155.69,
+   "palm_digit_deg": 107.94,
+   "thumb_finger_deg_nearest20": 161.73,
+   "share_ge110": 1.0,
+   "share_ge90": 1.0
+  },
+  "17 Index Finger Extension (Power, Palm)": {
+   "n_trials": 22,
+   "thumb_finger_deg": 160.66,
+   "palm_digit_deg": 108.07,
+   "thumb_finger_deg_nearest20": 152.36,
+   "share_ge110": 0.98,
+   "share_ge90": 1.0
+  },
+  "18 Extension Type (Power, Pad)": {
+   "n_trials": 32,
+   "thumb_finger_deg": 155.0,
+   "palm_digit_deg": 109.34,
+   "thumb_finger_deg_nearest20": 159.45,
+   "share_ge110": 0.92,
+   "share_ge90": 0.97
+  },
+  "19 Distal Type (Power, Pad)": {
+   "n_trials": 32,
+   "thumb_finger_deg": 96.79,
+   "palm_digit_deg": 83.12,
+   "thumb_finger_deg_nearest20": 115.08,
+   "share_ge110": 0.32,
+   "share_ge90": 0.65
+  },
+  "20 Writing Tripod (Precision, Side)": {
+   "n_trials": 16,
+   "thumb_finger_deg": 139.04,
+   "palm_digit_deg": 113.55,
+   "thumb_finger_deg_nearest20": 146.06,
+   "share_ge110": 0.95,
+   "share_ge90": 1.0
+  },
+  "22 Parallel Extension (Precision, Pad)": {
+   "n_trials": 14,
+   "thumb_finger_deg": 85.51,
+   "palm_digit_deg": 68.1,
+   "thumb_finger_deg_nearest20": 107.38,
+   "share_ge110": 0.33,
+   "share_ge90": 0.48
+  },
+  "24 Tip Pinch (Precision, Pad)": {
+   "n_trials": 12,
+   "thumb_finger_deg": 92.83,
+   "palm_digit_deg": 86.09,
+   "thumb_finger_deg_nearest20": 92.6,
+   "share_ge110": 0.31,
+   "share_ge90": 0.53
+  },
+  "25 Lateral Tripod (Intermediate, Side)": {
+   "n_trials": 2,
+   "thumb_finger_deg": 82.82,
+   "palm_digit_deg": null,
+   "thumb_finger_deg_nearest20": 81.71,
+   "share_ge110": 0.03,
+   "share_ge90": 0.41
+  },
+  "26 Sphere 4 Finger (Power, Pad)": {
+   "n_trials": 2,
+   "thumb_finger_deg": 137.78,
+   "palm_digit_deg": 77.76,
+   "thumb_finger_deg_nearest20": 159.41,
+   "share_ge110": 0.9,
+   "share_ge90": 0.97
+  },
+  "27 Quadpod (Precision, Pad)": {
+   "n_trials": 2,
+   "thumb_finger_deg": 96.21,
+   "palm_digit_deg": null,
+   "thumb_finger_deg_nearest20": 89.26,
+   "share_ge110": 0.11,
+   "share_ge90": 0.65
+  },
+  "28 Sphere 3 Finger (Power, Pad)": {
+   "n_trials": 10,
+   "thumb_finger_deg": 119.49,
+   "palm_digit_deg": 87.65,
+   "thumb_finger_deg_nearest20": 130.28,
+   "share_ge110": 0.7,
+   "share_ge90": 0.93
+  },
+  "29 Stick (Intermediate, Side)": {
+   "n_trials": 2,
+   "thumb_finger_deg": 146.16,
+   "palm_digit_deg": 117.16,
+   "thumb_finger_deg_nearest20": 150.2,
+   "share_ge110": 0.91,
+   "share_ge90": 0.98
+  },
+  "30 Palmar (Power, Palm)": {
+   "n_trials": 10,
+   "thumb_finger_deg": 148.04,
+   "palm_digit_deg": 94.11,
+   "thumb_finger_deg_nearest20": 151.67,
+   "share_ge110": 0.85,
+   "share_ge90": 0.95
+  },
+  "31 Ring (Power, Pad)": {
+   "n_trials": 26,
+   "thumb_finger_deg": 89.01,
+   "palm_digit_deg": 70.36,
+   "thumb_finger_deg_nearest20": 102.84,
+   "share_ge110": 0.2,
+   "share_ge90": 0.48
+  },
+  "33 Inferior Pincer (Precision, Pad)": {
+   "n_trials": 10,
+   "thumb_finger_deg": 98.39,
+   "palm_digit_deg": 78.38,
+   "thumb_finger_deg_nearest20": 108.95,
+   "share_ge110": 0.19,
+   "share_ge90": 0.62
+  }
+ },
+ "by_class": {
+  "power": {
+   "thumb_finger_deg": 135.52,
+   "palm_digit_deg": 98.45,
+   "thumb_finger_deg_nearest20": 144.05,
+   "share_ge110": 0.81,
+   "share_ge90": 0.94
+  },
+  "precision": {
+   "thumb_finger_deg": 95.94,
+   "palm_digit_deg": 91.0,
+   "thumb_finger_deg_nearest20": 109.43,
+   "share_ge110": 0.29,
+   "share_ge90": 0.58
+  },
+  "intermediate": {
+   "thumb_finger_deg": 154.15,
+   "palm_digit_deg": 107.94,
+   "thumb_finger_deg_nearest20": 159.1,
+   "share_ge110": 0.95,
+   "share_ge90": 1.0
+  }
+ },
+ "opp_deg_sweep": {
+  "70": {
+   "kappa4": 0.23,
+   "kappa_power": 0.292,
+   "rule_coarse": {
+    "power": 235,
+    "other": 64,
+    "precision": 58,
+    "intermediate": 6
+   },
+   "confusion": {
+    "intermediate|intermediate": 4,
+    "intermediate|power": 1,
+    "intermediate|precision": 1,
+    "other|intermediate": 2,
+    "other|power": 31,
+    "other|precision": 31,
+    "power|intermediate": 21,
+    "power|power": 154,
+    "power|precision": 60,
+    "precision|intermediate": 5,
+    "precision|power": 12,
+    "precision|precision": 41
+   }
+  },
+  "80": {
+   "kappa4": 0.202,
+   "kappa_power": 0.291,
+   "rule_coarse": {
+    "power": 209,
+    "other": 92,
+    "precision": 56,
+    "intermediate": 6
+   },
+   "confusion": {
+    "intermediate|intermediate": 4,
+    "intermediate|power": 1,
+    "intermediate|precision": 1,
+    "other|intermediate": 3,
+    "other|power": 43,
+    "other|precision": 46,
+    "power|intermediate": 20,
+    "power|power": 140,
+    "power|precision": 49,
+    "precision|intermediate": 5,
+    "precision|power": 14,
+    "precision|precision": 37
+   }
+  },
+  "90": {
+   "kappa4": 0.169,
+   "kappa_power": 0.29,
+   "rule_coarse": {
+    "power": 179,
+    "other": 130,
+    "precision": 50,
+    "intermediate": 4
+   },
+   "confusion": {
+    "intermediate|intermediate": 4,
+    "other|intermediate": 3,
+    "other|power": 59,
+    "other|precision": 68,
+    "power|intermediate": 20,
+    "power|power": 124,
+    "power|precision": 35,
+    "precision|intermediate": 5,
+    "precision|power": 15,
+    "precision|precision": 30
+   }
+  },
+  "100": {
+   "kappa4": 0.117,
+   "kappa_power": 0.257,
+   "rule_coarse": {
+    "other": 169,
+    "power": 151,
+    "precision": 39,
+    "intermediate": 4
+   },
+   "confusion": {
+    "intermediate|intermediate": 4,
+    "other|intermediate": 5,
+    "other|power": 76,
+    "other|precision": 88,
+    "power|intermediate": 18,
+    "power|power": 106,
+    "power|precision": 27,
+    "precision|intermediate": 5,
+    "precision|power": 16,
+    "precision|precision": 18
+   }
+  },
+  "110": {
+   "kappa4": 0.089,
+   "kappa_power": 0.222,
+   "rule_coarse": {
+    "other": 193,
+    "power": 129,
+    "precision": 37,
+    "intermediate": 4
+   },
+   "confusion": {
+    "intermediate|intermediate": 4,
+    "other|intermediate": 6,
+    "other|power": 89,
+    "other|precision": 98,
+    "power|intermediate": 17,
+    "power|power": 91,
+    "power|precision": 21,
+    "precision|intermediate": 5,
+    "precision|power": 18,
+    "precision|precision": 14
+   }
+  }
+ }
+}

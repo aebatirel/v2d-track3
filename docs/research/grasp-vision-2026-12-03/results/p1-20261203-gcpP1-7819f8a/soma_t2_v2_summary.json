@@ -1,0 +1,1172 @@
+{
+ "ep0": {
+  "object": "tall_bar_stool",
+  "frames": 778,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 95759,
+   "area_m2": 0.9513,
+   "samples": 237820,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.467,
+    0.456,
+    0.889
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 221.1,
+  "Left": {
+   "contact10_share": 0.433,
+   "contact20_share": 0.44,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.15
+   ],
+   "deepest_neg_mm": -25.7
+  },
+  "Right": {
+   "contact10_share": 0.573,
+   "contact20_share": 0.576,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0004
+   ],
+   "deepest_neg_mm": -40.9
+  }
+ },
+ "ep1": {
+  "object": "vacuum",
+  "frames": 747,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 94444,
+   "area_m2": 0.3719,
+   "samples": 100000,
+   "spacing_mm": 1.93,
+   "watertight": false,
+   "extent_m": [
+    0.252,
+    0.144,
+    1.049
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 213.7,
+  "Left": {
+   "contact10_share": 0.684,
+   "contact20_share": 0.7,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0004
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.066,
+   "contact20_share": 0.075,
+   "min_dist_p10_p50_m": [
+    0.1155,
+    0.5
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep2": {
+  "object": "blue_easter_basket",
+  "frames": 980,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 88020,
+   "area_m2": 0.1401,
+   "samples": 100000,
+   "spacing_mm": 1.18,
+   "watertight": false,
+   "extent_m": [
+    0.234,
+    0.156,
+    0.243
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 288.1,
+  "Left": {
+   "contact10_share": 0.439,
+   "contact20_share": 0.442,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.4624
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.172,
+   "contact20_share": 0.173,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.4567
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep3": {
+  "object": "contigo_coffee_mug",
+  "frames": 781,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 99260,
+   "area_m2": 0.0677,
+   "samples": 100000,
+   "spacing_mm": 0.82,
+   "watertight": false,
+   "extent_m": [
+    0.122,
+    0.088,
+    0.203
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 220.1,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4246,
+    0.4861
+   ],
+   "deepest_neg_mm": 410.6
+  },
+  "Right": {
+   "contact10_share": 0.682,
+   "contact20_share": 0.721,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -32.6
+  }
+ },
+ "ep4": {
+  "object": "baseball_bat",
+  "frames": 803,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 98866,
+   "area_m2": 0.1068,
+   "samples": 100000,
+   "spacing_mm": 1.03,
+   "watertight": false,
+   "extent_m": [
+    0.089,
+    0.089,
+    0.543
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 223.5,
+  "Left": {
+   "contact10_share": 0.58,
+   "contact20_share": 0.621,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -43.3
+  },
+  "Right": {
+   "contact10_share": 0.695,
+   "contact20_share": 0.704,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -43.2
+  }
+ },
+ "ep5": {
+  "object": "big_black_box",
+  "frames": 1003,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 96454,
+   "area_m2": 1.9713,
+   "samples": 492826,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.521,
+    0.396,
+    0.861
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 227.1,
+  "Left": {
+   "contact10_share": 0.67,
+   "contact20_share": 0.689,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0005
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.671,
+   "contact20_share": 0.69,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -441.4
+  }
+ },
+ "ep6": {
+  "object": "monitor",
+  "frames": 546,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 98048,
+   "area_m2": 0.6327,
+   "samples": 158184,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.522,
+    0.187,
+    0.539
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 92.4,
+  "Left": {
+   "contact10_share": 0.597,
+   "contact20_share": 0.606,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -370.4
+  },
+  "Right": {
+   "contact10_share": 0.621,
+   "contact20_share": 0.626,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0003
+   ],
+   "deepest_neg_mm": -139.8
+  }
+ },
+ "ep7": {
+  "object": "iron",
+  "frames": 896,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 99543,
+   "area_m2": 0.1419,
+   "samples": 100000,
+   "spacing_mm": 1.19,
+   "watertight": false,
+   "extent_m": [
+    0.134,
+    0.12,
+    0.305
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 168.6,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.5,
+    0.5
+   ],
+   "deepest_neg_mm": 461.2
+  },
+  "Right": {
+   "contact10_share": 0.772,
+   "contact20_share": 0.776,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -27.4
+  }
+ },
+ "ep8": {
+  "object": "skinny_wood_chair",
+  "frames": 708,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 105475,
+   "area_m2": 0.9128,
+   "samples": 228189,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.523,
+    0.478,
+    0.877
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 157.5,
+  "Left": {
+   "contact10_share": 0.353,
+   "contact20_share": 0.356,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0906
+   ],
+   "deepest_neg_mm": -370.1
+  },
+  "Right": {
+   "contact10_share": 0.349,
+   "contact20_share": 0.35,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.3043
+   ],
+   "deepest_neg_mm": -24.2
+  }
+ },
+ "ep9": {
+  "object": "big_red_bowl",
+  "frames": 870,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 98420,
+   "area_m2": 0.2656,
+   "samples": 100000,
+   "spacing_mm": 1.63,
+   "watertight": false,
+   "extent_m": [
+    0.295,
+    0.133,
+    0.297
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 174.9,
+  "Left": {
+   "contact10_share": 0.685,
+   "contact20_share": 0.7,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -85.8
+  },
+  "Right": {
+   "contact10_share": 0.697,
+   "contact20_share": 0.701,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -60.2
+  }
+ },
+ "ep10": {
+  "object": "white_desk",
+  "frames": 794,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 98906,
+   "area_m2": 2.1843,
+   "samples": 546073,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.915,
+    0.628,
+    1.032
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 166.9,
+  "Left": {
+   "contact10_share": 0.559,
+   "contact20_share": 0.601,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0034
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.617,
+   "contact20_share": 0.621,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep11": {
+  "object": "light_blue_book",
+  "frames": 901,
+  "body_to_world": "flipyz",
+  "visible_share": 0.999,
+  "mesh": {
+   "faces": 90566,
+   "area_m2": 0.1494,
+   "samples": 100000,
+   "spacing_mm": 1.22,
+   "watertight": false,
+   "extent_m": [
+    0.191,
+    0.059,
+    0.261
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 168.1,
+  "Left": {
+   "contact10_share": 0.86,
+   "contact20_share": 0.908,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -28.8
+  },
+  "Right": {
+   "contact10_share": 0.848,
+   "contact20_share": 0.882,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -28.9
+  }
+ },
+ "ep12": {
+  "object": "black_platform",
+  "frames": 700,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 95307,
+   "area_m2": 1.373,
+   "samples": 343259,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.605,
+    0.143,
+    0.805
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 155.4,
+  "Left": {
+   "contact10_share": 0.623,
+   "contact20_share": 0.626,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.523,
+   "contact20_share": 0.54,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0023
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep13": {
+  "object": "snack_box",
+  "frames": 922,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 97862,
+   "area_m2": 0.5597,
+   "samples": 139934,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.34,
+    0.205,
+    0.405
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 167.8,
+  "Left": {
+   "contact10_share": 0.377,
+   "contact20_share": 0.384,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.3857
+   ],
+   "deepest_neg_mm": -63.6
+  },
+  "Right": {
+   "contact10_share": 0.373,
+   "contact20_share": 0.383,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.3955
+   ],
+   "deepest_neg_mm": -69.7
+  }
+ },
+ "ep14": {
+  "object": "round_table",
+  "frames": 993,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 80196,
+   "area_m2": 1.2619,
+   "samples": 315467,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.785,
+    0.772,
+    0.786
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 232.5,
+  "Left": {
+   "contact10_share": 0.803,
+   "contact20_share": 0.815,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.745,
+   "contact20_share": 0.761,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -323.0
+  }
+ },
+ "ep15": {
+  "object": "wet_floor_sign",
+  "frames": 715,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 66486,
+   "area_m2": 0.6476,
+   "samples": 161895,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.29,
+    0.282,
+    0.646
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 165.5,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4728,
+    0.5
+   ],
+   "deepest_neg_mm": 402.6
+  },
+  "Right": {
+   "contact10_share": 0.678,
+   "contact20_share": 0.684,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -51.3
+  }
+ },
+ "ep16": {
+  "object": "spray_bottle",
+  "frames": 477,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 99076,
+   "area_m2": 0.0753,
+   "samples": 100000,
+   "spacing_mm": 0.87,
+   "watertight": false,
+   "extent_m": [
+    0.09,
+    0.087,
+    0.297
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 83.9,
+  "Left": {
+   "contact10_share": 0.589,
+   "contact20_share": 0.6,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0004
+   ],
+   "deepest_neg_mm": -14.1
+  },
+  "Right": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4893,
+    0.5
+   ],
+   "deepest_neg_mm": 422.1
+  }
+ },
+ "ep17": {
+  "object": "traffic_cone",
+  "frames": 440,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 94338,
+   "area_m2": 0.207,
+   "samples": 100000,
+   "spacing_mm": 1.44,
+   "watertight": false,
+   "extent_m": [
+    0.205,
+    0.203,
+    0.383
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 85.4,
+  "Left": {
+   "contact10_share": 0.495,
+   "contact20_share": 0.5,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.022
+   ],
+   "deepest_neg_mm": -39.7
+  },
+  "Right": {
+   "contact10_share": 0.493,
+   "contact20_share": 0.5,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0192
+   ],
+   "deepest_neg_mm": -214.7
+  }
+ },
+ "ep18": {
+  "object": "blue_trash_can",
+  "frames": 858,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 85217,
+   "area_m2": 1.9612,
+   "samples": 490294,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.378,
+    0.374,
+    0.713
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 166.1,
+  "Left": {
+   "contact10_share": 0.408,
+   "contact20_share": 0.416,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0753
+   ],
+   "deepest_neg_mm": -146.5
+  },
+  "Right": {
+   "contact10_share": 0.449,
+   "contact20_share": 0.464,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0446
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep19": {
+  "object": "cane",
+  "frames": 886,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 99266,
+   "area_m2": 0.1145,
+   "samples": 100000,
+   "spacing_mm": 1.07,
+   "watertight": false,
+   "extent_m": [
+    0.206,
+    0.151,
+    0.908
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 201.3,
+  "Left": {
+   "contact10_share": 0.45,
+   "contact20_share": 0.451,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.3855
+   ],
+   "deepest_neg_mm": -65.5
+  },
+  "Right": {
+   "contact10_share": 0.358,
+   "contact20_share": 0.359,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.5
+   ],
+   "deepest_neg_mm": -17.4
+  }
+ },
+ "ep20": {
+  "object": "rice_cooker",
+  "frames": 553,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 98533,
+   "area_m2": 0.2133,
+   "samples": 100000,
+   "spacing_mm": 1.46,
+   "watertight": false,
+   "extent_m": [
+    0.22,
+    0.217,
+    0.233
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 114.7,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4636,
+    0.478
+   ],
+   "deepest_neg_mm": 321.0
+  },
+  "Right": {
+   "contact10_share": 0.579,
+   "contact20_share": 0.595,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -15.8
+  }
+ },
+ "ep21": {
+  "object": "tall_bar_stool",
+  "frames": 678,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 95759,
+   "area_m2": 0.9513,
+   "samples": 237820,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.467,
+    0.456,
+    0.889
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 152.6,
+  "Left": {
+   "contact10_share": 0.649,
+   "contact20_share": 0.653,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -213.7
+  },
+  "Right": {
+   "contact10_share": 0.649,
+   "contact20_share": 0.653,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0003
+   ],
+   "deepest_neg_mm": -25.2
+  }
+ },
+ "ep22": {
+  "object": "step_ladder",
+  "frames": 719,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 59956,
+   "area_m2": 0.3702,
+   "samples": 100000,
+   "spacing_mm": 1.92,
+   "watertight": false,
+   "extent_m": [
+    0.43,
+    0.349,
+    0.606
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 48.6,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4236,
+    0.5
+   ],
+   "deepest_neg_mm": -500.0
+  },
+  "Right": {
+   "contact10_share": 0.592,
+   "contact20_share": 0.598,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0005
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep23": {
+  "object": "toy_stroller",
+  "frames": 946,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 96859,
+   "area_m2": 0.4772,
+   "samples": 119302,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.341,
+    0.281,
+    0.535
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 63.9,
+  "Left": {
+   "contact10_share": 0.839,
+   "contact20_share": 0.841,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0003
+   ],
+   "deepest_neg_mm": -12.4
+  },
+  "Right": {
+   "contact10_share": 0.838,
+   "contact20_share": 0.84,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -12.1
+  }
+ },
+ "ep24": {
+  "object": "watering_can",
+  "frames": 748,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 99174,
+   "area_m2": 0.0869,
+   "samples": 100000,
+   "spacing_mm": 0.93,
+   "watertight": false,
+   "extent_m": [
+    0.177,
+    0.098,
+    0.278
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 52.3,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.4451,
+    0.4846
+   ],
+   "deepest_neg_mm": 420.4
+  },
+  "Right": {
+   "contact10_share": 0.689,
+   "contact20_share": 0.695,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0002
+   ],
+   "deepest_neg_mm": -29.1
+  }
+ },
+ "ep25": {
+  "object": "cyan_water_bottle",
+  "frames": 859,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 86534,
+   "area_m2": 0.0875,
+   "samples": 100000,
+   "spacing_mm": 0.94,
+   "watertight": false,
+   "extent_m": [
+    0.092,
+    0.091,
+    0.283
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 60.8,
+  "Left": {
+   "contact10_share": 0.438,
+   "contact20_share": 0.448,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.08
+   ],
+   "deepest_neg_mm": -43.9
+  },
+  "Right": {
+   "contact10_share": 0.524,
+   "contact20_share": 0.532,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -43.9
+  }
+ },
+ "ep26": {
+  "object": "skateboard",
+  "frames": 669,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 86292,
+   "area_m2": 0.3597,
+   "samples": 100000,
+   "spacing_mm": 1.9,
+   "watertight": false,
+   "extent_m": [
+    0.193,
+    0.11,
+    0.785
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 46.4,
+  "Left": {
+   "contact10_share": 0.353,
+   "contact20_share": 0.366,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.3557
+   ],
+   "deepest_neg_mm": -6.4
+  },
+  "Right": {
+   "contact10_share": 0.39,
+   "contact20_share": 0.396,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.3274
+   ],
+   "deepest_neg_mm": -6.3
+  }
+ },
+ "ep27": {
+  "object": "woven_basket",
+  "frames": 565,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 97945,
+   "area_m2": 0.2774,
+   "samples": 100000,
+   "spacing_mm": 1.67,
+   "watertight": false,
+   "extent_m": [
+    0.252,
+    0.073,
+    0.35
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 41.3,
+  "Left": {
+   "contact10_share": 0.575,
+   "contact20_share": 0.584,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0005
+   ],
+   "deepest_neg_mm": -40.0
+  },
+  "Right": {
+   "contact10_share": 0.559,
+   "contact20_share": 0.568,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0047
+   ],
+   "deepest_neg_mm": -38.5
+  }
+ },
+ "ep28": {
+  "object": "squeegee",
+  "frames": 988,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 95575,
+   "area_m2": 0.191,
+   "samples": 100000,
+   "spacing_mm": 1.38,
+   "watertight": false,
+   "extent_m": [
+    0.437,
+    0.053,
+    1.537
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 68.6,
+  "Left": {
+   "contact10_share": 0.552,
+   "contact20_share": 0.705,
+   "min_dist_p10_p50_m": [
+    0.0002,
+    0.0069
+   ],
+   "deepest_neg_mm": -14.5
+  },
+  "Right": {
+   "contact10_share": 0.788,
+   "contact20_share": 0.798,
+   "min_dist_p10_p50_m": [
+    0.0001,
+    0.0003
+   ],
+   "deepest_neg_mm": -500.0
+  }
+ },
+ "ep29": {
+  "object": "rolling_luggage",
+  "frames": 467,
+  "body_to_world": "flipyz",
+  "visible_share": 1.0,
+  "mesh": {
+   "faces": 97596,
+   "area_m2": 0.853,
+   "samples": 213246,
+   "spacing_mm": 2.0,
+   "watertight": false,
+   "extent_m": [
+    0.384,
+    0.257,
+    0.978
+   ]
+  },
+  "identity_spread": 0.0,
+  "scale_spread": 0.0,
+  "seconds": 31.9,
+  "Left": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.2257,
+    0.2896
+   ],
+   "deepest_neg_mm": 187.7
+  },
+  "Right": {
+   "contact10_share": 0.0,
+   "contact20_share": 0.0,
+   "min_dist_p10_p50_m": [
+    0.2926,
+    0.3604
+   ],
+   "deepest_neg_mm": 228.1
+  }
+ }
+}

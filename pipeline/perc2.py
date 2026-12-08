@@ -190,6 +190,24 @@ def load_mesh(n):
         m.visual.vertex_colors = vc
     return m
 meshes = {n: load_mesh(n) for n in names}
+# FP_SEED (N1f, 2026-12-05; docs/research/grasp-vision-2026-12-03/stepN1f_prereg.md; default unset = earlier behaviour):
+# FoundationPose's reset_object takes the object diameter from np.random.choice of 10000 vertices when a mesh has more
+# (white_pot, water_pitcher, plastic_dish_rack in library_v2), and the diameter sets the voxel size and model points, so
+# those objects tracked differently on every run (N1e: 0.6-4.9 mm). With FP_SEED, numpy's global RNG is seeded for each
+# estimator's creation only (its state is restored afterwards), so the draw depends on the mesh alone.
+FP_SEED = os.environ.get('FP_SEED', '')
+def new_est(n):
+    mk = lambda: FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],  # noqa: E731
+                                scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx)
+    if not FP_SEED:
+        return mk()
+    st = np.random.get_state(); np.random.seed(int(FP_SEED))
+    try:
+        return mk()
+    finally:
+        np.random.set_state(st)
+if FP_SEED:
+    log('FP_SEED', FP_SEED, '(seeded FoundationPose diameter draw)')
 
 # ---------- frame-0 detection: SAM2 proposals x DINOv2 vs gray mesh renders (CNOS-style) + 3-D size gate ----------
 from sam2.build_sam import build_sam2
@@ -250,9 +268,7 @@ def verify_scores(k, props, S):
     D0t = torch.as_tensor(depths[k]).cuda()
     for a, n in enumerate(names):
         if n not in _VEST:
-            _VEST[n] = (FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],
-                                       scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx),
-                        make_mesh_tensors(meshes[n]))
+            _VEST[n] = (new_est(n), make_mesh_tensors(meshes[n]))
         est, mt = _VEST[n]
         for j in np.argsort(-S[a])[:DET_VERIFY]:
             if S[a, j] <= -10: continue
@@ -422,8 +438,7 @@ vis = img0.copy(); cols = [(0, 0, 255), (0, 255, 0), (255, 0, 0), (0, 255, 255)]
 for j, n in enumerate(names):
     m = MASK[n]; vis[m] = (0.5 * vis[m] + 0.5 * np.array(cols[j % 4])).astype(np.uint8)
 cv2.imwrite(f'{OUT}/masks_f0.jpg', vis)
-ests = {n: FoundationPose(model_pts=meshes[n].vertices, model_normals=meshes[n].vertex_normals, mesh=meshes[n],
-                          scorer=scorer, refiner=refiner, debug_dir=f'{OUT}/dbg', debug=0, glctx=glctx) for n in names}
+ests = {n: new_est(n) for n in names}
 poses = {}
 REG_ITERS, TRACK_ITERS = int(os.environ.get('REG_ITERS', 5)), int(os.environ.get('TRACK_ITERS', 2))   # FoundationPose refiner
 log('FoundationPose iterations: register', REG_ITERS, 'track', TRACK_ITERS)                         # steps (2026-10-25 sweep)
@@ -439,6 +454,54 @@ TPLANE = det_rules.table_plane(depths[0][::2, ::2].astype(np.float32), np.diag([
 if TRACK_GUARD:
     log('track guard: table plane', None if TPLANE is None else (np.round(TPLANE[0], 3).tolist(), round(TPLANE[1], 3)))
 GPTS = {n: trimesh.sample.sample_surface(meshes[n], 400, seed=0)[0] for n in names}
+# HAND_GUARD (N1, 2026-12-05; default off = earlier runs reproduce): path to a hands.npz in this run's world frame. A held
+# object that leaves its hand (pipeline/hand_guard.py, R-sep) is re-detected at once and then every GUARD_EVERY frames
+# while lost; a candidate is accepted only if it registers within 3 cm of the holding hand (and passes the table test).
+HAND_GUARD = os.environ.get('HAND_GUARD', '') if TRACK_GUARD else ''
+HG = None
+if HAND_GUARD:
+    import hand_guard
+    HG = hand_guard.HandGuard(HAND_GUARD, W_C, {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 600, seed=0)[0]) for n in names},
+                              grip=os.environ.get('HAND_GUARD_GRIP', '0') == '1')
+    log('hand guard: on', HAND_GUARD, 'grip', HG.grip)
+# GUARD_DUMP=1 (N1b, analysis only; needs HAND_GUARD): from an object's first separation, every DUMP_STEP-th frame of
+# the next DUMP_N, register each of its DUMP_K best proposals (others' included) and save pose, score and the guard's
+# tests to guard_dump.npz; the tracker is restarted from the kept pose afterwards, so the track does not change.
+# HAND_RECOVER=1 (N1e, docs/research/grasp-vision-2026-12-03/stepN1e_prereg.md; needs HAND_GUARD; default off): the hand
+# guard only observes during tracking (the track is unchanged), and after all objects are tracked each separation event
+# runs a recovery pass: per frame from the last held frame, all of the object's proposals are split against the other
+# objects' tracked poses (pipeline/stack_split.py) and registered on depth zeroed outside the split mask; a candidate is
+# accepted if plausible, within 3 cm of the holding hand, > 3 cm from every other object and with the wrist within
+# REC_GRIP_M of the hold grip (smallest wrist displacement wins). Accepted frames replace the track, gaps between them are
+# interpolated in the world frame (N1d: 26 of 27 carry frames of ep 23 had a correct candidate this way).
+HAND_RECOVER = HG is not None and os.environ.get('HAND_RECOVER', '0') == '1'
+REC_GRIP_M, REC_OTHER_M, REC_MIN_PX = float(os.environ.get('REC_GRIP_M', 0.10)), float(os.environ.get('REC_OTHER_M', 0.03)), int(os.environ.get('REC_MIN_PX', 480))
+REC_START_GAP, REC_STOP = int(os.environ.get('REC_START_GAP', 30)), int(os.environ.get('REC_STOP', 6))
+# N1f (docs/research/grasp-vision-2026-12-03/stepN1f_prereg.md; both default off = N1e behaviour):
+# REC_BACK=k: the recovery pass also tries the k frames up to and including held_at (the track can drift during the
+#   lift before the trigger fires); those frames are accepted by the same tests but do not count for the stop rules.
+# REC_CONTINUE=1: after the last accepted frame (if it is after held_at), keep tracking with track_one from the recovered
+#   pose on depth split against the other objects' poses (stack_split.drop_map), up to the object's next recovery start
+#   or the end, instead of returning to the base track; implausible poses (table test) hold the last plausible one.
+REC_BACK, REC_CONTINUE = int(os.environ.get('REC_BACK', 0)), os.environ.get('REC_CONTINUE', '0') == '1'
+if HAND_RECOVER:
+    log('hand recover: on (guard observes only)', dict(grip_m=REC_GRIP_M, other_m=REC_OTHER_M, min_px=REC_MIN_PX, start_gap=REC_START_GAP, stop=REC_STOP,
+                                                       back=REC_BACK, cont=REC_CONTINUE))
+GUARD_DUMP = HG is not None and os.environ.get('GUARD_DUMP', '0') == '1'
+DUMP_N, DUMP_STEP, DUMP_K = int(os.environ.get('DUMP_N', 100)), int(os.environ.get('DUMP_STEP', 3)), int(os.environ.get('DUMP_K', 8))
+_DUMP, _DUMP0 = [], {}
+def dump_candidates(i, a, n, est, X):
+    if i not in _DETC:
+        _DETC[i] = detect(i)
+    pr, Si, rii, cii = _DETC[i]; mine = dict(zip(rii, cii)).get(a); s = HG.lost.get(n, {}).get('side') or _DUMP0[n][1]
+    for r, j in enumerate([int(j) for j in np.argsort(-Si[a], kind='stable')][:DUMP_K]):
+        q = est.register(K=KR, rgb=rgb(rc[i]), depth=depths[i], ob_mask=pr[j], iteration=REG_ITERS)
+        d = HG.dist(n, i, q, s); ge, gm = HG.grip_err(n, i, q, s, both=True)
+        _DUMP.append(dict(frame=i, object=a, rank=r, prop=j, assigned=int(j == mine), score=float(Si[a, j]),
+                          plausible=int(plausible(n, q, i)), d=np.nan if d is None else d, grip=np.nan if ge is None else ge,
+                          grip_median=np.nan if gm is None else gm,
+                          area=int(pr[j].sum()), pose=q, mshape=np.array(pr[j][::4, ::4].shape), mask=np.packbits(pr[j][::4, ::4])))
+    set_last(est, X)
 def low5(n, pose, i):
     M = W_C[i] @ pose; X = GPTS[n] @ M[:3, :3].T + M[:3, 3]
     return float(np.percentile(X @ TPLANE[0] + TPLANE[1], 5))
@@ -448,16 +511,19 @@ def set_last(est, X):                                                  # restart
     tf = est.get_tf_to_centered_mesh(); tf = tf.detach().cpu().numpy() if hasattr(tf, 'detach') else np.asarray(tf)
     est.pose_last = torch.as_tensor(X @ np.linalg.inv(tf), dtype=torch.float32, device='cuda')
 _DETC = {}
-def candidates(i, a):
-    """Object a's proposals on frame i, best first: its assigned one, then the rest by score (others' excluded)."""
+def candidates(i, a, keep_taken=False):
+    """Object a's proposals on frame i, best first: its assigned one, then the rest by score (others' excluded;
+    keep_taken: others' last, for the hand guard, whose hand test decides)."""
     if i not in _DETC:
         _DETC[i] = detect(i)
     pr, Si, rii, cii = _DETC[i]; mine = dict(zip(rii, cii)).get(a); taken = {int(c) for r, c in zip(rii, cii) if r != a}
     order = ([int(mine)] if mine is not None else []) + [int(j) for j in np.argsort(-Si[a]) if Si[a, j] > -10 and int(j) != mine and int(j) not in taken]
+    if keep_taken:
+        order += [int(j) for j in np.argsort(-Si[a]) if Si[a, j] > -10 and int(j) in taken]
     return [pr[j] for j in order[:GUARD_K]]
 GLOG = {}
 for a, n in enumerate(names):
-    t0 = time.time(); est = ests[n]; g = GLOG.setdefault(n, dict(f0_retries=0, implausible=0, redetect=0, reacquired=0, held=0))
+    t0 = time.time(); est = ests[n]; g = GLOG.setdefault(n, dict(f0_retries=0, implausible=0, redetect=0, reacquired=0, held=0, **({'hand_sep': 0} if HG is not None else {})))
     P = [est.register(K=KR, rgb=rgb(rc[0]), depth=depths[0], ob_mask=MASK[n], iteration=REG_ITERS)]
     if TRACK_GUARD and not plausible(n, P[0], 0):
         low0 = low5(n, P[0], 0)
@@ -469,26 +535,180 @@ for a, n in enumerate(names):
             set_last(est, P[0])                                         # none plausible: keep the original choice
         log('track guard', n, 'frame-0 registration implausible (low5 %.3f m)' % low0, '->', 'replaced' if plausible(n, P[0], 0) else 'kept', g['f0_retries'], 'retries')
     last_ok, last_try = (0 if plausible(n, P[0], 0) else None), -10 ** 6
+    if HG is not None:
+        HG.commit(n, 0, P[0])
     for i in range(1, N):
         X = est.track_one(rgb=rgb(rc[i]), depth=depths[i], K=KR, iteration=TRACK_ITERS)
-        if TRACK_GUARD and not plausible(n, X, i):
-            g['implausible'] += 1; got = None
-            if i - last_try >= GUARD_EVERY:
-                last_try = i; g['redetect'] += 1
-                for m in candidates(i, a):
+        sep = HG.separated(n, i, X) if HG is not None else None
+        if sep:
+            g['hand_sep'] += 1; log('hand guard', n, f'f{i}: left the {sep} hand')
+        lost = HG is not None and HG.still_lost(n, i) and not HAND_RECOVER          # HAND_RECOVER: observe only
+        bad = TRACK_GUARD and not plausible(n, X, i)
+        if bad or lost:
+            g['implausible'] += int(bad); got = None; tried = False
+            if i - last_try >= GUARD_EVERY or (sep and not HAND_RECOVER):
+                last_try = i; g['redetect'] += 1; tried = True
+                for m in candidates(i, a, keep_taken=lost):
                     q = est.register(K=KR, rgb=rgb(rc[i]), depth=depths[i], ob_mask=m, iteration=REG_ITERS)
-                    if plausible(n, q, i):
+                    pl = plausible(n, q, i)
+                    if (HG.accept(n, i, q, pl) if HG is not None and not HAND_RECOVER else True) and pl:
                         got = q; break
             if got is not None:
-                X = got; g['reacquired'] += 1; log('track guard', n, f'f{i}: re-acquired')
-            elif last_ok is not None:
+                X = got; g['reacquired'] += 1; log('track guard', n, f'f{i}: re-acquired' + (' (hand)' if lost else ''))
+                if HG is not None and not HAND_RECOVER:
+                    HG.reacquired(n, i)
+            elif bad and last_ok is not None:
                 X = np.linalg.inv(W_C[i]) @ (W_C[last_ok] @ P[last_ok])        # hold the last plausible pose (world)
                 set_last(est, X); g['held'] += 1
+            elif lost and tried:
+                set_last(est, X)                                             # lost by hand, nothing accepted: keep tracking
         if not TRACK_GUARD or plausible(n, X, i):
             last_ok = i
+        if GUARD_DUMP:
+            if sep and n not in _DUMP0:
+                _DUMP0[n] = (i, sep)
+            if n in _DUMP0 and 0 <= i - _DUMP0[n][0] < DUMP_N and (i - _DUMP0[n][0]) % DUMP_STEP == 0:
+                dump_candidates(i, a, n, est, X)
+        if HG is not None:
+            HG.commit(n, i, X)
         P.append(X)
     poses[n] = np.stack(P); log('tracked', n, 'sec', round(time.time() - t0, 1), 'guard', g if TRACK_GUARD else 'off')
+# MASK_OTHERS=1 (N2b fix B, docs/research/grasp-vision-2026-12-03/stepN2b_B_prereg.md; default off): a second tracking
+# pass in which each object sees only the depth it owns. Pixel ownership is depth-ordered (z-buffer of 100k surface
+# samples per object at 1/4 resolution): a pixel is dropped for object n if another object, at its first-pass pose,
+# renders there nearer than n does at its own previous second-pass pose (by > MASK_MARGIN), or n does not render there,
+# unless the measured depth lies >= 2 cm in front of that other object. Each object restarts from its first-pass frame-0
+# pose; where the second-pass pose is implausible (table test) the first-pass pose is used if plausible, else the last
+# plausible world pose is held. Runs before HAND_RECOVER, so recovery splits against second-pass poses.
+MASK_OTHERS, MASK_MARGIN = os.environ.get('MASK_OTHERS', '0') == '1', float(os.environ.get('MASK_MARGIN', 0.005))
+if MASK_OTHERS and len(names) > 1:
+    import stack_split
+    from scipy.ndimage import grey_erosion
+    log('mask others: on', dict(margin=MASK_MARGIN))
+    RPTS = {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 100000, seed=0)[0]) for n in names}
+    P1, MLOG, _SC = {n: poses[n].copy() for n in names}, {}, 4
+    _KQ = KR.copy(); _KQ[:2] /= _SC
+    def own_drop(n, i, Xs):
+        H_, W_ = depths[i].shape; shp = ((H_ + _SC - 1) // _SC, (W_ + _SC - 1) // _SC)
+        Zo = np.full(shp, np.inf)
+        for m in names:
+            if m != n:
+                Zo = np.minimum(Zo, stack_split.zbuf(RPTS[m] @ P1[m][i][:3, :3].T + P1[m][i][:3, 3], _KQ, shp))
+        Zs = stack_split.zbuf(RPTS[n] @ Xs[:3, :3].T + Xs[:3, 3], _KQ, shp)
+        Zo = grey_erosion(np.where(np.isfinite(Zo), Zo, 1e9), size=3); Zs = grey_erosion(np.where(np.isfinite(Zs), Zs, 1e9), size=3)
+        Dq = depths[i][::_SC, ::_SC]
+        front = (Dq > 0) & np.isfinite(Dq) & (Dq < Zo - 0.02)
+        drop = (Zo < 1e8) & (Zo < Zs - MASK_MARGIN) & ~front
+        return np.kron(drop, np.ones((_SC, _SC), bool))[:H_, :W_]
+    for n in names:
+        est, t0 = ests[n], time.time()
+        set_last(est, P1[n][0]); P = [P1[n][0]]; lastw = W_C[0] @ P[0]; fb = held = 0; frac = []
+        for i in range(1, N):
+            drop = own_drop(n, i, P[-1]); frac.append(float(drop.mean()))
+            X = est.track_one(rgb=rgb(rc[i]), depth=np.where(drop, 0, depths[i]).astype(np.float32), K=KR, iteration=TRACK_ITERS)
+            if TRACK_GUARD and not plausible(n, X, i):
+                if plausible(n, P1[n][i], i):
+                    X = P1[n][i]; fb += 1
+                else:
+                    X = np.linalg.inv(W_C[i]) @ lastw; held += 1
+                set_last(est, X)
+            lastw = W_C[i] @ X if (not TRACK_GUARD or plausible(n, X, i)) else lastw
+            P.append(X)
+        poses[n] = np.stack(P)
+        dmax = float(np.abs(poses[n][:, :3, 3] - P1[n][:, :3, 3]).max() * 1000)
+        MLOG[n] = {'sec': round(time.time() - t0, 1), 'fallback_first_pass': fb, 'held': held,
+                   'drop_frac_mean': round(float(np.mean(frac)), 5), 'max_translation_change_mm': round(dmax, 2)}
+        log('mask others', n, MLOG[n])
+    GLOG['mask_others'] = MLOG
+if HAND_RECOVER:
+    import stack_split
+    from scipy.spatial.transform import Slerp
+    RPTS = {n: np.asarray(trimesh.sample.sample_surface(meshes[n], 100000, seed=0)[0]) for n in names}
+    RCEN = {n: HG.pts[n].mean(0) for n in names}
+    REC_LOG, REC_SUM = [], []
+    for ev in HG.seps:
+        n, s, gh, G0 = ev['object'], ev['hand'], ev['held_at'], ev['grip']
+        a, est, t0 = names.index(n), ests[n], time.time()
+        if G0 is None:
+            REC_SUM.append({**{k: v for k, v in ev.items() if k != 'grip'}, 'skipped': 'no hold grip'}); continue
+        i0 = max(1, gh + 1 - REC_BACK)
+        acc, miss, i, tried = {}, 0, i0, 0
+        while i < N:
+            best = None
+            if HG.M[s][i]:
+                if i not in _DETC:
+                    _DETC[i] = detect(i)
+                pr, Si, _, _ = _DETC[i]
+                oth = [m for m in names if m != n]
+                drop = stack_split.drop_map([RPTS[m] @ poses[m][i][:3, :3].T + poses[m][i][:3, 3] for m in oth], depths[i], KR)
+                ocen = [RCEN[m] @ poses[m][i][:3, :3].T + poses[m][i][:3, 3] for m in oth]
+                for j in [int(j) for j in np.argsort(-Si[a], kind='stable') if Si[a, j] > -10]:
+                    msk = pr[j] & ~drop
+                    if msk.sum() < REC_MIN_PX:
+                        continue
+                    q = est.register(K=KR, rgb=rgb(rc[i]), depth=np.where(msk, depths[i], 0).astype(np.float32), ob_mask=msk, iteration=REG_ITERS)
+                    tried += 1
+                    d = HG.dist(n, i, q, s)
+                    w = float(np.linalg.norm(HG._jobj(i, q, s)[0] - G0[0]))
+                    oc = min([float(np.linalg.norm(q[:3, :3] @ RCEN[n] + q[:3, 3] - c)) for c in ocen] or [np.inf])
+                    pl = plausible(n, q, i)
+                    ok = pl and d is not None and d <= hand_guard.ACCEPT_M and oc > REC_OTHER_M and w <= REC_GRIP_M
+                    REC_LOG.append({'object': n, 'frame': i, 'prop': j, 'score': round(float(Si[a, j]), 3), 'px': int(msk.sum()),
+                                    'plausible': bool(pl), 'd_cm': None if d is None else round(100 * d, 2), 'wrist_cm': round(100 * w, 2),
+                                    'other_cm': round(100 * oc, 2), 'accepted': bool(ok), 'pose': np.round(q, 6).tolist()})
+                    if ok and (best is None or w < best[0]):
+                        best = (w, q)
+            if best is not None:
+                acc[i] = best[1]
+                if i > gh:
+                    miss = 0
+            elif i > gh:
+                miss += 1
+            fwd = any(k > gh for k in acc)                                     # REC_BACK frames do not count for stopping
+            if (not fwd and i - ev['frame'] >= REC_START_GAP) or (fwd and miss >= REC_STOP):
+                break
+            i += 1
+        ks = sorted(acc); interp = 0
+        for k in ks:
+            poses[n][k] = acc[k]
+        for k0, k1 in zip(ks[:-1], ks[1:]):
+            if k1 - k0 < 2:
+                continue
+            M0, M1 = W_C[k0] @ acc[k0], W_C[k1] @ acc[k1]
+            sl = Slerp([k0, k1], Rot.from_matrix(np.stack([M0[:3, :3], M1[:3, :3]])))
+            for k in range(k0 + 1, k1):
+                Mw = np.eye(4); u = (k - k0) / (k1 - k0)
+                Mw[:3, :3] = sl([k]).as_matrix()[0]; Mw[:3, 3] = (1 - u) * M0[:3, 3] + u * M1[:3, 3]
+                poses[n][k] = np.linalg.inv(W_C[k]) @ Mw; interp += 1
+        cont = None
+        if REC_CONTINUE and ks and ks[-1] > gh:
+            k1, tc = ks[-1], time.time()
+            nxt = [max(1, e['held_at'] + 1 - REC_BACK) for e in HG.seps if e['object'] == n and e['frame'] > ev['frame']]
+            stop = min([N] + [k for k in nxt if k > k1])
+            set_last(est, acc[k1]); lastw, held = W_C[k1] @ acc[k1], 0
+            oth = [m for m in names if m != n]
+            for k in range(k1 + 1, stop):
+                drop = stack_split.drop_map([RPTS[m] @ poses[m][k][:3, :3].T + poses[m][k][:3, 3] for m in oth], depths[k], KR)
+                X = est.track_one(rgb=rgb(rc[k]), depth=np.where(drop, 0, depths[k]).astype(np.float32), K=KR, iteration=TRACK_ITERS)
+                if TRACK_GUARD and not plausible(n, X, k):
+                    X = np.linalg.inv(W_C[k]) @ lastw; set_last(est, X); held += 1
+                else:
+                    lastw = W_C[k] @ X
+                poses[n][k] = X
+            cont = {'from': k1, 'to': stop - 1, 'frames': max(0, stop - 1 - k1), 'held': held, 'sec': round(time.time() - tc, 1)}
+        REC_SUM.append({**{k: v for k, v in ev.items() if k != 'grip'}, 'start': i0, 'end': i, 'accepted': len(ks),
+                        'first': ks[0] if ks else None, 'last': ks[-1] if ks else None, 'interpolated': interp,
+                        'registrations': tried, 'sec': round(time.time() - t0, 1), **({'continued': cont} if REC_CONTINUE else {})})
+        log('hand recover', REC_SUM[-1])
+    json.dump({'events': REC_SUM, 'candidates': REC_LOG}, open(f'{OUT}/recover_log.json', 'w'))
+    GLOG['hand_recover'] = REC_SUM
 if TRACK_GUARD:
+    if HG is not None:
+        GLOG['hand_guard'] = HG.log
+    if GUARD_DUMP and _DUMP:
+        np.savez_compressed(f'{OUT}/guard_dump.npz', names=np.array(names),
+                            **{k: np.stack([np.asarray(r[k]) for r in _DUMP]) for k in _DUMP[0]})
+        log('guard dump:', len(_DUMP), 'candidates')
     json.dump(GLOG, open(f'{OUT}/track_guard.json', 'w'), indent=1)
 np.savez(f'{OUT}/poses.npz', world_T_cam=W_C, **{f'cam_T_{n}': poses[n] for n in names})
 if SPLIT == 'eval':                                                   # no ground truth exists: write outputs, stop

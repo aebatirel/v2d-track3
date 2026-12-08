@@ -1,0 +1,56 @@
+{
+ "top_m": 0.6,
+ "order": [
+  "wooden_piece_2",
+  "wooden_piece_1"
+ ],
+ "objects": {
+  "wooden_piece_2": {
+   "at_rest": true,
+   "settle_mm": 4.1,
+   "settle_deg": 2.4,
+   "settle_taken": false,
+   "delta_mm": 0.0,
+   "delta_deg": 0.0,
+   "changed": false
+  },
+  "wooden_piece_1": {
+   "at_rest": false,
+   "on_table": true,
+   "margin_mm": -87.3,
+   "snap_deg": 3.4,
+   "snap_pose_prob": 0.498,
+   "snapped": true,
+   "margin_after_mm": 24.8,
+   "d0_mm": -0.0,
+   "d0_with": "static",
+   "d_final_mm": -0.0,
+   "settle_mm": 0.0,
+   "settle_deg": 0.0,
+   "settle_taken": true,
+   "delta_mm": 3.4,
+   "delta_deg": 3.4,
+   "changed": true
+  }
+ },
+ "floor_before_2s": {
+  "wooden_piece_1": {
+   "drift_mm": 3.5,
+   "rot_deg": 3.4
+  },
+  "wooden_piece_2": {
+   "drift_mm": 4.1,
+   "rot_deg": 2.4
+  }
+ },
+ "floor_after_2s": {
+  "wooden_piece_1": {
+   "drift_mm": 0.0,
+   "rot_deg": 0.0
+  },
+  "wooden_piece_2": {
+   "drift_mm": 4.1,
+   "rot_deg": 2.4
+  }
+ }
+}

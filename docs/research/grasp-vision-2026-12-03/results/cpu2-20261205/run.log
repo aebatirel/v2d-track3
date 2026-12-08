@@ -1,0 +1,23 @@
+2026-12-05T20:35:40Z code e5a342f7; FCD /workspace/v2d/robotic_grounding/flash_chord; eps 18
+2026-12-05T20:36:07Z pm_targets ep18 rc=0 27 s
+2026-12-05T20:37:03Z pressure_grasp ep18 none rc=0 56 s
+2026-12-05T20:37:57Z pressure_grasp ep18 force rc=0 54 s
+2026-12-05T20:40:30Z arm ep18 ik rc=0 153 s: zero: sim_vs_ref 0.1235 
+2026-12-05T20:43:00Z arm ep18 ikforce rc=0 150 s: zero: sim_vs_ref 0.3545 
+2026-12-05T20:43:26Z rescore ep18 copied phase 0 rc=0 25 s: {"rescore": "unedited", "K": 8, "mean": 0.2031, "cvar": 0.2031, "cvar_q": 0.0, "exact": 0.2381, "copies": [0.2381, 0.1726, 0.2485, 0.155, 0.1313, 0.1475, 0.3415, 0.1905], "rise_cm_at_lift_frame": [4.7, 2.5, 4.0, -0.3, 2.2, 4.1, 2.7, 4.6], "window": [0, 207]}
+2026-12-05T20:44:03Z rescore ep18 copied phase 1 rc=0 37 s: {"rescore": "unedited", "K": 8, "mean": 0.1372, "cvar": 0.1372, "cvar_q": 0.0, "exact": 0.144, "copies": [0.144, 0.1389, 0.1165, 0.1329, 0.1499, 0.1303, 0.1539, 0.1311], "rise_cm_at_lift_frame": [0.6, -0.1, -0.4, -0.1, -0.1, -0.4, -0.2, -0.4], "window": [0, 343]}
+2026-12-05T20:44:29Z rescore ep18 ik phase 0 rc=0 26 s: {"rescore": "unedited", "K": 8, "mean": 0.2534, "cvar": 0.2534, "cvar_q": 0.0, "exact": 0.2135, "copies": [0.2135, 0.3891, 0.2061, 0.2102, 0.2809, 0.2957, 0.2607, 0.171], "rise_cm_at_lift_frame": [0.6, -0.2, 4.7, 4.7, 3.0, -0.1, 3.6, 6.4], "window": [0, 207]}
+2026-12-05T20:45:06Z rescore ep18 ik phase 1 rc=0 37 s: {"rescore": "unedited", "K": 8, "mean": 0.1772, "cvar": 0.1772, "cvar_q": 0.0, "exact": 0.1291, "copies": [0.1291, 0.2087, 0.1503, 0.2029, 0.1513, 0.1876, 0.1805, 0.2074], "rise_cm_at_lift_frame": [-3.8, -0.4, -0.8, -0.4, -0.8, -4.8, -0.2, -0.8], "window": [0, 343]}
+2026-12-05T20:45:31Z rescore ep18 ikforce phase 0 rc=0 25 s: {"rescore": "unedited", "K": 8, "mean": 0.3405, "cvar": 0.3405, "cvar_q": 0.0, "exact": 0.3116, "copies": [0.3116, 0.2885, 0.3882, 0.3356, 0.3628, 0.3495, 0.3658, 0.322], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, 0.0, -0.0, -0.1, 1.7, -0.1], "window": [0, 207]}
+2026-12-05T20:46:07Z rescore ep18 ikforce phase 1 rc=0 36 s: {"rescore": "unedited", "K": 8, "mean": 0.2971, "cvar": 0.2971, "cvar_q": 0.0, "exact": 0.349, "copies": [0.349, 0.2581, 0.3798, 0.3517, 0.2258, 0.2245, 0.2285, 0.3593], "rise_cm_at_lift_frame": [-2.7, -0.0, -0.6, -1.0, -0.1, 1.0, -0.1, -0.0], "window": [0, 343]}
+2026-12-05T20:46:07Z CPU2 DONE
+2026-12-05T20:46:07Z code c187db2b; FCD /workspace/v2d/robotic_grounding/flash_chord; eps 39
+2026-12-05T20:46:40Z pm_targets ep39 rc=0 33 s
+2026-12-05T20:46:59Z pressure_grasp ep39 none rc=0 19 s
+2026-12-05T20:47:18Z pressure_grasp ep39 force rc=0 19 s
+2026-12-05T20:49:15Z arm ep39 ik rc=0 117 s: zero: sim_vs_ref 0.1593 
+2026-12-05T20:51:12Z arm ep39 ikforce rc=0 117 s: zero: sim_vs_ref 0.1671 
+2026-12-05T20:51:41Z rescore ep39 copied phase 0 rc=0 29 s: {"rescore": "unedited", "K": 8, "mean": 0.174, "cvar": 0.174, "cvar_q": 0.0, "exact": 0.2338, "copies": [0.2338, 0.1651, 0.1631, 0.1623, 0.1645, 0.1611, 0.1725, 0.1697], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1], "window": [0, 312]}
+2026-12-05T20:52:11Z rescore ep39 ik phase 0 rc=0 30 s: {"rescore": "unedited", "K": 8, "mean": 0.1642, "cvar": 0.1642, "cvar_q": 0.0, "exact": 0.1623, "copies": [0.1623, 0.1667, 0.1621, 0.1615, 0.1562, 0.1709, 0.1697, 0.1641], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1], "window": [0, 312]}
+2026-12-05T20:52:41Z rescore ep39 ikforce phase 0 rc=0 30 s: {"rescore": "unedited", "K": 8, "mean": 0.1733, "cvar": 0.1733, "cvar_q": 0.0, "exact": 0.1707, "copies": [0.1707, 0.1747, 0.1671, 0.1651, 0.1759, 0.1849, 0.1745, 0.1731], "rise_cm_at_lift_frame": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1], "window": [0, 312]}
+2026-12-05T20:52:41Z CPU2 DONE

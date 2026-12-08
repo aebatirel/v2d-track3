@@ -1,0 +1,201 @@
+{
+ "band_N_per_kg": 29.43,
+ "data_A": {
+  "holds": 41,
+  "included": 38,
+  "excluded_lt3": 3,
+  "positives": 9,
+  "auroc": 0.529,
+  "flag_precision": 0.286,
+  "flag_recall": 0.222,
+  "flagged": 7,
+  "force_err_label_n": 32,
+  "force_err_positives": 2,
+  "auroc_force_err": 0.767
+ },
+ "data_B": {
+  "holds": 39,
+  "included": 39,
+  "excluded_lt3": 0,
+  "positives": 5,
+  "auroc": 0.529,
+  "flag_precision": 0.167,
+  "flag_recall": 0.2,
+  "flagged": 6,
+  "force_err_label_n": 35,
+  "force_err_positives": 0,
+  "auroc_force_err": null
+ },
+ "data_B_untracked_listed": 5,
+ "data_B_untracked_matched": 5,
+ "verdicts": {
+  "H13a": "falsified",
+  "H13b": "falsified"
+ },
+ "hold_flag_rate_A": 0.184,
+ "hold_flag_rate_B": 0.154,
+ "Fmin_med_A": [
+  null,
+  38.5,
+  null,
+  15.7,
+  8.6,
+  8.8,
+  7.7,
+  12.4,
+  26.7,
+  8.7,
+  34.9,
+  20.3,
+  23.9,
+  36.2,
+  18.7,
+  18.7,
+  11.1,
+  7.7,
+  14.2,
+  28.5,
+  26.3,
+  25.1,
+  26.3,
+  26.8,
+  24.5,
+  26.8,
+  8.4,
+  8.4,
+  11.1,
+  11.3,
+  19.9,
+  12.6,
+  12.4,
+  34.0,
+  13.9,
+  null,
+  25.6,
+  8.2,
+  32.4,
+  28.7,
+  32.7
+ ],
+ "Fmin_med_B": [
+  6.8,
+  38.9,
+  7.1,
+  10.5,
+  8.7,
+  9.5,
+  8.5,
+  7.7,
+  12.4,
+  26.6,
+  8.7,
+  42.7,
+  21.2,
+  30.4,
+  10.0,
+  36.2,
+  21.2,
+  8.3,
+  38.2,
+  36.3,
+  18.7,
+  18.7,
+  11.1,
+  7.7,
+  14.2,
+  27.9,
+  25.6,
+  24.5,
+  26.3,
+  26.8,
+  24.5,
+  26.8,
+  8.4,
+  8.4,
+  11.1,
+  11.3,
+  19.9,
+  12.6,
+  12.4
+ ]
+}
+A ep0   l white_pot_lid    [36, 112]   n   0 score None inf None Fmed None bad True ferr None
+A ep0   l white_pot        [107, 281]  n  85 score 0.906 inf 0.0 Fmed 38.5 bad False ferr 0.045
+A ep0   l white_pot_lid    [248, 264]  n   0 score None inf None Fmed None bad True ferr None
+A ep11  r blue_cup         [18, 43]    n  17 score 0.0 inf 0.0 Fmed 15.7 bad True ferr None
+A ep11  r blue_cup         [62, 87]    n  26 score 0.0 inf 0.0 Fmed 8.6 bad True ferr None
+A ep11  l blue_cup         [65, 102]   n  37 score 0.0 inf 0.0 Fmed 8.8 bad True ferr None
+A ep13  l blue_cup         [19, 61]    n  31 score 0.032 inf 0.0 Fmed 7.7 bad False ferr 0.027
+A ep13  r blue_cup         [46, 104]   n  58 score 0.138 inf 0.0 Fmed 12.4 bad False ferr 0.104
+A ep22  r water_pitcher    [35, 139]   n  31 score 0.806 inf 0.677 Fmed 26.7 bad False ferr 0.063
+A ep22  l blue_cup         [37, 145]   n  69 score 0.0 inf 0.0 Fmed 8.7 bad False ferr 0.11
+A ep23  l wooden_piece_2   [14, 222]   n 186 score 0.925 inf 0.0 Fmed 34.9 bad True ferr 2.166
+A ep23  r wooden_piece_2   [34, 52]    n  17 score 0.176 inf 0.0 Fmed 20.3 bad True ferr None
+A ep23  r wooden_piece_1   [126, 147]  n   6 score 0.333 inf 0.0 Fmed 23.9 bad True ferr None
+A ep26  r white_pot        [45, 118]   n  29 score 0.621 inf 0.0 Fmed 36.2 bad False ferr 0.098
+A ep40  l mini_dust_pan    [34, 225]   n 157 score 0.019 inf 0.0 Fmed 18.7 bad False ferr 0.124
+A ep40  r mini_dust_pan    [34, 230]   n 157 score 0.019 inf 0.0 Fmed 18.7 bad False ferr 0.124
+A ep41  r white_pot        [25, 258]   n 194 score 0.026 inf 0.0 Fmed 11.1 bad False ferr 0.033
+A ep41  l white_pot        [37, 195]   n 159 score 0.006 inf 0.0 Fmed 7.7 bad False ferr 0.026
+A ep41  l white_pot        [224, 257]  n   4 score 0.0 inf 0.0 Fmed 14.2 bad False ferr 0.394
+A ep42  r white_pot        [31, 230]   n 154 score 0.455 inf 0.0 Fmed 28.5 bad False ferr 0.076
+A ep42  l white_pot        [62, 148]   n  87 score 0.345 inf 0.0 Fmed 26.3 bad False ferr 0.07
+A ep42  l white_pot        [165, 229]  n  36 score 0.25 inf 0.0 Fmed 25.1 bad False ferr 0.045
+A ep43  r white_pot        [22, 108]   n  77 score 0.39 inf 0.0 Fmed 26.3 bad False ferr 0.051
+A ep43  r white_pot        [125, 296]  n 119 score 0.37 inf 0.059 Fmed 26.8 bad False ferr 0.052
+A ep43  l white_pot        [169, 195]  n  27 score 0.185 inf 0.0 Fmed 24.5 bad False ferr 0.068
+A ep43  l white_pot        [217, 292]  n  29 score 0.034 inf 0.0 Fmed 26.8 bad False ferr 0.034
+A ep44  l white_pot        [70, 201]   n  90 score 0.0 inf 0.0 Fmed 8.4 bad False ferr 0.136
+A ep44  r white_pot        [73, 201]   n  90 score 0.0 inf 0.0 Fmed 8.4 bad False ferr 0.136
+A ep45  l white_pot        [44, 80]    n  29 score 0.0 inf 0.0 Fmed 11.1 bad False ferr 0.09
+A ep45  r white_pot        [44, 83]    n  31 score 0.0 inf 0.0 Fmed 11.3 bad False ferr 0.103
+A ep45  r white_pot        [117, 140]  n  23 score 0.0 inf 0.0 Fmed 19.9 bad False ferr 0.039
+A ep45  r white_pot        [154, 261]  n  78 score 0.0 inf 0.0 Fmed 12.6 bad False ferr 0.095
+A ep45  l white_pot        [157, 261]  n  75 score 0.0 inf 0.0 Fmed 12.4 bad False ferr 0.093
+A ep18  l mini_dust_pan    [11, 187]   n  65 score 0.692 inf 0.0 Fmed 34.0 bad False ferr 0.089
+A ep18  r mini_sweeper     [61, 219]   n  91 score 0.0 inf 0.0 Fmed 13.9 bad False ferr 0.1
+A ep18  r mini_sweeper     [251, 323]  n   0 score None inf None Fmed None bad False ferr None
+A ep24  l wooden_piece_2   [3, 202]    n 182 score 0.088 inf 0.055 Fmed 25.6 bad True ferr 1.402
+A ep24  r wooden_piece_2   [37, 78]    n  42 score 0.119 inf 0.095 Fmed 8.2 bad True ferr None
+A ep24  r wooden_piece_1   [105, 244]  n 125 score 0.72 inf 0.016 Fmed 32.4 bad True ferr 0.116
+A ep39  l mini_dust_pan    [44, 103]   n  51 score 0.471 inf 0.0 Fmed 28.7 bad False ferr 0.055
+A ep39  r mini_dust_pan    [70, 292]   n 147 score 0.728 inf 0.122 Fmed 32.7 bad False ferr 0.077
+B ep0   r white_pot_lid    [49, 103]   n  13 score 0.0 inf 0.0 Fmed 6.8 bad False ferr 0.036
+B ep0   l white_pot        [107, 281]  n  85 score 0.894 inf 0.0 Fmed 38.9 bad False ferr 0.04
+B ep0   r white_pot_lid    [232, 278]  n  11 score 0.0 inf 0.0 Fmed 7.1 bad False ferr 0.264
+B ep11  r beige_cup        [18, 67]    n  42 score 0.0 inf 0.0 Fmed 10.5 bad False ferr 0.072
+B ep11  l blue_cup         [56, 101]   n  35 score 0.0 inf 0.0 Fmed 8.7 bad True ferr None
+B ep11  l beige_cup        [60, 90]    n  30 score 0.0 inf 0.0 Fmed 9.5 bad False ferr 0.046
+B ep11  r blue_cup         [67, 87]    n  21 score 0.0 inf 0.0 Fmed 8.5 bad True ferr None
+B ep13  l blue_cup         [19, 61]    n  31 score 0.032 inf 0.0 Fmed 7.7 bad False ferr 0.027
+B ep13  r blue_cup         [46, 104]   n  58 score 0.138 inf 0.0 Fmed 12.4 bad False ferr 0.098
+B ep22  r water_pitcher    [35, 139]   n  31 score 0.806 inf 0.677 Fmed 26.6 bad False ferr 0.067
+B ep22  l blue_cup         [37, 145]   n  69 score 0.0 inf 0.0 Fmed 8.7 bad False ferr 0.107
+B ep23  l wooden_piece_1   [14, 222]   n 186 score 0.903 inf 0.0 Fmed 42.7 bad False ferr 0.166
+B ep23  r wooden_piece_1   [34, 51]    n  16 score 0.25 inf 0.0 Fmed 21.2 bad False ferr 0.073
+B ep23  r wooden_piece_2   [125, 147]  n   6 score 0.5 inf 0.0 Fmed 30.4 bad True ferr None
+B ep23  r wooden_piece_2   [171, 245]  n  75 score 0.013 inf 0.0 Fmed 10.0 bad True ferr 0.296
+B ep23  l wooden_piece_2   [245, 272]  n  27 score 1.0 inf 0.0 Fmed 36.2 bad True ferr None
+B ep24  l wooden_piece_1   [4, 240]    n 220 score 0.059 inf 0.045 Fmed 21.2 bad False ferr 0.142
+B ep24  r wooden_piece_1   [37, 78]    n  42 score 0.143 inf 0.095 Fmed 8.3 bad False ferr 0.117
+B ep24  r wooden_piece_2   [103, 244]  n 138 score 0.964 inf 0.014 Fmed 38.2 bad False ferr 0.098
+B ep26  r white_pot        [45, 118]   n  29 score 0.621 inf 0.0 Fmed 36.3 bad False ferr 0.098
+B ep40  l mini_dust_pan    [34, 225]   n 157 score 0.019 inf 0.0 Fmed 18.7 bad False ferr 0.124
+B ep40  r mini_dust_pan    [34, 230]   n 157 score 0.019 inf 0.0 Fmed 18.7 bad False ferr 0.124
+B ep41  r white_pot        [25, 258]   n 194 score 0.026 inf 0.0 Fmed 11.1 bad False ferr 0.033
+B ep41  l white_pot        [37, 195]   n 159 score 0.006 inf 0.0 Fmed 7.7 bad False ferr 0.026
+B ep41  l white_pot        [224, 257]  n   4 score 0.0 inf 0.0 Fmed 14.2 bad False ferr 0.399
+B ep42  r white_pot        [31, 230]   n 153 score 0.464 inf 0.0 Fmed 27.9 bad False ferr 0.073
+B ep42  l white_pot        [68, 148]   n  81 score 0.321 inf 0.0 Fmed 25.6 bad False ferr 0.071
+B ep42  l white_pot        [165, 230]  n  36 score 0.25 inf 0.0 Fmed 24.5 bad False ferr 0.025
+B ep43  r white_pot        [22, 108]   n  77 score 0.39 inf 0.0 Fmed 26.3 bad False ferr 0.051
+B ep43  r white_pot        [125, 296]  n 119 score 0.37 inf 0.059 Fmed 26.8 bad False ferr 0.051
+B ep43  l white_pot        [169, 195]  n  27 score 0.185 inf 0.0 Fmed 24.5 bad False ferr 0.068
+B ep43  l white_pot        [217, 292]  n  29 score 0.034 inf 0.0 Fmed 26.8 bad False ferr 0.034
+B ep44  l white_pot        [70, 201]   n  90 score 0.0 inf 0.0 Fmed 8.4 bad False ferr 0.136
+B ep44  r white_pot        [73, 201]   n  90 score 0.0 inf 0.0 Fmed 8.4 bad False ferr 0.136
+B ep45  l white_pot        [44, 80]    n  29 score 0.0 inf 0.0 Fmed 11.1 bad False ferr 0.09
+B ep45  r white_pot        [44, 83]    n  31 score 0.0 inf 0.0 Fmed 11.3 bad False ferr 0.103
+B ep45  r white_pot        [117, 140]  n  23 score 0.0 inf 0.0 Fmed 19.9 bad False ferr 0.039
+B ep45  r white_pot        [154, 261]  n  78 score 0.0 inf 0.0 Fmed 12.6 bad False ferr 0.098
+B ep45  l white_pot        [157, 261]  n  75 score 0.0 inf 0.0 Fmed 12.4 bad False ferr 0.095

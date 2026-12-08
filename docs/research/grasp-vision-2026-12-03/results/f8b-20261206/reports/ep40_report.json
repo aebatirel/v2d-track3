@@ -1,0 +1,29 @@
+{
+ "top_m": 0.6,
+ "order": [
+  "mini_dust_pan"
+ ],
+ "objects": {
+  "mini_dust_pan": {
+   "at_rest": true,
+   "settle_mm": 0.9,
+   "settle_deg": 2.1,
+   "settle_taken": false,
+   "delta_mm": 0.0,
+   "delta_deg": 0.0,
+   "changed": false
+  }
+ },
+ "floor_before_2s": {
+  "mini_dust_pan": {
+   "drift_mm": 0.9,
+   "rot_deg": 2.1
+  }
+ },
+ "floor_after_2s": {
+  "mini_dust_pan": {
+   "drift_mm": 0.9,
+   "rot_deg": 2.1
+  }
+ }
+}

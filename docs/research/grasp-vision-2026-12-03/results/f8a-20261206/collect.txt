@@ -1,0 +1,51 @@
+{
+ "T1a_com_gt_order": {
+  "com": 66,
+  "order": 64,
+  "verdict": "not falsified"
+ },
+ "T1a_nonpot_com_gt_order": {
+  "com": 28,
+  "order": 29,
+  "verdict": "falsified"
+ },
+ "T1b_com_gt_random": {
+  "com": 66,
+  "random": 65.738,
+  "verdict": "not falsified"
+ },
+ "T1c_fminq_lt_com": {
+  "fmin_q": 65,
+  "com": 66,
+  "verdict": "not falsified"
+ },
+ "T1d_no_harm_with_pair": {
+  "total": 82,
+  "F7": 80,
+  "F7_ep44": 6,
+  "threshold_prereg": 71,
+  "threshold_same_margin": 77,
+  "prereg_text_baseline_wrong": "74 (F6a 21 holds, no ep 44)",
+  "verdict": "not falsified"
+ },
+ "determinism_mismatches": [],
+ "missing": [],
+ "decision": "adopt --tiebreak com"
+}
+totals {"all": {"order": 64, "com": 66, "fmin_q": 65, "random": 65.738, "holds": 15}, "non_pot": {"order": 29, "com": 28, "fmin_q": 30, "random": 29.738, "holds": 10}}
+successes {"all": {"order": 7, "com": 6, "fmin_q": 6, "random": 7.55}, "non_pot": {"order": 2, "com": 1, "fmin_q": 1, "random": 2.56}}
+ep0_h1   white_pot_lid   tie  3 | order 0 (#2) com 0 (#2) fmin_q 1 (#1) random 0.333 | all [1, 0, 0]
+ep11_h0  beige_cup       tie 21 | order 0 (#1) com 0 (#1) fmin_q 0 (#1) random 0.0 | all [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ep11_h1  blue_cup        tie 13 | order 7 (#4) com 5 (#11) fmin_q 5 (#11) random 6.692 | all [8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 5, 5, 5]
+ep13_h0  blue_cup        tie 10 | order 0 (#7) com 1 (#4) fmin_q 5 (#1) random 1.5 | all [5, 5, 2, 1, 1, 1, 0, 0, 0, 0]
+ep22_h0  blue_cup        tie  7 | order 4 (#3) com 2 (#5) fmin_q 2 (#5) random 3.714 | all [7, 6, 4, 4, 2, 2, 1]
+ep22_h1  water_pitcher   tie  3 | order 5 (#2) com 5 (#2) fmin_q 6 (#1) random 5.333 | all [6, 5, 5]
+ep40_h0  mini_dust_pan   tie  6 | order 5 (#1) com 2 (#2) fmin_q 1 (#3) random 1.5 | all [5, 2, 1, 1, 0, 0]
+ep41_h0  white_pot       tie  2 | order 7 (#1) com 7 (#1) fmin_q 7 (#1) random 7.0 | all [7, 7]
+ep42_h0  white_pot       tie  2 | order 7 (#2) com 8 (#1) fmin_q 7 (#2) random 7.5 | all [8, 7]
+ep44_h0  white_pot       tie  2 | order 6 (#2) com 8 (#1) fmin_q 6 (#2) random 7.0 | all [8, 6]
+ep45_h0  white_pot       tie  2 | order 7 (#1) com 7 (#1) fmin_q 7 (#1) random 7.0 | all [7, 7]
+ep12_h0  blue_cup        tie 12 | order 2 (#11) com 8 (#1) fmin_q 5 (#6) random 4.583 | all [8, 7, 6, 6, 6, 5, 4, 4, 4, 3, 2, 0]
+ep21_h0  blue_cup        tie 12 | order 6 (#8) com 5 (#10) fmin_q 5 (#10) random 6.083 | all [8, 8, 7, 7, 7, 7, 7, 6, 6, 5, 3, 2]
+ep27_h0  white_pot       tie  2 | order 8 (#1) com 8 (#1) fmin_q 8 (#1) random 7.5 | all [8, 7]
+ep2_h1   white_pot_lid   tie  2 | order 0 (#1) com 0 (#1) fmin_q 0 (#1) random 0.0 | all [0, 0]

@@ -1,0 +1,67 @@
+{
+ "top_m": 0.6,
+ "order": [
+  "plastic_dish_rack",
+  "white_pot"
+ ],
+ "objects": {
+  "plastic_dish_rack": {
+   "at_rest": false,
+   "on_table": true,
+   "margin_mm": -235.8,
+   "snap_deg": 2.4,
+   "snap_pose_prob": 0.444,
+   "snapped": true,
+   "margin_after_mm": 57.0,
+   "d0_mm": -0.0,
+   "d0_with": "static",
+   "d_final_mm": -0.0,
+   "settle_mm": 45.4,
+   "settle_deg": 27.7,
+   "settle_taken": false,
+   "delta_mm": 10.3,
+   "delta_deg": 2.4,
+   "changed": true
+  },
+  "white_pot": {
+   "at_rest": false,
+   "on_table": true,
+   "margin_mm": -227.7,
+   "snap_deg": 4.9,
+   "snap_pose_prob": 0.291,
+   "snapped": true,
+   "margin_after_mm": 19.0,
+   "d0_mm": -23.6,
+   "d0_with": "plastic_dish_rack",
+   "pen_fix": "none (more than PEN_MAX or off the support)",
+   "unresolved": true,
+   "d_final_mm": -21.0,
+   "settle_mm": 140.4,
+   "settle_deg": 84.6,
+   "settle_taken": false,
+   "delta_mm": 0.0,
+   "delta_deg": 0.0,
+   "changed": false
+  }
+ },
+ "floor_before_2s": {
+  "plastic_dish_rack": {
+   "drift_mm": 75.4,
+   "rot_deg": 30.5
+  },
+  "white_pot": {
+   "drift_mm": 120.2,
+   "rot_deg": 95.2
+  }
+ },
+ "floor_after_2s": {
+  "plastic_dish_rack": {
+   "drift_mm": 51.3,
+   "rot_deg": 33.1
+  },
+  "white_pot": {
+   "drift_mm": 149.5,
+   "rot_deg": 89.8
+  }
+ }
+}

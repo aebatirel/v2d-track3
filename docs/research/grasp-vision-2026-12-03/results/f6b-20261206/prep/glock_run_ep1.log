@@ -1,0 +1,4 @@
+2026-12-06T13:19:09Z code d539bdb6 in /content/refs/sf/ep1/processed/sequence_id=t3_ep001/robot_name=sharpa_wave/ref_sf.parquet args [--single_hand 1 --mcp_first 1 --close 10 --palm_clear -0.001 --wrap_where_held 1 --snap 1 --approach_cm 15 --onset_anchor 1]
+floor_vs_ref 0.3964
+zero: sim_vs_ref 0.1934
+2026-12-06T13:24:37Z DONE

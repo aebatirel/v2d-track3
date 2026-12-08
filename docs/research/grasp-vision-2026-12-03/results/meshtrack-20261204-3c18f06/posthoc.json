@@ -1,0 +1,226 @@
+{
+ "H-mt2": {
+  "pairs": 18,
+  "any_pick_hits": 8,
+  "choice_matters": 10,
+  "hits_where_choice_matters": 7,
+  "matter_detail": [
+   [
+    12,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 6.55,
+     "v5mix": 6.03,
+     "obb": 61.91
+    },
+    {
+     "v2": 0.859,
+     "v5mix": 0.916,
+     "obb": 0.381
+    }
+   ],
+   [
+    12,
+    "plastic_dish_rack",
+    "v2",
+    {
+     "v2": 2.62,
+     "v5mix": 2.72,
+     "obb": 15.99
+    },
+    {
+     "v2": 0.877,
+     "v5mix": 0.795,
+     "obb": 0.61
+    }
+   ],
+   [
+    13,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 8.79,
+     "v5mix": 12.58
+    },
+    {
+     "v2": 0.769,
+     "v5mix": 0.794
+    }
+   ],
+   [
+    18,
+    "mini_dust_pan",
+    "v5mix",
+    {
+     "v2": 1.93,
+     "v5mix": 1.89,
+     "obb": 124.08
+    },
+    {
+     "v2": 0.933,
+     "v5mix": 0.939,
+     "obb": 0.624
+    }
+   ],
+   [
+    18,
+    "mini_sweeper",
+    "v2",
+    {
+     "v2": 3.07,
+     "v5mix": 3.46,
+     "obb": 15.29
+    },
+    {
+     "v2": 0.826,
+     "v5mix": 0.806,
+     "obb": 0.747
+    }
+   ],
+   [
+    21,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 2.86,
+     "v5mix": 2.9,
+     "obb": 52.14
+    },
+    {
+     "v2": 0.819,
+     "v5mix": 0.867,
+     "obb": 0.309
+    }
+   ],
+   [
+    21,
+    "water_pitcher",
+    "v5mix",
+    {
+     "v2": 3.84,
+     "v5mix": 4.02,
+     "obb": 44.63
+    },
+    {
+     "v2": 0.776,
+     "v5mix": 0.781,
+     "obb": 0.101
+    }
+   ],
+   [
+    22,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 3.25,
+     "v5mix": 7.19
+    },
+    {
+     "v2": 0.837,
+     "v5mix": 0.849
+    }
+   ],
+   [
+    31,
+    "mini_sweeper",
+    "v2",
+    {
+     "v2": 3.92,
+     "v5mix": 3.72,
+     "obb": 78.19
+    },
+    {
+     "v2": 0.809,
+     "v5mix": 0.786,
+     "obb": 0.272
+    }
+   ],
+   [
+    31,
+    "plastic_dish_rack",
+    "obb",
+    {
+     "v2": 3.34,
+     "v5mix": 3.7,
+     "obb": 45.35
+    },
+    {
+     "v2": 0.535,
+     "v5mix": 0.496,
+     "obb": 0.558
+    }
+   ]
+  ]
+ },
+ "H-mt2_v2_v5mix": {
+  "pairs": 18,
+  "any_pick_hits": 16,
+  "choice_matters": 2,
+  "hits_where_choice_matters": 0,
+  "matter_detail": [
+   [
+    13,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 8.79,
+     "v5mix": 12.58
+    },
+    {
+     "v2": 0.769,
+     "v5mix": 0.794
+    }
+   ],
+   [
+    22,
+    "blue_cup",
+    "v5mix",
+    {
+     "v2": 3.25,
+     "v5mix": 7.19
+    },
+    {
+     "v2": 0.837,
+     "v5mix": 0.849
+    }
+   ]
+  ]
+ },
+ "v5mix_minus_v2": {
+  "pairs": 18,
+  "spearman_dvf_dpath": -0.205,
+  "p": 0.414,
+  "v5mix_higher_fit": 8,
+  "v5mix_lower_path": 6
+ },
+ "obb_rejected_by_fit": {
+  "pairs": 10,
+  "obb_fit_lowest": 9,
+  "exceptions": [
+   [
+    31,
+    "plastic_dish_rack",
+    {
+     "v2": 0.535,
+     "v5mix": 0.496,
+     "obb": 0.558
+    },
+    {
+     "v2": 3.34,
+     "v5mix": 3.7,
+     "obb": 45.35
+    }
+   ]
+  ]
+ },
+ "all_tracks_spearman_fit_vs_path": {
+  "n": 76,
+  "rho": -0.672
+ },
+ "tracked_v2_v5mix_spearman_fit_vs_path": {
+  "n": 62,
+  "rho": -0.446,
+  "p": 0.0
+ }
+}

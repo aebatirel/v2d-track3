@@ -1,0 +1,62 @@
+$G/f6c 1 0 100 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 1 0 100 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 1 1 44 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 1 1 44 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 3 0 56 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 3 0 56 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 3 1 37 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 3 1 37 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 5 0 26 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 5 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 5 1 35 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 5 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 6 0 32 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 6 0 32 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 6 1 26 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 6 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 8 0 0 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 8 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 8 1 95 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 8 1 95 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 10 0 9 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 10 0 9 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 10 1 30 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 10 1 30 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 14 0 17 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 14 0 17 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 15 0 23 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 15 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 16 0 24 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 16 0 24 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 19 0 16 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 19 0 16 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 19 1 23 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 19 1 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 20 0 0 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 20 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 20 1 26 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 20 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 25 0 0 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 25 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 25 1 35 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 25 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 28 0 15 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 28 0 15 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 30 0 29 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 30 0 29 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 32 0 4 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 32 0 4 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 32 1 45 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 32 1 45 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 33 0 14 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 33 0 14 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 33 1 52 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 33 1 52 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 35 0 23 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 35 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 36 0 28 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 36 0 28 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 37 0 26 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 37 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+$G/f6c 38 0 42 0.002 C6 --arms G1,G2,G4,G5
+$G/f6c 38 0 42 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch

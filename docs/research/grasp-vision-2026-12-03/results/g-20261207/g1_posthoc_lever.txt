@@ -1,0 +1,39 @@
+holds 35
+Spearman lever vs out-of-band score: [0.592, 0.0]
+Spearman lever vs median F_min: [0.662, 0.0]
+median lever: flagged (score > 0.5) 125.2 mm; not flagged 79.6 mm
+ep42  r white_pot        lever  185.1 mm  score 0.455  Fmed 28.5  weight  untracked False
+ep43  l white_pot        lever  170.2 mm  score 0.185  Fmed 24.5  weight  untracked False
+ep43  r white_pot        lever  167.7 mm  score 0.39  Fmed 26.3  weight  untracked False
+ep43  l white_pot        lever  167.0 mm  score 0.034  Fmed 26.8  interaction  untracked False
+ep26  r white_pot        lever  165.8 mm  score 0.621  Fmed 36.2  interaction  untracked False
+ep43  r white_pot        lever  155.9 mm  score 0.37  Fmed 26.8  weight  untracked False
+ep42  l white_pot        lever  155.3 mm  score 0.345  Fmed 26.3  weight  untracked False
+ep0   l white_pot        lever  150.5 mm  score 0.906  Fmed 38.5  interaction  untracked False
+ep42  l white_pot        lever  150.3 mm  score 0.25  Fmed 25.1  weight  untracked False
+ep22  r water_pitcher    lever  141.0 mm  score 0.806  Fmed 26.7  weight  untracked False
+ep23  l wooden_piece_2   lever  109.5 mm  score 0.925  Fmed 34.9  weight  untracked True
+ep45  l white_pot        lever  103.4 mm  score 0.0  Fmed 12.4  weight  untracked False
+ep23  r wooden_piece_1   lever  101.2 mm  score 0.333  Fmed 23.9  interaction  untracked True
+ep44  l white_pot        lever   99.8 mm  score 0.0  Fmed 8.4  weight  untracked False
+ep45  l white_pot        lever   92.3 mm  score 0.0  Fmed 11.1  weight  untracked False
+ep18  l mini_dust_pan    lever   87.5 mm  score 0.692  Fmed 34.0  interaction  untracked False
+ep40  l mini_dust_pan    lever   82.4 mm  score 0.019  Fmed 18.7  weight  untracked False
+ep39  l mini_dust_pan    lever   82.1 mm  score 0.471  Fmed 28.7  weight  untracked False
+ep40  r mini_dust_pan    lever   81.3 mm  score 0.019  Fmed 18.7  weight  untracked False
+ep44  r white_pot        lever   79.6 mm  score 0.0  Fmed 8.4  weight  untracked False
+ep39  r mini_dust_pan    lever   79.4 mm  score 0.728  Fmed 32.7  weight  untracked False
+ep41  l white_pot        lever   79.1 mm  score 0.0  Fmed 14.2  interaction  untracked False
+ep45  r white_pot        lever   78.7 mm  score 0.0  Fmed 19.9  weight  untracked False
+ep41  r white_pot        lever   78.1 mm  score 0.026  Fmed 11.1  weight  untracked False
+ep13  r blue_cup         lever   78.0 mm  score 0.138  Fmed 12.4  weight  untracked False
+ep45  r white_pot        lever   74.6 mm  score 0.0  Fmed 11.3  weight  untracked False
+ep45  r white_pot        lever   73.8 mm  score 0.0  Fmed 12.6  weight  untracked False
+ep41  l white_pot        lever   71.2 mm  score 0.006  Fmed 7.7  weight  untracked False
+ep11  r blue_cup         lever   71.1 mm  score 0.0  Fmed 8.6  weight  untracked True
+ep11  r blue_cup         lever   67.5 mm  score 0.0  Fmed 15.7  weight  untracked True
+ep18  r mini_sweeper     lever   63.6 mm  score 0.0  Fmed 13.9  weight  untracked False
+ep11  l blue_cup         lever   53.0 mm  score 0.0  Fmed 8.8  weight  untracked True
+ep23  r wooden_piece_2   lever   50.1 mm  score 0.176  Fmed 20.3  weight  untracked True
+ep13  l blue_cup         lever   28.7 mm  score 0.032  Fmed 7.7  weight  untracked False
+ep22  l blue_cup         lever   13.9 mm  score 0.0  Fmed 8.7  weight  untracked False

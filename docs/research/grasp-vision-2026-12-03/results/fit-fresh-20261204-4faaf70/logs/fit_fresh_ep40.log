@@ -1,0 +1,52 @@
+40 holds 2 lifted 157 [81.3, 85.1]
+{
+ "holds": 2,
+ "holds_registered": 2,
+ "lifted_frames": 157,
+ "mp": {
+  "feasibility": 0.981,
+  "median_thumb_share": 0.396
+ },
+ "prox10_T": {
+  "feasibility": 0.981,
+  "within10_registered": 0.819,
+  "median_thumb_share": 0.798,
+  "contacts_per_frame_p50": 96.0
+ },
+ "prox10_A": {
+  "feasibility": 1.0,
+  "within10_registered": 0.832,
+  "median_thumb_share": 0.992,
+  "contacts_per_frame_p50": 105.0
+ },
+ "gate10_T": {
+  "feasibility": 0.981,
+  "within10_registered": 0.836,
+  "median_thumb_share": 0.795,
+  "contacts_per_frame_p50": 86.0
+ },
+ "gate10_A": {
+  "feasibility": 1.0,
+  "within10_registered": 0.858,
+  "median_thumb_share": 0.99,
+  "contacts_per_frame_p50": 87.0
+ },
+ "grasp_T": {
+  "opposition": 0.713,
+  "penetration": 0.0,
+  "plausible": 0.713,
+  "frames": 387
+ },
+ "image_px_T_median_over_holds": 34.195,
+ "grasp_A": {
+  "opposition": 0.933,
+  "penetration": 0.0,
+  "plausible": 0.933,
+  "frames": 387
+ },
+ "image_px_A_median_over_holds": 13.87
+}
+{
+ "H-fit": "INVALID: fewer than 100 lifted frames or 3 registered holds",
+ "H-prox": "INVALID"
+}

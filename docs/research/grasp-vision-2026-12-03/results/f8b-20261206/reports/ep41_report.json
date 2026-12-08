@@ -1,0 +1,29 @@
+{
+ "top_m": 0.6,
+ "order": [
+  "white_pot"
+ ],
+ "objects": {
+  "white_pot": {
+   "at_rest": true,
+   "settle_mm": 3.1,
+   "settle_deg": 1.8,
+   "settle_taken": false,
+   "delta_mm": 0.0,
+   "delta_deg": 0.0,
+   "changed": false
+  }
+ },
+ "floor_before_2s": {
+  "white_pot": {
+   "drift_mm": 3.1,
+   "rot_deg": 1.8
+  }
+ },
+ "floor_after_2s": {
+  "white_pot": {
+   "drift_mm": 3.1,
+   "rot_deg": 1.8
+  }
+ }
+}

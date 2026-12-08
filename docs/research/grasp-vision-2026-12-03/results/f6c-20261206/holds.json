@@ -1,0 +1,701 @@
+{
+ "1": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    92,
+    309
+   ],
+   "ref_rise_cm": 12.8,
+   "onset": 101,
+   "g": 100,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot_lid",
+   "hand": "right",
+   "hold": [
+    35,
+    299
+   ],
+   "ref_rise_cm": 5.6,
+   "onset": 45,
+   "g": 44,
+   "pm_labels": [
+    "r_index",
+    "r_pinky",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "3": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    53,
+    271
+   ],
+   "ref_rise_cm": 8.4,
+   "onset": 57,
+   "g": 56,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    31,
+    292
+   ],
+   "ref_rise_cm": 27.8,
+   "onset": 38,
+   "g": 37,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "5": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    24,
+    251
+   ],
+   "ref_rise_cm": 24.0,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    29,
+    271
+   ],
+   "ref_rise_cm": 30.6,
+   "onset": 36,
+   "g": 35,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "6": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    29,
+    184
+   ],
+   "ref_rise_cm": 14.6,
+   "onset": 33,
+   "g": 32,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    22,
+    200
+   ],
+   "ref_rise_cm": 25.0,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "8": [
+  {
+   "phase": 0,
+   "object": "beige_cup",
+   "hand": "right",
+   "hold": [
+    0,
+    200
+   ],
+   "ref_rise_cm": 20.8,
+   "onset": 1,
+   "g": 0,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    87,
+    189
+   ],
+   "ref_rise_cm": 7.9,
+   "onset": 96,
+   "g": 95,
+   "pm_labels": [
+    "l_index",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "10": [
+  {
+   "phase": 0,
+   "object": "beige_cup",
+   "hand": "right",
+   "hold": [
+    6,
+    105
+   ],
+   "ref_rise_cm": 23.3,
+   "onset": 10,
+   "g": 9,
+   "pm_labels": [
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    30,
+    123
+   ],
+   "ref_rise_cm": 3.7,
+   "onset": 31,
+   "g": 30,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "14": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    15,
+    118
+   ],
+   "ref_rise_cm": 14.4,
+   "onset": 18,
+   "g": 17,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_palm",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "15": [
+  {
+   "phase": 0,
+   "object": "wooden_spoon",
+   "hand": "left",
+   "hold": [
+    22,
+    107
+   ],
+   "ref_rise_cm": 31.7,
+   "onset": 24,
+   "g": 23,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "16": [
+  {
+   "phase": 0,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    22,
+    107
+   ],
+   "ref_rise_cm": 29.6,
+   "onset": 25,
+   "g": 24,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "19": [
+  {
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "hand": "left",
+   "hold": [
+    9,
+    194
+   ],
+   "ref_rise_cm": 14.1,
+   "onset": 17,
+   "g": 16,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_palm",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "mini_sweeper",
+   "hand": "right",
+   "hold": [
+    23,
+    234
+   ],
+   "ref_rise_cm": 9.9,
+   "onset": 24,
+   "g": 23,
+   "pm_labels": [
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "20": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    0,
+    159
+   ],
+   "ref_rise_cm": 4.9,
+   "onset": 1,
+   "g": 0,
+   "pm_labels": [
+    "l_index",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "water_pitcher",
+   "hand": "right",
+   "hold": [
+    18,
+    146
+   ],
+   "ref_rise_cm": 36.4,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [
+    "r_index",
+    "r_pinky",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "25": [
+  {
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "hand": "right",
+   "hold": [
+    0,
+    331
+   ],
+   "ref_rise_cm": 20.5,
+   "onset": 1,
+   "g": 0,
+   "pm_labels": [
+    "r_index",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_piece_2",
+   "hand": "left",
+   "hold": [
+    28,
+    330
+   ],
+   "ref_rise_cm": 19.0,
+   "onset": 36,
+   "g": 35,
+   "pm_labels": [
+    "l_index",
+    "l_pinky",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "28": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    7,
+    205
+   ],
+   "ref_rise_cm": 35.9,
+   "onset": 16,
+   "g": 15,
+   "pm_labels": [
+    "r_index",
+    "r_palm",
+    "r_pinky",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "30": [
+  {
+   "phase": 0,
+   "object": "mini_sweeper",
+   "hand": "right",
+   "hold": [
+    21,
+    205
+   ],
+   "ref_rise_cm": 11.7,
+   "onset": 30,
+   "g": 29,
+   "pm_labels": [
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "32": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    0,
+    201
+   ],
+   "ref_rise_cm": 9.2,
+   "onset": 5,
+   "g": 4,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    39,
+    243
+   ],
+   "ref_rise_cm": 25.3,
+   "onset": 46,
+   "g": 45,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "33": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    14,
+    332
+   ],
+   "ref_rise_cm": 9.5,
+   "onset": 15,
+   "g": 14,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    45,
+    325
+   ],
+   "ref_rise_cm": 28.0,
+   "onset": 53,
+   "g": 52,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "35": [
+  {
+   "phase": 0,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    17,
+    390
+   ],
+   "ref_rise_cm": 22.1,
+   "onset": 24,
+   "g": 23,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "36": [
+  {
+   "phase": 0,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    23,
+    372
+   ],
+   "ref_rise_cm": 17.9,
+   "onset": 29,
+   "g": 28,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "37": [
+  {
+   "phase": 0,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    23,
+    81
+   ],
+   "ref_rise_cm": 30.3,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_pinky",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "38": [
+  {
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "hand": "right",
+   "hold": [
+    34,
+    232
+   ],
+   "ref_rise_cm": 21.1,
+   "onset": 43,
+   "g": 42,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ]
+}

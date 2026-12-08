@@ -1,0 +1,63 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "mini_dust_pan": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    21,
+    236,
+    246,
+    262
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.5,
+     "as_is": {
+      "settle_deg": 0.8,
+      "contacts_cm": [
+       9.0,
+       7.8
+      ],
+      "inside": true,
+      "margin_mm": 10.3,
+      "tip_deg": 32.6,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 236,
+     "lowest_above_table_mm": -0.7,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       5.8,
+       8.0
+      ],
+      "inside": true,
+      "margin_mm": 7.7,
+      "tip_deg": 25.9,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    157.7,
+    157.7
+   ]
+  }
+ }
+}

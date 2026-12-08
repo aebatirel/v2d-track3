@@ -1,0 +1,34 @@
+feix_id,name,power_class,opposition,thumb,vf1,vf2,vf3,merged17_id,hograspnet_id,verified
+1,Large Diameter,Power,Palm,Abducted,palm,2-5,none,3,1,fig4+fig5; merged17 derived
+2,Small Diameter,Power,Palm,Abducted,palm,2-5,none,3,2,fig4+fig5; merged17 derived
+3,Medium Wrap,Power,Palm,Abducted,palm,2-5,none,3,3,fig4+fig5; merged17 derived
+4,Adducted Thumb,Power,Palm,Adducted,palm,2-5,1,5,4,fig4+fig5; merged17 derived
+5,Light Tool,Power,Palm,Adducted,palm,2-5,(1),5,5,fig4+fig5; merged17 derived
+6,Prismatic 4 Finger,Precision,Pad,Abducted,1 (thumb),2-5,none,12,absent,fig4+fig5; merged17 derived; HOGraspNet merge target not stated
+7,Prismatic 3 Finger,Precision,Pad,Abducted,1 (thumb),2-4,none,7,7,fig4+fig5; merged17 derived
+8,Prismatic 2 Finger,Precision,Pad,Abducted,1 (thumb),2-3,none,14,absent,fig4+fig5; merged17 derived; HOGraspNet merge target not stated
+9,Palmar Pinch,Precision,Pad,Abducted,1 (thumb),2,none,9,9,fig4+fig5; merged17 derived
+10,Power Disk,Power,Palm,Abducted,palm,2-5,none,3,10,fig4+fig5; merged17 derived
+11,Power Sphere,Power,Palm,Abducted,palm,2-5,none,3,11,fig4+fig5; merged17 derived
+12,Precision Disk,Precision,Pad,Abducted,1 (thumb),2-5,none,12,12,fig4+fig5; merged17 derived
+13,Precision Sphere,Precision,Pad,Abducted,1 (thumb),2-5,none,12,13,fig4+fig5; merged17 derived
+14,Tripod,Precision,Pad,Abducted,1 (thumb),2-3,none,14,14,fig4+fig5; merged17 derived
+15,Fixed Hook,Power,Palm,Adducted,palm,2-5,none,5,absent,fig4+fig5; merged17 derived; HOGraspNet merge target not stated
+16,Lateral,Intermediate,Side,Adducted,1 (thumb),2,none,16,16,fig4+fig5; merged17 derived
+17,Index Finger Extension,Power,Palm,Adducted,palm,3-5,2,17,17,fig4+fig5
+18,Extension Type,Power,Pad,Abducted,1 (thumb),2-4 (Fig.4) / 2-5 (Fig.5),none,18,18,CONFLICT: Fig.4 cell VF 2-4 (with #26) vs Fig.5 VF2 2-5; merged17 uses Fig.4 (reproduces paper's 75.8%/83.4% coverage)
+19,Distal Type,Power,Pad,Abducted,1 (thumb),2-5,none,19,19,fig4+fig5
+20,Writing Tripod,Precision,Side,Abducted,1 (thumb),3,none,20,20,fig4+fig5; HOGraspNet Fig.11 groups it under Intermediate
+21,Tripod Variation,Intermediate,Side,Abducted,1 (thumb),3-4,none,21,absent,fig4+fig5; HOGraspNet merge target not stated
+22,Parallel Extension,Precision,Pad,Adducted,1 (thumb),2-5,none,22,22,fig4+fig5; HOGraspNet Fig.11 groups it under Power
+23,Adduction Grip,Intermediate,Side,Abducted,not stated (thumb not in contact; paper's stated exception),2,none,23,23,fig4+fig5; VF1 unverified
+24,Tip Pinch,Precision,Pad,Abducted,1 (thumb),2,none,9,24,fig4+fig5; merged17 derived
+25,Lateral Tripod,Intermediate,Side,Adducted,1 (thumb),3,none,25,25,fig4+fig5
+26,Sphere 4 Finger,Power,Pad,Abducted,1 (thumb),2-4,none,18,26,fig4+fig5; merged17 derived
+27,Quadpod,Precision,Pad,Abducted,1 (thumb),2-4,none,7,27,fig4+fig5; merged17 derived
+28,Sphere 3 Finger,Power,Pad,Abducted,1 (thumb),2-3,none,28,28,fig4+fig5
+29,Stick,Intermediate,Side,Adducted,1 (thumb),2,none,16,29,fig4+fig5; merged17 derived
+30,Palmar,Power,Palm,Adducted,palm,2-5,none,5,30,fig4+fig5; merged17 derived
+31,Ring,Power,Pad,Abducted,1 (thumb),2,none,31,31,fig4+fig5
+32,Ventral,Intermediate,Side,Adducted,1 (thumb),2,none,16,absent,fig4+fig5; merged17 derived; HOGraspNet merge target not stated
+33,Inferior Pincer,Precision,Pad,Abducted,1 (thumb),2,none,9,33,fig4+fig5; merged17 derived

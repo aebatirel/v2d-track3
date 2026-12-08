@@ -1,0 +1,150 @@
+2026-12-06T14:50:20Z ep10 code e6b6b03d
+2026-12-06T14:50:20Z ep14 code e6b6b03d
+2026-12-06T14:50:20Z ep10 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T14:50:20Z ep14 support_fill (stored record) copied from 20261025-evb1420-ee7ba8e
+2026-12-06T14:53:16Z ep14 glock rc=0 zero: sim_vs_ref 0.2933 
+2026-12-06T14:53:16Z ep14 pm_targets: none (CPU tier)
+2026-12-06T14:53:29Z ep10 glock rc=0 zero: sim_vs_ref 0.3573 
+2026-12-06T14:53:29Z ep10 pm_targets: none (CPU tier)
+2026-12-06T14:53:29Z ep14 scene rc=0
+2026-12-06T14:53:29Z ep14 DONE
+2026-12-06T14:53:29Z ep15 code 6d432341
+2026-12-06T14:53:29Z ep15 support_fill (stored record) copied from 20261024-seed43-61101f5
+2026-12-06T14:53:43Z ep10 scene rc=0
+2026-12-06T14:53:43Z ep10 DONE
+2026-12-06T14:53:43Z ep16 code 6d432341
+2026-12-06T14:53:43Z ep16 support_fill (stored record) copied from 20261024-seed43-61101f5
+2026-12-06T14:55:44Z ep15 glock rc=0 zero: sim_vs_ref 0.6734 
+2026-12-06T14:55:44Z ep15 pm_targets: none (CPU tier)
+2026-12-06T14:55:58Z ep15 scene rc=0
+2026-12-06T14:55:58Z ep15 DONE
+2026-12-06T14:55:58Z ep19 code 76c3a424
+2026-12-06T14:55:58Z ep19 support_fill (stored record) copied from 20261025-std1928-ee7ba8e
+2026-12-06T14:56:00Z ep16 glock rc=0 zero: sim_vs_ref 0.5394 
+2026-12-06T14:56:00Z ep16 pm_targets: none (CPU tier)
+2026-12-06T14:56:13Z ep16 scene rc=0
+2026-12-06T14:56:13Z ep16 DONE
+2026-12-06T14:56:13Z ep20 code 76c3a424
+2026-12-06T14:56:13Z ep20 support_fill (stored record) copied from 20261025-evb1420-ee7ba8e
+2026-12-06T14:59:11Z ep19 glock rc=0 zero: sim_vs_ref 0.3339 
+2026-12-06T14:59:11Z ep19 pm_targets: none (CPU tier)
+2026-12-06T14:59:23Z ep19 scene rc=0
+2026-12-06T14:59:23Z ep19 DONE
+2026-12-06T14:59:23Z ep25 code 972af776
+2026-12-06T14:59:23Z ep25 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T15:02:59Z ep20 glock rc=0 zero: sim_vs_ref 0.2214 
+2026-12-06T15:02:59Z ep20 pm_targets: none (CPU tier)
+2026-12-06T15:03:14Z ep20 scene rc=0
+2026-12-06T15:03:14Z ep20 DONE
+2026-12-06T15:03:14Z ep30 code 972af776
+2026-12-06T15:03:14Z ep30 support_fill (stored record) copied from 20261025-std30-ee7ba8e
+2026-12-06T15:03:26Z ep25 glock rc=0 zero: sim_vs_ref 0.0752 
+2026-12-06T15:03:26Z ep25 pm_targets: none (CPU tier)
+2026-12-06T15:03:39Z ep25 scene rc=0
+2026-12-06T15:03:39Z ep25 DONE
+2026-12-06T15:03:39Z ep32 code 972af776
+2026-12-06T15:03:39Z ep32 support_fill (stored record) copied from 20261026-fr32s46b-5e0e100
+2026-12-06T15:06:44Z ep30 glock rc=0 zero: sim_vs_ref 0.6440 
+2026-12-06T15:06:44Z ep30 pm_targets: none (CPU tier)
+2026-12-06T15:06:57Z ep30 scene rc=0
+2026-12-06T15:06:57Z ep30 DONE
+2026-12-06T15:06:57Z ep33 code 972af776
+2026-12-06T15:06:57Z ep33 support_fill (stored record) copied from 20261029-rcB-34bf6ae
+2026-12-06T15:08:02Z pm start code 972af776
+2026-12-06T15:08:15Z ep32 glock rc=0 zero: sim_vs_ref 0.4137 
+2026-12-06T15:08:15Z ep32 pm_targets: none (CPU tier)
+2026-12-06T15:08:28Z ep32 scene rc=0
+2026-12-06T15:08:28Z ep32 DONE
+2026-12-06T15:08:28Z ep35 code 1761d844
+2026-12-06T15:08:28Z ep35 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T15:11:10Z ep33 glock rc=0 zero: sim_vs_ref 0.2047 
+2026-12-06T15:11:10Z ep33 pm_targets: none (CPU tier)
+2026-12-06T15:11:23Z ep33 scene rc=0
+2026-12-06T15:11:23Z ep33 DONE
+2026-12-06T15:11:23Z ep36 code 1761d844
+2026-12-06T15:11:23Z ep36 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T15:12:30Z ep35 glock rc=0 zero: sim_vs_ref 0.8253 
+2026-12-06T15:12:30Z ep35 pm_targets: none (CPU tier)
+2026-12-06T15:12:45Z ep35 scene rc=0
+2026-12-06T15:12:45Z ep35 DONE
+2026-12-06T15:12:45Z ep37 code 1761d844
+2026-12-06T15:12:45Z ep37 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T15:15:00Z ep37 glock rc=0 zero: sim_vs_ref 0.8787 
+2026-12-06T15:15:00Z ep37 pm_targets: none (CPU tier)
+2026-12-06T15:15:13Z ep37 scene rc=0
+2026-12-06T15:15:13Z ep37 DONE
+2026-12-06T15:15:13Z ep38 code 1761d844
+2026-12-06T15:15:13Z ep38 support_fill (stored record) copied from 20261024-pack-31ef267
+2026-12-06T15:15:27Z ep36 glock rc=0 zero: sim_vs_ref 0.5696 
+2026-12-06T15:15:27Z ep36 pm_targets: none (CPU tier)
+2026-12-06T15:15:41Z ep36 scene rc=0
+2026-12-06T15:15:41Z ep36 DONE
+2026-12-06T15:18:02Z ep38 glock rc=0 zero: sim_vs_ref 0.2063 
+2026-12-06T15:18:02Z ep38 pm_targets: none (CPU tier)
+2026-12-06T15:18:14Z ep38 scene rc=0
+2026-12-06T15:18:14Z ep38 DONE
+2026-12-06T15:18:14Z ALLDONE
+2026-12-06T15:28:34Z pm end
+2026-12-06T15:28:36Z serial pm stopped after ep1 (13 min/episode); per-episode runs, 4 at a time
+2026-12-06T15:28:39Z pm ep3 start
+2026-12-06T15:28:39Z pm ep5 start
+2026-12-06T15:28:39Z pm ep6 start
+2026-12-06T15:28:39Z pm ep8 start
+2026-12-06T15:48:23Z pm ep8 rc=0 8 holds 2 lifted 180 [431.3, 228.0]
+2026-12-06T15:48:23Z pm ep10 start
+2026-12-06T16:00:03Z pm ep10 rc=0 10 holds 4 lifted 92 [177.6, 234.6, 58.3, 64.0]
+2026-12-06T16:00:03Z pm ep14 start
+2026-12-06T16:06:01Z pm ep14 rc=0 14 holds 3 lifted 67 [60.7, 73.3, 62.9]
+2026-12-06T16:06:01Z pm ep15 start
+2026-12-06T16:11:10Z pm ep15 rc=0 15 holds 2 lifted 73 [36.3, 136.9]
+2026-12-06T16:11:10Z pm ep16 start
+2026-12-06T16:12:43Z pm ep6 rc=0 6 holds 2 lifted 250 [532.9, 343.0]
+2026-12-06T16:12:43Z pm ep19 start
+2026-12-06T16:17:02Z pm ep16 rc=0 16 holds 2 lifted 75 [170.0, 44.2]
+2026-12-06T16:17:02Z pm ep20 start
+2026-12-06T16:21:47Z pm ep3 rc=0 3 holds 2 lifted 331 [618.8, 459.3]
+2026-12-06T16:21:47Z pm ep25 start
+2026-12-06T16:25:13Z pm ep20 rc=0 20 holds 2 lifted 45 [268.2, 85.9]
+2026-12-06T16:25:13Z pm ep28 start
+2026-12-06T16:27:48Z pm ep5 rc=0 5 holds 3 lifted 362 [605.4, 354.9, 36.2]
+2026-12-06T16:27:48Z pm ep30 start
+2026-12-06T16:33:07Z pm ep30 rc=0 30 holds 2 lifted 65 [139.2, 103.0]
+2026-12-06T16:33:07Z pm ep32 start
+2026-12-06T16:34:38Z pm ep19 rc=0 19 holds 2 lifted 207 [299.7, 398.7]
+2026-12-06T16:34:38Z pm ep33 start
+2026-12-06T16:40:22Z pm ep28 rc=0 28 holds 2 lifted 182 [55.1, 308.3]
+2026-12-06T16:40:22Z pm ep35 start
+2026-12-06T16:50:23Z pm ep25 rc=0 25 holds 4 lifted 423 [64.8, 57.5, 444.0, 349.8]
+2026-12-06T16:50:23Z pm ep36 start
+2026-12-06T16:51:04Z pm ep32 rc=0 32 holds 3 lifted 291 [431.1, 59.6, 230.7]
+2026-12-06T16:51:04Z pm ep37 start
+2026-12-06T16:53:07Z pm ep37 rc=0 37 holds 1 lifted 43 [84.8]
+2026-12-06T16:53:07Z pm ep38 start
+2026-12-06T17:03:12Z pm ep33 rc=0 33 holds 6 lifted 429 [40.4, 284.6, 433.8, 41.4, 61.8, 52.2]
+2026-12-06T17:03:12Z pm ep1 start
+2026-12-06T17:03:15Z ep1 rerun stopped at start (serial dump kept)
+2026-12-06T17:03:15Z pm ep1 rc=0 
+2026-12-06T17:04:42Z pm ep38 rc=0 38 holds 1 lifted 142 [357.5]
+2026-12-06T17:07:20Z pm ep36 rc=0 36 holds 4 lifted 294 [119.5, 155.1, 134.3, 90.2]
+2026-12-06T17:09:02Z pm ep35 rc=0 35 holds 6 lifted 334 [44.2, 133.2, 126.6, 100.0, 188.2, 80.3]
+2026-12-06T17:09:02Z PMDONE
+2026-12-06T17:09:29Z ep1 pm_targets rc=0
+2026-12-06T17:11:12Z ep3 pm_targets rc=0
+2026-12-06T17:13:01Z ep5 pm_targets rc=0
+2026-12-06T17:14:15Z ep6 pm_targets rc=0
+2026-12-06T17:15:10Z ep8 pm_targets rc=0
+2026-12-06T17:15:29Z ep10 pm_targets rc=0
+2026-12-06T17:15:45Z ep14 pm_targets rc=0
+2026-12-06T17:15:59Z ep15 pm_targets rc=0
+2026-12-06T17:16:13Z ep16 pm_targets rc=0
+2026-12-06T17:16:59Z ep19 pm_targets rc=0
+2026-12-06T17:17:13Z ep20 pm_targets rc=0
+2026-12-06T17:18:50Z ep25 pm_targets rc=0
+2026-12-06T17:19:39Z ep28 pm_targets rc=0
+2026-12-06T17:19:53Z ep30 pm_targets rc=0
+2026-12-06T17:21:32Z ep32 pm_targets rc=0
+2026-12-06T17:23:56Z ep33 pm_targets rc=0
+2026-12-06T17:25:11Z ep35 pm_targets rc=0
+2026-12-06T17:26:25Z ep36 pm_targets rc=0
+2026-12-06T17:26:37Z ep37 pm_targets rc=0
+2026-12-06T17:27:23Z ep38 pm_targets rc=0

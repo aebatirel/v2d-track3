@@ -1,0 +1,551 @@
+{
+ "definitions": "Step A (2026-12-05), post-hoc and descriptive: recompute earlier summaries with the centroid-aware label of\npath_metrics.py. The original verdicts stay as published; this reports what changes.\n1. Step 1 pressure map: each hold's 'tracked' is replaced by the new label for (episode, object), and per-frame records\n   of bad frames (ADD-S or centroid error > 20 mm) are dropped. Then pressure_map.summarise / verdict and merge_pm's\n   per-object table run unchanged.\n2. Step 3: H-mt1 and H-mt2 recomputed with the new label (same rules as score_meshtrack.py).\n",
+ "pm_fresh": {
+  "old": {
+   "summary": {
+    "holds": 33,
+    "holds_tracked": 25,
+    "H-hd": {
+     "auroc": 0.57,
+     "gap_failed_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.4,
+      40.9
+     ],
+     "gap_tracked_mm_median": 0.1,
+     "gap_tracked_mm_max": 5.9
+    },
+    "H-hd-b": {
+     "misplaced_holds": 3,
+     "swapped_holds": 5,
+     "tracked_holds": 25,
+     "auroc": 0.54,
+     "gap_pen_misplaced_mm": [
+      5.4,
+      6.1,
+      40.9
+     ],
+     "gap_pen_swapped_mm": [
+      5.8,
+      5.8,
+      6.1,
+      10.6,
+      11.9
+     ],
+     "gap_pen_tracked_mm": [
+      3.0,
+      3.4,
+      3.4,
+      3.6,
+      3.7,
+      4.4,
+      4.8,
+      5.4,
+      6.7,
+      7.3,
+      7.7,
+      7.9,
+      8.8,
+      8.9,
+      9.1,
+      9.2,
+      9.3,
+      9.4,
+      9.5,
+      9.8,
+      14.5,
+      16.1,
+      22.9,
+      23.8,
+      29.3
+     ],
+     "cross_auroc": {
+      "orig_gap_vs_misplaced": 0.853,
+      "pen_gap_vs_not_tracked": 0.522
+     },
+     "control_auroc": {
+      "20": 0.504,
+      "50": 0.6
+     }
+    },
+    "lifted_tracked_frames": 1210,
+    "H-mu": {
+     "share_mu_min_le_1": 0.977,
+     "mu_min_median": 0.05,
+     "feasible_mu1": 0.977
+    },
+    "H-pm": {
+     "frames": 1177,
+     "feasibility_agreement": 0.979,
+     "feasible_D": 0.955,
+     "spearman_Fmin_mu1": 0.927,
+     "pairs": 1124,
+     "share_total_variation_median": 0.283
+    },
+    "contacts_within10_true_median": 0.671,
+    "Fmin_mu1_N_per_kg": {
+     "p10": 7.849170209248877,
+     "median": 19.178310687870997,
+     "p90": 40.89336616676499
+    },
+    "A_scan_feasible_mu1": 0.966
+   },
+   "per_object": {
+    "blue_cup": {
+     "lifted_frames": 142,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 8.8,
+     "load_share_top3": {
+      "l_thumb": 0.298,
+      "l_middle": 0.148,
+      "r_thumb": 0.124
+     }
+    },
+    "mini_dust_pan": {
+     "lifted_frames": 157,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 18.7,
+     "load_share_top3": {
+      "l_index": 0.257,
+      "r_index": 0.237,
+      "r_thumb": 0.22
+     }
+    },
+    "water_pitcher": {
+     "lifted_frames": 31,
+     "feasible_mu1": 0.323,
+     "Fmin_mu1_N_per_kg_median": 26.7,
+     "load_share_top3": {
+      "r_thumb": 0.604,
+      "r_palm": 0.31,
+      "r_index": 0.086
+     }
+    },
+    "white_pot": {
+     "lifted_frames": 880,
+     "feasible_mu1": 0.992,
+     "Fmin_mu1_N_per_kg_median": 21.9,
+     "load_share_top3": {
+      "r_index": 0.173,
+      "l_index": 0.141,
+      "r_thumb": 0.128
+     }
+    }
+   },
+   "verdict": {
+    "H-hd": "falsified: AUROC < 0.9",
+    "H-hd-b": "falsified: AUROC < 0.9",
+    "H-mu": "not falsified",
+    "H-pm": "not falsified"
+   }
+  },
+  "new": {
+   "summary": {
+    "holds": 33,
+    "holds_tracked": 25,
+    "H-hd": {
+     "auroc": 0.57,
+     "gap_failed_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.4,
+      40.9
+     ],
+     "gap_tracked_mm_median": 0.1,
+     "gap_tracked_mm_max": 5.9
+    },
+    "H-hd-b": {
+     "misplaced_holds": 3,
+     "swapped_holds": 5,
+     "tracked_holds": 25,
+     "auroc": 0.54,
+     "gap_pen_misplaced_mm": [
+      5.4,
+      6.1,
+      40.9
+     ],
+     "gap_pen_swapped_mm": [
+      5.8,
+      5.8,
+      6.1,
+      10.6,
+      11.9
+     ],
+     "gap_pen_tracked_mm": [
+      3.0,
+      3.4,
+      3.4,
+      3.6,
+      3.7,
+      4.4,
+      4.8,
+      5.4,
+      6.7,
+      7.3,
+      7.7,
+      7.9,
+      8.8,
+      8.9,
+      9.1,
+      9.2,
+      9.3,
+      9.4,
+      9.5,
+      9.8,
+      14.5,
+      16.1,
+      22.9,
+      23.8,
+      29.3
+     ],
+     "cross_auroc": {
+      "orig_gap_vs_misplaced": 0.853,
+      "pen_gap_vs_not_tracked": 0.522
+     },
+     "control_auroc": {
+      "20": 0.504,
+      "50": 0.6
+     }
+    },
+    "lifted_tracked_frames": 1192,
+    "H-mu": {
+     "share_mu_min_le_1": 0.977,
+     "mu_min_median": 0.05,
+     "feasible_mu1": 0.977
+    },
+    "H-pm": {
+     "frames": 1159,
+     "feasibility_agreement": 0.979,
+     "feasible_D": 0.956,
+     "spearman_Fmin_mu1": 0.934,
+     "pairs": 1108,
+     "share_total_variation_median": 0.283
+    },
+    "contacts_within10_true_median": 0.673,
+    "Fmin_mu1_N_per_kg": {
+     "p10": 7.824595167528804,
+     "median": 19.03790609038682,
+     "p90": 41.00798303137541
+    },
+    "A_scan_feasible_mu1": 0.967
+   },
+   "per_object": {
+    "blue_cup": {
+     "lifted_frames": 139,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 8.8,
+     "load_share_top3": {
+      "l_thumb": 0.293,
+      "l_middle": 0.15,
+      "r_thumb": 0.127
+     }
+    },
+    "mini_dust_pan": {
+     "lifted_frames": 146,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 18.1,
+     "load_share_top3": {
+      "l_index": 0.267,
+      "r_thumb": 0.236,
+      "r_index": 0.226
+     }
+    },
+    "water_pitcher": {
+     "lifted_frames": 29,
+     "feasible_mu1": 0.31,
+     "Fmin_mu1_N_per_kg_median": 24.1,
+     "load_share_top3": {
+      "r_thumb": 0.56,
+      "r_palm": 0.344,
+      "r_index": 0.096
+     }
+    },
+    "white_pot": {
+     "lifted_frames": 878,
+     "feasible_mu1": 0.992,
+     "Fmin_mu1_N_per_kg_median": 21.9,
+     "load_share_top3": {
+      "r_index": 0.174,
+      "l_index": 0.14,
+      "r_thumb": 0.129
+     }
+    }
+   },
+   "relabelled_holds": [],
+   "frames_dropped": 380,
+   "verdict": {
+    "H-hd": "falsified: AUROC < 0.9",
+    "H-hd-b": "falsified: AUROC < 0.9",
+    "H-mu": "not falsified",
+    "H-pm": "not falsified"
+   }
+  }
+ },
+ "pm_ref2_ep0_ep11": {
+  "old": {
+   "summary": {
+    "holds": 7,
+    "holds_tracked": 7,
+    "H-hd-b": {
+     "misplaced_holds": 0,
+     "swapped_holds": 0,
+     "tracked_holds": 7,
+     "auroc": null,
+     "gap_pen_misplaced_mm": [],
+     "gap_pen_swapped_mm": [],
+     "gap_pen_tracked_mm": [
+      3.8,
+      5.5,
+      6.5,
+      7.9,
+      11.1,
+      31.6,
+      66.6
+     ],
+     "cross_auroc": {
+      "orig_gap_vs_misplaced": null,
+      "pen_gap_vs_not_tracked": null
+     },
+     "control_auroc": {
+      "20": 0.486,
+      "50": 0.509
+     }
+    },
+    "lifted_tracked_frames": 208,
+    "H-mu": {
+     "share_mu_min_le_1": 1.0,
+     "mu_min_median": 0.05,
+     "feasible_mu1": 1.0
+    },
+    "H-pm": {
+     "frames": 170,
+     "feasibility_agreement": 0.941,
+     "feasible_D": 0.941,
+     "spearman_Fmin_mu1": 0.937,
+     "pairs": 160,
+     "share_total_variation_median": 0.297
+    },
+    "contacts_within10_true_median": 0.6385000000000001,
+    "Fmin_mu1_N_per_kg": {
+     "p10": 7.5132170063170305,
+     "median": 10.566582782292894,
+     "p90": 45.015565897006574
+    },
+    "A_scan_feasible_mu1": 0.962
+   },
+   "per_object": {
+    "beige_cup": {
+     "lifted_frames": 64,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 10.2,
+     "load_share_top3": {
+      "r_ring": 0.196,
+      "r_middle": 0.17,
+      "l_thumb": 0.133
+     }
+    },
+    "blue_cup": {
+     "lifted_frames": 35,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 8.7,
+     "load_share_top3": {
+      "l_pinky": 0.339,
+      "l_thumb": 0.308,
+      "l_middle": 0.125
+     }
+    },
+    "white_pot": {
+     "lifted_frames": 85,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 38.9,
+     "load_share_top3": {
+      "l_index": 0.551,
+      "l_thumb": 0.32,
+      "l_middle": 0.097
+     }
+    },
+    "white_pot_lid": {
+     "lifted_frames": 24,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 6.9,
+     "load_share_top3": {
+      "r_thumb": 0.511,
+      "r_middle": 0.258,
+      "r_index": 0.149
+     }
+    }
+   },
+   "verdict": {
+    "H-hd": "INVALID: needs failed and tracked holds",
+    "H-hd-b": "INVALID: needs >= 2 misplaced and >= 1 tracked hold",
+    "H-mu": "not falsified",
+    "H-pm": "not falsified"
+   }
+  },
+  "new": {
+   "summary": {
+    "holds": 7,
+    "holds_tracked": 5,
+    "H-hd": {
+     "auroc": 0.5,
+     "gap_failed_mm": [
+      0.0,
+      0.1
+     ],
+     "gap_tracked_mm_median": 0.0,
+     "gap_tracked_mm_max": 1.9
+    },
+    "H-hd-b": {
+     "misplaced_holds": 2,
+     "swapped_holds": 0,
+     "tracked_holds": 5,
+     "auroc": 0.6,
+     "gap_pen_misplaced_mm": [
+      7.9,
+      11.1
+     ],
+     "gap_pen_swapped_mm": [],
+     "gap_pen_tracked_mm": [
+      3.8,
+      5.5,
+      6.5,
+      31.6,
+      66.6
+     ],
+     "cross_auroc": {
+      "orig_gap_vs_misplaced": 0.5,
+      "pen_gap_vs_not_tracked": 0.6
+     },
+     "control_auroc": {
+      "20": 0.513,
+      "50": 0.507
+     }
+    },
+    "lifted_tracked_frames": 169,
+    "H-mu": {
+     "share_mu_min_le_1": 1.0,
+     "mu_min_median": 0.05,
+     "feasible_mu1": 1.0
+    },
+    "H-pm": {
+     "frames": 166,
+     "feasibility_agreement": 0.946,
+     "feasible_D": 0.946,
+     "spearman_Fmin_mu1": 0.941,
+     "pairs": 157,
+     "share_total_variation_median": 0.297
+    },
+    "contacts_within10_true_median": 0.646,
+    "Fmin_mu1_N_per_kg": {
+     "p10": 7.3379666584259216,
+     "median": 16.307128050174224,
+     "p90": 45.63969892926691
+    },
+    "A_scan_feasible_mu1": 0.959
+   },
+   "per_object": {
+    "beige_cup": {
+     "lifted_frames": 64,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 10.2,
+     "load_share_top3": {
+      "r_ring": 0.196,
+      "r_middle": 0.17,
+      "l_thumb": 0.133
+     }
+    },
+    "white_pot": {
+     "lifted_frames": 83,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 38.9,
+     "load_share_top3": {
+      "l_index": 0.552,
+      "l_thumb": 0.321,
+      "l_middle": 0.096
+     }
+    },
+    "white_pot_lid": {
+     "lifted_frames": 22,
+     "feasible_mu1": 1.0,
+     "Fmin_mu1_N_per_kg_median": 6.9,
+     "load_share_top3": {
+      "r_thumb": 0.508,
+      "r_middle": 0.281,
+      "r_index": 0.127
+     }
+    }
+   },
+   "relabelled_holds": [
+    [
+     11,
+     "blue_cup",
+     "l",
+     [
+      56,
+      101
+     ]
+    ],
+    [
+     11,
+     "blue_cup",
+     "r",
+     [
+      67,
+      87
+     ]
+    ]
+   ],
+   "frames_dropped": 29,
+   "verdict": {
+    "H-hd": "falsified: AUROC < 0.9",
+    "H-hd-b": "falsified: AUROC < 0.9",
+    "H-mu": "not falsified",
+    "H-pm": "not falsified"
+   }
+  }
+ },
+ "meshtrack": {
+  "H-mt1": {
+   "pairs_v5_objects": 18,
+   "pairs_tracked_both": 16,
+   "untracked_v2": 1,
+   "untracked_v5mix": 2,
+   "untracked_pairs": [
+    [
+     11,
+     "blue_cup",
+     "v2"
+    ],
+    [
+     11,
+     "blue_cup",
+     "v5mix"
+    ],
+    [
+     13,
+     "blue_cup",
+     "v5mix"
+    ]
+   ],
+   "diff_of_medians_mm": 0.25,
+   "rule_result": "would be falsified"
+  },
+  "H-mt2": {
+   "pairs": 16,
+   "hit_rate": 0.875
+  },
+  "H-mt2_v2_v5mix": {
+   "pairs": 16,
+   "hit_rate": 0.938
+  }
+ }
+}

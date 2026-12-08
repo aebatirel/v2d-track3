@@ -1,0 +1,32 @@
+{
+ "constants": {
+  "NEAR_CM": 1.0,
+  "APART": 5,
+  "STILL": 10,
+  "STILL_MM": 5.0,
+  "STILL_DEG": 3.0,
+  "LEAVE": 5,
+  "HAND_CM": 3.0,
+  "CARRY_CM": 2.0,
+  "CARRY_TOL": 0.5
+ },
+ "frames": 353,
+ "anchors": [
+  {
+   "object": "mini_dust_pan",
+   "occluder": "mini_sweeper",
+   "start": 62,
+   "end": 62,
+   "frames": 0,
+   "release": "carried by left hand (seen at 68)"
+  },
+  {
+   "object": "mini_dust_pan",
+   "occluder": "mini_sweeper",
+   "start": 88,
+   "end": 92,
+   "frames": 4,
+   "release": "occluder left"
+  }
+ ]
+}

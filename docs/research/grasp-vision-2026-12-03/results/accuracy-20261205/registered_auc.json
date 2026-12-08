@@ -1,0 +1,228 @@
+{
+ "0": {
+  "oct25_sweep": 0.4962,
+  "now": 0.962,
+  "oct25_obj": {
+   "white_pot": 0.9925,
+   "white_pot_lid": 0.0
+  },
+  "now_obj": {
+   "white_pot": 0.9904,
+   "white_pot_lid": 0.9335
+  }
+ },
+ "2": {
+  "oct25_sweep": 0.9823,
+  "now": 0.9866,
+  "oct25_obj": {
+   "white_pot": 0.9923,
+   "white_pot_lid": 0.9723
+  },
+  "now_obj": {
+   "white_pot": 0.9925,
+   "white_pot_lid": 0.9807
+  }
+ },
+ "11": {
+  "oct25_sweep": 0.8978,
+  "now": 0.8978,
+  "oct25_obj": {
+   "blue_cup": 0.8622,
+   "beige_cup": 0.9334
+  },
+  "now_obj": {
+   "blue_cup": 0.8622,
+   "beige_cup": 0.9334
+  }
+ },
+ "12": {
+  "oct25_sweep": 0.9672,
+  "now": 0.9672,
+  "oct25_obj": {
+   "blue_cup": 0.9347,
+   "plastic_dish_rack": 0.9997
+  },
+  "now_obj": {
+   "blue_cup": 0.9347,
+   "plastic_dish_rack": 0.9997
+  }
+ },
+ "13": {
+  "oct25_sweep": 0.9605,
+  "now": 0.9584,
+  "oct25_obj": {
+   "blue_cup": 0.9329,
+   "plastic_dish_rack": 0.9882
+  },
+  "now_obj": {
+   "blue_cup": 0.9316,
+   "plastic_dish_rack": 0.9852
+  }
+ },
+ "18": {
+  "oct25_sweep": 0.938,
+  "now": 0.938,
+  "oct25_obj": {
+   "mini_sweeper": 0.9947,
+   "mini_dust_pan": 0.8814
+  },
+  "now_obj": {
+   "mini_sweeper": 0.9947,
+   "mini_dust_pan": 0.8814
+  }
+ },
+ "21": {
+  "oct25_sweep": 0.8325,
+  "now": 0.8372,
+  "oct25_obj": {
+   "blue_cup": 0.9815,
+   "water_pitcher": 0.6835
+  },
+  "now_obj": {
+   "blue_cup": 0.9829,
+   "water_pitcher": 0.6915
+  }
+ },
+ "22": {
+  "oct25_sweep": 0.871,
+  "now": 0.8724,
+  "oct25_obj": {
+   "blue_cup": 0.9924,
+   "water_pitcher": 0.7497
+  },
+  "now_obj": {
+   "blue_cup": 0.9924,
+   "water_pitcher": 0.7523
+  }
+ },
+ "23": {
+  "oct25_sweep": 0.0414,
+  "now": 0.9176,
+  "oct25_obj": {
+   "wooden_piece_1": 0.0829,
+   "wooden_piece_2": 0.0
+  },
+  "now_obj": {
+   "wooden_piece_1": 0.9585,
+   "wooden_piece_2": 0.8767
+  }
+ },
+ "24": {
+  "oct25_sweep": 0.8117,
+  "now": 0.8117,
+  "oct25_obj": {
+   "wooden_piece_1": 0.7764,
+   "wooden_piece_2": 0.847
+  },
+  "now_obj": {
+   "wooden_piece_1": 0.7764,
+   "wooden_piece_2": 0.847
+  }
+ },
+ "26": {
+  "oct25_sweep": 0.9652,
+  "now": 0.9652,
+  "oct25_obj": {
+   "plastic_dish_rack": 0.9937,
+   "white_pot": 0.9367
+  },
+  "now_obj": {
+   "plastic_dish_rack": 0.9937,
+   "white_pot": 0.9367
+  }
+ },
+ "27": {
+  "oct25_sweep": 0.9611,
+  "now": 0.9601,
+  "oct25_obj": {
+   "plastic_dish_rack": 1.0,
+   "white_pot": 0.9223
+  },
+  "now_obj": {
+   "plastic_dish_rack": 1.0,
+   "white_pot": 0.9202
+  }
+ },
+ "31": {
+  "oct25_sweep": 0.805,
+  "now": 0.8052,
+  "oct25_obj": {
+   "mini_sweeper": 0.9177,
+   "plastic_dish_rack": 0.6922
+  },
+  "now_obj": {
+   "mini_sweeper": 0.9177,
+   "plastic_dish_rack": 0.6927
+  }
+ },
+ "39": {
+  "oct25_sweep": 0.9602,
+  "now": 0.9602,
+  "oct25_obj": {
+   "mini_dust_pan": 0.9602
+  },
+  "now_obj": {
+   "mini_dust_pan": 0.9602
+  }
+ },
+ "40": {
+  "oct25_sweep": 0.957,
+  "now": 0.957,
+  "oct25_obj": {
+   "mini_dust_pan": 0.957
+  },
+  "now_obj": {
+   "mini_dust_pan": 0.957
+  }
+ },
+ "41": {
+  "oct25_sweep": 0.991,
+  "now": 0.9908,
+  "oct25_obj": {
+   "white_pot": 0.991
+  },
+  "now_obj": {
+   "white_pot": 0.9908
+  }
+ },
+ "42": {
+  "oct25_sweep": 0.9915,
+  "now": 0.99,
+  "oct25_obj": {
+   "white_pot": 0.9915
+  },
+  "now_obj": {
+   "white_pot": 0.99
+  }
+ },
+ "43": {
+  "oct25_sweep": 0.9482,
+  "now": 0.9482,
+  "oct25_obj": {
+   "white_pot": 0.9482
+  },
+  "now_obj": {
+   "white_pot": 0.9482
+  }
+ },
+ "44": {
+  "oct25_sweep": 0.9967,
+  "now": 0.9967,
+  "oct25_obj": {
+   "white_pot": 0.9967
+  },
+  "now_obj": {
+   "white_pot": 0.9967
+  }
+ },
+ "45": {
+  "oct25_sweep": 0.9795,
+  "now": 0.9795,
+  "oct25_obj": {
+   "white_pot": 0.9795
+  },
+  "now_obj": {
+   "white_pot": 0.9795
+  }
+ }
+}

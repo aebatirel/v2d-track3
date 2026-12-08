@@ -1,0 +1,506 @@
+{
+ "verdicts": {
+  "H-GC7a": {
+   "stat": 0.872,
+   "n": 19,
+   "fitted_A": 0.928,
+   "verdict": "claim supported (wraps at the start)"
+  },
+  "H-GC7b": {
+   "stat_deg": 102.13,
+   "n": 19,
+   "hog_precision": 64.066,
+   "hog_power": 73.827,
+   "midpoint": 68.947,
+   "verdict": "claim supported (closed)"
+  }
+ },
+ "descriptive": {
+  "hog_curl": {
+   "power": {
+    "n": 198,
+    "median": 73.827,
+    "q25": 48.5,
+    "q75": 92.6
+   },
+   "precision": {
+    "n": 133,
+    "median": 64.066,
+    "q25": 52.2,
+    "q75": 82.1
+   },
+   "intermediate": {
+    "n": 32,
+    "median": 141.737,
+    "q25": 130.9,
+    "q75": 148.5
+   }
+  },
+  "hog_curl_by_feix": {
+   "1 Large Diameter": 46.54,
+   "2 Small Diameter": 111.183,
+   "3 Medium Wrap": 103.554,
+   "4 Adducted Thumb": 115.183,
+   "5 Light Tool": 121.755,
+   "7 Prismatic 3 Finger": 91.492,
+   "9 Palmar Pinch": 73.202,
+   "10 Power Disk": 52.445,
+   "11 Power Sphere": 73.513,
+   "12 Precision Disk": 49.94,
+   "13 Precision Sphere": 55.779,
+   "14 Tripod": 77.651,
+   "16 Lateral": 141.737,
+   "17 Index Finger Extension": 78.347,
+   "18 Extension Type": 87.55,
+   "19 Distal Type": 48.456,
+   "20 Writing Tripod": 99.878,
+   "22 Parallel Extension": 56.538,
+   "24 Tip Pinch": 73.769,
+   "25 Lateral Tripod": 98.846,
+   "26 Sphere 4 Finger": 60.98,
+   "27 Quadpod": 83.203,
+   "28 Sphere 3 Finger": 75.187,
+   "29 Stick": 150.158,
+   "30 Palmar": 109.701,
+   "31 Ring": 35.218,
+   "33 Inferior Pincer": 50.436
+  },
+  "start": {
+   "prox_power": 0.918,
+   "curl_power": 110.419,
+   "curl_precision": 102.13,
+   "touch_by_class": {
+    "power": {
+     "palm": 0.536,
+     "thumb": 0.855,
+     "index": 0.978,
+     "middle": 0.976,
+     "ring": 0.884,
+     "pinky": 0.669,
+     "index_prox": 0.924,
+     "middle_prox": 0.954,
+     "ring_prox": 0.843,
+     "pinky_prox": 0.453
+    },
+    "precision": {
+     "palm": 0.128,
+     "thumb": 0.905,
+     "index": 0.958,
+     "middle": 1.0,
+     "ring": 0.879,
+     "pinky": 0.529,
+     "index_prox": 0.839,
+     "middle_prox": 0.935,
+     "ring_prox": 0.72,
+     "pinky_prox": 0.417
+    }
+   }
+  },
+  "fitted_A": {
+   "prox_precision": 0.928,
+   "prox_power": 0.952,
+   "curl_precision": 116.64,
+   "curl_power": 118.934
+  },
+  "by_gemini": {
+   "power": {
+    "n": 20,
+    "start_curl": 100.081,
+    "start_prox": 0.909,
+    "fitted_prox": 0.923
+   },
+   "precision": {
+    "n": 24,
+    "start_curl": 99.831,
+    "start_prox": 0.841,
+    "fitted_prox": 0.919
+   },
+   "intermediate": {
+    "n": 3,
+    "start_curl": 103.514,
+    "start_prox": 0.935,
+    "fitted_prox": 0.98
+   }
+  },
+  "curl_change_fit_minus_start": 9.092,
+  "frames_match": true,
+  "per_hold": {
+   "H01": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 78.7,
+    "fit_curl": 80.2,
+    "start_prox": 0.978,
+    "fit_prox": 0.9
+   },
+   "H02": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 104.2,
+    "fit_curl": 119.9,
+    "start_prox": 0.918,
+    "fit_prox": 0.922
+   },
+   "H03": {
+    "cons": "precision",
+    "gemini": "power",
+    "start_curl": 88.0,
+    "fit_curl": 93.6,
+    "start_prox": 0.783,
+    "fit_prox": 0.967
+   },
+   "H04": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 103.9,
+    "fit_curl": 117.0,
+    "start_prox": 0.842,
+    "fit_prox": 0.809
+   },
+   "H05": {
+    "cons": "intermediate",
+    "gemini": "precision",
+    "start_curl": 124.9,
+    "fit_curl": 129.6,
+    "start_prox": 0.679,
+    "fit_prox": 0.776
+   },
+   "H06": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 101.4,
+    "fit_curl": 114.5,
+    "start_prox": 0.972,
+    "fit_prox": 1.0
+   },
+   "H07": {
+    "cons": "intermediate",
+    "gemini": "precision",
+    "start_curl": 120.3,
+    "fit_curl": 129.4,
+    "start_prox": 0.94,
+    "fit_prox": 0.979
+   },
+   "H08": {
+    "cons": "precision",
+    "gemini": "intermediate",
+    "start_curl": 108.0,
+    "fit_curl": 117.2,
+    "start_prox": 0.935,
+    "fit_prox": 1.0
+   },
+   "H09": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 134.1,
+    "fit_curl": 133.9,
+    "start_prox": 0.991,
+    "fit_prox": 0.986
+   },
+   "H10": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 122.7,
+    "fit_curl": 129.2,
+    "start_prox": 0.911,
+    "fit_prox": 0.979
+   },
+   "H11": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 61.9,
+    "fit_curl": 64.3,
+    "start_prox": 0.981,
+    "fit_prox": 0.958
+   },
+   "H12": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 84.8,
+    "fit_curl": 93.2,
+    "start_prox": 0.805,
+    "fit_prox": 0.873
+   },
+   "H13": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 127.9,
+    "fit_curl": 130.7,
+    "start_prox": 0.924,
+    "fit_prox": 0.971
+   },
+   "H14": {
+    "cons": "other",
+    "gemini": "precision",
+    "start_curl": 84.6,
+    "fit_curl": 91.5,
+    "start_prox": 0.8,
+    "fit_prox": 1.0
+   },
+   "H15": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 89.6,
+    "fit_curl": 110.5,
+    "start_prox": 0.673,
+    "fit_prox": 0.692
+   },
+   "H16": {
+    "cons": "power",
+    "gemini": "precision",
+    "start_curl": 89.9,
+    "fit_curl": 105.9,
+    "start_prox": 0.837,
+    "fit_prox": 1.0
+   },
+   "H17": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 134.4,
+    "fit_curl": 131.7,
+    "start_prox": 1.0,
+    "fit_prox": 1.0
+   },
+   "H18": {
+    "cons": null,
+    "gemini": "intermediate",
+    "start_curl": 103.5,
+    "fit_curl": 114.1,
+    "start_prox": 0.684,
+    "fit_prox": 0.892
+   },
+   "H19": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 108.0,
+    "fit_curl": 118.2,
+    "start_prox": 0.862,
+    "fit_prox": 0.858
+   },
+   "H20": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 112.9,
+    "fit_curl": 126.3,
+    "start_prox": 0.872,
+    "fit_prox": 1.0
+   },
+   "H21": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 104.2,
+    "fit_curl": 118.3,
+    "start_prox": 0.939,
+    "fit_prox": 0.928
+   },
+   "H22": {
+    "cons": null,
+    "gemini": "precision",
+    "start_curl": 76.1,
+    "fit_curl": 88.1,
+    "start_prox": 0.884,
+    "fit_prox": 0.915
+   },
+   "H23": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 112.1,
+    "fit_curl": 118.8,
+    "start_prox": 0.9,
+    "fit_prox": 0.946
+   },
+   "H24": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 74.4,
+    "fit_curl": 79.5,
+    "start_prox": 0.56,
+    "fit_prox": 0.483
+   },
+   "H25": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 104.2,
+    "fit_curl": 116.6,
+    "start_prox": 0.991,
+    "fit_prox": 0.986
+   },
+   "H26": {
+    "cons": "precision",
+    "gemini": "power",
+    "start_curl": 82.4,
+    "fit_curl": 81.9,
+    "start_prox": 0.966,
+    "fit_prox": 0.949
+   },
+   "H27": {
+    "cons": null,
+    "gemini": "power",
+    "start_curl": 98.5,
+    "fit_curl": 101.7,
+    "start_prox": 0.902,
+    "fit_prox": 0.878
+   },
+   "H28": {
+    "cons": "precision",
+    "gemini": "power",
+    "start_curl": 89.5,
+    "fit_curl": 99.0,
+    "start_prox": 0.704,
+    "fit_prox": 0.769
+   },
+   "H29": {
+    "cons": null,
+    "gemini": "precision",
+    "start_curl": 90.9,
+    "fit_curl": 96.9,
+    "start_prox": 0.682,
+    "fit_prox": 1.0
+   },
+   "H30": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 145.0,
+    "fit_curl": 153.4,
+    "start_prox": 0.97,
+    "fit_prox": 0.977
+   },
+   "H31": {
+    "cons": "other",
+    "gemini": "precision",
+    "start_curl": 46.1,
+    "fit_curl": 46.9,
+    "start_prox": 0.496,
+    "fit_prox": 0.309
+   },
+   "H32": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 112.4,
+    "fit_curl": 123.2,
+    "start_prox": 0.938,
+    "fit_prox": 1.0
+   },
+   "H33": {
+    "cons": null,
+    "gemini": "power",
+    "start_curl": 98.5,
+    "fit_curl": 105.1,
+    "start_prox": 0.915,
+    "fit_prox": 0.89
+   },
+   "H34": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 140.2,
+    "fit_curl": 131.5,
+    "start_prox": 0.62,
+    "fit_prox": 0.652
+   },
+   "H35": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 102.1,
+    "fit_curl": 125.6,
+    "start_prox": 0.894,
+    "fit_prox": 0.856
+   },
+   "H36": {
+    "cons": "power",
+    "gemini": "intermediate",
+    "start_curl": 79.2,
+    "fit_curl": 93.0,
+    "start_prox": 0.966,
+    "fit_prox": 0.98
+   },
+   "H37": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 87.0,
+    "fit_curl": 105.0,
+    "start_prox": 0.841,
+    "fit_prox": 0.977
+   },
+   "H38": {
+    "cons": "other",
+    "gemini": "precision",
+    "start_curl": 88.8,
+    "fit_curl": 102.2,
+    "start_prox": 0.647,
+    "fit_prox": 0.706
+   },
+   "H39": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 68.5,
+    "fit_curl": 76.2,
+    "start_prox": 0.908,
+    "fit_prox": 0.737
+   },
+   "H40": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 108.7,
+    "fit_curl": 119.1,
+    "start_prox": 0.668,
+    "fit_prox": 0.727
+   },
+   "H41": {
+    "cons": null,
+    "gemini": "power",
+    "start_curl": 79.3,
+    "fit_curl": 76.0,
+    "start_prox": 0.5,
+    "fit_prox": 0.95
+   },
+   "H42": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 98.3,
+    "fit_curl": 115.2,
+    "start_prox": 0.453,
+    "fit_prox": 0.426
+   },
+   "H43": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 124.4,
+    "fit_curl": 123.5,
+    "start_prox": 0.811,
+    "fit_prox": 0.846
+   },
+   "H44": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 88.6,
+    "fit_curl": 98.2,
+    "start_prox": 0.583,
+    "fit_prox": 0.861
+   },
+   "H45": {
+    "cons": "other",
+    "gemini": "precision",
+    "start_curl": 32.6,
+    "fit_curl": 30.5,
+    "start_prox": 0.453,
+    "fit_prox": 0.348
+   },
+   "H46": {
+    "cons": "precision",
+    "gemini": "precision",
+    "start_curl": 113.3,
+    "fit_curl": 130.8,
+    "start_prox": 1.0,
+    "fit_prox": 1.0
+   },
+   "H47": {
+    "cons": "power",
+    "gemini": "power",
+    "start_curl": 101.6,
+    "fit_curl": 118.2,
+    "start_prox": 1.0,
+    "fit_prox": 0.887
+   }
+  }
+ }
+}

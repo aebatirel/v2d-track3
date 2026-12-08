@@ -1,0 +1,19 @@
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.14.0 initialized:
+   CUDA Toolkit 12.9, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/.cache/warp/1.14.0
+Module newton._src.geometry.inertia 019f79b load on device 'cpu' took 2.19 ms  (cached)
+Module validate_and_correct_inertia_kernel_2d598dcb 90f14cb load on device 'cpu' took 0.45 ms  (cached)
+/workspace/v2d/robotic_grounding/flash_chord/src/flash_chord/embodiments/binding.py:371: UserWarning: Inertia validation corrected 6 bodies. Set validate_inertia_detailed=True for detailed per-body warnings.
+  model = builder.finalize(device=device, skip_all_validations=True)
+Module newton._src.sim.articulation a705557 load on device 'cpu' took 0.50 ms  (cached)
+/workspace/v2d/robotic_grounding/flash_chord/src/flash_chord/scene/builder.py:508: UserWarning: Inertia validation corrected 6 bodies. Set validate_inertia_detailed=True for detailed per-body warnings.
+  model = builder.finalize()
+objects ['wooden_piece_1', 'wooden_piece_2'] {'wooden_piece_1': 19, 'wooden_piece_2': 14, 'support': 1} support types ['CYLINDER'] ground ['PLANE']
+wooden_piece_1 mass 0.3 com [ 0.0006 -0.0009 -0.0026] q0 [0. 0. 0. 0. 0. 0. 1.] mu [1.e+00 5.e-03 1.e-04] type0 MESH
+wooden_piece_2 mass 0.3 com [0.0019 0.0011 0.0018] q0 [0. 0. 0. 0. 0. 0. 1.] mu [1.e+00 5.e-03 1.e-04] type0 MESH
+support {'support__shape0_type': 'CYLINDER', 'support__shape0_pos': [-0.0032999999821186066, 0.000699999975040555, 0.5899999737739563], 'support__shape0_quat_xyzw': [0.0, 0.0, 0.0, 1.0], 'support__shape0_scale': [0.23770000040531158, 0.009999999776482582, 0.0], 'support__shape0_mu': [1.0, 0.004999999888241291, 9.999999747378752e-05]}
+sim {"fps": 20.0, "substeps": 5, "solver": "newton", "integrator": "implicitfast", "cone": "pyramidal", "njmax": 512, "nconmax": 256, "impratio": 20.0, "iterations": 100, "ls_iterations": 50, "use_mujoco_contacts": true}

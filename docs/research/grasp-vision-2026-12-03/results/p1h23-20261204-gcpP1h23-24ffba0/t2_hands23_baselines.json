@@ -1,0 +1,285 @@
+{
+ "definitions": "POST-HOC check (written 2026-12-04 after the Hands23 Track 2 score; it changes no pre-registered result).\n\nscore_t2_vision.py reports Hands23 precision / recall / F1 against the SOMA-X 10 mm reference. About half of the\nvisible hand-frames are in reference contact, so a constant \"always contact\" predictor already reaches F1 about\n0.67. This script puts the Hands23 numbers next to such baselines:\n- always contact; a per-episode coin with the episode's own base rate (expected values, no sampling);\n- Cohen's kappa (agreement beyond chance);\n- the hand sides swapped (Hands23 left vs reference right), as a check of the side mapping;\n- hand-agnostic: per frame, \"any hand in contact\" in both;\n- per-episode F1 and kappa (episodes with >= 50 scored hand-frames; the kappa summary leaves out episodes whose\n  reference is constant, where kappa is 0 by construction).\nRows are built exactly as in score_t2_vision.py (every 3rd frame, visible frames, best detection per side; a side with\nno detection counts as no contact).\n",
+ "hands23": {
+  "n": 15348,
+  "ref_pos_rate": 0.501,
+  "pred_pos_rate": 0.438,
+  "precision": 0.775,
+  "recall": 0.677,
+  "f1": 0.723,
+  "accuracy": 0.74,
+  "kappa": 0.479
+ },
+ "always_contact": {
+  "n": 15348,
+  "ref_pos_rate": 0.501,
+  "pred_pos_rate": 1.0,
+  "precision": 0.501,
+  "recall": 1.0,
+  "f1": 0.668,
+  "accuracy": 0.501,
+  "kappa": 0.0
+ },
+ "episode_base_rate_coin_expected": {
+  "precision_recall_f1": 0.57,
+  "kappa": 0.0
+ },
+ "hands23_sides_swapped": {
+  "n": 15348,
+  "ref_pos_rate": 0.501,
+  "pred_pos_rate": 0.438,
+  "precision": 0.604,
+  "recall": 0.528,
+  "f1": 0.563,
+  "accuracy": 0.59,
+  "kappa": 0.18
+ },
+ "hand_agnostic_any_hand": {
+  "hands23": {
+   "n": 7674,
+   "ref_pos_rate": 0.646,
+   "pred_pos_rate": 0.667,
+   "precision": 0.838,
+   "recall": 0.865,
+   "f1": 0.851,
+   "accuracy": 0.805,
+   "kappa": 0.567
+  },
+  "always_contact": {
+   "n": 7674,
+   "ref_pos_rate": 0.646,
+   "pred_pos_rate": 1.0,
+   "precision": 0.646,
+   "recall": 1.0,
+   "f1": 0.785,
+   "accuracy": 0.646,
+   "kappa": 0.0
+  }
+ },
+ "per_episode": {
+  "ep0": {
+   "n": 520,
+   "ref_pos_rate": 0.502,
+   "pred_pos_rate": 0.294,
+   "f1": 0.662,
+   "kappa": 0.462
+  },
+  "ep1": {
+   "n": 498,
+   "ref_pos_rate": 0.378,
+   "pred_pos_rate": 0.602,
+   "f1": 0.627,
+   "kappa": 0.304
+  },
+  "ep2": {
+   "n": 654,
+   "ref_pos_rate": 0.306,
+   "pred_pos_rate": 0.223,
+   "f1": 0.474,
+   "kappa": 0.291
+  },
+  "ep3": {
+   "n": 522,
+   "ref_pos_rate": 0.343,
+   "pred_pos_rate": 0.412,
+   "f1": 0.898,
+   "kappa": 0.838
+  },
+  "ep4": {
+   "n": 536,
+   "ref_pos_rate": 0.631,
+   "pred_pos_rate": 0.435,
+   "f1": 0.718,
+   "kappa": 0.419
+  },
+  "ep5": {
+   "n": 670,
+   "ref_pos_rate": 0.67,
+   "pred_pos_rate": 0.651,
+   "f1": 0.723,
+   "kappa": 0.185
+  },
+  "ep6": {
+   "n": 364,
+   "ref_pos_rate": 0.61,
+   "pred_pos_rate": 0.544,
+   "f1": 0.876,
+   "kappa": 0.709
+  },
+  "ep7": {
+   "n": 598,
+   "ref_pos_rate": 0.386,
+   "pred_pos_rate": 0.488,
+   "f1": 0.883,
+   "kappa": 0.795
+  },
+  "ep8": {
+   "n": 472,
+   "ref_pos_rate": 0.354,
+   "pred_pos_rate": 0.362,
+   "f1": 0.805,
+   "kappa": 0.696
+  },
+  "ep9": {
+   "n": 580,
+   "ref_pos_rate": 0.691,
+   "pred_pos_rate": 0.709,
+   "f1": 0.924,
+   "kappa": 0.746
+  },
+  "ep10": {
+   "n": 530,
+   "ref_pos_rate": 0.587,
+   "pred_pos_rate": 0.358,
+   "f1": 0.671,
+   "kappa": 0.407
+  },
+  "ep11": {
+   "n": 600,
+   "ref_pos_rate": 0.855,
+   "pred_pos_rate": 0.567,
+   "f1": 0.706,
+   "kappa": 0.076
+  },
+  "ep12": {
+   "n": 468,
+   "ref_pos_rate": 0.573,
+   "pred_pos_rate": 0.511,
+   "f1": 0.702,
+   "kappa": 0.353
+  },
+  "ep13": {
+   "n": 616,
+   "ref_pos_rate": 0.373,
+   "pred_pos_rate": 0.269,
+   "f1": 0.611,
+   "kappa": 0.434
+  },
+  "ep14": {
+   "n": 662,
+   "ref_pos_rate": 0.773,
+   "pred_pos_rate": 0.811,
+   "f1": 0.873,
+   "kappa": 0.391
+  },
+  "ep15": {
+   "n": 478,
+   "ref_pos_rate": 0.339,
+   "pred_pos_rate": 0.322,
+   "f1": 0.639,
+   "kappa": 0.461
+  },
+  "ep16": {
+   "n": 318,
+   "ref_pos_rate": 0.296,
+   "pred_pos_rate": 0.138,
+   "f1": 0.348,
+   "kappa": 0.196
+  },
+  "ep17": {
+   "n": 294,
+   "ref_pos_rate": 0.493,
+   "pred_pos_rate": 0.241,
+   "f1": 0.602,
+   "kappa": 0.411
+  },
+  "ep18": {
+   "n": 572,
+   "ref_pos_rate": 0.428,
+   "pred_pos_rate": 0.462,
+   "f1": 0.774,
+   "kappa": 0.593
+  },
+  "ep19": {
+   "n": 592,
+   "ref_pos_rate": 0.402,
+   "pred_pos_rate": 0.407,
+   "f1": 0.835,
+   "kappa": 0.723
+  },
+  "ep20": {
+   "n": 370,
+   "ref_pos_rate": 0.289,
+   "pred_pos_rate": 0.619,
+   "f1": 0.637,
+   "kappa": 0.401
+  },
+  "ep21": {
+   "n": 452,
+   "ref_pos_rate": 0.646,
+   "pred_pos_rate": 0.259,
+   "f1": 0.455,
+   "kappa": 0.135
+  },
+  "ep22": {
+   "n": 480,
+   "ref_pos_rate": 0.296,
+   "pred_pos_rate": 0.329,
+   "f1": 0.947,
+   "kappa": 0.923
+  },
+  "ep23": {
+   "n": 632,
+   "ref_pos_rate": 0.837,
+   "pred_pos_rate": 0.266,
+   "f1": 0.468,
+   "kappa": 0.108
+  },
+  "ep24": {
+   "n": 500,
+   "ref_pos_rate": 0.344,
+   "pred_pos_rate": 0.372,
+   "f1": 0.961,
+   "kappa": 0.939
+  },
+  "ep25": {
+   "n": 574,
+   "ref_pos_rate": 0.483,
+   "pred_pos_rate": 0.399,
+   "f1": 0.549,
+   "kappa": 0.2
+  },
+  "ep26": {
+   "n": 446,
+   "ref_pos_rate": 0.372,
+   "pred_pos_rate": 0.352,
+   "f1": 0.817,
+   "kappa": 0.714
+  },
+  "ep27": {
+   "n": 378,
+   "ref_pos_rate": 0.569,
+   "pred_pos_rate": 0.437,
+   "f1": 0.774,
+   "kappa": 0.553
+  },
+  "ep28": {
+   "n": 660,
+   "ref_pos_rate": 0.668,
+   "pred_pos_rate": 0.602,
+   "f1": 0.723,
+   "kappa": 0.245
+  },
+  "ep29": {
+   "n": 312,
+   "ref_pos_rate": 0.0,
+   "pred_pos_rate": 0.378,
+   "f1": NaN,
+   "kappa": 0.0
+  }
+ },
+ "per_episode_summary": {
+  "episodes": 30,
+  "episodes_in_kappa": 29,
+  "kappa_median": 0.419,
+  "kappa_min_max": [
+   0.076,
+   0.939
+  ],
+  "f1_median": 0.718,
+  "f1_min_max": [
+   0.348,
+   0.961
+  ]
+ }
+}

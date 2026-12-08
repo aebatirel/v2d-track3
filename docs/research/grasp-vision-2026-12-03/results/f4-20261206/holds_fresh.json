@@ -1,0 +1,160 @@
+{
+ "2": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    105,
+    337
+   ],
+   "ref_rise_cm": 10.6,
+   "onset": 114,
+   "g": 113,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot_lid",
+   "hand": "right",
+   "hold": [
+    49,
+    304
+   ],
+   "ref_rise_cm": 5.6,
+   "onset": 59,
+   "g": 58,
+   "pm_labels": [
+    "r_index",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "12": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "right",
+   "hold": [
+    26,
+    144
+   ],
+   "ref_rise_cm": 17.4,
+   "onset": 28,
+   "g": 27,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "21": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    27,
+    158
+   ],
+   "ref_rise_cm": 8.6,
+   "onset": 34,
+   "g": 33,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_palm",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "water_pitcher",
+   "hand": "right",
+   "hold": [
+    32,
+    135
+   ],
+   "ref_rise_cm": 32.3,
+   "onset": 38,
+   "g": 37,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky"
+   ],
+   "thumb_index": false,
+   "included": false,
+   "why": "no thumb + index target"
+  }
+ ],
+ "27": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    17,
+    221
+   ],
+   "ref_rise_cm": 29.7,
+   "onset": 23,
+   "g": 22,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "31": [
+  {
+   "phase": 0,
+   "object": "mini_sweeper",
+   "hand": "right",
+   "hold": [
+    13,
+    265
+   ],
+   "ref_rise_cm": 10.5,
+   "onset": 15,
+   "g": 14,
+   "pm_labels": [
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": false,
+   "included": false,
+   "why": "no thumb + index target"
+  }
+ ]
+}

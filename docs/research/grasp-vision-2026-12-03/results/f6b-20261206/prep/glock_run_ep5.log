@@ -1,0 +1,4 @@
+2026-12-06T13:29:55Z code 23b22d8a in /content/refs/sf/ep5/processed/sequence_id=t3_ep005/robot_name=sharpa_wave/ref_sf.parquet args [--single_hand 1 --mcp_first 1 --close 10 --palm_clear -0.001 --wrap_where_held 1 --snap 1 --approach_cm 15 --onset_anchor 1]
+floor_vs_ref 0.3698
+zero: sim_vs_ref 0.4958
+2026-12-06T13:34:36Z DONE

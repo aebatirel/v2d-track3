@@ -1,0 +1,426 @@
+{
+ "rescore": {
+  "ep18_cik_p0": {
+   "mean": 0.3067,
+   "worst2": 0.2284,
+   "exact": 0.3541,
+   "copies": [
+    0.3541,
+    0.2957,
+    0.38,
+    0.2435,
+    0.2191,
+    0.3235,
+    0.3999,
+    0.2378
+   ],
+   "window": [
+    0,
+    207
+   ]
+  },
+  "ep18_cik_p1": {
+   "mean": 0.219,
+   "worst2": 0.1417,
+   "exact": 0.2853,
+   "copies": [
+    0.2853,
+    0.1691,
+    0.1514,
+    0.132,
+    0.1844,
+    0.3911,
+    0.1954,
+    0.2435
+   ],
+   "window": [
+    0,
+    343
+   ]
+  },
+  "ep18_cikf_p0": {
+   "mean": 0.2567,
+   "worst2": 0.2023,
+   "exact": 0.2192,
+   "copies": [
+    0.2192,
+    0.2664,
+    0.1854,
+    0.2614,
+    0.2423,
+    0.2237,
+    0.2874,
+    0.3676
+   ],
+   "window": [
+    0,
+    207
+   ]
+  },
+  "ep18_cikf_p1": {
+   "mean": 0.1574,
+   "worst2": 0.1371,
+   "exact": 0.1582,
+   "copies": [
+    0.1582,
+    0.1505,
+    0.1479,
+    0.1781,
+    0.1533,
+    0.1684,
+    0.1767,
+    0.1262
+   ],
+   "window": [
+    0,
+    343
+   ]
+  },
+  "ep39_cik_p0": {
+   "mean": 0.1684,
+   "worst2": 0.1664,
+   "exact": 0.1665,
+   "copies": [
+    0.1665,
+    0.1663,
+    0.1679,
+    0.1665,
+    0.1673,
+    0.1689,
+    0.1727,
+    0.1705
+   ],
+   "window": [
+    0,
+    312
+   ]
+  },
+  "ep39_cikf_p0": {
+   "mean": 0.1672,
+   "worst2": 0.1564,
+   "exact": 0.1651,
+   "copies": [
+    0.1651,
+    0.1671,
+    0.1835,
+    0.1573,
+    0.1556,
+    0.1679,
+    0.1667,
+    0.1743
+   ],
+   "window": [
+    0,
+    312
+   ]
+  }
+ },
+ "ik_reports": {
+  "ep18_fixed_flex": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "left",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "l_index": 13.1,
+      "l_middle": 9.4,
+      "l_pinky": 5.4,
+      "l_ring": 15.3,
+      "l_thumb": 8.3
+     },
+     "penetration_mm": 2.1,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 6
+    },
+    "squeeze": {
+     "forces_N": {
+      "l_index": 10.03,
+      "l_middle": 18.42,
+      "l_pinky": 5.47,
+      "l_ring": 13.71,
+      "l_thumb": 12.42
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 2,
+     "extending": 5,
+     "reached": {
+      "l_index": false,
+      "l_middle": true,
+      "l_pinky": true,
+      "l_ring": false,
+      "l_thumb": true
+     }
+    }
+   },
+   {
+    "object": "mini_sweeper",
+    "hand": "right",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.8,
+      "r_middle": 25.6,
+      "r_pinky": 5.2,
+      "r_ring": 4.0,
+      "r_thumb": 0.2
+     },
+     "penetration_mm": 1.5,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 2
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 6.5,
+      "r_middle": 5.61,
+      "r_pinky": 7.84,
+      "r_ring": 7.8,
+      "r_thumb": 6.32
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 0,
+     "extending": 3,
+     "reached": {
+      "r_index": true,
+      "r_middle": false,
+      "r_pinky": true,
+      "r_ring": true,
+      "r_thumb": true
+     }
+    }
+   }
+  ],
+  "ep18_force_flex": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "left",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "l_index": 13.1,
+      "l_middle": 9.4,
+      "l_pinky": 5.4,
+      "l_ring": 15.3,
+      "l_thumb": 8.3
+     },
+     "penetration_mm": 2.1,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 6
+    },
+    "squeeze": {
+     "forces_N": {
+      "l_index": 10.03,
+      "l_middle": 18.42,
+      "l_pinky": 5.47,
+      "l_ring": 13.71,
+      "l_thumb": 12.42
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 2,
+     "extending": 5,
+     "reached": {
+      "l_index": false,
+      "l_middle": true,
+      "l_pinky": true,
+      "l_ring": false,
+      "l_thumb": true
+     }
+    }
+   },
+   {
+    "object": "mini_sweeper",
+    "hand": "right",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.8,
+      "r_middle": 25.6,
+      "r_pinky": 5.2,
+      "r_ring": 4.0,
+      "r_thumb": 0.2
+     },
+     "penetration_mm": 1.5,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 2
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 6.5,
+      "r_middle": 5.61,
+      "r_pinky": 7.84,
+      "r_ring": 7.8,
+      "r_thumb": 6.32
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 0,
+     "extending": 3,
+     "reached": {
+      "r_index": true,
+      "r_middle": false,
+      "r_pinky": true,
+      "r_ring": true,
+      "r_thumb": true
+     }
+    }
+   }
+  ],
+  "ep18_none": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "left",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "l_index": 13.1,
+      "l_middle": 9.4,
+      "l_pinky": 5.4,
+      "l_ring": 15.3,
+      "l_thumb": 8.3
+     },
+     "penetration_mm": 2.1,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 6
+    },
+    "squeeze": null
+   },
+   {
+    "object": "mini_sweeper",
+    "hand": "right",
+    "dropped": [],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.8,
+      "r_middle": 25.6,
+      "r_pinky": 5.2,
+      "r_ring": 4.0,
+      "r_thumb": 0.2
+     },
+     "penetration_mm": 1.5,
+     "below_support_mm": 0.0,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 2
+    },
+    "squeeze": null
+   }
+  ],
+  "ep39_fixed_flex": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "right",
+    "dropped": [
+     "r_palm"
+    ],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.3,
+      "r_middle": 13.3,
+      "r_pinky": 20.3,
+      "r_ring": 22.6,
+      "r_thumb": 2.0
+     },
+     "penetration_mm": 3.2,
+     "below_support_mm": 6.3,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 5
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 17.22,
+      "r_middle": 12.08,
+      "r_pinky": 9.65,
+      "r_ring": 9.09,
+      "r_thumb": 14.74
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 1,
+     "extending": 2,
+     "reached": {
+      "r_index": true,
+      "r_middle": false,
+      "r_pinky": false,
+      "r_ring": false,
+      "r_thumb": true
+     }
+    }
+   }
+  ],
+  "ep39_force_flex": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "right",
+    "dropped": [
+     "r_palm"
+    ],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.3,
+      "r_middle": 13.3,
+      "r_pinky": 20.3,
+      "r_ring": 22.6,
+      "r_thumb": 2.0
+     },
+     "penetration_mm": 3.2,
+     "below_support_mm": 6.3,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 5
+    },
+    "squeeze": {
+     "forces_N": {
+      "r_index": 17.22,
+      "r_middle": 12.08,
+      "r_pinky": 9.65,
+      "r_ring": 9.09,
+      "r_thumb": 14.74
+     },
+     "dq_unclipped_max": 0.4,
+     "clipped": 1,
+     "extending": 2,
+     "reached": {
+      "r_index": true,
+      "r_middle": false,
+      "r_pinky": false,
+      "r_ring": false,
+      "r_thumb": true
+     }
+    }
+   }
+  ],
+  "ep39_none": [
+   {
+    "object": "mini_dust_pan",
+    "hand": "right",
+    "dropped": [
+     "r_palm"
+    ],
+    "ik": {
+     "target_mm": {
+      "r_index": 2.3,
+      "r_middle": 13.3,
+      "r_pinky": 20.3,
+      "r_ring": 22.6,
+      "r_thumb": 2.0
+     },
+     "penetration_mm": 3.2,
+     "below_support_mm": 6.3,
+     "wrist_move_cm": 0.0,
+     "wrist_turn_deg": 0.0,
+     "fingers_at_limit": 5
+    },
+    "squeeze": null
+   }
+  ]
+ }
+}

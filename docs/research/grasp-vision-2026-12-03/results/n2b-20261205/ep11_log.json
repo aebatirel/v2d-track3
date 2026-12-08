@@ -1,0 +1,67 @@
+{
+ "frames": 137,
+ "ratio_bar": 0.3,
+ "objects": {
+  "blue_cup": {
+   "runs": [
+    {
+     "k0": 66,
+     "end": 104,
+     "verdict": "unsupported",
+     "owners": {
+      "left": {
+       "b": 60,
+       "a": 70,
+       "hand_rise_cm": 0.09,
+       "grasp_pt_rise_cm": 4.38,
+       "ratio": 0.021
+      },
+      "right": {
+       "b": 60,
+       "a": 70,
+       "hand_rise_cm": -5.07,
+       "grasp_pt_rise_cm": 4.57,
+       "ratio": -1.109
+      }
+     }
+    },
+    {
+     "k0": 115,
+     "end": 136,
+     "verdict": "abstain",
+     "owners": {}
+    }
+   ],
+   "pins": [
+    {
+     "from": 60,
+     "h_pin_cm": 9.12,
+     "to": 136,
+     "clamped_frames": 74,
+     "max_drop_cm": 4.93
+    }
+   ],
+   "clamped_frames": 74
+  },
+  "beige_cup": {
+   "runs": [
+    {
+     "k0": 26,
+     "end": 136,
+     "verdict": "supported",
+     "owners": {
+      "right": {
+       "b": 20,
+       "a": 30,
+       "hand_rise_cm": 9.83,
+       "grasp_pt_rise_cm": 10.9,
+       "ratio": 0.902
+      }
+     }
+    }
+   ],
+   "pins": [],
+   "clamped_frames": 0
+  }
+ }
+}

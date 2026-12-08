@@ -1,0 +1,18 @@
+(a) median share of frames a part touches (10 mm), by consensus class:
+  power        n 16: palm 0.67, thumb 0.97, index 1.00, middle 0.99, ring 0.93, pinky 0.66, index_prox 0.97, middle_prox 0.96, ring_prox 0.67, pinky_prox 0.36
+  precision    n 19: palm 0.09, thumb 1.00, index 1.00, middle 1.00, ring 1.00, pinky 0.65, index_prox 0.97, middle_prox 0.92, ring_prox 0.76, pinky_prox 0.59
+  intermediate n  2: palm 0.01, thumb 0.99, index 0.95, middle 0.85, ring 0.20, pinky 0.05, index_prox 0.94, middle_prox 0.82, ring_prox 0.14, pinky_prox 0.04
+  other        n  4: palm 0.00, thumb 1.00, index 0.41, middle 0.84, ring 1.00, pinky 0.32, index_prox 0.35, middle_prox 0.70, ring_prox 0.81, pinky_prox 0.05
+    5th percentile signed distance (mm, negative = inside OUR object), median over holds:
+  power       : palm 9.8, thumb -2.8, index -3.1, index_prox -1.9, middle_prox -0.5
+  precision   : palm 20.1, thumb -2.6, index -2.7, index_prox -1.8, middle_prox 1.2
+  intermediate: palm 25.4, thumb -2.8, index -3.4, index_prox -2.1, middle_prox 2.6
+  other       : palm 27.0, thumb -2.4, index 8.9, index_prox 10.1, middle_prox 3.3
+(b) median share of frames by opposition found, by consensus class:
+  power       : palm 0.16, side 0.00, pad 0.43, none 0.23
+  precision   : palm 0.00, side 0.00, pad 0.71, none 0.13
+  intermediate: palm 0.00, side 0.01, pad 0.80, none 0.20
+  other       : palm 0.00, side 0.00, pad 0.32, none 0.68
+(c) V1 pad always precision: kappa4 0.166, kappa power 0.24, predicted {'other': 11, 'precision': 25, 'power': 5}
+(c) V2 palm presence >= 0.5: kappa4 0.097, kappa power 0.24, predicted {'precision': 24, 'power': 17}
+    AUROC palm presence, power vs rest (prehensile consensus, n 37): 0.604

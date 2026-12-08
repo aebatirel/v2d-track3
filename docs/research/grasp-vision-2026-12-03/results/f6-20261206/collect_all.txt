@@ -1,0 +1,239 @@
+{
+ "H7a": {
+  "pots": {
+   "ep2": {
+    "contacts_before_close": 5,
+    "first_contact_rel_g": -13,
+    "moved_cm": 1.38,
+    "turned_deg": 12.7,
+    "ok": false
+   },
+   "ep27": {
+    "contacts_before_close": 1,
+    "first_contact_rel_g": -9,
+    "moved_cm": 0.53,
+    "turned_deg": 4.3,
+    "ok": false
+   },
+   "ep42": {
+    "contacts_before_close": 1,
+    "first_contact_rel_g": -9,
+    "moved_cm": 0.24,
+    "turned_deg": 1.9,
+    "ok": false
+   }
+  },
+  "verdict": "falsified (G1 unchanged; see amendment 1)"
+ },
+ "H7'a": {
+  "pots": {
+   "ep2": {
+    "contacts_before_close": 0,
+    "first_contact_rel_g": null,
+    "moved_cm": 0.0,
+    "turned_deg": 0.0,
+    "ok": true
+   },
+   "ep27": {
+    "contacts_before_close": 0,
+    "first_contact_rel_g": null,
+    "moved_cm": 0.0,
+    "turned_deg": 0.0,
+    "ok": true
+   },
+   "ep42": {
+    "contacts_before_close": 0,
+    "first_contact_rel_g": null,
+    "moved_cm": 0.04,
+    "turned_deg": 0.3,
+    "ok": true
+   }
+  },
+  "ok": 3,
+  "verdict": "not falsified"
+ },
+ "H7b": {
+  "holds": [
+   [
+    0,
+    "white_pot_lid",
+    7,
+    7
+   ],
+   [
+    22,
+    "blue_cup",
+    8,
+    8
+   ],
+   [
+    22,
+    "water_pitcher",
+    7,
+    7
+   ],
+   [
+    41,
+    "white_pot",
+    8,
+    8
+   ],
+   [
+    45,
+    "white_pot",
+    8,
+    8
+   ],
+   [
+    21,
+    "blue_cup",
+    7,
+    7
+   ]
+  ],
+  "harmed": [],
+  "verdict": "not falsified"
+ },
+ "H7'b": {
+  "holds": [
+   [
+    0,
+    "white_pot_lid",
+    7,
+    7
+   ],
+   [
+    22,
+    "blue_cup",
+    8,
+    7
+   ],
+   [
+    22,
+    "water_pitcher",
+    7,
+    7
+   ],
+   [
+    41,
+    "white_pot",
+    8,
+    7
+   ],
+   [
+    45,
+    "white_pot",
+    8,
+    8
+   ],
+   [
+    21,
+    "blue_cup",
+    7,
+    6
+   ]
+  ],
+  "harmed": [],
+  "verdict": "not falsified"
+ },
+ "H8a": {
+  "holds": [
+   [
+    0,
+    "white_pot_lid",
+    7,
+    7
+   ],
+   [
+    22,
+    "blue_cup",
+    8,
+    8
+   ],
+   [
+    22,
+    "water_pitcher",
+    7,
+    7
+   ],
+   [
+    41,
+    "white_pot",
+    8,
+    8
+   ],
+   [
+    45,
+    "white_pot",
+    8,
+    8
+   ],
+   [
+    21,
+    "blue_cup",
+    7,
+    7
+   ]
+  ],
+  "harmed": [],
+  "verdict": "not falsified"
+ },
+ "H8b": {
+  "pots": [
+   [
+    26,
+    0
+   ],
+   [
+    41,
+    8
+   ],
+   [
+    42,
+    8
+   ],
+   [
+    43,
+    2
+   ],
+   [
+    45,
+    8
+   ],
+   [
+    27,
+    8
+   ],
+   [
+    44,
+    2
+   ]
+  ],
+  "successes": 4,
+  "verdict": "falsified"
+ }
+}
+totals (21 holds, on-path copies) {'G1_plain': 52, 'P7': 52, 'R7': 46, 'B8': 71, 'B8P': 71, 'B8R': 58}
+G5 != G1 on [(40, 0, 'mini_dust_pan'), (42, 0, 'white_pot'), (27, 0, 'white_pot')]
+ep 0 h0 white_pot         G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin True cand {'kept': 370, 'path_rejected': None, 'thin_kept': 152} P7 changed G1 False
+ep 0 h1 white_pot_lid     G1 7 P7 7 R7 7 | G5 7 G5P 7 G5R 7 | G5=G1 True thin False cand {'kept': 151, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep11 h0 beige_cup         G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin False cand {'kept': 244, 'path_rejected': None, 'thin_kept': 27} P7 changed G1 True
+ep11 h1 blue_cup          G1 3 P7 3 R7 2 | G5 3 G5P 3 G5R 2 | G5=G1 True thin False cand {'kept': 105, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep13 h0 blue_cup          G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin False cand {'kept': 134, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep22 h0 blue_cup          G1 8 P7 8 R7 7 | G5 8 G5P 8 G5R 7 | G5=G1 True thin False cand {'kept': 107, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep22 h1 water_pitcher     G1 7 P7 7 R7 7 | G5 7 G5P 7 G5R 7 | G5=G1 True thin False cand {'kept': 173, 'path_rejected': None, 'thin_kept': 73} P7 changed G1 False
+ep23 h0 wooden_piece_1    G1 None P7 None R7 None | G5 None G5P None G5R None | G5=G1 None thin None cand {'kept': 0, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 None
+ep24 h0 wooden_piece_1    G1 None P7 None R7 None | G5 None G5P None G5R None | G5=G1 None thin None cand {'kept': 0, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 None
+ep24 h1 wooden_piece_2    G1 None P7 None R7 None | G5 None G5P None G5R None | G5=G1 None thin None cand {'kept': 0, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 None
+ep26 h0 white_pot         G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin True cand {'kept': 18, 'path_rejected': None, 'thin_kept': 18} P7 changed G1 False
+ep40 h0 mini_dust_pan     G1 0 P7 0 R7 0 | G5 3 G5P 3 G5R 0 | G5=G1 False thin False cand {'kept': 49, 'path_rejected': None, 'thin_kept': 36} P7 changed G1 False
+ep41 h0 white_pot         G1 8 P7 8 R7 7 | G5 8 G5P 8 G5R 7 | G5=G1 True thin False cand {'kept': 367, 'path_rejected': None, 'thin_kept': 149} P7 changed G1 False
+ep42 h0 white_pot         G1 0 P7 0 R7 0 | G5 8 G5P 8 G5R 7 | G5=G1 False thin False cand {'kept': 386, 'path_rejected': None, 'thin_kept': 168} P7 changed G1 False
+ep43 h0 white_pot         G1 2 P7 2 R7 0 | G5 2 G5P 2 G5R 0 | G5=G1 True thin True cand {'kept': 23, 'path_rejected': None, 'thin_kept': 23} P7 changed G1 False
+ep45 h0 white_pot         G1 8 P7 8 R7 8 | G5 8 G5P 8 G5R 8 | G5=G1 True thin False cand {'kept': 361, 'path_rejected': None, 'thin_kept': 143} P7 changed G1 False
+ep 2 h0 white_pot         G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin True cand {'kept': 359, 'path_rejected': None, 'thin_kept': 141} P7 changed G1 False
+ep 2 h1 white_pot_lid     G1 2 P7 2 R7 0 | G5 2 G5P 2 G5R 0 | G5=G1 True thin False cand {'kept': 162, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep12 h0 blue_cup          G1 0 P7 0 R7 0 | G5 0 G5P 0 G5R 0 | G5=G1 True thin False cand {'kept': 144, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep21 h0 blue_cup          G1 7 P7 7 R7 6 | G5 7 G5P 7 G5R 6 | G5=G1 True thin False cand {'kept': 106, 'path_rejected': None, 'thin_kept': 0} P7 changed G1 False
+ep27 h0 white_pot         G1 0 P7 0 R7 2 | G5 8 G5P 8 G5R 7 | G5=G1 False thin False cand {'kept': 297, 'path_rejected': None, 'thin_kept': 110} P7 changed G1 False
+ep44 h0 white_pot         G1 None P7 None R7 None | G5 2 G5P 2 G5R 3 | G5=G1 None thin False cand {'kept': 349, 'path_rejected': None, 'thin_kept': 131} P7 changed G1 None

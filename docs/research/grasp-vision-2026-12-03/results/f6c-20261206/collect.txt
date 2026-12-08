@@ -1,0 +1,240 @@
+{
+ "C1_part_rule": {
+  "body": [
+   20,
+   2,
+   0.1,
+   [
+    0.028,
+    0.301
+   ]
+  ],
+  "thin": [
+   26,
+   2,
+   0.077,
+   [
+    0.021,
+    0.241
+   ]
+  ],
+  "verdict": "not falsified"
+ },
+ "C2_body_first_vs_pair": {
+  "holds": [
+   [
+    19,
+    0,
+    5,
+    2
+   ],
+   [
+    32,
+    1,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0
+   ]
+  ],
+  "G5": 5,
+  "G1": 2,
+  "verdict": "not falsified"
+ },
+ "C3_patch_no_harm": {
+  "contact": 31,
+  "patch": 37,
+  "big_losses": [],
+  "one_sided_missing": [],
+  "verdict": "not falsified"
+ },
+ "C4_patch_helps": {
+  "contact": 31,
+  "patch": 37,
+  "changed": [
+   [
+    15,
+    0,
+    5,
+    4
+   ],
+   [
+    19,
+    0,
+    5,
+    6
+   ],
+   [
+    37,
+    0,
+    3,
+    7
+   ],
+   [
+    38,
+    0,
+    0,
+    2
+   ]
+  ],
+  "verdict": "not falsified"
+ }
+}
+{
+ "final_pipeline_G5_patch_unseen": {
+  "holds": 18,
+  "on_path_copies": 37,
+  "copies": 144,
+  "holds_ge6": 3,
+  "holds_ge6_wilson": [
+   0.058,
+   0.392
+  ],
+  "lift_copies": 90
+ },
+ "totals_unseen": {
+  "C6": {
+   "G1": 14,
+   "G2": 35,
+   "G4": 35,
+   "G5": 31
+  },
+  "P6": {
+   "G1": 17,
+   "G2": 37,
+   "G4": 37,
+   "G5": 37
+  }
+ },
+ "G1_seen_eps": [
+  [
+   1,
+   0,
+   "white_pot",
+   true,
+   6,
+   6
+  ],
+  [
+   1,
+   1,
+   "white_pot_lid",
+   true,
+   0,
+   0
+  ],
+  [
+   3,
+   0,
+   "white_pot",
+   true,
+   3,
+   3
+  ],
+  [
+   3,
+   1,
+   "wooden_spoon",
+   true,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   "white_pot",
+   true,
+   0,
+   0
+  ],
+  [
+   5,
+   1,
+   "wooden_spoon",
+   true,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   "white_pot",
+   true,
+   0,
+   0
+  ],
+  [
+   6,
+   1,
+   "wooden_spoon",
+   true,
+   0,
+   0
+  ],
+  [
+   8,
+   0,
+   "beige_cup",
+   true,
+   0,
+   0
+  ],
+  [
+   8,
+   1,
+   "white_pot",
+   true,
+   0,
+   0
+  ],
+  [
+   28,
+   0,
+   "white_pot",
+   true,
+   0,
+   0
+  ]
+ ],
+ "determinism_mismatches_seen": [],
+ "pair_coverage": {
+  "included": 31,
+  "thumb_index": 28,
+  "G1_selected": 26
+ }
+}
+ep 1 h0 white_pot          g 100 pair 1 SEEN | C6 G1 6(7)t G2 1(5)b G4 0(0)t G5 6(7)t | P6 G1 6(6)t G2 0(4)b G4 0(0)t G5 6(6)t | F C6/P6 G5 66.0/60.6
+ep 1 h1 white_pot_lid      g  44 pair 1 SEEN | C6 G1 0(1)b G2 0(2)b G4 0(4)b G5 0(1)b | P6 G1 0(1)b G2 4(5)b G4 0(3)b G5 0(1)b | F C6/P6 G5 10.0/18.4
+ep 3 h0 white_pot          g  56 pair 1 SEEN | C6 G1 3(4)t G2 8(8)b G4 8(8)b G5 8(8)b | P6 G1 3(4)t G2 8(8)b G4 8(8)b G5 8(8)b | F C6/P6 G5 10.0/30.7
+ep 3 h1 wooden_spoon       g  37 pair 1 SEEN | C6 G1 0(7)t G2 0(5)b G4 0(5)b G5 0(5)b | P6 G1 0(7)t G2 0(5)b G4 0(5)b G5 0(5)b | F C6/P6 G5 10.0/10.0
+ep 5 h0 white_pot          g  26 pair 1 SEEN | C6 G1 0(4)t G2 0(8)b G4 0(8)b G5 0(8)b | P6 G1 0(3)t G2 7(8)b G4 7(8)b G5 7(8)b | F C6/P6 G5 10.0/38.1
+ep 5 h1 wooden_spoon       g  35 pair 1 SEEN | C6 G1 0(7)t G2 0(5)t G4 0(5)t G5 0(7)t | P6 G1 0(7)t G2 0(5)t G4 0(5)t G5 0(7)t | F C6/P6 G5 31.0/46.1
+ep 6 h0 white_pot          g  32 pair 1 SEEN | C6 G1 0(1)t G2 8(8)b G4 8(8)b G5 8(8)b | P6 G1 0(0)t G2 8(8)b G4 8(8)b G5 8(8)b | F C6/P6 G5 10.0/36.3
+ep 6 h1 wooden_spoon       g  26 pair 1 SEEN | C6 G1 0(7)t G2 0(6)t G4 0(6)t G5 0(7)t | P6 G1 0(7)t G2 0(6)t G4 0(6)t G5 0(7)t | F C6/P6 G5 43.9/44.4
+ep 8 h0 beige_cup          g   0 pair 1 SEEN | C6 G1 0(1)b G2 1(4)b G4 1(4)b G5 0(1)b | P6 G1 0(1)b G2 2(3)b G4 2(3)b G5 0(1)b | F C6/P6 G5 10.0/21.8
+ep 8 h1 white_pot          g  95 pair 1 SEEN | C6 G1 0(0)t G2 8(8)b G4 8(8)b G5 8(8)b | P6 G1 0(0)t G2 8(8)b G4 8(8)b G5 8(8)b | F C6/P6 G5 10.0/31.6
+ep10 h0 beige_cup          g   9 pair 0      | C6 G1 - G2 7(7)b G4 7(7)b G5 7(7)b | P6 G1 - G2 7(7)b G4 7(7)b G5 7(7)b | F C6/P6 G5 10.0/15.3
+ep10 h1 blue_cup           g  30 pair 1      | C6 G1 4(4)b G2 7(7)b G4 7(7)b G5 4(4)b | P6 G1 4(4)b G2 7(7)b G4 7(7)b G5 4(4)b | F C6/P6 G5 10.0/10.0
+ep14 h0 blue_cup           g  17 pair 1      | C6 G1 0(3)b G2 0(0)b G4 0(0)b G5 0(3)b | P6 G1 0(2)b G2 0(1)b G4 0(1)b G5 0(2)b | F C6/P6 G5 10.0/18.0
+ep15 h0 wooden_spoon       g  23 pair 1      | C6 G1 5(6)t G2 4(6)t G4 4(6)t G5 5(6)t | P6 G1 4(5)t G2 5(6)t G4 5(6)t G5 4(5)t | F C6/P6 G5 27.3/20.2
+ep16 h0 wooden_spoon       g  24 pair 1      | C6 G1 0(7)t G2 4(7)t G4 4(7)t G5 0(7)t | P6 G1 0(7)t G2 5(6)t G4 5(6)t G5 0(7)t | F C6/P6 G5 20.6/21.4
+ep19 h0 mini_dust_pan      g  16 pair 1      | C6 G1 2(2)t G2 0(0)t G4 0(0)t G5 5(5)b | P6 G1 2(2)t G2 0(0)t G4 0(0)t G5 6(6)b | F C6/P6 G5 10.0/14.0
+ep19 h1 mini_sweeper       g  23 pair 0      | C6 G1 - G2 2(2)b G4 2(2)b G5 2(2)b | P6 G1 - G2 2(2)b G4 2(2)b G5 2(2)b | F C6/P6 G5 10.0/14.0
+ep20 h0 blue_cup           g   0 pair 1      | C6 G1 0(0)b G2 0(0)b G4 0(0)b G5 0(0)b | P6 G1 0(0)b G2 0(0)b G4 0(0)b G5 0(0)b | F C6/P6 G5 10.0/13.6
+ep20 h1 water_pitcher      g  26 pair 1      | C6 G1 0(0)b G2 0(0)b G4 0(0)b G5 0(0)b | P6 G1 0(0)b G2 0(0)b G4 0(0)b G5 0(0)b | F C6/P6 G5 17.9/17.5
+ep25 h0 wooden_piece_1     g   0 pair 1      | C6 G1 - G2 - G4 - G5 - | P6 G1 - G2 - G4 - G5 - | F C6/P6 G5 None/None
+ep25 h1 wooden_piece_2     g  35 pair 1      | C6 G1 - G2 - G4 - G5 - | P6 G1 - G2 - G4 - G5 - | F C6/P6 G5 None/None
+ep28 h0 white_pot          g  15 pair 1 SEEN | C6 G1 0(5)t G2 8(8)b G4 8(8)b G5 8(8)b | P6 G1 0(5)t G2 8(8)b G4 8(8)b G5 8(8)b | F C6/P6 G5 10.0/30.3
+ep30 h0 mini_sweeper       g  29 pair 0      | C6 G1 - G2 5(5)b G4 5(5)b G5 5(5)b | P6 G1 - G2 5(5)b G4 5(5)b G5 5(5)b | F C6/P6 G5 10.0/10.0
+ep32 h0 blue_cup           g   4 pair 1      | C6 G1 0(3)b G2 0(2)b G4 0(2)b G5 0(3)b | P6 G1 0(5)b G2 0(3)b G4 0(3)b G5 0(5)b | F C6/P6 G5 17.2/17.1
+ep32 h1 wooden_spoon       g  45 pair 1      | C6 G1 0(7)t G2 0(6)b G4 0(6)b G5 0(6)b | P6 G1 0(7)t G2 0(7)b G4 0(7)b G5 0(7)b | F C6/P6 G5 10.0/15.1
+ep33 h0 blue_cup           g  14 pair 1      | C6 G1 0(6)b G2 0(6)b G4 0(6)b G5 0(6)b | P6 G1 0(6)b G2 0(6)b G4 0(6)b G5 0(6)b | F C6/P6 G5 16.3/13.8
+ep33 h1 wooden_spoon       g  52 pair 1      | C6 G1 0(5)t G2 0(5)t G4 0(5)t G5 0(5)t | P6 G1 0(7)t G2 0(5)t G4 0(5)t G5 0(7)t | F C6/P6 G5 28.9/19.8
+ep35 h0 wooden_spoon       g  23 pair 1      | C6 G1 0(7)t G2 0(3)t G4 0(3)t G5 0(7)t | P6 G1 0(7)t G2 0(3)t G4 0(3)t G5 0(7)t | F C6/P6 G5 32.1/36.0
+ep36 h0 wooden_spoon       g  28 pair 1      | C6 G1 0(5)t G2 0(6)t G4 0(6)t G5 0(5)t | P6 G1 0(7)t G2 0(7)t G4 0(7)t G5 0(7)t | F C6/P6 G5 18.5/21.8
+ep37 h0 wooden_spoon       g  26 pair 1      | C6 G1 3(6)t G2 6(6)t G4 6(6)t G5 3(6)t | P6 G1 7(7)t G2 6(6)t G4 6(6)t G5 7(7)t | F C6/P6 G5 43.8/64.3
+ep38 h0 mini_dust_pan      g  42 pair 1      | C6 G1 0(4)t G2 0(0)t G4 0(0)t G5 0(5)b | P6 G1 0(4)t G2 0(5)t G4 0(5)t G5 2(6)b | F C6/P6 G5 10.0/14.0

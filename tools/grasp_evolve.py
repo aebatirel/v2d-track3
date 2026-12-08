@@ -224,7 +224,8 @@ def evaluate(theta_phys):
         dz = track[hold, w_, j_obj, 2] - OP[win[hold], j_obj, 2]
         detail.append(dict(auc=round(fit[w_], 4), rise_cm_at_lift_frame=round(100 * float(track[kl, w_, j_obj, 2] - z0[w_]), 1),
                            hold_add_cm_median=round(100 * float(np.median(s[0][1][hold])), 1),
-                           lift_err_cm_median=round(100 * float(np.median(dz)), 1)))
+                           lift_err_cm_median=round(100 * float(np.median(dz)), 1),
+                           hold_rise_max_cm=round(100 * float(track[hold, w_, j_obj, 2].max() - z0[w_]), 1) if hold.any() else None))
     if os.environ.get('GE_DEBUG'):
         for k in (0, 1, 5, 10, len(win) - 1):
             print('debug frame', int(win[k]), 'sim', track[k, 0, j_obj, :3].round(4).tolist(), 'ref', OP[win[k], j_obj].round(4).tolist(),
@@ -249,6 +250,8 @@ if a.rescore:                                                                 # 
     print(json.dumps(dict(rescore=a.init or 'unedited', K=K_, mean=round(float(fk.mean()), 4), cvar=round(score(fk), 4), cvar_q=a.cvar,
                           exact=round(float(fk[0]), 4), copies=[round(float(x), 4) for x in fk],
                           rise_cm_at_lift_frame=[d_.get('rise_cm_at_lift_frame') for d_ in detail[:K_]], window=[int(f0), int(f1)])), flush=True)
+    if os.environ.get('GE_DETAIL'):                                           # 2026-12-05: per-copy hold diagnostics (descriptive)
+        print(json.dumps(dict(detail=detail[:K_])), flush=True)
     sys.exit(0)
 
 if a.repeat_best:                                                             # same edit in every world but 0

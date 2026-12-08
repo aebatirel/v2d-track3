@@ -1,0 +1,422 @@
+{
+ "definitions": "Step 1 of the tracking / physics ideas (owner go-ahead 2026-12-04 ~21:55 UTC): an object-centric PRESSURE MAP from the\nfitted hand, and the HAND-GAP detector of wrong object tracks. CPU only. Pre-registration: ../step1_prereg.md.\n\nOwner's aim: \"know where to put pressure on the object ... with or without lock or with any embodiment ... so that I can\nreplicate the movement as close as possible\".\n\nINFERENCE SIDE (no ground truth; our own mesh, our own track, our own reference):\n- Hand match and placement B exactly as score_fit.py (WiLoR hand, stereo wrist offset, else WiLoR's monocular placement).\n- OUR surface = our library_v2 mesh (the tracking template), in our object frame. (The frozen fit of fit_prereg.md used\n  the public scan there instead; --scan_fit reruns that variant for comparison.)\n- T = B plus the translation fit (HACO mask, <= 30 mm) onto OUR surface; A = hand_fit.fit_hold from T with the frozen\n  setting {\"w2d\": 4, \"tcap_mm\": 30}, object terms on OUR surface.\n- F0 = hand_fit.fit_hold from B with the frozen setting plus wcon = wpen = wtemp = 0: a hand fitted to the image, our\n  stereo joints and the prior only (no object term).\n- Contacts: A's vertices within 10 mm of OUR surface, labelled by hand side and part (thumb, index, middle, ring, pinky:\n  MANO dominant joints of that finger; palm: the wrist joint), merged per 1 cm within each label. Normal: our mesh's\n  inward normal at the nearest surface sample. All holds covering the frame on that object contribute.\n- Required wrench per unit mass from OUR reference trajectory (object_body_position / wxyz of the reference parquet,\n  z-up table world; Savitzky-Golay window 9, order 2, 20.25 fps; g = -9.81 z). Torque about the centre of mass is 0\n  (inertial torque neglected, as score_c2_lp.py). Centre of mass = area-weighted centroid of our mesh.\n- Lifted (ours) = reference height >= median of its first 10 frames + 2 cm.\n- Per lifted frame:\n    feasible      at mu = 1 (8-edge inscribed pyramid, score_c2_lp.edges);\n    mu_min        smallest mu in [0.05, 4] at which the frame is feasible (bisection, 12 steps; 0.05 = \"any\");\n    Fmin_mu1      minimum total normal force per unit mass at mu = 1 (N/kg) = grip force needed per kg of object;\n    Fmin_mu05     the same at mu = 0.5;\n    share[label]  that minimum's split over (hand, part) labels;\n    essential     labels whose removal makes the frame infeasible at mu = 1 (frame feasible with all contacts).\n- Per hold: hand_gap_mm = median over matched frames of the smallest |signed distance| of F0's 778 vertices to OUR\n  surface (object frame).\n\nDIAGNOSTIC SIDE [D] (ground truth, read after inference, for checking only):\n- Per object, alignment W (mocap world <- our world) and body offset X by alternating Kabsch over all frames\n  (traj_decomp.py). Path error = ADD-S after W and X (median over frames). An object counts as TRACKED if its path error\n  is <= 20 mm.\n- The same contacts carried into the true object's frame at each frame (GT_k^-1 W PW_k), normals of the public scan at\n  the nearest sample, wrench from mocap (as score_c2_lp.py), scan centroid: feasible_D, Fmin_mu1_D, share_D.\n- Contacts within 10 mm of the true (mocap-posed scan) surface.\n\n",
+ "summary": {
+  "holds": 8,
+  "holds_tracked": 5,
+  "H-hd": {
+   "auroc": 0.367,
+   "gap_failed_mm": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "gap_tracked_mm_median": 0.1,
+   "gap_tracked_mm_max": 2.1
+  },
+  "H-hd-b": {
+   "misplaced_holds": 0,
+   "swapped_holds": 3,
+   "tracked_holds": 5,
+   "auroc": null,
+   "gap_pen_misplaced_mm": [],
+   "gap_pen_swapped_mm": [
+    5.7,
+    7.2,
+    8.7
+   ],
+   "gap_pen_tracked_mm": [
+    3.8,
+    4.7,
+    5.8,
+    6.7,
+    8.4
+   ],
+   "cross_auroc": {
+    "orig_gap_vs_misplaced": null,
+    "pen_gap_vs_not_tracked": 0.733
+   },
+   "control_auroc": {
+    "20": 0.577,
+    "50": 0.667
+   }
+  },
+  "lifted_tracked_frames": 320,
+  "H-mu": {
+   "share_mu_min_le_1": 0.944,
+   "mu_min_median": 0.05,
+   "feasible_mu1": 0.944
+  },
+  "H-pm": {
+   "frames": 318,
+   "feasibility_agreement": 0.984,
+   "feasible_D": 0.947,
+   "spearman_Fmin_mu1": 0.854,
+   "pairs": 298,
+   "share_total_variation_median": 0.256
+  },
+  "contacts_within10_true_median": 0.657,
+  "Fmin_mu1_N_per_kg": {
+   "p10": 13.04201654669742,
+   "median": 29.451985196128895,
+   "p90": 41.658489310222144
+  }
+ },
+ "verdict": {
+  "H-hd": "falsified: AUROC < 0.9",
+  "H-hd-b": "INVALID: needs >= 2 misplaced and >= 1 tracked hold",
+  "H-mu": "not falsified",
+  "H-pm": "not falsified"
+ },
+ "per_object": {
+  "mini_dust_pan": {
+   "lifted_frames": 229,
+   "feasible_mu1": 0.921,
+   "Fmin_mu1_N_per_kg_median": 33.1,
+   "Fmin_mu1_N_per_kg_p90": 43.1,
+   "load_share_mean": {
+    "r_thumb": 0.172,
+    "r_index": 0.164,
+    "l_middle": 0.154,
+    "l_index": 0.121,
+    "l_ring": 0.114,
+    "l_thumb": 0.082,
+    "r_pinky": 0.069,
+    "r_ring": 0.045,
+    "r_middle": 0.039,
+    "r_palm": 0.021,
+    "l_pinky": 0.019,
+    "l_palm": 0.0
+   },
+   "essential_rate": {
+    "r_thumb": 0.014,
+    "r_index": 0.005
+   },
+   "feasibility_agreement_D": 0.978
+  },
+  "mini_sweeper": {
+   "lifted_frames": 91,
+   "feasible_mu1": 1.0,
+   "Fmin_mu1_N_per_kg_median": 13.9,
+   "Fmin_mu1_N_per_kg_p90": 19.5,
+   "load_share_mean": {
+    "r_middle": 0.392,
+    "r_thumb": 0.353,
+    "r_ring": 0.123,
+    "r_index": 0.105,
+    "r_pinky": 0.027
+   },
+   "essential_rate": {},
+   "feasibility_agreement_D": 1.0
+  }
+ },
+ "holds": [
+  {
+   "episode": 18,
+   "hand": "l",
+   "object": "mini_dust_pan",
+   "frames": [
+    11,
+    187
+   ],
+   "hold_frames": 176,
+   "matched": 176,
+   "fit_seconds": 251.0,
+   "hand_gap_mm": 2.1,
+   "hand_gap_pen_mm": 4.7,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     13.6,
+     4.3,
+     4.7,
+     5.6,
+     7.4,
+     4.8
+    ],
+    "50": [
+     33.2,
+     5.5,
+     4.6,
+     5.4,
+     23.7,
+     18.8
+    ]
+   },
+   "path_error_mm": 1.9,
+   "tracked": true,
+   "path_error_other_mm": {
+    "mini_sweeper": 14.0
+   },
+   "swapped": false,
+   "misplaced": false
+  },
+  {
+   "episode": 18,
+   "hand": "r",
+   "object": "mini_sweeper",
+   "frames": [
+    61,
+    219
+   ],
+   "hold_frames": 158,
+   "matched": 158,
+   "fit_seconds": 232.2,
+   "hand_gap_mm": 0.1,
+   "hand_gap_pen_mm": 8.4,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     8.3,
+     8.2,
+     7.3,
+     7.6,
+     7.4,
+     8.1
+    ],
+    "50": [
+     14.9,
+     7.5,
+     8.2,
+     6.3,
+     19.1,
+     15.9
+    ]
+   },
+   "path_error_mm": 3.1,
+   "tracked": true,
+   "path_error_other_mm": {
+    "mini_dust_pan": 15.4
+   },
+   "swapped": false,
+   "misplaced": false
+  },
+  {
+   "episode": 18,
+   "hand": "r",
+   "object": "mini_sweeper",
+   "frames": [
+    251,
+    323
+   ],
+   "hold_frames": 72,
+   "matched": 72,
+   "fit_seconds": 79.7,
+   "hand_gap_mm": 0.0,
+   "hand_gap_pen_mm": 3.8,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     7.5,
+     3.9,
+     4.9,
+     7.9,
+     3.7,
+     2.7
+    ],
+    "50": [
+     3.5,
+     6.4,
+     6.1,
+     6.7,
+     6.0,
+     17.9
+    ]
+   },
+   "path_error_mm": 3.1,
+   "tracked": true,
+   "path_error_other_mm": {
+    "mini_dust_pan": 15.4
+   },
+   "swapped": false,
+   "misplaced": false
+  },
+  {
+   "episode": 24,
+   "hand": "l",
+   "object": "wooden_piece_2",
+   "frames": [
+    3,
+    202
+   ],
+   "hold_frames": 199,
+   "matched": 199,
+   "fit_seconds": 280.4,
+   "hand_gap_mm": 0.1,
+   "hand_gap_pen_mm": 5.7,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     5.8,
+     5.8,
+     6.0,
+     5.9,
+     5.5,
+     5.8
+    ],
+    "50": [
+     21.3,
+     5.7,
+     6.0,
+     8.0,
+     5.6,
+     21.7
+    ]
+   },
+   "path_error_mm": 48.7,
+   "tracked": false,
+   "path_error_other_mm": {
+    "wooden_piece_1": 16.6
+   },
+   "swapped": true,
+   "misplaced": false
+  },
+  {
+   "episode": 24,
+   "hand": "r",
+   "object": "wooden_piece_2",
+   "frames": [
+    37,
+    78
+   ],
+   "hold_frames": 41,
+   "matched": 41,
+   "fit_seconds": 37.6,
+   "hand_gap_mm": 0.0,
+   "hand_gap_pen_mm": 7.2,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     6.3,
+     6.9,
+     7.4,
+     6.6,
+     7.1,
+     6.6
+    ],
+    "50": [
+     20.9,
+     7.6,
+     7.3,
+     6.4,
+     6.5,
+     6.4
+    ]
+   },
+   "path_error_mm": 48.7,
+   "tracked": false,
+   "path_error_other_mm": {
+    "wooden_piece_1": 16.6
+   },
+   "swapped": true,
+   "misplaced": false
+  },
+  {
+   "episode": 24,
+   "hand": "r",
+   "object": "wooden_piece_1",
+   "frames": [
+    105,
+    244
+   ],
+   "hold_frames": 139,
+   "matched": 139,
+   "fit_seconds": 175.6,
+   "hand_gap_mm": 0.1,
+   "hand_gap_pen_mm": 8.7,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     5.3,
+     5.3,
+     5.6,
+     6.2,
+     10.7,
+     8.6
+    ],
+    "50": [
+     9.9,
+     2.7,
+     19.9,
+     14.7,
+     8.8,
+     5.9
+    ]
+   },
+   "path_error_mm": 46.7,
+   "tracked": false,
+   "path_error_other_mm": {
+    "wooden_piece_2": 5.3
+   },
+   "swapped": true,
+   "misplaced": false
+  },
+  {
+   "episode": 39,
+   "hand": "l",
+   "object": "mini_dust_pan",
+   "frames": [
+    44,
+    103
+   ],
+   "hold_frames": 59,
+   "matched": 59,
+   "fit_seconds": 74.1,
+   "hand_gap_mm": 0.1,
+   "hand_gap_pen_mm": 5.8,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     5.7,
+     6.5,
+     5.4,
+     5.2,
+     5.2,
+     6.0
+    ],
+    "50": [
+     5.6,
+     5.8,
+     5.4,
+     5.8,
+     1.1,
+     6.1
+    ]
+   },
+   "path_error_mm": 3.9,
+   "tracked": true,
+   "path_error_other_mm": {},
+   "swapped": false,
+   "misplaced": false
+  },
+  {
+   "episode": 39,
+   "hand": "r",
+   "object": "mini_dust_pan",
+   "frames": [
+    70,
+    292
+   ],
+   "hold_frames": 222,
+   "matched": 205,
+   "fit_seconds": 291.7,
+   "hand_gap_mm": 0.1,
+   "hand_gap_pen_mm": 6.7,
+   "hand_gap_pen_displaced_mm": {
+    "20": [
+     7.0,
+     7.2,
+     6.3,
+     6.8,
+     6.9,
+     6.3
+    ],
+    "50": [
+     12.6,
+     17.4,
+     5.8,
+     7.2,
+     5.9,
+     19.6
+    ]
+   },
+   "path_error_mm": 3.9,
+   "tracked": true,
+   "path_error_other_mm": {},
+   "swapped": false,
+   "misplaced": false
+  }
+ ]
+}

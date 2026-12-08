@@ -1,0 +1,161 @@
+{
+ "holds": 47,
+ "labelled_pass1": 47,
+ "labelled_pass2": 47,
+ "kappa_pass1_pass2_coarse4": 0.801,
+ "kappa_pass1_pass2_contact": 0.704,
+ "feix_exact_agreement": 0.702,
+ "consensus": {
+  "power": 16,
+  "precision": 19,
+  "intermediate": 2,
+  "other": 4,
+  "disagree": 6
+ },
+ "H_G2c": {
+  "n": 30,
+  "power": 15,
+  "not_power": 15,
+  "auroc": 0.484,
+  "invalid_small": false,
+  "verdict": "falsified"
+ },
+ "per_pass": {
+  "pass1": {
+   "n": 35,
+   "power": 18,
+   "not_power": 17,
+   "auroc": 0.479,
+   "invalid_small": false
+  },
+  "pass2": {
+   "n": 32,
+   "power": 15,
+   "not_power": 17,
+   "auroc": 0.498,
+   "invalid_small": false
+  }
+ },
+ "vs_hands23": {
+  "n": 37,
+  "agreement": 0.757,
+  "kappa": 0.501
+ },
+ "vs_ours": {
+  "n": 40,
+  "kappa": 0.07
+ },
+ "distribution": {
+  "pass1": {
+   "contact": {
+    "prehensile": 43,
+    "non_prehensile_fingers": 2,
+    "non_prehensile_palm": 2
+   },
+   "coarse4": {
+    "power": 20,
+    "precision": 21,
+    "intermediate": 2,
+    "other": 4
+   },
+   "feix": {
+    "1": 5,
+    "6": 15,
+    "7": 1,
+    "16": 2,
+    "5": 2,
+    "3": 9,
+    "None": 4,
+    "9": 1,
+    "12": 1,
+    "8": 3,
+    "18": 2,
+    "2": 2
+   },
+   "view": {
+    "partial": 28,
+    "clear": 19
+   },
+   "confidence": {
+    "medium": 22,
+    "low": 24,
+    "high": 1
+   }
+  },
+  "pass2": {
+   "contact": {
+    "prehensile": 40,
+    "non_prehensile_fingers": 3,
+    "non_prehensile_palm": 3,
+    "no_contact": 1
+   },
+   "coarse4": {
+    "power": 16,
+    "precision": 21,
+    "intermediate": 3,
+    "other": 7
+   },
+   "feix": {
+    "1": 3,
+    "6": 14,
+    "8": 6,
+    "16": 3,
+    "3": 7,
+    "5": 2,
+    "None": 7,
+    "12": 1,
+    "2": 4
+   },
+   "view": {
+    "clear": 26,
+    "partial": 21
+   },
+   "confidence": {
+    "high": 4,
+    "medium": 18,
+    "low": 25
+   }
+  }
+ },
+ "consensus_by_object": {
+  "blue_cup": {
+   "power": 3,
+   "other": 1,
+   "precision": 1
+  },
+  "wooden_piece_2": {
+   "precision": 5,
+   "disagree": 1
+  },
+  "white_pot_lid": {
+   "precision": 2
+  },
+  "mini_dust_pan": {
+   "intermediate": 2,
+   "precision": 1,
+   "power": 2
+  },
+  "white_pot": {
+   "precision": 6,
+   "power": 9,
+   "disagree": 2,
+   "other": 2
+  },
+  "wooden_piece_1": {
+   "precision": 3,
+   "disagree": 1,
+   "other": 1
+  },
+  "beige_cup": {
+   "power": 1,
+   "disagree": 1
+  },
+  "mini_sweeper": {
+   "disagree": 1,
+   "precision": 1
+  },
+  "water_pitcher": {
+   "power": 1
+  }
+ }
+}

@@ -1,0 +1,389 @@
+{
+ "note": "post hoc; merged proposals = 10-50 % of pixels removed by the split; distances in mm, camera frame, true centroids from mocap (diagnostic)",
+ "merged": [
+  {
+   "frame": 161,
+   "rank": 0,
+   "px": 2961,
+   "removed": 0.175,
+   "cand_to_b2_mm": 139,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 113,
+    "to_b1_mm": 95
+   },
+   "split": {
+    "to_b2_mm": 112,
+    "to_b1_mm": 101
+   }
+  },
+  {
+   "frame": 161,
+   "rank": 2,
+   "px": 2911,
+   "removed": 0.172,
+   "cand_to_b2_mm": 139,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 41,
+    "to_b1_mm": 121
+   },
+   "split": {
+    "to_b2_mm": 24,
+    "to_b1_mm": 147
+   }
+  },
+  {
+   "frame": 164,
+   "rank": 0,
+   "px": 2800,
+   "removed": 0.172,
+   "cand_to_b2_mm": 132,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 40,
+    "to_b1_mm": 115
+   },
+   "split": {
+    "to_b2_mm": 38,
+    "to_b1_mm": 122
+   }
+  },
+  {
+   "frame": 167,
+   "rank": 1,
+   "px": 2601,
+   "removed": 0.167,
+   "cand_to_b2_mm": 125,
+   "cand_to_b1_mm": 12,
+   "unsplit": {
+    "to_b2_mm": 35,
+    "to_b1_mm": 108
+   },
+   "split": {
+    "to_b2_mm": 23,
+    "to_b1_mm": 131
+   }
+  },
+  {
+   "frame": 170,
+   "rank": 0,
+   "px": 2589,
+   "removed": 0.175,
+   "cand_to_b2_mm": 120,
+   "cand_to_b1_mm": 12,
+   "unsplit": {
+    "to_b2_mm": 39,
+    "to_b1_mm": 99
+   },
+   "split": {
+    "to_b2_mm": 36,
+    "to_b1_mm": 106
+   }
+  },
+  {
+   "frame": 173,
+   "rank": 1,
+   "px": 2565,
+   "removed": 0.174,
+   "cand_to_b2_mm": 121,
+   "cand_to_b1_mm": 10,
+   "unsplit": {
+    "to_b2_mm": 36,
+    "to_b1_mm": 100
+   },
+   "split": {
+    "to_b2_mm": 34,
+    "to_b1_mm": 107
+   }
+  },
+  {
+   "frame": 176,
+   "rank": 1,
+   "px": 2530,
+   "removed": 0.174,
+   "cand_to_b2_mm": 119,
+   "cand_to_b1_mm": 10,
+   "unsplit": {
+    "to_b2_mm": 37,
+    "to_b1_mm": 102
+   },
+   "split": {
+    "to_b2_mm": 34,
+    "to_b1_mm": 110
+   }
+  },
+  {
+   "frame": 179,
+   "rank": 3,
+   "px": 2500,
+   "removed": 0.178,
+   "cand_to_b2_mm": 120,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 37,
+    "to_b1_mm": 102
+   },
+   "split": {
+    "to_b2_mm": 35,
+    "to_b1_mm": 109
+   }
+  },
+  {
+   "frame": 182,
+   "rank": 2,
+   "px": 2460,
+   "removed": 0.18,
+   "cand_to_b2_mm": 121,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 37,
+    "to_b1_mm": 103
+   },
+   "split": {
+    "to_b2_mm": 35,
+    "to_b1_mm": 110
+   }
+  },
+  {
+   "frame": 185,
+   "rank": 2,
+   "px": 2450,
+   "removed": 0.18,
+   "cand_to_b2_mm": 118,
+   "cand_to_b1_mm": 9,
+   "unsplit": {
+    "to_b2_mm": 34,
+    "to_b1_mm": 102
+   },
+   "split": {
+    "to_b2_mm": 33,
+    "to_b1_mm": 108
+   }
+  },
+  {
+   "frame": 188,
+   "rank": 0,
+   "px": 2341,
+   "removed": 0.184,
+   "cand_to_b2_mm": 110,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 33,
+    "to_b1_mm": 96
+   },
+   "split": {
+    "to_b2_mm": 23,
+    "to_b1_mm": 116
+   }
+  },
+  {
+   "frame": 191,
+   "rank": 0,
+   "px": 2290,
+   "removed": 0.187,
+   "cand_to_b2_mm": 102,
+   "cand_to_b1_mm": 11,
+   "unsplit": {
+    "to_b2_mm": 35,
+    "to_b1_mm": 91
+   },
+   "split": {
+    "to_b2_mm": 23,
+    "to_b1_mm": 111
+   }
+  },
+  {
+   "frame": 194,
+   "rank": 0,
+   "px": 2245,
+   "removed": 0.188,
+   "cand_to_b2_mm": 100,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 34,
+    "to_b1_mm": 88
+   },
+   "split": {
+    "to_b2_mm": 23,
+    "to_b1_mm": 109
+   }
+  },
+  {
+   "frame": 197,
+   "rank": 2,
+   "px": 2154,
+   "removed": 0.21,
+   "cand_to_b2_mm": 88,
+   "cand_to_b1_mm": 9,
+   "unsplit": {
+    "to_b2_mm": 34,
+    "to_b1_mm": 79
+   },
+   "split": {
+    "to_b2_mm": 20,
+    "to_b1_mm": 98
+   }
+  },
+  {
+   "frame": 200,
+   "rank": 0,
+   "px": 2091,
+   "removed": 0.204,
+   "cand_to_b2_mm": 83,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 32,
+    "to_b1_mm": 78
+   },
+   "split": {
+    "to_b2_mm": 21,
+    "to_b1_mm": 94
+   }
+  },
+  {
+   "frame": 206,
+   "rank": 0,
+   "px": 2009,
+   "removed": 0.205,
+   "cand_to_b2_mm": 73,
+   "cand_to_b1_mm": 9,
+   "unsplit": {
+    "to_b2_mm": 28,
+    "to_b1_mm": 73
+   },
+   "split": {
+    "to_b2_mm": 20,
+    "to_b1_mm": 88
+   }
+  },
+  {
+   "frame": 209,
+   "rank": 4,
+   "px": 1818,
+   "removed": 0.207,
+   "cand_to_b2_mm": 217,
+   "cand_to_b1_mm": 177,
+   "unsplit": {
+    "to_b2_mm": 190,
+    "to_b1_mm": 179
+   },
+   "split": {
+    "to_b2_mm": 231,
+    "to_b1_mm": 216
+   }
+  },
+  {
+   "frame": 215,
+   "rank": 5,
+   "px": 1846,
+   "removed": 0.213,
+   "cand_to_b2_mm": 88,
+   "cand_to_b1_mm": 70,
+   "unsplit": {
+    "to_b2_mm": 158,
+    "to_b1_mm": 157
+   },
+   "split": {
+    "to_b2_mm": 171,
+    "to_b1_mm": 172
+   }
+  },
+  {
+   "frame": 224,
+   "rank": 2,
+   "px": 1888,
+   "removed": 0.262,
+   "cand_to_b2_mm": 55,
+   "cand_to_b1_mm": 9,
+   "unsplit": {
+    "to_b2_mm": 31,
+    "to_b1_mm": 60
+   },
+   "split": {
+    "to_b2_mm": 27,
+    "to_b1_mm": 66
+   }
+  },
+  {
+   "frame": 227,
+   "rank": 3,
+   "px": 1878,
+   "removed": 0.256,
+   "cand_to_b2_mm": 55,
+   "cand_to_b1_mm": 9,
+   "unsplit": {
+    "to_b2_mm": 27,
+    "to_b1_mm": 55
+   },
+   "split": {
+    "to_b2_mm": 23,
+    "to_b1_mm": 59
+   }
+  },
+  {
+   "frame": 230,
+   "rank": 2,
+   "px": 1917,
+   "removed": 0.264,
+   "cand_to_b2_mm": 55,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 30,
+    "to_b1_mm": 57
+   },
+   "split": {
+    "to_b2_mm": 31,
+    "to_b1_mm": 60
+   }
+  },
+  {
+   "frame": 233,
+   "rank": 2,
+   "px": 1890,
+   "removed": 0.264,
+   "cand_to_b2_mm": 43,
+   "cand_to_b1_mm": 10,
+   "unsplit": {
+    "to_b2_mm": 26,
+    "to_b1_mm": 50
+   },
+   "split": {
+    "to_b2_mm": 21,
+    "to_b1_mm": 54
+   }
+  },
+  {
+   "frame": 236,
+   "rank": 2,
+   "px": 1796,
+   "removed": 0.268,
+   "cand_to_b2_mm": 44,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 27,
+    "to_b1_mm": 52
+   },
+   "split": {
+    "to_b2_mm": 19,
+    "to_b1_mm": 59
+   }
+  },
+  {
+   "frame": 239,
+   "rank": 3,
+   "px": 1533,
+   "removed": 0.301,
+   "cand_to_b2_mm": 36,
+   "cand_to_b1_mm": 8,
+   "unsplit": {
+    "to_b2_mm": 28,
+    "to_b1_mm": 58
+   },
+   "split": {
+    "to_b2_mm": 30,
+    "to_b1_mm": 68
+   }
+  }
+ ]
+}

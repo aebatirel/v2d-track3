@@ -1,0 +1,351 @@
+{
+ "<scratchpad>/grasp/gc/pm_b40.json": {
+  "holds_orig": 2,
+  "holds_rerun": 2,
+  "holds_common": 2,
+  "frames_orig": 196,
+  "frames_rerun": 196,
+  "frames_common": 196,
+  "mismatched_fields": {
+   "hold.tracked": 2,
+   "hold.path_error_mm": 2
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 2,
+   "hold.misplaced:orig": 2,
+   "hold.path_error_other_mm:orig": 2,
+   "frame.within10_true:orig": 196,
+   "frame.A_D:orig": 157,
+   "frame.lifted_D:orig": 196,
+   "frame.mono:rerun": 196,
+   "frame.A_scan:orig": 157
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b41.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 233,
+  "frames_rerun": 233,
+  "frames_common": 233,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 3,
+   "hold.misplaced:orig": 3,
+   "hold.path_error_other_mm:orig": 3,
+   "frame.within10_true:orig": 233,
+   "frame.A_D:orig": 194,
+   "frame.lifted_D:orig": 233,
+   "frame.mono:rerun": 233,
+   "frame.A_scan:orig": 194
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b42.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 199,
+  "frames_rerun": 199,
+  "frames_common": 199,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 3,
+   "hold.misplaced:orig": 3,
+   "hold.path_error_other_mm:orig": 3,
+   "frame.within10_true:orig": 199,
+   "frame.lifted_D:orig": 199,
+   "frame.mono:rerun": 199,
+   "frame.A_D:orig": 130,
+   "frame.A_scan:orig": 153
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b43.json": {
+  "holds_orig": 4,
+  "holds_rerun": 4,
+  "holds_common": 4,
+  "frames_orig": 255,
+  "frames_rerun": 255,
+  "frames_common": 255,
+  "mismatched_fields": {
+   "hold.tracked": 4,
+   "hold.path_error_mm": 4
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 4,
+   "hold.misplaced:orig": 4,
+   "hold.path_error_other_mm:orig": 4,
+   "frame.within10_true:orig": 255,
+   "frame.A_D:orig": 193,
+   "frame.lifted_D:orig": 255,
+   "frame.mono:rerun": 255,
+   "frame.A_scan:orig": 196
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b23.json": {
+  "holds_orig": 5,
+  "holds_rerun": 5,
+  "holds_common": 5,
+  "frames_orig": 331,
+  "frames_rerun": 331,
+  "frames_common": 331,
+  "mismatched_fields": {
+   "hold.tracked": 5,
+   "hold.path_error_mm": 5
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 5,
+   "hold.misplaced:orig": 5,
+   "hold.path_error_other_mm:orig": 5,
+   "frame.within10_true:orig": 331,
+   "frame.A_D:orig": 295,
+   "frame.lifted_D:orig": 331,
+   "frame.mono:rerun": 331,
+   "frame.A_scan:orig": 293
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b24.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 377,
+  "frames_rerun": 377,
+  "frames_common": 377,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 3,
+   "hold.misplaced:orig": 3,
+   "hold.path_error_other_mm:orig": 3,
+   "frame.within10_true:orig": 377,
+   "frame.A_D:orig": 337,
+   "frame.lifted_D:orig": 377,
+   "frame.mono:rerun": 377,
+   "frame.A_scan:orig": 358
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b44.json": {
+  "holds_orig": 2,
+  "holds_rerun": 2,
+  "holds_common": 2,
+  "frames_orig": 131,
+  "frames_rerun": 131,
+  "frames_common": 131,
+  "mismatched_fields": {
+   "hold.tracked": 2,
+   "hold.path_error_mm": 2
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 2,
+   "hold.misplaced:orig": 2,
+   "hold.path_error_other_mm:orig": 2,
+   "frame.within10_true:orig": 131,
+   "frame.A_D:orig": 93,
+   "frame.lifted_D:orig": 131,
+   "frame.mono:rerun": 131,
+   "frame.A_scan:orig": 90
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b0.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 273,
+  "frames_rerun": 273,
+  "frames_common": 273,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 3,
+   "hold.misplaced:orig": 3,
+   "hold.path_error_other_mm:orig": 3,
+   "frame.within10_true:orig": 273,
+   "frame.A_D:orig": 108,
+   "frame.lifted_D:orig": 273,
+   "frame.mono:rerun": 273,
+   "frame.A_scan:orig": 109
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b45.json": {
+  "holds_orig": 5,
+  "holds_rerun": 5,
+  "holds_common": 5,
+  "frames_orig": 169,
+  "frames_rerun": 169,
+  "frames_common": 169,
+  "mismatched_fields": {
+   "hold.tracked": 5,
+   "hold.path_error_mm": 5
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 5,
+   "hold.misplaced:orig": 5,
+   "hold.path_error_other_mm:orig": 5,
+   "frame.within10_true:orig": 169,
+   "frame.A_D:orig": 131,
+   "frame.lifted_D:orig": 169,
+   "frame.mono:rerun": 169,
+   "frame.A_scan:orig": 132
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b22.json": {
+  "holds_orig": 2,
+  "holds_rerun": 2,
+  "holds_common": 2,
+  "frames_orig": 187,
+  "frames_rerun": 187,
+  "frames_common": 187,
+  "mismatched_fields": {
+   "hold.tracked": 2,
+   "hold.path_error_mm": 2
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 2,
+   "hold.misplaced:orig": 2,
+   "hold.path_error_other_mm:orig": 2,
+   "frame.within10_true:orig": 187,
+   "frame.A_D:orig": 100,
+   "frame.lifted_D:orig": 187,
+   "frame.mono:rerun": 187,
+   "frame.A_scan:orig": 100
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b11.json": {
+  "holds_orig": 4,
+  "holds_rerun": 4,
+  "holds_common": 4,
+  "frames_orig": 117,
+  "frames_rerun": 117,
+  "frames_common": 117,
+  "mismatched_fields": {
+   "hold.tracked": 4,
+   "hold.path_error_mm": 4
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 4,
+   "hold.misplaced:orig": 4,
+   "hold.path_error_other_mm:orig": 4,
+   "frame.within10_true:orig": 117,
+   "frame.A_D:orig": 64,
+   "frame.lifted_D:orig": 117,
+   "frame.mono:rerun": 117,
+   "frame.A_scan:orig": 99
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b13.json": {
+  "holds_orig": 2,
+  "holds_rerun": 2,
+  "holds_common": 2,
+  "frames_orig": 81,
+  "frames_rerun": 81,
+  "frames_common": 81,
+  "mismatched_fields": {
+   "hold.tracked": 2,
+   "hold.path_error_mm": 2
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 2,
+   "hold.misplaced:orig": 2,
+   "hold.path_error_other_mm:orig": 2,
+   "frame.within10_true:orig": 81,
+   "frame.A_D:orig": 74,
+   "frame.lifted_D:orig": 81,
+   "frame.mono:rerun": 81,
+   "frame.A_scan:orig": 73
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_b26.json": {
+  "holds_orig": 1,
+  "holds_rerun": 1,
+  "holds_common": 1,
+  "frames_orig": 73,
+  "frames_rerun": 73,
+  "frames_common": 73,
+  "mismatched_fields": {
+   "hold.tracked": 1,
+   "hold.path_error_mm": 1
+  },
+  "one_side_only": {
+   "hold.swapped:orig": 1,
+   "hold.misplaced:orig": 1,
+   "hold.path_error_other_mm:orig": 1,
+   "frame.within10_true:orig": 73,
+   "frame.lifted_D:orig": 73,
+   "frame.mono:rerun": 73,
+   "frame.A_D:orig": 28,
+   "frame.A_scan:orig": 29
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_d18.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 406,
+  "frames_rerun": 406,
+  "frames_common": 406,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.hand_gap_pen_displaced_mm:rerun": 3,
+   "hold.hand_gap_pen_mm:rerun": 3,
+   "frame.within10_true:orig": 406,
+   "frame.A_D:orig": 164,
+   "frame.lifted_D:orig": 406,
+   "frame.mono:rerun": 406,
+   "frame.A_scan:orig": 156
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_d24.json": {
+  "holds_orig": 3,
+  "holds_rerun": 3,
+  "holds_common": 3,
+  "frames_orig": 338,
+  "frames_rerun": 338,
+  "frames_common": 338,
+  "mismatched_fields": {
+   "hold.tracked": 3,
+   "hold.path_error_mm": 3
+  },
+  "one_side_only": {
+   "hold.hand_gap_pen_displaced_mm:rerun": 3,
+   "hold.hand_gap_pen_mm:rerun": 3,
+   "frame.within10_true:orig": 338,
+   "frame.lifted_D:orig": 338,
+   "frame.mono:rerun": 338,
+   "frame.A_scan:orig": 307,
+   "frame.A_D:orig": 214
+  }
+ },
+ "<scratchpad>/grasp/gc/pm_d39.json": {
+  "holds_orig": 2,
+  "holds_rerun": 2,
+  "holds_common": 2,
+  "frames_orig": 231,
+  "frames_rerun": 231,
+  "frames_common": 231,
+  "mismatched_fields": {
+   "hold.tracked": 2,
+   "hold.path_error_mm": 2
+  },
+  "one_side_only": {
+   "hold.hand_gap_pen_displaced_mm:rerun": 2,
+   "hold.hand_gap_pen_mm:rerun": 2,
+   "frame.within10_true:orig": 231,
+   "frame.A_D:orig": 176,
+   "frame.lifted_D:orig": 231,
+   "frame.mono:rerun": 231,
+   "frame.A_scan:orig": 164
+  }
+ }
+}

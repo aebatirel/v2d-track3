@@ -1,0 +1,56 @@
+{
+ "top_m": 0.6,
+ "order": [
+  "plastic_dish_rack",
+  "white_pot"
+ ],
+ "objects": {
+  "plastic_dish_rack": {
+   "at_rest": false,
+   "on_table": true,
+   "margin_mm": -194.2,
+   "snap_deg": 2.8,
+   "snap_pose_prob": 0.444,
+   "snapped": true,
+   "margin_after_mm": 57.0,
+   "d0_mm": -0.0,
+   "d0_with": "static",
+   "d_final_mm": -0.0,
+   "settle_mm": 0.0,
+   "settle_deg": 0.0,
+   "settle_taken": true,
+   "delta_mm": 9.1,
+   "delta_deg": 2.8,
+   "changed": true
+  },
+  "white_pot": {
+   "at_rest": true,
+   "settle_mm": 0.0,
+   "settle_deg": 0.0,
+   "settle_taken": false,
+   "delta_mm": 0.0,
+   "delta_deg": 0.0,
+   "changed": false
+  }
+ },
+ "floor_before_2s": {
+  "plastic_dish_rack": {
+   "drift_mm": 9.1,
+   "rot_deg": 2.8
+  },
+  "white_pot": {
+   "drift_mm": 0.0,
+   "rot_deg": 0.0
+  }
+ },
+ "floor_after_2s": {
+  "plastic_dish_rack": {
+   "drift_mm": 0.0,
+   "rot_deg": 0.0
+  },
+  "white_pot": {
+   "drift_mm": 0.0,
+   "rot_deg": 0.0
+  }
+ }
+}

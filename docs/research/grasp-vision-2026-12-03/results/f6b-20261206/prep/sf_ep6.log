@@ -1,0 +1,113 @@
+{
+ "table_top": 0.6,
+ "fills_m": [
+  0.005,
+  0.01,
+  0.015,
+  0.02
+ ],
+ "margin_min_m": 0.003,
+ "tip_min_deg": 3.0,
+ "objects": {
+  "white_pot": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    197,
+    207,
+    217,
+    227,
+    242
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.1,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       13.1,
+       12.1
+      ],
+      "inside": true,
+      "margin_mm": 42.4,
+      "tip_deg": 41.8,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 197,
+     "lowest_above_table_mm": -0.1,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       13.2,
+       12.9
+      ],
+      "inside": true,
+      "margin_mm": 49.0,
+      "tip_deg": 46.0,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    624.6,
+    624.6
+   ]
+  },
+  "wooden_spoon": {
+   "rest_frames": [
+    0,
+    1,
+    11,
+    216,
+    226,
+    242
+   ],
+   "fills": [
+    {
+     "frame": 0,
+     "lowest_above_table_mm": -0.0,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       23.6,
+       8.7
+      ],
+      "inside": true,
+      "margin_mm": 3.9,
+      "tip_deg": 20.0,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    },
+    {
+     "frame": 216,
+     "lowest_above_table_mm": 0.5,
+     "as_is": {
+      "settle_deg": 0.0,
+      "contacts_cm": [
+       22.5,
+       11.5
+      ],
+      "inside": true,
+      "margin_mm": 4.0,
+      "tip_deg": 20.5,
+      "ok": true
+     },
+     "status": "STABLE AS IS"
+    }
+   ],
+   "filled": false,
+   "volume_cm3": [
+    84.8,
+    84.8
+   ]
+  }
+ }
+}

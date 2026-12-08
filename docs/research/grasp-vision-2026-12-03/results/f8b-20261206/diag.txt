@@ -1,0 +1,15 @@
+F8b scene-consistency reports on the 17 development episodes (GT-free; scene_consistency.py as frozen).
+Per object not at rest or changed: action, change, floor-run drift before -> after (2 s, no gripper).
+ep 0 white_pot_lid      changed True  delta 15.1 mm 5.3 deg | margin_mm=None, pen_fix=vertical, pen_move_mm=24.0, settle_mm=9.7, settle_deg=5.3, settle_taken=True | floor 17.0->1.0 mm, 6.7->0.3 deg
+ep 2 white_pot          changed True  delta 0.8 mm 0.8 deg | margin_mm=41.5, settle_mm=0.8, settle_deg=0.8, settle_taken=True | floor 8.4->0.0 mm, 4.9->0.0 deg
+ep 2 white_pot_lid      changed True  delta 15.6 mm 4.6 deg | margin_mm=None, pen_fix=vertical, pen_move_mm=24.7, settle_mm=9.2, settle_deg=4.6, settle_taken=True | floor 30.2->0.1 mm, 32.5->0.0 deg
+ep11 beige_cup          changed False delta 0.0 mm 0.0 deg | margin_mm=-32.7, snapped=False, snap_deg=44.5, settle_mm=69.7, settle_deg=44.4, settle_taken=False | floor 69.7->69.7 mm, 44.6->44.6 deg
+ep12 plastic_dish_rack  changed True  delta 10.8 mm 2.4 deg | margin_mm=-236.2, snapped=True, snap_deg=2.4, settle_mm=0.0, settle_deg=0.0, settle_taken=True | floor 10.8->0.0 mm, 2.4->0.0 deg
+ep13 plastic_dish_rack  changed True  delta 10.9 mm 2.7 deg | margin_mm=-233.6, snapped=True, snap_deg=2.7, settle_mm=0.0, settle_deg=0.0, settle_taken=True | floor 11.0->0.0 mm, 2.7->0.0 deg
+ep21 water_pitcher      changed False delta 0.0 mm 0.0 deg | margin_mm=-31.6, snapped=False, snap_deg=59.5, settle_mm=764.8, settle_deg=96.9, settle_taken=False | floor 767.4->767.4 mm, 94.1->94.1 deg
+ep23 wooden_piece_1     changed True  delta 3.4 mm 3.4 deg | margin_mm=-87.3, snapped=True, snap_deg=3.4, settle_mm=0.0, settle_deg=0.0, settle_taken=True | floor 3.5->0.0 mm, 3.4->0.0 deg
+ep24 wooden_piece_1     changed True  delta 4.9 mm 3.2 deg | margin_mm=-87.1, snapped=True, snap_deg=3.2, settle_mm=0.0, settle_deg=0.0, settle_taken=True | floor 5.0->0.0 mm, 3.2->0.0 deg
+ep26 plastic_dish_rack  changed True  delta 10.3 mm 2.4 deg | margin_mm=-235.8, snapped=True, snap_deg=2.4, settle_mm=45.4, settle_deg=27.7, settle_taken=False | floor 75.4->51.3 mm, 30.5->33.1 deg
+ep26 white_pot          changed False delta 0.0 mm 0.0 deg | margin_mm=-227.7, snapped=True, snap_deg=4.9, pen_fix=none (more than PEN_MAX or off the support), unresolved=True, settle_mm=140.4, settle_deg=84.6, settle_taken=False | floor 120.2->149.5 mm, 95.2->89.8 deg
+ep27 plastic_dish_rack  changed True  delta 9.1 mm 2.8 deg | margin_mm=-194.2, snapped=True, snap_deg=2.8, settle_mm=0.0, settle_deg=0.0, settle_taken=True | floor 9.1->0.0 mm, 2.8->0.0 deg
+All other objects: at rest (<= 5 mm, <= 3 deg), unchanged.

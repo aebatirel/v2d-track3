@@ -1,0 +1,18 @@
+{
+ "complete": true,
+ "H12_S1": {
+  "holds_S_beats_C": 1,
+  "verdict": "falsified"
+ },
+ "H12_S2": {
+  "holds_T_beats_U": 2,
+  "verdict": "not falsified"
+ },
+ "G4": {
+  "holds_T_3x_faster": 2,
+  "verdict": "not falsified"
+ }
+}
+ep39_p0 dust pan R  | C 0.1668 S 0.3695 T 0.6665 U 0.7969 | search best C 0.151 S 0.464 T 0.691 U 0.863 | evals to C's best: C 128 T 32
+ep18_p0 dust pan L  | C 0.6584 S 0.4021 T 0.5447 U 0.4549 | search best C 0.401 S 0.372 T 0.517 U 0.565 | evals to C's best: C 160 T 32
+ep18_p1 sweeper R   | C 0.6026 S 0.5095 T 0.555 U 0.0 | search best C 0.725 S 0.561 T 0.567 U 0.439 | evals to C's best: C 544 T None

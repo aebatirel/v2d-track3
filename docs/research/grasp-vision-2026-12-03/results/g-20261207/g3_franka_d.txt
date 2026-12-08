@@ -1,0 +1,32 @@
+{
+ "included": 15,
+ "excluded": [],
+ "totals": {
+  "D": 63,
+  "com": 66,
+  "order": 64,
+  "random": 65.738,
+  "best": 86
+ },
+ "successes": {
+  "D": 8,
+  "com": 6,
+  "order": 7
+ },
+ "H12_F": "falsified"
+}
+ep0_h1   white_pot_lid   tie  3 | D 0 (#2, 16.9 cm) com 0 order 0 random 0.333 best 1
+ep11_h0  beige_cup       tie 21 | D 0 (#1, 6.4 cm) com 0 order 0 random 0.0 best 0
+ep11_h1  blue_cup        tie 13 | D 7 (#4, 12.0 cm) com 5 order 7 random 6.692 best 8
+ep13_h0  blue_cup        tie 10 | D 0 (#7, 15.2 cm) com 1 order 0 random 1.5 best 5
+ep22_h0  blue_cup        tie  7 | D 1 (#7, 11.8 cm) com 2 order 4 random 3.714 best 7
+ep22_h1  water_pitcher   tie  3 | D 5 (#2, 11.4 cm) com 5 order 5 random 5.333 best 6
+ep40_h0  mini_dust_pan   tie  6 | D 2 (#2, 6.0 cm) com 2 order 5 random 1.5 best 5
+ep41_h0  white_pot       tie  2 | D 7 (#1, 12.9 cm) com 7 order 7 random 7.0 best 7
+ep42_h0  white_pot       tie  2 | D 8 (#1, 22.1 cm) com 8 order 7 random 7.5 best 8
+ep44_h0  white_pot       tie  2 | D 6 (#2, 0.0 cm) com 8 order 6 random 7.0 best 8
+ep45_h0  white_pot       tie  2 | D 7 (#1, 9.8 cm) com 7 order 7 random 7.0 best 7
+ep12_h0  blue_cup        tie 12 | D 6 (#3, 8.8 cm) com 8 order 2 random 4.583 best 8
+ep21_h0  blue_cup        tie 12 | D 6 (#8, 8.9 cm) com 5 order 6 random 6.083 best 8
+ep27_h0  white_pot       tie  2 | D 8 (#1, 17.8 cm) com 8 order 8 random 7.5 best 8
+ep2_h1   white_pot_lid   tie  2 | D 0 (#1, 15.3 cm) com 0 order 0 random 0.0 best 0

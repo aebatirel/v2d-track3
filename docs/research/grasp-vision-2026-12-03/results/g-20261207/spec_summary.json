@@ -1,0 +1,1200 @@
+[
+ {
+  "episode": 0,
+  "hand": "l",
+  "object": "white_pot_lid",
+  "frames": [
+   36,
+   112
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 0,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": null,
+   "lever_mm": null
+  },
+  "min_grip": {
+   "feasible_fraction": 0.0,
+   "mu1_N_per_kg_p50_p90": null,
+   "mu05_feasible_fraction": null
+  },
+  "grasp_class": null,
+  "palm_share": null,
+  "opposition_width_mm": null,
+  "opposition_normal_dot": null,
+  "n_regions": 0
+ },
+ {
+  "episode": 0,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   107,
+   281
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 85,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.96,
+    10.99
+   ],
+   "lever_mm": 150.5
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    38.3,
+    54.6
+   ],
+   "mu05_feasible_fraction": 0.941
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.025,
+  "opposition_width_mm": 46.4,
+  "opposition_normal_dot": -0.991,
+  "n_regions": 6
+ },
+ {
+  "episode": 0,
+  "hand": "l",
+  "object": "white_pot_lid",
+  "frames": [
+   248,
+   264
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 0,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": null,
+   "lever_mm": null
+  },
+  "min_grip": {
+   "feasible_fraction": 0.0,
+   "mu1_N_per_kg_p50_p90": null,
+   "mu05_feasible_fraction": null
+  },
+  "grasp_class": null,
+  "palm_share": null,
+  "opposition_width_mm": null,
+  "opposition_normal_dot": null,
+  "n_regions": 0
+ },
+ {
+  "episode": 11,
+  "hand": "r",
+  "object": "blue_cup",
+  "frames": [
+   18,
+   43
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 17,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.08,
+    10.8
+   ],
+   "lever_mm": 67.5
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    15.6,
+    18.1
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 37.4,
+  "opposition_normal_dot": -0.948,
+  "n_regions": 5
+ },
+ {
+  "episode": 11,
+  "hand": "r",
+  "object": "blue_cup",
+  "frames": [
+   62,
+   87
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 25,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.87,
+    10.21
+   ],
+   "lever_mm": 71.1
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    14.1,
+    15.5
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.075,
+  "opposition_width_mm": 33.1,
+  "opposition_normal_dot": -0.6,
+  "n_regions": 6
+ },
+ {
+  "episode": 11,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   65,
+   102
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 37,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.81,
+    10.08
+   ],
+   "lever_mm": 53.0
+  },
+  "min_grip": {
+   "feasible_fraction": 0.892,
+   "mu1_N_per_kg_p50_p90": [
+    9.7,
+    10.6
+   ],
+   "mu05_feasible_fraction": 0.939
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 72.4,
+  "opposition_normal_dot": -0.926,
+  "n_regions": 5
+ },
+ {
+  "episode": 13,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   19,
+   61
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 30,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.88,
+    10.52
+   ],
+   "lever_mm": 28.7
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    7.7,
+    10.0
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.091,
+  "opposition_width_mm": 47.1,
+  "opposition_normal_dot": -0.963,
+  "n_regions": 6
+ },
+ {
+  "episode": 13,
+  "hand": "r",
+  "object": "blue_cup",
+  "frames": [
+   46,
+   104
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 58,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.81,
+    10.47
+   ],
+   "lever_mm": 78.0
+  },
+  "min_grip": {
+   "feasible_fraction": 0.931,
+   "mu1_N_per_kg_p50_p90": [
+    18.1,
+    73.9
+   ],
+   "mu05_feasible_fraction": 0.778
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 71.3,
+  "opposition_normal_dot": -0.877,
+  "n_regions": 5
+ },
+ {
+  "episode": 18,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   11,
+   187
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 65,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.78,
+    10.33
+   ],
+   "lever_mm": 87.5
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    33.6,
+    42.6
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 47.6,
+  "opposition_normal_dot": -0.949,
+  "n_regions": 5
+ },
+ {
+  "episode": 18,
+  "hand": "r",
+  "object": "mini_sweeper",
+  "frames": [
+   61,
+   219
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 91,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.76,
+    10.05
+   ],
+   "lever_mm": 63.6
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    15.8,
+    18.9
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.002,
+  "opposition_width_mm": 44.1,
+  "opposition_normal_dot": -0.972,
+  "n_regions": 6
+ },
+ {
+  "episode": 18,
+  "hand": "r",
+  "object": "mini_sweeper",
+  "frames": [
+   251,
+   323
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 0,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": null,
+   "lever_mm": null
+  },
+  "min_grip": {
+   "feasible_fraction": 0.0,
+   "mu1_N_per_kg_p50_p90": null,
+   "mu05_feasible_fraction": null
+  },
+  "grasp_class": null,
+  "palm_share": null,
+  "opposition_width_mm": null,
+  "opposition_normal_dot": null,
+  "n_regions": 0
+ },
+ {
+  "episode": 22,
+  "hand": "r",
+  "object": "water_pitcher",
+  "frames": [
+   35,
+   139
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 13,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    10.31,
+    11.05
+   ],
+   "lever_mm": 141.0
+  },
+  "min_grip": {
+   "feasible_fraction": 0.769,
+   "mu1_N_per_kg_p50_p90": [
+    26.6,
+    43.6
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "power",
+  "palm_share": 0.31,
+  "opposition_width_mm": 33.5,
+  "opposition_normal_dot": -0.766,
+  "n_regions": 5
+ },
+ {
+  "episode": 22,
+  "hand": "l",
+  "object": "blue_cup",
+  "frames": [
+   37,
+   145
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 69,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.78,
+    10.0
+   ],
+   "lever_mm": 13.9
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    8.7,
+    9.1
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 78.7,
+  "opposition_normal_dot": -0.55,
+  "n_regions": 6
+ },
+ {
+  "episode": 23,
+  "hand": "l",
+  "object": "wooden_piece_2",
+  "frames": [
+   14,
+   222
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 186,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.82,
+    9.97
+   ],
+   "lever_mm": 109.5
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    35.6,
+    48.4
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 11.3,
+  "opposition_normal_dot": -0.958,
+  "n_regions": 5
+ },
+ {
+  "episode": 23,
+  "hand": "r",
+  "object": "wooden_piece_2",
+  "frames": [
+   34,
+   52
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 15,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.9,
+    11.05
+   ],
+   "lever_mm": 50.1
+  },
+  "min_grip": {
+   "feasible_fraction": 0.933,
+   "mu1_N_per_kg_p50_p90": [
+    28.2,
+    31.0
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 22.1,
+  "opposition_normal_dot": -0.998,
+  "n_regions": 5
+ },
+ {
+  "episode": 23,
+  "hand": "r",
+  "object": "wooden_piece_1",
+  "frames": [
+   126,
+   147
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 6,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    6.52,
+    10.66
+   ],
+   "lever_mm": 101.2
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    23.8,
+    58.8
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 49.9,
+  "opposition_normal_dot": -0.658,
+  "n_regions": 5
+ },
+ {
+  "episode": 26,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   45,
+   118
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 29,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.32,
+    10.38
+   ],
+   "lever_mm": 165.8
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    36.1,
+    49.5
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.141,
+  "opposition_width_mm": 44.1,
+  "opposition_normal_dot": -0.988,
+  "n_regions": 6
+ },
+ {
+  "episode": 39,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   44,
+   103
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 50,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.83,
+    10.11
+   ],
+   "lever_mm": 82.1
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    33.0,
+    39.3
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 24.6,
+  "opposition_normal_dot": -0.891,
+  "n_regions": 6
+ },
+ {
+  "episode": 39,
+  "hand": "r",
+  "object": "mini_dust_pan",
+  "frames": [
+   70,
+   292
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 147,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.87,
+    10.28
+   ],
+   "lever_mm": 79.4
+  },
+  "min_grip": {
+   "feasible_fraction": 0.973,
+   "mu1_N_per_kg_p50_p90": [
+    31.2,
+    41.3
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.122,
+  "opposition_width_mm": 22.1,
+  "opposition_normal_dot": -0.799,
+  "n_regions": 6
+ },
+ {
+  "episode": 40,
+  "hand": "l",
+  "object": "mini_dust_pan",
+  "frames": [
+   34,
+   225
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 157,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.79,
+    10.27
+   ],
+   "lever_mm": 82.4
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    27.4,
+    38.3
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 22.3,
+  "opposition_normal_dot": -0.97,
+  "n_regions": 4
+ },
+ {
+  "episode": 40,
+  "hand": "r",
+  "object": "mini_dust_pan",
+  "frames": [
+   34,
+   230
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 157,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.79,
+    10.27
+   ],
+   "lever_mm": 81.3
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    25.0,
+    38.1
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.005,
+  "opposition_width_mm": 16.0,
+  "opposition_normal_dot": -0.999,
+  "n_regions": 6
+ },
+ {
+  "episode": 41,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   25,
+   258
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 177,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.86,
+    10.25
+   ],
+   "lever_mm": 78.1
+  },
+  "min_grip": {
+   "feasible_fraction": 0.96,
+   "mu1_N_per_kg_p50_p90": [
+    17.3,
+    38.5
+   ],
+   "mu05_feasible_fraction": 0.988
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.032,
+  "opposition_width_mm": 41.3,
+  "opposition_normal_dot": -0.985,
+  "n_regions": 6
+ },
+ {
+  "episode": 41,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   37,
+   195
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 141,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.85,
+    10.22
+   ],
+   "lever_mm": 71.2
+  },
+  "min_grip": {
+   "feasible_fraction": 0.993,
+   "mu1_N_per_kg_p50_p90": [
+    13.2,
+    21.3
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.008,
+  "opposition_width_mm": 79.4,
+  "opposition_normal_dot": -0.94,
+  "n_regions": 6
+ },
+ {
+  "episode": 41,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   224,
+   257
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 4,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.62,
+    9.78
+   ],
+   "lever_mm": 79.1
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    17.1,
+    24.5
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 29.7,
+  "opposition_normal_dot": -0.83,
+  "n_regions": 6
+ },
+ {
+  "episode": 42,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   31,
+   230
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 154,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.85,
+    10.84
+   ],
+   "lever_mm": 185.1
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    42.9,
+    57.5
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.048,
+  "opposition_width_mm": 26.8,
+  "opposition_normal_dot": -0.997,
+  "n_regions": 6
+ },
+ {
+  "episode": 42,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   62,
+   148
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 86,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.78,
+    10.91
+   ],
+   "lever_mm": 155.3
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    39.1,
+    47.3
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.024,
+  "opposition_width_mm": 17.3,
+  "opposition_normal_dot": -0.839,
+  "n_regions": 6
+ },
+ {
+  "episode": 42,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   165,
+   229
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 36,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.75,
+    10.43
+   ],
+   "lever_mm": 150.3
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    34.3,
+    42.1
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 17.3,
+  "opposition_normal_dot": -0.901,
+  "n_regions": 6
+ },
+ {
+  "episode": 43,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   22,
+   108
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 77,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.75,
+    10.14
+   ],
+   "lever_mm": 167.7
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    26.2,
+    43.2
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "power",
+  "palm_share": 0.241,
+  "opposition_width_mm": 26.6,
+  "opposition_normal_dot": -0.989,
+  "n_regions": 6
+ },
+ {
+  "episode": 43,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   125,
+   296
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 112,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.76,
+    10.35
+   ],
+   "lever_mm": 155.9
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    41.2,
+    54.2
+   ],
+   "mu05_feasible_fraction": 0.946
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.083,
+  "opposition_width_mm": 25.1,
+  "opposition_normal_dot": -0.994,
+  "n_regions": 6
+ },
+ {
+  "episode": 43,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   169,
+   195
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 26,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.68,
+    9.94
+   ],
+   "lever_mm": 170.2
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    28.2,
+    39.0
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "power",
+  "palm_share": 0.178,
+  "opposition_width_mm": 26.5,
+  "opposition_normal_dot": -0.826,
+  "n_regions": 6
+ },
+ {
+  "episode": 43,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   217,
+   292
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 29,
+  "task_force": "interaction",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.68,
+    10.44
+   ],
+   "lever_mm": 167.0
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    32.8,
+    41.7
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 27.6,
+  "opposition_normal_dot": -0.829,
+  "n_regions": 5
+ },
+ {
+  "episode": 44,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   70,
+   201
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 90,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.79,
+    10.09
+   ],
+   "lever_mm": 99.8
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    28.9,
+    48.1
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.122,
+  "opposition_width_mm": 73.8,
+  "opposition_normal_dot": -0.884,
+  "n_regions": 6
+ },
+ {
+  "episode": 44,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   73,
+   201
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 90,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.79,
+    10.09
+   ],
+   "lever_mm": 79.6
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    36.7,
+    47.9
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 103.0,
+  "opposition_normal_dot": -0.462,
+  "n_regions": 4
+ },
+ {
+  "episode": 45,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   44,
+   80
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 28,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.65,
+    10.6
+   ],
+   "lever_mm": 92.3
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    16.1,
+    18.0
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "power",
+  "palm_share": 0.369,
+  "opposition_width_mm": 34.4,
+  "opposition_normal_dot": -0.904,
+  "n_regions": 6
+ },
+ {
+  "episode": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   44,
+   83
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 31,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.72,
+    10.48
+   ],
+   "lever_mm": 74.6
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    21.5,
+    25.9
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.106,
+  "opposition_width_mm": 22.9,
+  "opposition_normal_dot": -0.669,
+  "n_regions": 6
+ },
+ {
+  "episode": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   117,
+   140
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 23,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.81,
+    10.31
+   ],
+   "lever_mm": 78.7
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    19.7,
+    25.9
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.0,
+  "opposition_width_mm": 17.2,
+  "opposition_normal_dot": -0.99,
+  "n_regions": 6
+ },
+ {
+  "episode": 45,
+  "hand": "r",
+  "object": "white_pot",
+  "frames": [
+   154,
+   261
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 78,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.82,
+    10.1
+   ],
+   "lever_mm": 73.8
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    21.5,
+    25.5
+   ],
+   "mu05_feasible_fraction": 1.0
+  },
+  "grasp_class": "not-power",
+  "palm_share": 0.009,
+  "opposition_width_mm": 26.6,
+  "opposition_normal_dot": -0.902,
+  "n_regions": 6
+ },
+ {
+  "episode": 45,
+  "hand": "l",
+  "object": "white_pot",
+  "frames": [
+   157,
+   261
+  ],
+  "mass_kg": 0.3,
+  "lifted_frames": 75,
+  "task_force": "weight",
+  "load": {
+   "force_per_kg_p50_p90": [
+    9.84,
+    10.11
+   ],
+   "lever_mm": 103.4
+  },
+  "min_grip": {
+   "feasible_fraction": 1.0,
+   "mu1_N_per_kg_p50_p90": [
+    16.8,
+    46.7
+   ],
+   "mu05_feasible_fraction": 0.813
+  },
+  "grasp_class": "power",
+  "palm_share": 0.359,
+  "opposition_width_mm": 10.2,
+  "opposition_normal_dot": -0.618,
+  "n_regions": 6
+ }
+]

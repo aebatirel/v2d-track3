@@ -1,0 +1,413 @@
+{
+ "11": [
+  {
+   "phase": 0,
+   "object": "beige_cup",
+   "hand": "right",
+   "hold": [
+    16,
+    90
+   ],
+   "ref_rise_cm": 20.6,
+   "onset": 18,
+   "g": 17,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    23,
+    101
+   ],
+   "ref_rise_cm": 5.4,
+   "onset": 24,
+   "g": 23,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "40": [
+  {
+   "phase": 0,
+   "object": "mini_dust_pan",
+   "hand": "right",
+   "hold": [
+    31,
+    230
+   ],
+   "ref_rise_cm": 26.8,
+   "onset": 41,
+   "g": 40,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "0": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    102,
+    281
+   ],
+   "ref_rise_cm": 16.9,
+   "onset": 111,
+   "g": 110,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_palm",
+    "l_pinky",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot_lid",
+   "hand": "right",
+   "hold": [
+    46,
+    278
+   ],
+   "ref_rise_cm": 5.7,
+   "onset": 55,
+   "g": 54,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "13": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "right",
+   "hold": [
+    0,
+    104
+   ],
+   "ref_rise_cm": 18.2,
+   "onset": 3,
+   "g": 2,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "22": [
+  {
+   "phase": 0,
+   "object": "blue_cup",
+   "hand": "left",
+   "hold": [
+    35,
+    145
+   ],
+   "ref_rise_cm": 8.4,
+   "onset": 44,
+   "g": 43,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "water_pitcher",
+   "hand": "right",
+   "hold": [
+    28,
+    139
+   ],
+   "ref_rise_cm": 31.9,
+   "onset": 37,
+   "g": 36,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "23": [
+  {
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "hand": "left",
+   "hold": [
+    11,
+    222
+   ],
+   "ref_rise_cm": 13.6,
+   "onset": 19,
+   "g": 18,
+   "pm_labels": [
+    "l_index",
+    "l_middle",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_piece_2",
+   "hand": "right",
+   "hold": [
+    0,
+    272
+   ],
+   "ref_rise_cm": 13.8,
+   "onset": 1,
+   "g": 0,
+   "pm_labels": [
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": false,
+   "included": false,
+   "why": "no thumb + index target"
+  }
+ ],
+ "24": [
+  {
+   "phase": 0,
+   "object": "wooden_piece_1",
+   "hand": "left",
+   "hold": [
+    1,
+    240
+   ],
+   "ref_rise_cm": 23.1,
+   "onset": 10,
+   "g": 9,
+   "pm_labels": [
+    "l_index",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_piece_2",
+   "hand": "right",
+   "hold": [
+    29,
+    244
+   ],
+   "ref_rise_cm": 26.1,
+   "onset": 36,
+   "g": 35,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "26": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    42,
+    118
+   ],
+   "ref_rise_cm": 17.7,
+   "onset": 44,
+   "g": 43,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "41": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    22,
+    258
+   ],
+   "ref_rise_cm": 19.5,
+   "onset": 29,
+   "g": 28,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "42": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    29,
+    230
+   ],
+   "ref_rise_cm": 17.0,
+   "onset": 32,
+   "g": 31,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "43": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    18,
+    296
+   ],
+   "ref_rise_cm": 20.4,
+   "onset": 21,
+   "g": 20,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_palm",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ],
+ "44": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    67,
+    201
+   ],
+   "ref_rise_cm": 21.5,
+   "onset": 76,
+   "g": 75,
+   "pm_labels": [
+    "l_middle",
+    "l_palm",
+    "l_pinky",
+    "l_ring",
+    "l_thumb"
+   ],
+   "thumb_index": false,
+   "included": false,
+   "why": "no thumb + index target"
+  }
+ ],
+ "45": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    41,
+    261
+   ],
+   "ref_rise_cm": 27.5,
+   "onset": 47,
+   "g": 46,
+   "pm_labels": [
+    "r_index",
+    "r_middle",
+    "r_pinky",
+    "r_ring",
+    "r_thumb"
+   ],
+   "thumb_index": true,
+   "included": true,
+   "why": null
+  }
+ ]
+}

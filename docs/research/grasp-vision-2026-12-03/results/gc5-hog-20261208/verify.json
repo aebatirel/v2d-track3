@@ -1,0 +1,59 @@
+{
+ "faces_equal_aux": true,
+ "trials": 363,
+ "frames": 12741,
+ "hand_side": {
+  "right": 12741
+ },
+ "joint_err_mm": {
+  "median": 0.0,
+  "p95": 0.0,
+  "max": 0.281,
+  "per_joint_median": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "object_rot_scale_err_max": 0.0,
+ "object_mat_bottom_rows": [
+  "[0.0, 0.0, 0.0, 1.0]"
+ ],
+ "contact_map": {
+  "frames_with_map": 12526,
+  "hi_vertices_absd_mm": {
+   "median": 15.51,
+   "p90": 24.53,
+   "share_le10": 0.26
+  },
+  "zero_map_vertices_within10_share_median": 0.0,
+  "hi_n_median": 290.0
+ },
+ "hand_sd_p5_mm": {
+  "median": 2.41,
+  "p5": -5.25
+ },
+ "frames_per_trial": {
+  "median": 32.0,
+  "min": 1,
+  "max": 146
+ }
+}

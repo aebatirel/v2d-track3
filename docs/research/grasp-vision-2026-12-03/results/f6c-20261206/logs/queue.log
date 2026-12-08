@@ -1,0 +1,126 @@
+2026-12-06T17:28:08Z code 95d9fa18
+2026-12-06T17:28:08Z start $G/f6c 1 0 100 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:28:08Z start $G/f6c 1 0 100 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:28:08Z start $G/f6c 1 1 44 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:30:28Z end rc=0 $G/f6c 1 0 100 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:30:28Z start $G/f6c 1 1 44 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:30:30Z end rc=0 $G/f6c 1 1 44 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:30:30Z start $G/f6c 3 0 56 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:30:32Z end rc=0 $G/f6c 1 0 100 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:30:32Z start $G/f6c 3 0 56 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:32:49Z end rc=0 $G/f6c 3 0 56 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:32:49Z start $G/f6c 3 1 37 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:32:51Z end rc=0 $G/f6c 1 1 44 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:32:51Z start $G/f6c 3 1 37 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:32:53Z end rc=0 $G/f6c 3 0 56 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:32:53Z start $G/f6c 5 0 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:34:44Z end rc=0 $G/f6c 5 0 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:34:44Z start $G/f6c 5 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:34:48Z end rc=0 $G/f6c 3 1 37 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:34:48Z start $G/f6c 5 1 35 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:34:53Z end rc=0 $G/f6c 3 1 37 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:34:53Z start $G/f6c 5 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:36:54Z end rc=0 $G/f6c 5 1 35 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:36:54Z start $G/f6c 6 0 32 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:36:57Z end rc=0 $G/f6c 5 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:36:57Z start $G/f6c 6 0 32 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:36:58Z end rc=0 $G/f6c 5 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:36:58Z start $G/f6c 6 1 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:38:39Z end rc=0 $G/f6c 6 1 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:38:39Z start $G/f6c 6 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:38:43Z end rc=0 $G/f6c 6 0 32 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:38:43Z start $G/f6c 8 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:38:51Z end rc=0 $G/f6c 6 0 32 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:38:51Z start $G/f6c 8 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:40:09Z end rc=0 $G/f6c 8 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:40:09Z start $G/f6c 8 1 95 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:40:15Z end rc=0 $G/f6c 6 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:40:15Z start $G/f6c 8 1 95 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:40:16Z end rc=0 $G/f6c 8 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:40:16Z start $G/f6c 10 0 9 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:41:08Z end rc=0 $G/f6c 10 0 9 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:41:08Z start $G/f6c 10 0 9 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:41:45Z end rc=0 $G/f6c 8 1 95 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:41:45Z start $G/f6c 10 1 30 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:41:54Z end rc=0 $G/f6c 8 1 95 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:41:54Z start $G/f6c 10 1 30 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:42:08Z end rc=0 $G/f6c 10 0 9 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:42:08Z start $G/f6c 14 0 17 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:42:58Z end rc=0 $G/f6c 10 1 30 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:42:58Z start $G/f6c 14 0 17 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:43:08Z end rc=0 $G/f6c 10 1 30 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:43:08Z start $G/f6c 15 0 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:43:24Z end rc=0 $G/f6c 14 0 17 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:43:24Z start $G/f6c 15 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:44:14Z end rc=0 $G/f6c 14 0 17 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:44:14Z start $G/f6c 16 0 24 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:44:26Z end rc=0 $G/f6c 15 0 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:44:26Z start $G/f6c 16 0 24 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:44:44Z end rc=0 $G/f6c 15 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:44:44Z start $G/f6c 19 0 16 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:45:35Z end rc=0 $G/f6c 16 0 24 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:45:35Z start $G/f6c 19 0 16 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:45:45Z end rc=0 $G/f6c 16 0 24 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:45:45Z start $G/f6c 19 1 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:46:13Z end rc=0 $G/f6c 19 0 16 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:46:13Z start $G/f6c 19 1 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:46:50Z end rc=0 $G/f6c 19 1 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:46:50Z start $G/f6c 20 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:47:01Z end rc=0 $G/f6c 19 0 16 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:47:01Z start $G/f6c 20 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:47:19Z end rc=0 $G/f6c 19 1 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:47:19Z start $G/f6c 20 1 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:07Z end rc=0 $G/f6c 20 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:07Z start $G/f6c 20 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:17Z end rc=0 $G/f6c 20 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:17Z start $G/f6c 25 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:23Z end rc=0 $G/f6c 25 0 0 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:23Z start $G/f6c 25 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:29Z end rc=0 $G/f6c 25 0 0 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:29Z start $G/f6c 25 1 35 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:34Z end rc=0 $G/f6c 25 1 35 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:34Z start $G/f6c 25 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:39Z end rc=0 $G/f6c 25 1 35 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:48:39Z start $G/f6c 28 0 15 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:41Z end rc=0 $G/f6c 20 1 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:48:41Z start $G/f6c 28 0 15 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:49:30Z end rc=0 $G/f6c 20 1 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:49:30Z start $G/f6c 30 0 29 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:50:28Z end rc=0 $G/f6c 28 0 15 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:50:28Z start $G/f6c 30 0 29 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:50:36Z end rc=0 $G/f6c 28 0 15 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:50:36Z start $G/f6c 32 0 4 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:51:15Z end rc=0 $G/f6c 30 0 29 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:51:15Z start $G/f6c 32 0 4 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:52:14Z end rc=0 $G/f6c 30 0 29 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:52:14Z start $G/f6c 32 1 45 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:52:32Z end rc=0 $G/f6c 32 0 4 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:52:32Z start $G/f6c 32 1 45 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:53:11Z end rc=0 $G/f6c 32 0 4 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:53:11Z start $G/f6c 33 0 14 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:53:48Z end rc=0 $G/f6c 32 1 45 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:53:48Z start $G/f6c 33 0 14 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:54:12Z end rc=0 $G/f6c 32 1 45 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:54:12Z start $G/f6c 33 1 52 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:55:21Z end rc=0 $G/f6c 33 0 14 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:55:21Z start $G/f6c 33 1 52 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:55:56Z end rc=0 $G/f6c 33 0 14 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:55:56Z start $G/f6c 35 0 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:56:11Z end rc=0 $G/f6c 33 1 52 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:56:11Z start $G/f6c 35 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:57:24Z end rc=0 $G/f6c 33 1 52 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:57:24Z start $G/f6c 36 0 28 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:58:09Z end rc=0 $G/f6c 35 0 23 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:58:09Z start $G/f6c 36 0 28 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:58:23Z end rc=0 $G/f6c 35 0 23 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:58:23Z start $G/f6c 37 0 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:59:15Z end rc=0 $G/f6c 37 0 26 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:59:15Z start $G/f6c 37 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T17:59:29Z end rc=0 $G/f6c 36 0 28 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T17:59:29Z start $G/f6c 38 0 42 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T18:00:10Z end rc=0 $G/f6c 37 0 26 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T18:00:10Z start $G/f6c 38 0 42 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T18:00:15Z end rc=0 $G/f6c 36 0 28 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T18:01:01Z end rc=0 $G/f6c 38 0 42 0.002 C6 --arms G1,G2,G4,G5
+2026-12-06T18:01:41Z end rc=0 $G/f6c 38 0 42 0.002 P6 --arms G1,G2,G4,G5 --squeeze_model patch
+2026-12-06T18:01:41Z QDONE $G/f6c/jobs.txt

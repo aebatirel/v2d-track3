@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    92,
+    309
+   ],
+   "ref_rise_cm": 12.8,
+   "onset": 101,
+   "g": 100,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot_lid",
+   "hand": "right",
+   "hold": [
+    35,
+    299
+   ],
+   "ref_rise_cm": 5.6,
+   "onset": 45,
+   "g": 44,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "3": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    53,
+    271
+   ],
+   "ref_rise_cm": 8.4,
+   "onset": 57,
+   "g": 56,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    31,
+    292
+   ],
+   "ref_rise_cm": 27.8,
+   "onset": 38,
+   "g": 37,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "5": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    24,
+    251
+   ],
+   "ref_rise_cm": 24.0,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    29,
+    271
+   ],
+   "ref_rise_cm": 30.6,
+   "onset": 36,
+   "g": 35,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "6": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    29,
+    184
+   ],
+   "ref_rise_cm": 14.6,
+   "onset": 33,
+   "g": 32,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "wooden_spoon",
+   "hand": "right",
+   "hold": [
+    22,
+    200
+   ],
+   "ref_rise_cm": 25.0,
+   "onset": 27,
+   "g": 26,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "8": [
+  {
+   "phase": 0,
+   "object": "beige_cup",
+   "hand": "right",
+   "hold": [
+    0,
+    200
+   ],
+   "ref_rise_cm": 20.8,
+   "onset": 1,
+   "g": 0,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  },
+  {
+   "phase": 1,
+   "object": "white_pot",
+   "hand": "left",
+   "hold": [
+    87,
+    189
+   ],
+   "ref_rise_cm": 7.9,
+   "onset": 96,
+   "g": 95,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ],
+ "28": [
+  {
+   "phase": 0,
+   "object": "white_pot",
+   "hand": "right",
+   "hold": [
+    7,
+    205
+   ],
+   "ref_rise_cm": 35.9,
+   "onset": 16,
+   "g": 15,
+   "pm_labels": [],
+   "thumb_index": false,
+   "included": true,
+   "why": null
+  }
+ ]
+}

@@ -88,6 +88,10 @@ def main():
     p.add_argument('--withdraw', type=float, default=0.06)
     p.add_argument('--palm_clear', type=float, default=wg.CLEAR, help='wrap: palm-handle clearance (m); < 0 presses')
     p.add_argument('--mcp_first', type=int, default=0, help='close MCP/knuckle joints first, IPs second, thumb last')
+    p.add_argument('--wrap_ref', default='human', choices=['human', 'com'],
+                   help='G4 (2026-12-07): where the wrap goes and how the palm faces. human (default, as before): the handle '
+                        'point nearest the human knuckles, palm normal nearest the human palm. com: no human input, the handle '
+                        'point nearest the object COM, palm facing world-down (a top grasp)')
     p.add_argument('--wrap_where_held', type=int, default=0, help='1: wrap only where the human holds the narrow part '
                    '(MANO contacts); elsewhere (e.g. a spoon bowl) keep the human grasp + squeeze')
     p.add_argument('--snap', type=int, default=0, help='non-wrap grasps: curl each finger from the human pose until it '
@@ -242,8 +246,14 @@ def main():
         if a.wrap and sv[0] / max(sv[1], 1e-9) >= a.wrap_ratio and held_on_narrow:   # elongated: wrap on the handle
             bodies, pb, pl = cr.hand_geometry(m, side); bq = fk(qref[g])
             knuckles = np.mean([bq[bodies[f'{side}_{fn}_PP'], :3] for fn in wg.FINGERS], 0)
-            c, ax, r, rng, tpos = wg.handle_geometry(V, OR[j][g].inv().apply(knuckles - OP[g, j]))
-            R_ow, T_ow_p = wg.wrap_pose(R_ow, c, ax, r, oblique=np.radians(a.oblique_deg) * (-1 if side == 'right' else 1),
+            if a.wrap_ref == 'com':                                # G4: no human input (COM point, top grasp)
+                com_o = np.asarray(m.body_com.numpy()[obj_body[j]], float)
+                c, ax, r, rng, tpos = wg.handle_geometry(V, com_o)
+                xd = OR[j][g].inv().apply([0.0, 0.0, -1.0]); yd = ax - np.dot(ax, xd) * xd
+                yd = yd / max(np.linalg.norm(yd), 1e-9); R_ref = Rot.from_matrix(np.stack([xd, yd, np.cross(xd, yd)], 1))
+            else:
+                c, ax, r, rng, tpos = wg.handle_geometry(V, OR[j][g].inv().apply(knuckles - OP[g, j])); R_ref = R_ow
+            R_ow, T_ow_p = wg.wrap_pose(R_ref, c, ax, r, oblique=np.radians(a.oblique_deg) * (-1 if side == 'right' else 1),
                                         clear=a.palm_clear)
             qw = qref[g].copy(); qw[o:o + 3] = OR[j][g].apply(T_ow_p) + OP[g, j]; qw[o + 3:o + 7] = (OR[j][g] * R_ow).as_quat()
             qw[o + 7:o + 29] = np.clip(0.0, lo, hi)

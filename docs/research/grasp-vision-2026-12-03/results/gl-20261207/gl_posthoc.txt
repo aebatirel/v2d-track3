@@ -1,0 +1,6 @@
+holds used (tracked, palm share, consensus coarse label): 30; power 15
+(a) AUROC palm LOAD share (= H-G2c): 0.484
+(a) AUROC palm CONTACT presence: 0.556 (n 30); median presence power 0.637, other 0.278
+(b) clear-view holds: n 10, power 7; AUROC share 0.571, presence 0.905
+(c) Hands23 vs consensus (holds with both): {('power', 'power'): 11, ('precision', 'precision'): 15, ('precision', 'intermediate'): 2, ('power', 'precision'): 4, ('precision', 'power'): 5}
+    palm share > 0 on 7 of 30 holds; median share power 0.000, other 0.000

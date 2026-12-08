@@ -1,0 +1,32 @@
+{
+ "constants": {
+  "NEAR_CM": 1.0,
+  "APART": 5,
+  "STILL": 10,
+  "STILL_MM": 5.0,
+  "STILL_DEG": 3.0,
+  "LEAVE": 5,
+  "HAND_CM": 3.0,
+  "CARRY_CM": 2.0,
+  "CARRY_TOL": 0.5
+ },
+ "frames": 290,
+ "anchors": [
+  {
+   "object": "plastic_dish_rack",
+   "occluder": "mini_sweeper",
+   "start": 78,
+   "end": 113,
+   "frames": 35,
+   "release": "occluder left"
+  },
+  {
+   "object": "plastic_dish_rack",
+   "occluder": "mini_sweeper",
+   "start": 118,
+   "end": 185,
+   "frames": 67,
+   "release": "occluder left"
+  }
+ ]
+}
