@@ -1806,7 +1806,7 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   New hypotheses H-GC8 (per-type finger prior from HOGraspNet) and H-GC9 (learned classifier, subject-held-out), not
   run. $0.
 
-## 2026-12-08 12:25 UTC: owner "do whats neccessary" → GC7, GC8, GC9 (all CPU, $0)
+## 2026-12-08 12:20 UTC: owner "do whats neccessary" → GC7, GC8, GC9 (all CPU, $0)
 - **GC7 running** (frozen db232603, `stepGC7_prereg.md`): arm S = frozen fit + starting-hand dump, 16 splits, started
   12:03 (bnzl66843); ~15 min per split under contention, ETA ~13:05.
 - **HOGraspNet fetch running** (`hog_fetch.sh`, started 12:01): 94 more subjects, batches of 10, compact extract to
