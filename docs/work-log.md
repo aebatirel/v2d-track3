@@ -6257,3 +6257,32 @@ allows 50 requests a day. A review of open models for this task is in progress (
 - `nvidia/nemotron-3.5-super-vl:free`, log `llm_test/nemotron-3.5-super-vl_rep1.log`.
 - Free quota before the runs: 40 of 50 requests left today.
 - The paid models wait for credit.
+
+## 2026-12-08: LLM test, rep 1 on free models scored on the final seeds (so101-viz 9104d8b)
+
+**Routes added to `run_llm.py`:** the Gemini API (native generateContent, free tier) for Gemma, and a `local/`
+OpenAI-compatible server for later self-hosting. OpenRouter's free Gemma returned 429 five times; that run is kept as
+aborted.
+
+**Reference programs on the final seeds** (`llm_test/score_reference.py`, code e9e7157; programs, library and runner
+unchanged to 3fa9ad0): slot, lid and pour each 100/100 (Wilson 0.96-1.00).
+
+**Models, best dev round scored once on 100 final seeds:**
+
+| model | slot | lid | pour |
+|---|---|---|---|
+| Gemma 4 31B (Gemini API) | dev 5/20 (round 5), final 12/100 (0.07-0.20) | 0 | 0 |
+| Nemotron 3.5 Super VL (OpenRouter free) | 0 | 0 | 0 |
+| Gemma 4 26B-A4B (Gemini API) | dev 1/20 (round 3), final being scored | dev 0, final being scored | dev running |
+
+- Cost $0.
+- **Failure modes:**
+  - array-shape crashes: 8 of the 27 Gemma rounds crashed on every scene;
+  - Gemma 4 31B's slot program stopped at its first, single-yaw grasp pose in 62 of 72 `unreachable` scenes, where the
+    reference program enumerates grasp options;
+  - Nemotron 3.5 Super VL was cut off at 32k output with no program in 8 of 15 rounds.
+- **Hypothesis, untested:** a library primitive returning reachable grasp options would lift the scores. The test is
+  a protocol v2 on dev seeds, with new final seeds.
+
+**Qwen:** still blocked on credit. The HF router credential was declined. Proposed: self-host on one Vast 48 GB GPU,
+about $2-4 of the existing credit; waiting for the owner.

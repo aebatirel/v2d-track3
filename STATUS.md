@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-08 (later): slot twist fixed and adopted; LLM test built, paid runs blocked on credit; industrial novelty answered
+## 2026-12-08 (later): slot twist fixed and adopted; LLM test rep 1 on free models scored; Qwen waits; industrial novelty answered
 - **Owner's asks:**
   - investigate the slot "twisted" failures, on dev seeds only, CPU;
   - test several LLMs via OpenRouter, including Qwen 3.8 and Qwen 4 (edge-runnable), plus a review of which open
@@ -47,10 +47,26 @@
   - **Open-model review done:** `docs/research/open-models-robot-code-2026-12-08.md`.
     - 9 open-weight models are fixed in the list: 6 edge-class, 3 server-class.
     - Estimated cost for all of them: typical about $3.50, worst about $11.
-  - **Free runs, rep 1:** Gemma 4 31B and Nemotron 3.5 Super VL. Started 2026-12-08, running.
-  - **Next:**
-    - the owner adds credit: about $15 covers all 9 open models; closed models would cost more;
-    - then dev and final runs; the reference programs are scored on the final seeds.
+  - **Routes:** OpenRouter, the Gemini API (free tier, for Gemma), or a local OpenAI-compatible server (`local/`).
+  - **Results, rep 1, free models** (README "Results, repetition 1"; final = 100 never-used scenes, scored once):
+
+    | program | slot | lid | pour |
+    |---|---|---|---|
+    | reference programs (`programs/*.py`) | 100 | 100 | 100 |
+    | Gemma 4 31B | **12** (Wilson 0.07-0.20) | 0 | 0 |
+    | Nemotron 3.5 Super VL | 0 | 0 | 0 |
+    | Gemma 4 26B-A4B | being scored (dev best 1/20) | being scored (dev 0) | dev running |
+
+    - Cost $0.
+    - **Failures:** array-shape crashes (2-D vs 3-D points); stopping at the first unreachable grasp pose (62 of 72
+      slot `unreachable`); Nemotron used its whole 32k output on reasoning in 8 of 15 rounds.
+    - **Hypothesis, untested:** a library primitive that returns reachable grasp options would lift these scores.
+      The test is a protocol v2 on dev seeds, with new final seeds.
+  - **Qwen 3.8 27B and Qwen 4 35B-A3B: still blocked.**
+    - OpenRouter has no credit, and the owner has none to add now.
+    - Hugging Face router access was declined (the existing token is download-only). Replicate does not host them.
+    - **Proposed:** self-host both at 4-bit on one Vast 48 GB GPU, about $2-4 of the existing $6.27 credit.
+      Waiting for the owner's go-ahead.
 
 ## 2026-12-08: action library, the pour, lid and slot tasks as short programs (so101-viz `v2d_demo/actions/`, `programs/`; done in sim)
 - **Ask (owner):** build the action library an LLM would write task programs against, rewrite the three tasks on it
