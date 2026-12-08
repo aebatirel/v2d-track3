@@ -55,7 +55,7 @@
     | reference programs (`programs/*.py`) | 100 | 100 | 100 |
     | Gemma 4 31B | **12** (Wilson 0.07-0.20) | 0 | 0 |
     | Nemotron 3.5 Super VL | 0 | 0 | 0 |
-    | Gemma 4 26B-A4B | being scored (dev best 1/20) | being scored (dev 0) | dev running |
+    | Gemma 4 26B-A4B | 1 (0.00-0.05) | 0 | 0 |
 
     - Cost $0.
     - **Failures:** array-shape crashes (2-D vs 3-D points); stopping at the first unreachable grasp pose (62 of 72

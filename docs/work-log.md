@@ -6273,11 +6273,11 @@ unchanged to 3fa9ad0): slot, lid and pour each 100/100 (Wilson 0.96-1.00).
 |---|---|---|---|
 | Gemma 4 31B (Gemini API) | dev 5/20 (round 5), final 12/100 (0.07-0.20) | 0 | 0 |
 | Nemotron 3.5 Super VL (OpenRouter free) | 0 | 0 | 0 |
-| Gemma 4 26B-A4B (Gemini API) | dev 1/20 (round 3), final being scored | dev 0, final being scored | dev running |
+| Gemma 4 26B-A4B (Gemini API) | dev 1/20 (round 3), final 1/100 (0.00-0.05) | 0 | 0 (round 5: Gemini `MALFORMED_RESPONSE`, no text) |
 
 - Cost $0.
 - **Failure modes:**
-  - array-shape crashes: 8 of the 27 Gemma rounds crashed on every scene;
+  - array-shape crashes: 8 of the 29 scored Gemma rounds crashed on every scene;
   - Gemma 4 31B's slot program stopped at its first, single-yaw grasp pose in 62 of 72 `unreachable` scenes, where the
     reference program enumerates grasp options;
   - Nemotron 3.5 Super VL was cut off at 32k output with no program in 8 of 15 rounds.
