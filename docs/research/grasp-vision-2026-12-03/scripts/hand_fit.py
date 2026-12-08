@@ -44,7 +44,27 @@ THUMB = (13, 14, 15)
 DEFAULTS = dict(w2d=1.0, w3d=0.3, wpen=10.0, wcon=1.0, wtemp=1.0, wprior=1.0, sigma_px=8.0, sigma_3d=0.02,
                 pull_mm=15.0, tol_mm=2.0, sig_temp=0.005, sig_flex=0.6, sig_abd=0.15, sig_twist=0.08,
                 sig_thumb=0.4, sig_root=0.3, sig_t=0.03, outer=8, inner=25, lr=0.02, tcap_mm=None, wcap=10.0,
-                pull_verts=None)
+                pull_verts=None, tprior=None, wtprior=1.0)
+
+# GC8 (stepGC8_prereg.md, 2026-12-08): grasp-type finger prior. Bend angles at the finger and thumb joints from the 21
+# joints (OpenPose order; fingertips = TIP_VERT vertices, as forward()); cfg 'tprior' = (mu (15,), sig (15,)) in radians
+# for the hold's image grasp type, learned from HOGraspNet hands (gc8_prior.py); the term is
+# sum over angles ((angle - mu) / sig)^2, mean over frames, weight wtprior. None = off (the frozen fit).
+BEND = [(0, 5, 6), (5, 6, 7), (6, 7, 8), (0, 9, 10), (9, 10, 11), (10, 11, 12), (0, 13, 14), (13, 14, 15), (14, 15, 16),
+        (0, 17, 18), (17, 18, 19), (18, 19, 20), (0, 1, 2), (1, 2, 3), (2, 3, 4)]   # (a, b, c): angle at b of a->b, b->c
+
+
+def bend_angles_np(J):
+    """(..., 21, 3) -> (..., 15) radians, unsigned, same as the torch term."""
+    J = np.asarray(J, float); a, b, c = (np.array(x) for x in zip(*BEND))
+    u, v = J[..., b, :] - J[..., a, :], J[..., c, :] - J[..., b, :]
+    return np.arctan2(np.sqrt((np.cross(u, v) ** 2).sum(-1) + 1e-12), (u * v).sum(-1))
+
+
+def bend_angles(J):
+    a, b, c = (list(x) for x in zip(*BEND))
+    u, v = J[..., b, :] - J[..., a, :], J[..., c, :] - J[..., b, :]
+    return torch.atan2(torch.sqrt((torch.linalg.cross(u, v) ** 2).sum(-1) + 1e-12), (u * v).sum(-1))
 
 
 class ScanN:
@@ -147,6 +167,7 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
     opt = torch.optim.Adam([r0, t, th], lr=c['lr'])
     tol, pull = c['tol_mm'] / 1000, c['pull_mm'] / 1000
     allow = np.ones(V0.shape[1], bool) if c['pull_verts'] is None else np.asarray(c['pull_verts'], bool)
+    tp = None if c['tprior'] is None else tuple(torch.tensor(np.asarray(x, float), dtype=dt) for x in c['tprior'])
 
     def huber(x, d):
         return torch.where(x < d, 0.5 * x ** 2, d * (x - 0.5 * d))
@@ -167,11 +188,13 @@ def fit_hold(V0, J21, W, scan, to_cam, uvn, m2d, f_px, J3d, m3d, consec, cfg=Non
         if c['tcap_mm'] is not None:   # stereo frames: the hand stays within tcap of its stereo-anchored start
             L['cap'] = ((torch.relu(torch.linalg.norm(t[m3], dim=1) - c['tcap_mm'] / 1000) / 0.005) ** 2).mean() \
                 if m3.any() else torch.zeros((), dtype=dt)
+        if tp is not None:
+            L['tprior'] = (((bend_angles(J) - tp[0]) / tp[1]) ** 2).sum(-1).mean()
         L['prior'] = ((th / sig) ** 2).sum((1, 2)).mean() + (r0 ** 2).sum(1).mean() / c['sig_root'] ** 2 \
             + (t ** 2).sum(1).mean() / c['sig_t'] ** 2
         return L
 
-    W8 = {k: c['w' + k] for k in ('2d', '3d', 'pen', 'con', 'temp', 'prior', 'cap')}
+    W8 = {k: c['w' + k] for k in ('2d', '3d', 'pen', 'con', 'temp', 'prior', 'cap', 'tprior')}
     hist = []
     for it in range(c['outer']):
         with torch.no_grad():

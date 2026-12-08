@@ -50,6 +50,8 @@ is within [-5, +2] mm replaces WiLoR's monocular depth; none -> unchanged. Infer
 Usage: python pressure_map.py --box WILOR_HACO_DIR --split SPLIT.json --gt T3_PUBLIC --scans SCAN_ROOT
        --lib MESH_LIBRARY_DIR --out OUT.json [--dump DIR] [--scan_fit] [--anchor] [--eps 18,39]
 --dump writes per-frame contact points (MANO-derived: never to git or chat) as npz files.
+--type_prior JSON (GC8, 2026-12-08, stepGC8_prereg.md): per hold, a grasp-type finger prior (bend-angle mean and
+spread of the hold's image-type cell, from HOGraspNet hands) added to fit A (hand_fit cfg 'tprior').
 --start_dump DIR (GC7, 2026-12-08): as --hand_dump, but the hand fit A starts from (T: placement B + translation fit),
 before the articulated fit.
 --hand_dump DIR (GC, grasp classification, 2026-12-07): per hold, the fitted hand A of every matched frame (778 vertices and 21 joints in OUR
@@ -322,6 +324,11 @@ def episode(ep, spec, box, aux, gt_root, scan_root, lib, surf, scan_s, args, dum
             cfgA = FROZEN if region == 'all' else {**FROZEN, 'pull_verts': pull_mask(aux, region)}
             if region != 'all':
                 h['pull_region'] = region
+            tpc = getattr(args, 'tprior', {}).get('holds', {}).get(f'{ep}:{side}:{obj}:{a0}')
+            if tpc is not None:   # GC8: grasp-type finger prior for fit A (cell from the image type)
+                cc = args.tprior['cells'][str(tpc)]
+                cfgA = {**cfgA, 'tprior': (cc['mu'], cc['sig'])}
+                h['type_prior_cell'] = tpc
             fits = {'A': (np.stack([x['T'][0] for x in Fr]), np.stack([x['T'][1] for x in Fr]), surf[obj], cfgA),
                     'F0': (np.stack([x['B'][0] for x in Fr]), np.stack([x['B'][1] for x in Fr]), surf[obj], FREE)}
             if args.scan_fit:
@@ -542,6 +549,7 @@ def main():
                     help='GC2: vertices the fit A contact pull may act on (default all = the frozen fit)')
     ap.add_argument('--pull_by_hold', default='', help='GC2: JSON {"ep:side:object:start": region} overriding --pull_region')
     ap.add_argument('--fit_report', action='store_true', help='GC2: add fit_quality_A per hold')
+    ap.add_argument('--type_prior', default='', help='GC8: JSON {"cells": {cell: {"mu", "sig"}}, "holds": {"ep:side:object:start": cell}}')
     ap.add_argument('--start_dump', default='', help='GC7: dump the starting hand of fit A (T = B + translation fit) per hold')
     ap.add_argument('--scan_fit', action='store_true')
     ap.add_argument('--anchor', action=argparse.BooleanOptionalAction, default=True,
@@ -552,6 +560,7 @@ def main():
                     'to the name only; X absorbs any in-plane flip)')
     a = ap.parse_args()
     a.pull_by = json.load(open(a.pull_by_hold)) if a.pull_by_hold else {}
+    a.tprior = json.load(open(a.type_prior)) if a.type_prior else {}
     a.alias = {}
     for it in filter(None, a.gt_alias.split(';')):
         e_, rest = it.split(':'); o_, g_ = rest.split('=')

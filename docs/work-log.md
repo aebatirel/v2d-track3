@@ -7870,3 +7870,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   subjects via the dataset's download_data.py --type 3 + unzip_data.py, `hog_extract.py` to compact npz
   ($S/hogx/npz, scratch), raw deleted (GC5's 5 subjects kept). GC5's 5 subjects extracted first (182 npz, 34 MB).
 - GC7 frozen: `stepGC7_prereg.md`, `scripts/gc7_score.py`, `pressure_map.py --start_dump`, `gc2_run.sh` arm S.
+
+## 2026-12-08 12:20 UTC: GC8 / GC9 frozen (before GC7's result)
+- Literature: Suzuki et al. 2025 (arXiv 2510.00506, HTML): taxonomy-conditioned diffusion prior on HOGraspNet refines
+  HaMeR (PA-MPJPE 19.0 → 16.4 mm under heavy occlusion); VLM taxonomy reading "highly challenging".
+- Frozen: `stepGC8_prereg.md`; `hand_fit.py` cfg `tprior` / `wtprior` (+ `bend_angles`, off by default = frozen fit
+  unchanged); `pressure_map.py --type_prior`; `gc8_prior.py`; `gc9_features.py`; `gc9_classifier.py`.
+- Fetch issue: S01–S09 folders are zero-padded (`_S01_`), `hog_fetch.sh` globbed `_S1_` → "no sequences"; raw data is on
+  disk, extract by hand after the fetch (the running script is not edited while it runs). Download speed ~100 MB/s;
+  extraction is CPU-bound and shares the 4 cores with arm S.
+- HistGradientBoosting stalled under CPU oversubscription (12 min for a 10k-frame crash test); OMP_NUM_THREADS=1 → 7 s.
