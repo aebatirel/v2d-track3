@@ -6094,3 +6094,15 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   `v2d_demo/results/slot_window/dev_7500_*`.
 - **Then, once:** the chosen window on a new fresh range, 17100-17199, never used before, with the current window on
   the same seeds for comparison. No tuning on fresh seeds.
+
+## 2026-12-08: is the action-library approach novel? (owner's question)
+- **Method:** a research agent read arXiv abstracts and project pages; I checked 10 of the 2026 arXiv IDs against the
+  arXiv API (all exist, titles match) and read the abstracts of CaP-X, SO-101 Bench, FORCA and Contact Harness. Note:
+  `docs/research/novelty-action-library-2026-12-08.md`.
+- **Answer:** the approach is not novel; its setting and one result may be.
+  - Not novel: LLM code against a documented API (Code as Policies 2022 onward); model-tier benchmarks with ground
+    truth kept from inference (CaP-X, 2026); LLM code on an SO-101 (SO-101 Bench, 2026); video to program
+    (Demo2Code, RoboPro, NeSyCR).
+  - Possibly new: sensorless contact-rich tasks on a hobby arm (existing contact work uses force/torque sensors),
+    and the ablation that the video numbers do not drive success.
+- **Consequence:** the planned tier test is a practical model choice, not a research first.
