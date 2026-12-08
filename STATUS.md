@@ -1,5 +1,19 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-08 (evening): real-arm readiness check (owner has the SO-101 follower and computer set up)
+- **Ready for the real arm:** only the pick-and-place home kit (so101-viz `v2d_demo/home/`). The pour, lid and slot
+  programs are sim-only: the action library has no real-arm backend and needs a depth point cloud.
+- **Checked today (code a4960f1):**
+  - the five steps in simulation, seed 7: object set down 5 mm from the target;
+  - a fresh install exactly as the README says: Python 3.13, LeRobot 0.7.0 (newest), MuJoCo 4.1.0, OpenCV 4.13;
+    `test_lerobot` 3/3 through LeRobot's `SO101Follower`.
+- **README fixed:**
+  - clone with `-b claude/sharp-hawking-6an1uy`, because `main` has no kit;
+  - LeRobot 0.7 reads the calibration from `calibration/robots/so_follower/<id>.json`. A file from an older LeRobot
+    under `so101_follower/` is not found, and connecting would start LeRobot's own calibration.
+- **The owner runs the steps themselves:** they need hands on the arm. The owner's computer is not attached to this
+  session. The arm moves only when the owner runs step 5 with `--execute`.
+
 ## 2026-12-08 (later): slot twist fixed and adopted; LLM test rep 1 on free models scored; Qwen waits; industrial novelty answered
 - **Owner's asks:**
   - investigate the slot "twisted" failures, on dev seeds only, CPU;

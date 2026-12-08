@@ -6286,3 +6286,16 @@ unchanged to 3fa9ad0): slot, lid and pour each 100/100 (Wilson 0.96-1.00).
 
 **Qwen:** still blocked on credit. The HF router credential was declined. Proposed: self-host on one Vast 48 GB GPU,
 about $2-4 of the existing credit; waiting for the owner.
+
+## 2026-12-08: real-arm readiness check for the home kit (so101-viz a4960f1)
+
+- The owner set up their SO-101 follower and computer and asked whether the repo is ready for the real test.
+- **Only the home kit (pick and place, webcam) has a real-arm path.** The pour, lid and slot programs need a depth point
+  cloud, and the action library has no hardware backend.
+- **Checks, CPU, no cost:**
+  - steps 1, 3, 4, 5 with `--sim 7`: camera leave-one-out median 3.3 mm, object found, set down 5 mm from target;
+  - a fresh venv with the README install (Python 3.13, LeRobot 0.7.0, MuJoCo 4.1.0, OpenCV 4.13):
+    `python -m home.test_lerobot` passed 3/3, placement 9.2, 11.0 and 2.8 mm; read error 0.044°, clip 8°.
+- **README fixes:**
+  - the clone command now names the branch, because `main` has no `v2d_demo/home`;
+  - a note on LeRobot 0.7's calibration path (`robots/so_follower/<id>.json`; older versions used `so101_follower`).
