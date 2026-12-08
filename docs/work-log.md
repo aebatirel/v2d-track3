@@ -7908,3 +7908,17 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Arm P: `G=$G bash scripts/gc2_run.sh P` (bbmhk0whn), started 13:29:52, commit a5570e94.
 - GC9: `OMP_NUM_THREADS=1 python -I scripts/gc9_classifier.py train $S/gc9/feat_all.npz feix_taxonomy.csv
   $S/gc9/models $S/gc9/gc9_train.json` (bln232jun).
+
+## 2026-12-08 13:31 UTC: GC9 scored
+- `gc9_classifier.py train` (OMP 1, ~2 min, rc 0): 419,876 train frames (80 subjects), 101,516 test frames (19
+  subjects).
+  - pose_contact: trial κ 0.89 [0.871, 0.909], accuracy 0.936, frame κ 0.827, power-vs-not κ 0.895 → H-GC9 not
+    falsified.
+  - pose: trial κ 0.782 [0.756, 0.809], accuracy 0.873.
+- `gc9_classifier.py apply ... B=$G/gc2/B/hand_b,$G/gc2/B/hand_d S=$G/gc2/S/start_b,$G/gc2/S/start_d`, out
+  `$S/gc9/gc9_apply_BS.json`.
+  - B pose_contact: κ4 vs GL 0.341 → H-GC9b falsified. It predicts power 34 / precision 9 / intermediate 4.
+  - B pose: κ4 0.365, power κ vs GL 0.523, vs Gemini 0.471.
+  - S pose_contact 0.296; S pose 0.367.
+- Post-hoc (`$S/gc9/objbase.py`, scratch): object-majority class from train trials gives test κ 0.411, accuracy 0.663.
+  The classifier's 0.89 is well above what object identity alone gives.

@@ -1841,3 +1841,14 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   fallback.
 - Arm P (`G=$G bash scripts/gc2_run.sh P`, bbmhk0whn) started 13:29:52 at a5570e94. GC9 `train` (bln232jun) runs in
   parallel.
+
+## 2026-12-08 13:31 UTC: GC9 RESULT (learned grasp-type classifier)
+- **H-GC9 not falsified:** pose + contact model on 19 held-out HOGraspNet subjects reaches trial κ **0.89**
+  [0.871, 0.909], accuracy 0.936 (2,830 trials). The pose-only model reaches κ 0.78.
+  - So grasp type IS readable from a correct hand by a learned model; the frozen rules gave κ 0.089 (GC5).
+  - Post-hoc baseline: object identity alone gives κ 0.41.
+- **H-GC9b falsified:** the same model on OUR fitted hands (GC2 arm B) vs GL consensus gives κ4 **0.341** (< 0.40).
+  - It calls 34 of 47 holds power.
+  - Pose-only on our hands: κ4 0.365, power κ 0.52 vs GL.
+  - Starting hands (arm S): 0.296 (pose + contact), 0.367 (pose).
+- Arm P (GC8) running since 13:29:52, ETA ~14:15.
