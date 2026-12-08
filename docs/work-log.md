@@ -6081,3 +6081,16 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
 - **Next (needs the owner):** the LLM model-tier test. It needs an Anthropic API key here and spend approval;
   estimated $40-80.
 - **Cost:** CPU only.
+
+## 2026-12-08: slot second-look window fix (so101-viz 9fac21b; in progress)
+- **Ask (owner):** "go ahead with the slot window fix".
+- **Hypothesis:** a window of half B's measured length + 12 mm (the largest along-B offset accepted) + 6 mm
+  (`window='far_end'`) restores the along-B accuracy lost by the leak fix (0.6 x measured length cut off B's far end
+  on 7 of 100 fresh seeds; along-B error up to 3.4 mm against 0.9 mm with the true length).
+- **Falsified if,** on dev seeds, the along-B error on the cut-off seeds does not return to about 1 mm, or success,
+  accuracy or any other seed's along-B error gets worse.
+- **Dev runs** (seeds 7500-7699: 7500-7599 were slot's dev seeds, 7600-7699 unused; CPU, 4 workers): window='length'
+  (current), 'far_end', and the true-length reference (`leak_check.py`), into so101-viz
+  `v2d_demo/results/slot_window/dev_7500_*`.
+- **Then, once:** the chosen window on a new fresh range, 17100-17199, never used before, with the current window on
+  the same seeds for comparison. No tuning on fresh seeds.
