@@ -6144,3 +6144,39 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   - Possible product gaps: video to qualified program (no vendor found does this); an acceptance report with trial
     counts planned against targets such as 99.5 %; frozen, readable programs.
   - Showing ≥ 99.5 % needs about 600 failure-free trials. Our 195/200 slot result tops out at 98.9 %.
+
+## 2026-12-08: slot twisted failures, cause (dev seeds 7500-7999, CPU)
+
+**Diagnostic run:** `slot_lib`, 500 seeds from 7500, code 1672a6b, with B's true pose logged per phase.
+- Result: 495/500. Failures: 7560, 7685, 7735 and 7797 twisted; 7864 perception.
+- Output: `results/slot_twist/dev_7500_500`; analysis in `analyse_twist.py` and `analysis_dev_7500_500.txt`.
+
+**Two mechanisms:**
+- **Release, 3 seeds.**
+  - At 'descended', B is pitched 2-9° along its length.
+  - When the jaw opens, B falls flat and turns 4.0-6.5°.
+  - Turn at opening across all successes: p95 1.2°.
+- **Lift, 7797.** B turns 12° while the gripper lifts. The contact trace (`trace_contacts.py`) shows the fixed pad
+  touching B's face with 2.4 N.
+
+**The pitch comes from pushing.**
+- The descent's worst tracking error correlates with pitch (r = 0.67) and with the turn at opening (r = 0.55).
+- Below 2 mm tracking error (382 seeds), the largest turn at opening is 1.8°.
+- The tick trace (`trace_descent.py`):
+  - B is held on A's lead-in about 18-20 mm up, while the video profile pauses;
+  - the command then goes 5-12 mm further down;
+  - B pivots in the pads (the grip is 2.4 cm off the contact) and ends pitched and short of its seat.
+- **Trigger:** the along-A residual after the second look. Median 0.8, p90 1.9, max 3.8 mm, against 1 mm clearance.
+  No seed with a residual under 0.5 mm pushes or turns.
+
+**Candidate fixes, as options with defaults identical (checked on 7500, 7685, 7797: identical logs).**
+- **Guarded descent, `push_max` (a1f8a9b).** On 4 seeds at 2 mm: 7735 fixed, 7560 still twisted, 7685 not_seated.
+  - 500-seed run: `results/slot_twist/dev_7500_push2`.
+- **`verify` (b2c78a0).** After release, measure B's crossing from its top edge. Above 2.5°, re-grip B and turn it
+  back about the joint.
+  - Measured against true: 5.12/5.27, 5.88/6.98, 5.33/5.46, 13.76/13.4 deg.
+  - Fixed 7560, 7685 and 7735 (final 1.2, 0.6, 1.7°).
+  - 7797 not fixed: B did not turn when gripped.
+- **`step_off`, 5 mm instead of 2 (b2c78a0).** This centres the open jaws on B (gap 17 mm, board 7 mm). It fixed 7797
+  (1.4°; 2.3° with 4 mm).
+- **Running:** dev arms `step_off=0.005` and `step_off=0.005` plus `verify`, on 7500-7999.

@@ -1,5 +1,37 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-08 (later): slot twisted failures, LLM test set-up, industrial novelty (in progress)
+- **Owner's asks:**
+  - investigate the slot "twisted" failures, on dev seeds only, CPU;
+  - test several LLMs via OpenRouter;
+  - a novelty answer for a larger industrial arm.
+- **Twist cause, found on dev seeds 7500-7999 (500 seeds: 495 OK, 4 twisted, 1 perception):**
+  - **Release (3 of 4: 7560, 7685, 7735).** The along-A error left after the second look (median 0.8 mm, p90
+    1.9 mm) exceeds the slot clearance (1 mm), so B lands on A's lead-in. The descent keeps commanding down, up to
+    12 mm past where B is held. The jaw pushes, and B pivots in the pads: the grip is 2.4 cm from the contact. B ends
+    pitched 2-9° and short of its seat. On release it falls flat and turns 4-6.5° in the slots' play (about ±15°).
+  - **Lift drag (1 of 4: 7797).** The fixed pad, only 2 mm off B's face, catches B during the lift and turns it 12°.
+  - Tracking error during the descent is r = 0.67 with B's pitch. All twisted seeds are in its top 10 %.
+- **Fixes, as options (defaults unchanged):**
+  - Guarded descent (`push_max`): on 4 seeds it traded twisted for not_seated. 500-seed run in progress.
+  - `verify`: after release, the camera measures B's crossing (within about 1° of the truth). Above 2.5°, the arm
+    re-grips B and turns it back. It fixed 7560, 7685 and 7735.
+  - `step_off` 5 mm, centring the open jaws on B: it fixed 7797.
+  - Dev arms running: `step_off=0.005`, then that plus `verify`. Then one fresh confirmation (a new range) against
+    the current default.
+- **Industrial novelty:** answered, `docs/research/novelty-industrial-2026-12-08.md`.
+  - Not novel as research: RESET (arXiv 2611.31894) covers nearly the whole chain.
+  - The sensorless angle is lost on an industrial arm.
+  - Possible product gaps: video to qualified program; an acceptance report with trial counts planned for targets
+    like 99.5 % (about 600 failure-free trials); frozen, readable programs.
+- **LLM test:**
+  - The OpenRouter key works, but the account has $0 credits (free tier). Only free models run until credits are
+    added.
+  - Built so far:
+    - harness: a robot proxy limited to the API.md names, a wall-clock limit, a diagnostics switch;
+    - `llm_test/check_program.py` (static check; the three reference programs pass).
+  - Next: the specs, the runner, a free-model pilot.
+
 ## 2026-12-08: action library, the pour, lid and slot tasks as short programs (so101-viz `v2d_demo/actions/`, `programs/`; done in sim)
 - **Ask (owner):** build the action library an LLM would write task programs against, rewrite the three tasks on it
   and check that nothing changed.
