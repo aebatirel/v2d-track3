@@ -39,6 +39,10 @@
   torsional grip (0.01 m per unit μ). At 0.0033 it scored 73/100, at 0 it scored 53-56/100: the cup turns 10-18° in the
   jaws. Friction μ itself hardly matters (0.6-1.0: 99/100; 0.15-0.4: 98/100). The pick-and-place, lid and slot tasks
   still use pad friction 1.0 and have not been re-measured.
+- **Demo effect (2026-12-08, owner's question):** so101-viz e380e8a. With every video number replaced by a generic value,
+  the scores were pour 100/100, lid 98/100, slot 99/100: the same as with the video, at the same accuracy. The video
+  sets the style and timing of the motion (section 4 edits), not success. Cup task: planner = learned = 98/100; a
+  literal copy of the hand path scored 21/100.
 - **Next:** the owner tries `--sim` and `test_lerobot` at home, then steps 1-5. Offered to attach their computer to
   help live; the robot moves only with their go-ahead.
 

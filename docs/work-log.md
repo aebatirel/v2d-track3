@@ -5989,3 +5989,28 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   the grip.
 - **Same pad-friction flaw, not re-measured:** pick-and-place (98/100), lid (98/100), slot (99/100).
 - **Cost:** CPU only.
+
+## 2026-12-08: how much does the demonstration matter? (so101-viz `v2d_demo/results/demo_effect/`)
+- **Ask (owner):** how much effect did the demonstration we gave have?
+- **Test.** `make_generic_skills.py` (7e3926f) replaces every number the pour, lid and slot tasks read from the
+  video with a round value chosen without it. The values were fixed before any run. The video's sizes, which are
+  used only for scaling, cancel out.
+  - pour: min-jerk tilt up/hold/back (40/20/40 %), 2.0 s;
+  - lid: set-aside 1.5 D, lift 0.25 D, hover 0.10 D, descent 0.15 D/s, straight up-across-down paths, 2.0/1.5 s;
+  - slot: line-up 1.1 board heights, constant-speed descent, 2.0 s.
+- **Runs.** Published fresh seeds, original grip model, CPU, 4 workers, about 2-3 min each. Command:
+  `python -m sim.run_trials --task <t> --n 100 --seed0 <s> --workers 4 --out results/demo_effect/<t>_generic --opt "skill=$(cat demos_generic/skill_<t>_generic.json)"`.
+
+  | task | video | no video | failed seeds | accuracy |
+  |---|---|---|---|---|
+  | pour | 100 | 100 | same | poured 1.0 / spilled 0, both |
+  | lid | 98 | 98 | 15189 both; 15155 vs 15136 | seat offset 2.0 vs 2.2 mm |
+  | slot | 99 | 99 | 17046 both | crossing 0.6 vs 0.6°, slot 0.8 vs 0.7 mm |
+
+  Only the durations changed: -0.9, +2.2 and -2.9 s.
+- **Conclusion.** The video's numbers are not load-bearing for success in these tasks. The task programs (perception,
+  grasp, checks, admittance) carry it; the video sets the style and timing and named the task. Two video numbers
+  were harmful and had been overridden: the pour's 81° peak and its lip height.
+  - Cup task (section 4): planner 98 = learned 98; edits change the shape as intended; a literal copy scored 21/100.
+  - Limits: one generic set per task, 100 seeds, sim only.
+- **Cost:** CPU only.
