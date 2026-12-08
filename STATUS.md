@@ -1793,3 +1793,15 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
   visualization; rebuild matches the dataset's joints to 0.0 mm median), `scripts/gc5_score.py`.
 - H-GC5: κ(frozen rules at 10 mm, label coarse) ≥ 0.40 over trials; H-GC5b: precision trials' proximal contact
   < 0.80 (fitted hands: 0.93).
+
+## 2026-12-08 11:54 UTC: GC5 RESULT (HOGraspNet, option 2) (`docs/research/grasp-vision-2026-12-03/results/gc5-hog-20261208/README.md`)
+- **H-GC5 falsified:** the frozen rules on HOGraspNet's well-fitted hands give κ 0.089 (CI 0.035–0.146; 363 trials,
+  182 sequences; power vs not 0.22). So GC's failure is not only the fit: the rules fail on correct hands too.
+- **H-GC5b not falsified:** true precision grasps touch with the proximal index / middle segments in 0.45 of frames
+  (our fitted hands 0.93); palm 0.00 on precision vs 0.56 on power (AUROC 0.71). The fitted fingers are wrong as well.
+- Post-hoc: opposition from mean contact normals misses pinches (thumb–finger angle median 96° on precision vs 136°
+  on power; fingertip normals point along the finger). 193 of 363 trials → 'other'. Loosening the angle to 70° gives
+  κ 0.23 at best.
+- Consequence: type from images (Gemini κ 0.50 / 0.75 power), not hand rules. Fix the finger pose for where-to-press.
+  New hypotheses H-GC8 (per-type finger prior from HOGraspNet) and H-GC9 (learned classifier, subject-held-out), not
+  run. $0.

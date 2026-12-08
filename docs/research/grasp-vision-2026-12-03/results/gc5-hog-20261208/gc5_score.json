@@ -1,0 +1,249 @@
+{
+ "verdicts": {
+  "H-GC5": {
+   "kappa4": 0.089,
+   "ci95": [
+    0.035,
+    0.146
+   ],
+   "n_trials": 363,
+   "n_sequences": 182,
+   "accuracy": 0.3,
+   "verdict": "falsified"
+  },
+  "H-GC5b": {
+   "stat": 0.447,
+   "n": 133,
+   "gc_fitted_hands": 0.93,
+   "verdict": "not falsified"
+  }
+ },
+ "descriptive": {
+  "label_coarse": {
+   "power": 198,
+   "precision": 133,
+   "intermediate": 32
+  },
+  "rule_coarse": {
+   "other": 193,
+   "power": 129,
+   "precision": 37,
+   "intermediate": 4
+  },
+  "no_selected_frame": 0,
+  "confusion_rule_vs_label": {
+   "intermediate|intermediate": 4,
+   "other|intermediate": 6,
+   "other|power": 89,
+   "other|precision": 98,
+   "power|intermediate": 17,
+   "power|power": 91,
+   "power|precision": 21,
+   "precision|intermediate": 5,
+   "precision|power": 18,
+   "precision|precision": 14
+  },
+  "kappa_power": {
+   "kappa": 0.222,
+   "ci95": [
+    0.093,
+    0.34
+   ]
+  },
+  "majority_baseline_accuracy": 0.545,
+  "by_feix": {
+   "1 Large Diameter (Power, Palm)": {
+    "other": 18,
+    "power": 2
+   },
+   "2 Small Diameter (Power, Palm)": {
+    "power": 6
+   },
+   "3 Medium Wrap (Power, Palm)": {
+    "power": 2
+   },
+   "4 Adducted Thumb (Power, Palm)": {
+    "power": 13,
+    "other": 1
+   },
+   "5 Light Tool (Power, Palm)": {
+    "power": 10
+   },
+   "7 Prismatic 3 Finger (Precision, Pad)": {
+    "other": 9
+   },
+   "9 Palmar Pinch (Precision, Pad)": {
+    "other": 4
+   },
+   "10 Power Disk (Power, Palm)": {
+    "other": 2,
+    "power": 4
+   },
+   "11 Power Sphere (Power, Palm)": {
+    "power": 6
+   },
+   "12 Precision Disk (Precision, Pad)": {
+    "other": 34,
+    "precision": 2
+   },
+   "13 Precision Sphere (Precision, Pad)": {
+    "other": 3,
+    "power": 4,
+    "precision": 1
+   },
+   "14 Tripod (Precision, Pad)": {
+    "power": 4,
+    "other": 14,
+    "precision": 4
+   },
+   "16 Lateral (Intermediate, Side)": {
+    "power": 15,
+    "other": 4,
+    "precision": 5,
+    "intermediate": 4
+   },
+   "17 Index Finger Extension (Power, Palm)": {
+    "precision": 2,
+    "power": 20
+   },
+   "18 Extension Type (Power, Pad)": {
+    "other": 16,
+    "power": 8,
+    "precision": 8
+   },
+   "19 Distal Type (Power, Pad)": {
+    "other": 24,
+    "precision": 3,
+    "power": 5
+   },
+   "20 Writing Tripod (Precision, Side)": {
+    "power": 8,
+    "precision": 7,
+    "other": 1
+   },
+   "22 Parallel Extension (Precision, Pad)": {
+    "other": 11,
+    "power": 3
+   },
+   "24 Tip Pinch (Precision, Pad)": {
+    "other": 11,
+    "power": 1
+   },
+   "25 Lateral Tripod (Intermediate, Side)": {
+    "other": 2
+   },
+   "26 Sphere 4 Finger (Power, Pad)": {
+    "power": 2
+   },
+   "27 Quadpod (Precision, Pad)": {
+    "other": 2
+   },
+   "28 Sphere 3 Finger (Power, Pad)": {
+    "power": 7,
+    "other": 3
+   },
+   "29 Stick (Intermediate, Side)": {
+    "power": 2
+   },
+   "30 Palmar (Power, Palm)": {
+    "power": 4,
+    "other": 1,
+    "precision": 5
+   },
+   "31 Ring (Power, Pad)": {
+    "other": 24,
+    "power": 2
+   },
+   "33 Inferior Pincer (Precision, Pad)": {
+    "other": 9,
+    "power": 1
+   }
+  },
+  "cell17_agree": {
+   "n": 363,
+   "agree": 18
+  },
+  "opposition_agree": {
+   "n": 363,
+   "agree": 70
+  },
+  "thumb_agree": {
+   "n": 363,
+   "agree": 118
+  },
+  "touch_by_label": {
+   "power": {
+    "palm": 0.556,
+    "thumb": 0.948,
+    "index": 0.952,
+    "middle": 0.901,
+    "ring": 0.884,
+    "pinky": 0.778,
+    "index_prox": 0.774,
+    "middle_prox": 0.709,
+    "ring_prox": 0.658,
+    "pinky_prox": 0.396
+   },
+   "intermediate": {
+    "palm": 0.148,
+    "thumb": 0.899,
+    "index": 1.0,
+    "middle": 0.776,
+    "ring": 0.044,
+    "pinky": 0.0,
+    "index_prox": 1.0,
+    "middle_prox": 0.524,
+    "ring_prox": 0.0,
+    "pinky_prox": 0.0
+   },
+   "precision": {
+    "palm": 0.0,
+    "thumb": 0.971,
+    "index": 0.969,
+    "middle": 0.923,
+    "ring": 0.727,
+    "pinky": 0.071,
+    "index_prox": 0.56,
+    "middle_prox": 0.368,
+    "ring_prox": 0.149,
+    "pinky_prox": 0.0
+   }
+  },
+  "palm_touch_auroc_power_vs_not": 0.706,
+  "frames_per_trial_selected_median": 31.0,
+  "variants": {
+   "6mm": {
+    "kappa4": 0.125,
+    "kappa_power": 0.25,
+    "rule_coarse": {
+     "other": 199,
+     "power": 94,
+     "precision": 55,
+     "intermediate": 15
+    },
+    "prox_precision_stat": 0.214
+   },
+   "14mm": {
+    "kappa4": 0.074,
+    "kappa_power": 0.217,
+    "rule_coarse": {
+     "other": 202,
+     "power": 141,
+     "precision": 20
+    },
+    "prox_precision_stat": 0.604
+   },
+   "contact_map": {
+    "kappa4": 0.077,
+    "kappa_power": 0.187,
+    "rule_coarse": {
+     "other": 213,
+     "power": 109,
+     "precision": 34,
+     "intermediate": 7
+    },
+    "prox_precision_stat": 0.406
+   }
+  }
+ }
+}

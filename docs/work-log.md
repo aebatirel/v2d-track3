@@ -7852,3 +7852,13 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 - Literature: HOGraspNet paper (arXiv 2409.04033, HTML) — their CoMA-based classifier with per-vertex contact: 0.88
   accuracy on 28 classes (S0); contact map details in the supplement (not read).
 - Smoke: `run` on one sequence (output hidden); scorer on a constant dummy (κ 0).
+
+## 2026-12-08 11:54 UTC: GC5 run and scored
+- `gc5_hog.py run` 11:48:03, 89 s, exit 0 (363 trials, 12,741 frames, 12,103 selected at 10 mm); `verify` on all
+  frames: joint error median 0.0, max 0.281 mm; all right hands. Commit 8f68c4b5 (frozen code).
+- `gc5_score.py`: H-GC5 κ4 0.089 [0.035, 0.146] → falsified; H-GC5b 0.447 → not falsified. Rule classes: other 193,
+  power 129, precision 37, intermediate 4 (labels: power 198, precision 133, intermediate 32). Variants 6 / 14 mm /
+  contact map: κ 0.125 / 0.074 / 0.077.
+- Post-hoc `gc5_posthoc.py` (84 s): thumb–finger push-direction angle by class (power 136°, precision 96°,
+  intermediate 154°); OPP_DEG sweep 70–110°: κ4 0.23 / 0.20 / 0.17 / 0.12 / 0.089 (tuned on test data; not adopted).
+- Results `results/gc5-hog-20261208/` (aggregates only); per-trial output in scratch (`$S/gc5/gc5_out.json`).

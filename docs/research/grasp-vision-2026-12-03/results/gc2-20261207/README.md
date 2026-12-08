@@ -93,6 +93,8 @@ Contact share of frames, median over GL-consensus holds (10 mm):
     not proximal-finger contact.
 
 ## (2) Rules on correct hands: blocked
+- **Update 2026-12-08:** run on HOGraspNet after the owner's data link (`../gc5-hog-20261208/README.md`): H-GC5
+  falsified (κ 0.089); true precision grasps touch with the proximal segments in 0.45 of frames.
 - **HOGraspNet:** needs the owner's access-form URL in the HF store (`private/hograspnet_url.txt`); not there yet.
 - **YCB-Affordance** (Corona et al., CVPR 2020: hand-posed MANO grasps with Feix labels on the YCB models;
   research-only):
