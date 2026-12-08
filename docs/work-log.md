@@ -6034,7 +6034,7 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
   simulator for each model tier, scored on fresh seeds. No runs made.
 - **Cost:** CPU only (log analysis).
 
-## 2026-12-08: action library; pour, lid and slot rewritten as short programs (so101-viz a81d425, 9b73c1e)
+## 2026-12-08: action library; pour, lid and slot rewritten as short programs (so101-viz a81d425, 9b73c1e, 9815bc7)
 - **Ask (owner):** after the library outline ("what would this action library include?"): "okay go ahead". Build
   it, rewrite the three tasks on it, and check that the scores are unchanged on the same seeds.
 - **Built** (so101-viz `v2d_demo/`):
@@ -6069,7 +6069,8 @@ All runs: cloud-session container CPU, no rental, $0. Commands and per-run table
     fields the program adds for the harness). So the leak fix accounts for every difference.
 - **Harness diagnostic fixed:** my first harness computed `true_off_before_mm` along the true A axis; the original
   uses the measured axis, which can point the other way. Log only, no effect on the robot. Slot rerun with the fix:
-  `results/library/library_slot_17000_v2` (running at the time of writing).
+  `results/library/library_slot_17000_v2`: 99/100, results identical to the first run on all 100 seeds; against the
+  original, logs differ only on the 7 leak seeds, with that field included.
 - **Size against my guesses:**
   - The programs are 152-172 code lines (guessed 60-120). Logging and overlays are only 13-22 of them; the rest is
     task-specific planning, checks and retries.
