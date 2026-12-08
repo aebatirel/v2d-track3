@@ -7952,3 +7952,12 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
 ## 2026-12-08 15:54 UTC: GC10 arms T and TT done; TTP running
 - `G=$G bash scripts/gc2_run.sh T TT` (b5vp3u8n3): 14:47–15:54:39, 32 splits, all rc 0, commit 5d147592.
 - `G=$G bash scripts/gc2_run.sh TTP` (b00f9g9fg) started 15:54. Scoring waits for TTP.
+
+## 2026-12-08 16:30 UTC: GC10 scored and written up
+- TTP: 15:54–16:29:18, 16 splits rc 0.
+- `gc10_score.py` (commit 1fa32b9b):
+  - H-GC10a1 0.736 partial; H-GC10a2 0.603 supported.
+  - H-GC10b TT 0.922 falsified (no-harm ok); H-GC10c T 0.935 falsified; H-GC10d TTP 0.837 falsified (px 25.18).
+- Post-hoc (inline, after the verdict): full-mask vs fingertip translation 25.3 vs 25.0 mm on precision holds, cosine
+  0.99.
+- Results: `results/gc10-20261208/` (README, gc10_score.json: aggregates and per-hold scalars only).

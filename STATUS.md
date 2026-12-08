@@ -1878,3 +1878,19 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Code: `pressure_map.py --place_mask {haco, tips}` (default unchanged; smoke on b26 bit-identical to GC2 B and GC7 S);
   start dump gains the HACO mask, placement vertices, B's signed distances, translation. `gc2_run.sh` arms T / TT / TTP;
   `scripts/gc10_score.py`.
+
+## 2026-12-08 16:30 UTC: GC10 RESULT: fingertip-only placement does not lift the hand (`docs/research/grasp-vision-2026-12-03/results/gc10-20261208/README.md`)
+- **All arms falsified on contact** (precision proximal contact, needs < 0.80):
+  - TT (primary) 0.922: no-harm passes, slightly better 2-D / 3-D;
+  - T 0.935;
+  - TTP 0.837, also failing no-harm on 2-D (25.2 px).
+  - The frozen fit stays.
+- **Mechanism checks:**
+  - H-GC10a2 supported: placement B before translation is at 0.60; the ~25 mm translation brings it to 0.85–0.87.
+  - H-GC10a1 partial (0.74). HACO's mask is mostly fingertips (proximal 8 % / 4 %, palm 0 %).
+  - Post-hoc: the fingertip-only translation equals the full-mask one (25.0 vs 25.3 mm, cosine 0.99).
+- **Reading [H]:** WiLoR's closed fingers plus "tips on the surface" put the palm and proximal segments on it too. The
+  fit opens the fingers only after placement.
+- **Proposed H-GC11 (not run):** open the starting fingers to the image-type prior before placement, then place by
+  fingertips. Upstream alternative: a hand estimator that reads open fingers (GPU, owner go-ahead).
+- CPU, $0; no machine running.
