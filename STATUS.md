@@ -1784,3 +1784,12 @@ Details and every command: `docs/work-log.md`. Branch `main-bsky37`.
 - Next (owner): option 2 access (HOGraspNet form URL, or allow attaching enriccorona/YCB_Affordance read-only);
   H-GC7 (is WiLoR's articulation already closed? dump the starting hand, CPU ~35 min); use image type (Gemini /
   Hands23) as the grasp-type source in the spec and the G4 seed.
+
+## 2026-12-08 11:46 UTC: GC5 (option 2, H-GC5) on HOGraspNet — FROZEN, run next (CPU here, $0)
+- Owner gave the HOGraspNet repo and data link (link kept in the private store, `private/hograspnet_url.txt`).
+  Downloaded per the README: labelled frames of the 5 "small" subjects (182 sequences, 363 trials, 27 classes; data
+  in scratch only, academic-use terms).
+- Frozen: `stepGC5_prereg.md`, `scripts/gc5_hog.py` (numpy MANO = manopth settings of the dataset's own
+  visualization; rebuild matches the dataset's joints to 0.0 mm median), `scripts/gc5_score.py`.
+- H-GC5: κ(frozen rules at 10 mm, label coarse) ≥ 0.40 over trials; H-GC5b: precision trials' proximal contact
+  < 0.80 (fitted hands: 0.93).

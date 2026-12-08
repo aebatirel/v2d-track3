@@ -7836,3 +7836,19 @@ scores/, logs/). The scorers ran on the box at commit da8425b.
   (precision, 24); palm load > 0 on 14 of 20 vs 8 of 24.
 - Results: `results/gc2-20261207/` (scores, Gemini labels + tokens, per-arm classifier outputs, FC map, B repro).
 - H-GC7 proposed (starting-pose articulation), not run.
+
+## 2026-12-08 11:46 UTC: GC5 frozen (HOGraspNet, option 2)
+- Owner message: HOGraspNet repo + data link. Link uploaded to the HF store `private/hograspnet_url.txt` (store
+  checked private first; commit 61de8db5 in the store). Not in git.
+- Earlier in this block: clone (UVR-WJCHO/HOGraspNet HEAD 2555f359, read-only, outside the repo); `HOG_DIR=$E/hogwork
+  python download_data.py --type 3 --subject small` (subjects 43, 63, 83, 84, 93; 748 MB labelled frames + 70 MB
+  object models); `unzip_data.py`. Errors fixed on the way: KeyError HOG_DIR (export it, as the README says);
+  missing `wget` module (installed in a scratch venv); JSON with UTF-8 BOM (read with utf-8-sig).
+- `gc5_hog.py verify` (21 trials, 772 frames, no labels): joints vs `annotations[0].data` median 0.0 mm, max 0.28 mm;
+  faces equal our aux; object_mat rigid; units cm (cracker box 16.1 × 22.3 × 6.2 cm); all right hands. trimesh's OBJ
+  loader needs PIL for the textures, so `gc5_hog.read_obj` reads vertices and faces only (as pytorch3d's load_obj).
+- Contact-map calibration (`cmap_probe.py`, scratch; 305 frames): the dataset map is a proximity score, median 0.93
+  at 5–10 mm, 0.82 at 10–15 mm, 0 beyond 30 mm → variant threshold 0.9.
+- Literature: HOGraspNet paper (arXiv 2409.04033, HTML) — their CoMA-based classifier with per-vertex contact: 0.88
+  accuracy on 28 classes (S0); contact map details in the supplement (not read).
+- Smoke: `run` on one sequence (output hidden); scorer on a constant dummy (κ 0).
