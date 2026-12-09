@@ -6599,3 +6599,21 @@ about $2-4 of the existing credit; waiting for the owner.
   - Falsified if held-out tracking RMS is above 0.25° (the caps-only model's level), or if height wiggle is outside
     0.30-0.44 mm (real: 0.37).
   - The owner's servo voltage (7.4 V or 12 V) is not recorded in the runs.
+
+## 2026-12-09 13:25 · Gemma 4 31B, protocol v2b, mug (held-out task): 0/100
+- **Run:** so101-viz `v2d_demo/llm_test/run_llm2.py dev --model gemini/gemma-4-31b-it --task mug --rep 1 --context compact`,
+  then the final.
+  - Machine: cloud container, CPU. Cost: $0 (Gemini free tier).
+  - Files: `llm_test/runs_v2b/gemini__gemma-4-31b-it/mug/rep1/`; log `llm_test/gemini_gemma-4-31b_v2b_rep1.log`.
+- **Development phase:** 15 replies, 10 tests and 5 submissions; no quota stop (v2b worked).
+  - Tests, practice scenes passed out of 3: 1, 0, 2, 2, 0, 0, 2, 2, 1, 1.
+  - Submissions (replies 2, 12, 13, 14, 15): all 0/20. Reply 2 crashed in every scene; the rest were 20 x
+    unreachable, failing at `pick` with `later_unreachable`.
+  - Requests 8.0-12.5k input tokens.
+- **Final (reply 15, the later of tied submissions; seeds 63200-63299): 0/100**, all unreachable.
+- **Reading:**
+  - Programs that pass 1-2 of 3 practice scenes fail every development scene in the same way.
+  - Hypothesis: the model's later poses depend on scene layouts that the 3 practice scenes happen to allow.
+  - Not tested yet. Experiment: re-run its reply-15 program on more practice-like seeds (outside the reserved
+    ranges), and check whether unreachability follows the basket position.
+- **Next:** pour started at 13:24, then lid and slot.
