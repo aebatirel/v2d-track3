@@ -6559,3 +6559,22 @@ about $2-4 of the existing credit; waiting for the owner.
   - Rebuilt 7th request: 11,249 tokens (countTokens). Self-test in v2b mode: 3/3 and 18/20, as in v2.
   - Hypothesis: no v2b run hits the quota. Falsified by any quota stop.
 - **Started 12:50:** Gemma 4 31B v2b repetition 1 on mug, pour, lid and slot, each followed by its final; $0.
+
+## 2026-12-09 13:20 · Servo wiggle: sim against the phone video (CPU, $0)
+- **Asked:** does the simulation look like the phone video?
+- **Script:** so101-viz c026eb2, `home/make_replay_video.py`.
+  - Replays run `results/owner_arm_2026-12-08/runs/20261208_224859` twice: with fit v2 (stick-slip) and with the
+    official servo model.
+  - Puts both next to the phone video. Video offset: 1.6 s, found by cross-correlation (0.81).
+  - Plots gripper height minus its 1 s Savitzky-Golay smooth (31 samples at 30 Hz).
+- **Output:** 37 s mp4 in the session scratchpad, sent to the owner. It stays out of git because it contains home
+  footage. Rendering took 11m49s on CPU.
+- **Wiggle RMS on this run** (measured; peaks in brackets):
+  - real arm: 0.247 mm (1.24);
+  - fitted: 0.189 mm (0.85);
+  - official: 0.108 mm (0.48).
+- **Reading:**
+  - Fit v2 reproduces about 3/4 of the real height wiggle on this run; the official model reproduces less than half.
+  - Wiggles match in size but not in timing. Bursts happen in the same phases, not at the same instants.
+  - This run's fitted figure is below the 0.36 vs 0.37 mm from the fit runs, which used a different filter and
+    different runs.
