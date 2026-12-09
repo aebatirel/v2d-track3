@@ -6299,3 +6299,40 @@ about $2-4 of the existing credit; waiting for the owner.
 - **README fixes:**
   - the clone command now names the branch, because `main` has no `v2d_demo/home`;
   - a note on LeRobot 0.7's calibration path (`robots/so_follower/<id>.json`; older versions used `so101_follower`).
+
+
+## 2026-12-09: simulating the real arm's wiggle (so101-viz fd2dc1a, 8d623a0, 160958f; CPU in the cloud session, $0)
+
+- **Input:** the owner's bundle `so101_bowl_data_2026-12-09.zip` (10 runs, `home_calib/runs/<time>/rec.json`) and
+  the phone video IMG_4224.mov of run 224859. Both stay outside git. The owner's bowl code in the bundle was read
+  only.
+- **Diagnosis:**
+  - phone video aligned to `rec.json` (offset 1.44 s);
+  - gripper and bowl tracked;
+  - gripper height from the video vs from the encoders: correlation 0.83, sd 0.39 vs 0.34 mm;
+  - the wiggle is joint stick-slip, about ±1 mm at 2-6 Hz while moving, mainly shoulder lift.
+  - An earlier read, that the encoders show no wiggle, was wrong. The tick-level steps are the wiggle.
+- **Replay:**
+  - `home/replay_real.py` runs the recorded 30 Hz commands through the sim with the executor's chain: integral sag
+    correction, 8° clip, tick quantisation.
+  - The official model lags too little because it has no servo caps. With the caps: held-out RMS 1.44° -> 0.25°.
+- **Fit v1 (tracking):**
+  - Command: `python -m home.fit_servo --stage tracking --maxfev 400`, on fit runs 213903, 215926, 224859, 225933,
+    233458.
+  - Held-out RMS 0.21°, on test runs 225243, 230745, 233617, 224421, 230038.
+  - Output: `results/servo_fit/fit_v1.json`.
+- **Fit v2 (stick-slip):**
+  - Command: `--stage stickslip --base fit_v1.json --maxfev 300`.
+  - Fitted static friction (Nm): pan 0.123, lift 0.106, elbow 0.104, wrist flex 0.081, wrist roll 0.079.
+  - Fitted v_stick: 0.043 rad/s.
+  - Held-out joint shake mismatch 0.021° -> 0.013°, over the 4 runs with motion. Tracking stays at 0.21°.
+  - Output: `results/servo_fit/fit_v2_stickslip.json`.
+- **Wiggle evaluation:**
+  - Command: `python -m home.wiggle_eval`; outputs `wiggle_v2.json` and `.png`.
+  - Gripper wiggle 3-D: real 0.535 mm, v2 0.453 mm, v1 0.346 mm, official 0.241 mm.
+  - Height only: real 0.371 mm, v2 0.358 mm.
+  - Spectrum: matches below 3 Hz. The real arm has extra 3.5-7.5 Hz.
+- **Probe of the gap, on fit runs only:**
+  - The extra band is shoulder pan: 0.054° while pan moves, 0.014° while pan is still and others move, 0.017° at rest.
+  - A 1-2 tick dead band in the sim servo does not produce it.
+  - Hypotheses H1 (pan-specific stick-slip) and H2 (backlash, no gravity preload on pan) are not tested yet.

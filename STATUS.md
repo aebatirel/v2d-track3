@@ -1,5 +1,34 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-09: the real arm's motion and wiggle simulated (so101-viz `v2d_demo/results/servo_fit/README.md`)
+- **Owner's ask:** "can we simulate the wiggles of the arm". Data: 10 bowl runs from 2026-12-08 (`rec.json`,
+  commands and encoders at 30 Hz) and a side-view phone video of run 224859.
+- **The wiggle is servo stick-slip.**
+  - The encoders and the video agree: gripper height correlation 0.83.
+  - Size: about ±1 mm at the gripper, 2-6 Hz, only while moving.
+  - Source: mainly shoulder lift, then elbow, which advance in 2-3 tick jumps.
+- **Model, built in layers:**
+  - the real servos' speed and acceleration caps;
+  - fit v1: stiffness, damping, friction, payload;
+  - fit v2: static vs kinetic friction per joint.
+- **Split:** fixed before fitting; 5 fit runs and 5 held-out runs.
+- **Held-out results:**
+
+  | model | tracking RMS | gripper wiggle 3-D (real 0.535 mm) | height only (real 0.371 mm) |
+  |---|---|---|---|
+  | official MJCF | 1.44° | 0.24 mm | 0.19 mm |
+  | caps | 0.25° | 0.33 mm | 0.27 mm |
+  | fit v1 | 0.21° | 0.35 mm | 0.28 mm |
+  | **fit v2** | **0.21°** | **0.45 mm** | **0.36 mm** |
+
+- **Gap: a 3.5-7.5 Hz sideways buzz of shoulder pan.**
+  - Size: about 0.6 tick RMS, present only while pan moves. No model has it.
+  - Hypotheses: pan-specific stick-slip (H1) or gear backlash (H2). Falsifying experiments are in the README.
+- **Not modelled:** the bowl's own swing in the jaws (about 3 mm).
+- **Cost:** CPU only, $0.
+- **Code:** so101-viz fd2dc1a, 8d623a0 and 160958f.
+- **Owner's bowl code is not in the repo.** We only have it from the bundle. Offered to add it.
+
 ## 2026-12-08 (evening): real-arm readiness check (owner has the SO-101 follower and computer set up)
 - **Ready for the real arm:** only the pick-and-place home kit (so101-viz `v2d_demo/home/`). The pour, lid and slot
   programs are sim-only: the action library has no real-arm backend and needs a depth point cloud.
