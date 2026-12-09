@@ -6656,3 +6656,29 @@ about $2-4 of the existing credit; waiting for the owner.
   would still be 0 unless reply 14 seats a lid on the final seeds. Changing this would be a v3 amendment, written
   before any v3 run.
 - **Next:** slot started at 14:50 (protocol v1: 12/100).
+
+## 2026-12-09 15:45 · Gemma 4 31B, protocol v2b, slot: 18/100; batch done
+- **Run:** as for mug, with `--task slot` (so101-viz `v2d_demo/llm_test/runs_v2b/gemini__gemma-4-31b-it/slot/rep1/`).
+  CPU, $0.
+- **Development phase:** 15 replies, 10 tests and 5 submissions.
+  - Tests, practice scenes passed out of 3: 0, 0, 0, 1, 1, 0, 1, 0, 0, 2.
+  - Submissions:
+    - reply 11: 0/20, all unreachable. It is the 2/3 test program with the approach raised from 8 to 12 cm.
+    - **reply 12: 4/20** (8 not seated, 6 dropped, 1 unreachable, 1 jammed);
+    - reply 13: 0/20, all unreachable;
+    - reply 14: 1/20;
+    - reply 15: 0/20, all crash.
+- **Final** (reply 12; seeds 62200-62299): **18/100**. Failures: 36 dropped, 32 not seated, 11 jammed, 3 twisted.
+  - Protocol v1: slot 12/100.
+- **Gemma 4 31B, protocol v2b, repetition 1:**
+
+  | task | v2b | v1 |
+  |---|---|---|
+  | mug (held out) | 0/100 | – |
+  | pour | 0/100 | 0/100 |
+  | lid | 0/100 | 0/100 |
+  | slot | 18/100 | 12/100 |
+
+  - Total cost $0. No quota stop under v2b.
+- **Next:** reference programs on the same final seeds (`llm_test/ref_final.py`, so101-viz e2785e9; log
+  `llm_test/ref_final_v2.log`), as README_v2 requires.
