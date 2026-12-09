@@ -1,5 +1,42 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-09, afternoon: library v2 (in progress; CPU only, $0; owner said go ahead, no Vast)
+- **Plan approved by the owner:**
+  1. Library v2: LLMs write only the task-specific parts.
+  2. The three reference programs rewritten on v2 and confirmed on fresh scenes.
+  3. A held-out fourth task, written only after the library is frozen.
+  4. Test protocol v2: test runs inside a round, a test budget, new seeds; v1 results stay as they are.
+  5. Gemma 4 31B on the Gemini free tier; Qwen later, once the owner fixes OpenRouter.
+- **Owner's addition:** a library that detects what is going on, so the work can be iterative. Built as
+  `actions2/watch.py`:
+  - `step()` phase records;
+  - `check_holding`, `compare` (what changed between two looks), `check_placed`;
+  - a trace `summary` for feedback;
+  - the skills log their own outcomes.
+  It uses sensors only (camera, encoders), never ground truth.
+- **Library v2** (so101-viz `v2d_demo/actions2/`, frozen at c5f8179 for the fresh-seed check):
+  - Skills: `plan_grasp` (with later poses), `pick` (with retries), `Held` (where the part sits in the hand),
+    `move_object` / `carry` / `follow_object` / `keep_above`, `lower`, `let_go`, `free_spot`, `tilt_pose`.
+  - Finders: `objects`, `top_feature`, `find_boards`.
+  - `Robot2`: the v1 API with clear errors and a forgiving `log`.
+  - Docs: `API_v2.md` with a template, which is tested.
+  - **Jaw-gap calibration** (`actions2/calibrate_gap.py`): r.grasp on boxes and cylinders 6-90 mm wide.
+    - The encoder's gap is off by -1 to +8 mm depending on the width, and the jaw does not close on 90 mm parts.
+    - The part's centre in the hand now comes from this table. gap/2 was 4 mm off on a 5 cm cup.
+- **Reference programs on v2** (`programs/v2/`): lid 121 lines (v1: 213), pour 150 (193), slot 214 (309).
+  - Dev seeds (new ranges): lid 50/50 (51000-51049, after two fixes), pour 50/50 (50000-50049), slot 49/50
+    (52000-52049).
+  - Slot seed 52019 fails the same way in v1: B is detected 9 mm off, caught on the first grasp, and topples on
+    the retry.
+  - The two lid fixes: later-pose IK retried from the grasp's joints; a position tolerance for "approach only"
+    poses (the lift top).
+- **Harness fix:** with diagnostics on, the ground-truth hook crashed a program that logged an event of the same
+  name with other values. LLM runs have diagnostics off, so they were not affected.
+- **Running:** fresh confirmation, 100 scenes each: pour 53000-53099, lid 54000-54099, slot 55000-55099.
+- **Seed ranges reserved for protocol v2 LLM runs:** 60000 and up, fixed in its README before any run.
+- **Environment note:** the cloud container was replaced mid-session. The simulator environment was recreated at
+  `/home/user/simenv`, with the same pinned packages as `llm_test/box/job.sh`.
+
 ## 2026-12-09: the fast buzz is a pan resonance near 5 Hz; servo model in the home kit sim; owner's bowl code added
 - **Owner said go ahead** on the offered follow-ups.
 - **Fast buzz (so101-viz `v2d_demo/results/servo_fit/README.md`, section "The fast buzz"; CPU, $0):**

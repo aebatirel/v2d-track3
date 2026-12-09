@@ -6458,3 +6458,27 @@ about $2-4 of the existing credit; waiting for the owner.
   - Its grip-offset estimate is not the main cause: the patched program scored 10/20 against 8/20 unpatched on the
     dev seeds.
   - The final descent is the open hypothesis.
+
+## 2026-12-09, afternoon: library v2, jaw-gap calibration, reference programs on v2 (CPU, $0)
+- **Owner:**
+  - "okay go ahead" approved the plan: library v2, references on v2, a held-out task, protocol v2, Gemma free tier.
+  - Mid-way: "maybe we can write a library to detect whats going on or failures so that there can be an iterative
+    work". This became `actions2/watch.py`.
+- **Container:** replaced; the simulator environment was recreated at `/home/user/simenv` (uv, Python 3.13, the pins
+  of `llm_test/box/job.sh`: mujoco 4.1.0 and the rest).
+- **Gap calibration:**
+  - Command: `MUJOCO_GL=egl PYTHONPATH=. python actions2/calibrate_gap.py`
+  - Output: 96 grasps (box and cylinder, 16 widths, 3 positions), in `gap_calibration_raw.json`, `.json` and `.log`.
+  - Result: the gap reads -1 to +8 mm off the true width. Centre from the TCP = width/2 - 0.3 to 2.5 mm. No closure
+    at 90 mm.
+  - Cross-check against the v1 task logs (results/library, true sizes): cups +5.7 mm, knobs -1.4 mm, boards
+    +1.8 mm, consistent.
+- **Dev runs** (`results/library_v2/dev_*`), e.g. `python -m sim.run_trials --task lid_lib --n 50 --seed0 51000
+  --workers 4 --out results/library_v2/dev_lid_51000 --opt program='"programs/v2/lid.py"' api='"v2"' strict=true`:
+  - lid 49/50, then 50/50 (`dev_lid_51000_b`) after the fixes;
+  - pour 50/50;
+  - slot 49/50; seed 52019 also fails in v1.
+- **Lid seed 51038:** later poses were unreachable from the spot pose's joints, and the lift top missed by
+  3.0-3.4 mm against a 3 mm limit. v1 passed only because it checked from the approach point, 6 mm nearer the base.
+  - Fix: IK is retried from the grasp's joints, and `pose(tol=)` was added. Lid uses 6 mm for the lift top.
+- **Commits:** so101-viz 83fb3e2 (work in progress), c5f8179 (frozen v2 for the fresh check).
