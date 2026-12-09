@@ -46,8 +46,23 @@
   1. `plan_grasp(flip=True)` did not swap the jaws (lid 54036, 54074; v1 passes both).
   2. `check_holding` false alarms: the gap creeps 1-2 mm while a part is carried (mug 57010, 57065: the mug ended
      upright in the basket).
-  Both are fixed as v2.1, and lid 54036 and 54074 pass now. The fresh numbers above stay as measured; v2.1 gets
-  new fresh ranges (lid 58000-58099, mug 59000-59099) after the dev check that is running now.
+  Both are fixed as v2.1 (so101-viz 3a88298), and lid 54036 and 54074 pass now. The fresh numbers above stay as
+  measured.
+- **v2.1:**
+  - Dev: lid 50/50 and mug 50/50, the same outcomes as before.
+  - New fresh ranges, run once: **lid 58000-58099: 99/100** (one unreachable), **mug 59000-59099: 100/100**.
+  - Pour and slot are not touched by the two fixes.
+- **LLM test protocol v2** (so101-viz `v2d_demo/llm_test/README_v2.md`, `run_llm2.py`, `specs_v2/`), committed at
+  1e591b4 before any model run:
+  - Each reply holds a program and `ACTION: TEST` or `ACTION: SUBMIT`.
+  - TEST: 3 practice scenes, with a full step trace per scene from the program's own logs and the robot's sensors.
+  - SUBMIT: 20 development scenes, as a v1 round.
+  - Budget: 10 tests, 5 submissions, 15 replies.
+  - Tasks: pour, lid, slot and the held-out mug. Seeds: practice, development and final at 60000-63299.
+  - Pipeline self-test with canned replies: works end to end.
+- **Running:** Gemma 4 31B (Gemini free tier, $0), repetition 1, all four tasks.
+  - Log: `llm_test/gemini_gemma-4-31b_v2_rep1.log`.
+  - Under v1 it scored lid 0, pour 0 and slot 12 of 100.
 - **Seed ranges reserved for protocol v2 LLM runs:** 60000 and up, fixed in its README before any run.
 - **Environment note:** the cloud container was replaced mid-session. The simulator environment was recreated at
   `/home/user/simenv`, with the same pinned packages as `llm_test/box/job.sh`.

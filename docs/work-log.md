@@ -6514,3 +6514,26 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Next:** v2.1 dev runs (lid 51000, mug 56000; running), then new fresh ranges: lid 58000-58099, mug
   59000-59099. The c5f8179 fresh numbers stay as the record.
 - **Commit:** so101-viz 5e581e3 (mug task, fresh results).
+
+## 2026-12-09, late evening: library v2.1 confirmed; LLM test protocol v2 fixed; Gemma 4 31B v2 run started
+- **v2.1 dev** (`results/library_v2/v21_dev_*`):
+  - lid 51000: 50/50; only the two retried seeds changed: their 2nd grasp is now from the swapped side;
+  - mug 56000: 50/50, every outcome and metric identical; lowest check_holding margin 1.8 mm.
+- **v2.1 fresh** (new ranges, run once, so101-viz 3a88298):
+  - lid 58000-58099: **99/100** (58059 unreachable);
+  - mug 59000-59099: **100/100** (place error median 12.7 mm, handle error median 1.2°, max 5.2°).
+- **Protocol v2** (so101-viz 1e591b4, committed before any v2 model run):
+  - Files: `llm_test/README_v2.md`, `run_llm2.py`, `specs_v2/` (pour, lid and slot copied from v1; new common and
+    mug), `check_program.check(api='v2')`.
+  - Each reply: a program plus TEST (3 practice scenes, `watch.summary` trace per scene) or SUBMIT (20 development
+    scenes). Budget: 10 tests, 5 submissions, 15 replies. A missing action counts as SUBMIT.
+  - A refused model call stops the run, and the best submission so far is still scored.
+  - Seeds: practice 6x000-6x002, development 6x100-6x119, final 6x200-6x299, for x = 0 pour, 1 lid, 2 slot, 3 mug.
+  - Confound noted: library and protocol both changed from v1. A run with no tests would separate them; not planned.
+- **Runner self-test** (`selftest_v2.py`, canned replies, no model call):
+  - Mug reference: TEST 3/3, SUBMIT 18/20 on the mug development seeds (63102 "no mug", 63115 unreachable).
+  - Nothing was changed after it. The references are scored on the final seeds only after the model runs.
+- **Started:** Gemma 4 31B (`gemini/gemma-4-31b-it`, free tier, $0), repetition 1, tasks mug, pour, lid and slot,
+  each development session then its final.
+  - Log: `llm_test/gemini_gemma-4-31b_v2_rep1.log`. Gemini API limits for this model: 262k input and 32k output
+    tokens.
