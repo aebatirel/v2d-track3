@@ -6441,3 +6441,20 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Change:** job.sh now passes `--max-num-seqs 64`, after aee9323.
 - **Commits:** so101-viz 7d0d21a (qwen4 dev), abf56ae (qwen4 finals) and 6fded52 (qwen38, box logs, README,
   `results_summary_2026-12-09.md`).
+
+## 2026-12-09, 11:40 UTC: owner asked why the models fail, how the reference programs succeed, and token cost vs an API
+
+- **Tokens** (from the `usage` fields in state.json):
+  - qwen4: 120,360 in and 382,527 out, of which 356,870 were reasoning.
+  - qwen38: 90,670 in and 480,000 out, all reasoning.
+  - For comparison: Nemotron 102k / 395k (380k reasoning); Gemma 4 31B 155k / 70k; Gemma 4 26B 166k / 135k.
+- **At OpenRouter's 2026-12-08 prices** ($/M in/out: Qwen 4 0.06/0.36, Qwen 3.8 0.06/1.96): qwen4 $0.15 and qwen38
+  $0.95, $1.09 in total. Self-hosted cost was $2.69 (measured).
+  - Self-hosted per million output tokens at the measured speeds (3 parallel requests, $1.478/h): qwen4 about $0.98
+    and qwen38 about $3.4. The API is cheaper at this small scale.
+  - About 19 of the 100 box minutes were setup: downloads, the simulator check and server start.
+- **Lid diagnostic,** `llm_test/diagnostics/2026-12-09_qwen4_lid_gapoff/` (so101-viz e1b3403):
+  - Qwen 4's pot estimate is as good as the reference's: 2.9 vs 2.6 mm median.
+  - Its grip-offset estimate is not the main cause: the patched program scored 10/20 against 8/20 unpatched on the
+    dev seeds.
+  - The final descent is the open hypothesis.

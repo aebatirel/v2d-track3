@@ -57,6 +57,12 @@
 - **Cost (measured):** $2.69. Vast credit went from $6.27 to $3.58. The box ran 09:29-11:09 UTC and destroyed itself;
   `vast.sh show` lists 0 instances.
 - **Code:** box at aee9323; finals at 5799568; results 7d0d21a, abf56ae and 6fded52.
+- **Follow-up analysis (owner's question):**
+  - Tokens: qwen4 120k in / 383k out; qwen38 91k in / 480k out. 97% of the output was reasoning.
+  - At OpenRouter prices that is $1.09, against $2.69 self-hosted.
+  - Lid diagnostic: perception is as good as the reference's, and the grip offset is not the main cause. The final
+    descent is the open hypothesis.
+  - Prompt and protocol changes proposed as hypotheses; none run yet.
 
 ## (earlier the same day) Qwen run setup
 - **Owner said go ahead** (2026-12-09) on the self-hosted Qwen run, about $2-4 of the $6.27 Vast credit.
