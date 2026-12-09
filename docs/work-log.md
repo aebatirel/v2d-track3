@@ -6711,3 +6711,23 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Sources:** STATUS.md and this log.
   - Roman's code was read from the fork copy in so101-viz (his commits f56d7f6, 9301912, aa55b6c).
   - His GitHub repository was not accessible from this session (add_repo refused).
+
+## 2026-12-09 19:34 · Pipeline explainer doc for the owner
+- **Asked:** a detailed explanation of how the pipeline works: references from head-camera videos, how they are
+  reproduced, how the policy is written and run, and how the randomness works.
+- **Written:** Claude Doc "How the video-to-robot pipeline works", https://claude.ai/artifact/PJSLLszfggXZuJGmo9UpYi
+  (private).
+  - Sections: diagram; video to tracks; tracks to reference; how the policy (task program) is written, by hand and
+    by a language model; how a trial runs; randomness; where ground truth is allowed; the contest's RL route;
+    limits.
+- **Sources:** so101-viz `v2d_demo/README.md`, `extract_demo.py`, `extract_skills.py`, `sim/demo_motion.py`,
+  `sim/pick_place.py`, `sim/{pour,lid,slot,mug}.py`, `sim/tasks_common.py`, `programs/harness.py`,
+  `programs/v2/mug.py`, `actions2/API_v2.md`, `llm_test/README_v2.md`; here `docs/research/notes/01-baseline-dissection.md`
+  and STATUS.md.
+- **Checked in the code while writing:**
+  - one generator per trial, `default_rng(seed)`, feeds the scene, the camera error, the depth noise of each
+    `look()` and the program's RANSAC. So noise draws depend on how often a program looks.
+  - Pour's grip friction uses a separate generator, `default_rng([seed, 7])`.
+- **Found:** so101-viz `v2d_demo/README.md` section 1 gives the set-down offset as 0.6 mm. `demo_ep11.json` gives
+  (-0.026, 0.05) cup diameters, about 5.6 mm, and `check_vs_mocap_ep11.json` gives 6 mm. The doc uses 6 mm. The
+  README is not changed yet.
