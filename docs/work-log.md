@@ -6682,3 +6682,20 @@ about $2-4 of the existing credit; waiting for the owner.
   - Total cost $0. No quota stop under v2b.
 - **Next:** reference programs on the same final seeds (`llm_test/ref_final.py`, so101-viz e2785e9; log
   `llm_test/ref_final_v2.log`), as README_v2 requires.
+
+## 2026-12-09 15:40 · Reference programs on the protocol v2 final seeds
+- **Command:** `python llm_test/ref_final.py` (so101-viz e2785e9; library v2.1; harness options as for a model's final:
+  strict, diagnostics off, api v2). Run in the cloud container on CPU, $0, after the Gemma batch ended.
+  - A first launch waited on `pgrep -f run_llm2.py`, which matched its own command line, so it never started. It was
+    stopped and relaunched directly.
+- **Results (of 100):**
+
+  | task | reference |
+  |---|---|
+  | mug | 99 (63202 tipped) |
+  | pour | 100 |
+  | lid | 100 |
+  | slot | 100 |
+
+  - Outputs: `llm_test/runs_v2/reference_final/` and `ref_final_v2.log`.
+- **README_v2** has a "Results" section with Gemma 4 31B against the references (so101-viz c281e06). STATUS updated.

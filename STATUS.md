@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-09, afternoon: library v2 (in progress; CPU only, $0; owner said go ahead, no Vast)
+## 2026-12-09, afternoon: library v2 and LLM test v2b (done; CPU only, $0; owner said go ahead, no Vast)
 - **Plan approved by the owner:**
   1. Library v2: LLMs write only the task-specific parts.
   2. The three reference programs rewritten on v2 and confirmed on fresh scenes.
@@ -70,9 +70,20 @@
   - Each call carries the first prompt, one line per earlier reply, the latest program and the last feedback.
   - The 7th request rebuilt this way counts 11.2k tokens.
   - Everything else is unchanged, including seeds and budget.
-- **Running:** Gemma 4 31B under v2b, repetition 1, four tasks (mug, pour, lid, slot), each followed by its final.
-  - Log: `llm_test/gemini_gemma-4-31b_v2b_rep1.log`.
-  - Under v1 it scored lid 0, pour 0 and slot 12 of 100.
+- **Gemma 4 31B under v2b, repetition 1** (done 15:33; $0; no quota stop, largest request 14.1k tokens):
+  - Final scores: mug **0**, pour **0**, lid **0**, slot **18** of 100.
+  - Under v1: pour 0, lid 0, slot 12. With one repetition, 12 → 18 is within run-to-run variation.
+  - **Reference programs** (library v2.1) on the same final seeds: mug **99** (1 tipped), pour **100**, lid **100**,
+    slot **100**.
+  - Failures: mostly unreachable later poses and the program's own perception. Practice passes did not carry
+    over to the development scenes.
+  - Selection flaw: on ties the later submission goes to the final. On lid that sent a program that crashes on every
+    scene. A tie-break on fewer crashes would be a v3 amendment.
+  - Details: so101-viz `v2d_demo/llm_test/README_v2.md`, "Results" (c281e06).
+- **Open:**
+  - next models (Qwen via OpenRouter, waiting for the owner's credit);
+  - BAM servo-model comparison (proposed in the work log, not run);
+  - an embodiment description file per robot (proposed; waiting for the owner's choice of robots).
 - **Seed ranges reserved for protocol v2 LLM runs:** 60000 and up, fixed in its README before any run.
 - **Environment note:** the cloud container was replaced mid-session. The simulator environment was recreated at
   `/home/user/simenv`, with the same pinned packages as `llm_test/box/job.sh`.
