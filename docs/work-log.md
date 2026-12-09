@@ -6617,3 +6617,19 @@ about $2-4 of the existing credit; waiting for the owner.
   - Not tested yet. Experiment: re-run its reply-15 program on more practice-like seeds (outside the reserved
     ranges), and check whether unreachability follows the basket position.
 - **Next:** pour started at 13:24, then lid and slot.
+
+## 2026-12-09 14:11 · Gemma 4 31B, protocol v2b, pour: 0/100
+- **Run:** as for mug, with `--task pour` (so101-viz `v2d_demo/llm_test/runs_v2b/gemini__gemma-4-31b-it/pour/rep1/`).
+  CPU, $0.
+- **Development phase:** 15 replies, 10 tests (all 0/3), 4 submissions (all 0/20).
+  - Reply 7 failed the static check (a `nonlocal` syntax error); it used a reply, not a test.
+  - Test failures moved from crashes (a 2-D point, then a tuple passed as a point) to knocked target, unreachable
+    and not poured.
+  - Submissions:
+    - reply 9: 20 crash;
+    - reply 13: 18 knocked target, 2 dropped cup;
+    - reply 14: 9 knocked target, 5 dropped cup, 3 not poured, 3 unreachable;
+    - reply 15: 20 unreachable.
+- **Final** (reply 15, the later of the tied submissions; seeds 60200-60299): **0/100**, all unreachable.
+  - Protocol v1: pour 0/100.
+- **Next:** lid started at 14:10, then slot.
