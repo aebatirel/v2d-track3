@@ -6336,3 +6336,26 @@ about $2-4 of the existing credit; waiting for the owner.
   - The extra band is shoulder pan: 0.054° while pan moves, 0.014° while pan is still and others move, 0.017° at rest.
   - A 1-2 tick dead band in the sim servo does not produce it.
   - Hypotheses H1 (pan-specific stick-slip) and H2 (backlash, no gravity preload on pan) are not tested yet.
+
+## 2026-12-09: Qwen self-hosted run launched (owner's go-ahead; so101-viz aee9323)
+
+- **Routes checked:**
+  - OpenRouter has no credit, and HF router access was declined.
+  - Official weights are `Qwen/Qwen4-35B-A3B-FP8` (60 GB, of which 20 GB is an n-gram table held in host RAM) and
+    `Qwen/Qwen3.8-27B-FP8` (31 GB).
+  - The vLLM recipes, read via a web-fetch subagent: Qwen 4 needs vLLM >= 0.36 (nightly) or the image
+    `vllm/vllm-openai:qwen4`; FP8 is documented on Hopper and Blackwell. The image is CUDA 13.2 with
+    NVIDIA_DRIVER_CAPABILITIES compute,utility, so the simulator renders with Mesa EGL, as in the cloud session.
+- **Box scripts:** `llm_test/box/launch.sh`, `onstart.sh` and `job.sh`. The box:
+  - fetches the public repo at the commit;
+  - builds a Python 3.13 venv with the same package versions as here;
+  - self-tests the simulator on slot seeds 17000-17001;
+  - serves each model (fallback configs without MTP and without the fp8 KV cache);
+  - runs the 3 tasks' dev rounds in parallel;
+  - pushes to the HF store every 15 min and at the end;
+  - destroys itself.
+- **Watchdog:** 30 min without log, file or GPU progress. **Budget guard:** 3.0 h.
+- **Local check:** the self-test snippet passed here, 2/2 in 14 s.
+- **Rented:** offer 55166321 -> instance 64906445, RTX PRO 6000 WS, Washington US, $1.478/h all-in, $2.67/TB
+  download, 8 Gbps. Launched 09:29 UTC; run id `20261209-qwen-aee9323`.
+- **Credit before the run:** $6.27.

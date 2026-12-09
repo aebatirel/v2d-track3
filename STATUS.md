@@ -1,5 +1,19 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-09 (running): Qwen 3.8 27B and Qwen 4 35B-A3B self-hosted, LLM test rep 1
+- **Owner said go ahead** (2026-12-09) on the self-hosted Qwen run, about $2-4 of the $6.27 Vast credit.
+- **Box:** Vast instance 64906445, RTX PRO 6000 WS 96 GB, Washington, $1.48/h. Run
+  `20261209-qwen-aee9323`, so101-viz aee9323, launched 09:29 UTC with `llm_test/box/launch.sh`.
+  - A 48 GB card does not fit Qwen 4's official FP8 release (60 GB).
+  - **Budget guard:** 3.0 h, so the worst case is about $4.6.
+  - **Stall watchdog:** 30 min.
+  - Results go to the HF store, `runs/20261209-qwen-aee9323/`; the box then destroys itself.
+- **Setup:**
+  - official FP8 weights, vLLM image `vllm/vllm-openai:qwen4`;
+  - model defaults for sampling and reasoning effort; `max_tokens` 32000;
+  - dev rounds on the box, finals scored here.
+- **Protocol change:** recorded in `llm_test/README.md` before any Qwen round ran.
+
 ## 2026-12-09: the real arm's motion and wiggle simulated (so101-viz `v2d_demo/results/servo_fit/README.md`)
 - **Owner's ask:** "can we simulate the wiggles of the arm". Data: 10 bowl runs from 2026-12-08 (`rec.json`,
   commands and encoders at 30 Hz) and a side-view phone video of run 224859.
