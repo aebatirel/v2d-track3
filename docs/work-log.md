@@ -6482,3 +6482,35 @@ about $2-4 of the existing credit; waiting for the owner.
   3.0-3.4 mm against a 3 mm limit. v1 passed only because it checked from the approach point, 6 mm nearer the base.
   - Fix: IK is retried from the grasp's joints, and `pose(tol=)` was added. Lid uses 6 mm for the lift top.
 - **Commits:** so101-viz 83fb3e2 (work in progress), c5f8179 (frozen v2 for the fresh check).
+
+## 2026-12-09, evening: fresh confirmation of library v2, the held-out mug task, two library defects (CPU, $0)
+- **Fresh runs** at so101-viz c5f8179 (`results/library_v2/fresh_*`, 100 scenes each, run once):
+  - pour 53000: **100/100**;
+  - lid 54000: **98/100**; 54036 and 54074 grasp_miss on the second grasp;
+  - slot 55000: **99/100**; 55017 twisted.
+- **Mug task** (held out, defined after the freeze):
+  - Scene: the v1 pick_place scene. Mug radius 19-26 mm, any handle yaw, basket at (0.02, 0.185).
+  - Success: inside the basket, tilt under 20°, handle within 20° of +x.
+  - Files: `sim/mug.py`, `skill_mug.json` (episode 11 numbers in cup heights), task `mug_lib` in run_trials,
+    `programs/v2/mug.py` (92 lines, frozen library).
+  - Dev 56000: 3/4, then 50/50 (`dev_mug_56000`). Seed 56003: the arm above the basket joined it into one
+    `objects()` cluster. Program-side fix: keep points below 10 cm.
+  - **Fresh 57000: 98/100.** Place error median 10.5 mm (p95 20.4), handle error median 1.2° (max 8.6°).
+  - Both mug failures are false "dropped" reports by the program; the mug ended upright in the basket.
+- **Cause of the lid misses** (diagnostic after the fact; `dbg/lid_grasp2.py` logs each grasp with the lid's
+  true pose):
+  - On the table the lid slides along the closing axis, so a radial grasp (az 2°) pushes it away.
+  - v1's retry swaps the jaws and lands at −87°; it passes both seeds.
+  - In v2, `flip` only put the swapped directions first. The roll cost then chose the unswapped 2-3° again, three
+    times.
+- **Cause of the mug false alarms** (150 mug trials): the jaw gap creeps 1.0-2.0 mm during a carry, so the margin
+  over the empty-jaw target fell to 1.4 mm against a 1.5 mm threshold. The lid misses read 0.2-1.2 mm.
+- **v2.1 fixes:**
+  - `plan_grasp(flip=True)`: unswapped directions carry +5 cost, so a reachable swapped one always wins.
+  - `check_holding`: ok while the gap is more than half-way from the target back to the gap at the grasp, and at
+    least 0.5 mm over the target.
+  - Lid 54036 and 54074 now pass: 54036 at −87°, as v1; 54074 on attempt 3.
+  - Pour and slot pass `az` explicitly and do not call check_holding, so they are unaffected.
+- **Next:** v2.1 dev runs (lid 51000, mug 56000; running), then new fresh ranges: lid 58000-58099, mug
+  59000-59099. The c5f8179 fresh numbers stay as the record.
+- **Commit:** so101-viz 5e581e3 (mug task, fresh results).

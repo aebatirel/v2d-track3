@@ -32,7 +32,22 @@
     poses (the lift top).
 - **Harness fix:** with diagnostics on, the ground-truth hook crashed a program that logged an event of the same
   name with other values. LLM runs have diagnostics off, so they were not affected.
-- **Running:** fresh confirmation, 100 scenes each: pour 53000-53099, lid 54000-54099, slot 55000-55099.
+- **Fresh confirmation at c5f8179** (100 new scenes each, run once; v1 on its own fresh seeds: 100 / 98 / 99):
+  - pour 53000-53099: **100/100**;
+  - lid 54000-54099: **98/100**;
+  - slot 55000-55099: **99/100** (55017 twisted).
+- **Held-out mug task** (`sim/mug.py`, `skill_mug.json`, `programs/v2/mug.py`), defined after the freeze:
+  - Put a mug into a basket with its handle towards +x. The scene is the v1 pick-and-place one.
+  - The program uses the frozen library unchanged; 92 lines.
+  - Dev 50/50 (56000-56049), after one program-side fix: `objects()` merged the basket with the arm above it, so
+    the program keeps only points below 10 cm.
+  - **Fresh 57000-57099: 98/100.** Median placement error 10.5 mm, handle error 1.2°.
+- **Two library defects found by the fresh runs:**
+  1. `plan_grasp(flip=True)` did not swap the jaws (lid 54036, 54074; v1 passes both).
+  2. `check_holding` false alarms: the gap creeps 1-2 mm while a part is carried (mug 57010, 57065: the mug ended
+     upright in the basket).
+  Both are fixed as v2.1, and lid 54036 and 54074 pass now. The fresh numbers above stay as measured; v2.1 gets
+  new fresh ranges (lid 58000-58099, mug 59000-59099) after the dev check that is running now.
 - **Seed ranges reserved for protocol v2 LLM runs:** 60000 and up, fixed in its README before any run.
 - **Environment note:** the cloud container was replaced mid-session. The simulator environment was recreated at
   `/home/user/simenv`, with the same pinned packages as `llm_test/box/job.sh`.
