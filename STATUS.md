@@ -36,7 +36,29 @@
 - **Code:** so101-viz 8553b60 (bowl code), 02b7e58 (sim servo option), e778849, ad7d405, 3814e97, 0185656 and
   5799568 (buzz).
 
-## 2026-12-09 (running): Qwen 3.8 27B and Qwen 4 35B-A3B self-hosted, LLM test rep 1
+## 2026-12-09: Qwen 3.8 27B and Qwen 4 35B-A3B self-hosted, LLM test rep 1 (done; so101-viz `v2d_demo/llm_test/README.md`)
+- **Results** (best dev round, scored once on 100 final seeds here):
+
+  | model | lid | pour | slot |
+  |---|---|---|---|
+  | Qwen 4 35B-A3B FP8 | **50/100** (0.40-0.60) | 0/100 (all crash) | 0/100 (all crash) |
+  | Qwen 3.8 27B FP8 | no program | no program | no program |
+
+  - Qwen 4 on lid is the best of any model so far. The previous best was Gemma 4 31B on slot, at 12/100; the
+    reference programs score 100/100. Its lid failures are 45 not_seated, 4 grasp_miss and 1 dropped.
+  - The lid program was read for integrity: point cloud, API and spec dimensions only.
+- **The 32k output limit binds.** Every cut-off round was reasoning only, coherent and not looping.
+  - Qwen 3.8 was cut off in all 15 rounds.
+  - Qwen 4 was cut off in 8 of 15. It wrote programs only after the "reason more briefly" feedback.
+  - Hypothesis, untested: a dev-only variant with a 64-80k limit (estimated $3-5).
+- **Serving:** Qwen 3.8 with MTP failed to start ("max_num_seqs 1024 exceeds Mamba cache blocks 985"). It ran on the
+  fallback without MTP, at about 120 tokens/s for 3 requests (Qwen 4: about 420). `job.sh` now passes
+  `--max-num-seqs 64`.
+- **Cost (measured):** $2.69. Vast credit went from $6.27 to $3.58. The box ran 09:29-11:09 UTC and destroyed itself;
+  `vast.sh show` lists 0 instances.
+- **Code:** box at aee9323; finals at 5799568; results 7d0d21a, abf56ae and 6fded52.
+
+## (earlier the same day) Qwen run setup
 - **Owner said go ahead** (2026-12-09) on the self-hosted Qwen run, about $2-4 of the $6.27 Vast credit.
 - **Box:** Vast instance 64906445, RTX PRO 6000 WS 96 GB, Washington, $1.48/h. Run
   `20261209-qwen-aee9323`, so101-viz aee9323, launched 09:29 UTC with `llm_test/box/launch.sh`.

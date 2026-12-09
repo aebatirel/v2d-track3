@@ -6410,3 +6410,34 @@ about $2-4 of the existing credit; waiting for the owner.
     requests; MTP acceptance length is 2.2.
   - Simcheck: 1 of 2 seeds passed. Seed 17001 hit a GitCommandError when two workers cloned SO-ARM100 into the
     robot_descriptions cache at once; seed 17000 matched local exactly.
+
+## 2026-12-09, 11:15 UTC: Qwen self-hosted run done (run 20261209-qwen-aee9323)
+
+- **Box timeline** (from `job.log`):
+  - qwen4 served at 09:42:18 and finished its dev rounds at 09:59:12.
+  - qwen38 config 0 (MTP) exited at 10:01:43 with ValueError "max_num_seqs (1024) exceeds available Mamba cache
+    blocks (985)". Config 1 (no MTP) was healthy at 10:04:13.
+  - qwen38 finished its dev rounds at 11:08:16. `finish: DONE` at 11:09:16, then the box destroyed itself;
+    `ops/vast.sh show` lists 0 instances.
+- **Dev rounds:**
+
+  | model | task | per round | best |
+  |---|---|---|---|
+  | qwen4 | lid | cut, cut, 0, 8, 6 | 8 |
+  | qwen4 | pour | cut, cut, cut, 0, 0 | 0 |
+  | qwen4 | slot | cut, cut, cut, static-check fail (getattr), 0 | 0 |
+  | qwen38 | all three | 15 of 15 rounds cut at 32000 tokens, reasoning only | none |
+
+  - Throughput: qwen4 about 420 tokens/s in total (MTP acceptance 2.2); qwen38 about 120 tokens/s for 3 requests.
+- **Checks on the cut-off traces:** they read coherently. In every one, the last 200 characters occur once, so the
+  model was not looping.
+- **Finals,** here at so101-viz 5799568: `python llm_test/run_llm.py final --run llm_test/runs/local__qwen4-35b-a3b-fp8/<task>/rep1`.
+  - lid 50/100: not_seated 45, grasp_miss 4, dropped 1.
+  - pour 0/100 and slot 0/100: every scene crashed.
+  - qwen38 has no scored round, so it has no final.
+- **Integrity:** the qwen4 lid program_4.py was read in full. It uses the point cloud, the API and the spec dimensions
+  only.
+- **Cost:** Vast credit went from $6.27 to $3.58, so $2.69 (measured).
+- **Change:** job.sh now passes `--max-num-seqs 64`, after aee9323.
+- **Commits:** so101-viz 7d0d21a (qwen4 dev), abf56ae (qwen4 finals) and 6fded52 (qwen38, box logs, README,
+  `results_summary_2026-12-09.md`).
