@@ -6578,3 +6578,24 @@ about $2-4 of the existing credit; waiting for the owner.
   - Wiggles match in size but not in timing. Bursts happen in the same phases, not at the same instants.
   - This run's fitted figure is below the 0.36 vs 0.37 mm from the fit runs, which used a different filter and
     different runs.
+
+## 2026-12-09 13:40 · Owner asked: is the servo sim built on BAM?
+- **Answer: no.** The fitted model (fit v1/v2, so101-viz `home/replay_real.py` and `home/fit_servo.py`) is our own
+  fit, on the owner's 10 bowl runs. It is built on the stock MuJoCo position actuator:
+  - per-joint stiffness scale, one damping, one Coulomb friction loss, payload;
+  - the STS3215's configured speed and acceleration caps;
+  - a hard static/kinetic friction switch below v_stick.
+- **Review gap.** BAM was not found in the earlier servo review and is the closest prior work:
+  - BAM (Better Actuator Models): Rhoban, "Extended Friction Models for the Physics Simulation of Servo Actuators",
+    arXiv 2410.08650, ICRA 2025, Apache-2.0.
+  - It ships pre-fitted STS3215 parameters at 7.4 V and 12 V, from a pendulum test bench.
+  - Its friction models M1-M6 cover Coulomb-viscous, Stribeck, load-dependent and directional load-dependent
+    friction.
+  - Its MuJoCo controller emulates the firmware P loop, voltage and current limit per step.
+  - Our stick-slip switch is a crude Stribeck. We have no load-dependent friction, which could explain why pan (no
+    gravity load) behaves differently from lift and elbow.
+- **Hypothesis (not run):** BAM's STS3215 m6, plus our speed and acceleration caps, matches fit v2 on the held-out runs
+  without a per-arm fit.
+  - Falsified if held-out tracking RMS is above 0.25° (the caps-only model's level), or if height wiggle is outside
+    0.30-0.44 mm (real: 0.37).
+  - The owner's servo voltage (7.4 V or 12 V) is not recorded in the runs.
