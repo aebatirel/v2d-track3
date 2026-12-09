@@ -26,7 +26,7 @@
   - Hypotheses: pan-specific stick-slip (H1) or gear backlash (H2). Falsifying experiments are in the README.
 - **Not modelled:** the bowl's own swing in the jaws (about 3 mm).
 - **Cost:** CPU only, $0.
-- **Code:** so101-viz fd2dc1a, 8d623a0 and 160958f.
+- **Code:** so101-viz fd2dc1a, 8d623a0 and 160958f; final figure and wiggle JSON from d6a9964 (same numbers).
 - **Owner's bowl code is not in the repo.** We only have it from the bundle. Offered to add it.
 
 ## 2026-12-08 (evening): real-arm readiness check (owner has the SO-101 follower and computer set up)
