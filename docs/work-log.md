@@ -6699,3 +6699,15 @@ about $2-4 of the existing credit; waiting for the owner.
 
   - Outputs: `llm_test/runs_v2/reference_final/` and `ref_final_v2.log`.
 - **README_v2** has a "Results" section with Gemma 4 31B against the references (so101-viz c281e06). STATUS updated.
+
+## 2026-12-09 16:10 · Session summary doc for the owner
+- **Asked:** a detailed summary of the whole session, 2-9 December: what Roman's code did, and what we ran, tried
+  and achieved.
+- **Written:** Claude Doc "SO-101 session summary: from Roman's planner to LLM-written robot programs",
+  https://claude.ai/artifact/QMa8wm67kuVdB3iPsjncX8 (private).
+  - Sections: summary timeline; Roman's planner and how much of it we used; cup, conveyor and learned motion; pour,
+    lid and slot; videos; home kit and real arm; action libraries and the mug task; LLM tests; servo model; costs
+    and lessons; open items.
+- **Sources:** STATUS.md and this log.
+  - Roman's code was read from the fork copy in so101-viz (his commits f56d7f6, 9301912, aa55b6c).
+  - His GitHub repository was not accessible from this session (add_repo refused).
