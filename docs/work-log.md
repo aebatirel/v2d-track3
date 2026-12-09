@@ -6537,3 +6537,25 @@ about $2-4 of the existing credit; waiting for the owner.
   each development session then its final.
   - Log: `llm_test/gemini_gemma-4-31b_v2_rep1.log`. Gemini API limits for this model: 262k input and 32k output
     tokens.
+
+## 2026-12-09, 12:13-12:50 UTC: first protocol v2 run stopped by the Gemini quota; amendment v2b
+- **Run:** `run_llm2.py dev --model gemini/gemma-4-31b-it --task mug --rep 1` (so101-viz 1e591b4 and later), started
+  12:13.
+  - TESTs 0, 0, 1, 0, 0 and 0 of 3; input tokens 8.0k, 9.7k, 13.1k, 16.3k, 19.8k and 22.0k.
+  - Reply 7 was refused six times: `429 generate_content_paid_tier_2_input_token_count, limit: 16000, model:
+    gemma-4-31b`.
+  - The run stopped with no submission (`runs_v2/gemini__gemma-4-31b-it/mug/rep1`). I stopped the batch: pour was
+    in its first call (`ABORTED.txt`); lid and slot never started.
+- **Gemma's progress over the six tests:**
+  - test 1: a crash (a 2-D point subtracted from 3-D points);
+  - then drops, the mug resting on the basket outline, and handle errors over 20°;
+  - test 5: all three unreachable.
+- **Review:** Google's pricing page lists Gemma 4 as free, with no paid tier. A developer-forum report gives a 16k
+  TPM ceiling for Gemma that does not rise with the tier. Eureka (arXiv 2310.12931) is the precedent for iterating
+  from the latest program plus feedback.
+- **Amendment v2b** (so101-viz aa7af2c), written before any v2b run:
+  - Compact context: first prompt, history lines, latest program, last feedback.
+  - Traces 30 and 25 lines per scene; Gemini calls at least 62 s apart.
+  - Rebuilt 7th request: 11,249 tokens (countTokens). Self-test in v2b mode: 3/3 and 18/20, as in v2.
+  - Hypothesis: no v2b run hits the quota. Falsified by any quota stop.
+- **Started 12:50:** Gemma 4 31B v2b repetition 1 on mug, pour, lid and slot, each followed by its final; $0.
