@@ -6633,3 +6633,26 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Final** (reply 15, the later of the tied submissions; seeds 60200-60299): **0/100**, all unreachable.
   - Protocol v1: pour 0/100.
 - **Next:** lid started at 14:10, then slot.
+
+## 2026-12-09 14:50 · Gemma 4 31B, protocol v2b, lid: 0/100
+- **Run:** as for mug, with `--task lid` (so101-viz `v2d_demo/llm_test/runs_v2b/gemini__gemma-4-31b-it/lid/rep1/`).
+  CPU, $0.
+- **Development phase:** 15 replies, 10 tests (all 0/3), 5 submissions (all 0/20).
+  - Tests: crashes first, then mostly perception failures (the program's own pot and lid finder found nothing),
+    plus not seated, unreachable, grasp miss and dropped.
+  - Submissions:
+    - reply 6: 20 crash;
+    - reply 12: 17 perception, 3 unreachable;
+    - reply 13: 20 crash;
+    - reply 14: 12 not seated, 8 unreachable;
+    - reply 15: 20 crash.
+  - Reply 14 is the only submission that reached placing the lid.
+- **Final:** **0/100**, all crashes.
+  - Reply 15 was sent to the final because the protocol breaks ties in favour of the later submission, and reply 15
+    crashes in every scene.
+  - Protocol v1: lid 0/100.
+- **Protocol note (not changed mid-run):** with every submission at 0, "the later one on ties" sends a crashing
+  program to the final. A tie-break on fewer crashes, or on further progress, would have picked reply 14. The score
+  would still be 0 unless reply 14 seats a lid on the final seeds. Changing this would be a v3 amendment, written
+  before any v3 run.
+- **Next:** slot started at 14:50 (protocol v1: 12/100).
