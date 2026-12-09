@@ -1,5 +1,41 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-09: the fast buzz is a pan resonance near 5 Hz; servo model in the home kit sim; owner's bowl code added
+- **Owner said go ahead** on the offered follow-ups.
+- **Fast buzz (so101-viz `v2d_demo/results/servo_fit/README.md`, section "The fast buzz"; CPU, $0):**
+  - Real arm, 9 runs, no model involved. The pan buzz is real motion at about 5.2 Hz, locked to time. It is
+    strongest at a planned pan speed of 1-5°/s (0.072°), weaker near reversals (0.022°), and absent at rest.
+  - Falsified: a reading-time artefact (r = 0.07 with speed) and a ripple per motor turn (no common peak against
+    angle). Backlash: evidence against (weaker at reversals; a 1-3 tick dead band does not produce it). The full
+    gap model was not built.
+  - Pan resonance fits, in three tries:
+    - v3: Powell stuck heavily damped; buzz unchanged. It also returned a worse point than one it had evaluated;
+      fixed, the best evaluated point is now kept.
+    - v3b: grid start; right size, but 3.7 Hz.
+    - v3c: frequency-matched grid on the fit runs. Pan stiffness ×4, damping 0.4, rotor inertia 0.05.
+  - **Held-out runs:**
+
+    | measure | real | fit v2 | fit v3c |
+    |---|---|---|---|
+    | pan buzz at 1-5°/s | 0.082° | 0.018° | 0.048° |
+    | pan buzz frequency | 5.2 Hz | 3.1 Hz | 5.5 Hz |
+    | pan tracking RMS | n/a | 0.12° | 0.28° |
+    | gripper 3-D wiggle | 0.535 mm | 0.453 mm | 0.442 mm |
+
+  - So the pan resonance explains the pan's buzz, but only about a fifth of the gripper's missing 3.5-7.5 Hz power.
+    Lift, elbow and wrist buzz too: 0.04° real vs about 0.02° sim. The earlier claim that "the missing part is the
+    pan" was too narrow, and the README now says so.
+  - **Next, not run:** a frequency-matched grid for the other joints, or a servo model with the STS3215's own
+    control loop.
+- **Home kit simulator:** `SimRig(..., servo='fitted')` (fit v2) or `servo='pan_buzz'` (fit v3c);
+  `test_in_sim --servo`. Seeds 1000-1009: ideal 10/10 with median placement error 3.4 mm, fitted 10/10 with 3.1 mm.
+  Seeds 1000-1002: pan_buzz 3/3 with 2.7 mm. The default stays the ideal servos.
+- **Owner's bowl code** is now in so101-viz `v2d_demo/home/` (auto.py and 8 more files, the windowed stall check,
+  `./bowl`). The recorded real-arm runs of 2026-12-08 are in `v2d_demo/results/owner_arm_2026-12-08/` (commands,
+  encoders, calibration; no images).
+- **Code:** so101-viz 8553b60 (bowl code), 02b7e58 (sim servo option), e778849, ad7d405, 3814e97, 0185656 and
+  5799568 (buzz).
+
 ## 2026-12-09 (running): Qwen 3.8 27B and Qwen 4 35B-A3B self-hosted, LLM test rep 1
 - **Owner said go ahead** (2026-12-09) on the self-hosted Qwen run, about $2-4 of the $6.27 Vast credit.
 - **Box:** Vast instance 64906445, RTX PRO 6000 WS 96 GB, Washington, $1.48/h. Run
@@ -13,6 +49,13 @@
   - model defaults for sampling and reasoning effort; `max_tokens` 32000;
   - dev rounds on the box, finals scored here.
 - **Protocol change:** recorded in `llm_test/README.md` before any Qwen round ran.
+- **Progress, 09:58 UTC:**
+  - qwen4 healthy after 390 s; MTP acceptance length about 2.2; about 140 tokens/s per request with 3 in parallel.
+  - Round 1 hit the 32000-token cap on all three tasks, with reasoning only and no program, so it scored nothing.
+    The text is coherent, not looping. The runner's feedback asks it to reason more briefly. Round 2 is running.
+  - Simulator self-test on the box: slot seed 17000 matched the local run exactly. Seed 17001 failed on a
+    GitCommandError: two workers cloned the SO-ARM100 robot description into the same cache at once. That is
+    harmless for the run, because the cache exists by the time the dev rounds start.
 
 ## 2026-12-09: the real arm's motion and wiggle simulated (so101-viz `v2d_demo/results/servo_fit/README.md`)
 - **Owner's ask:** "can we simulate the wiggles of the arm". Data: 10 bowl runs from 2026-12-08 (`rec.json`,
@@ -41,7 +84,7 @@
 - **Not modelled:** the bowl's own swing in the jaws (about 3 mm).
 - **Cost:** CPU only, $0.
 - **Code:** so101-viz fd2dc1a, 8d623a0 and 160958f; final figure and wiggle JSON from d6a9964 (same numbers).
-- **Owner's bowl code is not in the repo.** We only have it from the bundle. Offered to add it.
+- **Owner's bowl code:** added later the same day (so101-viz 8553b60).
 
 ## 2026-12-08 (evening): real-arm readiness check (owner has the SO-101 follower and computer set up)
 - **Ready for the real arm:** only the pick-and-place home kit (so101-viz `v2d_demo/home/`). The pour, lid and slot

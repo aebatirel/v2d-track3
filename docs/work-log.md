@@ -6359,3 +6359,54 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Rented:** offer 55166321 -> instance 64906445, RTX PRO 6000 WS, Washington US, $1.478/h all-in, $2.67/TB
   download, 8 Gbps. Launched 09:29 UTC; run id `20261209-qwen-aee9323`.
 - **Credit before the run:** $6.27.
+
+## 2026-12-09: fast pan buzz tested; servo model in the home kit sim; owner's bowl code added (so101-viz)
+
+- **Owner's go-ahead** ("Okay go ahead") covered the Qwen run, the pan-buzz tests, the servo model in SimArm and
+  adding the bowl code.
+- **Bowl code and recorded runs:** so101-viz 8553b60 adds `v2d_demo/home/` auto.py, browsercam.py,
+  calib_from_poses.py, camtrack.py, finder.py, rawarm.py, rimgrasp.py, selfcal.py and video_overlay.py. Also the
+  executor's windowed stall check (`lag_window_s` 0.35), `./bowl`, and `results/owner_arm_2026-12-08/` (rec.json,
+  camera.json, joint_map.json, calibration; 2.1 MB, no images).
+- **SimArm servo option:** so101-viz 02b7e58. `home/simrig.py` gains a `ServoModel` (caps, fitted gains,
+  stick-slip). Command: `python -m home.test_in_sim --trials 10 --servo fitted`, seeds 1000-1009: 10/10, median
+  placement error 3.1 mm (ideal servos 10/10, 3.4 mm). An 8° pan step takes 0.37 s to 90% (ideal 0.10 s).
+- **Pan buzz.** All runs here are CPU-only in this container, $0. The split is unchanged: fit runs 213903, 215926,
+  224859, 225933, 233458; test runs 225243, 230745, 233617, 224421, 230038.
+  - e778849 adds a band split to `replay_real.score` (0.7-3.2 / 3.5-7.5 Hz), per-joint armature and per-joint
+    v_stick, and the `--stage pan` fit.
+  - **fit v3.** `python -m home.fit_servo --stage pan --base results/servo_fit/fit_v2_stickslip.json --maxfev 200`.
+    Result: the pan slow band matches; the fast band stays at 0.015° (real 0.05°).
+    - Fitted values: kp ×1.66, damping 0.74, armature 0.037, fs 0.112, fk 0.238 (above fs), v_stick 0.085.
+    - Powell returned loss 2.86 although it had evaluated 1.96.
+    - Committed ad7d405, together with `--grid` and best-point keeping.
+  - **Real-arm probes,** now in `results/servo_fit/probes/`:
+    - cause_probe: the band peaks at 1-5°/s (0.072°) and falls with speed; reversals 0.022° vs 0.054°
+      elsewhere; r = 0.07 with speed and with jitter times speed.
+    - spatial_probe: 12 stretches peak at 5-6 Hz in time, with no common peak against angle.
+    - sim_bins: a dead band of 1-3 ticks gives only 0.020-0.030° at 1-5°/s.
+  - **Resonance scan** (scratchpad pan_scan.py): a stiffer, less damped pan makes a buzz of the right size. kp ×4,
+    damping 0.1, armature 0.028 gives 0.056° against the real 0.053°.
+  - **fit v3b.** `--grid`, 80 points plus Powell: loss 2.35, the grid point itself. The buzz is the right size but
+    3.7-3.8 Hz.
+  - **fit v3c.** New `home/pan_resonance.py`, committed 3814e97: a 20-point grid on the fit runs scored on size per
+    speed bin, frequency and pan tracking.
+    - Chosen: kp ×4, damping 0.4, armature 0.05; criterion 2.54; 49 s.
+    - Held-out: buzz 0.048 / 0.042 / 0.021° by speed bin (real 0.082 / 0.038 / 0.023); peak 5.5 Hz (real 5.2).
+      Pan tracking 0.28° (v2 0.12°); mean tracking 0.242° (v2 0.211°).
+  - **wiggle_eval --v3** (code 0185656):
+    - Gripper 3-D wiggle: real 0.535, v2 0.453, v3c 0.442 mm. Height: v2 and v3c both 0.358 mm.
+    - 3.5-7.5 Hz part: real 0.21, v2 0.09, v3c 0.12 mm.
+    - The other joints buzz too (real lift, elbow and wrist 0.04° at 1-5°/s vs sim about 0.02°).
+  - **Correction:** the panel B caption of wiggle_v2.png ("a sideways buzz of shoulder pan") was too narrow. The
+    caption code is corrected for future plots; the old figure is kept.
+  - **Outputs:** `results/servo_fit/` fit_v3_pan, fit_v3b_pan_grid, fit_v3c_pan_resonance (json and log),
+    wiggle_v3c (json, png, log), probes/ (py and log). Write-up 5799568.
+  - **SimArm:** `servo='pan_buzz'` loads v3c. test_in_sim seeds 1000-1002: 3/3 placed, median placement error
+    2.7 mm (fitted 2.9 mm).
+- **Qwen box,** 09:58 UTC:
+  - qwen4 round 1 hit the 32000-token cap on all three tasks: reasoning only, coherent, no program, so no score.
+  - Round 2 runs with the runner's "reason more briefly" feedback. Generation is about 420 tokens/s total for 3
+    requests; MTP acceptance length is 2.2.
+  - Simcheck: 1 of 2 seeds passed. Seed 17001 hit a GitCommandError when two workers cloned SO-ARM100 into the
+    robot_descriptions cache at once; seed 17000 matched local exactly.
