@@ -6731,3 +6731,34 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Found:** so101-viz `v2d_demo/README.md` section 1 gives the set-down offset as 0.6 mm. `demo_ep11.json` gives
   (-0.026, 0.05) cup diameters, about 5.6 mm, and `check_vs_mocap_ep11.json` gives 6 mm. The doc uses 6 mm. The
   README is not changed yet.
+
+## 2026-12-10 21:20 · Robot policy kit (zip) for the owner; correction to the pipeline explainer doc
+- **Asked:** a package of the whole repository and the code that creates the robot policies.
+- **Built:** `robot-policy-kit_2026-12-10.zip`, 139 MB, 8,627 files, sha256 `02535aa6d49c43cd…`. Sent to the owner in
+  the session; not stored in git.
+  - **Contents:** `git archive` of so101-viz `c281e06` and v2d-track3 `7b9e56a` (tracked files only, so no dataset,
+    weights, home footage or keys).
+  - **Docs:** both Claude Docs exported to Markdown, with the diagram as a PNG.
+  - **Guide:** a top-level README that maps each pipeline step to its files, plus `requirements-sim.txt`.
+  - **Checks:**
+    - a secret scan of both repositories found nothing;
+    - the package file lists match `git ls-files` exactly;
+    - `unzip -t` found no errors.
+- **Tested from the packaged copy, in a fresh venv with `requirements-sim.txt` (Python 3.13, CPU, $0):**
+  - smoke trials on dev seeds 1000+, as a pipeline check only: mug_lib 4/4, static 2/2, static `--carry learned` 2/2,
+    pour_lib 2/2;
+  - `extract_demo.py` and `extract_skills.py` reproduce the packaged `demo_ep11.json` and `skill_{pour,lid,slot}.json`
+    exactly.
+- **Correction, pipeline explainer doc (written 2026-12-09):**
+  - **Error:** Step 1 described NVIDIA's baseline (GeoCalib, MoGe-2 monocular depth, DROID-SLAM, WiLoR/HaMeR/HaWoR,
+    SAM 3D Objects) as the source of our tracks.
+  - **Fact:** `data/*_provenance.json` shows the tracks came from our own perc2m run `20261025-cups-46b8389`:
+    - FoundationStereo depth;
+    - SAM2 + DINOv2 detection;
+    - FoundationPose tracking;
+    - visual odometry;
+    - MediaPipe hands lifted with stereo depth.
+  - **Fixed in the doc:** Step 1, the contest-route retargeting text, the limits list and the diagram's video box.
+    The doc now states how the baseline differs.
+- **Known gap in the kit:** the LLM runner sends the placeholder key `proxy-injected`, which works only behind the
+  cloud proxy. The kit README says so; the code is unchanged.
