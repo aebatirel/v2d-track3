@@ -1,24 +1,31 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-11, night: plate into a dish rack, from the V2D videos to the owner's SO-101 (in progress; CPU only, $0)
+## 2026-12-11, night: plate into a dish rack, from the V2D videos to the owner's SO-101 (done in sim; CPU only, $0)
 - **Asked:** a program made the pipeline's way from a video of someone putting a plate in a dish rack, run in
   simulation, for the owner to run on their SO-101. The owner sent photos of a toy teal rack and magenta toy plates.
-- **Done:**
-  - reference from V2D episodes 27, 12 and 13 (so101-viz f2b907b);
-  - sim task `sim/rack.py`;
-  - program `programs/v2/rack.py` on library v2 (so101-viz b3633d4).
-- **Dev seeds:** **48/48** on 1000-1047 (dev10, so101-viz fad7df6) after eight fixes; details in the work log.
-- **Scored run on fresh seeds 21000-21099 (once, fad7df6):** running.
-- **Sim change:** `noslip_iterations = 5` for this task only. MuJoCo's soft-contact creep dropped pinched plates; with
-  it the grasp holds within 0.1 mm.
-- **Set-up rule for the real rack:** the slot row must point at the arm's base, because the SO-101 has 5 joints.
-- **Real-arm planner** `home/plateplan.py` plans with the owner's joint limits, all joints under 86°/s (uncommitted).
-- **Next:**
-  1. the scored run's result;
-  2. the real-arm version `home/plate.py` for the webcam kit, tested in the home sim;
-  3. a README on setting up the rack and what to measure;
-  4. the report to the owner.
-  The owner runs the arm; we never move it.
+- **Reference:** from V2D episodes 27, 12 and 13 (so101-viz f2b907b; `skill_rack.json`).
+- **Depth-camera simulation:** sim task `sim/rack.py`, program `programs/v2/rack.py` on library v2.
+  - Dev 48/48 on seeds 1000-1047.
+  - Scored once on fresh seeds 21000-21099: **98/100** (fad7df6). The two failures, 21043 and 21078, were perception
+    misses on the smallest plate near the base.
+  - Sim change: `noslip_iterations = 5` for this task only.
+- **Real-arm version for the webcam kit:** `home/plate.py`, `home/plateplan.py`, `home/plate_sim.py`, and the
+  `v2d_demo/plate` command. README section "Plate into a dish rack" in `home/README.md`.
+  - Dev 18/20 on seeds 3000-3019.
+  - Scored once on fresh seeds 23000-23099: **90/100** (so101-viz 3c91d4c; `results/plate_home/`).
+    - 6 safe stops: 5 refused before moving (the wrist would come down onto the rack's near wall) and 1 grasp miss
+      (backed off).
+    - 4 wrong placements: 3 caught on the far divider, 1 leaning 30.9°.
+  - Diagnostic: the plate hangs on average +5.6 mm beyond the slot's centre along the row (half from the arm's
+    calibration, half in the jaws). The pause above the slot takes a typed correction.
+- **Not yet run on the real arm.** The owner runs it; we never move it.
+- **Set-up rules for the real rack:**
+  - the row of slots must point at the arm's base, within about 5° (the camera fits the rest of the turn);
+  - use the farthest free slot, with the nearer slots empty;
+  - measure the slot position with a ruler.
+- **Open offers:**
+  - correct the mean along-row offset in the plan (dev data supports +3 mm in the jaws), scored on a new fresh set;
+  - film a simulated run.
 
 ## 2026-12-09, afternoon: library v2 and LLM test v2b (done; CPU only, $0; owner said go ahead, no Vast)
 - **Plan approved by the owner:**

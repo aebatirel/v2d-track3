@@ -6909,3 +6909,47 @@ about $2-4 of the existing credit; waiting for the owner.
       first that passes its checks.
   - dev4 (rack fit with shift, eased grip, masks): 15/20; dev5 (turn only): 15/20 (not_in_slot 2 caught on the far
     divider, unreachable 2, shared_slot 1: 3019, plate 19 mm off in the hand); lean 5 deg on its own: 16/20.
+
+### 2026-12-11 (late): home plate kit, dev6/dev7 and the scored run (so101-viz 3c91d4c, 9cdee52; CPU, $0)
+- **Insert lean:**
+  - `INSERT_TILTS = [5, 7.5, 10]` deg: the first that plans is used.
+  - Evidence (dev seeds 3000-3019): fixed 5° 16/20, fixed 3° 11/20, adaptive 0/3/6/10° 15/20.
+  - Why 5° works: the plate turns 1-6° in the jaws, top towards the robot, so 5° puts most plates in about upright.
+  - The larger leans only rescue small plates in near slots, where the wrist would come down onto the near wall.
+  - dev6 **18/20**.
+    - 3014: refused (hand within 1 mm of the near wall).
+    - 3019: shared_slot.
+  - Command: `MUJOCO_GL=egl python -m home.plate_sim --trials 20 --seed0 3000 --workers 4 --out $S/plate_sim/dev6`.
+- **3019 diagnosis (fine trace):**
+  - The plate was not moved by the carry: in-hand drift was < 2 mm.
+  - At the end of the hover, with the arm still, it crept out of the jaws. 21 s after the grasp the jaw snapped from
+    19.3 to 10.2 mm and the plate fell into the neighbouring slot.
+  - Its earlier "plate error 17.6 mm" was the pan zero error (5.7° at 176 mm), not a perception error. In the arm's
+    frame the fit was within ~2 mm.
+- **Grip squeeze**, seeds 3000-3019, via a scratch wrapper that sets `plate.GRIP_SQUEEZE`:
+
+  | Squeeze | Placed | Notes |
+  |---|---|---|
+  | 4 mm | 16/20 | 3002 and 3018 caught on a divider; 3019 tilted 30.1° |
+  | 6 mm | 18/20 | 3002 lean 51.7°; 3019 OK |
+  | 8 mm | 18/20 | |
+
+  - 8 mm kept: a tie, and the firmer grip resists being pushed round in the jaws during the insert (the 4 mm
+    failure). The creep under the firm hold is MuJoCo's soft contact.
+  - A first sq4 run hung after the kernel killed a worker for memory (two 4-worker runs at once). It was killed and
+    rerun alone; the hung output is kept only in scratch.
+- **Scored once on fresh seeds 23000-23099**, untuned, at 3c91d4c: **90/100**.
+  - Command: `MUJOCO_GL=egl python -m home.plate_sim --trials 100 --seed0 23000 --workers 4 --out <dir>`.
+  - Unreachable 5: refused before moving.
+  - grasp_miss 1: the check opened and backed off.
+  - not_in_slot 3 (23016, 23043, 23071): caught on the far divider 23-28 mm up.
+  - tilted 1 (23048): 30.9°.
+  - Diagnostic (simulator state, after the run): the plate hung +5.6 ± 2.9 mm along the row beyond the slot centre
+    at the hover. Of that, +2.9 is the TCP against the plan (arm calibration, ruler) and +2.8 the plate in the jaws
+    against the planned grip. dev6 showed the same bias: +7.1 (+3.3, +3.8). The four wrong placements hung 8.6-20 mm
+    beyond the centre.
+  - Not tuned on: a correction would have to be justified on dev data and scored on a new fresh set (offered).
+- **Committed in so101-viz:**
+  - `results/plate_home/` (README, scored trials.json, dev logs, previews of the wrong placements);
+  - a `v2d_demo/plate` command like `./bowl`;
+  - the README section "Plate into a dish rack" (set-up, what to measure, commands, results, limits).
