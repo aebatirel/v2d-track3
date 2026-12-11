@@ -6881,3 +6881,31 @@ about $2-4 of the existing credit; waiting for the owner.
   - dev3 **13/20**. Failures: 3001 tilted (31°), 3002 dropped, 3019 not_in_slot (lean 43°, bottom 26 mm), 3004
     perception (no plate), 3010 unreachable (joint jump 229°/s), 3013 and 3014 unreachable (hand within 5 mm of the
     rack). Diagnosis next.
+  - **Container note:** the cloud container had lost its Python packages (mujoco, scipy, opencv, trimesh,
+    robot_descriptions); reinstalled with `uv pip install --system` from the uv cache (mujoco 4.1.0, as before).
+  - **Diagnosis of dev3** (fine traces of plate pose and contacts every 10-100 ms, scratch scripts):
+    - 3002 dropped: the plate crept 8 mm along the jaws during the 18 s carry and fell out while the arm stood
+      still. The jaws were commanded fully shut (the servo's full torque). Same seed with the jaw held 4, 8, 12 mm
+      inside the brim and fully shut: 4 and 8 mm held still (no creep) and placed it; 12 mm and full crept 7 mm and
+      dropped. **Fix:** close fully for the grasp and its check (an empty jaw closes to nothing), then hold 8 mm
+      inside the gap the jaw actually closed to (robust to the encoder's offset).
+    - 3001 tilted, 3019 not_in_slot: the plate landed on the rack's side wall, 16-22 mm off across the row. Cause:
+      the pan joint's zero error after calibration (2.4 and 5.7 deg) turns the arm's frame about the base, while
+      rack.json is measured with a ruler in the base's true frame (the plate, seen by the camera calibrated in the
+      arm's frame, is not affected). **Fix:** the camera finds the rack too: rack.json's outline is turned about the
+      pan axis to match the teal pixels (hull overlap; arm and plate-coloured pixels ignored). A first version also
+      fitted the shift along the row; that was off by up to 13 mm (camera focal errors up to 22%), the ruler by
+      ~2 mm, so only the turn is fitted (3019: -6.2 deg for a 5.7 deg pan error).
+    - 3004 perception: the rack's area was greyed out up to the standing plates' height (12 cm), which from that
+      camera covered half the plate on the table; the outline fit centred on the remaining crescent, 56 mm off.
+      **Fix:** the rack (and the standing plates beyond the slot) and the arm's silhouette are ignored pixels in the
+      outline fit, not painted grey; a fit must see 50% of the outline.
+    - Plates catching on the far divider (half the trials stopped ~30 mm above the floor during the insert): the
+      plate sits 0-3 mm higher in the jaws than planned (the fixed pad lands on the sloped well wall) and slides
+      2-4 mm in the turn-up; turned up, that is 2-7 mm along the row. The 10 deg insert lean sweeps the plate ~8 mm
+      along the row over the fins' height, leaving ~1.5-4 mm for errors in a 25-30 mm slot. Testing leans 0/3/5 deg.
+    - 3013, 3014 unreachable: small plates in near slots; letting go, the wrist comes down over the near wall
+      (3014: -16/-8/-1 mm at 0/5/10 deg lean). **Change:** the planner tries leans 0, 3, 6, 10 deg and keeps the
+      first that passes its checks.
+  - dev4 (rack fit with shift, eased grip, masks): 15/20; dev5 (turn only): 15/20 (not_in_slot 2 caught on the far
+    divider, unreachable 2, shared_slot 1: 3019, plate 19 mm off in the hand); lean 5 deg on its own: 16/20.
