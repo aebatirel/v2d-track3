@@ -6832,6 +6832,35 @@ about $2-4 of the existing credit; waiting for the owner.
       calibration error; the second look cancels it, since both are measured in the same camera frame.
   - dev7, all fixes, so101-viz b3633d4 (the exact code), **1000-1015: 16/16**. Final lean
     6.5-18.9°, the plate's bottom 0.2-0.7 mm above the rack floor.
-  - dev8, 1016-1047: running.
-- **Next:** score once on fresh seeds; a real-arm version for the webcam home kit, tested in the home sim; a
-  README section on setting up the rack and what to measure.
+  - dev8, b3633d4, 1016-1047: **31/32**. 1030: grasp miss. The plate was seen 5.6 mm off, so the 6 mm first
+    clearance put the fixed pad on the lip's edge.
+    - **Fix:** the fixed pad goes down 10 mm inside the well's edge (`APPROACH_CLEAR`); the centring close slides it
+      out.
+  - dev9, 1000-1047 (48): **47/48**. 1030 now OK. 1028: not_in_slot, the plate jammed 28 mm up on a standing plate.
+    - **Cause (same first look in dev8, where a different slot order hid it):** two plates standing in slots 1 and 2,
+      28 mm apart, read as one. Stray points between them bridged the 8 mm gap rule, so slot 1 looked free.
+    - **Fix:** standing plates are split at histogram valleys. Two peaks closer than a plate's thickness + 4 mm are
+      one plate (two plates are at least a slot pitch apart).
+    - That exposed a second problem: the plates lean away from the robot, so their lower part sits ~5 mm past the
+      slot centre, and the mask hiding plate faces from the fin search also hid the far fin. **Fix:** each standing
+      plate's lean is fitted from its points; the mask and the slot check use its position at the fins' top; the
+      comb may hold one plate per slot (seed 1030 otherwise got a comb twice too wide); fins a plate leans on are
+      left out of the least-squares refinement.
+    - **Perception-only check, all 48 dev first looks:** slot count and occupancy right on 48/48; pitch within
+      0.5 mm on 45, ~1 mm short on 3.
+  - dev10, all fixes, so101-viz **fad7df6** (the exact code), 1000-1047: **48/48**. Lean 15.1° median (max 19.4°),
+    bottom 0.5 mm median (max 0.8 mm) above the rack floor. Output `$S/rack_runs/dev10` (scratch; summary in the
+    so101-viz commit message).
+  - **Scored run, once, fresh seeds 21000-21099, fad7df6:** running, output `v2d_demo/results/rack/fresh_21000`.
+    Command (from `so101-viz/v2d_demo`, this cloud container, CPU, $0):
+    `MUJOCO_GL=egl python -m sim.run_trials --task rack_lib --n 100 --seed0 21000 --workers 4
+    --out results/rack/fresh_21000 --opt program='"programs/v2/rack.py"' api='"v2"'`
+- **Real-arm planner `home/plateplan.py` (in progress, uncommitted):** the joint jumps are fixed.
+  - The turn-up's hold-back is now smoothed and rate limited.
+  - The rise after letting go is a joint move from an IK solve started at the current joints. A Cartesian line
+    there started next to the elbow's limit and jumped 750°/s.
+  - The turn-up may move outward up to 6 cm when the arm cannot hold the plate upright where it picked it up.
+  - `RackSpec.wall_top` (the rack itself) is separate from `top` (with standing plates); the hand check uses `top`
+    only over the slots beyond the one used.
+  - On four layouts with the owner's joint limits and rest pose, all plan, with every joint under 86°/s.
+- **Next:** `home/plate.py` (run script) and the home-sim test; README on setting up the rack.

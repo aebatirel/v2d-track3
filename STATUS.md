@@ -7,12 +7,14 @@
   - reference from V2D episodes 27, 12 and 13 (so101-viz f2b907b);
   - sim task `sim/rack.py`;
   - program `programs/v2/rack.py` on library v2 (so101-viz b3633d4).
-- **Dev seeds:** **16/16** on 1000-1015 after five fixes; details in the work log.
+- **Dev seeds:** **48/48** on 1000-1047 (dev10, so101-viz fad7df6) after eight fixes; details in the work log.
+- **Scored run on fresh seeds 21000-21099 (once, fad7df6):** running.
 - **Sim change:** `noslip_iterations = 5` for this task only. MuJoCo's soft-contact creep dropped pinched plates; with
   it the grasp holds within 0.1 mm.
 - **Set-up rule for the real rack:** the slot row must point at the arm's base, because the SO-101 has 5 joints.
+- **Real-arm planner** `home/plateplan.py` plans with the owner's joint limits, all joints under 86°/s (uncommitted).
 - **Next:**
-  1. dev8 (1016-1047), then one scored run on fresh seeds;
+  1. the scored run's result;
   2. the real-arm version `home/plate.py` for the webcam kit, tested in the home sim;
   3. a README on setting up the rack and what to measure;
   4. the report to the owner.
