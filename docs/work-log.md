@@ -6851,7 +6851,10 @@ about $2-4 of the existing credit; waiting for the owner.
   - dev10, all fixes, so101-viz **fad7df6** (the exact code), 1000-1047: **48/48**. Lean 15.1° median (max 19.4°),
     bottom 0.5 mm median (max 0.8 mm) above the rack floor. Output `$S/rack_runs/dev10` (scratch; summary in the
     so101-viz commit message).
-  - **Scored run, once, fresh seeds 21000-21099, fad7df6:** running, output `v2d_demo/results/rack/fresh_21000`.
+  - **Scored run, once, fresh seeds 21000-21099, fad7df6: 98/100** (Wilson 95% 0.93-0.994), output
+    `v2d_demo/results/rack/fresh_21000` (so101-viz 701767d). Both failures (21043, 21078) are "perception: no
+    plate": the smallest plate (D 95 mm) lying near the base, at (0.095, -0.117) and (0.122, -0.124). Reported
+    only, not tuned. Successes: lean 14.1° median (max 20.8°), bottom 0.5 mm median above the rack floor.
     Command (from `so101-viz/v2d_demo`, this cloud container, CPU, $0):
     `MUJOCO_GL=egl python -m sim.run_trials --task rack_lib --n 100 --seed0 21000 --workers 4
     --out results/rack/fresh_21000 --opt program='"programs/v2/rack.py"' api='"v2"'`
@@ -6863,4 +6866,18 @@ about $2-4 of the existing credit; waiting for the owner.
   - `RackSpec.wall_top` (the rack itself) is separate from `top` (with standing plates); the hand check uses `top`
     only over the slots beyond the one used.
   - On four layouts with the owner's joint limits and rest pose, all plan, with every joint under 86°/s.
-- **Next:** `home/plate.py` (run script) and the home-sim test; README on setting up the rack.
+- **Home kit, run script and home-sim test (so101-viz 701767d, work in progress):** `home/plate.py` (find plate
+  and rack with the webcam, plan, execute, check the grip, look again), `home/plate_sim.py` (the full home rig in
+  MuJoCo: camera and joint calibration with simulated errors, the owner's fitted servo model, ruler errors on the
+  measured plate and rack sizes), `home/simrig.py` gains a scene hook (default rigs unchanged, checked on seeds
+  1-4), `home/finder.py` gains magenta and teal.
+  - Command (from `so101-viz/v2d_demo`, this container, CPU, $0):
+    `MUJOCO_GL=egl python -m home.plate_sim --trials 20 --seed0 3000 --workers 4 --out $S/plate_sim/devN`
+  - dev1 1/20: `kin.gap(q)` raised a TypeError in the grip check (fixed: `kin.gap(q[5])`).
+  - dev2 2/20: the low-plate check fired on the flat plate at the start of the turn-up (now checked only once the
+    plate tilts > 3°); plates hung on the fixed jaw above the rack floor and were carried away (seat 4 mm lower,
+    then 8 mm down before backing out); the hand came over the near wall (insert tilted 10°, a rising pull-back,
+    the jaw only partly opened).
+  - dev3 **13/20**. Failures: 3001 tilted (31°), 3002 dropped, 3019 not_in_slot (lean 43°, bottom 26 mm), 3004
+    perception (no plate), 3010 unreachable (joint jump 229°/s), 3013 and 3014 unreachable (hand within 5 mm of the
+    rack). Diagnosis next.
