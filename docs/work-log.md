@@ -6830,7 +6830,7 @@ about $2-4 of the existing credit; waiting for the owner.
     - **Perception-only check on 19 dev scenes** (1000, 1005, 1007, 1008-1023): slot count and occupancy right on
       19/19. Spacing within 0.4 mm. A constant 1-9 mm offset per scene comes from the simulated camera
       calibration error; the second look cancels it, since both are measured in the same camera frame.
-  - dev7, all fixes, so101-viz b3633d4 plus the comb fit (committed next), **1000-1015: 16/16**. Final lean
+  - dev7, all fixes, so101-viz b3633d4 (the exact code), **1000-1015: 16/16**. Final lean
     6.5-18.9°, the plate's bottom 0.2-0.7 mm above the rack floor.
   - dev8, 1016-1047: running.
 - **Next:** score once on fresh seeds; a real-arm version for the webcam home kit, tested in the home sim; a

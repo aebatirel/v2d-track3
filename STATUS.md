@@ -1,5 +1,23 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-11, night: plate into a dish rack, from the V2D videos to the owner's SO-101 (in progress; CPU only, $0)
+- **Asked:** a program made the pipeline's way from a video of someone putting a plate in a dish rack, run in
+  simulation, for the owner to run on their SO-101. The owner sent photos of a toy teal rack and magenta toy plates.
+- **Done:**
+  - reference from V2D episodes 27, 12 and 13 (so101-viz f2b907b);
+  - sim task `sim/rack.py`;
+  - program `programs/v2/rack.py` on library v2 (so101-viz b3633d4).
+- **Dev seeds:** **16/16** on 1000-1015 after five fixes; details in the work log.
+- **Sim change:** `noslip_iterations = 5` for this task only. MuJoCo's soft-contact creep dropped pinched plates; with
+  it the grasp holds within 0.1 mm.
+- **Set-up rule for the real rack:** the slot row must point at the arm's base, because the SO-101 has 5 joints.
+- **Next:**
+  1. dev8 (1016-1047), then one scored run on fresh seeds;
+  2. the real-arm version `home/plate.py` for the webcam kit, tested in the home sim;
+  3. a README on setting up the rack and what to measure;
+  4. the report to the owner.
+  The owner runs the arm; we never move it.
+
 ## 2026-12-09, afternoon: library v2 and LLM test v2b (done; CPU only, $0; owner said go ahead, no Vast)
 - **Plan approved by the owner:**
   1. Library v2: LLMs write only the task-specific parts.
