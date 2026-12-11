@@ -6762,3 +6762,76 @@ about $2-4 of the existing credit; waiting for the owner.
     The doc now states how the baseline differs.
 - **Known gap in the kit:** the LLM runner sends the placeholder key `proxy-injected`, which works only behind the
   cloud proxy. The kit README says so; the code is unchanged.
+
+## 2026-12-11 21:40 UTC · Plate into a dish rack: reference, sim task, program on library v2 (dev loop)
+- **Asked (owner, with two photos of a toy teal rack, magenta toy plates and two SO-101 arms):** a program made the
+  way the pipeline makes one, from a video of someone putting a plate in a dish rack, run in simulation, so the
+  owner can run it on their SO-101.
+- **Reference** (so101-viz f2b907b, `extract_rack.py`, `skill_rack.json`): V2D episodes 27, 12 and 13 put a dish in a
+  rack; 26 takes one out and is reported only. Only our pipeline's object tracks and hand palms are read, no mocap.
+  Medians (`main`):
+  - the dish comes over the rack 0.53 dish-heights above its top;
+  - the turn is done before the final descent;
+  - final descent about 6.7 cm/s;
+  - release wait 0.55 s.
+- **Sim task** (`sim/rack.py`, design choices labelled in the file):
+  - a toy rack: 3-4 slots, 3 mm fins 4-5 cm tall, walls 0.8-1.5 cm above the fins, 0-2 plates already standing
+    (leaning 2-6°) in the farthest slots;
+  - a plate 9.5-12 cm across, 1.2-1.8 cm deep, 15-35 g, friction 0.45-0.8, with a floor, a tapered wall and a brim;
+  - the rack's slot row points at the arm's base. This is a set-up rule: the SO-101 has 5 joints, so the gripper's
+    closing axis stays in the vertical plane through the base. A plate standing in a slot must face along the row
+    for the gripper to hold it.
+  - Success: the plate stands in a free slot, lean under 30°, bottom on the rack floor, no other plate knocked.
+- **Program** (`programs/v2/rack.py`, library v2 unchanged):
+  1. Look: the plate's outline, rim height and well profile; the rack's outline, walls, floor, fins, slots, and
+     which slots hold a plate.
+  2. Pinch across the brim at the far edge: the fixed pad 2 mm into the well's lip, the moving pad on the rim.
+  3. Turn the plate up while lifting.
+  4. Swing over the rack.
+  5. Second look: the hanging plate's points, new since the first look, give its tilt and its offset from the
+     slot, which are corrected.
+  6. Descend at the reference speed, with the library's compliant insert and search.
+  7. Release, step back, check.
+- **Dev runs** (cloud container, CPU, $0). Command, with N and the seeds as listed, from so101-viz `v2d_demo`:
+  `MUJOCO_GL=egl python -m sim.run_trials --task rack_lib --n N --seed0 1000 --workers 4 --out <scratch>/rack_runs/devK --opt program='"programs/v2/rack.py"' api='"v2"'`.
+  Outputs were in the session's scratch space, not kept; the results are below.
+  - dev1, 1000-1005:
+    - 4 crashes: the restarted container had no video backend; fixed by installing `imageio-ffmpeg` in the venv.
+    - 1003: a false "dropped".
+    - 1004: grasp miss. The jaw stopped on the brim edge; the encoder reads 3-4 mm narrow because the moving jaw
+      swings under the brim.
+  - dev2, 1000-1005: **0/6**. The plate pivoted in the jaws (60-80° instead of 90° after the turn) and dropped.
+    Traces showed contacts at different heights rolling the plate.
+  - dev3, 4 mm hook: **3/6**. The rim height was biased +3.1 to +3.6 mm on every seed: the 98th percentile picks
+    up depth noise. Changed to the median of the rim rings.
+  - dev4, 5 mm hook: **3/8**. A contact dump on 1004 showed the deep hook wedging on the sloped wall; the fixed
+    pad climbed to the brim's inner corner and the plate tilted step by step.
+  - dev5, 2 mm hook (pads level on the lip and the rim edge), 1000-1007: **5/8**. Failures:
+    - 1001 dropped in the swing;
+    - 1005 grasp miss on all 3 tries;
+    - 1000 put the plate into a taken slot.
+  - **1005, cause:** the arm never reached the plate. The jump from home to the pre-grasp pose swings the pan across
+    the rack's direction, low, and caught on the rack wall. Going over the rack is out of reach with plates standing
+    in it.
+    - **Fix:** a transit move first, at the grasp's direction, inside the rack's near edge.
+  - **1001, cause (trace):** the plate crept, pivoting 5° in 3 s about the fixed pad under about 34 N of squeeze,
+    holding a load torque of about 0.001 N·m, until the moving pad left the rim.
+    - **Literature:** this slow slip is a known artifact of MuJoCo's soft contacts. The `noslip_iterations`
+      post-solver is the usual fix; grasping papers use 5-20.
+    - **Experiment:** with noslip 5, the same grasp held within 0.1 mm and 1001 succeeded.
+    - **Change:** `sim/rack.py` sets `noslip_iterations = 5` for this task only. The other tasks' measured scores
+      used no noslip and are unchanged.
+    - **Open question:** a real plate in rubber pads may creep too. Watch for it on the real arm.
+  - dev6, transit move and noslip, 1000-1007: **7/8**. 1000 still went into a taken slot.
+  - **1000, cause:** the fin peaks included the faces of the standing plates, giving 5 slots for 4.
+    - **Fix:** the fins are now fitted as an evenly spaced comb. A grid search over spacing and phase scores
+      only stretches where no plate stands and keeps clear of the end walls. Each standing plate must sit in a
+      slot of the comb, and a least-squares fit refines the result.
+    - **Perception-only check on 19 dev scenes** (1000, 1005, 1007, 1008-1023): slot count and occupancy right on
+      19/19. Spacing within 0.4 mm. A constant 1-9 mm offset per scene comes from the simulated camera
+      calibration error; the second look cancels it, since both are measured in the same camera frame.
+  - dev7, all fixes, so101-viz b3633d4 plus the comb fit (committed next), **1000-1015: 16/16**. Final lean
+    6.5-18.9°, the plate's bottom 0.2-0.7 mm above the rack floor.
+  - dev8, 1016-1047: running.
+- **Next:** score once on fresh seeds; a real-arm version for the webcam home kit, tested in the home sim; a
+  README section on setting up the rack and what to measure.
