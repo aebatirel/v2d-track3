@@ -28,7 +28,7 @@
     occur in every model.
   - Not simulated: backlash letting the plate swing in the jaws. At the pause: stop if it shakes or turns.
   - so101-viz `results/plate_home/shake/`.
-- **Hardware readiness (2026-12-12):** a separate cloud session (session_01D9UJC5TXRPxjvZuL98Tdmj) reviews the real
+- **Hardware readiness (2026-12-12, finished at so101-viz 4edf5d4; that session also built pour 90/100, lid 99/100, mug 77/100 webcam kits and fixed `--rest` cutting the motors while holding; $91 of model usage by its own metadata):** a separate cloud session (session_01D9UJC5TXRPxjvZuL98Tdmj) reviews the real
   path for the owner's Mac and pushes to the same so101-viz branch. So far it added:
   - `./plate --check`;
   - safe stops and clear set-up errors;

@@ -7059,3 +7059,18 @@ about $2-4 of the existing credit; waiting for the owner.
   0.034 m/s and 1.1 s. No parameter changed.
 - Plate 2: 2-D only. The arm covers the plate, MPS has no hand at 700-720, and there is no clean view at rest.
 - Overlay video (`overlay_plate1.mp4`, 0.9 MB) sent to the owner; kept out of git.
+
+### 2026-12-12, evening: hardware-readiness session finished (so101-viz 4edf5d4)
+- Session session_01D9UJC5TXRPxjvZuL98Tdmj (created by this session at the owner's request) is idle.
+  - Its own metadata reports $91.2 of model usage.
+  - It went beyond the plate brief and built webcam home-kit versions of pour, lid and mug.
+- Fresh-seed sim scores it reports:
+  - pour 90/100;
+  - lid 99/100;
+  - mug 77/100 (all 23 failures safe refusals or the handle facing the wrong way; no drops).
+- Fake-arm tests: plate 11/11, pour 13/13, lid 14/14, mug 11/11.
+- Safety fix 41b3c0b: `home.auto.at_rest_pose` accepted any low hand as "at rest", so `--rest` could switch the
+  motors off while the jaws held a plate. It now needs the upper arm back on its stop (past -70°), and `--rest` checks
+  the jaws first. The other session reports that over 693 low working poses the old test passed 567 and the new one
+  passes none.
+- Nothing has run on a real arm. The owner pulls `claude/sharp-hawking-6an1uy` and follows the README checklists.
