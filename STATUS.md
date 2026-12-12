@@ -23,6 +23,28 @@
   - the row of slots must point at the arm's base, within about 5° (the camera fits the rest of the turn);
   - use the farthest free slot, with the nearer slots empty;
   - measure the slot position with a ruler.
+- **Arm shake (2026-12-12, sim, $0):** the servo model does not change the score on fresh 23000-23099.
+  - Ideal servos 91/100, fitted 90/100, 5 Hz pan-buzz model 91/100 (dev 17/20). The same 6 structural safe stops
+    occur in every model.
+  - Not simulated: backlash letting the plate swing in the jaws. At the pause: stop if it shakes or turns.
+  - so101-viz `results/plate_home/shake/`.
+- **Hardware readiness (2026-12-12):** a separate cloud session (session_01D9UJC5TXRPxjvZuL98Tdmj) reviews the real
+  path for the owner's Mac and pushes to the same so101-viz branch. So far it added:
+  - `./plate --check`;
+  - safe stops and clear set-up errors;
+  - a mock end-to-end test of the real-arm path (`home/test_plate_real.py`, `home/mockarm.py`);
+  - a first-run checklist in the README.
+  - Dev 3000-3019 was rerun after its fixes: 18/20, same outcome per seed.
+- **Real plate reference (option A, in progress; CPU, $0):** HD-EPIC P02-20240209-194141, two plates put in a rack
+  (about 3:21-3:23 and 3:41-3:43).
+  - Inputs: Aria SLAM camera poses (multi-SLAM zip 1, read by HTTP range), online calibration, MPS palms, and SAM 2.1
+    tiny masks from one hand-typed box prompt.
+  - Geometry checks:
+    - the mp4 is the raw image rotated clockwise;
+    - the RGB intrinsics scale is 1408/2880;
+    - there is no frame offset;
+    - the epipolar residual on static ORB matches is 0.07° median;
+    - the MPS left palm lands on the hand holding the plate.
 - **Open offers:**
   - correct the mean along-row offset in the plan (dev data supports +3 mm in the jaws), scored on a new fresh set;
   - film a simulated run.

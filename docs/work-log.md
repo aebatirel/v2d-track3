@@ -6989,3 +6989,47 @@ about $2-4 of the existing credit; waiting for the owner.
 - **Not yet done:** extracting numbers from HD-EPIC.
   - Options: Aria MPS hand and camera tracks on CPU; or our pipeline adapted to monocular fisheye video, which needs a
     GPU and the owner's go-ahead with a cost estimate.
+
+### 2026-12-12: plate program under arm shake; hardware-readiness session; HD-EPIC plate track started (CPU, $0)
+- **Shake.** The owner asked whether the rack policy accounts for the arm shaking. The scored 90/100 used the fitted
+  servo model (slow stick-slip wiggle), not the 5 Hz pan-buzz model.
+  - Runs: so101-viz 55c7b88 (no code change), `MUJOCO_GL=egl python3 -m home.plate_sim --servo {pan_buzz,none}
+    --workers 2`, cloud container.
+  - pan_buzz: dev 3000-3019 17/20 (3002 flips: it was marginal at a 28.9° lean); fresh 23000-23099 91/100.
+  - none (ideal): fresh 23000-23099 91/100.
+  - fitted: fresh 23000-23099 90/100.
+  - Same 5 refusals and 1 grasp miss in every model; 2-4 borderline placements flip between models.
+  - Conclusion: in sim, shake is not a factor; the +5.6 mm along bias is. Not simulated: backlash swing in the jaws.
+  - Logs: so101-viz 0e4661b `v2d_demo/results/plate_home/shake/`.
+  - A first attempt of the `none` run was killed by the 30-minute background limit before printing; it was rerun
+    unchanged.
+- **Hardware readiness.** The owner asked for a separate session to make `./plate` ready to pull and run on their
+  Mac.
+  - Created cloud session session_01D9UJC5TXRPxjvZuL98Tdmj on so101-viz `claude/sharp-hawking-6an1uy`.
+  - It has pushed:
+    - wrapper `--check`/`--slot-cm` without torque;
+    - safe stops;
+    - a mock end-to-end test of the real path;
+    - a README first-run checklist.
+  - It reran dev 18/20 with the same outcome per seed.
+  - This session sends it results and commits only new result files there.
+- **HD-EPIC option A** (P02-20240209-194141; licence CC BY-NC 4.0).
+  - Inputs:
+    - SLAM multi zip 1 holds this video (`vrs_to_multi_slam.json`).
+    - Only 455-515 s of device time was streamed from it: `closed_loop_trajectory.csv` (60,616 rows, 1 kHz) and
+      `online_calibration.jsonl` (600 lines). `semidense_points.csv.gz` (80 MB) was downloaded in full.
+    - Frames 3:19-3:45 at full resolution (780 frames).
+  - Checks:
+    - The epipolar residual of ORB matches between frame pairs 5 apart, with SLAM poses: rotation cw, scale
+      1408/2880, offset 0 → 0.071° median. The best alternatives: half+crop16 0.077°, ±1 frame ≥0.39°, ccw ≥1.87°.
+    - MPS hand points (device frame, 10 Hz) land on the hands; the plate is carried by the left hand.
+  - Events seen in the frames:
+    - plate 1 lifted ~201.3 s, flipped, inserted ~202.7-203.0 s, hand leaves ~203.3 s;
+    - plate 2 lifted ~221.3 s, inserted ~222.3-223.0 s.
+    - MPS has no hand at 700-720 (plate 2 insertion).
+  - SAM 2.1 hiera-tiny (transformers 5.27.1, torch 2.15 CPU), one box prompt typed after viewing frame 80.
+    - Test over frames 70-100: the plate is followed through the flip, ~4 s/frame alone.
+    - The full run over 40-330 was killed by the 30-minute background limit at ~100 frames.
+    - Rerun as `ev1_v2` (frames 40-150 every frame, 152-330 every 2nd).
+  - Scripts are in scratch for now (`ariageo.py`, `epi_test.py`, `sam_track.py`, `plate3d.py`); they will be
+    committed with the result.
