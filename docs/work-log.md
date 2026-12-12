@@ -6953,3 +6953,15 @@ about $2-4 of the existing credit; waiting for the owner.
   - `results/plate_home/` (README, scored trials.json, dev logs, previews of the wrong placements);
   - a `v2d_demo/plate` command like `./bowl`;
   - the README section "Plate into a dish rack" (set-up, what to measure, commands, results, limits).
+
+### 2026-12-12: video of the home plate program in simulation (so101-viz 55c7b88; CPU, $0)
+- The owner asked for a simulator video. `home/plate_video.py` films `plate_sim.trial` unchanged:
+  - a free camera beside the rack, looking across the row, with the simulated webcam inset;
+  - the program's own messages as captions and the scorer's verdict at the end;
+  - real time, at the program's half speed.
+- Command (four processes in parallel, each `LP_NUM_THREADS=1`; ~50 min of CPU rendering each on this container):
+  `MUJOCO_GL=egl python -m home.plate_video --seeds <seed> [--no-title] --out clip_<seed>.mp4`, then ffmpeg concat.
+- Seeds from the scored fresh run, same outcomes as scored:
+  - 23001 OK (lean 5.8°), 23002 OK (13.7°), 23004 OK (13.4°);
+  - 23016 not_in_slot (caught on the far divider, lean 24.5°).
+- Output: `plate_sim_home_kit.mp4`, 3 min 57 s, 28 MB. Sent to the owner; kept out of git (scratch only).
