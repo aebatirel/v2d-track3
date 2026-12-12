@@ -35,16 +35,21 @@
   - a mock end-to-end test of the real-arm path (`home/test_plate_real.py`, `home/mockarm.py`);
   - a first-run checklist in the README.
   - Dev 3000-3019 was rerun after its fixes: 18/20, same outcome per seed.
-- **Real plate reference (option A, in progress; CPU, $0):** HD-EPIC P02-20240209-194141, two plates put in a rack
-  (about 3:21-3:23 and 3:41-3:43).
-  - Inputs: Aria SLAM camera poses (multi-SLAM zip 1, read by HTTP range), online calibration, MPS palms, and SAM 2.1
-    tiny masks from one hand-typed box prompt.
-  - Geometry checks:
-    - the mp4 is the raw image rotated clockwise;
-    - the RGB intrinsics scale is 1408/2880;
-    - there is no frame offset;
-    - the epipolar residual on static ORB matches is 0.07° median;
-    - the MPS left palm lands on the hand holding the plate.
+- **Real plate reference (option A, done for plate 1; CPU, $0):** HD-EPIC P02-20240209-194141 (CC BY-NC 4.0).
+  - so101-viz c1b6c18 `v2d_demo/hdepic/` (README, scripts, masks, numbers).
+  - Tracking: SAM 2.1 tiny masks from one typed box, Aria SLAM poses and calibration, MPS palm. Checked by an
+    epipolar residual of 0.071° and by projecting the hands.
+  - Plate 1:
+    - rest centre triangulated from 6 views (3.4 mm median ray miss);
+    - diameter 25.8 cm;
+    - carry 1.5 s, peak 0.81 m/s;
+    - over the spot 3-10 cm above its final height;
+    - last descent 0.6 s at 0.05-0.16 m/s;
+    - hold 0.4-0.5 s before letting go.
+  - Same shape as V2D; the person is 3-5x faster. The program's slower descent and longer hold are on the safe side.
+    No parameter changed (`skill_rack.json` stays v1).
+  - Not measured: the rack top (so no clearance-over-rack numbers), turn timing, plate 2 in 3-D (the arm covers it;
+    MPS has no hand).
 - **Open offers:**
   - correct the mean along-row offset in the plan (dev data supports +3 mm in the jaws), scored on a new fresh set;
   - film a simulated run.

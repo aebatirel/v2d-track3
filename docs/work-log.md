@@ -7033,3 +7033,29 @@ about $2-4 of the existing credit; waiting for the owner.
     - Rerun as `ev1_v2` (frames 40-150 every frame, 152-330 every 2nd).
   - Scripts are in scratch for now (`ariageo.py`, `epi_test.py`, `sam_track.py`, `plate3d.py`); they will be
     committed with the result.
+
+### 2026-12-12: HD-EPIC plate track finished (plate 1 numbers; CPU, $0)
+- Code and results: so101-viz c1b6c18 `v2d_demo/hdepic/`. The exact commands are in its README.
+- SAM 2 runs:
+  - plate 1 `ev1_v2`: frames 40-150 every frame, 152-330 every 2nd; 201 frames in 1567 s with a CPU-heavy sim in
+    parallel. The mask is lost after the head turns away (frame 144 onwards) and not re-found.
+  - plate 2 `ev2_v1`: frames 640-779, box at 672; 140 frames in 674 s.
+- `plate3d.py`, plate 1:
+  - rest centre from frames 128-133: ray miss 3.4 mm median, 6.8 mm max;
+  - D = 25.8 cm (25.3-25.9).
+  - The SLAM semi-dense points show the plate rim arc around that centre: an independent check.
+- Failed approach, kept: `plate_ref.py`. It put the hidden insertion on palm + carry grip offset, which gave a plate
+  6-8 cm below its own rest height. The grip changes during insertion: carry (-6.5, 6.7, -13.2) cm, set down
+  (-0.6, 3.1, -9.7) cm.
+- Final method (`plate1_numbers.py`):
+  - centre only on whole-outline frames 67 and 80-94 (chosen by viewing the masks) and at rest;
+  - hidden part bracketed (low = last whole value, high = palm + grip offset at set down);
+  - palm events: lift, set down (palm still), let go (palm 3 cm away).
+- Plate 1 results:
+  - lift 201.23 s, over the spot 202.13 s, set down 202.73 s, let go 203.13-203.23 s;
+  - carry 1.5 s, peak 0.81 m/s, peak centre +11.7 cm over rest (0.45 D);
+  - hover 3-10 cm over rest; descent 0.6 s at 0.05-0.16 m/s (palm 0.16); hold 0.4-0.5 s.
+- Compared with V2D: carry 4.7-8.45 s, peak 0.35-0.48 m/s, hover 7.9-17.7 cm, release 0.25-1.25 s. The robot uses
+  0.034 m/s and 1.1 s. No parameter changed.
+- Plate 2: 2-D only. The arm covers the plate, MPS has no hand at 700-720, and there is no clean view at rest.
+- Overlay video (`overlay_plate1.mp4`, 0.9 MB) sent to the owner; kept out of git.
