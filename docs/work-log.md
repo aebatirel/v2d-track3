@@ -6965,3 +6965,27 @@ about $2-4 of the existing credit; waiting for the owner.
   - 23001 OK (lean 5.8°), 23002 OK (13.7°), 23004 OK (13.4°);
   - 23016 not_in_slot (caught on the far divider, lean 24.5°).
 - Output: `plate_sim_home_kit.mp4`, 3 min 57 s, 28 MB. Sent to the owner; kept out of git (scratch only).
+
+### 2026-12-12: search for a real plate-into-rack reference video (CPU, $0; nothing run on GPU)
+- The owner asked for a reference that actually shows a plate (the V2D episodes show a pot and a cup).
+- **HD-EPIC** (Perrett et al., CVPR 2025, University of Bristol; Aria glasses; licence CC BY-NC 4.0 per the
+  dataset readme).
+  - Eight moments where the correct VQA answer is placing a plate into a drying/draining rack were found in the
+    dataset's VQA JSON (narration pickle not opened: untrusted pickle):
+    - P02-20240209-194141 03:22-03:32 and 03:35-03:42;
+    - P04-20240415-184003 06:50;
+    - P08-20240617-184909 21:42;
+    - P08-20240618-163547 28:21;
+    - P08-20240620-180825 19:23;
+    - P09-20240624-165332 14:04.
+  - Five were cut from the Hugging Face mirror `Peanuttoad/HD-EPIC` (1.3-1.4 GB RGB mp4 each, read by range) into a
+    labelled 45 s reel, sent to the owner and kept in scratch only.
+  - The mirror also has Aria MPS wrist/palm tracks (~1 MB per video) and SLAM zips (0.4-6 GB, multi-session). It has
+    no VRS, so no stereo pair.
+- **EPIC-KITCHENS-100** annotations (GitHub CSV): 56 "put plate in/on drying rack / drainer / dish rack" segments in
+  30 videos. Monocular GoPro. Licence believed to be CC BY-NC 4.0, not checked here.
+- **Stock sites:** only Pexels 12173627 ("Hand Taking Plate", 4 s, studio rack) comes close. Coverr, Mixkit,
+  Pixabay and Wikimedia Commons had no clean plate-into-drying-rack clip.
+- **Not yet done:** extracting numbers from HD-EPIC.
+  - Options: Aria MPS hand and camera tracks on CPU; or our pipeline adapted to monocular fisheye video, which needs a
+    GPU and the owner's go-ahead with a cost estimate.
