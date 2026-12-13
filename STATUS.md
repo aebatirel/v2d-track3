@@ -11,7 +11,10 @@
   - table-top (run_trials --videos, programs/v2): rack 21002 ok, 21043 perception; mug 57000 ok, 57010 dropped
     (false alarm).
   - First clip (pour 31038, refused) matched its scored outcome.
-- **Package:** scratch `pkg/v2d_everything_2026-12-13/` (two zips: code+results+docs, videos). V2D reference
+- **Sent 21:05 UTC (owner asked where the zip was):** part 1 code+results+docs (142 MB; repos at so101-viz 52a76ec and
+  v2d-track3 5942254) and part 2 videos (294 MB, 65 videos, incl. the 4 new clips finished by then, all matching
+  their scored runs). Part 3 = the remaining new clips, when the renders finish (about 20 min per clip).
+- **Package:** scratch `pkg/v2d_everything_2026-12-13/`. V2D reference
   episodes 26 and 27 downloaded from `nvidia/video_to_data_challenge` (CC-BY-4.0) and all reference episodes
   transcoded to half resolution. Three Claude Docs exported to Markdown. The other session's final message saved.
 

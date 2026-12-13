@@ -7087,3 +7087,6 @@ about $2-4 of the existing credit; waiting for the owner.
   `dl_v2d_refs/`; transcoded ep2/11/12/13/21/24/26/27 to 1014x760 CRF 25.
 - HF store check: `aebatirel/v2d-store` is active (folders access, cache, code, env, inputs, ledger, media, private,
   runs, showcase, weights); the promo kit zip is at `media/promo/`.
+- 21:05 UTC: parts 1 (142 MB, 8798 files) and 2 (294 MB, 87 files, 65 videos) zipped, tested (unzip -t) and sent.
+  New clips done: lid 29000 ok, lid 29018 not_seated, pour 31000 ok, pour 31038 refused; each matches its scored run.
+  Home-kit clips take about 20 min each (1100 frames at about 1 s each with 4 in parallel).
