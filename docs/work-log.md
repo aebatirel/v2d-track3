@@ -7090,3 +7090,10 @@ about $2-4 of the existing credit; waiting for the owner.
 - 21:05 UTC: parts 1 (142 MB, 8798 files) and 2 (294 MB, 87 files, 65 videos) zipped, tested (unzip -t) and sent.
   New clips done: lid 29000 ok, lid 29018 not_seated, pour 31000 ok, pour 31038 refused; each matches its scored run.
   Home-kit clips take about 20 min each (1100 frames at about 1 s each with 4 in parallel).
+- 21:30 UTC: the batch finished (exit 0). Wall seconds per clip in scratch `simvids/done.txt` (refusals 23-24 s;
+  home-kit motion clips 367-2002 s; table-top 341-572 s). Every home-kit clip matches its scored run. Table-top
+  mug 57010 succeeds with today's library v2.1 (scored "dropped" under v2.0, a false alarm since fixed); renamed
+  `mug_table_57010_ok_v2.1_was_false_dropped_v2.0` and explained in the README. Others match.
+- Part 3 zip (44 MB, 16 clips, README and video index) tested and sent. Records committed: so101-viz 3213962.
+- HF store upload (huggingface_hub 2.7.0 in a scratch venv, through the proxy, about 3.7 MB/s): parts 1-3 at
+  `media/everything_2026-12-13/` (142.1, 294.3, 44.3 MB), commits e2e4d37, 4ff4bd8, b86a0f2 of the store.

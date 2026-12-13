@@ -1,6 +1,6 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-13: everything package (zip) with new simulation videos (in progress; CPU only, $0)
+## 2026-12-13: everything package (zip) with new simulation videos (done; CPU only, $0)
 - **Asked (owner):** one zip with everything so far, successes and failures, the other session's work, videos of the
   simulations (render new ones where missing), the reference videos, and a README on everything.
 - **New renderer:** so101-viz 52a76ec `home/kit_video.py` films the home-kit programs (plate, pour, lid, mug): the
@@ -14,6 +14,10 @@
 - **Sent 21:05 UTC (owner asked where the zip was):** part 1 code+results+docs (142 MB; repos at so101-viz 52a76ec and
   v2d-track3 5942254) and part 2 videos (294 MB, 65 videos, incl. the 4 new clips finished by then, all matching
   their scored runs). Part 3 = the remaining new clips, when the renders finish (about 20 min per clip).
+- **Done 21:40 UTC:** part 3 (44 MB) sent: all 16 new clips. All 12 home-kit clips give their scored outcome. Table-top
+  rack 21002/21043 and mug 57000 match; mug 57010 now succeeds (its v2.0 fresh failure was the false "dropped" alarm
+  fixed in library v2.1, and today's code is v2.1). Records: so101-viz 3213962 `results/sim_videos_2026-12-13/`.
+- **Durable copy:** all three zips in the HF store `aebatirel/v2d-store`, `media/everything_2026-12-13/`.
 - **Package:** scratch `pkg/v2d_everything_2026-12-13/`. V2D reference
   episodes 26 and 27 downloaded from `nvidia/video_to_data_challenge` (CC-BY-4.0) and all reference episodes
   transcoded to half resolution. Three Claude Docs exported to Markdown. The other session's final message saved.
