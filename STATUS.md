@@ -1,5 +1,20 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-13: everything package (zip) with new simulation videos (in progress; CPU only, $0)
+- **Asked (owner):** one zip with everything so far, successes and failures, the other session's work, videos of the
+  simulations (render new ones where missing), the reference videos, and a README on everything.
+- **New renderer:** so101-viz 52a76ec `home/kit_video.py` films the home-kit programs (plate, pour, lid, mug): the
+  scored trial per seed, 960x544, 20 fps, outcome checked against the scored run's trials.json.
+- **Rendering (running):** 15 clips, 4 in parallel on this container (`xargs -P 4`, `LP_NUM_THREADS=1`):
+  - home kit: pour 31000 ok, 31089 not_poured, 31038 and 31004 refused; lid 29000 ok, 29018 not_seated;
+    mug 30000 ok, 30020 ok after a put-back, 30005 handle, 30089 refused; plate 23031 grasp_miss, 23048 tilted;
+  - table-top (run_trials --videos, programs/v2): rack 21002 ok, 21043 perception; mug 57000 ok, 57010 dropped
+    (false alarm).
+  - First clip (pour 31038, refused) matched its scored outcome.
+- **Package:** scratch `pkg/v2d_everything_2026-12-13/` (two zips: code+results+docs, videos). V2D reference
+  episodes 26 and 27 downloaded from `nvidia/video_to_data_challenge` (CC-BY-4.0) and all reference episodes
+  transcoded to half resolution. Three Claude Docs exported to Markdown. The other session's final message saved.
+
 ## 2026-12-11, night: plate into a dish rack, from the V2D videos to the owner's SO-101 (done in sim; CPU only, $0)
 - **Asked:** a program made the pipeline's way from a video of someone putting a plate in a dish rack, run in
   simulation, for the owner to run on their SO-101. The owner sent photos of a toy teal rack and magenta toy plates.

@@ -7074,3 +7074,16 @@ about $2-4 of the existing credit; waiting for the owner.
   the jaws first. The other session reports that over 693 low working poses the old test passed 567 and the new one
   passes none.
 - Nothing has run on a real arm. The owner pulls `claude/sharp-hawking-6an1uy` and follows the README checklists.
+
+### 2026-12-13, evening: everything package and new simulation videos (in progress)
+- Owner asked for one zip with all work (successes and failures, the other session's work), simulation videos
+  (render missing ones), the reference videos and a README.
+- Render timing on this container (CPU EGL, measured): 960x540 with shadows 0.39 s/frame (4 threads) or 0.68 s
+  (1 thread); without shadows 0.12 / 0.18 s. Shadow map size barely matters. Chosen: shadows in the main view, none
+  in the webcam inset, 20 fps, 4 processes with LP_NUM_THREADS=1.
+- New `home/kit_video.py` (so101-viz 52a76ec). Test clip pour 31038 (refused): matches the scored run.
+- Batch: scratch `simvids/jobs.txt` (15 clips), `one.sh`, `done.txt`; started 20:37 UTC.
+- Downloaded V2D ep26/ep27 head camera A (HF `nvidia/video_to_data_challenge`, 15 and 22 MB) into scratch
+  `dl_v2d_refs/`; transcoded ep2/11/12/13/21/24/26/27 to 1014x760 CRF 25.
+- HF store check: `aebatirel/v2d-store` is active (folders access, cache, code, env, inputs, ledger, media, private,
+  runs, showcase, weights); the promo kit zip is at `media/promo/`.
