@@ -1,0 +1,280 @@
+"""The diagrams of the audit page: two architectures (contest, latest) and three sub-step flows."""
+from svgkit import Fig
+
+
+def fig_contest():
+    f = Fig('c', 1080, 980, 'Contest architecture, V2D Track 3, as of the final packs on 3 Nov 2026. Input video goes '
+            'through perception (depth, frame-0 detection, FoundationPose tracking, track guard, visual odometry, '
+            'hands), then the reference builder and the mesh lane, then two learners in NVIDIA FlashCHORD, then the '
+            'official evaluator, a ground-truth-free choice and the packer to Kaggle. Ground truth is used only in the '
+            'public development loop.')
+    # bands
+    f.band(8, 8, 212, 332, 'Input (kit)')
+    f.band(232, 8, 840, 332, 'Perception: perc2 (GPU)')
+    f.band(232, 352, 840, 204, 'Reference and meshes (CPU)')
+    f.band(232, 568, 840, 140, 'Training (Vast GPU)', 'end')
+    f.band(232, 720, 840, 128, 'Choice and submission', 'end')
+    f.band(8, 860, 1064, 110, 'Public development loop: 20 episodes with mocap')
+    f.band(8, 352, 212, 496, 'Key')
+
+    # input
+    f.box(24, 40, 180, 156, 'Stereo grey pair', ['cameras b and c', '7.5 cm baseline', '20.25 fps',
+                                                  '~260 frames per episode'], 'x')
+    f.box(24, 218, 180, 58, 'Colour camera a', ['used for the hands'], 'x')
+    f.box(24, 292, 180, 36, 'Names, slot order', [], 'x')
+
+    # perception row a
+    f.box(256, 40, 150, 74, 'FoundationStereo', ['metric depth', 'half resolution', '0.27 s per frame'], 'n')
+    f.box(446, 40, 206, 74, 'Frame-0 detector', ['SAM2 proposals × DINOv2', '3-D size gate, compactness',
+                                                 'Hungarian; G-DINO soft 0.2'], 'm')
+    f.box(692, 40, 150, 74, 'FoundationPose', ['register, then track', '6-DoF pose per frame',
+                                               'templates: our meshes'], 'n')
+    f.box(882, 40, 178, 74, 'Track guard + identity', ['below-table check:', 're-register or bridge',
+                                                       'board knob identity rule'], 'o')
+    f.arrow([(406, 77), (443, 77)], 'depth', 424.5, 71, anchor='middle')
+    f.arrow([(652, 77), (689, 77)], 'masks', 670.5, 71, anchor='middle')
+    f.arrow([(842, 77), (879, 77)], 'poses', 860.5, 71, anchor='middle')
+    # perception rows b, c
+    f.box(256, 136, 330, 60, 'Visual odometry', ['SIFT keyframes + stereo PnP', 'head pose per frame'], 'o')
+    f.box(256, 218, 330, 58, 'Hands', ['MediaPipe 2-D landmarks, camera a', 'stereo lift; E2S retarget to Sharpa'],
+          'm')
+    # input arrows
+    f.arrow([(204, 77), (253, 77)], 'frames', 229, 71, anchor='middle')
+    f.arrow([(204, 166), (253, 166)], 'frames', 229, 160, anchor='middle')
+    f.arrow([(204, 247), (253, 247)], 'colour', 229, 241, anchor='middle')
+    # perception outputs
+    f.arrow([(586, 166), (616, 166), (616, 381)], 'head poses', 622, 205)
+    f.arrow([(586, 247), (596, 247), (596, 381)], 'hand joints', 590, 300, anchor='end')
+    f.arrow([(971, 114), (971, 318), (636, 318), (636, 381)], 'object 6-DoF tracks', 800, 312, anchor='middle')
+    f.arrow([(880, 318), (880, 381)], 'tracks + depth', 886, 348)
+    f.dot(880, 318)
+
+    # reference and meshes
+    f.box(256, 384, 400, 74, 'mkref: builds the reference', ['table plane (RANSAC); support fill, arc foot',
+                                                             'fingertips snapped to object surfaces',
+                                                             'grasp onset anchored to object motion'], 'o')
+    f.pill(256, 478, 400, 'reference: object poses + hand targets per frame')
+    f.arrow([(456, 458), (456, 475)])
+    f.box(690, 384, 370, 74, 'Mesh lane', ['TSDF fusion along our tracks; lathe, primitives',
+                                           'generated pools: SAM 3D, TRELLIS.2, Hunyuan3D',
+                                           'best-of-N choice; also the tracking templates'], 'o')
+    f.box(690, 478, 176, 62, 'Collision copy', ['CoACD hulls, then', 'carve slots and nests'], 'o')
+    f.box(884, 478, 176, 62, 'Submitted mesh', ['CD-O board; the kit', 'registers it to the scan'], 'a')
+    f.arrow([(778, 458), (778, 475)])
+    f.arrow([(972, 458), (972, 475)])
+
+    # training
+    f.box(256, 598, 200, 74, 'Standard learner', ['FDR rewards: 128-point match', 'VOC inertia fix; njmax 1024',
+                                                  '250M steps, 2 seeds'], 'o')
+    f.text(466, 640, 'or', 'al', 'middle')
+    f.box(476, 598, 200, 74, 'Grasp lock + fine-tune', ['CMA-ES grasp search', 'lock, then 40-70M steps',
+                                                        'best on grippable objects'], 'o')
+    f.box(760, 598, 300, 74, 'FlashCHORD (NVIDIA kit)', ['MuJoCo-Warp: 4,096 worlds, ~45k steps/s',
+                                                         'two floating Sharpa hands; FlashSAC RL',
+                                                         'training assist (VOC) annealed to 0'], 'n')
+    f.arrow([(356, 502), (356, 595)])
+    f.arrow([(576, 502), (576, 595)], 'target to follow', 362, 534)
+    f.arrow([(800, 540), (800, 595)], 'collision hulls', 806, 562)
+    f.arrow([(676, 635), (757, 635)], 'train in', 716.5, 629, anchor='middle', both=True)
+
+    # choice and submission
+    f.arrow([(576, 672), (576, 690), (356, 690)], head=False)
+    f.dot(356, 690)
+    f.arrow([(356, 672), (356, 749)], 'policies', 362, 714)
+    f.box(256, 752, 200, 74, 'Official evaluator', ['1 world, no assist', 'repeat draws per policy'], 'n')
+    f.box(500, 752, 250, 74, 'GT-free choice', ['sim_vs_ref: rollout vs our reference',
+                                                'pre-registered rules; +0.02 bar',
+                                                'learner and seed per episode'], 'o')
+    f.box(804, 752, 124, 74, 'Packer', ['rollouts + meshes', 'no_oracle guard', 'one uploader'], 'o')
+    f.box(948, 752, 112, 74, 'Kaggle', ['6 boards;', 'rank = sum of', 'board ranks'], 'x')
+    f.arrow([(456, 789), (497, 789)], 'draws', 476.5, 783, anchor='middle')
+    f.arrow([(750, 789), (801, 789)], 'chosen', 775.5, 783, anchor='middle')
+    f.arrow([(928, 789), (945, 789)])
+
+    # development loop
+    f.box(24, 894, 230, 60, 'Ground truth', ['mocap poses + scans, public only', 'scoring reads it; inference never'],
+          'g')
+    f.box(300, 894, 240, 60, 'Score vs mocap', ['same pipeline on public episodes', 'kit scorer, registered AUC'], 'o')
+    f.box(590, 894, 250, 60, 'Rules, frozen first', ['pre-registered pass/fail gates', 'never tuned on eval results'],
+          'o')
+    f.box(880, 894, 180, 60, 'Integrity guard', ['tools/no_oracle.py', 'blocks GT reads'], 'o')
+    f.arrow([(254, 924), (297, 924)], dashed=True)
+    f.arrow([(540, 924), (587, 924)])
+    f.arrow([(715, 894), (715, 872), (625, 872), (625, 829)], 'frozen rules', 721, 887, dashed=True)
+
+    # key
+    ky = 384
+    for kind, lab in [('o', 'our code'), ('m', 'open model, our rules'), ('n', 'open tool, as shipped'),
+                      ('x', 'kit input or service'), ('g', 'ground truth'), ('a', 'artefact handed on')]:
+        f.raw(f'<rect x="24" y="{ky}" width="30" height="18" rx="4" class="b b-{kind}"/>')
+        if kind == 'm':
+            f.raw(f'<rect x="25" y="{ky + 1}" width="5" height="16" rx="2" class="edge"/>')
+        f.text(64, ky + 13, lab, 'bs')
+        ky += 28
+    f.arrow([(24, ky + 9), (54, ky + 9)])
+    f.text(64, ky + 13, 'data flow', 'bs')
+    ky += 28
+    f.arrow([(24, ky + 9), (54, ky + 9)], dashed=True)
+    f.text(64, ky + 13, 'scoring or rules only', 'bs')
+    ky += 44
+    f.text(24, ky, 'Where it runs', 'bt')
+    for i, s in enumerate(['GPU (Vast RTX PRO 6000):', 'perception, training,', 'evaluation draws',
+                           'CPU: references, most', 'meshes, choice, packing', 'H200: generated meshes']):
+        f.text(24, ky + 20 + 15 * i + (8 if i >= 3 else 0) + (8 if i >= 5 else 0), s, 'bs')
+    return f
+
+
+def fig_latest():
+    f = Fig('l', 1080, 618, 'Latest architecture, December 2026: a human video goes through the contest perception '
+            'and an extractor into skill files. A simulation study in MuJoCo runs task programs on an action library '
+            'with a harness that alone reads true poses. The home kit runs kitchen programs on the real SO-101 with '
+            'one webcam: finders, planner, person, executor with touch sensing, and the same code on a simulated arm '
+            'with a servo model fitted to the real arm.')
+    f.band(8, 8, 1064, 184, 'From video to skill numbers (once per skill)')
+    f.box(24, 40, 160, 74, 'Human video (V2D)', ['head camera; ep. 11', 'cup into cup; 4 more', 'for other skills'],
+          'x')
+    f.box(244, 40, 210, 74, 'Contest perception', ['FoundationStereo + perc2', 'FoundationPose 6-DoF tracks',
+                                                   'MediaPipe hands, 3-D lift'], 'm')
+    f.box(514, 40, 236, 74, 'extract_demo / extract_skills', ['finds events: grasp, lift, set-down',
+                                                              'numbers relative to the objects',
+                                                              'same code for every skill'], 'o')
+    f.box(810, 40, 250, 74, 'Skill files (JSON)', ['grasp at 1.07 H; lift rim + 0.227 H',
+                                                   'lowering 2.1 s; release wait 0.45 s',
+                                                   'pour tilt, lid lift, slot angle'], 'a')
+    f.arrow([(184, 77), (241, 77)], 'frames', 212.5, 71, anchor='middle')
+    f.arrow([(454, 77), (511, 77)])
+    f.text(482.5, 71, 'tracks', 'al', 'middle')
+    f.text(482.5, 92, '+ hands', 'al', 'middle')
+    f.arrow([(750, 77), (807, 77)], 'numbers', 778.5, 71, anchor='middle')
+    f.box(514, 132, 236, 46, 'Mocap check, after', ['lift peak 0.000 m off; distance +2 mm'], 'g')
+    f.arrow([(632, 114), (632, 129)], dashed=True)
+
+    f.band(8, 206, 496, 404, 'Simulation study (MuJoCo, CPU, $0)', 'end')
+    f.band(516, 206, 556, 404, 'Home kit: real SO-101 + one webcam')
+    # skill numbers into both
+    f.arrow([(850, 114), (850, 198), (134, 198), (134, 235)], 'skill numbers', 140, 222)
+    f.arrow([(1000, 114), (1000, 235)], 'carry model, numbers', 994, 222, anchor='end')
+
+    # simulation study
+    f.box(24, 238, 220, 62, 'Task programs run(r, sk)', ['pick-place, conveyor, pour, lid,',
+                                                         'slot, rack, mug; 152-172 lines'], 'o')
+    f.box(284, 238, 204, 62, 'LLM program writer (test)', ['Gemma, Qwen, Nemotron', 'write run(r, sk) from API'],
+          'x')
+    f.arrow([(284, 269), (247, 269)], 'code', 265.5, 263, anchor='middle')
+    f.box(24, 322, 220, 76, 'Action library v2', ['perceive, grasp, carry,', 'place, check, retry', '274 lines'], 'o')
+    f.box(284, 322, 204, 76, 'Carry motion', ["Roman's FMM + DS + barrier", 'or learned from the video',
+                                              'DLS IK + sag correction'], 'o')
+    f.arrow([(134, 300), (134, 319)])
+    f.arrow([(244, 353), (281, 353)], 'carry', 262.5, 347, anchor='middle')
+    f.box(24, 420, 220, 62, 'Simulated camera', ['depth only: table plane,', 'RANSAC rim and handle'], 'o')
+    f.box(284, 420, 204, 62, 'MuJoCo SO-101', ['official MJCF,', 'STS3215 servo model'], 'n')
+    f.arrow([(134, 420), (134, 401)], 'cup pose', 140, 414)
+    f.arrow([(386, 398), (386, 417)], 'joint targets', 392, 412)
+    f.arrow([(284, 451), (247, 451)], 'depth', 265.5, 445, anchor='middle')
+    f.box(24, 504, 464, 62, 'Harness: scores every trial', ['randomises cup size, mass, friction, pose, camera error',
+                                                            'only code that reads true poses; fresh seeds; Wilson CI'],
+          'o')
+    f.arrow([(386, 482), (386, 501)], 'true pose', 392, 496, dashed=True)
+    f.pill(24, 578, 464, 'pick-place 299/300 · pour 100/100 · slot 99/100', 22)
+
+    # home kit
+    f.box(532, 238, 116, 76, 'Webcam', ['Chrome tab', '(browsercam)'], 'x')
+    f.box(692, 238, 150, 76, 'Finders', ['colour + lightnorm', 'outline → table x, y', 'lid and pot fits'], 'o')
+    f.box(886, 238, 170, 76, 'Kitchen planner', ['lid, plate, pour, cup', 'IK, min-jerk, blended',
+                                                 'checks every 10 ms'], 'o')
+    f.arrow([(648, 276), (689, 276)], 'frame', 668.5, 270, anchor='middle')
+    f.arrow([(842, 276), (883, 276)], 'x, y', 862.5, 270, anchor='middle')
+    f.box(532, 338, 310, 62, 'Calibration (once, ~15 min)', ['joint map; camera from 13 arm poses + ChArUco',
+                                                             'marker page re-checks it at every start'], 'o')
+    f.arrow([(767, 338), (767, 317)], 'camera model', 773, 331)
+    f.box(886, 338, 170, 62, 'Person', ['types yes to start;', 'hover correction, mm'], 'x')
+    f.arrow([(971, 314), (971, 335)], 'preview', 977, 329)
+    f.box(692, 422, 364, 76, 'Executor', ['30 Hz stream; stall check on every tick',
+                                          'touch: hand lags its target 3 mm and stops',
+                                          'grip check; one blended motion'], 'o')
+    f.arrow([(971, 400), (971, 419)], 'go', 977, 413)
+    f.box(532, 422, 110, 76, 'Real SO-101', ['LeRobot', 'follower,', 'STS3215'], 'x')
+    f.arrow([(692, 446), (645, 446)], 'targets', 667, 440, anchor='middle')
+    f.arrow([(642, 476), (689, 476)], 'joints', 667, 490, anchor='middle')
+    f.box(532, 518, 524, 62, 'Same code on a simulated arm',
+          ['lid_sim, plate_side_sim, pour_sim, cup_sim; mockarm tests',
+           "servo model fitted to the real arm's logs: 0.21° RMS (stock 1.44°)"], 'o')
+    f.arrow([(874, 498), (874, 515)], 'or', 880, 510)
+    f.arrow([(587, 498), (587, 515)], 'run logs', 593, 510, dashed=True)
+    return f
+
+
+def fig_process():
+    f = Fig('p', 1080, 196, 'How a change reached the leaderboard: hypothesis, CPU check, public A/B scored against '
+            'mocap, a gate fixed in advance; then on eval episodes without ground truth: GPU run, GT-free check over '
+            'many draws with a +0.02 bar, upload. The board result feeds the next hypothesis.')
+    f.band(8, 8, 604, 150, 'Public episodes: mocap allowed')
+    f.band(622, 8, 450, 150, 'Eval episodes: no ground truth')
+    steps = [('Hypothesis', ['written down with', 'the test that', 'would falsify it'], 'o'),
+             ('CPU check, $0', ['replay stored', 'dumps; kit scorer', 'on public data'], 'o'),
+             ('Public A/B', ['several seeds,', 'leave-one-out;', 'mocap scores it'], 'o'),
+             ('Gate set first', ['pass/fail rule', 'fixed before', 'the eval run'], 'o'),
+             ('Eval run (GPU)', ['same recipe on', 'eval episodes;', 'self-destroying box'], 'o'),
+             ('GT-free check', ['sim_vs_ref over', 'many draws;', '+0.02 swap bar'], 'o'),
+             ('Upload', ['one uploader;', 'board read once', 'per pack'], 'x')]
+    xs = [16 + i * 153 for i in range(7)]
+    for x, (t, ls, k) in zip(xs, steps):
+        f.box(x, 40, 132, 76, t, ls, k)
+    for a, b in zip(xs, xs[1:]):
+        f.arrow([(a + 132, 78), (b - 3, 78)])
+    f.arrow([(1000, 116), (1000, 176), (82, 176), (82, 119)], 'the board result feeds the next hypothesis', 541, 171,
+            dashed=True, anchor='middle')
+    return f
+
+
+def fig_realrun():
+    f = Fig('r', 1080, 262, 'One kitchen program on the real arm, step by step: check the arm, find the camera from '
+            'the marker page, find the objects, plan the whole task, the person says yes; then stream at 30 Hz, feel '
+            'for touches, close and check the grip, pause above the target for a correction, let go and look again.')
+    f.band(8, 8, 1064, 120, 'Before anything moves')
+    f.band(8, 142, 1064, 112, 'Moving (half speed by default)', 'end')
+    row1 = [('1 Arm at rest?', ['reads the six joints;', 'refuses if not at rest;', 'takes a picture'], 'o'),
+            ('2 Where is the camera', ['marker page on the table:', 'σ about 2 mm; else the', 'saved reference picture'],
+             'o'),
+            ('3 Find the objects', ['room light taken out', '(lightnorm); colour', 'outlines → table x, y'], 'o'),
+            ('4 Plan the whole task', ['IK on a model arm; one', 'blended min-jerk path;', 'checks every 10 ms'], 'o'),
+            ('5 Person says yes', ['sees the plan drawn', 'on the picture;', '--dry stops here'], 'x')]
+    row2 = [('6 Stream at 30 Hz', ['each tick: read six', 'joints, send the next', 'target, check stalls'], 'o'),
+            ('7 Feel for the touch', ['hand 3 mm behind its', 'target and still: stop,', 'shift the rest of plan'],
+             'o'),
+            ('8 Close and check', ['jaw gap after closing:', 'holding or empty?', 'empty → stop'], 'o'),
+            ('9 Pause above target', ['person: Enter, or a', 'correction in mm', '(along, across)'], 'x'),
+            ('10 Let go, look again', ['back to rest, motors', 'off; picture after;', 'run log saved'], 'o')]
+    xs = [16 + i * 216 for i in range(5)]
+    for x, (t, ls, k) in zip(xs, row1):
+        f.box(x, 36, 188, 76, t, ls, k)
+    for x, (t, ls, k) in zip(xs, row2):
+        f.box(x, 170, 188, 76, t, ls, k)
+    for a, b in zip(xs, xs[1:]):
+        f.arrow([(a + 188, 74), (b - 3, 74)])
+        f.arrow([(a + 188, 208), (b - 3, 208)])
+    f.arrow([(978, 112), (978, 135), (110, 135), (110, 167)])
+    return f
+
+
+def fig_ops():
+    f = Fig('o', 1080, 200, 'One rental box: owner go-ahead, Vast API, box setup from a commit, the job with '
+            'checkpoints to the private Hugging Face store, a stall watchdog, and the agent session that commits '
+            'summaries to git.')
+    f.band(8, 8, 1064, 186, 'One rental box, from go-ahead to self-destruction')
+    steps = [('Owner go-ahead', ['plan and expected', 'cost stated first'], 'x'),
+             ('Vast API', ['RTX PRO 6000 box;', 'HTTPS only, no SSH'], 'n'),
+             ('Box setup', ['clone repo at a commit;', 'dataset + weights', 'by setup script'], 'o'),
+             ('Job', ['train, evaluate or', 'build meshes; a', 'checkpoint ~3.7 min'], 'o'),
+             ('HF store (private)', ['checkpoints, rollouts,', 'logs; never git'], 'n'),
+             ('Agent session', ['pulls summaries;', 'commits scores and', 'code to git'], 'o')]
+    xs = [20 + i * 178 for i in range(6)]
+    for x, (t, ls, k) in zip(xs, steps):
+        f.box(x, 40, 154, 76, t, ls, k)
+    for a, b in zip(xs, xs[1:]):
+        f.arrow([(a + 154, 78), (b - 3, 78)])
+    f.box(554, 140, 350, 44, 'Stall watchdog', ['no new log line or checkpoint for ~30 min → save, destroy'], 'o')
+    f.arrow([(631, 116), (631, 137)], 'watches', 637, 131)
+    f.text(24, 156, 'Every box destroys itself when its job ends;', 'bs')
+    f.text(24, 171, 'a stopped Vast box would still bill storage.', 'bs')
+    return f

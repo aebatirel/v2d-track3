@@ -1,5 +1,19 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-15 ~09:00 UTC: architecture audit page for Roman and the team (CPU, $0; no boxes running)
+- Owner asked for a detailed, diagram-led report: what we built, what worked and why, the contest pipeline, what ran on
+  the real SO-101 vs in simulation, what helped most, and costs. Roman asked for an audit of every module and two
+  architecture diagrams (contest time and latest).
+- Published as a private artifact: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW ("Video to robot: architecture
+  audit"). Source and generator: `docs/audit-2026-12-15/` (`python3 build.py` rebuilds `index.html`).
+- Contents: contest architecture (fig 1), module audit table, AUC by upload and lever charts, change process, latest
+  SO-101 architecture (fig 5), real-arm run steps, real-vs-sim table and success-rate chart with Wilson intervals,
+  nine-hand showcase, strongest points with honest limits, compute and cost table.
+- Numbers come from the repos' own records only (this repo's `claude/charming-goldberg-glc1xi` journey report and
+  STATUS, `main` briefing, `claude/sharp-hawking-6an1uy`; so101-viz branches `claude/home-kit-2026-12-13` and
+  `claude/sharp-hawking-6an1uy`). No new experiments. Note: this branch's STATUS below stops at 30 Oct; the contest's
+  final state (14p/13j, 3 Nov) is on `claude/charming-goldberg-glc1xi`.
+
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.
 - Five generators were run on our crops and posed views; 104 one-shot scan scorings. Mean CD-O over 10 objects:

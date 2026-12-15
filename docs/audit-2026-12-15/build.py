@@ -1,0 +1,557 @@
+#!/usr/bin/env python3
+"""Builds the architecture audit page (index.html next to this file). Run: python3 build.py
+
+Every number on the page comes from the repositories' own records (see the Sources section of the page).
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from svgkit import WARN  # noqa: E402
+import figures  # noqa: E402
+import charts  # noqa: E402
+
+TL = json.load(open(os.path.join(HERE, 'data', 'subs_timeline.json')))
+
+M = '<span class="ev" title="measured">M</span>'
+D = '<span class="ev" title="measured on public episodes against mocap">D</span>'
+E = '<span class="ev ee" title="estimate">E</span>'
+
+CSS = r"""
+:root{--bg:#ffffff;--text:#191919;--muted:#666666;--line:#e3e3e0;--band:#f5f5f2;--tile:#f7f7f4;
+--c1:#257de0;--c2:#f47230;--c3:#00b894;--o-fill:#e9f2fd;--o-stroke:#257de0;--n-fill:#f1f1ee;--n-stroke:#a3a3a0;
+--x-fill:#fdf0e7;--x-stroke:#f47230;--g-stroke:#d23c3c;--arrow:#6d6d6a;--code:#f1f1ee;--good:#008a17;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191919;--text:#efefef;--muted:#9c9c9c;
+--line:#333331;--band:#222220;--tile:#222220;--c1:#338ced;--c2:#e76624;--c3:#00a888;--o-fill:#15273b;
+--o-stroke:#338ced;--n-fill:#262624;--n-stroke:#5f5f5c;--x-fill:#33241b;--x-stroke:#e76624;--g-stroke:#eb6263;
+--arrow:#a3a3a0;--code:#262624;--good:#0aac23;--bad:#eb6263}}
+:root[data-theme=dark]{--bg:#191919;--text:#efefef;--muted:#9c9c9c;--line:#333331;--band:#222220;--tile:#222220;
+--c1:#338ced;--c2:#e76624;--c3:#00a888;--o-fill:#15273b;--o-stroke:#338ced;--n-fill:#262624;--n-stroke:#5f5f5c;
+--x-fill:#33241b;--x-stroke:#e76624;--g-stroke:#eb6263;--arrow:#a3a3a0;--code:#262624;--good:#0aac23;--bad:#eb6263}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text)}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+header.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px;max-width:30ch}
+h2{font-size:22px;margin:56px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p,li{max-width:78ch}
+p.lede{font-size:18px;color:var(--text);max-width:72ch}
+.muted{color:var(--muted)}
+a{color:var(--c1)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 4px;
+border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:18px 0 8px}
+nav.toc a{text-decoration:none}
+button.theme{font:13px system-ui;border:1px solid var(--line);background:var(--tile);color:var(--text);
+border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.ev{display:inline-block;font:600 10px/1 system-ui;border:1px solid var(--muted);color:var(--muted);border-radius:3px;
+padding:2px 3px;margin-left:3px;vertical-align:1px}
+.ev.ee{border-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--tile);border-radius:10px;padding:14px 16px}
+.tile .big{font-size:26px;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile .lab{font-size:13.5px;color:var(--muted);margin-top:4px}
+.tile.warn .big{color:var(--bad)}
+figure{margin:22px 0 26px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:95ch}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg.dg,svg.ch{display:block;width:100%;height:auto}
+.dg .band{fill:var(--band)}
+.dg .bandt{font:600 11px system-ui;letter-spacing:.06em;fill:var(--muted)}
+.dg .b{stroke-width:1.3}
+.dg .b-o{fill:var(--o-fill);stroke:var(--o-stroke)}
+.dg .b-n,.dg .b-m{fill:var(--n-fill);stroke:var(--n-stroke)}
+.dg .edge{fill:var(--o-stroke)}
+.dg .b-x{fill:var(--x-fill);stroke:var(--x-stroke)}
+.dg .b-g{fill:var(--bg);stroke:var(--g-stroke);stroke-dasharray:5 4}
+.dg .b-a{fill:var(--bg);stroke:var(--muted)}
+.dg .b-d{fill:var(--bg);stroke:var(--muted)}
+.dg .bt{font:600 12.5px system-ui;fill:var(--text)}
+.dg .bs{font:11px system-ui;fill:var(--muted)}
+.dg .pt{font:11px system-ui;fill:var(--text)}
+.dg .al{font:italic 11px system-ui;fill:var(--muted)}
+.dg .ar{fill:none;stroke:var(--arrow);stroke-width:1.4}
+.dg .dash{stroke-dasharray:5 4}
+.dg .ah{fill:var(--arrow)}
+.dg .jn{fill:var(--arrow)}
+.ch .grid{stroke:var(--line);stroke-width:1}
+.ch .axis{font:11px system-ui;fill:var(--muted)}
+.ch .ann{font:12px system-ui;fill:var(--text)}
+.ch .annb{font-weight:650}
+.ch .val{font:600 12px system-ui;fill:var(--text);font-variant-numeric:tabular-nums}
+.ch .grp{font:600 13px system-ui;fill:var(--text)}
+.ch .ln1{fill:none;stroke:var(--c1);stroke-width:2}
+.ch .pt1{fill:var(--c1);stroke:var(--bg);stroke-width:2}
+.ch .pt2{fill:var(--c2);stroke:var(--bg);stroke-width:2}
+.ch .pt0{fill:var(--muted);stroke:var(--bg);stroke-width:2}
+.ch .bar1{fill:var(--c1)}
+.ch .stem{stroke:var(--line);stroke-width:2}
+.ch .ci{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.ch .ref{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.ch .lead{stroke:var(--muted);stroke-width:1}
+.ch .brk{fill:none;stroke:var(--line);stroke-width:1.2}
+.hit{fill:transparent;cursor:default;outline:none}
+.hit:hover,.hit:focus{fill:var(--text);fill-opacity:.05}
+#tip{position:fixed;z-index:10;pointer-events:none;max-width:380px;background:var(--bg);color:var(--text);
+border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12.5px/1.45 system-ui;white-space:pre-line;
+box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 6px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+table.num td{font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+details.tv{margin:4px 0 0;font-size:14px}
+details.tv summary{cursor:pointer;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:6px 0 0}
+.sw{display:inline-block;width:22px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px;
+border:1.3px solid}
+.sw.o{background:var(--o-fill);border-color:var(--o-stroke)}
+.sw.m{background:var(--n-fill);border-color:var(--n-stroke);box-shadow:inset 4px 0 0 var(--o-stroke)}
+.sw.n{background:var(--n-fill);border-color:var(--n-stroke)}
+.sw.x{background:var(--x-fill);border-color:var(--x-stroke)}
+.sw.g{background:var(--bg);border-color:var(--g-stroke);border-style:dashed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.two{grid-template-columns:1fr}h1{font-size:25px}}
+.pts{list-style:none;padding:0;margin:0}
+.pts li{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--c1)}
+.pts li b{display:block}
+.pts.sec li{border-left-color:var(--c2)}
+.st{font-weight:600;white-space:nowrap}
+.st.ok{color:var(--good)}.st.no{color:var(--bad)}.st.sim{color:var(--muted)}
+.call{background:var(--tile);border-radius:10px;padding:14px 18px;margin:16px 0}
+.call p{margin:6px 0}
+footer{margin-top:60px;font-size:13px;color:var(--muted)}
+"""
+
+JS = r"""
+(function(){
+  var tip=document.getElementById('tip');
+  function show(e,el){tip.textContent=el.getAttribute('data-tip');tip.style.display='block';move(e,el)}
+  function move(e,el){var x,y;if(e&&e.clientX!==undefined){x=e.clientX;y=e.clientY}else{var r=el.getBoundingClientRect();
+    x=r.left+r.width/2;y=r.top}var w=tip.offsetWidth,h=tip.offsetHeight;var L=x+14,T=y+14;
+    if(L+w>window.innerWidth-8)L=x-w-14;if(T+h>window.innerHeight-8)T=y-h-14;tip.style.left=Math.max(8,L)+'px';
+    tip.style.top=Math.max(8,T)+'px'}
+  function hide(){tip.style.display='none'}
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointerenter',function(e){show(e,el)});
+    el.addEventListener('pointermove',function(e){move(e,el)});
+    el.addEventListener('pointerleave',hide);
+    el.addEventListener('focus',function(){show(null,el)});
+    el.addEventListener('blur',hide);
+  });
+  var b=document.getElementById('theme');var root=document.documentElement;
+  var modes=['auto','light','dark'];var i=0;
+  b.addEventListener('click',function(){i=(i+1)%3;var m=modes[i];
+    if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);
+    b.textContent='Theme: '+m});
+})();
+"""
+
+
+def fig(svg, cap, legend=False):
+    lg = ('<div class="legend"><span><i class="sw o"></i>our code</span><span><i class="sw m"></i>open model, '
+          'our rules around it</span><span><i class="sw n"></i>open tool or model, as shipped</span><span>'
+          '<i class="sw x"></i>kit input, service or person</span><span><i class="sw g"></i>ground truth</span>'
+          '</div>') if legend else ''
+    return f'<figure>{svg}{lg}<figcaption>{cap}</figcaption></figure>'
+
+
+SUCCESS = [
+    ('Simulation study (v2d_demo): fresh randomised scenes', [
+        ('Pick and place a cup, default', 299, 300, 'sim', 'three runs of 100; depth camera; retries on'),
+        ('Pick and place, calibration error doubled', 90, 100, 'sim', ''),
+        ('Cup from a moving conveyor', 99, 100, 'sim', 'belt speed 2-5 cm/s, unknown to the robot'),
+        ("Carry with Roman's planner", 98, 100, 'sim', 'the same 100 cups for all three carry modes'),
+        ('Carry learned from the video', 98, 100, 'sim', ''),
+        ("Carry copying the human's path", 21, 100, 'sim', 'the reason we transfer numbers, not paths'),
+        ('Pour', 100, 100, 'sim', ''),
+        ('Lid off and back on (v2)', 98, 100, 'sim', 'v1 scored 90/100'),
+        ('Two slotted boards', 99, 100, 'sim', '195/200 over two further fresh seed ranges'),
+        ('Plate into a dish-rack slot', 98, 100, 'sim', 'library version; 2 failures were perception'),
+    ]),
+    ('Home-kit programs on the simulated arm (fitted servo model)', [
+        ('Webcam pick and place', 93, 100, 'sim', 'focal length estimated; 94/100 with the lens known'),
+        ('Lid on pot: the other session\'s program', 99, 100, 'sim', 'lid_home, fresh seeds 29000+'),
+        ('Lid on pot: the program run on the real arm', 6, 8, 'sim',
+         'with the pause above the pot; 5/8 without it; a later --no-pause re-run gave 2/8'),
+        ('Plate into rack, brim grasp', 90, 100, 'sim', 'other session; rack slots facing the robot'),
+        ('Plate into rack, side pinch, owner layout', 3, 12, 'sim', 'the least proven skill; random layouts 3/8'),
+        ('Pour beads into a cup', 90, 100, 'sim', 'pour_home, other session'),
+        ('Rice into the pot', 6, 6, 'sim', "owner's cup and a straight cup"),
+        ('Cup into cup', 11, 12, 'sim', "owner's cups; 9/12 with a straight cup"),
+        ('Cup move with a centring push', 36, 36, 'sim', 'without the push: 25/36 and 28/36'),
+        ('Mug into basket, handle forward', 77, 100, 'sim', 'mug_home, other session'),
+    ]),
+    ('Programs written by language models (simulated, final seeds)', [
+        ('Qwen 4 35B-A3B writes the lid program', 50, 100, 'sim',
+         'best model result; self-hosted on one RTX PRO 6000, $2.69'),
+        ('Gemma 4 31B writes the slot program', 18, 100, 'sim',
+         'protocol v2b; its pour, lid and mug programs scored 0/100; references 99-100/100'),
+    ]),
+    ('Real SO-101 arm', [
+        ('Bowl into or out of the tray, 8 Dec', 9, 11, 'real',
+         '9-16 mm off target (one at 49 mm, still in the tray); 1 missed grasp; 1 stall stop, fixed after'),
+        ('Plate lifted by the side pinch, 13 Dec', 4, 4, 'real', ''),
+        ('Plate left standing in the slot, 13 Dec', 0, 4, 'real', 'let go above the slot floor; it fell flat'),
+        ('Lid put on the pot unaided, 13 Dec evening', 0, 8, 'real',
+         'run 2 reached the pot with help; runs 4-7 bus dropouts from a failing gripper servo; runs 8-9 on a '
+         'weaker 5 V arm'),
+    ]),
+]
+
+
+def build():
+    c = figures.fig_contest()
+    lt = figures.fig_latest()
+    pr = figures.fig_process()
+    rr = figures.fig_realrun()
+    op = figures.fig_ops()
+
+    h = []
+    h.append('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+             '<title>Video to robot: architecture audit</title>'
+             '<meta name="claude:search" content="Architecture audit of the Imitation.Tech video-to-robot work: the '
+             'NVIDIA V2D Challenge Track 3 pipeline (perception, reference, meshes, learners, GT-free choice), what '
+             'moved the score, costs, and the December SO-101 pipeline in MuJoCo and on the real arm.">'
+             f'<style>{CSS}</style></head><body><main>')
+
+    # ---- header
+    h.append('<header class="top"><div><p class="eyebrow">Imitation.Tech · audit for Roman and the team · '
+             '15 Dec 2026</p><h1>From human video to robot motion: what we built, what worked, and why</h1></div>'
+             '<button class="theme" id="theme" type="button">Theme: auto</button></header>')
+    h.append('<p class="lede">One core runs through all of it: our perception turns a head-camera video of a person '
+             'into object motion. In the NVIDIA V2D Challenge (Track 3, 20 Oct – 6 Nov) that motion trained two '
+             'simulated robot hands per episode. Since 2 Dec it drives an SO-101 arm, in MuJoCo at scale and on the '
+             'owner\'s real arm.</p>')
+    h.append(f'<p class="muted" style="font-size:14px">Evidence labels: {M} measured, {D} measured on public '
+             f'episodes against mocap, {E} estimate. Hover a chart point for its numbers.</p>')
+    h.append('<nav class="toc"><a href="#glance">1 At a glance</a><a href="#contest">2 Contest architecture</a>'
+             '<a href="#audit">3 Module audit</a><a href="#score">4 What moved the score</a>'
+             '<a href="#latest">5 Latest architecture</a><a href="#arm">6 Real arm vs simulation</a>'
+             '<a href="#special">7 What made it work</a><a href="#cost">8 Compute and cost</a>'
+             '<a href="#limits">9 Limits and next steps</a></nav>')
+
+    # ---- 1 glance
+    h.append('<h2 id="glance">1. At a glance</h2><div class="tiles">')
+    tiles = [
+        ('0.575 → 0.886', f'contest AUC, first to best of 26 uploads (24 Oct – 3 Nov) {M}', ''),
+        ('7th of the field', f'rank sum 45 on 3 Nov; 8th (56) at the close on 6 Nov {M}', ''),
+        ('CD-O 4th', f'mesh accuracy board, 0.239 cm, on 3 Nov (from 18th on 31 Oct) {M}', ''),
+        ('≈ $330–500', f'GPU rent for the whole contest {E}; $376 measured by 30 Oct {M}', ''),
+        ('9 robot hands', f'followed our episode-27 reference after the contest, AUC 0.947–0.982 {M}', ''),
+        ('299 / 300', f'SO-101 cup pick and place in MuJoCo, fresh random scenes, CPU, $0 {M}', ''),
+        ('9 of 11', f'real SO-101 bowl moves finished on 8 Dec: webcam, planner, no learning {M}', ''),
+        ('Not yet', f'lid and plate on the real arm (13 Dec): plate lifted 4/4, seated 0/4; lid 0 of 8 runs, '
+                    f'gripper servo failed {M}', 'warn'),
+    ]
+    for big, lab, cls in tiles:
+        h.append(f'<div class="tile {cls}"><div class="big">{big}</div><div class="lab">{lab}</div></div>')
+    h.append('</div>')
+
+    # ---- 2 contest architecture
+    h.append('<h2 id="contest">2. Contest architecture: V2D Track 3, final state (3 Nov)</h2>')
+    h.append('<p><b>The task.</b> Each episode is a short head-mounted stereo video of a person handling one or two '
+             'kitchen objects. For each of the 20 eval episodes we had to rebuild the objects\' meshes, estimate '
+             'their 6-DoF paths from the video, and train a policy for two floating Sharpa hands in NVIDIA\'s '
+             'FlashCHORD simulator so that the simulated objects follow those paths. Kaggle scores the simulated '
+             'object paths against hidden mocap on six boards; a team\'s rank is the sum of its six board ranks. '
+             'The 20 public episodes come with mocap and scans, for development only.</p>')
+    h.append(fig(c.svg(900), 'Figure 1. Modules as boxes, information passed on the arrows. Everything above the '
+                 'bottom band runs on eval episodes without ground truth; mocap and scans enter only through the '
+                 'public development loop, and only as scores. Band titles say where each stage ran.'))
+    h.append('<p><b>How one eval episode moves through it.</b> Perception (minutes on one GPU) gives object tracks, '
+             'head poses and hand joints. <code>mkref</code> turns them into a <i>reference</i>: per-frame object '
+             'poses plus robot-hand targets that never sink into the table or the objects. The mesh lane gives three '
+             'different meshes for three jobs: a tracking template, a submitted mesh, and a carved collision copy '
+             'that only the simulator sees. Two learners train policies against the reference (1.5–4.5 h of GPU '
+             'each); the official evaluator rolls them out; a ground-truth-free score, <code>sim_vs_ref</code>, '
+             'picks the learner, seed and draw for each episode; the packer uploads.</p>')
+
+    # ---- 3 audit table
+    h.append('<h2 id="audit">3. Module audit: what each element is built on, and what we added</h2>')
+    h.append('<p>Most models are open source. The table separates what came in a box from what we built around it, '
+             'with the measured effect of our part.</p>')
+    rows = [
+        ('Depth', 'FoundationStereo (NVIDIA), half resolution', 'chose stereo over the kit baseline\'s mono depth',
+         f'error budget: careful stereo 0.889 vs rough mono 0.531 AUC {D}; ep12 0.997 AUC in 96 s on Vast {D}'),
+        ('Frame-0 detection', 'SAM2 proposals, DINOv2 features, Grounding DINO', 'grey renders of our meshes, 3-D size '
+         'gate, compactness prior, Hungarian match, reach and on-table rules; G-DINO only as a soft 0.2 term',
+         f'correct public instances 78 → 97 of 116, none lost {D}; ep26 0.065 → 0.988 {D}'),
+        ('Identity of look-alikes', '–', 'board knob darkness rule (<code>identity_fix.py</code>)',
+         f'ep24 0.029 → 0.706 {D}; without it naming eval 25 was a coin flip {M}'),
+        ('6-DoF tracking', 'FoundationPose, register then track', 'our meshes as templates; settings fixed by '
+         'public tests', f'median 0.3–2.3 cm when detection is right: the most accurate part of the stack {D}'),
+        ('Track guard and bridge', '–', 'flag tracks that sink 2 cm under the table; re-register, re-detect or '
+         'bridge a one-frame jump', f'fires on exactly the 3 known public failures and no good track; ep0 lid '
+         f'0.496 → 0.964 {D}; eval 14 failed draws 4/10 → 1/10 {M}'),
+        ('Head motion', 'OpenCV SIFT, stereo PnP', 'keyframe visual odometry',
+         f'camera drift p95 2–9 mm on 19 of 20 eval clips (against a room map) {M}'),
+        ('Hands', 'MediaPipe 0.10.14, NVIDIA E2S retargeter', 'colour camera a instead of grey; stereo lift to 3-D',
+         f'two-hand frames 173/181 on colour vs ~0 on grey {D}; weak while gripping'),
+        ('Reference (<code>mkref</code>)', '–', 'table plane, contact-anchored retargeting, onset anchor, support '
+         'fill and arc foot', f'penetration p95 20.1 → 6.0 mm {D}; pitcher stands: ep21 0.657 → 0.772 {D}'),
+        ('Meshes', 'TSDF fusion; SAM 3D, Hunyuan3D-2.1, TRELLIS.2, Pixal3D-MV, TripoSG', 'our tracks for fusion; '
+         'lathe and primitive fits; best-of-N; choice by registration', f'CD-O 0.405 → 0.239 cm, rank 18th → 4th, '
+         f'for ≈$22 of generation {M}; meshes alone +0.046 AUC {M}'),
+        ('Collision copy', 'CoACD', 'carve slots and nests back out of the hulls, simulator copy only',
+         f'CoACD inflates 2.9–12.6 mm {D}; carving +0.022 AUC (pack 4) {M}'),
+        ('Learner A: standard', 'FlashCHORD FlashSAC RL, MuJoCo-Warp', 'FDR-style rewards (128-point object match), '
+         'VOC inertia fix, njmax 1024', f'ep12 0.790 → 0.891 {D}; ep35 0.105 → 0.289 and 2× faster {D}; '
+         f'njmax +0.020 board {M}'),
+        ('Learner B: grasp lock', 'CMA-ES', 'designed wrap grasp searched per hold, locked, then 40–70M RL steps',
+         f'ep39 0.958 vs 0.802 standard, 3.5× fewer steps {D}; weak on plates, boards, tools'),
+        ('GT-free choice', 'kit ADD metric', '<code>sim_vs_ref</code>, pre-registered rules, +0.02 swap bar, '
+         'multi-draw confirmation', f'r = 0.997 with the hidden-style score on 27 public policies; 63/63 pairs '
+         f'ranked right when 0.02 apart {D}'),
+        ('Packing, ops', 'Vast.ai, Hugging Face Hub', 'packer with <code>no_oracle</code> guard, one uploader, '
+         'self-destroying boxes, stall watchdog', f'26 uploads; 135 machines, 246 GPU-h by 30 Oct {M}'),
+    ]
+    h.append('<div class="tw"><table><thead><tr><th>Module</th><th>Built on (open source or kit)</th>'
+             '<th>Our part</th><th>Measured effect of our part</th></tr></thead><tbody>')
+    for r in rows:
+        h.append('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>')
+    h.append('</tbody></table></div>')
+
+    # ---- 4 score
+    h.append('<h2 id="score">4. What moved the score</h2>')
+    h.append(fig(charts.score_chart(TL), 'Figure 2. Board AUC of all 26 uploads in order. Each board keeps a '
+                 'team\'s best entry, so 12d and 13h–13j, built for the mesh board (CD-O), cost nothing on AUC. '
+                 'RPE went 12.58 → 2.21 cm and MPPE 8.66 → 1.80 cm over the same uploads.'))
+    h.append('<h3>The levers, by measured AUC gain</h3>')
+    h.append(fig(charts.levers_chart(), 'Figure 3. Pack 3 alone gave two thirds of all gains. It fixed gross '
+                 'failures (objects tracked onto the wrist, swapped look-alike boards, a falling pitcher, a learner '
+                 'that failed on some objects), not centimetre precision.'))
+    h.append('<div class="call"><p><b>Four lessons the numbers support.</b></p><ul>'
+             '<li><b>Read the scorer first.</b> The kit registers our mesh to the hidden scan and aligns the scene '
+             'once, at frame 0. We learned this fully on 2 Nov; mesh-only changes then gave +0.04 AUC without '
+             'retraining.</li>'
+             '<li><b>Gross failures first.</b> One pack of failure fixes gave +0.206; about 20 later GT-free '
+             'perception refinements all failed their gates.</li>'
+             '<li><b>The remaining error is bias, not noise.</b> By 3 Nov all 20 rollouts passed the success '
+             'thresholds against our own references; the board\'s remaining failures were reference-vs-truth '
+             'offsets of about 2–3 cm. Smoothing cannot remove bias.</li>'
+             '<li><b>Noise decides small swaps.</b> Per-swap board noise was about ±0.008, so a change needed '
+             'a +0.02 GT-free gain and a multi-draw confirmation before upload.</li></ul></div>')
+    h.append('<h3>How a change reached the board</h3>')
+    h.append(fig(pr.svg(860), 'Figure 4. The process that kept eval episodes clean. Ground truth stops at the '
+                 'band boundary. Retrains with new meshes passed this gate 1 time in 7; about 20 perception ideas '
+                 'stopped at it.'))
+
+    # ---- 5 latest
+    h.append('<h2 id="latest">5. Latest architecture: video to an SO-101 arm (December)</h2>')
+    h.append('<p>The contest learned a new policy for every episode. The SO-101 work turns that around: the video '
+             'gives a few <i>numbers</i> per skill (where on the object to grasp, how high to lift, how long to '
+             'lower), and a program written once uses them. The program, the planner and the checks are tested on '
+             'hundreds of randomised simulated scenes, then run on the real arm with one webcam.</p>')
+    h.append(fig(lt.svg(900), 'Figure 5. The top band reuses the contest perception unchanged. Left: the simulation '
+                 'study, where the harness is the only code that reads the simulator\'s true poses. Right: the home '
+                 'kit; the same planner and executor drive either the real arm or a simulated arm whose servo model '
+                 'was fitted to the real arm\'s logs.', legend=True))
+    h.append('<h3>What changed from the contest</h3><div class="tw"><table><thead><tr><th></th>'
+             '<th>Contest (Oct – Nov)</th><th>Now (Dec)</th></tr></thead><tbody>')
+    for a, b, cc in [
+        ('What the video gives', 'a full reference path for the hands and objects to imitate',
+         'a handful of object-relative numbers per skill, checked against mocap'),
+        ('Robot', 'two floating dexterous hands, simulated', 'SO-101, 5 joints and a gripper; simulated and real'),
+        ('Control', 'an RL policy trained per episode, 1.5–4.5 h of GPU',
+         'a readable program with a planner; no training; CPU'),
+        ('Sensing at run time', 'none: the policy replays its reference', 'a camera at run time (depth in sim, one '
+         'webcam at home); grip, lift and touch checks; retries'),
+        ('Ground truth', 'mocap, only for public scoring', 'simulator truth, read only by the harness; the real '
+         'arm has none'),
+        ('Cost per task', '≈ $2.4–3.3 of GPU per policy', '$0 per simulated trial; ~15 min of one-time calibration'),
+    ]:
+        h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{cc}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append('<h3>One kitchen program on the real arm, step by step</h3>')
+    h.append(fig(rr.svg(860), 'Figure 6. <code>./lid</code>, <code>./plate</code>, <code>./pour</code> and '
+                 '<code>./cup</code> all run this way. Touch sensing (step 7) is used where the hand goes down onto '
+                 'something: the knob, the pot rim, the table before a pinch, the slot. Ctrl-C stops the arm where '
+                 'it is, with the jaws still closed.'))
+
+    # ---- 6 arm vs sim
+    h.append('<h2 id="arm">6. What ran on the real arm, and what only in simulation</h2>')
+    h.append('<div class="tw"><table><thead><tr><th>Task</th><th>Simulation</th><th>Real SO-101</th>'
+             '<th>Status</th></tr></thead><tbody>')
+    for t, s, r, st, cls in [
+        ('Cup pick and place, conveyor (v2d_demo)', '299/300; conveyor 99/100', '–', 'simulation only', 'sim'),
+        ('Pour, lid off/on, slotted boards, plate into rack (v2d_demo)', '100, 98, 99, 98 of 100', '–',
+         'simulation only', 'sim'),
+        ('Webcam pick and place (home kit)', '93/100', 'became the bowl mover', '', 'sim'),
+        ('Bowl into or out of the tray', '–', '9 of 11 done, 9–16 mm off; 1 missed grasp; 1 stall stop (8 Dec)',
+         'works on the real arm', 'ok'),
+        ('Lid onto the pot', 'our program 6/8; the other session\'s 99/100', '0 of 8 evening runs unaided; run 2 with help; '
+         'gripper servo failed (13 Dec)', 'not yet', 'no'),
+        ('Plate into the rack', 'side pinch 3/12; brim grasp 90/100', 'lifted 4 of 4, seated 0 of 4 (13 Dec)',
+         'not yet', 'no'),
+        ('Pour; rice into the pot', '90/100; 6/6', 'not run', 'simulation only', 'sim'),
+        ('Cup into cup; cup move', '11/12; 36/36', 'not run', 'simulation only', 'sim'),
+        ('Mug into basket', '77/100 (other session)', 'not run', 'simulation only', 'sim'),
+        ('Programs written by an LLM', 'best 50/100 (Qwen 4, lid); references 99–100/100', '–', 'research test',
+         'sim'),
+    ]:
+        h.append(f'<tr><td>{t}</td><td>{s}</td><td>{r}</td><td><span class="st {cls}">{st}</span></td></tr>')
+    h.append('</tbody></table></div>')
+    h.append(fig(charts.success_chart(SUCCESS), 'Figure 7. Each row is one frozen program on its own scenes, so '
+                 'rows are not a league table. Small samples get wide intervals: 6/8 and 0/4 say little on their '
+                 'own. "Other session" marks programs on the original branch; the rest are on the home-kit '
+                 'branch.'))
+    h.append('<h3>What the real arm taught us</h3><ul>'
+             '<li><b>The servos trail the stream by about 0.25 s at speed 0.8.</b> The first stall check stopped a '
+             'good run; it now compares each joint with where the path was over the last 0.35 s.</li>'
+             '<li><b>The stock simulator moved differently from the arm.</b> A servo model fitted to the bowl-run '
+             'logs (speed and acceleration caps, stick-slip) tracks the encoders within 0.21° RMS against 1.44° '
+             'for the official model, and reproduces the visible wiggle (0.36 mm sim vs 0.37 mm real).</li>'
+             '<li><b>One overhead webcam cannot judge height to a few mm.</b> The first lid run closed the jaws '
+             'about 1 cm above the knob. The arm now comes down slowly and feels for contact instead.</li>'
+             '<li><b>Hardware limits are real.</b> An untimed firm grip (13 minutes during a pause) likely killed the '
+             'gripper servo; its current spikes then corrupted the shared bus. The spare arm on 5 V was too '
+             'weak.</li></ul>')
+
+    # ---- 7 special
+    h.append('<h2 id="special">7. What made it work: our strongest points</h2>')
+    h.append('<p>The models themselves are open source. What we can defend is the method around them: measure the '
+             'scorer, check ourselves without ground truth, fix gross failures first, and keep every claim tied to a '
+             'measured number.</p><div class="two"><div><h3>In the contest</h3><ul class="pts">')
+    for b, t in [
+        ('We measured the scorer before building.', 'Public mocap, perturbed and scored with the official code, set '
+         'the priorities: continuity before precision, stereo before mono (0.889 vs 0.531). Later, knowing that the '
+         'kit registers our mesh to the hidden scan turned mesh choice into +0.046 AUC with no retraining.'),
+        ('A ground-truth-free self-check we could trust.', 'sim_vs_ref ranks policies like the hidden score '
+         '(r = 0.997, 63 of 63 pairs), so learner, seed and draw were chosen per eval episode without mocap.'),
+        ('Gross failures first, with guards that fire only on failures.', 'The track guard fired on exactly the '
+         'three known public failures and on no good track; with the knob identity rule and the rebuilt '
+         'references, pack 3 gave +0.206.'),
+        ('We read the simulator, not just tuned it.', 'A silent contact-buffer overflow (6–8 million warnings) cost '
+         'one episode its grasps: one setting gave +0.020. The assist controller used mean inertia and diverged on '
+         'the spoon: fixed, training ran 2× faster. Carving only the simulator\'s collision copy gave +0.022.'),
+        ('Two learners, picked per episode by a rule fixed in advance.', 'Standard RL for tools and boards; a '
+         'searched, locked grasp for grippable objects with 3.5× fewer steps.'),
+        ('Discipline against noise.', 'Pre-registered gates, a +0.02 swap bar and multi-draw confirmation kept '
+         'lucky draws off the board; GT-informed mesh choices were approved and disclosed.'),
+        ('A robot-independent reference.', 'After the close, nine different hands followed the same episode-27 '
+         'reference at AUC 0.947–0.982 (public episode; physics used the scans).'),
+        ('Cheap.', f'The whole contest cost about $330–500 of GPU {E}; one policy about $2.4–3.3.'),
+    ]:
+        h.append(f'<li><b>{b}</b>{t}</li>')
+    h.append('</ul></div><div><h3>On the SO-101</h3><ul class="pts sec">')
+    for b, t in [
+        ('Numbers, not a path to copy.', 'Copying the human\'s carry path succeeded 21/100; the planner and the '
+         'motion learned from the video 98/100 each. The extracted numbers match mocap: lift peak 0.000 m off, '
+         'pick-to-place distance +2 mm.'),
+        ('Honest about where success comes from.', 'An ablation shows the video\'s numbers do not change the '
+         'success rate; the robot-side skill does. We do not claim "learned from one video".'),
+        ('Frozen, readable programs with an independent harness.', 'Each program is 152–172 lines on a 274-line '
+         'library. Only the harness reads the simulator\'s truth; every rate is on fresh seeds with a Wilson '
+         'interval.'),
+        ('A simulator that matches the real arm.', 'The servo model fitted to real logs is 0.21° RMS from the '
+         'encoders (stock 1.44°), so home-kit programs are tested on the arm the owner actually has.'),
+        ('Touch without force sensors.', 'A position-controlled hand that stops following its target down by 3 mm, '
+         'and stays still, has touched something.'),
+        ('A real arm from one webcam.', 'About 15 minutes of calibration; the bowl mover finished 9 of 11 runs on '
+         'its first day, with no learning and no LLM.'),
+        ('Fast and free to test.', 'Control step median 0.07–0.24 ms, p99 ≤ 4.8 ms; all simulation on CPU at $0.'),
+    ]:
+        h.append(f'<li><b>{b}</b>{t}</li>')
+    h.append('</ul></div></div>')
+    h.append('<h3>One reference, nine robot hands</h3>')
+    h.append(fig(charts.hands_chart(), 'Figure 8. After the close we trained other hands on the same episode-27 '
+                 'reference (public episode; the physics used the object scans). All nine kept the pot within 3 cm '
+                 'and 30° in 5 of 5 runs; the plain Franka gripper let the pot slip until rubber pads were added.'))
+    h.append('<div class="call"><p><b>What is not special, said plainly.</b> As research the contest method rated '
+             'about 1.5–2 of 5 in our own review: an integration of open models. The December industrial review '
+             'found related published systems (RESET, Agentic RSR, CaTS and others). Claims to avoid: "first", '
+             '"industrial-grade", success rates in the 99.x % range on the real arm. What we can claim is the '
+             'evidence discipline and a working video-to-program path with acceptance numbers.</p></div>')
+    h.append('<h3>The infrastructure that made it cheap</h3>')
+    h.append(fig(op.svg(860), 'Figure 9. Every rental was planned and costed first, ran from a commit, wrote only '
+                 'to the private store, and destroyed itself. Interruptible boxes at about half price were dropped '
+                 'for training after preemptions within about 10 minutes.'))
+
+    # ---- 8 cost
+    h.append('<h2 id="cost">8. Compute and cost</h2>')
+    h.append('<div class="tw"><table><thead><tr><th>Step</th><th>Runs on</th><th>Time</th><th>Cost</th></tr>'
+             '</thead><tbody>')
+    for r in [
+        ('<b>Contest, per eval episode</b>', '', '', ''),
+        ('Perception (depth, detection, tracking, hands)', 'RTX PRO 6000', f'ep12: 96 s {M}; 0.27 s per frame for '
+         f'depth (Colab)', f'inside an eval box: $3–6 per 3 episodes {M}'),
+        ('Reference (<code>mkref</code>), most meshes, choice', 'CPU', 'seconds to minutes', '$0'),
+        ('Grasp search (CMA-ES)', 'CPU', f'14 CPU-min (ep39) {M}', '$0'),
+        ('Standard learner, 250M steps', 'RTX PRO 6000, ~45k steps/s', f'3.5–4.5 h per box, 2 seeds {M}',
+         f'≈ $5.5 per episode {M}'),
+        ('Grasp lock + 40–70M fine-tune', 'RTX PRO 6000', '', f'$3.2–4 per 2 seeds {M}'),
+        ('Pack build', 'CPU or GPU', '', f'$0.5–1.5 {M}'),
+        ('<b>Contest, totals</b>', '', '', ''),
+        ('Full 20-episode rerun with packing', 'Vast GPU', 'one night', f'≈ $50 {M}'),
+        ('Generated mesh pools (G2, G3, R)', 'H200 NVL, $3.90–4.03/h', '', f'$21.73 {M}'),
+        ('Everything to 30 Oct', '135 machines, 246 GPU-h', '≥158 trainings, ≈23.6 B sim steps',
+         f'$376.40: GPU $344.49, downloads $18.27, disk $12.67, uploads $0.97 {M}'),
+        ('Everything, 20 Oct – 3 Nov', 'Vast', '', f'≈ $330–500 {E}'),
+        ('AI agent sessions (list price, not a bill)', '', '', f'main $1,371; builder $1,289; mesh lane $2,219; '
+         f'embodiment $349; others $2–105 each {M}'),
+        ('<b>SO-101 (December)</b>', '', '', ''),
+        ('All simulation studies, home-kit simulators, servo fit', 'CPU', 'control step 0.07–0.24 ms median; '
+         'camera look 61–232 ms', f'$0 {M}'),
+        ('LLM program-writing test', 'Gemini and OpenRouter free tiers; one RTX PRO 6000 for Qwen', '1.67 GPU-h '
+         'for Qwen', f'$0; $2.69 for the Qwen run {M}'),
+        ('Real-arm runs', 'owner\'s laptop, SO-101, USB webcam', '~30 s per pick and place', 'one gripper servo '
+         'lost'),
+    ]:
+        h.append('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>')
+    h.append('</tbody></table></div>')
+    h.append('<p class="muted" style="font-size:14px">No source gives a single project total for the contest: the '
+             'ledger rows overlap, hence the range. The AI session figures are list-price estimates from the '
+             'session records and are larger than the GPU spend.</p>')
+
+    # ---- 9 limits
+    h.append('<h2 id="limits">9. Limits, open issues and next steps</h2><div class="two"><div><h3>Contest</h3><ul>'
+             '<li>Top 3 was not reached: on 6 Nov we needed +0.049 AUC, two more SP-SR episodes and four more '
+             'MP-SR episodes.</li>'
+             '<li>The remaining error is reference bias of about 2–3 cm (frame-0 tilt, a pitcher\'s unseen base, a '
+             'half-frame delay). No GT-free signal we built could see it.</li>'
+             '<li>FoundationPose is accurate but chaotic under small input changes, and a policy is tied to the '
+             'collision shape it trained on.</li>'
+             '<li>The best CD-O meshes were picked from generated pools with public scans; approved by the owner and '
+             'disclosed on every upload.</li></ul></div><div><h3>SO-101</h3><ul>'
+             '<li>Replace the gripper servo (12 V STS3215) and cap the firm grip\'s duration before the next run.</li>'
+             '<li>Lid: hover bias of 7–8 mm; the pause correction is refused by <code>replan_lower</code>; '
+             '<code>--aim</code> is the workaround. Then re-run lid and plate with touch sensing on the real '
+             'arm.</li>'
+             '<li>Pour and the cup programs have not run on the real arm yet.</li>'
+             '<li>Two lid programs exist under the same file names on two branches (6/8 vs 99/100 in simulation); '
+             'merge or choose one.</li>'
+             '<li>Language models do not yet write these programs reliably (best 50/100); the hand-written '
+             'references score 99–100/100.</li></ul></div></div>')
+
+    # ---- sources
+    h.append('<h2 id="sources">Sources</h2><p class="muted" style="font-size:14px">'
+             'Contest: <code>aebatirel/v2d-track3</code>, branch <code>claude/charming-goldberg-glc1xi</code> '
+             '(journey report of 6 Nov, sections 1–14; the upload timeline; STATUS of 27 Nov with the nine-hand '
+             'showcase); briefing of 30 Oct on <code>main</code>; December notes on '
+             '<code>claude/sharp-hawking-6an1uy</code>. SO-101: <code>aebatirel/so101-viz</code>, branches '
+             '<code>claude/home-kit-2026-12-13</code> (<code>v2d_demo/README.md</code>, '
+             '<code>v2d_demo/home/README.md</code>, <code>results/owner_arm_2026-12-08</code>, '
+             '<code>results/2026-12-13_real_arm_run.md</code>, <code>results/2026-12-13_summary.md</code>, '
+             '<code>results/servo_fit</code>) and <code>claude/sharp-hawking-6an1uy</code> (<code>llm_test</code>, '
+             '<code>results/*_home</code>, <code>results/rack</code>). The Adeept arm is in no repository and is '
+             'not covered. Page source: <code>docs/audit-2026-12-15/</code> in v2d-track3.</p>')
+    h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; no new experiments were run for this '
+             'page.</footer></main><div id="tip" role="tooltip"></div>')
+    h.append(f'<script>{JS}</script></body></html>')
+    return ''.join(h)
+
+
+if __name__ == '__main__':
+    page = build()
+    out = os.path.join(HERE, 'index.html')
+    open(out, 'w').write(page)
+    print(f'wrote {out}: {len(page):,} bytes')
+    for w in WARN:
+        print('WARN', w)

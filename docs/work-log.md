@@ -5389,3 +5389,17 @@ arm and a no-policy replay floor to stage B.
 - Every submission's code commit (6f1aea3, 46b8389, 3758189, f7a49a9, 526918b, 5203d42, 465320b) is reachable from `main`.
 - Code merged without conflicts. STATUS.md and this log conflicted only where sessions appended entries; both sides kept.
 - Sessions still running push to their own branches; merge them into `main` again when they finish.
+
+
+### 15 Dec 2026 ~09:00 UTC — architecture audit page (owner request; Roman's audit and two diagrams)
+- Read the final contest records (journey report of 6 Nov and STATUS to 27 Nov on `claude/charming-goldberg-glc1xi`;
+  upload timeline), the December notes on `claude/sharp-hawking-6an1uy`, and the SO-101 work in `aebatirel/so101-viz`
+  (`claude/home-kit-2026-12-13`: v2d_demo and home kit READMEs, real-arm reports of 8 and 13 Dec, servo fit;
+  `claude/sharp-hawking-6an1uy`: llm_test, home-kit sim results, rack).
+- Built `docs/audit-2026-12-15/` (generator `build.py`, `figures.py`, `charts.py`, `svgkit.py`; data
+  `data/subs_timeline.json` copied from the journey report). Checked with Playwright: no text overflow or collisions,
+  no console errors, light and dark, tooltips.
+- Published privately: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW. Cost $0 (CPU).
+- Facts worth keeping: the SO-101 real-arm record is bowl mover 9/11 (8 Dec); plate lifted 4/4 but seated 0/4 and lid
+  0 of 8 evening runs (13 Dec; gripper servo ID 6 failed). Two different lid programs share file names on the two
+  so101-viz branches (6/8 vs 99/100 in simulation).
