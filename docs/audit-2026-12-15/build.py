@@ -71,6 +71,9 @@ svg.dg,svg.ch{display:block;width:100%;height:auto}
 .dg .b-g{fill:var(--bg);stroke:var(--g-stroke);stroke-dasharray:5 4}
 .dg .b-a{fill:var(--bg);stroke:var(--muted)}
 .dg .b-d{fill:var(--bg);stroke:var(--muted)}
+.dg .b-u{fill:var(--bg);stroke:var(--n-stroke);stroke-dasharray:4 3}
+.dg .bdg{fill:var(--text)}
+.dg .bdgt{font:700 10.5px system-ui;fill:var(--bg)}
 .dg .bt{font:600 12.5px system-ui;fill:var(--text)}
 .dg .bs{font:11px system-ui;fill:var(--muted)}
 .dg .pt{font:11px system-ui;fill:var(--text)}
@@ -117,6 +120,7 @@ border:1.3px solid}
 .sw.n{background:var(--n-fill);border-color:var(--n-stroke)}
 .sw.x{background:var(--x-fill);border-color:var(--x-stroke)}
 .sw.g{background:var(--bg);border-color:var(--g-stroke);border-style:dashed}
+.sw.u{background:var(--bg);border-color:var(--n-stroke);border-style:dashed}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media (max-width:820px){.two{grid-template-columns:1fr}h1{font-size:25px}}
 .pts{list-style:none;padding:0;margin:0}
@@ -161,8 +165,9 @@ FIGNO = [0]
 def fig(svg, cap, legend=False):
     lg = ('<div class="legend"><span><i class="sw o"></i>our code</span><span><i class="sw m"></i>open model, '
           'our rules around it</span><span><i class="sw n"></i>open tool or model, as shipped</span><span>'
-          '<i class="sw x"></i>kit input, service or person</span><span><i class="sw g"></i>ground truth</span>'
-          '</div>') if legend else ''
+          '<i class="sw x"></i>kit input, service or person</span>' + (
+              '<span><i class="sw u"></i>open source, not used</span>' if legend == 'u' else
+              '<span><i class="sw g"></i>ground truth</span>') + '</div>') if legend else ''
     FIGNO[0] += 1
     cap = cap.replace('Figure #.', f'Figure {FIGNO[0]}.', 1)
     return f'<figure>{svg}{lg}<figcaption>{cap}</figcaption></figure>'
@@ -219,6 +224,7 @@ def build():
     lt = figures.fig_latest()
     pr = figures.fig_process()
     rr = figures.fig_realrun()
+    lr = figures.fig_lerobot()
     op = figures.fig_ops()
 
     h = []
@@ -242,7 +248,7 @@ def build():
              f'episodes against mocap, {E} estimate. Hover a chart point for its numbers.</p>')
     h.append('<nav class="toc"><a href="#glance">1 At a glance</a><a href="#contest">2 Contest architecture</a>'
              '<a href="#audit">3 Module audit</a><a href="#score">4 What moved the score</a>'
-             '<a href="#latest">5 Latest architecture</a><a href="#arm">6 Real arm vs simulation</a>'
+             '<a href="#latest">5 Latest architecture</a><a href="#lerobot">5 · LeRobot links</a><a href="#arm">6 Real arm vs simulation</a>'
              '<a href="#special">7 What made it work</a><a href="#cost">8 Compute and cost</a>'
              '<a href="#limits">9 Limits and next steps</a></nav>')
 
@@ -449,6 +455,72 @@ def build():
     ]:
         h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{cc}</td></tr>')
     h.append('</tbody></table></div>')
+    h.append('<h3 id="lerobot">Where the V2D work meets LeRobot</h3>')
+    h.append('<p>LeRobot is used at one layer only: the arm. Its usual path is to teleoperate a leader arm, record a '
+             'dataset, train a policy and run it. Our video replaces that path. A person\'s video is the '
+             'demonstration, our perception does the recording, a few numbers are kept instead of trained weights, '
+             'and a written program drives the arm. Both paths end by handing the arm the same thing: LeRobot\'s '
+             'action dict, in LeRobot\'s units, checked against LeRobot\'s calibration file.</p>')
+    h.append(fig(lr.svg(900), 'Figure #. Numbered dots are the connection points in the table below. Dashed '
+                 'boxes are LeRobot parts we do not use. A LeRobot policy would hand its actions to the same arm '
+                 'layer that our executor uses.', legend='u'))
+    h.append('<div class="tw"><table><thead><tr><th>#</th><th>Connection</th><th>What crosses it</th>'
+             '<th>Code (so101-viz, <code>v2d_demo/home</code>)</th><th>Evidence</th></tr></thead><tbody>')
+    for n, a, b, cc, d in [
+        (1, 'Joint map', 'our planner works in the MuJoCo model\'s radians; LeRobot reads and takes degrees (0 = '
+         'middle of the calibrated range) and the gripper as 0–100', '<code>rig.JointMap</code>; step 1 measures '
+         'sign and zero per joint, or <code>calib_from_poses.py</code> sets them', 'on the owner\'s arm the map is '
+         'the identity by design (LeRobot degrees = model angles); only the gripper got its own range, 5.8–89.3. '
+         f'{M} With it the bowl runs set down 9–16 mm from the target'),
+        (2, 'Arm interface', 'connect, read, send, torque, disconnect. Reads and sends LeRobot\'s dict '
+         '(<code>shoulder_pan.pos</code> … <code>gripper.pos</code>); every command is clipped to 8° from where '
+         'the joint is, as LeRobot\'s <code>max_relative_target</code>', '<code>rig.RealArm</code>, '
+         '<code>rawarm.RawArm</code>, <code>simrig.SimArm</code>', 'the same executor drives the real arm, the '
+         'simulated arm and LeRobot\'s class, unchanged'),
+        (3, 'LeRobot\'s driver', '<code>SO101Follower(use_degrees=True, max_relative_target=8)</code>, chosen with '
+         '<code>--backend lerobot</code>', '<code>rig.RealArm</code>', f'{M} run end to end in simulation (row 6). '
+         'The logged real-arm runs of 8 and 13 Dec used <code>--backend raw</code>'),
+        (4, 'Calibration file', '<code>lerobot-calibrate</code> writes motor ids and range min/max to '
+         '<code>so_follower/&lt;id&gt;.json</code>; both backends read it', '<code>rawarm.CAL</code>; LeRobot '
+         'itself', 'the owner\'s <code>my_follower.json</code> on every real run; <code>my_convert.json</code> '
+         'for the converted spare arm'),
+        (5, 'Robot model', 'the official SO-101 MJCF <code>so101_new_calib.xml</code> (TheRobotStudio, via '
+         '<code>robot_descriptions</code>); its zero is LeRobot\'s calibration pose', '<code>rig.arm_spec</code>, '
+         '<code>sim/scene.py</code>', 'why the identity map in row 1 works: <code>lerobot-calibrate</code> against '
+         'this model gives the same zero and directions'),
+        (6, 'LeRobot check', 'the whole kit through LeRobot 0.7.0\'s own <code>SO101Follower</code>, with a fake '
+         'serial bus on the simulated arm and off-centre fake calibration', '<code>test_lerobot.py</code>',
+         f'{M} reads within 0.05°; a 30° request clipped to 8°; 5 of 5 runs placed 3–11 mm (seeds 500–504); a '
+         'fresh LeRobot 0.7.0 install passed 3 of 3 on 8 Dec'),
+    ]:
+        h.append(f'<tr><td><b>{n}</b></td><td><b>{a}</b></td><td>{b}</td><td>{cc}</td><td>{d}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append('<p><b>Why the real runs bypass LeRobot\'s driver.</b> Its <code>connect()</code> switches the motors '
+             'off and on while it configures them, so an arm not resting on its stops drops. Its '
+             '<code>disconnect()</code> switches them off, so an arm stopped mid-air falls. It also caps the '
+             'gripper at 50 % torque, with an overload guard that trips when the jaws squeeze. <code>RawArm</code> '
+             'keeps LeRobot\'s units, calibration file and 8° clip, but never drops torque. While carrying, it '
+             'raises the gripper cap to 85 % in RAM only, so a power cycle restores it.</p>')
+    h.append('<div class="two"><div><h3>Not used from LeRobot</h3><ul>'
+             '<li>Teleoperation and the leader arm. The leader arm served only as a spare body for the follower\'s '
+             'jaws after gripper servo 6 failed.</li>'
+             '<li><code>lerobot-record</code> and <code>LeRobotDataset</code>. Our runs are logged as JSON, not in '
+             'LeRobot\'s format.</li>'
+             '<li>Policies and training: ACT, Diffusion, SmolVLA, π0.</li>'
+             '<li>Its camera classes. The webcam comes in through a Chrome tab, because the terminal on the owner\'s '
+             'Mac had no camera permission.</li></ul></div>'
+             '<div><h3>Where it could connect next (untested ideas)</h3><ul>'
+             '<li><b>Log runs as <code>LeRobotDataset</code> episodes.</b> The executor already streams joints at '
+             '30 Hz and the webcam sees every run, so each simulated or real run could become training data. '
+             '<i>Test:</i> train ACT on simulated program runs of one skill, then compare its success with the '
+             'program\'s on fresh seeds.</li>'
+             '<li><b>Wrap a program as a LeRobot policy</b> (<code>select_action</code>), so LeRobot\'s record and '
+             'eval tools can run it next to learned policies. <i>Test:</i> the wrapped program should score the '
+             'same as the native one in simulation.</li>'
+             '<li><b>Demonstrations without teleoperation.</b> One human video plus a program gives hundreds of '
+             'successful simulated runs (pick-place 299/300), a dataset no one had to teleoperate. <i>This is '
+             'falsified if</i> a policy trained on it fails on the real arm where the program succeeds.</li>'
+             '</ul></div></div>')
     h.append('<h3>One kitchen program on the real arm, step by step</h3>')
     h.append(fig(rr.svg(860), 'Figure #. <code>./lid</code>, <code>./plate</code>, <code>./pour</code> and '
                  '<code>./cup</code> all run this way. Touch sensing (step 7) is used where the hand goes down onto '
@@ -619,7 +691,8 @@ def build():
              '<code>claude/home-kit-2026-12-13</code> (<code>v2d_demo/README.md</code>, '
              '<code>v2d_demo/home/README.md</code>, <code>results/owner_arm_2026-12-08</code>, '
              '<code>results/2026-12-13_real_arm_run.md</code>, <code>results/2026-12-13_summary.md</code>, '
-             '<code>results/servo_fit</code>) and <code>claude/sharp-hawking-6an1uy</code> (<code>llm_test</code>, '
+             '<code>results/servo_fit</code>; for the LeRobot links <code>home/rig.py</code>, <code>rawarm.py</code>, '
+             '<code>simrig.py</code>, <code>test_lerobot.py</code>, <code>kitrun.py</code>, <code>auto.py</code>) and <code>claude/sharp-hawking-6an1uy</code> (<code>llm_test</code>, '
              '<code>results/*_home</code>, <code>results/rack</code>). The Adeept arm is in no repository and is '
              'not covered. Page source: <code>docs/audit-2026-12-15/</code> in v2d-track3.</p>')
     h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; no new experiments were run for this '

@@ -314,3 +314,73 @@ def fig_grasplock():
             'object fell in the replay: re-plan the hold where it lies', (xs[2] + xs[4]) / 2 + 79, 38, dashed=True,
             anchor='middle')
     return f
+
+
+def fig_lerobot():
+    f = Fig('r', 1080, 432, "How the V2D work meets LeRobot. Top: LeRobot's usual path (teleoperate a leader arm, "
+            'record a dataset, train a policy, run it), which we do not use. Middle: our path (human video, contest '
+            'perception, skill numbers, a written program and executor). Right: both end at the same arm layer: '
+            "LeRobot's data shape, its calibration file, and either LeRobot's SO101Follower or our raw servo "
+            "backend. Bottom: test_lerobot.py runs LeRobot's own code on a simulated serial bus.")
+    cols = [24, 192, 360, 528]
+    # LeRobot's usual path (unused)
+    f.band(8, 8, 692, 128, "LeRobot's usual path (dashed: we do not use it)")
+    f.band(712, 8, 360, 286, 'Arm layer: where both meet LeRobot')
+    for x, (t, ls) in zip(cols, [
+            ('Teleop, leader arm', ['a person steers a twin', 'arm (SO101Leader)', 'lerobot-teleoperate']),
+            ('LeRobotDataset', ['lerobot-record: joint', 'angles + camera frames', 'parquet + mp4, HF Hub']),
+            ('Train a policy', ['lerobot-train: ACT,', 'Diffusion, SmolVLA, π0', '§GPU · per task']),
+            ('Policy at run time', ['select_action(obs):', 'camera frames + joints', '→ next joint targets'])]):
+        f.box(x, 40, 150, 80, t, ls, 'u')
+    for x in cols[:3]:
+        f.arrow([(x + 150, 80), (x + 165, 80)], dashed=True)
+    f.arrow([(678, 64), (725, 64)], dashed=True)
+    # role of each column
+    for x, s in zip(cols, ['DEMONSTRATION', 'RECORDING', 'KEPT AS', 'DRIVES THE ARM']):
+        f.text(x + 75, 155, s, 'bandt', 'middle')
+    # our path (used)
+    f.band(8, 166, 692, 128, 'Our path: V2D video to the SO-101 (used)')
+    for x, (t, ls, k) in zip(cols, [
+            ('Human video (V2D)', ['a person, no robot;', 'head camera, stereo', '5 public episodes'], 'x'),
+            ('Contest perception', ['perc2: depth, 6-DoF', 'object tracks, hands', '§GPU · offline, once'], 'm'),
+            ('Skill files (JSON)', ['extract_demo / skills:', 'object-relative numbers', '§CPU · no training'], 'a'),
+            ('Program + executor', ['planner: IK, min-jerk;', 'webcam finders; 30 Hz', 'stall + touch checks'],
+             'o')]):
+        f.box(x, 198, 150, 80, t, ls, k)
+    for x in cols[:3]:
+        f.arrow([(x + 150, 238), (x + 165, 238)])
+    f.arrow([(678, 248), (706, 248), (706, 92), (725, 92)])
+    f.badge(706, 166, 1)
+    f.text(697, 189, 'joint map', 'al', 'end')
+    # the arm layer, where both meet LeRobot
+    f.box(728, 40, 196, 76, 'Arm interface', ["LeRobot's data shape:", 'joint.pos in degrees,',
+                                              'gripper 0-100; 8° clip'], 'm')
+    f.badge(924, 40, 2)
+    f.box(940, 40, 116, 76, 'Calibration', ['lerobot-calibrate', '→ <id>.json:', 'ids, ranges'], 'a')
+    f.badge(1056, 40, 4)
+    f.box(728, 136, 158, 90, 'SO101Follower', ['--backend lerobot', 'LeRobot 0.7.0 as is;', 'reads the same file',
+                                                'checked in sim (5/5)'], 'n')
+    f.badge(886, 136, 3)
+    f.box(898, 136, 158, 90, 'RawArm (ours)', ['--backend raw (default):', 'every real-arm run', 'Feetech SDK, sync read',
+                                                'torque never dropped'], 'o')
+    f.arrow([(807, 116), (807, 133)])
+    f.arrow([(912, 116), (912, 133)])
+    f.arrow([(998, 116), (998, 133)])
+    f.box(728, 246, 328, 40, 'SO-101 arm: 6 Feetech STS3215 servos', [], 'x')
+    f.arrow([(807, 226), (807, 243)])
+    f.arrow([(977, 226), (977, 243)])
+    # the check without hardware
+    f.band(8, 306, 1064, 118, "Checked without the arm: test_lerobot.py runs LeRobot's own code on a simulated bus")
+    f.box(24, 338, 180, 76, 'Program + executor', ['the same code as on', 'the real arm'], 'o')
+    f.box(244, 338, 200, 76, 'SO101Follower', ['LeRobot 0.7.0, unchanged:', 'units, calibration, clip'], 'n')
+    f.badge(444, 338, 6)
+    f.box(484, 338, 200, 76, 'FakeSerialBus (ours)', ['stands in for the servo bus;', 'off-centre fake calibration'],
+          'o')
+    f.box(724, 338, 170, 76, 'Simulated arm', ['SimArm in MuJoCo:', 'so101_new_calib.xml', 'raw encoder ticks'], 'o')
+    f.badge(894, 338, 5)
+    f.box(930, 338, 126, 76, 'Result', ['reads within 0.05°', '8° clip holds', '5/5 placed 3–11 mm'], 'a')
+    f.arrow([(204, 376), (241, 376)], 'dict', 222.5, 370, anchor='middle')
+    f.arrow([(444, 376), (481, 376)], 'ticks', 462.5, 370, anchor='middle')
+    f.arrow([(684, 376), (721, 376)], both=True)
+    f.arrow([(894, 376), (927, 376)])
+    return f

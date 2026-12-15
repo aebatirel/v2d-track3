@@ -3,7 +3,7 @@
 Boxes are styled by the page's CSS classes, so the figures follow the light and dark themes:
   kind 'o' = our code, 'n' = open-source model or tool used as shipped, 'm' = open model with our rules around it,
   'x' = kit input, external service or person, 'g' = ground truth (dashed), 'a' = artefact handed on,
-  'd' = data pill.
+  'd' = data pill, 'u' = open-source part we do not use (dashed grey).
 """
 import html
 import math
@@ -71,6 +71,11 @@ class Fig:
             labels = [label] if isinstance(label, str) else list(label)
             for i, s in enumerate(labels):
                 self.text(lx, ly + 13 * i, s, 'al', anchor)
+
+    def badge(self, x, y, n):
+        """A numbered connection point, referenced from the page's table."""
+        self.parts.append(f'<circle cx="{x}" cy="{y}" r="9" class="bdg"/>')
+        self.text(x, y + 3.8, str(n), 'bdgt', 'middle')
 
     def dot(self, x, y):
         self.parts.append(f'<circle cx="{x}" cy="{y}" r="2.6" class="jn"/>')

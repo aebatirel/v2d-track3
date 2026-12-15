@@ -4,7 +4,7 @@
 - Owner asked for a detailed, diagram-led report: what we built, what worked and why, the contest pipeline, what ran on
   the real SO-101 vs in simulation, what helped most, and costs. Roman asked for an audit of every module and two
   architecture diagrams (contest time and latest).
-- Published as a private artifact: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW ("Video to robot: architecture
+- Published as an artifact (since made public by the owner): https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW ("Video to robot: architecture
   audit"). Source and generator: `docs/audit-2026-12-15/` (`python3 build.py` rebuilds `index.html`).
 - Contents: contest architecture (fig 1), module audit table, AUC by upload and lever charts, change process, latest
   SO-101 architecture (fig 5), real-arm run steps, real-vs-sim table and success-rate chart with Wilson intervals,
@@ -13,6 +13,10 @@
   STATUS, `main` briefing, `claude/sharp-hawking-6an1uy`; so101-viz branches `claude/home-kit-2026-12-13` and
   `claude/sharp-hawking-6an1uy`). No new experiments. Note: this branch's STATUS below stops at 30 Oct; the contest's
   final state (14p/13j, 3 Nov) is on `claude/charming-goldberg-glc1xi`.
+- Later the same day (owner and Roman requests): grasp-lock step-by-step figure; GPU vs CPU and speed of each
+  perception stage; and where the V2D work meets LeRobot (only at the arm layer: units, calibration file, optional
+  `SO101Follower` driver; real runs used our raw backend). Page is now public (shared by the owner); live version
+  1797328489-18d5. Details in `docs/work-log.md`.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.

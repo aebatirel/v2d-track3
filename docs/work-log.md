@@ -5421,3 +5421,19 @@ arm and a no-policy replay floor to stage B.
   16 public episodes 2-2.5 min each (43 min box ≈ $1.1); 3 eval episodes 18 min. FoundationStereo and FoundationPose
   were never tried on CPU. Added the SO-101 contrast: run-time perception is CPU-only (61-232 ms per look).
 - Republished: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW, version 1797327334-e8b7.
+
+### 15 Dec 2026 ~09:55 UTC — audit page: where the V2D work meets LeRobot (owner request)
+- Owner asked how the V2D architecture connects with LeRobot's. Read the home-kit code on so101-viz
+  `claude/home-kit-2026-12-13` (`home/rig.py`, `rawarm.py`, `simrig.py`, `test_lerobot.py`, `kitrun.py`, `auto.py`,
+  `calib_from_poses.py`, `results/owner_arm_2026-12-08/calib/joint_map.json`).
+- Findings: LeRobot is used only at the arm layer: its action dict and units (degrees, 0 = middle of the calibrated
+  range; gripper 0-100), its calibration file (`lerobot-calibrate`), optionally its `SO101Follower` driver
+  (`--backend lerobot`), and the official `so101_new_calib.xml`, whose zero is LeRobot's calibration pose. So the
+  owner's joint map is the identity by design (`calib_from_poses.py`), not a step-1 measurement. The logged real-arm
+  runs (8 and 13 Dec) used `--backend raw` (`RawArm`: LeRobot units, calibration and 8° clip, but holds torque and a
+  firmer grip). `test_lerobot.py` ran LeRobot 0.7.0's own class on a fake bus over the simulated arm: 5/5. Not used:
+  teleop, `lerobot-record`/`LeRobotDataset`, policies and training, camera classes.
+- Added figure 7 (LeRobot's usual path vs ours, meeting at the arm layer, six numbered connection points), a table of
+  the six connections with code and evidence, why real runs bypass LeRobot's driver, and three untested ideas, each
+  with the experiment that would test it.
+- Republished: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW, version 1797328489-18d5. Cost $0.
