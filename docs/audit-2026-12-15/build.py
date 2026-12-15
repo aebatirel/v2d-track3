@@ -75,6 +75,8 @@ svg.dg,svg.ch{display:block;width:100%;height:auto}
 .dg .bs{font:11px system-ui;fill:var(--muted)}
 .dg .pt{font:11px system-ui;fill:var(--text)}
 .dg .al{font:italic 11px system-ui;fill:var(--muted)}
+.dg .dv{font:600 11px system-ui;fill:var(--text)}
+.dg .dvn{font:600 11px system-ui;fill:var(--text)}
 .dg .ar{fill:none;stroke:var(--arrow);stroke-width:1.4}
 .dg .dash{stroke-dasharray:5 4}
 .dg .ah{fill:var(--arrow)}
@@ -271,7 +273,8 @@ def build():
              'The 20 public episodes come with mocap and scans, for development only.</p>')
     h.append(fig(c.svg(900), 'Figure #. Modules as boxes, information passed on the arrows. Everything above the '
                  'bottom band runs on eval episodes without ground truth; mocap and scans enter only through the '
-                 'public development loop, and only as scores. Band titles say where each stage ran. Learner B is broken '
+                 'public development loop, and only as scores. Band titles say where each stage ran; each perception box ends '
+                 'with its device and measured speed (public ep12, one RTX PRO 6000). Learner B is broken '
                  'down step by step in the next figure.'))
     h.append('<p><b>How one eval episode moves through it.</b> Perception (minutes on one GPU) gives object tracks, '
              'head poses and hand joints. <code>mkref</code> turns them into a <i>reference</i>: per-frame object '
@@ -280,6 +283,45 @@ def build():
              'that only the simulator sees. Two learners train policies against the reference (1.5–4.5 h of GPU '
              'each); the official evaluator rolls them out; a ground-truth-free score, <code>sim_vs_ref</code>, '
              'picks the learner, seed and draw for each episode; the packer uploads.</p>')
+    h.append('<h3>Where perception runs, and how fast</h3>')
+    h.append('<p>Perception is a batch job that runs <b>offline</b>, after the video is recorded, once per episode. '
+             'Two of its models need a GPU; the rest runs on the CPU. Times are for public episode 12 (181 frames, '
+             '8.9 s of video) unless noted.</p>')
+    h.append('<div class="tw"><table><thead><tr><th>Step</th><th>Runs on</th><th>Speed</th><th>Notes</th></tr>'
+             '</thead><tbody>')
+    for r in [
+        ('Depth: FoundationStereo, half resolution', 'GPU', f'0.27 s per frame; 54 s for ep12 {M}',
+         'the bottleneck; never tried on CPU'),
+        ('Frame-0 detection: SAM2, DINOv2, Grounding DINO', 'GPU', 'frame 0 only; again only when the guard '
+         're-detects', 'not timed on its own; inside the 96 s'),
+        ('Tracking: FoundationPose', 'GPU (needs CUDA)', f'about 20 frames per second {M}',
+         'register on frame 0, then track every frame'),
+        ('Head motion: SIFT keyframes + stereo PnP', 'CPU (OpenCV)', 'inside the 96 s',
+         f'a room-map alternative ran at 0.057 s per frame plus 1.24 s per keyframe: ~22 CPU-min for all 20 eval '
+         f'clips {M}'),
+        ('Track guard, identity rule', 'CPU', 'small', 'a re-registration it triggers runs FoundationPose on the '
+         'GPU'),
+        ('Hands: MediaPipe 0.10.14 + stereo lift', 'CPU', f'about 50 s per episode {M}', 'uses the cached depth; '
+         'own Python environment'),
+        ('<b>Whole perception, ep12</b>', 'one RTX PRO 6000 + its CPU', f'<b>96 s</b>, about 11× slower than '
+         f'real time {M}', 'AUC 0.997 against mocap on this run'),
+        ('All of it with hands, 16 public episodes', 'one GPU box', f'2–2.5 min per episode; 43 min, ≈ $1.1 for '
+         f'the box {M}', ''),
+        ('3 eval episodes from raw video', 'one GPU box', f'18 min, about 6 min per episode {M}',
+         'spoon-heavy episodes'),
+    ]:
+        h.append('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>')
+    h.append('</tbody></table></div>')
+    h.append('<p><b>Could it run live?</b> Not as built. Depth alone takes 0.27 s per frame against 0.05 s between '
+             'frames, and some steps use later frames (the track guard\'s bridge, the hands\' gap filling and '
+             'smoothing). FoundationPose tracking alone, at about 20 frames per second, is close to the video\'s '
+             '20.25. A live version would need a faster depth step and causal filters; that is untested '
+             f'{E}.</p>')
+    h.append('<p><b>On the SO-101 it is the other way round.</b> The GPU perception runs once per human video, '
+             'offline, to extract the skill numbers. On the robot, perception at run time is CPU-only: on a 4-core '
+             '2.1 GHz cloud CPU with no GPU, one camera look took 61–232 ms (median, per task) and one control step '
+             f'0.07–0.24 ms (median) {M}. The home kit runs on the owner\'s laptop with a USB webcam and no '
+             'GPU.</p>')
     h.append('<h3>Learner B, the grasp lock, step by step</h3>')
     h.append('<p>Plain RL has to discover a grip by trial and error, and on many objects it never found one. The '
              'grasp lock builds the grip first, the way a person would: take the human\'s grasp, fit it to the '

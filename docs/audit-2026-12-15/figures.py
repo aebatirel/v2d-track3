@@ -10,7 +10,7 @@ def fig_contest():
             'public development loop.')
     # bands
     f.band(8, 8, 212, 332, 'Input (kit)')
-    f.band(232, 8, 840, 332, 'Perception: perc2 (GPU)')
+    f.band(232, 8, 840, 332, 'Perception: perc2 (one GPU + CPU, offline)')
     f.band(232, 352, 840, 204, 'Reference and meshes (CPU)')
     f.band(232, 568, 840, 140, 'Training (Vast GPU)', 'end')
     f.band(232, 720, 840, 128, 'Choice and submission', 'end')
@@ -24,27 +24,31 @@ def fig_contest():
     f.box(24, 292, 180, 36, 'Names, slot order', [], 'x')
 
     # perception row a
-    f.box(256, 40, 150, 74, 'FoundationStereo', ['metric depth', 'half resolution', '0.27 s per frame'], 'n')
-    f.box(446, 40, 206, 74, 'Frame-0 detector', ['SAM2 proposals × DINOv2', '3-D size gate, compactness',
-                                                 'Hungarian; G-DINO soft 0.2'], 'm')
-    f.box(692, 40, 150, 74, 'FoundationPose', ['register, then track', '6-DoF pose per frame',
-                                               'templates: our meshes'], 'n')
-    f.box(882, 40, 178, 74, 'Track guard + identity', ['below-table check:', 're-register or bridge',
-                                                       'board knob identity rule'], 'o')
+    f.box(256, 40, 150, 74, 'FoundationStereo', ['metric depth from the', 'stereo pair, half res.', '§GPU · 0.27 s/frame'],
+          'n')
+    f.box(446, 40, 206, 74, 'Frame-0 detector', ['SAM2 proposals × DINOv2', '3-D size gate, Hungarian match',
+                                                 '§GPU · frame 0 only'], 'm')
+    f.box(692, 40, 150, 74, 'FoundationPose', ['register, then track;', 'templates: our meshes',
+                                               '§GPU · ~20 frames/s'], 'n')
+    f.box(882, 40, 178, 74, 'Track guard + identity', ['below-table check, knob', 'rule; re-register or bridge',
+                                                       '§CPU; re-register on GPU'], 'o')
     f.arrow([(406, 77), (443, 77)], 'depth', 424.5, 71, anchor='middle')
     f.arrow([(652, 77), (689, 77)], 'masks', 670.5, 71, anchor='middle')
     f.arrow([(842, 77), (879, 77)], 'poses', 860.5, 71, anchor='middle')
     # perception rows b, c
-    f.box(256, 136, 330, 60, 'Visual odometry', ['SIFT keyframes + stereo PnP', 'head pose per frame'], 'o')
-    f.box(256, 218, 330, 58, 'Hands', ['MediaPipe 2-D landmarks, camera a', 'stereo lift; E2S retarget to Sharpa'],
-          'm')
+    f.box(256, 136, 330, 60, 'Visual odometry', ['SIFT keyframes + stereo PnP → head pose per frame',
+                                                 '§CPU · OpenCV'], 'o')
+    f.box(256, 218, 330, 58, 'Hands', ['MediaPipe on camera a; stereo lift; E2S retarget',
+                                       '§CPU · ~50 s per episode'], 'm')
     # input arrows
     f.arrow([(204, 77), (253, 77)], 'frames', 229, 71, anchor='middle')
     f.arrow([(204, 166), (253, 166)], 'frames', 229, 160, anchor='middle')
     f.arrow([(204, 247), (253, 247)], 'colour', 229, 241, anchor='middle')
     # perception outputs
     f.arrow([(586, 166), (616, 166), (616, 381)], 'head poses', 622, 205)
-    f.arrow([(586, 247), (596, 247), (596, 381)], 'hand joints', 590, 300, anchor='end')
+    f.arrow([(586, 247), (596, 247), (596, 381)], 'hand joints', 590, 330, anchor='end')
+    f.text(256, 298, 'All offline, after recording. Ep12 (181 frames, 8.9 s of', 'dvn')
+    f.text(256, 312, 'video): 96 s on one RTX PRO 6000, ~11× slower than real time', 'dvn')
     f.arrow([(971, 114), (971, 318), (636, 318), (636, 381)], 'object 6-DoF tracks', 800, 312, anchor='middle')
     f.arrow([(880, 318), (880, 381)], 'tracks + depth', 886, 348)
     f.dot(880, 318)
@@ -130,7 +134,7 @@ def fig_latest():
             'with a harness that alone reads true poses. The home kit runs kitchen programs on the real SO-101 with '
             'one webcam: finders, planner, person, executor with touch sensing, and the same code on a simulated arm '
             'with a servo model fitted to the real arm.')
-    f.band(8, 8, 1064, 184, 'From video to skill numbers (once per skill)')
+    f.band(8, 8, 1064, 184, 'From video to skill numbers (once per skill, offline; perception on a GPU)')
     f.box(24, 40, 160, 74, 'Human video (V2D)', ['head camera; ep. 11', 'cup into cup; 4 more', 'for other skills'],
           'x')
     f.box(244, 40, 210, 74, 'Contest perception', ['FoundationStereo + perc2', 'FoundationPose 6-DoF tracks',
@@ -150,7 +154,7 @@ def fig_latest():
     f.arrow([(632, 114), (632, 129)], dashed=True)
 
     f.band(8, 206, 496, 404, 'Simulation study (MuJoCo, CPU, $0)', 'end')
-    f.band(516, 206, 556, 404, 'Home kit: real SO-101 + one webcam')
+    f.band(516, 206, 556, 404, 'Home kit: real SO-101 + webcam (laptop CPU)')
     # skill numbers into both
     f.arrow([(850, 114), (850, 198), (134, 198), (134, 235)], 'skill numbers', 140, 222)
     f.arrow([(1000, 114), (1000, 235)], 'carry model, numbers', 994, 222, anchor='end')

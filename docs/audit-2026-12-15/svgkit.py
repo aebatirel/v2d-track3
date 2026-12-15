@@ -40,7 +40,7 @@ class Fig:
         if TITLE_PX * len(title) > w - 16:
             WARN.append(f'{self.fid}: title too wide: {title!r} ({len(title)} chars in {w}px)')
         for ln in lines:
-            if LINE_PX * len(ln) > w - 16:
+            if (6.4 if ln.startswith('§') else LINE_PX) * len(ln.lstrip('§')) > w - (22 if kind == 'm' else 16):
                 WARN.append(f'{self.fid}: line too wide: {ln!r} ({len(ln)} chars in {w}px)')
         if lines and 35 + 14 * (len(lines) - 1) + 4 > h:
             WARN.append(f'{self.fid}: box too short for its lines: {title!r}')
@@ -50,7 +50,10 @@ class Fig:
         tx = x + (14 if kind == 'm' else 10)
         self.text(tx, y + 19, title, 'bt')
         for i, ln in enumerate(lines):
-            self.text(tx, y + 35 + 14 * i, ln, 'bs')
+            if ln.startswith('§'):
+                self.text(tx, y + 35 + 14 * i, ln[1:], 'dv')
+            else:
+                self.text(tx, y + 35 + 14 * i, ln, 'bs')
 
     def pill(self, x, y, w, s, h=24):
         if PILL_PX * len(s) > w - 16:

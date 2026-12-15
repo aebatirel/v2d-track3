@@ -5412,3 +5412,12 @@ arm and a no-policy replay floor to stage B.
   report sections 6-7. Figures are now numbered automatically (10 figures).
 - Republished the page (now public, shared by the owner): https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW,
   version 1797327014-778c. Cost $0.
+
+### 15 Dec 2026 ~09:35 UTC — audit page: perception device and speed (Roman's question)
+- Roman asked whether perception is GPU-only or also CPU, offline, and how fast. Added to figure 1 a device and speed
+  line per perception box and a table "Where perception runs, and how fast", from logged measurements: ep12 whole
+  perc2 96 s on one RTX PRO 6000 (181 frames, 8.9 s of video, ~11× slower than real time); FoundationStereo 0.27 s
+  per frame (54 s); FoundationPose ~20 frames/s; MediaPipe hands on CPU ~50 s per episode; VO on CPU (OpenCV);
+  16 public episodes 2-2.5 min each (43 min box ≈ $1.1); 3 eval episodes 18 min. FoundationStereo and FoundationPose
+  were never tried on CPU. Added the SO-101 contrast: run-time perception is CPU-only (61-232 ms per look).
+- Republished: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW, version 1797327334-e8b7.
