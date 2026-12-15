@@ -16,7 +16,8 @@
 - Later the same day (owner and Roman requests): grasp-lock step-by-step figure; GPU vs CPU and speed of each
   perception stage; and where the V2D work meets LeRobot (only at the arm layer: units, calibration file, optional
   `SO101Follower` driver; real runs used our raw backend). Page is now public (shared by the owner); live version
-  1797328489-18d5. Details in `docs/work-log.md`.
+  1797336440-345c. Appendix A (Roman): episode 11 followed from the tracks to the skill file, the program and the
+  recorded `send_action` stream (seed 1 re-run on the kit's simulated rig, CPU). Details in `docs/work-log.md`.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.

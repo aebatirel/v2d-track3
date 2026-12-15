@@ -384,3 +384,56 @@ def fig_lerobot():
     f.arrow([(684, 376), (721, 376)], both=True)
     f.arrow([(894, 376), (927, 376)])
     return f
+
+
+def fig_example(ex):
+    """Appendix: one skill (public episode 11) from the tracks to the arm, with the real values at each hand-off."""
+    sk, pl, ev = ex['skill'], ex['plan'], ex['executed']
+    h_cm, w_cm = pl['det']['height'] * 100, pl['det']['width'] * 100
+    rim_cm = pl['rim'] * 100
+    lift_cm = rim_cm + ex['task']['rim_clearance_over_H'] * h_cm
+    res = ev['result']
+    f = Fig('e', 1080, 316, 'Appendix data flow for public episode 11: the tracks file from our perception, the '
+            'extractor, the skill file, the mocap check after it, then on the robot: task_from_demo, the planner for '
+            'one simulated cylinder, the executor streaming LeRobot action dicts at 30 Hz, and the simulated arm.')
+    xs, w = [24, 294, 564, 834], 222
+    f.band(8, 8, 1064, 140, 'From the video: once per skill, offline')
+    f.box(xs[0], 40, w, 104, '1 · Tracks file (.npz)',
+          ['two cups: 137 × 4×4 poses', 'right hand: 137 × 21 × 3 joints',
+           'camera frame at frame 0, metres', '§from perc2 on a GPU; 20 fps'], 'a')
+    f.box(xs[1], 40, w, 104, '2 · extract_demo.py', ['task frame: container at 0, z up',
+                                                       'events found by fixed rules',
+                                                       'lengths in cup heights H (17.4 cm)', '§CPU · 0.1 s'], 'o')
+    f.box(xs[2], 40, w, 104, '3 · Skill file (JSON)',
+          [f'grasp at {sk["grasp"]["height_on_cup_over_H"]} H (at the rim)',
+           f'lift {sk["lift"]["clearance_over_container_rim_over_H"]} H over the container rim',
+           f'close {sk["phases_s"]["close"]:.2f} s; wait {sk["phases_s"]["release_wait"]:.2f} s to let go',
+           'cup path from grasp to set-down'], 'a')
+    f.box(xs[3], 40, w, 104, 'Mocap check, after', ['lift peak 0.206 m; mocap 0.206 m', 'peak time 1.85 s; mocap 1.85 s',
+                                                     'set-down 0.45 s later than mocap', 'never read by steps 1-6'], 'g')
+    for i in range(3):
+        lab = ['arrays', 'JSON', 'check'][i]
+        f.arrow([(xs[i] + w, 92), (xs[i + 1] - 3, 92)], lab, (xs[i] + w + xs[i + 1]) / 2, 86, dashed=(i == 2),
+                anchor='middle')
+    f.band(8, 168, 1064, 140, 'On the robot: every run, CPU (here the kit\'s simulated rig, seed 1)', 'end')
+    f.box(xs[0], 200, w, 104, '4 · task_from_demo()', ['the home planner reads 4 numbers', 'grasp high: True',
+                                                       'rim clearance 0.227 H', 'close 0.40 s; release wait 0.45 s',
+                                                       ], 'o')
+    f.box(xs[1], 200, w, 104, '5 · plan_pick_place()', [f'object: {h_cm:.1f} cm tall, {w_cm:.1f} cm wide',
+                                                         f'lift to {lift_cm:.1f} cm = {rim_cm:.0f} + 0.227 × {h_cm:.1f}',
+                                                         f'learned carry: {pl["carry_T"]:.1f} s, peak '
+                                                         f'{pl["carry_features"]["peak_z_m"] * 100:.1f} cm',
+                                                         '4 segments of 100 Hz joint angles'], 'o')
+    f.box(xs[2], 200, w, 104, '6 · Executor', ['30 Hz, half speed (the default)',
+                                               f'{ev["n_commands"]:,} LeRobot action dicts',
+                                               "{'shoulder_pan.pos': -4.39, …,",
+                                               " 'gripper.pos': 90.0}"], 'o')
+    f.box(xs[3], 200, w, 104, 'Arm (simulated rig)', ['answers like SO101Follower',
+                                                      f'placed {res["place_err_mm"]:.1f} mm from the target',
+                                                      f'upright (tilt {res["tilt_deg"]:.0f}°)',
+                                                      f'worst joint lag {max(res["max_tracking_err_deg"]):.1f}°'], 'x')
+    f.arrow([(675, 144), (675, 158), (135, 158), (135, 197)])
+    f.text(141, 190, 'load_demo()', 'al')
+    for i, lab in enumerate(['task', 'joints', 'action']):
+        f.arrow([(xs[i] + w, 252), (xs[i + 1] - 3, 252)], lab, (xs[i] + w + xs[i + 1]) / 2, 246, anchor='middle')
+    return f

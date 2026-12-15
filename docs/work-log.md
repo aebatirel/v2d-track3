@@ -5437,3 +5437,23 @@ arm and a no-policy replay floor to stage B.
   the six connections with code and evidence, why real runs bypass LeRobot's driver, and three untested ideas, each
   with the experiment that would test it.
 - Republished: https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW, version 1797328489-18d5. Cost $0.
+
+### 15 Dec 2026 ~12:05 UTC — audit page: Appendix A, one skill end to end (Roman's request)
+- Roman asked for an example of the translation from identified trajectories to a skill file and then the execution
+  script, to see the data flow. Chose public episode 11 (cup into cup): the canonical skill, with a mocap check, and
+  the same flow `test_lerobot.py` runs through LeRobot's class. (The lid skill ran on the real arm, but its 13 Dec
+  logs are in an off-repo bundle; the bowl mover uses no video skill.)
+- Steps 1-3 from committed so101-viz files (commit 86b9dcc): `data/ep11_video_outputs.npz` (2 cups 137×4×4, right
+  hand 137×21×3, 20 fps), `extract_demo.py` rules, `demo_ep11.json`. Re-ran the extractor here: identical JSON, 0.1 s.
+- Steps 4-6 re-run here (CPU, this container; mujoco 4.1.0 in a scratch venv, Mesa EGL installed for the simulated
+  webcam): `MUJOCO_GL=egl python docs/audit-2026-12-15/appendix/make_example.py --v2d-demo <so101-viz>/v2d_demo`
+  wraps `home.test_in_sim.trial(seed=1)` to record the plan and every `send_action`. Seed 1 (7.9 cm cylinder):
+  placed 6.2 mm from target, upright, detection 4.3 mm off, worst joint lag 2.1°, 1,057 commands over 35.8 s at half
+  speed, 5 s wall. Seeds 1-12 all succeeded (4 cylinders, 8 boxes) [M].
+- Findings for the page: the home planner reads 4 skill numbers (grasp_high, rim clearance 0.227, close 0.40 s,
+  release wait 0.45 s) plus the cup path (learned carry); the sim study also reads place offset and lowering time;
+  descent speed, grasp azimuth and approach elevation are read by neither. On the planner's scale (table 0, rim 1,
+  above in cup heights) the planned carry overlays the video's: peaks rim + 0.226 H at 24 % (video) vs rim + 0.237 h at
+  25 % (plan).
+- Outputs: `docs/audit-2026-12-15/data/example_ep11.json` (14 KB), `example_ep11_stream.csv` (53 KB, all commands).
+  Page: flow figure 12, charts 13-15 with hover and table views. Republished: version 1797336440-345c. Cost $0.

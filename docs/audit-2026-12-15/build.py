@@ -3,13 +3,14 @@
 
 Every number on the page comes from the repositories' own records (see the Sources section of the page).
 """
+import csv
 import json
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from svgkit import WARN  # noqa: E402
+from svgkit import WARN, esc  # noqa: E402
 import figures  # noqa: E402
 import charts  # noqa: E402
 
@@ -92,6 +93,11 @@ svg.dg,svg.ch{display:block;width:100%;height:auto}
 .ch .grp{font:600 13px system-ui;fill:var(--text)}
 .ch .ln1{fill:none;stroke:var(--c1);stroke-width:2}
 .ch .pt1{fill:var(--c1);stroke:var(--bg);stroke-width:2}
+.ch .ln2{fill:none;stroke:var(--c2);stroke-width:2}
+.ch .ln3{fill:none;stroke:var(--c3);stroke-width:2}
+.ch .segb{fill:var(--band)}
+pre.code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:10px 14px;
+border-radius:6px;overflow-x:auto;margin:8px 0 14px;max-width:100%}
 .ch .pt2{fill:var(--c2);stroke:var(--bg);stroke-width:2}
 .ch .pt0{fill:var(--muted);stroke:var(--bg);stroke-width:2}
 .ch .bar1{fill:var(--c1)}
@@ -121,6 +127,8 @@ border:1.3px solid}
 .sw.x{background:var(--x-fill);border-color:var(--x-stroke)}
 .sw.g{background:var(--bg);border-color:var(--g-stroke);border-style:dashed}
 .sw.u{background:var(--bg);border-color:var(--n-stroke);border-style:dashed}
+.lsw{display:inline-block;width:20px;height:0;border-top:2.5px solid;vertical-align:4px;margin-right:6px}
+.lsw.l1{border-color:var(--c1)}.lsw.l2{border-color:var(--c2)}.lsw.l3{border-color:var(--c3)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media (max-width:820px){.two{grid-template-columns:1fr}h1{font-size:25px}}
 .pts{list-style:none;padding:0;margin:0}
@@ -160,6 +168,12 @@ JS = r"""
 
 
 FIGNO = [0]
+
+
+def withleg(chart, items):
+    """A line legend right under the chart, above its table toggle."""
+    i = chart.index('<details')
+    return chart[:i] + charts.line_legend(items) + chart[i:]
 
 
 def fig(svg, cap, legend=False):
@@ -225,6 +239,9 @@ def build():
     pr = figures.fig_process()
     rr = figures.fig_realrun()
     lr = figures.fig_lerobot()
+    EX = json.load(open(os.path.join(HERE, 'data', 'example_ep11.json')))
+    EXR = list(csv.DictReader(open(os.path.join(HERE, 'data', 'example_ep11_stream.csv'))))
+    exf = figures.fig_example(EX)
     op = figures.fig_ops()
 
     h = []
@@ -250,7 +267,7 @@ def build():
              '<a href="#audit">3 Module audit</a><a href="#score">4 What moved the score</a>'
              '<a href="#latest">5 Latest architecture</a><a href="#lerobot">5 · LeRobot links</a><a href="#arm">6 Real arm vs simulation</a>'
              '<a href="#special">7 What made it work</a><a href="#cost">8 Compute and cost</a>'
-             '<a href="#limits">9 Limits and next steps</a></nav>')
+             '<a href="#limits">9 Limits and next steps</a><a href="#appendix">A · One skill end to end</a></nav>')
 
     # ---- 1 glance
     h.append('<h2 id="glance">1. At a glance</h2><div class="tiles">')
@@ -683,6 +700,140 @@ def build():
              'references score 99–100/100.</li></ul></div></div>')
 
     # ---- sources
+    # ---- appendix A: one skill end to end
+    sk, tk, plx, exe = EX['skill'], EX['task'], EX['plan'], EX['executed']
+    res = exe['result']
+    h_cm, w_cm, rim_cm = plx['det']['height'] * 100, plx['det']['width'] * 100, plx['rim'] * 100
+    h.append('<h2 id="appendix">Appendix A. One skill end to end: from the video\'s tracks to the arm\'s '
+             'commands</h2>')
+    h.append('<p>This follows one skill through every hand-off, with the real files at each step: public episode '
+             '11, where a person sets a beige cup into a blue cup. Steps 1–3 are the files as committed in so101-viz. '
+             f'Steps 4–6 were re-run here on 15 Dec: the home kit\'s own end-to-end test on its simulated rig (seed '
+             f'{EX["seed"]}, CPU, {EX["wall_s"]:.0f} s), with every command recorded.</p>')
+    h.append(fig(exf.svg(900), 'Figure #. The data flow for one skill. Each box shows the values that cross to the '
+                 'next. The mocap check (dashed) reads ground truth after extraction; nothing in steps 1–6 reads '
+                 'it.', legend=True))
+    fr = EX['tracks']['sample_frames']['25']
+    pos = [round(fr['beige_cup_T'][i][3], 3) for i in range(3)]
+    h.append('<h3>Step 1 · The tracks our perception produced</h3>')
+    h.append('<p>Our contest perception (Figure 1) read only the episode\'s head-camera video. It saved each cup\'s '
+             'pose in every frame (a 4×4 matrix: rotation and position in metres, in the camera frame of frame 0) '
+             'and the right hand\'s 21 joints. Here is the grasp frame:</p>')
+    h.append('<pre class="code">frame 25 (1.25 s)\n'
+             f'beige_cup   position  {pos[0]:.3f}  {pos[1]:.3f}  {pos[2]:.3f} m   (+ 3×3 rotation)\n'
+             f'thumb tip             {fr["thumb_tip"][0]:.3f}  {fr["thumb_tip"][1]:.3f}  {fr["thumb_tip"][2]:.3f} m\n'
+             f'index tip             {fr["index_tip"][0]:.3f}  {fr["index_tip"][1]:.3f}  {fr["index_tip"][2]:.3f} m'
+             '</pre>')
+    h.append(fig(withleg(charts.track_chart(EX), [(1, 'beige cup: height above where it stood'), (2, 'hand (midpoint of thumb and index tips) to the cup centre')]), 'Figure #. The two curves the extractor finds its events on, computed '
+                 'with its own code. Hover for each frame\'s values. MediaPipe lost the hand in the last two frames.'))
+    es = sk['events_s']
+    h.append('<h3>Step 2 · The rules that turn tracks into numbers</h3>')
+    h.append('<p><code>extract_demo.py</code> moves everything into a task frame: origin at the container, z up, '
+             'x towards it. It then finds the events with fixed rules, written before looking at the robot side, '
+             'and compared with mocap only afterwards:</p>')
+    h.append('<div class="tw"><table><thead><tr><th>Event</th><th>Rule</th><th>Video</th><th>Mocap, after</th>'
+             '</tr></thead><tbody>')
+    for a, b, c, d in [
+        ('Lift', 'the cup is 1 cm above where it stood and moves faster than 10 cm/s', f'{es["lift"]:.2f} s', '1.25 s'),
+        ('Grasp', 'the frame before the lift', f'{es["grasp"]:.2f} s', '–'),
+        ('Hand at the cup', 'the hand comes within 1 cm of its holding distance', f'{es["approach_end"]:.2f} s', '–'),
+        ('Peak', 'the cup\'s highest point', f'{es["peak"]:.2f} s, {sk["lift"]["peak_m"] * 100:.1f} cm',
+         '1.85 s, 20.6 cm'),
+        ('Set down', 'after the peak, the cup stays under 5 cm/s for 5 frames', f'{es["set_down"]:.2f} s',
+         '3.50 s'),
+        ('Let go', 'the hand moves 1.5 cm past its holding distance', f'{es["release"]:.2f} s', '–'),
+    ]:
+        h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append('<p>Lengths are then divided by the cup\'s height H (17.4 cm, from our reconstructed mesh), so they '
+             'carry over to an object of any size. Two examples: the grasp at 1.07 H means fingertips just above '
+             'the rim, and the cup\'s bottom cleared the 16.7 cm container by 0.227 H (3.9 cm). The set-down is '
+             '0.45 s late against mocap because the container\'s track rises while the cup hides it.</p>')
+    h.append('<h3>Step 3 · The skill file</h3>')
+    show = {k: sk[k] for k in ('events_s', 'grasp', 'lift', 'place', 'phases_s')}
+    js = json.dumps(show, indent=1, ensure_ascii=False)
+    h.append('<p><code>demo_ep11.json</code> (26 KB), as committed. Rerunning the extractor here gave an identical '
+             'file in 0.1 s. Not shown: the cup, hand and container paths, 137 samples each, in cup heights.</p>')
+    h.append(f'<pre class="code">{esc(js)}</pre>')
+    h.append('<h3>Step 4 · The program reads it</h3>')
+    h.append('<p>Both programs, the MuJoCo study (<code>sim/pick_place.py</code>) and the home kit\'s planner '
+             '(<code>home/planner.py</code>), read the file through one function (docstring and comments '
+             'trimmed):</p>')
+    h.append('<pre class="code">' + esc("""def task_from_demo(demo, time_scale=1.0):
+    return dict(
+        grasp_high=demo['grasp']['height_on_cup_over_H'] > 0.6,
+        rim_clearance_over_H=demo['lift']['clearance_over_container_rim_over_H'],
+        place_offset_over_D=demo['place']['offset_xy_over_D'],
+        descent_speed=demo['place']['descent_speed_mps_last_5cm'],
+        close_s=demo['phases_s']['close'] * time_scale,
+        release_wait_s=demo['phases_s']['release_wait'] * time_scale,
+        lower_s_per_m=demo['phases_s']['lower'] / max(demo['lift']['peak_m'], 1e-3))""") + '</pre>')
+    lift_cm = rim_cm + tk['rim_clearance_over_H'] * h_cm
+    gs = [s_ for s_ in exe['segments'] if s_['name'] == 'grasp'][0]
+    h.append('<div class="tw"><table><thead><tr><th>Skill number</th><th>Becomes</th><th>In this run (a '
+             f'{h_cm:.1f} cm cylinder, {w_cm:.1f} cm wide)</th></tr></thead><tbody>')
+    for a, b, c in [
+        ('grasp at 1.07 H', '<code>grasp_high = True</code>', 'grasp as high as is safe. A tall object held at its '
+         'top swings, so the pads stop just above the middle: centred '
+         f'{plx["grasp"]["tcp"][2] * 100:.1f} cm up'),
+        ('rim clearance 0.227 H', '<code>lift_h = rim + 0.227 × h</code>', f'{rim_cm:.0f} + 0.227 × {h_cm:.1f} = '
+         f'{lift_cm:.1f} cm; the planned carry peaks at {plx["carry_features"]["peak_z_m"] * 100:.1f} cm'),
+        ('close 0.40 s', 'jaw closing time', f'0.40 s, doubled at the default half speed; the grasp segment lasts '
+         f'{gs["t1"] - gs["t0"]:.2f} s with a 0.3 s hold'),
+        ('release wait 0.45 s', 'pause before opening', '0.45 s, 0.9 s at half speed'),
+        ('cup path, frames 24–79', 'the learned carry (<code>DemoMotion</code>)', 'the shape in the chart of step 5: '
+         'progress, height and timing'),
+        ('place offset, lowering time', 'MuJoCo study only', 'not read by the home planner'),
+        ('descent speed 0.067 m/s; grasp azimuth 76.7°, approach elevation −0.2°', 'recorded, read by neither program',
+         'a 5-joint arm can only reach along its own radius, so the azimuth cannot transfer'),
+    ]:
+        h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append('<h3>Step 5 · The plan: the video\'s carry, reshaped for this object</h3>')
+    h.append('<p>The planner keeps the shape of the person\'s carry and pins its ends to the new start and goal. It '
+             'scales heights below the container rim by the rim height, and heights above it by the object\'s '
+             'height. Time keeps the person\'s proportions. Here the whole carry is slowed from 2.75 s to '
+             f'{plx["carry_T"]:.1f} s so the object stays under the arm\'s speed limit. On that scale the two '
+             'curves almost coincide:</p>')
+    h.append(fig(withleg(charts.carry_chart(EX), [(1, 'video, episode 11'), (3, 'robot plan, seed 1')]), 'Figure #. Video: the beige cup from the grasp to '
+                 'the set-down (frames 24–79). Robot: the planned path of the object\'s bottom for seed 1, before '
+                 'it is turned into joint angles. The ends differ on purpose: the video\'s cup ends nested 3.6 cm '
+                 'up inside the container, the robot\'s on the table.'))
+    keys = exe['keys']
+    pick = [0, gs['i0'], next(i for i, r in enumerate(EXR) if r['segment'] == 'carry' and float(r['t_s']) >= 15.5),
+            len(EXR) - 1]
+    J6 = ['shoulder_pan.pos', 'shoulder_lift.pos', 'elbow_flex.pos', 'wrist_flex.pos', 'wrist_roll.pos', 'gripper.pos']
+    r0 = EXR[0]
+    call = ("send_action({" + ", ".join(f"'{kk}': {float(r0[kk]):.2f}" for kk in J6[:3]) + ",\n             "
+            + ", ".join(f"'{kk}': {float(r0[kk]):.2f}" for kk in J6[3:]) + "})")
+    h.append('<h3>Step 6 · The commands</h3>')
+    h.append(f'<p>The executor samples the plan at 30 Hz and converts each joint angle to LeRobot units with the '
+             f'joint map (Figure 7, point 1). It then calls <code>send_action</code>: {exe["n_commands"]:,} times '
+             'over 35.8 s at half speed. The first call:</p>')
+    h.append('<pre class="code">' + esc(call) + '</pre>')
+    h.append('<div class="tw"><table class="num"><thead><tr><th>Time s</th><th>Segment</th>'
+             + ''.join(f'<th>{kk.replace(".pos", "")}</th>' for kk in J6) + '</tr></thead><tbody>')
+    for i in pick:
+        r = EXR[i]
+        h.append(f'<tr><td>{float(r["t_s"]):.2f}</td><td>{r["segment"]}</td>'
+                 + ''.join(f'<td>{float(r[kk]):.2f}</td>' for kk in J6) + '</tr>')
+    h.append('</tbody></table></div>')
+    h.append(fig(withleg(charts.stream_chart(EXR, EX), [(1, 'shoulder_lift.pos'), (2, 'elbow_flex.pos'), (3, 'wrist_flex.pos')]), 'Figure #. Hover for the full action dict at any half second. The '
+                 'simulated rig hides an awkward calibration on purpose: joints offset by about 4°, some directions '
+                 'flipped, and here a gripper scale that runs from closed (about 90) to open (about 48). Step 1 of '
+                 'the kit measured all of it before the arm moved. On the owner\'s arm the map is the identity and '
+                 '0 % is closed.'))
+    h.append(f'<p><b>Result.</b> {M} The cylinder was set down {res["place_err_mm"]:.1f} mm from the target, '
+             f'upright. The detection was {res["det_err_mm"]:.1f} mm off and the worst joint lag '
+             f'{max(res["max_tracking_err_deg"]):.1f}°. Seeds 1–12 run today all succeeded (4 cylinders, 8 boxes); '
+             'the kit\'s own 100-scene run scored 93/100. This skill has not driven the real arm. On the real arm '
+             'the same chain ran on 13 Dec for the lid, from <code>skill_lid.json</code> through '
+             '<code>lidplan.py</code>; it seated the lid in 0 of 8 evening runs unaided (section 6).</p>')
+    h.append('<p class="muted" style="font-size:14px">Reproduce: in so101-viz <code>v2d_demo/</code>, '
+             '<code>python3 extract_demo.py</code>; then, from this repository, <code>MUJOCO_GL=egl python '
+             'docs/audit-2026-12-15/appendix/make_example.py --v2d-demo &lt;so101-viz&gt;/v2d_demo</code>. It writes '
+             '<code>data/example_ep11.json</code> and <code>data/example_ep11_stream.csv</code>.</p>')
+
     h.append('<h2 id="sources">Sources</h2><p class="muted" style="font-size:14px">'
              'Contest: <code>aebatirel/v2d-track3</code>, branch <code>claude/charming-goldberg-glc1xi</code> '
              '(journey report of 6 Nov, sections 1–14; the upload timeline; STATUS of 27 Nov with the nine-hand '
@@ -693,10 +844,14 @@ def build():
              '<code>results/2026-12-13_real_arm_run.md</code>, <code>results/2026-12-13_summary.md</code>, '
              '<code>results/servo_fit</code>; for the LeRobot links <code>home/rig.py</code>, <code>rawarm.py</code>, '
              '<code>simrig.py</code>, <code>test_lerobot.py</code>, <code>kitrun.py</code>, <code>auto.py</code>) and <code>claude/sharp-hawking-6an1uy</code> (<code>llm_test</code>, '
-             '<code>results/*_home</code>, <code>results/rack</code>). The Adeept arm is in no repository and is '
+             '<code>results/*_home</code>, <code>results/rack</code>). Appendix A: so101-viz commit <code>86b9dcc</code> '
+             '(<code>data/ep11_video_outputs.npz</code>, <code>demo_ep11.json</code>, <code>check_vs_mocap_ep11.json</code>, '
+             '<code>extract_demo.py</code>, <code>sim/pick_place.py</code>, <code>sim/demo_motion.py</code>, '
+             '<code>home/planner.py</code>, <code>executor.py</code>, <code>test_in_sim.py</code>, '
+             '<code>simrig.py</code>), re-run with <code>docs/audit-2026-12-15/appendix/make_example.py</code>. The Adeept arm is in no repository and is '
              'not covered. Page source: <code>docs/audit-2026-12-15/</code> in v2d-track3.</p>')
     h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; no new experiments were run for this '
-             'page.</footer></main><div id="tip" role="tooltip"></div>')
+             'page, apart from the re-run in Appendix A.</footer></main><div id="tip" role="tooltip"></div>')
     h.append(f'<script>{JS}</script></body></html>')
     return ''.join(h)
 

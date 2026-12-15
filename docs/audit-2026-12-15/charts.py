@@ -195,3 +195,217 @@ def success_chart(groups):
                          f'</text>')
     return _svg(W, y + 24, 'Success rates with 95 % intervals: simulation studies, home-kit programs on a simulated '
                 'arm, LLM-written programs, and the real arm.', ''.join(gridlines + p), 720)
+
+
+# ---------------------------------------------------------------------------------------------------- appendix
+def _lines(xy_lists):
+    """polyline point strings, split where a value is missing"""
+    out, cur = [], []
+    for x, y in xy_lists:
+        if y is None:
+            if len(cur) > 1:
+                out.append(cur)
+            cur = []
+        else:
+            cur.append(f'{x:.1f},{y:.1f}')
+    if len(cur) > 1:
+        out.append(cur)
+    return [' '.join(c) for c in out]
+
+
+def track_chart(ex):
+    """The two curves extract_demo.py reads its events from, with the events it found."""
+    tr, sk = ex['tracks'], ex['skill']
+    t, cup, hand = tr['t'], tr['cup_height_cm'], tr['hand_to_cup_cm']
+    W, H = 1040, 340
+    ml, mr, mt, mb = 56, 24, 52, 44
+    pw, ph = W - ml - mr, H - mt - mb
+    t1, y1 = t[-1], 60.0
+    X = lambda v: ml + pw * v / t1
+    Y = lambda v: mt + ph * (1 - v / y1)
+    p = []
+    for v in range(0, 61, 10):
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{v}</text>')
+    for v in range(0, 7):
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{v} s</text>')
+    p.append(f'<text x="16" y="{mt + ph / 2}" class="axis" text-anchor="middle" '
+             f'transform="rotate(-90 16 {mt + ph / 2})">cm</text>')
+    es = sk['events_s']
+    marks = [('hand at the cup', es['approach_end'], 0), (f'grasp {es["grasp"]:.2f} · lift {es["lift"]:.2f} s',
+                                                           es['grasp'], 1),
+             ('peak', es['peak'], 0), ('set down', es['set_down'], 0), ('let go', es['release'], 1)]
+    for lab, v, row in marks:
+        p.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{mt - (24 if row == 0 else 10):.1f}" y2="{H - mb}" '
+                 f'class="ref"/>')
+        s = lab if '·' in lab else f'{lab} {v:.2f} s'
+        anchor = 'start' if '·' in lab or lab == 'let go' else 'middle'
+        dx = 4 if anchor == 'start' else 0
+        p.append(f'<text x="{X(v) + dx:.1f}" y="{mt - (28 if row == 0 else 14):.1f}" class="ann" '
+                 f'text-anchor="{anchor}">{esc(s)}</text>')
+    for s in _lines([(X(a), Y(b)) for a, b in zip(t, cup)]):
+        p.append(f'<polyline points="{s}" class="ln1"/>')
+    for s in _lines([(X(a), None if b is None else Y(b)) for a, b in zip(t, hand)]):
+        p.append(f'<polyline points="{s}" class="ln2"/>')
+    # direct labels
+    ipk = max(range(len(cup)), key=lambda i: cup[i])
+    p.append(f'<text x="{X(1.95):.1f}" y="{Y(cup[ipk] + 2):.1f}" class="ann">cup height, peak '
+             f'<tspan class="annb">{cup[ipk]:.1f} cm</tspan></text>')
+    hold = sk['grasp']['hand_to_cup_hold_m'] * 100
+    p.append(f'<text x="{X(3.0):.1f}" y="{Y(hold + 2):.1f}" class="ann">held at '
+             f'<tspan class="annb">{hold:.1f} cm</tspan></text>')
+    p.append(f'<text x="{X(5.45):.1f}" y="{Y(47):.1f}" class="ann">hand to cup centre</text>')
+    # hover: one strip per frame
+    step = pw / len(t)
+    evf = {v: k.replace('_', ' ') for k, v in sk['events_frame'].items()}
+    for i, (a, b, c) in enumerate(zip(t, cup, hand)):
+        tip = (f'frame {i} · {a:.2f} s' + (f' · {evf[i]}' if i in evf else '') + f'\ncup height {b:.1f} cm\n'
+               + (f'hand to cup {c:.1f} cm' if c is not None else 'hand not seen'))
+        p.append(f'<rect x="{X(a) - step / 2:.1f}" y="{mt}" width="{step:.2f}" height="{ph}" class="hit" '
+                 f'tabindex="-1" data-tip="{esc(tip)}"/>')
+    rows = ''.join(f'<tr><td>{i}</td><td>{a:.2f}</td><td>{b:.1f}</td><td>{"–" if c is None else f"{c:.1f}"}</td>'
+                   f'<td>{esc(evf.get(i, ""))}</td></tr>' for i, (a, b, c) in enumerate(zip(t, cup, hand)))
+    table = ('<details class="tv"><summary>All 137 frames as a table</summary><div class="tw"><table class="num">'
+             '<thead><tr><th>Frame</th><th>Time s</th><th>Cup height cm</th><th>Hand to cup cm</th><th>Event</th>'
+             f'</tr></thead><tbody>{rows}</tbody></table></div></details>')
+    return _svg(W, H, 'Episode 11 tracks over 6.8 s: the beige cup rises from the table to 20.6 cm at 1.85 s and '
+                'comes down into the blue cup by 3.95 s; the hand closes to about 11 cm from the cup centre at 0.9 s '
+                'and moves away at 4.4 s. Dashed lines mark the events the extractor found.', ''.join(p), 720) + table
+
+
+def carry_chart(ex):
+    """The video's carry profile and the robot plan's, in the units the planner maps between."""
+    tr, sk, pl = ex['tracks'], ex['skill'], ex['plan']
+    i0, i1 = sk['events_frame']['grasp'] - 1, sk['events_frame']['set_down']
+    Hv, rimv = sk['cup_height_m'] * 100, sk['container_height_m'] * 100
+    zv = tr['cup_height_cm'][i0:i1 + 1]
+    zr = [z * 100 for z in pl['object_path_z']]
+    hr, rimr = pl['det']['height'] * 100, pl['rim'] * 100
+    nu = lambda z, rim, h: z / rim if z < rim else 1 + (z - rim) / h
+    uv = [i / (len(zv) - 1) for i in range(len(zv))]
+    ur = [i / (len(zr) - 1) for i in range(len(zr))]
+    nv = [nu(z, rimv, Hv) for z in zv]
+    nr = [nu(z, rimr, hr) for z in zr]
+    W, H = 1040, 320
+    ml, mr, mt, mb = 96, 24, 24, 46
+    pw, ph = W - ml - mr, H - mt - mb
+    y0, y1 = -0.05, 1.35
+    X = lambda v: ml + pw * v
+    Y = lambda v: mt + ph * (1 - (v - y0) / (y1 - y0))
+    p = []
+    for v, lab in [(0, 'table'), (0.5, 'half the rim'), (1, 'container rim'), (1.25, 'rim + 0.25 cup')]:
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{lab}</text>')
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{int(v * 100)} %</text>')
+    p.append(f'<text x="{ml + pw / 2}" y="{H - 6}" class="axis" text-anchor="middle">share of the carry time, from '
+             f'grasp to set-down</text>')
+    p.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in zip(uv, nv))}" class="ln1"/>')
+    p.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in zip(ur, nr))}" class="ln3"/>')
+    kv, kr = max(range(len(nv)), key=lambda i: nv[i]), max(range(len(nr)), key=lambda i: nr[i])
+    p.append(f'<text x="{X(uv[kv]) + 14:.1f}" y="{Y(nv[kv]) - 10:.1f}" class="ann">peaks: video rim + '
+             f'<tspan class="annb">{nv[kv] - 1:.3f}</tspan> cup heights at {uv[kv] * 100:.0f} %; robot plan rim + '
+             f'<tspan class="annb">{nr[kr] - 1:.3f}</tspan> at {ur[kr] * 100:.0f} %</text>')
+    at = lambda u, us, ns: ns[min(range(len(us)), key=lambda i: abs(us[i] - u))]
+    p.append(f'<text x="{X(0.60):.1f}" y="{Y(at(0.60, ur, nr)) - 14:.1f}" class="ann">'
+             f'robot plan, seed 1: {hr:.1f} cm cylinder, rim {rimr:.0f} cm</text>')
+    p.append(f'<text x="{X(1.0):.1f}" y="{Y(at(1.0, uv, nv)) + 20:.1f}" class="ann" text-anchor="end">video, '
+             f'episode 11: {Hv:.1f} cm cup, rim {rimv:.1f} cm</text>')
+    # hover: 21 strips
+    for k in range(21):
+        u = k / 20
+        a = min(range(len(uv)), key=lambda i: abs(uv[i] - u))
+        b = min(range(len(ur)), key=lambda i: abs(ur[i] - u))
+        tip = (f'{u * 100:.0f} % of the carry\nvideo: cup {zv[a]:.1f} cm up ({nv[a]:.2f})\n'
+               f'robot plan: object {zr[b]:.1f} cm up ({nr[b]:.2f})')
+        p.append(f'<rect x="{X(u) - pw / 40:.1f}" y="{mt}" width="{pw / 20:.1f}" height="{ph}" class="hit" '
+                 f'tabindex="-1" data-tip="{esc(tip)}"/>')
+    rows = ''
+    for k in range(11):
+        u = k / 10
+        a = min(range(len(uv)), key=lambda i: abs(uv[i] - u))
+        b = min(range(len(ur)), key=lambda i: abs(ur[i] - u))
+        rows += (f'<tr><td>{u * 100:.0f} %</td><td>{zv[a]:.1f}</td><td>{nv[a]:.2f}</td><td>{zr[b]:.1f}</td>'
+                 f'<td>{nr[b]:.2f}</td></tr>')
+    table = ('<details class="tv"><summary>The two curves as a table</summary><div class="tw"><table class="num">'
+             '<thead><tr><th>Carry</th><th>Video cm</th><th>Video, scaled</th><th>Robot plan cm</th>'
+             f'<th>Robot plan, scaled</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+    return _svg(W, H, 'Carry height profile of the video and of the robot plan, on the planner\'s scale (table 0, '
+                'container rim 1, above it in cup heights). The two curves lie almost on top of each other; both '
+                'peak about 0.23 cup heights above the rim at a quarter of the carry.', ''.join(p), 720) + table
+
+
+STREAM_KEYS = ['shoulder_lift.pos', 'elbow_flex.pos', 'wrist_flex.pos']
+
+
+def stream_chart(rows, ex):
+    """The executor's commands, in LeRobot units, for the three joints that lift and lower."""
+    segs = []
+    for s_ in ex['executed']['segments']:
+        if s_['name'] == 'grasp_hold' and segs:
+            segs[-1] = dict(segs[-1], t1=s_['t1'])
+        else:
+            segs.append(dict(s_))
+    W, H = 1040, 340
+    ml, mr, mt, mb = 56, 120, 40, 44
+    pw, ph = W - ml - mr, H - mt - mb
+    t = [float(r['t_s']) for r in rows]
+    t1, y0, y1 = t[-1], -100, 100
+    X = lambda v: ml + pw * v / t1
+    Y = lambda v: mt + ph * (1 - (v - y0) / (y1 - y0))
+    p = []
+    names = dict(approach='approach', grasp='grasp', grasp_hold='', carry='carry, set down, let go',
+                 **{'return': 'return'})
+    for i, s in enumerate(segs):
+        if i % 2 == 0:
+            p.append(f'<rect x="{X(s["t0"]):.1f}" y="{mt}" width="{X(s["t1"]) - X(s["t0"]):.1f}" height="{ph}" '
+                     f'class="segb"/>')
+        if names.get(s['name']):
+            xm = (X(s['t0']) + X(s['t1'])) / 2
+            p.append(f'<text x="{xm:.1f}" y="{mt - 10}" class="ann" text-anchor="middle">{names[s["name"]]}</text>')
+    for v in range(-100, 101, 50):
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{v}°</text>')
+    for v in range(0, 36, 5):
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{v} s</text>')
+    for k, cls in zip(STREAM_KEYS, ('ln1', 'ln2', 'ln3')):
+        pts = ' '.join(f'{X(a):.1f},{Y(float(r[k])):.1f}' for a, r in list(zip(t, rows))[::2])
+        p.append(f'<polyline points="{pts}" class="{cls}"/>')
+    # direct labels at the right end, kept apart
+    ends = sorted(((float(rows[-1][k]), k) for k in STREAM_KEYS))
+    ys, last = [], -1e9
+    for v, k in ends[::-1]:
+        y = max(Y(v) + 4, last + 15)
+        ys.append((y, k))
+        last = y
+    for y, k in ys:
+        p.append(f'<text x="{W - mr + 8}" y="{y:.1f}" class="ann">{k}</text>')
+    # hover: every 0.5 s, the full action dict
+    keys = ['shoulder_pan.pos', 'shoulder_lift.pos', 'elbow_flex.pos', 'wrist_flex.pos', 'wrist_roll.pos',
+            'gripper.pos']
+    for k in range(int(t1 * 2) + 1):
+        tt = k / 2
+        i = min(range(len(t)), key=lambda j: abs(t[j] - tt))
+        r = rows[i]
+        tip = f'{float(r["t_s"]):.2f} s · {r["segment"].replace("_", " ")}\n' + '\n'.join(
+            f'{kk}: {float(r[kk]):.2f}' for kk in keys)
+        p.append(f'<rect x="{X(tt) - pw / t1 / 4:.1f}" y="{mt}" width="{pw / t1 / 2:.2f}" height="{ph}" class="hit" '
+                 f'tabindex="-1" data-tip="{esc(tip)}"/>')
+    body = ''
+    for k in range(int(t1) + 1):
+        i = min(range(len(t)), key=lambda j: abs(t[j] - k))
+        r = rows[i]
+        body += (f'<tr><td>{float(r["t_s"]):.2f}</td><td>{esc(r["segment"].replace("_", " "))}</td>'
+                 + ''.join(f'<td>{float(r[kk]):.2f}</td>' for kk in keys) + '</tr>')
+    table = ('<details class="tv"><summary>One command per second as a table (all 1,057 in '
+             '<code>docs/audit-2026-12-15/data/example_ep11_stream.csv</code>)</summary><div class="tw">'
+             '<table class="num"><thead><tr><th>Time s</th><th>Segment</th>'
+             + ''.join(f'<th>{esc(kk)}</th>' for kk in keys) + f'</tr></thead><tbody>{body}</tbody></table></div>'
+             '</details>')
+    return _svg(W, H, 'The executor\'s commands over 35.8 s, in LeRobot degrees, for shoulder lift, elbow flex and '
+                'wrist flex, with the segments approach, grasp, carry and return shaded.', ''.join(p), 720) + table
+
+
+def line_legend(items):
+    """HTML legend for line charts: (series number 1-3, label)."""
+    return '<div class="legend">' + ''.join(f'<span><i class="lsw l{n}"></i>{esc(lab)}</span>' for n, lab in items) + '</div>'
