@@ -5403,3 +5403,12 @@ arm and a no-policy replay floor to stage B.
 - Facts worth keeping: the SO-101 real-arm record is bowl mover 9/11 (8 Dec); plate lifted 4/4 but seated 0/4 and lid
   0 of 8 evening runs (13 Dec; gripper servo ID 6 failed). Two different lid programs share file names on the two
   so101-viz branches (6/8 vs 99/100 in simulation).
+
+### 15 Dec 2026 ~09:30 UTC — audit page: grasp lock step by step (owner request)
+- Added a section and figure for learner B (grasp lock), built from the code: `contact_retarget.py` (snap fingertips
+  to the object), `grasp_lock.py` (grasp frame, wrist held in the object frame, squeeze, lift feed-forward),
+  `wrist_ilc.py` (wrist lag), `tools/grasp_evolve.py` (CMA-ES, 64 candidates × 4 jittered copies, 20 generations, as
+  parallel worlds), zero-action replay check with re-plan, then 40-70M RL fine-tune. Results table from the journey
+  report sections 6-7. Figures are now numbered automatically (10 figures).
+- Republished the page (now public, shared by the owner): https://claude.ai/artifact/Pfp9UufVLSup4ubiGLUUPW,
+  version 1797327014-778c. Cost $0.

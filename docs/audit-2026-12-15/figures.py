@@ -278,3 +278,35 @@ def fig_ops():
     f.text(24, 156, 'Every box destroys itself when its job ends;', 'bs')
     f.text(24, 171, 'a stopped Vast box would still bill storage.', 'bs')
     return f
+
+
+def fig_grasplock():
+    f = Fig('g', 1080, 222, 'The grasp-lock learner, per hold of each hand: copy the human hand to the robot hand, snap '
+            'the fingertips onto the object, pick the grasp and hold the wrist fixed in the object frame, run a '
+            'randomised search for a stable hold in many parallel simulated worlds, lock the best grasp so the hand '
+            'carries the object along its path and check it in a replay, then fine-tune with RL. If the object falls '
+            'in the replay, the hold is re-planned where it lies.')
+    f.band(8, 8, 1064, 206, 'Learner B, for every hold of each hand')
+    steps = [('1 Copy the hand', ['MediaPipe 3-D hand →', 'E2S retarget: Sharpa', 'wrist + 22 finger joints',
+                                  'every frame'], 'm', ['the bigger robot hand', 'sat 16-20 mm in objects']),
+             ('2 Snap to the object', ['tips within 2.5 cm are', 'projected onto surface;', 'solve wrist + fingers,',
+                                       'no penetration'], 'o', ['penetration p95', '20.1 → 6.0 mm']),
+             ('3 Pick and hold', ['grasp frame: hand most', 'on the object; wrist', 'fixed in object frame;',
+                                  'fingers squeeze 0.4 rad'], 'o', ['long objects get a built', 'wrap grasp instead']),
+             ('4 Randomised search', ['CMA-ES on wrist offset,', 'rotation, finger joints;', '64 × 4 jittered worlds,',
+                                      '20 generations'], 'o', ['fitness: object vs our', 'reference; no mocap']),
+             ('5 Lock and carry', ['best grasp baked in;', 'wrist rides with the', 'object along its path;',
+                                   'replay checks the hold'], 'o', ['lift feed-forward m·g/kp;', 'wrist lag fixed (ILC)']),
+             ('6 RL fine-tune', ['FlashSAC from this', 'reference: 40-70M', 'steps (standard 250M)'], 'm',
+              ['finishes a working hold;', 'cannot rescue a bad one'])]
+    xs = [16 + i * 178 for i in range(6)]
+    for x, (t, ls, k, notes) in zip(xs, steps):
+        f.box(x, 62, 158, 90, t, ls, k)
+        for i, s in enumerate(notes):
+            f.text(x + 4, 174 + 14 * i, s, 'al')
+    for a, b in zip(xs, xs[1:]):
+        f.arrow([(a + 158, 107), (b - 3, 107)])
+    f.arrow([(xs[4] + 79, 62), (xs[4] + 79, 44), (xs[2] + 79, 44), (xs[2] + 79, 59)],
+            'object fell in the replay: re-plan the hold where it lies', (xs[2] + xs[4]) / 2 + 79, 38, dashed=True,
+            anchor='middle')
+    return f

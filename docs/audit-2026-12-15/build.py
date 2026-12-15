@@ -153,11 +153,16 @@ JS = r"""
 """
 
 
+FIGNO = [0]
+
+
 def fig(svg, cap, legend=False):
     lg = ('<div class="legend"><span><i class="sw o"></i>our code</span><span><i class="sw m"></i>open model, '
           'our rules around it</span><span><i class="sw n"></i>open tool or model, as shipped</span><span>'
           '<i class="sw x"></i>kit input, service or person</span><span><i class="sw g"></i>ground truth</span>'
           '</div>') if legend else ''
+    FIGNO[0] += 1
+    cap = cap.replace('Figure #.', f'Figure {FIGNO[0]}.', 1)
     return f'<figure>{svg}{lg}<figcaption>{cap}</figcaption></figure>'
 
 
@@ -206,6 +211,8 @@ SUCCESS = [
 
 
 def build():
+    FIGNO[0] = 0
+    gl = figures.fig_grasplock()
     c = figures.fig_contest()
     lt = figures.fig_latest()
     pr = figures.fig_process()
@@ -262,9 +269,10 @@ def build():
              'FlashCHORD simulator so that the simulated objects follow those paths. Kaggle scores the simulated '
              'object paths against hidden mocap on six boards; a team\'s rank is the sum of its six board ranks. '
              'The 20 public episodes come with mocap and scans, for development only.</p>')
-    h.append(fig(c.svg(900), 'Figure 1. Modules as boxes, information passed on the arrows. Everything above the '
+    h.append(fig(c.svg(900), 'Figure #. Modules as boxes, information passed on the arrows. Everything above the '
                  'bottom band runs on eval episodes without ground truth; mocap and scans enter only through the '
-                 'public development loop, and only as scores. Band titles say where each stage ran.'))
+                 'public development loop, and only as scores. Band titles say where each stage ran. Learner B is broken '
+                 'down step by step in the next figure.'))
     h.append('<p><b>How one eval episode moves through it.</b> Perception (minutes on one GPU) gives object tracks, '
              'head poses and hand joints. <code>mkref</code> turns them into a <i>reference</i>: per-frame object '
              'poses plus robot-hand targets that never sink into the table or the objects. The mesh lane gives three '
@@ -272,6 +280,36 @@ def build():
              'that only the simulator sees. Two learners train policies against the reference (1.5–4.5 h of GPU '
              'each); the official evaluator rolls them out; a ground-truth-free score, <code>sim_vs_ref</code>, '
              'picks the learner, seed and draw for each episode; the packer uploads.</p>')
+    h.append('<h3>Learner B, the grasp lock, step by step</h3>')
+    h.append('<p>Plain RL has to discover a grip by trial and error, and on many objects it never found one. The '
+             'grasp lock builds the grip first, the way a person would: take the human\'s grasp, fit it to the '
+             'object, test variations in physics until one holds under pushes, then keep that grip fixed while the '
+             'hand carries the object along the path seen in the video. RL then only polishes the result.</p>')
+    h.append(fig(gl.svg(860), 'Figure #. Code: <code>contact_retarget.py</code> (step 2), '
+                 '<code>grasp_lock.py</code> (3, 5), <code>grasp_evolve.py</code> (4), <code>wrist_ilc.py</code> '
+                 '(the lag fix in 5); the replay is a zero-action rollout in the evaluator\'s physics. Every candidate '
+                 'grasp in step 4 is one world of a single batched simulation, so a generation costs one rollout. '
+                 'Only our own reference is read; no ground truth.'))
+    h.append('<div class="tw"><table><thead><tr><th>What we measured</th><th>Result</th></tr></thead><tbody>'
+             f'<tr><td>Dust pan, public ep39 (5 evaluations)</td><td>grasp lock 0.958 ± 0.002 vs standard RL '
+             f'0.802 ± 0.280, with 3.5× fewer steps {D}</td></tr>'
+             f'<tr><td>Sweeper and pan, public ep18</td><td>0.957 ± 0.002 {D}</td></tr>'
+             f'<tr><td>The search alone, ep39 (CMA-ES, no RL)</td><td>zero-action replay 0.176 → 0.877 in about 14 '
+             f'CPU-min, vs 0.826 for standard RL {D}</td></tr>'
+             f'<tr><td>Does the replay predict the end result?</td><td>yes: zero-action ≥ 0.5 ended ≥ 0.73 after '
+             f'fine-tuning (8 of 8); below 0.36 ended ≤ 0.43 (10 of 10) {M}</td></tr>'
+             f'<tr><td>Spoon (10 of 20 eval episodes): wrap grasp, stiffer wrist, fine-tune</td><td>eval 3: 0.968 '
+             f'over 5 repeats; eval 35: 0.978; plain RL reached at most 0.41 (scored against our own reference) '
+             f'{M}</td></tr>'
+             f'<tr><td>Where it lost</td><td>boards ep24 0.241 ± 0.125; cup ep12 0.868 ± 0.122 (1 rollout in 5 '
+             f'fails); weak on plates, boards and tools {D}</td></tr>'
+             f'<tr><td>On the eval set (pack 3)</td><td>chosen per episode by the GT-free rule: grasp lock kept evals '
+             f'8, 14, 16, 20; standard RL won 1, 19, 25, 28, 30 {M}</td></tr>'
+             '</tbody></table></div>')
+    h.append('<p class="muted" style="font-size:14px">Two cautions from the record. The physics is chaotic: a change '
+             'of 1e-5 in a grasp moved one score from 0.37 to anywhere in 0.18–0.44, so each candidate runs as four '
+             'jittered copies in a fresh environment every generation. And the stiffer kp 400 wrist used for the '
+             'spoon is an embodiment change that needs disclosure; no owner confirmation of it was recorded.</p>')
 
     # ---- 3 audit table
     h.append('<h2 id="audit">3. Module audit: what each element is built on, and what we added</h2>')
@@ -320,11 +358,11 @@ def build():
 
     # ---- 4 score
     h.append('<h2 id="score">4. What moved the score</h2>')
-    h.append(fig(charts.score_chart(TL), 'Figure 2. Board AUC of all 26 uploads in order. Each board keeps a '
+    h.append(fig(charts.score_chart(TL), 'Figure #. Board AUC of all 26 uploads in order. Each board keeps a '
                  'team\'s best entry, so 12d and 13h–13j, built for the mesh board (CD-O), cost nothing on AUC. '
                  'RPE went 12.58 → 2.21 cm and MPPE 8.66 → 1.80 cm over the same uploads.'))
     h.append('<h3>The levers, by measured AUC gain</h3>')
-    h.append(fig(charts.levers_chart(), 'Figure 3. Pack 3 alone gave two thirds of all gains. It fixed gross '
+    h.append(fig(charts.levers_chart(), 'Figure #. Pack 3 alone gave two thirds of all gains. It fixed gross '
                  'failures (objects tracked onto the wrist, swapped look-alike boards, a falling pitcher, a learner '
                  'that failed on some objects), not centimetre precision.'))
     h.append('<div class="call"><p><b>Four lessons the numbers support.</b></p><ul>'
@@ -339,7 +377,7 @@ def build():
              '<li><b>Noise decides small swaps.</b> Per-swap board noise was about ±0.008, so a change needed '
              'a +0.02 GT-free gain and a multi-draw confirmation before upload.</li></ul></div>')
     h.append('<h3>How a change reached the board</h3>')
-    h.append(fig(pr.svg(860), 'Figure 4. The process that kept eval episodes clean. Ground truth stops at the '
+    h.append(fig(pr.svg(860), 'Figure #. The process that kept eval episodes clean. Ground truth stops at the '
                  'band boundary. Retrains with new meshes passed this gate 1 time in 7; about 20 perception ideas '
                  'stopped at it.'))
 
@@ -349,7 +387,7 @@ def build():
              'gives a few <i>numbers</i> per skill (where on the object to grasp, how high to lift, how long to '
              'lower), and a program written once uses them. The program, the planner and the checks are tested on '
              'hundreds of randomised simulated scenes, then run on the real arm with one webcam.</p>')
-    h.append(fig(lt.svg(900), 'Figure 5. The top band reuses the contest perception unchanged. Left: the simulation '
+    h.append(fig(lt.svg(900), 'Figure #. The top band reuses the contest perception unchanged. Left: the simulation '
                  'study, where the harness is the only code that reads the simulator\'s true poses. Right: the home '
                  'kit; the same planner and executor drive either the real arm or a simulated arm whose servo model '
                  'was fitted to the real arm\'s logs.', legend=True))
@@ -370,7 +408,7 @@ def build():
         h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{cc}</td></tr>')
     h.append('</tbody></table></div>')
     h.append('<h3>One kitchen program on the real arm, step by step</h3>')
-    h.append(fig(rr.svg(860), 'Figure 6. <code>./lid</code>, <code>./plate</code>, <code>./pour</code> and '
+    h.append(fig(rr.svg(860), 'Figure #. <code>./lid</code>, <code>./plate</code>, <code>./pour</code> and '
                  '<code>./cup</code> all run this way. Touch sensing (step 7) is used where the hand goes down onto '
                  'something: the knob, the pot rim, the table before a pinch, the slot. Ctrl-C stops the arm where '
                  'it is, with the jaws still closed.'))
@@ -398,7 +436,7 @@ def build():
     ]:
         h.append(f'<tr><td>{t}</td><td>{s}</td><td>{r}</td><td><span class="st {cls}">{st}</span></td></tr>')
     h.append('</tbody></table></div>')
-    h.append(fig(charts.success_chart(SUCCESS), 'Figure 7. Each row is one frozen program on its own scenes, so '
+    h.append(fig(charts.success_chart(SUCCESS), 'Figure #. Each row is one frozen program on its own scenes, so '
                  'rows are not a league table. Small samples get wide intervals: 6/8 and 0/4 say little on their '
                  'own. "Other session" marks programs on the original branch; the rest are on the home-kit '
                  'branch.'))
@@ -461,7 +499,7 @@ def build():
         h.append(f'<li><b>{b}</b>{t}</li>')
     h.append('</ul></div></div>')
     h.append('<h3>One reference, nine robot hands</h3>')
-    h.append(fig(charts.hands_chart(), 'Figure 8. After the close we trained other hands on the same episode-27 '
+    h.append(fig(charts.hands_chart(), 'Figure #. After the close we trained other hands on the same episode-27 '
                  'reference (public episode; the physics used the object scans). All nine kept the pot within 3 cm '
                  'and 30° in 5 of 5 runs; the plain Franka gripper let the pot slip until rubber pads were added.'))
     h.append('<div class="call"><p><b>What is not special, said plainly.</b> As research the contest method rated '
@@ -470,7 +508,7 @@ def build():
              '"industrial-grade", success rates in the 99.x % range on the real arm. What we can claim is the '
              'evidence discipline and a working video-to-program path with acceptance numbers.</p></div>')
     h.append('<h3>The infrastructure that made it cheap</h3>')
-    h.append(fig(op.svg(860), 'Figure 9. Every rental was planned and costed first, ran from a commit, wrote only '
+    h.append(fig(op.svg(860), 'Figure #. Every rental was planned and costed first, ran from a commit, wrote only '
                  'to the private store, and destroyed itself. Interruptible boxes at about half price were dropped '
                  'for training after preemptions within about 10 minutes.'))
 
