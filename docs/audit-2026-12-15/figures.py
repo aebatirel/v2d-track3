@@ -437,3 +437,63 @@ def fig_example(ex):
     for i, lab in enumerate(['task', 'joints', 'action']):
         f.arrow([(xs[i] + w, 252), (xs[i + 1] - 3, 252)], lab, (xs[i] + w + xs[i + 1]) / 2, 246, anchor='middle')
     return f
+
+
+def fig_plate(ex):
+    """Appendix B: the plate skill from the V2D tracks to the arm, and where the HD-EPIC plate sits (a check only)."""
+    m, pl, ev = ex['skill_main'], ex['plan'], ex['executed']
+    D_mm = pl['plate']['diameter'] * 1000
+    u = pl['skill_used']
+    res, sp = ev['result'], ev['sim_path']
+    f = Fig('p', 1080, 316, 'Appendix B data flow for the plate: tracks of public episodes 27, 12 and 13 from our '
+            'perception, extract_rack.py, the skill file skill_rack.json, the HD-EPIC plate as a comparison only; '
+            'then on the robot: the four numbers the planner reads, plan_plate for one simulated plate, the executor '
+            'streaming LeRobot action dicts, and the simulated arm.')
+    xs, w = [24, 294, 564, 834], 222
+    f.band(8, 8, 1064, 140, 'From the videos: once per skill, offline')
+    f.box(xs[0], 40, w, 104, '1 · Tracks files (.npz)',
+          ['V2D pot (ep 27), cups (ep 12, 13)', 'dish and rack poses, hand joints', 'camera frame, metres',
+           '§from perc2 on a GPU; 20 fps'], 'a')
+    f.box(xs[1], 40, w, 104, '2 · extract_rack.py', ['rack frame: its floor and top, z up',
+                                                       'events: lift, over spot, set down',
+                                                       'heights in dish heights D', '§CPU · 1 s; rebuilt identical'],
+          'o')
+    f.box(xs[2], 40, w, 104, '3 · skill_rack.json',
+          [f'carry {m["clearance_at_enter_over_dish_height"]} D over the rack top',
+           f'hover {m["hover_clearance_over_dish_height"]} D over the rack',
+           f'last descent {m["final_descent_speed_mps"]} m/s',
+           f'wait {m["release_wait_s"]} s before letting go'], 'a')
+    hd = ex['hdepic']
+    f.box(xs[3], 40, w, 104, 'HD-EPIC plate (check)', [f'a real {hd["diameter_m"] * 100:.1f} cm plate, Aria video',
+                                                        'SAM 2 masks + Aria SLAM, CPU',
+                                                        f'peak {hd["peak_centre_above_rest_over_D"]:.2f} D above its rest',
+                                                        'read by no program'], 'x')
+    for i in range(3):
+        lab = ['arrays', 'JSON', 'check'][i]
+        f.arrow([(xs[i] + w, 92), (xs[i + 1] - 3, 92)], lab, (xs[i] + w + xs[i + 1]) / 2, 86, dashed=(i == 2),
+                anchor='middle', both=(i == 2))
+    f.band(8, 168, 1064, 140, f'On the robot: every run, CPU (here the kit\'s simulated rig, seed {ex["seed"]})',
+           'end')
+    f.box(xs[0], 200, w, 104, '4 · load_skill()', ['the brim grasp reads 4 numbers', 'the side pinch reads 2:',
+                                                   'last descent and wait', 'peak, turn timing: not read'], 'o')
+    f.box(xs[1], 200, w, 104, '5 · plan_plate()', [f'plate {D_mm / 10:.1f} cm across (ruler)',
+                                                   f'carry: bottom {u["clearance_at_enter_over_dish_height"]["here_mm"]} mm '
+                                                   f'over the rack',
+                                                   f'hover: {u["hover_clearance_over_dish_height"]["here_mm"]:.1f} mm '
+                                                   f'over the fins',
+                                                   f'{len(pl["segments"])} segments, 100 Hz joint angles'], 'o')
+    f.box(xs[2], 200, w, 104, '6 · Executor (plate.py)', ['30 Hz, half speed (the default)',
+                                                          f'{ev["n_commands"]:,} LeRobot action dicts',
+                                                          'grip checked after grasp, turn',
+                                                          f'insert at {u["final_descent_speed_mps"]["run_mps"] * 100:.1f}'
+                                                          f' cm/s, wait {u["release_wait_s"]["run_s"]:.1f} s'], 'o')
+    f.box(xs[3], 200, w, 104, 'Arm (simulated rig)', ['answers like SO101Follower',
+                                                      'plate standing in the free slot',
+                                                      f'leaning {res["lean_deg"]:.0f}°, edge on the floor',
+                                                      f'median {sp["median_diff_from_plan_mm"]:.0f} mm from the plan'],
+          'x')
+    f.arrow([(675, 144), (675, 158), (135, 158), (135, 197)])
+    f.text(141, 190, 'skill_rack.json["main"]', 'al')
+    for i, lab in enumerate(['numbers', 'joints', 'action']):
+        f.arrow([(xs[i] + w, 252), (xs[i + 1] - 3, 252)], lab, (xs[i] + w + xs[i + 1]) / 2, 246, anchor='middle')
+    return f

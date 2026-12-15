@@ -409,3 +409,111 @@ def stream_chart(rows, ex):
 def line_legend(items):
     """HTML legend for line charts: (series number 1-3, label)."""
     return '<div class="legend">' + ''.join(f'<span><i class="lsw l{n}"></i>{esc(lab)}</span>' for n, lab in items) + '</div>'
+
+
+def plate_chart(ex):
+    """Appendix B: dish centre height above its own rest in the rack, in dish heights, over the carry: the three V2D
+    episodes behind skill_rack.json, the HD-EPIC plate (measured frames only), and the robot plan."""
+    v2d, hd, pl = ex['v2d'], ex['hdepic'], ex['plan']
+    pp = pl['path']
+    W, H = 1040, 380
+    ml, mr, mt, mb = 104, 24, 34, 46
+    pw, ph = W - ml - mr, H - mt - mb
+    y0, y1 = -0.65, 2.15
+    X = lambda v: ml + pw * v
+    Y = lambda v: mt + ph * (1 - (v - y0) / (y1 - y0))
+    poly = lambda us, vs: ' '.join(f'{X(a):.1f},{Y(b):.1f}' for a, b in zip(us, vs))
+    p = []
+    # the robot's segments, shaded behind everything
+    segn = [('turn_up', 'robot: turn up'), ('carry', 'robot: carry over the rack'), ('hover', 'down to hover, wait'),
+            ('insert', 'insert')]
+    for k, (n, lab) in enumerate(segn):
+        a, b = pl['segment_share'][n]
+        b = min(b, 1.0)
+        if k % 2 == 0:
+            p.append(f'<rect x="{X(a):.1f}" y="{mt}" width="{X(b) - X(a):.1f}" height="{ph}" class="segb"/>')
+        p.append(f'<text x="{(X(a) + X(b)) / 2:.1f}" y="{mt - 10}" class="axis" text-anchor="middle">{lab}</text>')
+    for v in (-0.5, 0, 0.5, 1, 1.5, 2):
+        lab = 'rest, in the slot' if v == 0 else f'{v:+g} D'.replace('-', '−')
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{lab}</text>')
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{int(v * 100)} %</text>')
+    p.append(f'<text x="{ml + pw / 2}" y="{H - 6}" class="axis" text-anchor="middle">share of the carry time, from '
+             f'lift to set-down</text>')
+    # V2D episodes: thin lines
+    for ep, e in v2d.items():
+        p.append(f'<polyline points="{poly(e["s"], e["rise_over_D"])}" class="ln1 thin"/>')
+    # robot plan
+    p.append(f'<polyline points="{poly(pp["share"], pp["rise_over_D"])}" class="ln3"/>')
+    # HD-EPIC: measured frames solid with dots, the gaps dashed, the hover bracketed
+    pts = hd['points']
+    meas = [q for q in pts if q['share'] > 0.05]
+    p.append(f'<polyline points="{poly([pts[0]["share"], meas[0]["share"]], [pts[0]["rise_over_D"], meas[0]["rise_over_D"]])}" '
+             f'class="ln2 dash"/>')
+    p.append(f'<polyline points="{poly([meas[-1]["share"], 1.0], [meas[-1]["rise_over_D"], 0.0])}" class="ln2 dash"/>')
+    p.append(f'<polyline points="{poly([q["share"] for q in meas], [q["rise_over_D"] for q in meas])}" class="ln2"/>')
+    for q in pts:
+        p.append(f'<circle cx="{X(q["share"]):.1f}" cy="{Y(q["rise_over_D"]):.1f}" r="3" class="pt2s"/>')
+    p.append(f'<circle cx="{X(1.0):.1f}" cy="{Y(0):.1f}" r="3" class="pt2s"/>')
+    lo, hi = hd['hover_over_D']
+    xb = X(hd['over_spot_share'])
+    p.append(f'<path d="M{xb + 5:.1f},{Y(lo):.1f} H{xb + 9:.1f} V{Y(hi):.1f} H{xb + 5:.1f}" class="brk"/>')
+    # direct labels in free space
+    ep27 = v2d['27']
+    k27 = max(range(len(ep27['s'])), key=lambda i: ep27['rise_over_D'][i])
+    p.append(f'<text x="{X(ep27["s"][k27]):.1f}" y="{Y(ep27["rise_over_D"][k27]) - 9:.1f}" class="ann" '
+             f'text-anchor="middle">V2D pot, ep 27: <tspan class="annb">{ep27["peak_above_rest_m"] / ep27["dish_height_m"]:.2f} D</tspan></text>')
+    p.append(f'<text x="{X(0.30):.1f}" y="{Y(1.22):.1f}" class="ann">V2D cups, ep 12 and 13: peaks '
+             f'<tspan class="annb">{v2d["12"]["peak_above_rest_m"] / v2d["12"]["dish_height_m"]:.2f}</tspan> and '
+             f'<tspan class="annb">{v2d["13"]["peak_above_rest_m"] / v2d["13"]["dish_height_m"]:.2f} D</tspan></text>')
+    p.append(f'<text x="{X(0.245):.1f}" y="{Y(pl["peak_over_D"]) - 26:.1f}" class="ann">robot plan, flat at '
+             f'<tspan class="annb">{pl["peak_over_D"]:.2f} D</tspan></text>')
+    kh = max(range(len(meas)), key=lambda i: meas[i]['rise_over_D'])
+    p.append(f'<text x="{X(0.25):.1f}" y="{Y(0.06):.1f}" class="ann">real plate, HD-EPIC: peak '
+             f'<tspan class="annb">{meas[kh]["rise_over_D"]:.2f} D</tspan></text>')
+    p.append(f'<text x="{xb + 14:.1f}" y="{Y((lo + hi) / 2) + 4:.1f}" class="axis">hand covers it</text>')
+
+    def near(us, vs, u, tol):
+        i = min(range(len(us)), key=lambda j: abs(us[j] - u))
+        return vs[i] if abs(us[i] - u) <= tol else None
+
+    def hd_at(u):
+        v = near([q['share'] for q in meas], [q['rise_over_D'] for q in meas], u, 0.012)
+        if v is not None:
+            return f'{v:.2f} D (frame {next(q["frame"] for q in meas if q["rise_over_D"] == v)})'
+        if u < 0.012:
+            return f'{pts[0]["rise_over_D"]:.2f} D (frame {pts[0]["frame"]})'
+        if u < meas[0]['share']:
+            return 'not measured (the lens edge cuts the outline)'
+        if u > 0.99:
+            return '0 (set down)'
+        return f'not measured (the hand covers it); {lo:.2f}–{hi:.2f} D over the spot'
+
+    for k in range(21):
+        u = k / 20
+        rob = near(pp['share'], pp['rise_over_D'], u, 0.02)
+        seg = near(pp['share'], pp['segment'], u, 0.02)
+        tip = (f'{u * 100:.0f} % of the carry\n'
+               + '\n'.join(f'V2D {v2d[e]["dish"].replace("_", " ")}, ep {e}: {near(v2d[e]["s"], v2d[e]["rise_over_D"], u, 0.03):.2f} D'
+                           for e in v2d)
+               + f'\nHD-EPIC plate: {hd_at(u)}\nrobot plan: {rob:.2f} D ({seg.replace("_", " ")})')
+        p.append(f'<rect x="{X(u) - pw / 40:.1f}" y="{mt}" width="{pw / 20:.1f}" height="{ph}" class="hit" '
+                 f'tabindex="-1" data-tip="{esc(tip)}"/>')
+    rows = ''
+    for k in range(11):
+        u = k / 10
+        hdv = hd_at(u)
+        rows += (f'<tr><td>{u * 100:.0f} %</td>'
+                 + ''.join(f'<td>{near(v2d[e]["s"], v2d[e]["rise_over_D"], u, 0.03):.2f}</td>' for e in v2d)
+                 + f'<td>{esc(hdv.split(" (")[0] if hdv[0] in "-0123456789" else "–")}</td>'
+                 f'<td>{near(pp["share"], pp["rise_over_D"], u, 0.02):.2f}</td></tr>')
+    table = ('<details class="tv"><summary>The curves as a table (dish heights D above the rest)</summary>'
+             '<div class="tw"><table class="num"><thead><tr><th>Carry</th>'
+             + ''.join(f'<th>V2D ep {e}</th>' for e in v2d)
+             + f'<th>HD-EPIC plate</th><th>Robot plan</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+    return _svg(W, H, 'Height of the dish\'s centre above where it ends up in the rack, in dish heights, over the '
+                'carry: three V2D videos (a pot and two cups), the real plate from HD-EPIC (measured frames only), '
+                f'and the robot plan. The robot lifts and turns first, carries flat at {pl["peak_over_D"]:.2f} D, '
+                'stops above the slot and lowers slowly; the people turn while moving and go straight down.',
+                ''.join(p), 720) + table

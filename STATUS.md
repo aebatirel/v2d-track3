@@ -17,7 +17,10 @@
   perception stage; and where the V2D work meets LeRobot (only at the arm layer: units, calibration file, optional
   `SO101Follower` driver; real runs used our raw backend). Page is now public (shared by the owner); live version
   1797336440-345c. Appendix A (Roman): episode 11 followed from the tracks to the skill file, the program and the
-  recorded `send_action` stream (seed 1 re-run on the kit's simulated rig, CPU). Details in `docs/work-log.md`.
+  recorded `send_action` stream (seed 1 re-run on the kit's simulated rig, CPU). Appendix B (Roman): the plate, the
+  same chain from V2D pot/cup episodes 27, 12, 13 through `skill_rack.json` to `plateplan.py` and the commands
+  (seed 23000 re-run on the simulated rig: placed), compared with the HD-EPIC plate (a check only; no program reads
+  it). Details in `docs/work-log.md`.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.

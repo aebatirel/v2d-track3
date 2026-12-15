@@ -5457,3 +5457,27 @@ arm and a no-policy replay floor to stage B.
   25 % (plan).
 - Outputs: `docs/audit-2026-12-15/data/example_ep11.json` (14 KB), `example_ep11_stream.csv` (53 KB, all commands).
   Page: flow figure 12, charts 13-15 with hover and table views. Republished: version 1797336440-345c. Cost $0.
+
+### 15 Dec 2026 ~13:20 UTC — audit page: Appendix B, the plate (Roman's follow-up)
+- Roman, after the carry chart of Appendix A: "Now, how does that look like in the case of plate carrying (the one
+  that we managed to capture)". Read as the HD-EPIC plate tracked on 12 Dec (`so101-viz v2d_demo/hdepic/`); the
+  real-arm plate runs of 13 Dec are the other possible reading, but their logs and films are in the off-repo bundle.
+- Facts checked in so101-viz (commit 86b9dcc): the plate programs do not replay a path. `plateplan.py` (brim grasp)
+  reads 4 numbers from `skill_rack.json` (clearance at entry 0.53 D, hover 0.114 D over the fins, last descent
+  0.067 m/s halved, wait 0.55 s doubled); `sideplan.py` (side pinch, the one run on the real arm on 13 Dec) reads only
+  the descent speed and the wait, with a fixed 32 mm carry clearance. Peak clearance, turn timing, last 5 cm and peak
+  speed are read by neither. The HD-EPIC plate is read by no program (skill_rack.json stays v1).
+- Re-ran `extract_rack.py` (meshes from this repo's `meshes/library_v2`): identical `skill_rack.json`, 1.1 s CPU.
+- New recorder `docs/audit-2026-12-15/appendix/make_plate_example.py`: wraps `home.plate_sim.trial(seed=23000)`
+  (brim grasp, simulated rig, CPU, 12 s wall) to record the plan (plate centre by forward kinematics), every
+  `send_action`, and the simulated plate after each command (diagnostics only). Result [M]: the plate stands in the
+  free slot, leaning 5°, edge on the floor; 1,583 commands over 53.7 s at half speed. The scene differs from the
+  scored fresh_23000 run (code changed since 3c91d4c): plate 11.8 cm, one plate already standing.
+- Carry in dish heights D above the final rest [M]: robot plan turns 90 % by 15 % of the carry, flat at 1.57 D
+  (clears the standing plate + 0.53 D), hovers at 0.51 D, set-down after 13.1 s (26.1 s at half speed). V2D pot and
+  cups: peaks 1.95, 1.02, 1.08 D; 90 % turned at 69, 57, 33 %; carry 8.45, 4.7, 7.0 s. HD-EPIC plate: peak 0.45 D,
+  carry 1.5 s, over the spot 0.12-0.37 D (bracket), descent 0.05-0.16 m/s, wait 0.4-0.5 s.
+- Simulated plate vs plan: median 5 mm; max 46 mm on the steep turn-up, where it runs ~0.5 s ahead of my time
+  alignment (10 mm max with that shift).
+- Page: Appendix B with flow figure 16, carry chart 17 (hover and table view), two tables and a 5-command table.
+  Outputs `data/example_plate.json` (31 KB), `data/example_plate_stream.csv` (83 KB). Cost $0.

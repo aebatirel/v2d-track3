@@ -96,6 +96,9 @@ svg.dg,svg.ch{display:block;width:100%;height:auto}
 .ch .ln2{fill:none;stroke:var(--c2);stroke-width:2}
 .ch .ln3{fill:none;stroke:var(--c3);stroke-width:2}
 .ch .segb{fill:var(--band)}
+.ch .ln1.thin{stroke-width:1.5}
+.ch .ln2.dash{stroke-dasharray:5 4}
+.ch .pt2s{fill:var(--c2)}
 pre.code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:10px 14px;
 border-radius:6px;overflow-x:auto;margin:8px 0 14px;max-width:100%}
 .ch .pt2{fill:var(--c2);stroke:var(--bg);stroke-width:2}
@@ -242,6 +245,9 @@ def build():
     EX = json.load(open(os.path.join(HERE, 'data', 'example_ep11.json')))
     EXR = list(csv.DictReader(open(os.path.join(HERE, 'data', 'example_ep11_stream.csv'))))
     exf = figures.fig_example(EX)
+    EXP = json.load(open(os.path.join(HERE, 'data', 'example_plate.json')))
+    EXPR = list(csv.DictReader(open(os.path.join(HERE, 'data', 'example_plate_stream.csv'))))
+    pf = figures.fig_plate(EXP)
     op = figures.fig_ops()
 
     h = []
@@ -267,7 +273,7 @@ def build():
              '<a href="#audit">3 Module audit</a><a href="#score">4 What moved the score</a>'
              '<a href="#latest">5 Latest architecture</a><a href="#lerobot">5 · LeRobot links</a><a href="#arm">6 Real arm vs simulation</a>'
              '<a href="#special">7 What made it work</a><a href="#cost">8 Compute and cost</a>'
-             '<a href="#limits">9 Limits and next steps</a><a href="#appendix">A · One skill end to end</a></nav>')
+             '<a href="#limits">9 Limits and next steps</a><a href="#appendix">A · One skill end to end</a><a href="#appendix-b">B · The plate</a></nav>')
 
     # ---- 1 glance
     h.append('<h2 id="glance">1. At a glance</h2><div class="tiles">')
@@ -834,6 +840,154 @@ def build():
              'docs/audit-2026-12-15/appendix/make_example.py --v2d-demo &lt;so101-viz&gt;/v2d_demo</code>. It writes '
              '<code>data/example_ep11.json</code> and <code>data/example_ep11_stream.csv</code>.</p>')
 
+    # ---- appendix B: the plate
+    pm, hd, pp, pe = EXP['skill_main'], EXP['hdepic'], EXP['plan'], EXP['executed']
+    V = EXP['v2d']
+    pres, sp, su = pe['result'], pe['sim_path'], pp['skill_used']
+    Dp = pp['plate']['diameter']
+    pk = lambda e: V[e]['peak_above_rest_m'] / V[e]['dish_height_m']
+    h.append('<h2 id="appendix-b">Appendix B. The plate: the same chain, compared with a real plate</h2>')
+    h.append('<p>The V2D challenge has no plate episode. The plate skill (<code>skill_rack.json</code>) therefore '
+             'comes from the three nearest ones, where a person puts a dish into the same dish rack: a pot (episode '
+             '27) and a cup (episodes 12 and 13). On 12 Dec we also tracked a real plate going into a rack, from an '
+             'egocentric video in HD-EPIC (licence CC BY-NC 4.0, non-commercial). That plate is a check: no program '
+             'reads it. Steps 1–3 are the files as committed; the extractor, re-run here, rebuilt '
+             '<code>skill_rack.json</code> byte for byte in 1 s. Steps 4–6 were re-run here on 15 Dec: the kit\'s '
+             f'plate test on its simulated rig (seed {EXP["seed"]}, brim grasp, CPU, {EXP["wall_s"]:.0f} s), with '
+             'every command recorded.</p>')
+    h.append(fig(pf.svg(900), 'Figure #. The data flow for the plate. D is the dish\'s height; for a plate standing '
+                 'on its edge, its diameter. The HD-EPIC plate (right) is compared with the skill file after the '
+                 'fact; it feeds nothing.', legend=True))
+    h.append('<h3>The carry: people and robot plan</h3>')
+    h.append('<p>Unlike the cup in Appendix A, the plate program does not replay a carry path. It reads four '
+             'numbers from the skill file and builds its own path around them (table below). So the curves differ '
+             'in shape, not only in size:</p><ul>'
+             f'<li>The robot lifts the plate and turns it up first, 90 % turned by {pp["turn_done_share"] * 100:.0f} % '
+             'of the carry. The people turn while they carry: 90 % turned by '
+             f'{min(V[e]["turn_window_over_carry"][1] for e in V) * 100:.0f}–'
+             f'{max(V[e]["turn_window_over_carry"][1] for e in V) * 100:.0f} %.</li>'
+             f'<li>It carries the plate flat at {pp["peak_over_D"]:.2f} D above its final place: high enough to '
+             'clear a plate already standing in the rack, plus the skill\'s 0.53 D. The V2D pot and cups peaked at '
+             f'{min(pk(e) for e in V):.2f}–{max(pk(e) for e in V):.2f} D; '
+             f'the real plate at {hd["peak_centre_above_rest_over_D"]:.2f} D.</li>'
+             f'<li>It stops above the slot ({pp["hover_over_D"]:.2f} D up, '
+             f'{su["hover_clearance_over_dish_height"]["here_mm"]:.1f} mm over the fins), waits, then lowers it at '
+             'half the videos\' last-descent speed (a quarter when run at half speed).</li>'
+             f'<li>It is slower: {pp["carry_s"]:.1f} s from lift to set-down at the plan\'s full speed, '
+             f'{sp["carry_s"]:.1f} s at the default half speed. The V2D people took '
+             f'{min(V[e]["carry_s"] for e in V):.1f}–{max(V[e]["carry_s"] for e in V):.2f} s, the real plate '
+             f'{hd["carry_s"]:.1f} s.</li></ul>')
+    h.append(fig(withleg(charts.plate_chart(EXP), [
+        (1, 'V2D videos: pot (ep 27) and cups (ep 12, 13), the skill\'s source'),
+        (2, 'real plate, HD-EPIC (dashed: not measured)'), (3, f'robot plan, seed {EXP["seed"]} (brim grasp)')]),
+        'Figure #. Height of the dish\'s centre above where it finally stands in the rack, in dish heights D (pot '
+        f'13.1 cm, cups 16.7 cm, the HD-EPIC plate {hd["diameter_m"] * 100:.1f} cm, the simulated plate '
+        f'{Dp * 100:.1f} cm). HD-EPIC: the dots are the {len(hd["points"])} frames where the plate\'s whole outline '
+        'is in view; the bracket is the range over the slot, from the palm. V2D lines: 21 samples per carry, so their '
+        'drawn peaks can sit a little under the labelled ones. Shaded: the robot\'s segments. Hover for each '
+        'curve\'s value.'))
+    h.append('<h3>The numbers side by side</h3>')
+    f2 = lambda x: f'{x:.2f}'
+    rows = [
+        ('Dish height D', [f'{V[e]["dish_height_m"] * 100:.1f} cm' for e in V], '–',
+         f'{hd["diameter_m"] * 100:.1f} cm', f'{Dp * 100:.1f} cm'),
+        ('Lift to set-down', [f'{V[e]["carry_s"]:.2f} s' for e in V], '–', f'{hd["carry_s"]:.1f} s',
+         f'{pp["carry_s"]:.1f} s (run: {sp["carry_s"]:.1f} s)'),
+        ('Highest, above the rest', [f2(pk(e)) + ' D' for e in V], 'not kept',
+         f'{hd["peak_centre_above_rest_over_D"]:.2f} D', f'{pp["peak_over_D"]:.2f} D'),
+        ('Over the spot, above the rest', [f'{V[e]["hover_above_rest_m"] / V[e]["dish_height_m"]:.2f} D'
+                                           if V[e]['hover_above_rest_m'] > 0.03 else '– (not separable)' for e in V],
+         '–', f'{hd["hover_over_D"][0]:.2f}–{hd["hover_over_D"][1]:.2f} D', f'{pp["hover_over_D"]:.2f} D'),
+        ('90 % turned, share of the carry', [f'{V[e]["turn_window_over_carry"][1] * 100:.0f} %' for e in V],
+         f'{pm["turn_end_over_carry"] * 100:.0f} % (not read)', 'not measured', f'{pp["turn_done_share"] * 100:.0f} %'),
+        ('Last descent', [f'{V[e]["final_descent_speed_mps"]:.3f} m/s' if V[e]['hover_above_rest_m'] > 0.03
+                          else '–' for e in V], f'{pm["final_descent_speed_mps"]} m/s',
+         f'{hd["final_descent_speed_mps"]["low"]:.2f}–{hd["final_descent_speed_mps"]["high"]:.2f} m/s',
+         f'{su["final_descent_speed_mps"]["plan_mps"]:.4f} m/s (run: {su["final_descent_speed_mps"]["run_mps"]:.4f})'),
+        ('Wait before letting go', [f'{V[e]["release_wait_s"]:.2f} s' for e in V], f'{pm["release_wait_s"]} s',
+         f'{hd["release_wait_s"]["low"]}–{hd["release_wait_s"]["high"]} s',
+         f'{su["release_wait_s"]["plan_s"]} s (run: {su["release_wait_s"]["run_s"]} s)'),
+    ]
+    h.append('<div class="tw"><table><thead><tr><th></th>' + ''.join(f'<th>V2D ep {e}, {V[e]["dish"].split("_")[1]}</th>'
+                                                                     for e in V)
+             + '<th>Skill file (median)</th><th>Real plate, HD-EPIC</th><th>Robot plan (run at half speed)</th></tr></thead><tbody>')
+    for name, vv, skc, hdc, rbc in rows:
+        h.append(f'<tr><td><b>{name}</b></td>' + ''.join(f'<td>{x}</td>' for x in vv)
+                 + f'<td>{skc}</td><td>{hdc}</td><td>{rbc}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append(f'<p class="muted" style="font-size:14px">"Run" is the simulated execution at the default half speed. '
+             'Episode 13\'s cup was lowered beside its spot, then shifted and re-seated, so its last descent is not '
+             'separable; the extractor leaves it out of the descent numbers. HD-EPIC numbers are bracketed where the '
+             'hand covers the plate.</p>')
+    h.append('<h3>What the planner does with each number</h3>')
+    cc = su['clearance_at_enter_over_dish_height']
+    h.append('<div class="tw"><table><thead><tr><th>Skill number</th><th>Becomes (<code>plateplan.py</code>)</th>'
+             f'<th>In this run ({Dp * 100:.1f} cm plate)</th></tr></thead><tbody>')
+    for a, b, c in [
+        (f'clearance at entry {pm["clearance_at_enter_over_dish_height"]} D', 'carry height: the plate\'s lowest '
+         'point this far over the rack\'s top (35, 20 or 12 mm if out of reach)',
+         f'{pm["clearance_at_enter_over_dish_height"]} × {Dp * 1000:.0f} = {cc["here_mm"]} mm over a plate already '
+         f'standing in the rack ({pp["rack_top_over_floor_mm"]} mm over the floor); within reach'),
+        (f'hover {pm["hover_clearance_over_dish_height"]} D', 'stop with the plate\'s lowest point this far over the '
+         'fins (at least 8 mm), wait 0.5 s', f'{su["hover_clearance_over_dish_height"]["here_mm"]:.1f} mm'),
+        (f'last descent {pm["final_descent_speed_mps"]} m/s', 'insert speed, halved in the plan',
+         f'{su["final_descent_speed_mps"]["plan_mps"] * 100:.2f} cm/s; '
+         f'{su["final_descent_speed_mps"]["run_mps"] * 100:.2f} cm/s at half speed'),
+        (f'wait {pm["release_wait_s"]} s', 'wait in the slot before opening, doubled',
+         f'{su["release_wait_s"]["plan_s"]} s; {su["release_wait_s"]["run_s"]} s at half speed'),
+        ('peak clearance, turn window and turn done, last 5 cm, peak speed', 'recorded, read by neither plate '
+         'planner', 'the plan turns the plate during the lift and keeps the carry flat'),
+    ]:
+        h.append(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>')
+    h.append('</tbody></table></div>')
+    # commands at four moments
+    tset = pp['segment_t']['turn_up'][0] + pp['carry_s']
+    t_set_run = next(s_['t0'] for s_ in pe['segments'] if s_['name'] == 'insert') + 2 * (tset - pp['segment_t']['insert'][0])
+    seg_end = lambda n: next(s_['i1'] for s_ in pe['segments'] if s_['name'] == n) - 1
+    pick = [(0, 'first command'), (seg_end('grasp'), 'brim held'), (seg_end('carry'), 'above the slot'),
+            (next(i for i, r in enumerate(EXPR) if float(r['t_s']) >= t_set_run), 'set down'), (len(EXPR) - 1, 'last command')]
+    J6 = ['shoulder_pan.pos', 'shoulder_lift.pos', 'elbow_flex.pos', 'wrist_flex.pos', 'wrist_roll.pos', 'gripper.pos']
+    h.append(f'<p>The executor sends {pe["n_commands"]:,} LeRobot action dicts over '
+             f'{float(EXPR[-1]["t_s"]):.1f} s, five of them here. This simulated rig hides its own calibration: its '
+             'gripper reads about 100 closed and 65 open. The program closes fully on the brim, which tells a brim '
+             'from nothing, then eases to 91.6 to hold it.</p>')
+    h.append('<div class="tw"><table class="num"><thead><tr><th>Time s</th><th>Moment</th>'
+             + ''.join(f'<th>{kk.replace(".pos", "")}</th>' for kk in J6) + '</tr></thead><tbody>')
+    for i, lab in pick:
+        r = EXPR[i]
+        h.append(f'<tr><td>{float(r["t_s"]):.2f}</td><td>{lab}</td>'
+                 + ''.join(f'<td>{float(r[kk]):.2f}</td>' for kk in J6) + '</tr>')
+    h.append('</tbody></table></div>')
+    h.append(f'<p><b>Result.</b> {M} In the simulated run the plate stands in the free slot, leaning '
+             f'{pres["lean_deg"]:.0f}°, its edge on the floor. The simulated plate stayed a median '
+             f'{sp["median_diff_from_plan_mm"]:.0f} mm from its planned height over the carry. The largest gap, '
+             f'{sp["max_diff_from_plan_mm"]:.0f} mm, is on the steep turn-up: there the plate ran about '
+             f'{abs(sp["best_shift_s"]):.1f} s ahead of the plan (allowing for that, the largest gap is '
+             f'{sp["max_diff_at_best_shift_mm"]:.0f} mm). The kit\'s own 100-scene run of this program placed 90 of 100 '
+             '(section 6).</p>')
+    h.append('<p><b>On the real arm</b> (13 Dec) the plate ran with the other plate planner, the side pinch '
+             '(<code>sideplan.py</code>, for a rack whose dividers point at the robot). It reads only the last descent '
+             'and the wait from the same skill file; its carry height is a fixed 32 mm over the rack. It lifted the '
+             'plate 4 of 4 times and left it standing 0 of 4: it let go above the slot floor and the plate fell flat '
+             '(section 6). Those runs\' logs and films are in an off-repo bundle, not in git, so they are not charted '
+             'here.</p>')
+    h.append('<p><b>What the real plate changed: nothing yet.</b> No program number was changed; '
+             '<code>skill_rack.json</code> stays at version 1. The HD-EPIC plate agrees with the skill on the wait '
+             f'({hd["release_wait_s"]["low"]}–{hd["release_wait_s"]["high"]} s against {pm["release_wait_s"]} s) and '
+             f'its bracket for the last descent ({hd["final_descent_speed_mps"]["low"]:.2f}–'
+             f'{hd["final_descent_speed_mps"]["high"]:.2f} m/s) contains the skill\'s {pm["final_descent_speed_mps"]} '
+             'm/s. It differs on '
+             'height and speed: this person carried the plate lower and 3–6 times faster than the V2D pot and cups. '
+             'One plate from one person is not enough to change a skill. That video also gave neither the rack\'s '
+             'top (its points merge with the other plates) nor the turn (the plate\'s orientation was not '
+             'estimated).</p>')
+    h.append('<p class="muted" style="font-size:14px">Reproduce: in so101-viz <code>v2d_demo/</code>, '
+             '<code>python3 extract_rack.py --meshes &lt;v2d-track3&gt;/meshes/library_v2</code>; then, from this '
+             'repository, <code>MUJOCO_GL=egl python docs/audit-2026-12-15/appendix/make_plate_example.py --v2d-demo '
+             '&lt;so101-viz&gt;/v2d_demo</code>. It writes <code>data/example_plate.json</code> and '
+             '<code>data/example_plate_stream.csv</code>. The HD-EPIC numbers are from '
+             '<code>v2d_demo/hdepic/results/plate1_*_v1.json</code>; the video itself is not in git.</p>')
+
     h.append('<h2 id="sources">Sources</h2><p class="muted" style="font-size:14px">'
              'Contest: <code>aebatirel/v2d-track3</code>, branch <code>claude/charming-goldberg-glc1xi</code> '
              '(journey report of 6 Nov, sections 1–14; the upload timeline; STATUS of 27 Nov with the nine-hand '
@@ -848,10 +1002,10 @@ def build():
              '(<code>data/ep11_video_outputs.npz</code>, <code>demo_ep11.json</code>, <code>check_vs_mocap_ep11.json</code>, '
              '<code>extract_demo.py</code>, <code>sim/pick_place.py</code>, <code>sim/demo_motion.py</code>, '
              '<code>home/planner.py</code>, <code>executor.py</code>, <code>test_in_sim.py</code>, '
-             '<code>simrig.py</code>), re-run with <code>docs/audit-2026-12-15/appendix/make_example.py</code>. The Adeept arm is in no repository and is '
+             '<code>simrig.py</code>), re-run with <code>docs/audit-2026-12-15/appendix/make_example.py</code>. Appendix B: the same commit (<code>data/ep27_*, ep12_*, ep13_*.npz</code>, <code>extract_rack.py</code>, <code>skill_rack.json</code>, <code>hdepic/</code>, <code>home/plateplan.py</code>, <code>sideplan.py</code>, <code>plate.py</code>, <code>plate_sim.py</code>), re-run with <code>appendix/make_plate_example.py</code>. The Adeept arm is in no repository and is '
              'not covered. Page source: <code>docs/audit-2026-12-15/</code> in v2d-track3.</p>')
     h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; no new experiments were run for this '
-             'page, apart from the re-run in Appendix A.</footer></main><div id="tip" role="tooltip"></div>')
+             'page, apart from the re-runs in Appendices A and B.</footer></main><div id="tip" role="tooltip"></div>')
     h.append(f'<script>{JS}</script></body></html>')
     return ''.join(h)
 
