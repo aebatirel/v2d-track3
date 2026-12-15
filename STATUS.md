@@ -20,7 +20,7 @@
   recorded `send_action` stream (seed 1 re-run on the kit's simulated rig, CPU). Appendix B (Roman): the plate, the
   same chain from V2D pot/cup episodes 27, 12, 13 through `skill_rack.json` to `plateplan.py` and the commands
   (seed 23000 re-run on the simulated rig: placed), compared with the HD-EPIC plate (a check only; no program reads
-  it). Details in `docs/work-log.md`.
+  it); live version 1797340519-0582. Details in `docs/work-log.md`.
 
 ## 2026-10-30 ~06:40 UTC: batch 2 generative probe done ($4.36, box destroyed; results [D])
 Report: `docs/research/mesh-2026-10-26/results/gen-probe/README.md`. Code: `docs/research/mesh-2026-10-26/gen/`.

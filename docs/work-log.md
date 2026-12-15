@@ -5480,4 +5480,5 @@ arm and a no-policy replay floor to stage B.
 - Simulated plate vs plan: median 5 mm; max 46 mm on the steep turn-up, where it runs ~0.5 s ahead of my time
   alignment (10 mm max with that shift).
 - Page: Appendix B with flow figure 16, carry chart 17 (hover and table view), two tables and a 5-command table.
-  Outputs `data/example_plate.json` (31 KB), `data/example_plate_stream.csv` (83 KB). Cost $0.
+  Outputs `data/example_plate.json` (31 KB), `data/example_plate_stream.csv` (83 KB). Republished: version
+  1797340519-0582. Cost $0.
