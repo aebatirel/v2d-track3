@@ -1,5 +1,18 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-19 ~UTC: review of Roman's points from the 18 Dec meeting (CPU, $0; no boxes running)
+- Page unchanged (live 1797340519-0582, no comment threads). Write-up: `docs/audit-2026-12-15/review-2026-12-18/`.
+- "Jumps" = Figure 15 (simulated ep 11 command stream). Mostly fast short moves and planned stops; one real snap
+  [M]: at the join from `move_joints(q_above)` to the next `line()`, 0.53-2.09 deg in one 10 ms sample in 10 of 12
+  pick-place seeds (none in plate plans). Cause tested [M]: `line()` starts from the hand's actual position, so the
+  first IK tick re-balances q_above's position/orientation trade. Setting `p_target` to the IK target after the
+  joint move (monkeypatch, so101-viz untouched) cuts the worst one-sample speed change from 53-209 to 1-27 deg/s,
+  12/12 still succeed, placement within 0.2 mm. Not applied to the kit yet (read-only here).
+- "Accumulation" = Figure 17: the end stops are planned (hover wait, operator pause, slow insert); real runs 5-8
+  outcome hinged on release height (+7 mm fell, -4 mm stayed), not path shape. Blending with `flow()` is the test.
+- Real arm tracking [M]: median TCP error ~1 mm; 20-22 mm only as servo lag in fast approach/return.
+- DS (SEDS/LPV-DS), k-NN, RTC, Kalman: cross-checked with literature; proposed experiments in the write-up.
+
 ## 2026-12-15 ~09:00 UTC: architecture audit page for Roman and the team (CPU, $0; no boxes running)
 - Owner asked for a detailed, diagram-led report: what we built, what worked and why, the contest pipeline, what ran on
   the real SO-101 vs in simulation, what helped most, and costs. Roman asked for an audit of every module and two

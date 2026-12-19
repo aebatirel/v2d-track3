@@ -5482,3 +5482,18 @@ arm and a no-policy replay floor to stage B.
 - Page: Appendix B with flow figure 16, carry chart 17 (hover and table view), two tables and a 5-command table.
   Outputs `data/example_plate.json` (31 KB), `data/example_plate_stream.csv` (83 KB). Republished: version
   1797340519-0582. Cost $0.
+
+### 19 Dec 2026 — review of Roman's meeting points (18 Dec) on the audit page
+- Owner shared the meeting recording and transcript (private; not committed). Frames show Roman's "jumps" remark on
+  Figure 15 (Appendix A command stream, simulated rig) and "motion accumulation" on Figure 17 (plate hover/insert).
+- `review-2026-12-18/scan_snaps.py` (so101-viz 86b9dcc, CPU, ~3 min): pick-place seeds 1-12 have one single-sample
+  approach snap in 10 seeds (0.53-2.09 deg, 53-209 deg/s speed change); plate seeds 23000-23005: none.
+- `fix_test.py base|fix`: with `p_target` set to the IK target after `move_joints`, worst approach speed change per
+  sample 1-27 deg/s (was 53-209); 12/12 success both ways; place error within 0.2 mm. Hypothesis confirmed in sim;
+  not applied to so101-viz (read-only from here); a kit session should commit it and re-run test_in_sim.
+- `real_arm_tracking.py` on the export branch `claude/plate-real-export-2026-12-15` (cd96e83/7e407e1), runs 5-8:
+  commanded vs measured TCP median ~1 mm, 20-22 mm max in fast approach/return (corr with speed 0.88-0.92); plan
+  files show an alternating 0/0.8 mm row pattern (likely resampling; not checked). Release height decided the
+  outcome: +7 mm (runs 5, 6) fell, -4 mm (runs 7, 8) stayed leaning.
+- Literature checked: SEDS (T-RO 2011), LPV-DS (CoRL 2018), catching in flight (T-RO 2014), real-time chunking
+  (2025), MCNN (2024). The k-NN paper Roman cited was not identified. Cost $0.
