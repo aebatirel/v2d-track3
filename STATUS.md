@@ -12,6 +12,9 @@
   outcome hinged on release height (+7 mm fell, -4 mm stayed), not path shape. Blending with `flow()` is the test.
 - Real arm tracking [M]: median TCP error ~1 mm; 20-22 mm only as servo lag in fast approach/return.
 - DS (SEDS/LPV-DS), k-NN, RTC, Kalman: cross-checked with literature; proposed experiments in the write-up.
+- Owner approved: added as Appendix C on the public page (figures 18-19, three tables; recorder
+  `appendix/make_review.py`, data `data/review_2026_12_18.json`). Corrected the page's plate count: 2/4 left in the
+  slot, leaning, none upright (was "seated 0/4"). Live version 1797671645-8c0c.
 
 ## 2026-12-15 ~09:00 UTC: architecture audit page for Roman and the team (CPU, $0; no boxes running)
 - Owner asked for a detailed, diagram-led report: what we built, what worked and why, the contest pipeline, what ran on

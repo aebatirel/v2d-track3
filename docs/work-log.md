@@ -5497,3 +5497,14 @@ arm and a no-policy replay floor to stage B.
   outcome: +7 mm (runs 5, 6) fell, -4 mm (runs 7, 8) stayed leaning.
 - Literature checked: SEDS (T-RO 2011), LPV-DS (CoRL 2018), catching in flight (T-RO 2014), real-time chunking
   (2025), MCNN (2024). The k-NN paper Roman cited was not identified. Cost $0.
+
+### 19 Dec 2026 ~09:15 UTC — audit page: Appendix C (owner approved)
+- New recorder `docs/audit-2026-12-15/appendix/make_review.py` (so101-viz 86b9dcc + export branch 7e407e1; CPU,
+  185 s): pick-place seeds 1-12 as committed and with the start-point fix (monkeypatch), plate_sim seeds
+  23000-23005 scan, real runs 5-8 as run. Output `data/review_2026_12_18.json` (35 KB). Same numbers as the
+  scratch runs: snap 53-209 deg/s in 10/12 seeds -> 1-27 with the fix; 12/12 success; plate plans 3.6-5.5 deg/s.
+- Page: Appendix C (C.1 snap chart fig 18 + seed table; C.2 real plate chart fig 19 with runs 5-8 and the fig 17
+  plan, run table, tracking; C.3 ideas table with sources). Corrected the plate count in the tiles, the real-vs-sim
+  table, the success chart (2/4 left in the slot, leaning) and Appendix B's text. Fixed the plate chart's aria
+  label (dropped "go straight down"). Checks: no new layout flags, tooltips work, light and dark clean, narrow
+  420 px. Published: version 1797671645-8c0c (commit 68c6a325). Cost $0.
