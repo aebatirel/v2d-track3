@@ -515,5 +515,128 @@ def plate_chart(ex):
     return _svg(W, H, 'Height of the dish\'s centre above where it ends up in the rack, in dish heights, over the '
                 'carry: three V2D videos (a pot and two cups), the real plate from HD-EPIC (measured frames only), '
                 f'and the robot plan. The robot lifts and turns first, carries flat at {pl["peak_over_D"]:.2f} D, '
-                'stops above the slot and lowers slowly; the people turn while moving and go straight down.',
+                'stops above the slot and lowers slowly; the people turn while moving.',
                 ''.join(p), 720) + table
+
+
+# ---------------------------------------------------------------------------------------------------- appendix C
+def snap_chart(rv):
+    """Appendix C: the fastest arm joint's speed around the join from the joint move to the straight move above the
+    cup (seed 1, 100 Hz plan), as committed and with the start-point fix."""
+    b, f = rv['snap']['trace']['base'], rv['snap']['trace']['fix']
+    J = rv['snap']['seed1_join']
+    W, H = 1040, 330
+    ml, mr, mt, mb = 64, 24, 30, 46
+    pw, ph = W - ml - mr, H - mt - mb
+    x0, x1, y0, y1 = 2.6, 4.6, 0, 100
+    X = lambda v: ml + pw * (v - x0) / (x1 - x0)
+    Y = lambda v: mt + ph * (1 - (v - y0) / (y1 - y0))
+    poly = lambda ts, vs: ' '.join(f'{X(a):.1f},{Y(c):.1f}' for a, c in zip(ts, vs))
+    p = []
+    tj = J['t_s']
+    p.append(f'<rect x="{X(x0):.1f}" y="{mt}" width="{X(tj - 0.005) - X(x0):.1f}" height="{ph}" class="segb"/>')
+    p.append(f'<text x="{(X(x0) + X(tj)) / 2:.1f}" y="{mt - 10}" class="axis" text-anchor="middle">joint move to '
+             'above the cup (ends at rest)</text>')
+    p.append(f'<text x="{(X(tj) + X(x1)) / 2:.1f}" y="{mt - 10}" class="axis" text-anchor="middle">straight move down '
+             'to the pre-grasp</text>')
+    for v in (0, 25, 50, 75, 100):
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{v}°/s</text>')
+    for k in range(5):
+        v = x0 + 0.5 * k
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{v:.1f} s</text>')
+    p.append(f'<text x="{ml + pw / 2}" y="{H - 6}" class="axis" text-anchor="middle">plan time, seed 1 (the plan runs '
+             'at 100 Hz; the arm gets it at half speed)</text>')
+    p.append(f'<polyline points="{poly(b["t"], b["fastest_joint_deg_s"])}" class="ln1"/>')
+    p.append(f'<polyline points="{poly(f["t"], f["fastest_joint_deg_s"])}" class="ln2"/>')
+    pk = max(b['fastest_joint_deg_s'])
+    dl = J['after'][1] - J['before'][1]
+    de = J['after'][2] - J['before'][2]
+    p.append(f'<text x="{X(tj) + 10:.1f}" y="{Y(pk) + 12:.1f}" class="ann">one 10 ms sample, from rest: shoulder lift '
+             f'<tspan class="annb">{dl:+.2f}°</tspan>, elbow <tspan class="annb">{de:+.2f}°</tspan>'.replace('-', '−')
+             + '</text>')
+    p.append(f'<text x="{X(tj) + 10:.1f}" y="{Y(pk) + 28:.1f}" class="ann">({pk:.0f}°/s for one sample); with the fix '
+             'the arm stays at rest</text>')
+    for i in range(len(b['t'])):
+        t = b['t'][i]
+        tip = (f'{t:.2f} s\nas committed: {b["fastest_joint_deg_s"][i]:.1f}°/s\nwith the fix: '
+               f'{f["fastest_joint_deg_s"][i]:.1f}°/s')
+        w = pw / (len(b['t']) - 1)
+        p.append(f'<rect x="{X(t) - w / 2:.1f}" y="{mt}" width="{w:.1f}" height="{ph}" class="hit" tabindex="-1" '
+                 f'data-tip="{esc(tip)}"/>')
+    rows = ''
+    ix = [i for i in range(len(b['t'])) if round(b['t'][i] * 100) % 20 == 0 or abs(b['t'][i] - tj) < 0.025]
+    for i in ix:
+        rows += (f'<tr><td>{b["t"][i]:.2f}</td><td>{b["fastest_joint_deg_s"][i]:.1f}</td>'
+                 f'<td>{f["fastest_joint_deg_s"][i]:.1f}</td></tr>')
+    table = ('<details class="tv"><summary>The curves as a table (°/s)</summary><div class="tw"><table class="num">'
+             '<thead><tr><th>Plan time s</th><th>As committed</th><th>With the fix</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div></details>')
+    return _svg(W, H, 'Speed of the fastest arm joint around the join between the joint move and the straight move '
+                f'above the cup, seed 1. As committed, one sample jumps to {pk:.0f} degrees per second from rest; with '
+                'the start-point fix the arm stays at rest through the join.', ''.join(p), 720) + table
+
+
+def real_plate_chart(rv, ex):
+    """Appendix C: the real side-pinch plate runs 5-8 as run (13 Dec), height above the final rest in plate
+    diameters over the share of the carry (operator pause removed), with the simulated brim-grasp plan of Figure 17."""
+    runs = {r['run']: r for r in rv['real']}
+    pp = ex['plan']['path']
+    W, H = 1040, 380
+    ml, mr, mt, mb = 104, 24, 34, 46
+    pw, ph = W - ml - mr, H - mt - mb
+    y0, y1 = -1.05, 1.75
+    X = lambda v: ml + pw * v
+    Y = lambda v: mt + ph * (1 - (v - y0) / (y1 - y0))
+    poly = lambda us, vs: ' '.join(f'{X(a):.1f},{Y(c):.1f}' for a, c in zip(us, vs))
+    p = []
+    s8 = runs[8]['segment_start_share']
+    segs = [(0.0, s8['carry'], 'turn up'), (s8['carry'], s8['hover'], 'carry over the rack'),
+            (s8['hover'], s8['insert'], 'hover'), (s8['insert'], 1.0, 'insert')]
+    for k, (a, c, lab) in enumerate(segs):
+        if k % 2 == 0:
+            p.append(f'<rect x="{X(a):.1f}" y="{mt}" width="{X(c) - X(a):.1f}" height="{ph}" class="segb"/>')
+        p.append(f'<text x="{(X(a) + X(c)) / 2:.1f}" y="{mt - 10}" class="axis" text-anchor="middle">{lab}</text>')
+    for v in (-1, -0.5, 0, 0.5, 1, 1.5):
+        lab = 'rest, in the slot' if v == 0 else f'{v:+g} D'.replace('-', '−')
+        p.append(f'<line x1="{ml}" x2="{W - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>')
+        p.append(f'<text x="{ml - 8}" y="{Y(v) + 4:.1f}" class="axis" text-anchor="end">{lab}</text>')
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        p.append(f'<text x="{X(v):.1f}" y="{H - mb + 18}" class="axis" text-anchor="middle">{int(v * 100)} %</text>')
+    p.append(f'<text x="{ml + pw / 2}" y="{H - 6}" class="axis" text-anchor="middle">share of the carry time, from '
+             'lift to set-down (operator pause removed)</text>')
+    p.append(f'<polyline points="{poly(pp["share"], pp["rise_over_D"])}" class="ln3 thin"/>')
+    for k, cls in ((5, 'ln2'), (6, 'ln2'), (7, 'ln1'), (8, 'ln1')):
+        p.append(f'<polyline points="{poly(runs[k]["share"], runs[k]["height_D"])}" class="{cls}"/>')
+    p.append(f'<text x="{X(0.47):.1f}" y="{Y(0.9) - 10:.1f}" class="ann">runs 7, 8: stayed in the slot, leaning '
+             f'(peaks <tspan class="annb">{runs[7]["peak_D"]:.2f}</tspan>, <tspan class="annb">{runs[8]["peak_D"]:.2f} D</tspan>)</text>')
+    p.append(f'<text x="{X(0.47):.1f}" y="{Y(0.77) + 20:.1f}" class="ann">runs 5, 6: fell flat (peaks '
+             f'<tspan class="annb">{runs[5]["peak_D"]:.2f}</tspan>, <tspan class="annb">{runs[6]["peak_D"]:.2f} D</tspan>)</text>')
+    p.append(f'<text x="{X(0.42):.1f}" y="{Y(ex["plan"]["peak_over_D"]) - 10:.1f}" class="ann">simulated brim grasp '
+             f'(Figure 17), flat at <tspan class="annb">{ex["plan"]["peak_over_D"]:.2f} D</tspan></text>')
+
+    def near(us, vs, u, tol=0.03):
+        i = min(range(len(us)), key=lambda j: abs(us[j] - u))
+        return vs[i] if abs(us[i] - u) <= tol else None
+
+    fmt = lambda v: '–' if v is None else f'{v:.2f}'
+    for k in range(21):
+        u = k / 20
+        tip = (f'{u * 100:.0f} % of the carry\n'
+               + '\n'.join(f'run {n}: {fmt(near(runs[n]["share"], runs[n]["height_D"], u))} D' for n in (5, 6, 7, 8))
+               + f'\nsimulated plan: {fmt(near(pp["share"], pp["rise_over_D"], u))} D')
+        p.append(f'<rect x="{X(u) - pw / 40:.1f}" y="{mt}" width="{pw / 20:.1f}" height="{ph}" class="hit" '
+                 f'tabindex="-1" data-tip="{esc(tip)}"/>')
+    rows = ''
+    for k in range(11):
+        u = k / 10
+        rows += (f'<tr><td>{u * 100:.0f} %</td>'
+                 + ''.join(f'<td>{fmt(near(runs[n]["share"], runs[n]["height_D"], u))}</td>' for n in (5, 6, 7, 8))
+                 + f'<td>{fmt(near(pp["share"], pp["rise_over_D"], u))}</td></tr>')
+    table = ('<details class="tv"><summary>The curves as a table (plate diameters D above the rest)</summary>'
+             '<div class="tw"><table class="num"><thead><tr><th>Carry</th><th>Run 5</th><th>Run 6</th><th>Run 7</th>'
+             f'<th>Run 8</th><th>Simulated plan</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+    return _svg(W, H, 'Height of the real plate above where it ends up in the slot, in plate diameters, over the carry, '
+                'for real-arm runs 5 to 8 on 13 December, with the simulated plan of Figure 17. The real side pinch '
+                'carries the plate flat at about 0.8 to 0.9 D from 40 percent of the carry and does all the lowering '
+                'in the last 15 percent.', ''.join(p), 720) + table

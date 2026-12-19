@@ -98,6 +98,7 @@ svg.dg,svg.ch{display:block;width:100%;height:auto}
 .ch .segb{fill:var(--band)}
 .ch .ln1.thin{stroke-width:1.5}
 .ch .ln2.dash{stroke-dasharray:5 4}
+.ch .ln3.thin{stroke-width:1.5}
 .ch .pt2s{fill:var(--c2)}
 pre.code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:10px 14px;
 border-radius:6px;overflow-x:auto;margin:8px 0 14px;max-width:100%}
@@ -226,7 +227,8 @@ SUCCESS = [
         ('Bowl into or out of the tray, 8 Dec', 9, 11, 'real',
          '9-16 mm off target (one at 49 mm, still in the tray); 1 missed grasp; 1 stall stop, fixed after'),
         ('Plate lifted by the side pinch, 13 Dec', 4, 4, 'real', ''),
-        ('Plate left standing in the slot, 13 Dec', 0, 4, 'real', 'let go above the slot floor; it fell flat'),
+        ('Plate left in the slot, 13 Dec', 2, 4, 'real', 'runs 7-8 stayed, leaning on the next divider, none upright; '
+         'runs 5-6 were let go 7 mm above the floor and fell flat (Appendix C)'),
         ('Lid put on the pot unaided, 13 Dec evening', 0, 8, 'real',
          'run 2 reached the pot with help; runs 4-7 bus dropouts from a failing gripper servo; runs 8-9 on a '
          'weaker 5 V arm'),
@@ -248,6 +250,7 @@ def build():
     EXP = json.load(open(os.path.join(HERE, 'data', 'example_plate.json')))
     EXPR = list(csv.DictReader(open(os.path.join(HERE, 'data', 'example_plate_stream.csv'))))
     pf = figures.fig_plate(EXP)
+    RV = json.load(open(os.path.join(HERE, 'data', 'review_2026_12_18.json')))
     op = figures.fig_ops()
 
     h = []
@@ -273,7 +276,7 @@ def build():
              '<a href="#audit">3 Module audit</a><a href="#score">4 What moved the score</a>'
              '<a href="#latest">5 Latest architecture</a><a href="#lerobot">5 · LeRobot links</a><a href="#arm">6 Real arm vs simulation</a>'
              '<a href="#special">7 What made it work</a><a href="#cost">8 Compute and cost</a>'
-             '<a href="#limits">9 Limits and next steps</a><a href="#appendix">A · One skill end to end</a><a href="#appendix-b">B · The plate</a></nav>')
+             '<a href="#limits">9 Limits and next steps</a><a href="#appendix">A · One skill end to end</a><a href="#appendix-b">B · The plate</a><a href="#appendix-c">C · Review of 18 Dec</a></nav>')
 
     # ---- 1 glance
     h.append('<h2 id="glance">1. At a glance</h2><div class="tiles">')
@@ -285,7 +288,7 @@ def build():
         ('9 robot hands', f'followed our episode-27 reference after the contest, AUC 0.947–0.982 {M}', ''),
         ('299 / 300', f'SO-101 cup pick and place in MuJoCo, fresh random scenes, CPU, $0 {M}', ''),
         ('9 of 11', f'real SO-101 bowl moves finished on 8 Dec: webcam, planner, no learning {M}', ''),
-        ('Not yet', f'lid and plate on the real arm (13 Dec): plate lifted 4/4, seated 0/4; lid 0 of 8 runs, '
+        ('Not yet', f'lid and plate on the real arm (13 Dec): plate lifted 4/4, left in the slot 2/4, leaning; lid 0 of 8 runs, '
                     f'gripper servo failed {M}', 'warn'),
     ]
     for big, lab, cls in tiles:
@@ -563,7 +566,7 @@ def build():
          'works on the real arm', 'ok'),
         ('Lid onto the pot', 'our program 6/8; the other session\'s 99/100', '0 of 8 evening runs unaided; run 2 with help; '
          'gripper servo failed (13 Dec)', 'not yet', 'no'),
-        ('Plate into the rack', 'side pinch 3/12; brim grasp 90/100', 'lifted 4 of 4, seated 0 of 4 (13 Dec)',
+        ('Plate into the rack', 'side pinch 3/12; brim grasp 90/100', 'lifted 4 of 4; 2 of 4 stayed in the slot, leaning, none upright (13 Dec)',
          'not yet', 'no'),
         ('Pour; rice into the pot', '90/100; 6/6', 'not run', 'simulation only', 'sim'),
         ('Cup into cup; cup move', '11/12; 36/36', 'not run', 'simulation only', 'sim'),
@@ -574,7 +577,7 @@ def build():
         h.append(f'<tr><td>{t}</td><td>{s}</td><td>{r}</td><td><span class="st {cls}">{st}</span></td></tr>')
     h.append('</tbody></table></div>')
     h.append(fig(charts.success_chart(SUCCESS), 'Figure #. Each row is one frozen program on its own scenes, so '
-                 'rows are not a league table. Small samples get wide intervals: 6/8 and 0/4 say little on their '
+                 'rows are not a league table. Small samples get wide intervals: 6/8 and 2/4 say little on their '
                  'own. "Other session" marks programs on the original branch; the rest are on the home-kit '
                  'branch.'))
     h.append('<h3>What the real arm taught us</h3><ul>'
@@ -968,9 +971,8 @@ def build():
     h.append('<p><b>On the real arm</b> (13 Dec) the plate ran with the other plate planner, the side pinch '
              '(<code>sideplan.py</code>, for a rack whose dividers point at the robot). It reads only the last descent '
              'and the wait from the same skill file; its carry height is a fixed 32 mm over the rack. It lifted the '
-             'plate 4 of 4 times and left it standing 0 of 4: it let go above the slot floor and the plate fell flat '
-             '(section 6). Those runs\' logs and films are in an off-repo bundle, not in git, so they are not charted '
-             'here.</p>')
+             'plate 4 of 4 times. Two plates stayed in the slot, leaning on the next divider, and two fell flat after '
+             'being let go above the slot floor; none stood upright. Those runs, as run, are charted in Appendix C.</p>')
     h.append('<p><b>What the real plate changed: nothing yet.</b> No program number was changed; '
              '<code>skill_rack.json</code> stays at version 1. The HD-EPIC plate agrees with the skill on the wait '
              f'({hd["release_wait_s"]["low"]}–{hd["release_wait_s"]["high"]} s against {pm["release_wait_s"]} s) and '
@@ -988,6 +990,171 @@ def build():
              '<code>data/example_plate_stream.csv</code>. The HD-EPIC numbers are from '
              '<code>v2d_demo/hdepic/results/plate1_*_v1.json</code>; the video itself is not in git.</p>')
 
+    # ---- appendix C: review of 18 Dec
+    sn = RV['snap']
+    sb = [r for r in sn['seeds'] if r['mode'] == 'base']
+    sf = [r for r in sn['seeds'] if r['mode'] == 'fix']
+    snapped = [r for r in sb if r['approach_max_speed_change_deg_s'] > 30]
+    J = sn['seed1_join']
+    RR = {r['run']: r for r in RV['real']}
+    rng = lambda v, f='{:.0f}': f.format(min(v)) + '–' + f.format(max(v))
+    pe_d = max(abs(a['place_err_mm'] - c['place_err_mm']) for a, c in zip(sb, sf))
+    pl_w = [r['worst_speed_change_deg_s'] for r in sn['plate_seeds']]
+    h.append('<h2 id="appendix-c">Appendix C. Review of 18 Dec: the joins, the end of the carry, the real plate</h2>')
+    h.append('<p>On 18 Dec Roman went through this page in a call. He asked about two charts, Figures 15 and 17, and '
+             'proposed a different way to represent motion. This appendix answers with measurements. It ran on CPU in '
+             f'a cloud session ({sn["wall_s"] / 60:.0f} min, $0) on so101-viz commit <code>86b9dcc</code>. No kit file '
+             'was changed.</p>')
+    h.append('<h3>C.1 The steps in Figure 15</h3>')
+    h.append('<p>Most of what looks sharp in Figure 15 is planned: short, fast moves between stops, on a 36 s axis. '
+             'Examples are the descent onto the cup and the set-down. Two consecutive commands never differ by more '
+             'than 1.5° in any joint. But Roman\'s suspicion that the pieces do not click together is right at one '
+             'join.</p>')
+    h.append(f'<p>{M} A joint move brings the hand above the cup; a straight move then takes it down. At that join, '
+             f'in {len(snapped)} of 12 seeds, two joints step {rng([r["approach_max_speed_change_deg_s"] / 100 for r in snapped], "{:.1f}")}° '
+             'in a single 10 ms plan sample, starting from rest. In seed 1 the hand moves 1.85 mm. The cause: the joint '
+             'move ends at an IK solution that trades up to 2 mm of position for orientation on this 5-joint arm. The '
+             'straight move starts from where the hand actually is, not from the point that solution aimed at, so its '
+             'first IK step redoes that trade in one tick. The planner already avoids the same jump after its tracked '
+             'moves (<code>start_point</code>), but not after a joint move.</p>')
+    h.append(fig(withleg(charts.snap_chart(RV), [
+        (1, 'as committed'), (2, 'with the fix: start from the point the joint move was solved for')]),
+        'Figure #. The fastest arm joint\'s speed around the join, seed 1, in the 100 Hz plan. The shaded part is the '
+        'joint move. The spike is one sample wide. Hover for the values.'))
+    h.append('<div class="tw"><table class="num"><thead><tr><th>Seed</th>'
+             + ''.join(f'<th>{r["seed"]}</th>' for r in sb) + '</tr></thead><tbody>'
+             '<tr><td>Largest one-sample speed change in the approach, as committed (°/s)</td>'
+             + ''.join(f'<td>{r["approach_max_speed_change_deg_s"]:.0f}</td>' for r in sb) + '</tr>'
+             '<tr><td>The same, with the fix (°/s)</td>'
+             + ''.join(f'<td>{r["approach_max_speed_change_deg_s"]:.0f}</td>' for r in sf) + '</tr>'
+             '<tr><td>Placement error, as committed / with the fix (mm)</td>'
+             + ''.join(f'<td>{a["place_err_mm"]:.1f} / {c["place_err_mm"]:.1f}</td>' for a, c in zip(sb, sf))
+             + '</tr></tbody></table></div>')
+    h.append(f'<p><b>The fix, tested in simulation.</b> {M} With the fix, after a joint move to an IK solution, the '
+             'planner remembers the point that solution was aimed at, and the next straight move starts from there. '
+             'For this test it was applied as a patch at run time. Over the same 12 seeds, the largest one-sample speed change in the '
+             f'approach falls from {rng([r["approach_max_speed_change_deg_s"] for r in snapped])} °/s to '
+             f'{rng([r["approach_max_speed_change_deg_s"] for r in sf])} °/s. All 12 still place the cup, and placement '
+             f'moves by at most {pe_d:.1f} mm. The remaining changes, up to 27 °/s, were not traced. The brim-grasp plate '
+             f'plans have no such snap: their worst is {rng(pl_w, "{:.1f}")} °/s (seeds 23000–23005). The fix is not '
+             'committed in so101-viz yet, and the kit\'s 100-scene test should be re-run when it is.</p>')
+    h.append('<p>Low-pass filtering the commands, as suggested in the call, would also hide the snap. But it delays '
+             'every move and blurs the timing at contact and near obstacles. Fixing the join is better. A filter '
+             'remains a reasonable last guard in the executor.</p>')
+
+    h.append('<h3>C.2 The end of the carry (Figure 17) and the real plate runs</h3>')
+    h.append('<p>Roman read Figure 17 as the robot leaving motion pending at the end, where people spread it out. In '
+             'the simulated brim grasp the turn is done early (90 % by 15 % of the carry). What is left for the end is '
+             'planned: a stop above the slot, a wait, and a slow insert. The real side-pinch runs of 13 Dec, exported '
+             'since Appendix B was written, show the same thing more strongly. They hold the plate flat over the '
+             f'rack from about 40 % of the carry ({rng([RR[k]["hover_D"] for k in RR], "{:.2f}")} D above its final rest '
+             'while hovering) and do all the lowering in the last 15 %.</p>')
+    h.append(fig(withleg(charts.real_plate_chart(RV, EXP), [
+        (1, 'real arm, runs 7 and 8: stayed in the slot, leaning'), (2, 'real arm, runs 5 and 6: fell flat'),
+        (3, 'simulated brim-grasp plan (Figure 17)')]),
+        'Figure #. Height of the plate\'s centre above where it ends up in the slot, in plate diameters D (10.3 cm '
+        'real, 11.8 cm simulated), as run on 13 Dec. It is the forward kinematics of the measured joints, with the '
+        'plate held as the kit models it, logged at 6 Hz. The operator\'s pause above the slot is removed. Shaded: '
+        'run 8\'s segments; the other runs\' boundaries differ by at most 6 % of the carry. Below zero, the plate lies flat on the table '
+        'before it is turned up.'))
+    grip = {5: 'pinch 10 mm under the rim', 6: 'same, grasp tilted 35°', 7: 'pinch 13 mm under the rim, set deeper',
+            8: 'same as run 7'}
+    h.append('<div class="tw"><table class="num"><thead><tr><th>Run</th><th>Grip</th><th>Peak (D)</th>'
+             '<th>90 % turned at</th><th>Hover (D)</th><th>Operator pause</th><th>Lift to set-down</th>'
+             '<th>Plate\'s lowest point vs slot floor at release</th><th>After release</th></tr></thead><tbody>')
+    after = {5: 'tipped over about 3 s later', 6: 'fell flat 0.5 s later', 7: 'stayed, leaning', 8: 'stayed, leaning'}
+    for k in (5, 6, 7, 8):
+        r = RR[k]
+        h.append(f'<tr><td>{k}</td><td>{grip[k]}</td><td>{r["peak_D"]:.2f}</td><td>{r["turned_90_share"] * 100:.0f} %</td>'
+                 f'<td>{r["hover_D"]:.2f}</td><td>{r["pause_s"]:.1f} s</td><td>{r["carry_s"]:.1f} s</td>'
+                 f'<td>{r["release_lowest_minus_floor_mm"]:+.1f} mm'.replace('-', '−') + f'</td><td>{after[k]}</td></tr>')
+    h.append('</tbody></table></div>')
+    h.append(f'<p class="muted" style="font-size:14px">Times are at the default half speed. Runs 1–3 (brim grasp) '
+             'missed the grasp. In run 4 the pinch held, but a wrong grip threshold let go. Release height is the '
+             'kit\'s model of the plate in the hand against the rack file\'s floor guess. Source: the export on so101-viz branch '
+             '<code>claude/plate-real-export-2026-12-15</code> (<code>numbers.csv</code>, <code>events.csv</code>, '
+             'films).</p>')
+    h.append(f'<p>{M} <b>The outcome was decided by the release height, not by the path.</b> In runs 5 and 6 the jaws '
+             'opened with the plate about 7 mm above the slot floor, and it fell. In runs 7 and 8 it was lowered until its lowest point '
+             'was 4 mm below the floor guess, and it stayed in the slot, leaning on the next divider. <b>Correction:</b> '
+             'earlier versions of this page said "seated 0 of 4". By the films, 2 of 4 stayed in the slot and none '
+             'stood upright. Sections 1 and 6 now say so.</p>')
+    tm = [v for r in RR.values() for s_, v in r['tracking_mm'].items() if s_ in ('grasp', 'turn_up', 'carry', 'hover', 'insert', 'release')]
+    tf = [v for r in RR.values() for s_, v in r['tracking_mm'].items() if s_ in ('approach', 'return')]
+    h.append(f'<p>{M} The arm followed its commands closely. Between grasp and release, the hand was a median '
+             f'{rng([v["median"] for v in tm], "{:.1f}")} mm off per segment, at most {max(v["max"] for v in tm):.1f} mm. '
+             f'Only in the fast approach and return moves did it trail by up to {max(v["max"] for v in tf):.0f} mm, '
+             'which is servo lag. These are joint readings through the arm\'s model, so calibration error does not '
+             'show here.</p>')
+    h.append('<p><b>Spreading the motion, as Roman suggests</b> (a hypothesis). Start lowering during the carry, and '
+             'blend the hover into the insert with the kit\'s <code>flow()</code>, which the plate plans do not use. '
+             'The test: the plate simulator, 100 seeds, blended against the current plan, comparing success, time, '
+             'plate lean and contact with the fins. The risks are the plate swinging at the slot and a diagonal '
+             'descent clipping a fin. The release height above matters more and should be fixed first.</p>')
+
+    h.append('<h3>C.3 Dynamical systems and the other ideas</h3>')
+    h.append('<p>Roman proposed representing motions as dynamical systems, from Aude Billard\'s group at EPFL, and '
+             'asked whether that is worth doing. Our reading of the sources, and the test that would decide each '
+             'idea:</p>')
+    h.append('<div class="tw"><table><thead><tr><th>Idea</th><th>What the sources show</th><th>Where it would fit '
+             'here</th><th>Limits for us</th><th>Test that would decide</th></tr></thead><tbody>')
+    for row in [
+        ('Motions as dynamical systems (SEDS, LPV-DS)',
+         'A motion learned from a few demonstrations as a time-invariant system that provably converges to its '
+         'target from any start. It costs a few matrix products per tick, so CPU is enough. The same group used it to '
+         'catch thrown objects.',
+         'As the form of each library primitive (carry, hover, insert), in place of a few numbers and fixed curves. '
+         'It re-targets on its own if the slot is re-detected mid-carry.',
+         'It reacts only with live feedback, and our runs plan once, then play. Joins between primitives still need '
+         'care (C.1). Grasping and seating need force, and the SO-101 reads only position and load. It converges '
+         'precisely to a wrong target if perception or calibration is off, which is what failed on 13 Dec.',
+         'Fit an LPV-DS to the V2D carry tracks and run it closed-loop in the kit\'s simulator against the current '
+         'planner, on the same seeds, with start offsets and a slot moved mid-carry. Compare success, jerk and '
+         'time.'),
+        ('Nearest-neighbour action look-up',
+         'VINN (2021): look-up on good visual features competes with trained policies. MCNN (2024) combines '
+         'memory look-up with a network. The paper mentioned in the call was not identified.',
+         'Choosing a skill and its numbers from our demonstrations, on CPU. The skill files already work like a '
+         'look-up.',
+         'It needs demonstrations close to the new scene. We have few per skill.',
+         'Leave one V2D episode out, look it up from the others, and compare with the skill chosen by hand.'),
+        ('Smoothing a learned policy\'s output',
+         'Real-time chunking (Physical Intelligence, 2025): averaging overlapping action chunks gives smooth but '
+         'poor actions; fixing the join between chunks works better.',
+         'The same lesson as C.1, if a learned policy is added later.',
+         'Our planner is not a chunked policy today.', '–'),
+        ('Kalman filter for drift and wear',
+         'Standard state estimation; we did not check it against a specific robotics paper.',
+         'Tracking joint offsets and backlash between calibrations from where a camera sees the hand.',
+         'It needs a camera view of the hand good to about 1 mm.',
+         'Log the camera\'s hand position against forward kinematics over a session and fit offsets online. Does '
+         'the hover error fall below 2 mm?'),
+        ('Low-pass filter on the commands', '–', 'A last guard in the executor.',
+         'It delays every move and blurs timing at contact.',
+         'Filter the 30 Hz stream at a few Hz in simulation; measure placement and contact timing.'),
+    ]:
+        h.append('<tr>' + ''.join(f'<td>{"<b>" + x + "</b>" if i == 0 else x}</td>' for i, x in enumerate(row)) + '</tr>')
+    h.append('</tbody></table></div>')
+    h.append('<p class="muted" style="font-size:14px">Sources: Khansari-Zadeh and Billard, <a '
+             'href="https://infoscience.epfl.ch/record/166322">Learning stable nonlinear dynamical systems with '
+             'Gaussian mixture models</a>, IEEE T-RO 2011 (SEDS). Figueroa and Billard, <a '
+             'href="https://proceedings.mlr.press/v87/figueroa18a.html">A physically-consistent Bayesian non-parametric '
+             'mixture model for dynamical system learning</a>, CoRL 2018 (LPV-DS; code: <a '
+             'href="https://github.com/nbfigueroa/phys-gmm">phys-gmm</a>). Kim, Shukla and Billard, <a '
+             'href="https://infoscience.epfl.ch/record/198748">Catching objects in flight</a>, IEEE T-RO 2014. Pari et '
+             'al., <a href="https://arxiv.org/abs/2112.01511">The surprising effectiveness of representation learning '
+             'for visual imitation</a>, 2021 (VINN). Sridhar et al., <a '
+             'href="https://www.seas.upenn.edu/~dineshj/publication/sridhar-2024-memoryconsistent/sridhar-2024-memoryconsistent.pdf">'
+             'Memory-consistent neural networks for imitation learning</a>, 2024. Black, Galliker and Levine, <a '
+             'href="https://arxiv.org/abs/2506.07339">Real-time execution of action chunking flow policies</a>, '
+             '2025.</p>')
+    h.append('<p class="muted" style="font-size:14px">Reproduce: from this repository, <code>MUJOCO_GL=egl python '
+             'docs/audit-2026-12-15/appendix/make_review.py --v2d-demo &lt;so101-viz&gt;/v2d_demo --export '
+             '&lt;so101-viz&gt;/v2d_demo/results/plate_real_2026-12-13 --out docs/audit-2026-12-15/data</code>, '
+             'with the export branch checked out for the second path. It writes '
+             '<code>data/review_2026_12_18.json</code>. Notes and smaller scripts: '
+             '<code>docs/audit-2026-12-15/review-2026-12-18/</code>.</p>')
+
     h.append('<h2 id="sources">Sources</h2><p class="muted" style="font-size:14px">'
              'Contest: <code>aebatirel/v2d-track3</code>, branch <code>claude/charming-goldberg-glc1xi</code> '
              '(journey report of 6 Nov, sections 1–14; the upload timeline; STATUS of 27 Nov with the nine-hand '
@@ -1002,10 +1169,11 @@ def build():
              '(<code>data/ep11_video_outputs.npz</code>, <code>demo_ep11.json</code>, <code>check_vs_mocap_ep11.json</code>, '
              '<code>extract_demo.py</code>, <code>sim/pick_place.py</code>, <code>sim/demo_motion.py</code>, '
              '<code>home/planner.py</code>, <code>executor.py</code>, <code>test_in_sim.py</code>, '
-             '<code>simrig.py</code>), re-run with <code>docs/audit-2026-12-15/appendix/make_example.py</code>. Appendix B: the same commit (<code>data/ep27_*, ep12_*, ep13_*.npz</code>, <code>extract_rack.py</code>, <code>skill_rack.json</code>, <code>hdepic/</code>, <code>home/plateplan.py</code>, <code>sideplan.py</code>, <code>plate.py</code>, <code>plate_sim.py</code>), re-run with <code>appendix/make_plate_example.py</code>. The Adeept arm is in no repository and is '
+             '<code>simrig.py</code>), re-run with <code>docs/audit-2026-12-15/appendix/make_example.py</code>. Appendix B: the same commit (<code>data/ep27_*, ep12_*, ep13_*.npz</code>, <code>extract_rack.py</code>, <code>skill_rack.json</code>, <code>hdepic/</code>, <code>home/plateplan.py</code>, <code>sideplan.py</code>, <code>plate.py</code>, <code>plate_sim.py</code>), re-run with <code>appendix/make_plate_example.py</code>. Appendix C: the same commit and the branch <code>claude/plate-real-export-2026-12-15</code> (<code>7e407e1</code>, <code>v2d_demo/results/plate_real_2026-12-13/</code>), re-run with <code>appendix/make_review.py</code>. The Adeept arm is in no repository and is '
              'not covered. Page source: <code>docs/audit-2026-12-15/</code> in v2d-track3.</p>')
-    h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; no new experiments were run for this '
-             'page, apart from the re-runs in Appendices A and B.</footer></main><div id="tip" role="tooltip"></div>')
+    h.append('<footer>Built 15 Dec 2026 from the repositories\' own records; Appendix C added 19 Dec. No new '
+             'experiments were run for this page, apart from the re-runs in Appendices A and B and the simulated '
+             'tests in Appendix C.</footer></main><div id="tip" role="tooltip"></div>')
     h.append(f'<script>{JS}</script></body></html>')
     return ''.join(h)
 
