@@ -424,8 +424,12 @@ def weld_best_path(tk, items, seams):
     keys = sorted({it['seam'] for it in items}, key=lambda s: s)
     for it in items:
         ax0, ax1 = it['smp'][0]['axis'], it['smp'][-1]['axis']
-        Qi = line_ik(tk, it['smp'][0]['tip'], it['smp'][0]['tip'] - 0.015 * ax0, ax0, it['Q'][0], 4)
-        Qo = line_ik(tk, it['smp'][-1]['tip'], it['smp'][-1]['tip'] - 0.015 * ax1, ax1, it['Q'][-1], 4)
+        # approach and retract along the torch axis: 15 mm, or 10 mm where 15 is out of reach (v2, 21 Dec: near the
+        # base the wrist is close to its flex limit, and v1 dropped such seams from the path)
+        Qi = Qo = None
+        for L in (0.015, 0.010):
+            Qi = Qi or line_ik(tk, it['smp'][0]['tip'], it['smp'][0]['tip'] - L * ax0, ax0, it['Q'][0], 4)
+            Qo = Qo or line_ik(tk, it['smp'][-1]['tip'], it['smp'][-1]['tip'] - L * ax1, ax1, it['Q'][-1], 4)
         it['q_in'] = None if Qi is None else Qi[-1]
         it['q_out'] = None if Qo is None else Qo[-1]
     items = [it for it in items if it['q_in'] is not None and it['q_out'] is not None]
