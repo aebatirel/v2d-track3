@@ -5588,3 +5588,5 @@ arm and a no-policy replay floor to stage B.
   - the cross residual after a rigid fit gives sigma (V: ~1.3 mm per degree).
 - Plan written with hypotheses P1-P5 and falsification thresholds, equipment, procedure, risks and the build list.
   Nothing built for the real arm yet; waiting for the owner's go-ahead.
+- Code version: the runs used the working tree that was then committed unchanged as 70d96173 (`pen_predict.py`,
+  `preview_sheets.py`).
