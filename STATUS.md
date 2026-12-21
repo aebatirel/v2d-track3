@@ -1,5 +1,13 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-21: seam path test (welding and soldering) on the kit's simulated SO-101 (CPU, $0; no boxes running)
+- Owner asked to run it. Code `docs/research/seam-2026-12-21/seam_test.py`; four runs (tool neck bent 0, 22, 45,
+  90 deg) started at commit 0acce5f5, logs and JSON in `docs/research/seam-2026-12-21/results/mount_<b>/`.
+- So far [M]: a straight tool reaches none of the five fillet seams (the 5-joint arm keeps a roll-axis tool in its
+  vertical plane); bent necks reach some seams each, none all. Execution goes through the kit's `Executor` (static
+  tip error 0.6 mm vs 11.8 mm for a plain stream without its sag correction).
+- Next: collect results, write `docs/research/seam-2026-12-21/README.md`, report to the owner.
+
 ## 2026-12-19 ~UTC: review of Roman's points from the 18 Dec meeting (CPU, $0; no boxes running)
 - Page unchanged (live 1797340519-0582, no comment threads). Write-up: `docs/audit-2026-12-15/review-2026-12-18/`.
 - "Jumps" = Figure 15 (simulated ep 11 command stream). Mostly fast short moves and planned stops; one real snap

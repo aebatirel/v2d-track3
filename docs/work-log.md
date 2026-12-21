@@ -5521,3 +5521,12 @@ arm and a no-policy replay floor to stage B.
   so a tool along the wrist-roll axis stays in the arm's vertical plane; the 10 deg push angle needs it out of that
   plane, and wrist flex hits its 95 deg limit pointing straight down near the base. The 45 deg bent neck reaches
   S1 and S3 exactly.
+- Fixes before the final runs (21 Dec): object body in the rig scene needed explicit inertia (crash on mounts 0 and
+  90); the 10 deg tolerance IK got a weak pull term toward the exact axis (without it, tolerance runs covered less
+  than exact ones and ran 5x slower); a turntable part was added (rotate the part about (0.21, 0), list the angles
+  that make each straight seam fully reachable).
+- Execution [M]: an isolated hold test showed 11.8 mm static tip error with my plain 30 Hz stream (gravity sag:
+  lift 0.6-0.7 deg, elbow 1.6 deg low), 0.6 mm through the kit's `Executor` (its integral sag correction) with the
+  fitted servos and 0.3 mm with ideal servos. Execution now goes through the `Executor`; the plain stream stays as
+  a comparison row. Earlier runs were killed before writing anything (buffered output). Restarted at commit 0acce5f5
+  with `python -u`.
