@@ -1,5 +1,16 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-21: real pen trace, planned (CPU, $0; nothing run on the real arm)
+- Owner asked for the plan. `docs/research/pen-trace-2026-12-21/PLAN.md`; predictions `pen_predict.py` ->
+  `results/pen_predict.json`; layout figure `figures/sheets_preview.png`.
+- Design: a printed 45 deg holder with a gravity-fed fineliner; sheet V (pen vertical, 4 lines + crosses) and sheet W
+  (pen along the torch axis, seams S1-S3). Each line is drawn once uncorrected; every correction is scored from that
+  drawing plus the crosses; round 2 draws corrected copies to check it.
+- [M] Predictions: the two-point correction leaves 0.13-0.43 mm median at any joint-offset sigma 0.5-4 deg; one-point
+  0.3-0.6 mm at sigma <= 1 deg, ~2 mm at 4 deg. A vertical pen cannot reach within ~16.5 cm of the base.
+- Next, on the owner's go-ahead: build the holder (3D build), sheet PDFs, `pen.py` (kit style, --sim rehearsal),
+  `measure.py` (validated on synthetic photos), and a run sheet.
+
 ## 2026-12-21: seam path test (welding and soldering) on the kit's simulated SO-101 (CPU, $0; no boxes running)
 - Done. Write-up `docs/research/seam-2026-12-21/README.md`; code `seam_test.py`, `analysis.py`, `render.py`;
   results in `results/` (v1 at 0acce5f5, v2 at 2733c45e). Not on the audit page.

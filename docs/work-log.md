@@ -5563,3 +5563,28 @@ arm and a no-policy replay floor to stage B.
 - Payload: vendor figure about 500 g (Robotics Center and Seeed spec pages; not measured).
 - Write-up `docs/research/seam-2026-12-21/README.md` with a rendered figure; it includes the correction of my chat
   claim that the wrist's free turn could smooth the joints (5 joints, 5 constraints: no spare freedom).
+
+### 21 Dec 2026 — real pen trace: plan (owner asked "Plan real pen trace")
+- Read the kit's real-run guide and code (so101-viz 86b9dcc, read-only):
+  - `REAL_RUN.md`, `kitrun.py` (`--check`, `feel`, `HoldingExecutor`), `auto.py` (`open_arm`, `go_rest` refuses
+    while the jaws hold something; at rest the gripper hangs near the table, so a tool needs a raised tool pose);
+  - step 1's note: the jaw tip reads the table "within about 1 cm".
+- Gripper geometry from the model: the jaws close along gripper x; each finger is 18 mm wide (y) and 44 mm long; the
+  TCP sits at the fixed jaw's face. The holder puts the pen axis mid-gap (x = -2 mm) and leans the sleeve 45 deg
+  toward +y.
+- `docs/research/pen-trace-2026-12-21/pen_predict.py`, on the cloud container (4 CPUs, $0):
+  - reach: 154 s;
+  - layout, track and mc: 55 s.
+- [M] Reach: a vertical pen cannot reach within ~16.5 cm of the base (wrist flex limit), so the near seam goes only
+  on sheet W.
+- First layout (seam positions, 3 copies per line) replaced by two sheets with one uncorrected line each plus
+  corrected copies. All lines, crosses and copies are feasible.
+- [M] Tracking (fitted servos, 30 Hz): mark cross-track median 0.05-0.14 mm (V), 0.10-0.41 mm (W); max 0.6-1.9 mm.
+  Speed CV over 1 s: 3.6-7.7 % (V), 3.8-15 % (W, S1).
+- [M] Monte Carlo (400 draws per sigma; holder 0.5 mm / 1 deg, photo 0.15 mm):
+  - two-point correction: 0.13-0.43 mm median at any sigma 0.5-4 deg;
+  - one-point: 0.3-0.4 mm at 0.5 deg, 0.9-1.2 mm at 2 deg, 1.8-2.4 mm at 4 deg;
+  - quadratic map: 0.15-1.6 mm;
+  - the cross residual after a rigid fit gives sigma (V: ~1.3 mm per degree).
+- Plan written with hypotheses P1-P5 and falsification thresholds, equipment, procedure, risks and the build list.
+  Nothing built for the real arm yet; waiting for the owner's go-ahead.
