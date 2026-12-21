@@ -5508,3 +5508,16 @@ arm and a no-policy replay floor to stage B.
   table, the success chart (2/4 left in the slot, leaning) and Appendix B's text. Fixed the plate chart's aria
   label (dropped "go straight down"). Checks: no new layout flags, tooltips work, light and dark clean, narrow
   420 px. Published: version 1797671645-8c0c (commit 68c6a325). Cost $0.
+
+### 21 Dec 2026 — seam path test (welding and soldering) on the kit's simulated SO-101, started
+- Owner asked to run the seam-path test proposed in chat: can the SO-101 hold a welding torch or soldering iron on a
+  seam, what is the best path, and how closely does the simulated arm follow it. CPU in the cloud session, $0.
+- Code: `docs/research/seam-2026-12-21/seam_test.py` (uses so101-viz `v2d_demo` at 86b9dcc, read-only: `home/rig.py`
+  model, `home/simrig.py` rig with servo='fitted'). Four parallel runs, one per tool mount (neck bent 0, 22, 45, 90
+  deg): `MUJOCO_GL=egl python seam_test.py --v2d-demo <so101-viz>/v2d_demo --out results/mount_<b> --mounts <b>`;
+  logs `results/mount_<b>.log`.
+- First check [M]: a straight tool (0 deg) reaches none of the five fillet seams even with a 10 deg tolerance cone
+  (300 random IK starts on S2: best 0.47 mm / 13.3 deg). Reason: the lift, elbow and wrist-flex axes are parallel,
+  so a tool along the wrist-roll axis stays in the arm's vertical plane; the 10 deg push angle needs it out of that
+  plane, and wrist flex hits its 95 deg limit pointing straight down near the base. The 45 deg bent neck reaches
+  S1 and S3 exactly.
