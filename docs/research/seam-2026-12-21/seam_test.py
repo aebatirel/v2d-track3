@@ -46,6 +46,7 @@ ap.add_argument('--best-mount', type=float, default=None, help='mount for parts 
 a = ap.parse_args()
 sys.path.insert(0, a.v2d_demo)
 from home.rig import Kin, arm_spec  # noqa: E402
+from home.executor import Abort, Executor  # noqa: E402
 from home.simrig import REST_POSES, SimRig  # noqa: E402
 
 T0 = time.time()
@@ -227,7 +228,9 @@ class ToolKin:
             r = (tp - p) / 0.001
             if tol_deg == 0:
                 return np.r_[r, (u - ax) / 0.01745]
-            return np.r_[r, max(0.0, np.linalg.norm(u - ax) - chord) / 0.01745]
+            # outside the cone: a full penalty; inside: a weak pull towards the exact axis, so the slack is used
+            # only where the exact axis cannot be reached (otherwise the solver drifts along the cone's edge)
+            return np.r_[r, max(0.0, np.linalg.norm(u - ax) - chord) / 0.01745, 0.1 * (u - ax) / 0.01745]
 
         q0 = np.clip(q0, self.lo, self.hi)
         s = least_squares(res, q0, bounds=(self.lo, self.hi), xtol=1e-10, ftol=1e-10, max_nfev=200)
@@ -336,17 +339,21 @@ def weld_feasibility(beta, tol_deg):
                             stop=('no IK solution at the start' if best is None else best['why'])))
         else:
             arcs = []          # (start deg, direction, arc deg reached, Q, samples)
+            starts_ok = set()
             for th0 in range(0, 360, 30):
                 for dr in (1, -1):
                     smp = seam_samples(s, dr, np.radians(th0), 360)
                     for q0 in branches(tk, smp[0]['tip'], smp[0]['axis'], tol_deg):
+                        if tk.clearance(q0) >= CLEAR:
+                            starts_ok.add(th0)
                         Q, why = follow(tk, smp, q0, tol_deg)
                         if len(Q) > 1:
                             arcs.append((th0, dr, 360.0 * (len(Q) - 1) / (len(smp) - 1), Q, smp[:len(Q)]))
             best = max([x[2] for x in arcs], default=0.0)
             cover = circle_cover(arcs)
             out.append(dict(seam=s['name'], coverage=best / 360.0, longest_arc_deg=round(best, 1),
-                            segments_to_close=None if cover is None else len(cover)))
+                            segments_to_close=None if cover is None else len(cover),
+                            torch_poses_ok_at_deg=sorted(starts_ok)))
             if cover:
                 for k, (th0, dr, arc, Q, smp) in enumerate(cover):
                     items.append(dict(seam=f'{s["name"]} part {k + 1}', dir=dr, Q=Q, smp=smp, arc=(th0, dr, arc)))
@@ -630,50 +637,78 @@ def solder_trajectory(tk, seq):
     return np.array(Q), lab
 
 
-def run_on_rig(beta, geoms, Q, servo, bus, seed=7):
-    """Stream Q (100 Hz plan) to the simulated rig at the bus's pace (30 Hz commands), perfect calibration. Returns
-    the plan time of each recorded sample and the arm's true joints (100 Hz)."""
+def run_on_rig(beta, geoms, Q, servo, bus, mode='executor', seed=7):
+    """Run Q (100 Hz plan, full speed) on the simulated rig with its true joint map (perfect calibration).
+    mode 'executor': the kit's Executor (30 Hz, reads the encoders every tick, adds back the gravity sag with its
+    integral term on slow joints, slows the plan if ticks come too slowly). mode 'stream': the plan sent at 30 Hz with
+    no correction. Returns the arm's true joints at 100 Hz, the plan index at each of those samples, and any abort."""
 
     def scene(spec, rng, clear):
         add_tool(spec, beta, 0)
         add_geoms(spec, geoms, 0)
         ob = spec.worldbody.add_body(name='object', pos=[-0.15, 0.25, 0.016])
+        ob.explicitinertial = True
+        ob.mass, ob.inertia = 0.02, [3e-6, 3e-6, 3e-6]
         ob.add_freejoint()
         ob.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.015] * 3, rgba=[0.8, 0.2, 0.2, 1], mass=0.02)
         return dict(obj_xy=(-0.15, 0.25), dims=dict(height=0.03, width=0.03, length=0.03), shape='box',
                     colour='red', mu_grip=0.8, sticker_ok=lambda p: True)
 
-    rig = SimRig(seed, scene=scene, servo=servo, bus=bus, rest=np.r_[Q[0], Kin().q_for_gap(JAW_GAP)])
     jaw = Kin().q_for_gap(JAW_GAP)
+    rig = SimRig(seed, scene=scene, servo=servo, bus=bus, rest=np.r_[Q[0], jaw])
     rec = []
     t0 = rig.clock.now()
     rig.on_step.append(lambda r: rec.append((r.d.time - t0, r.d.qpos[:5].copy()))
                        if int(round(r.d.time / r.m.opt.timestep)) % 5 == 0 else None)
-    T = len(Q) * 0.01
-    t = 0.0
-    while t < T + 1.0:
-        i = min(int(t / 0.01), len(Q) - 1)
-        rig.arm.send(rig.truth.to_action(np.r_[Q[i], jaw]))
-        t = max(t + 1 / 30, rig.clock.now() - t0)
-        rig.clock.sleep_until(t0 + t)
+    aborted = None
+    if mode == 'executor':
+        ex = Executor(rig.arm, rig.truth, rig.clock, rig.kin, hz=30.0, speed=1.0)
+        try:
+            ex.run(np.c_[Q, np.full(len(Q), jaw)], 'plan')
+        except Abort as e:
+            aborted = str(e)
+        # plan index of each log entry: the sample matching its target (ties, while the plan holds still, go to
+        # where the clock says the plan is)
+        tl, il, i_prev, t_prev = [], [], 0, 0.0
+        for e in ex.log:
+            qd = np.array(e['q_des'])[:5]
+            pred = i_prev + (e['t'] - t_prev) / 0.01
+            lo, hi = int(i_prev), min(len(Q) - 1, int(pred) + 3)
+            dd = np.abs(Q[lo:hi + 1] - qd).max(1)
+            cand = np.flatnonzero(dd <= dd.min() + 2e-4) + lo
+            i_now = float(cand[np.argmin(np.abs(cand - pred))])
+            tl.append(e['t'])
+            il.append(i_now)
+            i_prev, t_prev = i_now, e['t']
+    else:
+        T = len(Q) * 0.01
+        t = 0.0
+        tl, il = [], []
+        while t < T:
+            i = min(int(t / 0.01), len(Q) - 1)
+            rig.arm.send(rig.truth.to_action(np.r_[Q[i], jaw]))
+            tl.append(rig.clock.now() - t0)
+            il.append(float(i))
+            t = max(t + 1 / 30, rig.clock.now() - t0)
+            rig.clock.sleep_until(t0 + t)
+    rig.clock.sleep_until(rig.clock.now() + 0.5)
     ts = np.array([x[0] for x in rec])
     qs = np.array([x[1] for x in rec])
-    return ts, qs
+    ip = np.interp(ts, tl, il)
+    return ts, qs, ip, aborted
 
 
-def weld_errors(tk, Q, lab, ref, seq, ts, qs):
-    """Per weld: cross-track error (tip to the planned tip path), CTWD error, axis error, and travel speed."""
+def weld_errors(tk, Q, lab, ref, seq, qs, ip):
+    """Per weld: cross-track error (tip to the planned tip path), CTWD error, axis error, and travel speed.
+    qs: the arm's joints at 100 Hz; ip: the plan index at each of those samples."""
     out = []
+    ii = np.clip(np.round(ip).astype(int), 0, len(Q) - 1)
     for k, it in enumerate(seq):
-        idx = [i for i in range(len(Q)) if lab[i] == ('weld', k)]
+        idx = [j for j in range(len(qs)) if lab[ii[j]] == ('weld', k)]
         path = np.array([s['tip'] for s in it['smp'][:len(it['Q'])]])
         axes = np.array([s['axis'] for s in it['smp'][:len(it['Q'])]])
         ct, ctw, ang, along = [], [], [], []
-        for i in idx:
-            t = i * 0.01
-            j = int(np.searchsorted(ts, t))
-            if j >= len(ts):
-                break
+        for j in idx:
             tip, u = tk.fk(qs[j])
             dd = np.linalg.norm(path - tip, axis=1)
             m = int(dd.argmin())
@@ -699,16 +734,14 @@ def weld_errors(tk, Q, lab, ref, seq, ts, qs):
     return out
 
 
-def solder_errors(tk, Q, lab, seq, ts, qs):
+def solder_errors(tk, Q, lab, seq, qs, ip):
     out = []
+    ii = np.clip(np.round(ip).astype(int), 0, len(Q) - 1)
     for k, (name, o) in enumerate(seq):
-        idx = [i for i in range(len(Q)) if lab[i] == ('dwell', k)][50:]      # after 0.5 s
+        idx = [j for j in range(len(qs)) if lab[ii[j]] == ('dwell', k)][50:]      # after 0.5 s
         P = tk.fk(o['q'])[0]
         e, an = [], []
-        for i in idx:
-            j = int(np.searchsorted(ts, i * 0.01))
-            if j >= len(ts):
-                break
+        for j in idx:
             tip, u = tk.fk(qs[j])
             e.append(np.linalg.norm(tip - P))
             an.append(np.degrees(np.arccos(np.clip(u @ o['ax'], -1, 1))))
@@ -733,6 +766,49 @@ def calibration(tk, Qs, sigmas=(0.5, 1.0, 2.0), n=300):
         out[f'{sg}'] = dict(tip_error_mm_median=round(1000 * float(np.median(worst)), 2),
                             tip_error_mm_p95=round(1000 * float(np.percentile(worst, 95)), 2),
                             axis_error_deg_median=round(float(np.median(angs)), 2))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ part 6
+def turntable(beta, step=30):
+    """The part on a turntable turning about a vertical axis through its centre (0.21, 0): for each straight seam,
+    the turntable angles at which the whole seam can be welded (exact angles, clear of the parts). The round seam is
+    the classic case for a rotator: the torch stays still and the pipe turns, so any reachable torch pose on it will
+    do (torch_poses_ok_at_deg in part 2)."""
+    seams, geoms = weld_parts()
+    c0 = np.array([0.21, 0.0])
+    out = []
+    for si, s in enumerate(seams):
+        if s['kind'] != 'line':
+            continue
+        ok = []
+        for psi in range(0, 360, step):
+            ps = np.radians(psi)
+            Rz = np.array([[np.cos(ps), -np.sin(ps)], [np.sin(ps), np.cos(ps)]])
+            rot = lambda v: np.r_[c0 + Rz @ (np.asarray(v[:2]) - c0), v[2]]
+            g2 = []
+            for g in geoms:
+                if g[0] == 'box':
+                    g2.append(('box', tuple(rot(np.array(g[1]))), g[2], g[3] + ps))
+                else:
+                    g2.append(('cyl', tuple(rot(np.array(g[1]))), g[2], g[3]))
+            s2 = dict(s, p0=rot(s['p0']), p1=rot(s['p1']), n_v=np.r_[Rz @ s['n_v'][:2], 0.0])
+            tk = ToolKin(beta, g2)
+            good = False
+            for dr in (1, -1):
+                smp = seam_samples(s2, dr)
+                for q0 in branches(tk, smp[0]['tip'], smp[0]['axis'], 0.0):
+                    if tk.clearance(q0) < CLEAR:
+                        continue
+                    Q, why = follow(tk, smp, q0, 0.0)
+                    if why is None:
+                        good = True
+                        break
+                if good:
+                    break
+            if good:
+                ok.append(psi)
+        out.append(dict(seam=s['name'], turntable_deg_ok=ok))
     return out
 
 
@@ -781,18 +857,24 @@ if __name__ == '__main__':
     Qw, lw, rw = weld_trajectory(tkw, wseq) if wseq else (None, None, None)
     Qs, ls = solder_trajectory(tks, sseq) if sseq else (None, None)
     R['execution'] = {}
-    for tag, servo, bus in (('fitted servos, 30 Hz bus', 'fitted', 'raw_sync'),
-                            ('fitted servos, 6 Hz bus (as the real raw backend)', 'fitted', 'raw_serial'),
-                            ('ideal servos, 30 Hz bus', None, 'raw_sync')):
+    for tag, servo, bus, mode in (('kit executor, fitted servos, 30 Hz bus', 'fitted', 'raw_sync', 'executor'),
+                                  ('kit executor, fitted servos, 6 Hz bus (the real raw backend until 13 Dec)',
+                                   'fitted', 'raw_serial', 'executor'),
+                                  ('kit executor, ideal servos, 30 Hz bus', None, 'raw_sync', 'executor'),
+                                  ('plain 30 Hz stream, no sag correction, fitted servos', 'fitted', 'raw_sync',
+                                   'stream')):
         t1 = time.time()
         we = se = []
+        ab = []
         if wseq:
-            ts, qs = run_on_rig(best, wgeoms, Qw, servo, bus)
-            we = weld_errors(tkw, Qw, lw, rw, wseq, ts, qs)
+            ts, qs, ip, abw = run_on_rig(best, wgeoms, Qw, servo, bus, mode)
+            we = weld_errors(tkw, Qw, lw, rw, wseq, qs, ip)
+            ab.append(abw)
         if sseq:
-            ts2, qs2 = run_on_rig(best, sgeoms, Qs, servo, bus)
-            se = solder_errors(tks, Qs, ls, sseq, ts2, qs2)
-        R['execution'][tag] = dict(weld=we, solder=se, plan_s=dict(weld=None if Qw is None else round(len(Qw) * 0.01, 1),
+            ts2, qs2, ip2, abs_ = run_on_rig(best, sgeoms, Qs, servo, bus, mode)
+            se = solder_errors(tks, Qs, ls, sseq, qs2, ip2)
+            ab.append(abs_)
+        R['execution'][tag] = dict(weld=we, solder=se, aborted=[x for x in ab if x], plan_s=dict(weld=None if Qw is None else round(len(Qw) * 0.01, 1),
                                                                     solder=None if Qs is None else round(len(Qs) * 0.01, 1)),
                                    wall_s=round(time.time() - t1, 1))
         print(tag, 'weld', [(w['seam'][:2], w['cross_track_mm']['max'], w['axis_error_deg']['max'],
@@ -800,11 +882,14 @@ if __name__ == '__main__':
               'solder tip mm', [s['tip_error_mm'] for s in se], f'({time.time() - t1:.0f} s)', flush=True)
         json.dump(R, open(os.path.join(a.out, 'seam_results.json'), 'w'), indent=1, default=float)
     # the planned commands themselves (interpolated between 2 mm samples) against the seam
-    R['plan_interpolation'] = weld_errors(tkw, Qw, lw, rw, wseq, np.arange(len(Qw)) * 0.01, Qw) if wseq else []
+    R['plan_interpolation'] = weld_errors(tkw, Qw, lw, rw, wseq, Qw, np.arange(len(Qw), dtype=float)) if wseq else []
     # part 5
     allq = [q for it in wseq for q in it['Q']]
     R['calibration'] = dict(weld=calibration(tkw, allq) if allq else None,
                             solder=calibration(tks, [o['q'] for _, o in sseq]) if sseq else None)
+    print('calibration', R['calibration'], flush=True)
+    json.dump(R, open(os.path.join(a.out, 'seam_results.json'), 'w'), indent=1, default=float)
+    R['turntable'] = turntable(best)
     R['wall_s'] = round(time.time() - T0, 1)
     json.dump(R, open(os.path.join(a.out, 'seam_results.json'), 'w'), indent=1, default=float)
-    print('calibration', R['calibration'], '\nwall', R['wall_s'], 's')
+    print('turntable', R['turntable'], '\nwall', R['wall_s'], 's')
