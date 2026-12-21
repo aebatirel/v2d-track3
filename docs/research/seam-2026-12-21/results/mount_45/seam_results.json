@@ -1,0 +1,1350 @@
+{
+ "tolerances": {
+  "weld": {
+   "cross_track_mm": 1.0,
+   "ctwd_mm": 2.0,
+   "angle_deg": 10.0,
+   "speed_pct": 10.0
+  },
+  "solder": {
+   "tip_mm": 0.5,
+   "tilt_deg": 15.0
+  }
+ },
+ "setup": {
+  "tool": "handle 30 mm beyond the jaws, neck 60 mm, 30 g",
+  "ctwd_mm": 12.0,
+  "travel_mm_s": 5.0,
+  "work_deg": 45.0,
+  "push_deg": 10.0,
+  "solder_tilt_deg": 45.0,
+  "dwell_s": 3.0,
+  "clearance_mm": 2.0,
+  "omega_rad_s": 1.0
+ },
+ "feasibility": {
+  "45/0": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S2 far, facing the robot",
+     "coverage": 0.0,
+     "stop": "no IK solution at the start"
+    },
+    {
+     "seam": "S3 near, facing away",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S4 diagonal",
+     "coverage": 0.0,
+     "stop": "no IK solution at the start"
+    },
+    {
+     "seam": "S5 round, pipe",
+     "coverage": 0.0,
+     "longest_arc_deg": 0.0,
+     "segments_to_close": null,
+     "torch_poses_ok_at_deg": [
+      120,
+      150,
+      180,
+      210,
+      240
+     ]
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      90,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J1.2",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      90,
+      255,
+      345
+     ]
+    },
+    {
+     "pad": "J1.3",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      75,
+      90,
+      345
+     ]
+    },
+    {
+     "pad": "J1.4",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      75,
+      90,
+      345
+     ]
+    },
+    {
+     "pad": "J1.5",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      255
+     ]
+    },
+    {
+     "pad": "J1.6",
+     "n_azimuths": 6,
+     "azimuths": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      255
+     ]
+    },
+    {
+     "pad": "J1.7",
+     "n_azimuths": 6,
+     "azimuths": [
+      30,
+      45,
+      60,
+      75,
+      90,
+      255
+     ]
+    },
+    {
+     "pad": "J1.8",
+     "n_azimuths": 5,
+     "azimuths": [
+      45,
+      60,
+      75,
+      90,
+      255
+     ]
+    },
+    {
+     "pad": "J2.1",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      300,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.2",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.3",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.4",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.5",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.6",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.7",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "J2.8",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "C1.1",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      30,
+      60,
+      75,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "C1.2",
+     "n_azimuths": 2,
+     "azimuths": [
+      105,
+      255
+     ]
+    },
+    {
+     "pad": "K1.1",
+     "n_azimuths": 5,
+     "azimuths": [
+      15,
+      30,
+      45,
+      60,
+      75
+     ]
+    },
+    {
+     "pad": "K1.2",
+     "n_azimuths": 7,
+     "azimuths": [
+      0,
+      15,
+      45,
+      60,
+      300,
+      315,
+      345
+     ]
+    }
+   ],
+   "solder_pads_ok": 20,
+   "seconds": 117.3
+  },
+  "45/10": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S2 far, facing the robot",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S3 near, facing away",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S4 diagonal",
+     "coverage": 1.0,
+     "stop": null
+    },
+    {
+     "seam": "S5 round, pipe",
+     "coverage": 0.0,
+     "longest_arc_deg": 0.0,
+     "segments_to_close": null,
+     "torch_poses_ok_at_deg": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300
+     ]
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      135,
+      180,
+      240,
+      285,
+      345
+     ]
+    },
+    {
+     "pad": "J1.2",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      120,
+      165,
+      210,
+      255,
+      345
+     ]
+    },
+    {
+     "pad": "J1.3",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      105,
+      150,
+      195,
+      240,
+      345
+     ]
+    },
+    {
+     "pad": "J1.4",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      105,
+      150,
+      195,
+      240,
+      345
+     ]
+    },
+    {
+     "pad": "J1.5",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      30,
+      60,
+      90,
+      135,
+      180,
+      225,
+      270
+     ]
+    },
+    {
+     "pad": "J1.6",
+     "n_azimuths": 8,
+     "azimuths": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      180,
+      225,
+      270
+     ]
+    },
+    {
+     "pad": "J1.7",
+     "n_azimuths": 8,
+     "azimuths": [
+      30,
+      60,
+      75,
+      120,
+      150,
+      195,
+      240,
+      285
+     ]
+    },
+    {
+     "pad": "J1.8",
+     "n_azimuths": 8,
+     "azimuths": [
+      45,
+      60,
+      90,
+      120,
+      165,
+      195,
+      240,
+      285
+     ]
+    },
+    {
+     "pad": "J2.1",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      60,
+      105,
+      240,
+      285,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.2",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      60,
+      105,
+      225,
+      270,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.3",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      60,
+      90,
+      225,
+      270,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.4",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      60,
+      90,
+      225,
+      270,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.5",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      60,
+      105,
+      210,
+      270,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.6",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      105,
+      210,
+      255,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.7",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      150,
+      195,
+      255,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "J2.8",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      45,
+      75,
+      150,
+      210,
+      255,
+      300,
+      345
+     ]
+    },
+    {
+     "pad": "C1.1",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      30,
+      45,
+      60,
+      75,
+      300,
+      315,
+      345
+     ]
+    },
+    {
+     "pad": "C1.2",
+     "n_azimuths": 8,
+     "azimuths": [
+      105,
+      120,
+      135,
+      165,
+      180,
+      210,
+      225,
+      255
+     ]
+    },
+    {
+     "pad": "K1.1",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      90,
+      120,
+      150
+     ]
+    },
+    {
+     "pad": "K1.2",
+     "n_azimuths": 8,
+     "azimuths": [
+      0,
+      30,
+      45,
+      60,
+      285,
+      300,
+      315,
+      345
+     ]
+    }
+   ],
+   "solder_pads_ok": 20,
+   "seconds": 178.9
+  }
+ },
+ "best_mount_deg": 45.0,
+ "best_path": {
+  "weld": {
+   "order_best": [
+    "S1 radial (as drawn)"
+   ],
+   "order_plain": [
+    "S1 radial (as drawn)"
+   ],
+   "best": {
+    "between_welds_s": 1.09,
+    "joint_travel_deg": 0.0,
+    "via_safe_pose": 0
+   },
+   "plain": {
+    "between_welds_s": 1.09,
+    "joint_travel_deg": 0.0,
+    "via_safe_pose": 0
+   },
+   "welding_s": 12.0
+  },
+  "solder": {
+   "order_best": [
+    "J1.1",
+    "C1.1",
+    "J1.7",
+    "J1.2",
+    "J2.2",
+    "J2.1",
+    "J2.3",
+    "J2.4",
+    "K1.2",
+    "K1.1",
+    "J2.7",
+    "J1.6",
+    "J2.8",
+    "J2.5",
+    "J2.6",
+    "J1.5",
+    "J1.4",
+    "J1.8",
+    "J1.3",
+    "C1.2"
+   ],
+   "azimuths_best": [
+    45,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    90,
+    90,
+    105
+   ],
+   "best": {
+    "between_pads_s": 26.31,
+    "joint_travel_deg": 279.9
+   },
+   "plain": {
+    "between_pads_s": 41.62,
+    "joint_travel_deg": 591.4
+   },
+   "dwell_s": 60.0
+  }
+ },
+ "execution": {
+  "kit executor, fitted servos, 30 Hz bus": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "cross_track_mm": {
+      "median": 0.28,
+      "max": 1.15
+     },
+     "ctwd_error_mm": {
+      "median": 0.23,
+      "max": 2.57
+     },
+     "axis_error_deg": {
+      "median": 0.09,
+      "max": 0.44
+     },
+     "speed_mm_s": {
+      "mean": 5.12,
+      "cv_pct": 74.4
+     }
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "tip_error_mm": 0.79,
+     "tilt_error_deg": 0.15
+    },
+    {
+     "pad": "C1.1",
+     "tip_error_mm": 0.59,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "J1.7",
+     "tip_error_mm": 0.51,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J1.2",
+     "tip_error_mm": 0.61,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "J2.2",
+     "tip_error_mm": 0.67,
+     "tilt_error_deg": 0.09
+    },
+    {
+     "pad": "J2.1",
+     "tip_error_mm": 0.57,
+     "tilt_error_deg": 0.11
+    },
+    {
+     "pad": "J2.3",
+     "tip_error_mm": 0.63,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "J2.4",
+     "tip_error_mm": 0.57,
+     "tilt_error_deg": 0.09
+    },
+    {
+     "pad": "K1.2",
+     "tip_error_mm": 0.5,
+     "tilt_error_deg": 0.07
+    },
+    {
+     "pad": "K1.1",
+     "tip_error_mm": 0.31,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J2.7",
+     "tip_error_mm": 0.56,
+     "tilt_error_deg": 0.08
+    },
+    {
+     "pad": "J1.6",
+     "tip_error_mm": 0.37,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J2.8",
+     "tip_error_mm": 0.59,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "J2.5",
+     "tip_error_mm": 0.52,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J2.6",
+     "tip_error_mm": 0.52,
+     "tilt_error_deg": 0.08
+    },
+    {
+     "pad": "J1.5",
+     "tip_error_mm": 0.34,
+     "tilt_error_deg": 0.05
+    },
+    {
+     "pad": "J1.4",
+     "tip_error_mm": 0.53,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J1.8",
+     "tip_error_mm": 0.49,
+     "tilt_error_deg": 0.08
+    },
+    {
+     "pad": "J1.3",
+     "tip_error_mm": 0.32,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "C1.2",
+     "tip_error_mm": 0.48,
+     "tilt_error_deg": 0.07
+    }
+   ],
+   "aborted": [],
+   "plan_s": {
+    "weld": 14.6,
+    "solder": 86.5
+   },
+   "wall_s": 3.8
+  },
+  "kit executor, fitted servos, 6 Hz bus (the real raw backend until 13 Dec)": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "cross_track_mm": {
+      "median": 0.11,
+      "max": 1.32
+     },
+     "ctwd_error_mm": {
+      "median": 0.13,
+      "max": 4.94
+     },
+     "axis_error_deg": {
+      "median": 0.05,
+      "max": 0.75
+     },
+     "speed_mm_s": {
+      "mean": 5.14,
+      "cv_pct": 55.5
+     }
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "tip_error_mm": 0.73,
+     "tilt_error_deg": 0.11
+    },
+    {
+     "pad": "C1.1",
+     "tip_error_mm": 0.86,
+     "tilt_error_deg": 0.17
+    },
+    {
+     "pad": "J1.7",
+     "tip_error_mm": 0.81,
+     "tilt_error_deg": 0.13
+    },
+    {
+     "pad": "J1.2",
+     "tip_error_mm": 0.84,
+     "tilt_error_deg": 0.14
+    },
+    {
+     "pad": "J2.2",
+     "tip_error_mm": 0.78,
+     "tilt_error_deg": 0.09
+    },
+    {
+     "pad": "J2.1",
+     "tip_error_mm": 0.83,
+     "tilt_error_deg": 0.13
+    },
+    {
+     "pad": "J2.3",
+     "tip_error_mm": 0.69,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "J2.4",
+     "tip_error_mm": 0.91,
+     "tilt_error_deg": 0.17
+    },
+    {
+     "pad": "K1.2",
+     "tip_error_mm": 0.66,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "K1.1",
+     "tip_error_mm": 0.59,
+     "tilt_error_deg": 0.08
+    },
+    {
+     "pad": "J2.7",
+     "tip_error_mm": 0.67,
+     "tilt_error_deg": 0.12
+    },
+    {
+     "pad": "J1.6",
+     "tip_error_mm": 0.59,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J2.8",
+     "tip_error_mm": 0.77,
+     "tilt_error_deg": 0.05
+    },
+    {
+     "pad": "J2.5",
+     "tip_error_mm": 0.75,
+     "tilt_error_deg": 0.09
+    },
+    {
+     "pad": "J2.6",
+     "tip_error_mm": 0.71,
+     "tilt_error_deg": 0.09
+    },
+    {
+     "pad": "J1.5",
+     "tip_error_mm": 0.49,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "J1.4",
+     "tip_error_mm": 0.77,
+     "tilt_error_deg": 0.1
+    },
+    {
+     "pad": "J1.8",
+     "tip_error_mm": 0.68,
+     "tilt_error_deg": 0.16
+    },
+    {
+     "pad": "J1.3",
+     "tip_error_mm": 0.53,
+     "tilt_error_deg": 0.05
+    },
+    {
+     "pad": "C1.2",
+     "tip_error_mm": 0.66,
+     "tilt_error_deg": 0.12
+    }
+   ],
+   "aborted": [],
+   "plan_s": {
+    "weld": 14.6,
+    "solder": 86.5
+   },
+   "wall_s": 2.8
+  },
+  "kit executor, ideal servos, 30 Hz bus": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "cross_track_mm": {
+      "median": 0.07,
+      "max": 0.33
+     },
+     "ctwd_error_mm": {
+      "median": 0.08,
+      "max": 1.53
+     },
+     "axis_error_deg": {
+      "median": 0.02,
+      "max": 0.22
+     },
+     "speed_mm_s": {
+      "mean": 5.06,
+      "cv_pct": 9.7
+     }
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "tip_error_mm": 0.36,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "C1.1",
+     "tip_error_mm": 0.32,
+     "tilt_error_deg": 0.04
+    },
+    {
+     "pad": "J1.7",
+     "tip_error_mm": 0.32,
+     "tilt_error_deg": 0.04
+    },
+    {
+     "pad": "J1.2",
+     "tip_error_mm": 0.35,
+     "tilt_error_deg": 0.04
+    },
+    {
+     "pad": "J2.2",
+     "tip_error_mm": 0.44,
+     "tilt_error_deg": 0.07
+    },
+    {
+     "pad": "J2.1",
+     "tip_error_mm": 0.43,
+     "tilt_error_deg": 0.07
+    },
+    {
+     "pad": "J2.3",
+     "tip_error_mm": 0.32,
+     "tilt_error_deg": 0.04
+    },
+    {
+     "pad": "J2.4",
+     "tip_error_mm": 0.33,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "K1.2",
+     "tip_error_mm": 0.26,
+     "tilt_error_deg": 0.04
+    },
+    {
+     "pad": "K1.1",
+     "tip_error_mm": 0.21,
+     "tilt_error_deg": 0.06
+    },
+    {
+     "pad": "J2.7",
+     "tip_error_mm": 0.22,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "J1.6",
+     "tip_error_mm": 0.21,
+     "tilt_error_deg": 0.01
+    },
+    {
+     "pad": "J2.8",
+     "tip_error_mm": 0.34,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "J2.5",
+     "tip_error_mm": 0.25,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "J2.6",
+     "tip_error_mm": 0.27,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "J1.5",
+     "tip_error_mm": 0.23,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "J1.4",
+     "tip_error_mm": 0.28,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "J1.8",
+     "tip_error_mm": 0.24,
+     "tilt_error_deg": 0.03
+    },
+    {
+     "pad": "J1.3",
+     "tip_error_mm": 0.28,
+     "tilt_error_deg": 0.02
+    },
+    {
+     "pad": "C1.2",
+     "tip_error_mm": 0.17,
+     "tilt_error_deg": 0.04
+    }
+   ],
+   "aborted": [],
+   "plan_s": {
+    "weld": 14.6,
+    "solder": 86.5
+   },
+   "wall_s": 2.4
+  },
+  "plain 30 Hz stream, no sag correction, fitted servos": {
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "cross_track_mm": {
+      "median": 5.45,
+      "max": 6.78
+     },
+     "ctwd_error_mm": {
+      "median": 5.6,
+      "max": 7.39
+     },
+     "axis_error_deg": {
+      "median": 2.09,
+      "max": 2.38
+     },
+     "speed_mm_s": {
+      "mean": 4.89,
+      "cv_pct": 89.6
+     }
+    }
+   ],
+   "solder": [
+    {
+     "pad": "J1.1",
+     "tip_error_mm": 9.4,
+     "tilt_error_deg": 1.81
+    },
+    {
+     "pad": "C1.1",
+     "tip_error_mm": 8.65,
+     "tilt_error_deg": 1.69
+    },
+    {
+     "pad": "J1.7",
+     "tip_error_mm": 9.4,
+     "tilt_error_deg": 1.81
+    },
+    {
+     "pad": "J1.2",
+     "tip_error_mm": 9.94,
+     "tilt_error_deg": 1.9
+    },
+    {
+     "pad": "J2.2",
+     "tip_error_mm": 10.77,
+     "tilt_error_deg": 2.03
+    },
+    {
+     "pad": "J2.1",
+     "tip_error_mm": 10.34,
+     "tilt_error_deg": 1.86
+    },
+    {
+     "pad": "J2.3",
+     "tip_error_mm": 10.68,
+     "tilt_error_deg": 1.94
+    },
+    {
+     "pad": "J2.4",
+     "tip_error_mm": 10.87,
+     "tilt_error_deg": 2.09
+    },
+    {
+     "pad": "K1.2",
+     "tip_error_mm": 11.46,
+     "tilt_error_deg": 2.14
+    },
+    {
+     "pad": "K1.1",
+     "tip_error_mm": 12.86,
+     "tilt_error_deg": 2.22
+    },
+    {
+     "pad": "J2.7",
+     "tip_error_mm": 11.02,
+     "tilt_error_deg": 2.06
+    },
+    {
+     "pad": "J1.6",
+     "tip_error_mm": 10.23,
+     "tilt_error_deg": 1.83
+    },
+    {
+     "pad": "J2.8",
+     "tip_error_mm": 11.94,
+     "tilt_error_deg": 2.23
+    },
+    {
+     "pad": "J2.5",
+     "tip_error_mm": 11.74,
+     "tilt_error_deg": 2.19
+    },
+    {
+     "pad": "J2.6",
+     "tip_error_mm": 11.47,
+     "tilt_error_deg": 2.04
+    },
+    {
+     "pad": "J1.5",
+     "tip_error_mm": 10.38,
+     "tilt_error_deg": 1.96
+    },
+    {
+     "pad": "J1.4",
+     "tip_error_mm": 10.78,
+     "tilt_error_deg": 2.04
+    },
+    {
+     "pad": "J1.8",
+     "tip_error_mm": 11.61,
+     "tilt_error_deg": 2.19
+    },
+    {
+     "pad": "J1.3",
+     "tip_error_mm": 11.45,
+     "tilt_error_deg": 2.18
+    },
+    {
+     "pad": "C1.2",
+     "tip_error_mm": 11.23,
+     "tilt_error_deg": 2.41
+    }
+   ],
+   "aborted": [],
+   "plan_s": {
+    "weld": 14.6,
+    "solder": 86.5
+   },
+   "wall_s": 2.7
+  }
+ },
+ "plan_interpolation": [
+  {
+   "seam": "S1 radial",
+   "cross_track_mm": {
+    "median": 0.0,
+    "max": 0.0
+   },
+   "ctwd_error_mm": {
+    "median": 0.0,
+    "max": 0.0
+   },
+   "axis_error_deg": {
+    "median": 0.0,
+    "max": 0.0
+   },
+   "speed_mm_s": {
+    "mean": 5.0,
+    "cv_pct": 0.1
+   }
+  }
+ ],
+ "calibration": {
+  "weld": {
+   "0.5": {
+    "tip_error_mm_median": 3.53,
+    "tip_error_mm_p95": 7.5,
+    "axis_error_deg_median": 0.57
+   },
+   "1.0": {
+    "tip_error_mm_median": 6.91,
+    "tip_error_mm_p95": 13.93,
+    "axis_error_deg_median": 1.12
+   },
+   "2.0": {
+    "tip_error_mm_median": 13.95,
+    "tip_error_mm_p95": 30.4,
+    "axis_error_deg_median": 2.16
+   }
+  },
+  "solder": {
+   "0.5": {
+    "tip_error_mm_median": 3.32,
+    "tip_error_mm_p95": 6.99,
+    "axis_error_deg_median": 0.63
+   },
+   "1.0": {
+    "tip_error_mm_median": 6.57,
+    "tip_error_mm_p95": 13.71,
+    "axis_error_deg_median": 1.2
+   },
+   "2.0": {
+    "tip_error_mm_median": 13.25,
+    "tip_error_mm_p95": 28.42,
+    "axis_error_deg_median": 2.36
+   }
+  }
+ },
+ "turntable": [
+  {
+   "seam": "S1 radial",
+   "turntable_deg_ok": [
+    0,
+    60,
+    90,
+    120,
+    180,
+    330
+   ]
+  },
+  {
+   "seam": "S2 far, facing the robot",
+   "turntable_deg_ok": [
+    60,
+    90,
+    150,
+    180,
+    210,
+    300
+   ]
+  },
+  {
+   "seam": "S3 near, facing away",
+   "turntable_deg_ok": [
+    0,
+    30,
+    120,
+    240,
+    270,
+    330
+   ]
+  },
+  {
+   "seam": "S4 diagonal",
+   "turntable_deg_ok": [
+    90,
+    120,
+    150,
+    180,
+    210
+   ]
+  }
+ ],
+ "wall_s": 337.3
+}

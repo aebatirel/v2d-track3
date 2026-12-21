@@ -1,0 +1,11 @@
+mount 0 deg, tol 0: welds [('S1', 0.0, None), ('S2', 0.0, None), ('S3', 0.0, None), ('S4', 0.0, None), ('S5', 0.0, None)] pads ok 10 / 20 (115 s)
+mount 0 deg, tol 10: welds [('S1', 0.0, None), ('S2', 0.0, None), ('S3', 0.0, None), ('S4', 0.0, None), ('S5', 0.0, None)] pads ok 15 / 20 (138 s)
+best path weld None 
+solder {'azimuths_best': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'best': {'between_pads_s': 18.53, 'joint_travel_deg': 314.8}, 'plain': {'between_pads_s': 19.11, 'joint_travel_deg': 301.3}, 'dwell_s': 30.0}
+kit executor, fitted servos, 30 Hz bus weld [] solder tip mm [0.51, 0.79, 0.69, 0.65, 0.77, 0.46, 0.82, 0.79, 0.8, 0.85] (2 s)
+kit executor, fitted servos, 6 Hz bus (the real raw backend until 13 Dec) weld [] solder tip mm [1.09, 0.75, 1.02, 0.92, 0.86, 0.31, 0.95, 0.96, 1.06, 0.86] (1 s)
+kit executor, ideal servos, 30 Hz bus weld [] solder tip mm [0.38, 0.31, 0.31, 0.38, 0.33, 0.32, 0.38, 0.35, 0.32, 0.35] (1 s)
+plain 30 Hz stream, no sag correction, fitted servos weld [] solder tip mm [8.62, 10.44, 10.56, 10.58, 10.54, 9.41, 10.66, 10.66, 10.6, 10.28] (1 s)
+calibration {'weld': None, 'solder': {'0.5': {'tip_error_mm_median': 3.28, 'tip_error_mm_p95': 8.09, 'axis_error_deg_median': 0.7}, '1.0': {'tip_error_mm_median': 6.43, 'tip_error_mm_p95': 15.27, 'axis_error_deg_median': 1.44}, '2.0': {'tip_error_mm_median': 12.93, 'tip_error_mm_p95': 30.43, 'axis_error_deg_median': 2.75}}}
+turntable [{'seam': 'S1 radial', 'turntable_deg_ok': []}, {'seam': 'S2 far, facing the robot', 'turntable_deg_ok': []}, {'seam': 'S3 near, facing away', 'turntable_deg_ok': []}, {'seam': 'S4 diagonal', 'turntable_deg_ok': []}] 
+wall 289.4 s

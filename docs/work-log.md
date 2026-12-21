@@ -5530,3 +5530,36 @@ arm and a no-policy replay floor to stage B.
   fitted servos and 0.3 mm with ideal servos. Execution now goes through the `Executor`; the plain stream stays as
   a comparison row. Earlier runs were killed before writing anything (buffered output). Restarted at commit 0acce5f5
   with `python -u`.
+- Runs (all on the cloud container, 4 CPUs, $0):
+  - v1 at 0acce5f5, four mounts in parallel, 289-423 s each, `results/mount_<b>/`;
+  - follow-up `analysis.py` for 22/45/90 (91-105 s), `results/analysis_<b>/`.
+- [M] Reach: exact / 10 deg tolerance, out of 5 seams and 20 pads:
+
+  | Neck | Seams covered | Pads |
+  |---|---|---|
+  | 0 deg | none | 10 / 15 |
+  | 22 deg | S2 | 17 / 18 |
+  | 45 deg | S1, S3 / all four straight | 20 / 20 |
+  | 90 deg | S3, S4, S5 21 % / plus S1 23 % | 18 / 18 |
+
+  Turntable: 2 table positions cover all four straight seams at 45 deg; 3 at 22 and 90 deg; none for the straight
+  tool.
+- Planner fix, v2 at 2733c45e: v1 dropped S3 from the 45 deg path. Near the base the wrist is close to its flex
+  limit and the 15 mm straight retract was out of reach. A 10 mm retract works, so v2 tries 10 mm when 15 mm fails.
+  Reran 22/45/90 (283-385 s) into `results/v2_mount_<b>/` and the 45 deg follow-up into `results/v2_analysis_45/`.
+  v1 is kept. The 22 and 90 deg paths did not change.
+- [M] Best path versus drawing order:
+  - pads: 22.0 vs 35.6 s, 26.3 vs 41.6 s, 28.7 vs 44.6 s (22, 45, 90 deg);
+  - welds: 5.7 vs 7.2 s at 45 deg, 5.75 vs 10.25 s at 90 deg (the drawing order needs a detour via the safe pose).
+- [M] Tracking with the kit's Executor, fitted servos, 30 Hz:
+  - welds: median cross-track 0.03-0.28 mm; 93-100 % of samples inside every assumed tolerance, 96-100 % after the
+    first 0.5 s;
+  - speed CV 8-74 % over 0.2 s windows but 3-10 % over 1 s;
+  - pads 0.16-0.97 mm;
+  - ideal servos stay inside every tolerance;
+  - a plain stream without the integral term is 1.6-15 mm off.
+- [M] Calibration: 0.5 deg joint offsets give 2.7-4.1 mm tip error (median of the worst point per seam); a touch-off
+  at each seam start leaves 0.6-0.9 mm.
+- Payload: vendor figure about 500 g (Robotics Center and Seeed spec pages; not measured).
+- Write-up `docs/research/seam-2026-12-21/README.md` with a rendered figure; it includes the correction of my chat
+  claim that the wrist's free turn could smooth the joints (5 joints, 5 constraints: no spare freedom).

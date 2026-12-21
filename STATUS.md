@@ -1,12 +1,20 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 ## 2026-12-21: seam path test (welding and soldering) on the kit's simulated SO-101 (CPU, $0; no boxes running)
-- Owner asked to run it. Code `docs/research/seam-2026-12-21/seam_test.py`; four runs (tool neck bent 0, 22, 45,
-  90 deg) started at commit 0acce5f5, logs and JSON in `docs/research/seam-2026-12-21/results/mount_<b>/`.
-- So far [M]: a straight tool reaches none of the five fillet seams (the 5-joint arm keeps a roll-axis tool in its
-  vertical plane); bent necks reach some seams each, none all. Execution goes through the kit's `Executor` (static
-  tip error 0.6 mm vs 11.8 mm for a plain stream without its sag correction).
-- Next: collect results, write `docs/research/seam-2026-12-21/README.md`, report to the owner.
+- Done. Write-up `docs/research/seam-2026-12-21/README.md`; code `seam_test.py`, `analysis.py`, `render.py`;
+  results in `results/` (v1 at 0acce5f5, v2 at 2733c45e). Not on the audit page.
+- [M] A straight tool reaches no fillet seam: the 5-joint arm keeps a roll-axis tool in its vertical plane, and the
+  arm has no spare freedom for a round tool (this corrects my chat claim about the "free turn"). A 45 deg bent neck
+  is the best single mount: all 20 pads, 2/4 straight seams exact, 4/4 with a 10 deg tolerance. No mount does the
+  pipe seam in one pass. With a turntable, 2 table positions cover all four straight seams at 45 deg.
+- [M] Best path versus drawing order: 36-38 % less time between pads, 21-44 % between welds.
+- [M] Tracking with the kit's Executor (perfect calibration, fitted servos, 30 Hz): 93-100 % of weld samples inside
+  the assumed tolerances (worst in the first 0.5 s), pads 0.16-0.97 mm vs an assumed 0.5 mm. Without its sag
+  correction the tip is about 1 cm off.
+- [M] Calibration dominates: 0.5 deg joint offsets give 2.7-4.1 mm tip error; a touch-off at each seam start cuts
+  that to 0.6-0.9 mm.
+- Open: three real-arm hypotheses in the write-up (pen trace with a touch-off, stick-slip at slow speed, iron load).
+  Nothing is pending unless the owner wants them.
 
 ## 2026-12-19 ~UTC: review of Roman's points from the 18 Dec meeting (CPU, $0; no boxes running)
 - Page unchanged (live 1797340519-0582, no comment threads). Write-up: `docs/audit-2026-12-15/review-2026-12-18/`.

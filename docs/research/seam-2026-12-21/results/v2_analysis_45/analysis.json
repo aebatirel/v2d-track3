@@ -1,0 +1,205 @@
+{
+ "mount_deg": 45.0,
+ "order": [
+  "S1 radial (as drawn)",
+  "S3 near, facing away (reversed)"
+ ],
+ "execution": {
+  "fitted servos, 30 Hz bus": {
+   "aborted": null,
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "weld_s": 11.98,
+     "inside_all_pct": 97.4,
+     "inside_after_0_5s_pct": 100.0,
+     "cross_track_max_mm": 1.15,
+     "cross_track_max_at_s": 0.4,
+     "ctwd_max_mm": 2.57,
+     "ctwd_max_at_s": 0.0,
+     "cross_track_max_after_0_5s_mm": 0.87,
+     "ctwd_max_after_0_5s_mm": 0.87,
+     "cross_track_p95_mm": 0.67,
+     "ctwd_p95_mm": 0.61,
+     "speed_cv_pct_0_2s": 74.4,
+     "speed_cv_pct_1s": 9.9
+    },
+    {
+     "seam": "S3 near, facing away",
+     "weld_s": 12.0,
+     "inside_all_pct": 100.0,
+     "inside_after_0_5s_pct": 100.0,
+     "cross_track_max_mm": 0.58,
+     "cross_track_max_at_s": 1.03,
+     "ctwd_max_mm": 0.68,
+     "ctwd_max_at_s": 1.02,
+     "cross_track_max_after_0_5s_mm": 0.58,
+     "ctwd_max_after_0_5s_mm": 0.68,
+     "cross_track_p95_mm": 0.34,
+     "ctwd_p95_mm": 0.51,
+     "speed_cv_pct_0_2s": 24.7,
+     "speed_cv_pct_1s": 5.9
+    }
+   ]
+  },
+  "fitted servos, 6 Hz bus": {
+   "aborted": null,
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "weld_s": 12.0,
+     "inside_all_pct": 95.6,
+     "inside_after_0_5s_pct": 99.1,
+     "cross_track_max_mm": 1.32,
+     "cross_track_max_at_s": 0.25,
+     "ctwd_max_mm": 4.94,
+     "ctwd_max_at_s": 0.0,
+     "cross_track_max_after_0_5s_mm": 1.03,
+     "ctwd_max_after_0_5s_mm": 1.05,
+     "cross_track_p95_mm": 0.74,
+     "ctwd_p95_mm": 0.89,
+     "speed_cv_pct_0_2s": 55.5,
+     "speed_cv_pct_1s": 8.6
+    },
+    {
+     "seam": "S3 near, facing away",
+     "weld_s": 11.99,
+     "inside_all_pct": 100.0,
+     "inside_after_0_5s_pct": 100.0,
+     "cross_track_max_mm": 0.51,
+     "cross_track_max_at_s": 0.0,
+     "ctwd_max_mm": 0.82,
+     "ctwd_max_at_s": 0.0,
+     "cross_track_max_after_0_5s_mm": 0.37,
+     "ctwd_max_after_0_5s_mm": 0.37,
+     "cross_track_p95_mm": 0.33,
+     "ctwd_p95_mm": 0.32,
+     "speed_cv_pct_0_2s": 56.6,
+     "speed_cv_pct_1s": 6.9
+    }
+   ]
+  },
+  "ideal servos, 30 Hz bus": {
+   "aborted": null,
+   "weld": [
+    {
+     "seam": "S1 radial",
+     "weld_s": 11.98,
+     "inside_all_pct": 100.0,
+     "inside_after_0_5s_pct": 100.0,
+     "cross_track_max_mm": 0.33,
+     "cross_track_max_at_s": 0.08,
+     "ctwd_max_mm": 1.53,
+     "ctwd_max_at_s": 0.0,
+     "cross_track_max_after_0_5s_mm": 0.14,
+     "ctwd_max_after_0_5s_mm": 0.48,
+     "cross_track_p95_mm": 0.14,
+     "ctwd_p95_mm": 0.36,
+     "speed_cv_pct_0_2s": 9.7,
+     "speed_cv_pct_1s": 2.2
+    },
+    {
+     "seam": "S3 near, facing away",
+     "weld_s": 12.0,
+     "inside_all_pct": 100.0,
+     "inside_after_0_5s_pct": 100.0,
+     "cross_track_max_mm": 0.58,
+     "cross_track_max_at_s": 0.55,
+     "ctwd_max_mm": 0.74,
+     "ctwd_max_at_s": 0.54,
+     "cross_track_max_after_0_5s_mm": 0.58,
+     "ctwd_max_after_0_5s_mm": 0.74,
+     "cross_track_p95_mm": 0.39,
+     "ctwd_p95_mm": 0.49,
+     "speed_cv_pct_0_2s": 7.9,
+     "speed_cv_pct_1s": 3.6
+    }
+   ]
+  }
+ },
+ "touch_off": {
+  "weld": {
+   "0.5": {
+    "raw_mm_median": 3.54,
+    "raw_mm_p95": 7.5,
+    "after_touch_off_mm_median": 1.27,
+    "after_touch_off_mm_p95": 2.65
+   },
+   "1.0": {
+    "raw_mm_median": 7.04,
+    "raw_mm_p95": 13.93,
+    "after_touch_off_mm_median": 2.58,
+    "after_touch_off_mm_p95": 4.6
+   },
+   "2.0": {
+    "raw_mm_median": 14.02,
+    "raw_mm_p95": 30.4,
+    "after_touch_off_mm_median": 5.08,
+    "after_touch_off_mm_p95": 10.75
+   }
+  },
+  "solder": {
+   "0.5": {
+    "raw_mm_median": 3.32,
+    "raw_mm_p95": 6.99,
+    "after_touch_off_mm_median": 0.38,
+    "after_touch_off_mm_p95": 0.76
+   },
+   "1.0": {
+    "raw_mm_median": 6.57,
+    "raw_mm_p95": 13.71,
+    "after_touch_off_mm_median": 0.76,
+    "after_touch_off_mm_p95": 1.55
+   },
+   "2.0": {
+    "raw_mm_median": 13.25,
+    "raw_mm_p95": 28.42,
+    "after_touch_off_mm_median": 1.5,
+    "after_touch_off_mm_p95": 3.19
+   }
+  }
+ },
+ "touch_off_per_seam": {
+  "S1 radial": {
+   "0.5": {
+    "raw_mm_median": 3.53,
+    "raw_mm_p95": 7.5,
+    "after_touch_off_mm_median": 0.64,
+    "after_touch_off_mm_p95": 1.22
+   },
+   "1.0": {
+    "raw_mm_median": 6.91,
+    "raw_mm_p95": 13.93,
+    "after_touch_off_mm_median": 1.15,
+    "after_touch_off_mm_p95": 2.54
+   },
+   "2.0": {
+    "raw_mm_median": 13.95,
+    "raw_mm_p95": 30.4,
+    "after_touch_off_mm_median": 2.5,
+    "after_touch_off_mm_p95": 5.3
+   }
+  },
+  "S3 near, facing away": {
+   "0.5": {
+    "raw_mm_median": 2.82,
+    "raw_mm_p95": 6.27,
+    "after_touch_off_mm_median": 0.85,
+    "after_touch_off_mm_p95": 1.98
+   },
+   "1.0": {
+    "raw_mm_median": 5.66,
+    "raw_mm_p95": 11.81,
+    "after_touch_off_mm_median": 1.7,
+    "after_touch_off_mm_p95": 3.62
+   },
+   "2.0": {
+    "raw_mm_median": 10.91,
+    "raw_mm_p95": 23.42,
+    "after_touch_off_mm_median": 3.21,
+    "after_touch_off_mm_p95": 7.38
+   }
+  }
+ },
+ "wall_s": 98.7
+}
