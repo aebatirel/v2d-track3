@@ -416,6 +416,56 @@
    "shown": {
     "your program returned 'unreachable'": 20
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 14003,
+    "completion_tokens": 5955,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4573
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 174.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "no_handle_detected": 18,
+    "crash": 2
+   },
+   "shown": {
+    "your program returned 'no_handle_detected'": 18,
+    "crash": 2
+   }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 14062,
+    "completion_tokens": 4275,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2588
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 123.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [
+    "line 72: name getattr is not allowed"
+   ],
+   "action": "SUBMIT",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-22 19:35:19",
@@ -424,5 +474,10 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 3
+ "submits": 4,
+ "best_reply": 14,
+ "finished": "2026-12-22 20:23:17",
+ "tokens_in": 191155,
+ "tokens_out": 70097,
+ "model_wall_s": 2016.2
 }

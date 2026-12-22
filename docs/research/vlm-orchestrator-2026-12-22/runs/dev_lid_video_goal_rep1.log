@@ -25,3 +25,7 @@
 [gemini/gemma-4-31b-it lid video_goal rep1] reply 13: calling the model
   reply 13: SUBMIT 0/20  tokens in 13917 out 3156
 [gemini/gemma-4-31b-it lid video_goal rep1] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 14003 out 5955
+[gemini/gemma-4-31b-it lid video_goal rep1] reply 15: calling the model
+  reply 15: SUBMIT None/-  tokens in 14062 out 4275
+done: 10 tests, 4 submissions, best reply 14
