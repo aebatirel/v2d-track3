@@ -10,3 +10,69 @@ seed 90110: dropped  poured_frac 0.056 spilled_frac 0.944 left_frac 0.0 peak_til
 seed 90109: dropped  poured_frac 0.029 spilled_frac 0.971 left_frac 0.0 peak_tilt_deg None
 seed 90108: not_poured  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
 seed 90111: dropped  poured_frac 0.022 spilled_frac 0.978 left_frac 0.0 peak_tilt_deg None
+seed 90112: dropped  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 peak_tilt_deg None
+seed 90114: dropped  poured_frac 0.023 spilled_frac 0.977 left_frac 0.0 peak_tilt_deg None
+seed 90115: dropped  poured_frac 0.028 spilled_frac 0.972 left_frac 0.0 peak_tilt_deg None
+seed 90113: knocked_target  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90117: dropped  poured_frac 0.067 spilled_frac 0.933 left_frac 0.0 peak_tilt_deg None
+seed 90116: not_poured  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90119: knocked_target  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90118: dropped  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 peak_tilt_deg None
+{
+ "task": "pour_lib",
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped_cup": 0,
+  "knocked_target": 5,
+  "spilled": 0,
+  "not_poured": 3,
+  "crash": 0,
+  "dropped": 12
+ },
+ "metrics_successes": {
+  "poured_frac": null,
+  "spilled_frac": null,
+  "left_frac": null,
+  "peak_tilt_deg": null
+ },
+ "metrics_all": {
+  "poured_frac": {
+   "median": 0.0,
+   "p95": 0.05655000000000001,
+   "max": 0.067
+  },
+  "spilled_frac": {
+   "median": 0.945,
+   "p95": 1.0,
+   "max": 1.0
+  },
+  "left_frac": {
+   "median": 0.0,
+   "p95": 1.0,
+   "max": 1.0
+  },
+  "peak_tilt_deg": null
+ },
+ "sim_time_s_median": 22.935000000000002,
+ "wall_s_total": 96.7,
+ "workers": 4,
+ "config": {
+  "task": "pour_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/wrap_program_13.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 90100
+ }
+}

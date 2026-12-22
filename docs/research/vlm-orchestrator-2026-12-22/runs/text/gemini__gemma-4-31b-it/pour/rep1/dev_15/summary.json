@@ -1,0 +1,58 @@
+{
+ "task": "pour_lib",
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped_cup": 3,
+  "knocked_target": 0,
+  "spilled": 7,
+  "not_poured": 2,
+  "crash": 0,
+  "dropped": 8
+ },
+ "metrics_successes": {
+  "poured_frac": null,
+  "spilled_frac": null,
+  "left_frac": null,
+  "peak_tilt_deg": null
+ },
+ "metrics_all": {
+  "poured_frac": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "spilled_frac": {
+   "median": 0.4695,
+   "p95": 0.9791,
+   "max": 1.0
+  },
+  "left_frac": {
+   "median": 0.5305,
+   "p95": 1.0,
+   "max": 1.0
+  },
+  "peak_tilt_deg": null
+ },
+ "sim_time_s_median": 37.285,
+ "wall_s_total": 92.5,
+ "workers": 4,
+ "config": {
+  "task": "pour_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text/gemini__gemma-4-31b-it/pour/rep1/program_15.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 90100
+ }
+}

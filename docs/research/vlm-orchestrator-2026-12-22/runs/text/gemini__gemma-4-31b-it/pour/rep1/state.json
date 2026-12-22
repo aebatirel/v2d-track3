@@ -349,6 +349,59 @@
     "spilled": 9,
     "dropped": 9
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 12813,
+    "completion_tokens": 5165,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3485
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 143.7,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "not_poured": 1,
+    "spilled": 4,
+    "dropped": 15
+   }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 12970,
+    "completion_tokens": 5098,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3437
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 144.0,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "dropped": 8,
+    "dropped_cup": 3,
+    "spilled": 7,
+    "not_poured": 2
+   }
   }
  ],
  "started": "2026-12-22 20:23:19",
@@ -357,5 +410,10 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 3
+ "submits": 5,
+ "best_reply": 15,
+ "finished": "2026-12-22 21:12:39",
+ "tokens_in": 166077,
+ "tokens_out": 80993,
+ "model_wall_s": 2273.8
 }

@@ -1,0 +1,72 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 ended as in the demonstration.
+Others: 12 x your program returned 'dropped', 8 x did not end as in the demonstration
+
+Development scene 90100: your program returned 'dropped'
+Trace of your run (16 logged events):
+```
+t=0.6 step "perception" begins
+t=2.5 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.2048, 0.016], 'top': 0.0535, 'length': 0.0785, 'width': 0.0699, 'n': 2697, 'outer_r': 0.0403, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1041, 0.1148], 'top': 0.0619, 'length': 0.0434, 'width': 0.0364, 'n': 1460, 'outer_r': 0.0226, 'circ': 0.99}], 'skipped_hanging': 1}
+t=2.5 step "perception" done {'dt': 1.9, 'cup1_center': [0.1041, 0.1148], 'cup2_center': [0.2048, 0.016], 'tcp': [-0.0393, 0.1154, 0.1458], 'track_mm': 0.2, 'gap_mm': 16.9}
+t=2.5 step "pick_cup1" begins
+t=2.5 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': 47.8, 'turn_deg': 0.0}
+t=6.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0481, 'width_from_gap_mm': 43.1, 'planned_width_mm': 45.3, 'track_err_mm': 0.8}
+t=6.6 step "pick_cup1" done {'dt': 4.1, 'tcp': [0.0889, 0.0981, 0.0467], 'track_mm': 0.8, 'gap_mm': 48.1}
+t=6.6 step "move_to_pour" begins
+t=10.6 step "move_to_pour" done {'dt': 4.0, 'tcp': [0.18, 0.0232, 0.1136], 'track_mm': 2.2, 'gap_mm': 48.1}
+t=10.6 step "pour" begins
+t=20.6 step "pour" done {'dt': 10.0, 'tcp': [0.184, 0.0253, 0.1164], 'track_mm': 3.4, 'gap_mm': 44.0}
+t=20.6 step "put_cup1" begins
+t=22.1 move_warning {'what': 'move_object', 'worst_ik_mm': 15.6, 'target': [0.1041, 0.1148, 0.0833]}
+t=23.0 move_warning {'what': 'move_object', 'worst_ik_mm': 11.9, 'target': [0.1041, 0.1148, 0.04]}
+t=23.0 check_holding {'ok': False, 'gap_mm': 44.0, 'gap_at_grasp_mm': 48.1, 'margin_mm': 2.7, 'track_mm': 2.2}
+t=23.0 step "put_cup1" FAILED: dropped {'dt': 2.36, 'tcp': [0.0892, 0.0984, 0.0692], 'track_mm': 2.2, 'gap_mm': 44.0}
+```
+
+Development scene 90103: did not end as in the demonstration
+Trace of your run (21 logged events):
+```
+t=0.6 step "perception" begins
+t=2.5 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1872, -0.044], 'top': 0.0522, 'length': 0.076, 'width': 0.0686, 'n': 2461, 'outer_r': 0.0392, 'circ': 1.0}, {'kind': 'cup', 'center': [0.0902, -0.1231], 'top': 0.0706, 'length': 0.041, 'width': 0.0358, 'n': 1921, 'outer_r': 0.0217, 'circ': 1.0}], 'skipped_hanging': 1}
+t=2.5 step "perception" done {'dt': 1.9, 'cup1_center': [0.0902, -0.1231], 'cup2_center': [0.1872, -0.044], 'tcp': [-0.0393, 0.1154, 0.1458], 'track_mm': 0.2, 'gap_mm': 16.9}
+t=2.5 step "pick_cup1" begins
+t=2.5 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': -53.8, 'turn_deg': 0.0}
+t=6.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0474, 'width_from_gap_mm': 42.5, 'planned_width_mm': 43.3, 'track_err_mm': 0.7}
+t=6.6 step "pick_cup1" done {'dt': 4.1, 'tcp': [0.0772, -0.1053, 0.0508], 'track_mm': 0.7, 'gap_mm': 47.4}
+t=6.6 step "move_to_pour" begins
+t=10.6 step "move_to_pour" done {'dt': 4.0, 'tcp': [0.1644, -0.0506, 0.1169], 'track_mm': 2.3, 'gap_mm': 48.0}
+t=10.6 step "pour" begins
+t=20.6 step "pour" done {'dt': 10.0, 'tcp': [0.1681, -0.0527, 0.1189], 'track_mm': 2.5, 'gap_mm': 48.0}
+t=20.6 step "put_cup1" begins
+t=21.9 move_warning {'what': 'move_object', 'worst_ik_mm': 18.3, 'target': [0.0902, -0.1231, 0.0823]}
+t=22.8 move_warning {'what': 'move_object', 'worst_ik_mm': 16.2, 'target': [0.0902, -0.1231, 0.04]}
+t=22.8 check_holding {'ok': True, 'gap_mm': 48.0, 'gap_at_grasp_mm': 47.4, 'margin_mm': 8.7, 'track_mm': 2.4}
+t=25.0 lower {'target': [0.0902, -0.1231, 0.0], 'drop_mm': 40.2, 'T': 2.01, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 1.7}
+t=25.0 put {'place': 'at', 'xy': [0.0902, -0.1231], 'seated': None}
+t=25.8 let_go {'gap_mm': 69.0, 'relaxed': False}
+t=28.5 step "put_cup1" done {'dt': 7.86, 'tcp': [-0.0415, 0.1145, 0.145], 'track_mm': 2.5, 'gap_mm': 17.0}
+t=28.5 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.192, -0.0669], 'top': 0.052, 'length': 0.0758, 'width': 0.0691, 'n': 2385, 'outer_r': 0.039, 'circ': 1.0}, {'kind': 'cup', 'center': [0.0951, -0.1209], 'top': 0.0703, 'length': 0.0411, 'width': 0.0358, 'n': 1915, 'outer_r': 0.0215, 'circ': 1.0}], 'skipped_hanging': 1}
+t=28.5 check_in {'kind': 'cup', 'ok': True, 'offset_mm': 5.3}
+```
+
+Development scene 90101: your program returned 'dropped'
+Trace of your run (16 logged events):
+```
+t=0.6 step "perception" begins
+t=2.5 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.2011, -0.0531], 'top': 0.0516, 'length': 0.0775, 'width': 0.0701, 'n': 2472, 'outer_r': 0.0398, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1371, 0.0652], 'top': 0.0695, 'length': 0.0491, 'width': 0.0416, 'n': 2008, 'outer_r': 0.0251, 'circ': 1.0}], 'skipped_hanging': 1}
+t=2.5 step "perception" done {'dt': 1.9, 'cup1_center': [0.1371, 0.0652], 'cup2_center': [0.2011, -0.0531], 'tcp': [-0.0393, 0.1154, 0.1458], 'track_mm': 0.2, 'gap_mm': 16.9}
+t=2.5 step "pick_cup1" begins
+t=2.5 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': 25.4, 'turn_deg': 0.0}
+t=6.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0559, 'width_from_gap_mm': 49.6, 'planned_width_mm': 50.3, 'track_err_mm': 3.6}
+t=6.6 step "pick_cup1" done {'dt': 4.1, 'tcp': [0.1115, 0.0531, 0.0479], 'track_mm': 3.6, 'gap_mm': 55.9}
+t=6.6 step "move_to_pour" begins
+t=10.6 step "move_to_pour" done {'dt': 4.0, 'tcp': [0.1775, -0.0395, 0.1156], 'track_mm': 2.3, 'gap_mm': 55.7}
+t=10.6 step "pour" begins
+t=20.6 step "pour" done {'dt': 10.0, 'tcp': [0.1813, -0.0397, 0.1163], 'track_mm': 1.7, 'gap_mm': 46.2}
+t=20.6 step "put_cup1" begins
+t=22.0 move_warning {'what': 'move_object', 'worst_ik_mm': 18.4, 'target': [0.1371, 0.0652, 0.0816]}
+t=22.9 move_warning {'what': 'move_object', 'worst_ik_mm': 15.0, 'target': [0.1371, 0.0652, 0.04]}
+t=22.9 check_holding {'ok': False, 'gap_mm': 46.3, 'gap_at_grasp_mm': 55.9, 'margin_mm': -0.0, 'track_mm': 2.4}
+t=22.9 step "put_cup1" FAILED: dropped {'dt': 2.26, 'tcp': [0.114, 0.0543, 0.0729], 'track_mm': 2.4, 'gap_mm': 46.3}
+```
+Budget left: 0 tests, 2 submissions, 2 replies.

@@ -1,0 +1,78 @@
+seed 90100: dropped  poured_frac 0.0 spilled_frac 0.967 left_frac 0.033 peak_tilt_deg None
+seed 90103: dropped  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 peak_tilt_deg None
+seed 90102: dropped  poured_frac 0.0 spilled_frac 0.97 left_frac 0.03 peak_tilt_deg None
+seed 90101: dropped  poured_frac 0.0 spilled_frac 0.233 left_frac 0.767 peak_tilt_deg None
+seed 90105: dropped  poured_frac 0.0 spilled_frac 0.417 left_frac 0.583 peak_tilt_deg None
+seed 90104: dropped  poured_frac 0.0 spilled_frac 0.027 left_frac 0.973 peak_tilt_deg None
+seed 90107: spilled  poured_frac 0.0 spilled_frac 0.361 left_frac 0.639 peak_tilt_deg None
+seed 90106: dropped  poured_frac 0.0 spilled_frac 0.977 left_frac 0.023 peak_tilt_deg None
+seed 90109: dropped  poured_frac 0.0 spilled_frac 0.676 left_frac 0.324 peak_tilt_deg None
+seed 90110: dropped  poured_frac 0.0 spilled_frac 0.25 left_frac 0.75 peak_tilt_deg None
+seed 90108: dropped  poured_frac 0.0 spilled_frac 0.953 left_frac 0.047 peak_tilt_deg None
+seed 90111: spilled  poured_frac 0.0 spilled_frac 0.133 left_frac 0.867 peak_tilt_deg None
+seed 90112: spilled  poured_frac 0.0 spilled_frac 0.349 left_frac 0.651 peak_tilt_deg None
+seed 90113: dropped  poured_frac 0.0 spilled_frac 0.122 left_frac 0.878 peak_tilt_deg None
+seed 90115: dropped  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90114: spilled  poured_frac 0.0 spilled_frac 0.209 left_frac 0.791 peak_tilt_deg None
+seed 90116: dropped  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90117: dropped  poured_frac 0.0 spilled_frac 0.978 left_frac 0.022 peak_tilt_deg None
+seed 90118: dropped  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90119: not_poured  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+{
+ "task": "pour_lib",
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped_cup": 0,
+  "knocked_target": 0,
+  "spilled": 4,
+  "not_poured": 1,
+  "crash": 0,
+  "dropped": 15
+ },
+ "metrics_successes": {
+  "poured_frac": null,
+  "spilled_frac": null,
+  "left_frac": null,
+  "peak_tilt_deg": null
+ },
+ "metrics_all": {
+  "poured_frac": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "spilled_frac": {
+   "median": 0.2995,
+   "p95": 0.9791,
+   "max": 1.0
+  },
+  "left_frac": {
+   "median": 0.7005,
+   "p95": 1.0,
+   "max": 1.0
+  },
+  "peak_tilt_deg": null
+ },
+ "sim_time_s_median": 20.665,
+ "wall_s_total": 67.4,
+ "workers": 4,
+ "config": {
+  "task": "pour_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text/gemini__gemma-4-31b-it/pour/rep1/program_14.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 90100
+ }
+}

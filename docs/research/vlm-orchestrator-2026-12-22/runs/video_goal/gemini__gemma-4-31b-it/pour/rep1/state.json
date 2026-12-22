@@ -391,6 +391,63 @@
    "shown": {
     "crash": 20
    }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 10941,
+    "completion_tokens": 2869,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1592
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 81.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "knocked_target": 5,
+    "dropped": 12,
+    "not_poured": 3
+   },
+   "shown": {
+    "your program returned 'dropped'": 12,
+    "did not end as in the demonstration": 8
+   }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 14218,
+    "completion_tokens": 5694,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4277
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 160.2,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "crash": 20
+   },
+   "shown": {
+    "crash": 20
+   }
   }
  ],
  "started": "2026-12-22 20:23:38",
@@ -399,5 +456,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 2
+ "submits": 4
 }
