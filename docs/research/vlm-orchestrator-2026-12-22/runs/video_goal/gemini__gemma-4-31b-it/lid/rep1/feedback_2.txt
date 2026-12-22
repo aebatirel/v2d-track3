@@ -1,0 +1,57 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    dists = np.linalg.norm(P - C, axis=1)
+                           ~~^~~
+ValueError: operands could not be broadcast together with shapes (2617,3) (2,) 
+```
+Error: ValueError('operands could not be broadcast together with shapes (2617,3) (2,) ')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    dists = np.linalg.norm(P - C, axis=1)
+                           ~~^~~
+ValueError: operands could not be broadcast together with shapes (2626,3) (2,) 
+```
+Error: ValueError('operands could not be broadcast together with shapes (2626,3) (2,) ')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: your program returned 'unreachable'
+Trace of your run (20 logged events):
+```
+t=0.3 step "perceive_start" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1629, -0.0336], 'top': 0.0629, 'length': 0.087, 'width': 0.0763, 'n': 5203, 'knob_r': 0.0118, 'plate_top': 0.0477, 'plate_r': 0.0474}], 'skipped_hanging': 0}
+t=0.3 step "perceive_start" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.1831, 0.0644], 'dist': 0.1}
+t=0.3 step "remove_lid" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -11.6, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0227, 'width_from_gap_mm': 22.7, 'planned_width_mm': 23.6, 'track_err_mm': None}
+t=6.1 check_holding {'ok': True, 'gap_mm': 22.7, 'gap_at_grasp_mm': 22.7, 'margin_mm': 3.1, 'track_mm': 2.5}
+t=9.9 lower {'target': [0.1831, 0.0644, 0.002], 'drop_mm': 71.6, 'T': 3.58, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 5.9}
+t=9.9 put {'place': 'aside', 'xy': [0.1831, 0.0644], 'seated': None}
+t=10.7 let_go {'gap_mm': 43.6, 'relaxed': False}
+t=13.4 step "remove_lid" done {'dt': 13.13, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.4 step "perceive_pot" begins
+t=13.4 see {'n': 1, 'parts': [{'kind': 'cup', 'center': [0.1628, -0.0338], 'top': 0.0452, 'length': 0.1868, 'width': 0.0832, 'n': 5941, 'outer_r': 0.0453, 'circ': 1.0, 'handle_deg': 62.7, 'handle_reach': 0.0974}], 'skipped_hanging': 1}
+t=13.4 step "perceive_pot" done {'dt': 0.0, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.4 step "lift_pot" begins
+t=13.4 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -7.3, 'turn_deg': 0.0}
+t=13.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.4 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

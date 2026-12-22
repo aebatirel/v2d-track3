@@ -1,0 +1,55 @@
+{
+ "task": "lid_lib",
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 20,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "not_removed": 0,
+  "not_seated": 0,
+  "pot_moved": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "seat_offset_mm": null,
+  "seat_tilt_deg": null,
+  "aside_err_mm": null
+ },
+ "metrics_all": {
+  "seat_offset_mm": {
+   "median": 124.1,
+   "p95": 154.995,
+   "max": 156.8
+  },
+  "seat_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "aside_err_mm": {
+   "median": 36.35,
+   "p95": 43.49,
+   "max": 47.1
+  }
+ },
+ "sim_time_s_median": 14.115,
+ "wall_s_total": 65.9,
+ "workers": 4,
+ "config": {
+  "task": "lid_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/wrap_program_12.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 91100
+ }
+}

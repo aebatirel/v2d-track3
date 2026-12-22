@@ -1,0 +1,67 @@
+{
+ "task": "lid_lib",
+ "n": 20,
+ "successes": 15,
+ "success_rate": 0.75,
+ "wilson95": [
+  0.5313,
+  0.8881
+ ],
+ "failures": {
+  "perception": 1,
+  "unreachable": 4,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "not_removed": 0,
+  "not_seated": 0,
+  "pot_moved": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "seat_offset_mm": {
+   "median": 1.9,
+   "p95": 2.8299999999999996,
+   "max": 2.9
+  },
+  "seat_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "aside_err_mm": {
+   "median": 2.5,
+   "p95": 4.609999999999998,
+   "max": 5.8
+  }
+ },
+ "metrics_all": {
+  "seat_offset_mm": {
+   "median": 1.9,
+   "p95": 8.835000000000084,
+   "max": 121.6
+  },
+  "seat_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "aside_err_mm": {
+   "median": 2.35,
+   "p95": 4.5249999999999995,
+   "max": 5.8
+  }
+ },
+ "sim_time_s_median": 24.365,
+ "wall_s_total": 32.3,
+ "workers": 4,
+ "config": {
+  "task": "lid_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text/gemini__gemma-4-31b-it/lid/rep1/program_5.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 91100
+ }
+}

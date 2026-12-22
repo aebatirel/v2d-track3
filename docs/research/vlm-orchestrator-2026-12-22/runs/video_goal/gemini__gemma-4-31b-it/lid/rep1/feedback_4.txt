@@ -1,0 +1,85 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: your program returned 'unreachable'
+Trace of your run (22 logged events):
+```
+t=0.3 step "perceive_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1517, -0.0194], 'top': 0.0633, 'length': 0.087, 'width': 0.0761, 'n': 5039, 'knob_r': 0.0104, 'plate_top': 0.0486, 'plate_r': 0.0472}], 'skipped_hanging': 1}
+t=0.3 step "perceive_lid" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 place_aside {'ok': True, 'xy': [0.1669, 0.0997], 'dist': 0.12}
+t=0.3 step "remove_lid" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -7.3, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0196, 'width_from_gap_mm': 20.1, 'planned_width_mm': 20.9, 'track_err_mm': None}
+t=6.4 check_holding {'ok': True, 'gap_mm': 19.6, 'gap_at_grasp_mm': 19.6, 'margin_mm': 2.7, 'track_mm': 2.2}
+t=10.2 lower {'target': [0.1669, 0.0997, 0.002], 'drop_mm': 72.6, 'T': 3.63, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 5.2}
+t=10.2 put {'place': 'aside', 'xy': [0.1669, 0.0997], 'seated': None}
+t=11.0 let_go {'gap_mm': 40.4, 'relaxed': False}
+t=13.7 step "remove_lid" done {'dt': 13.43, 'tcp': [-0.0396, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.7 step "perceive_pot" begins
+t=13.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2071, 0.0871], 'top': 0.0279, 'length': 0.0868, 'width': 0.0767, 'n': 3090, 'knob_r': 0.011, 'plate_top': 0.0131, 'plate_r': 0.0475}, {'kind': 'cup', 'center': [0.1509, -0.0196], 'top': 0.0464, 'length': 0.0875, 'width': 0.0797, 'n': 2677, 'outer_r': 0.0451, 'circ': 1.0}], 'skipped_hanging': 1}
+t=13.7 injected_handle {'az': 1.6289}
+t=13.7 step "perceive_pot" done {'dt': 0.0, 'tcp': [-0.0396, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.7 step "lift_pot" begins
+t=13.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -16.7, 'turn_deg': 0.0}
+t=13.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -16.7, 'turn_deg': 0.0}
+t=13.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.7 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0396, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 2: your program returned 'unreachable'
+Trace of your run (24 logged events):
+```
+t=0.3 step "perceive_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.191, 0.0123], 'top': 0.0584, 'length': 0.0933, 'width': 0.0815, 'n': 5325, 'knob_r': 0.0108, 'plate_top': 0.0441, 'plate_r': 0.0504}], 'skipped_hanging': 1}
+t=0.3 step "perceive_lid" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 place_aside {'ok': True, 'xy': [0.1833, 0.132], 'dist': 0.12}
+t=0.3 step "remove_lid" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 3.7, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0202, 'width_from_gap_mm': 20.6, 'planned_width_mm': 21.7, 'track_err_mm': None}
+t=6.4 move_warning {'what': 'move_object', 'worst_ik_mm': 7.9, 'target': [0.1833, 0.132, 0.0701]}
+t=6.4 check_holding {'ok': True, 'gap_mm': 20.2, 'gap_at_grasp_mm': 20.2, 'margin_mm': 2.6, 'track_mm': 2.4}
+t=7.0 move_warning {'what': 'move_object', 'worst_ik_mm': 13.3, 'target': [0.1833, 0.132, 0.0697]}
+t=10.6 lower {'target': [0.1833, 0.132, 0.002], 'drop_mm': 67.2, 'T': 3.36, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 12.4, 'searches': 0, 'track_mm': 6.0}
+t=10.6 put {'place': 'aside', 'xy': [0.1833, 0.132], 'seated': None}
+t=11.4 let_go {'gap_mm': 45.7, 'relaxed': False}
+t=14.1 step "remove_lid" done {'dt': 13.76, 'tcp': [-0.0397, 0.1153, 0.145], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=14.1 step "perceive_pot" begins
+t=14.1 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2191, 0.1304], 'top': 0.0265, 'length': 0.0936, 'width': 0.0822, 'n': 3268, 'knob_r': 0.0111, 'plate_top': 0.0125, 'plate_r': 0.0507}, {'kind': 'cup', 'center': [0.1916, 0.0118], 'top': 0.042, 'length': 0.0941, 'width': 0.0854, 'n': 2622, 'outer_r': 0.0484, 'circ': 1.0}], 'skipped_hanging': 1}
+t=14.1 injected_handle {'az': 1.8265}
+t=14.1 step "perceive_pot" done {'dt': 0.0, 'tcp': [-0.0397, 0.1153, 0.145], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=14.1 step "lift_pot" begins
+t=14.1 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -5.3, 'turn_deg': 0.0}
+t=14.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=14.1 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -5.3, 'turn_deg': 0.0}
+t=14.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=14.1 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0397, 0.1153, 0.145], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Practice scene 3: your program returned 'unreachable'
+Trace of your run (22 logged events):
+```
+t=0.3 step "perceive_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1629, -0.0336], 'top': 0.0629, 'length': 0.087, 'width': 0.0763, 'n': 5203, 'knob_r': 0.0118, 'plate_top': 0.0477, 'plate_r': 0.0474}], 'skipped_hanging': 0}
+t=0.3 step "perceive_lid" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 place_aside {'ok': True, 'xy': [0.1871, 0.084], 'dist': 0.12}
+t=0.3 step "remove_lid" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -11.6, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0227, 'width_from_gap_mm': 22.7, 'planned_width_mm': 23.6, 'track_err_mm': None}
+t=6.4 check_holding {'ok': True, 'gap_mm': 22.7, 'gap_at_grasp_mm': 22.7, 'margin_mm': 3.1, 'track_mm': 2.3}
+t=10.2 lower {'target': [0.1871, 0.084, 0.002], 'drop_mm': 71.6, 'T': 3.58, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.8, 'searches': 0, 'track_mm': 6.0}
+t=10.2 put {'place': 'aside', 'xy': [0.1871, 0.084], 'seated': None}
+t=11.0 let_go {'gap_mm': 43.8, 'relaxed': False}
+t=13.7 step "remove_lid" done {'dt': 13.38, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.7 step "perceive_pot" begins
+t=13.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2192, 0.0747], 'top': 0.0275, 'length': 0.0875, 'width': 0.0771, 'n': 3253, 'knob_r': 0.0123, 'plate_top': 0.0124, 'plate_r': 0.0476}, {'kind': 'cup', 'center': [0.1628, -0.0334], 'top': 0.0453, 'length': 0.088, 'width': 0.0805, 'n': 2565, 'outer_r': 0.0452, 'circ': 1.0}], 'skipped_hanging': 1}
+t=13.7 injected_handle {'az': 1.6195}
+t=13.7 step "perceive_pot" done {'dt': 0.0, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.7 step "lift_pot" begins
+t=13.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -17.2, 'turn_deg': 0.0}
+t=13.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -17.2, 'turn_deg': 0.0}
+t=13.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.7 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

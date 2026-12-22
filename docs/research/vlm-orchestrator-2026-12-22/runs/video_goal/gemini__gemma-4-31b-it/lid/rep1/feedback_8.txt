@@ -1,0 +1,65 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: your program returned 'unreachable'
+Trace of your run (17 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1517, -0.0194], 'top': 0.0633, 'length': 0.087, 'width': 0.0761, 'n': 5039, 'knob_r': 0.0104, 'plate_top': 0.0486, 'plate_r': 0.0472}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': True, 'xy': [0.1707, 0.1294], 'dist': 0.15}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -7.3, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0196, 'width_from_gap_mm': 20.1, 'planned_width_mm': 20.9, 'track_err_mm': None}
+t=6.8 move_warning {'what': 'move_object', 'worst_ik_mm': 6.2, 'target': [0.1707, 0.1294, 0.0746]}
+t=6.8 check_holding {'ok': True, 'gap_mm': 19.6, 'gap_at_grasp_mm': 19.6, 'margin_mm': 2.7, 'track_mm': 1.9}
+t=7.4 move_warning {'what': 'move_object', 'worst_ik_mm': 9.2, 'target': [0.1707, 0.1294, 0.0742]}
+t=11.2 lower {'target': [0.1707, 0.1294, 0.002], 'drop_mm': 71.9, 'T': 3.6, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 8.6, 'searches': 0, 'track_mm': 5.5}
+t=11.2 put {'place': 'aside', 'xy': [0.1707, 0.1294], 'seated': None}
+t=12.0 let_go {'gap_mm': 44.7, 'relaxed': False}
+t=14.7 step "remove_lid" done {'dt': 14.38, 'tcp': [-0.0396, 0.1152, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=14.7 step "lift_pot" begins
+t=14.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2145, 0.1206], 'top': 0.0274, 'length': 0.0873, 'width': 0.0765, 'n': 2876, 'knob_r': 0.0111, 'plate_top': 0.0124, 'plate_r': 0.0474}, {'kind': 'cup', 'center': [0.1508, -0.0196], 'top': 0.046, 'length': 0.0875, 'width': 0.0798, 'n': 2617, 'outer_r': 0.0451, 'circ': 1.0}], 'skipped_hanging': 1}
+t=14.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -7.4, 'turn_deg': 0.0}
+t=14.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=14.7 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0396, 0.1152, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 2: your program returned 'unreachable'
+Trace of your run (15 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.191, 0.0123], 'top': 0.0584, 'length': 0.0933, 'width': 0.0815, 'n': 5325, 'knob_r': 0.0108, 'plate_top': 0.0441, 'plate_r': 0.0504}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': True, 'xy': [0.0919, -0.1004], 'dist': 0.15}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 3.7, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0202, 'width_from_gap_mm': 20.6, 'planned_width_mm': 21.7, 'track_err_mm': None}
+t=6.8 check_holding {'ok': True, 'gap_mm': 20.2, 'gap_at_grasp_mm': 20.2, 'margin_mm': 2.6, 'track_mm': 1.7}
+t=10.4 lower {'target': [0.0919, -0.1004, 0.002], 'drop_mm': 68.1, 'T': 3.4, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 4.7}
+t=10.4 put {'place': 'aside', 'xy': [0.0919, -0.1004], 'seated': None}
+t=11.2 let_go {'gap_mm': 40.0, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.57, 'tcp': [-0.0414, 0.1145, 0.1447], 'track_mm': 2.6, 'gap_mm': 17.0}
+t=13.9 step "lift_pot" begins
+t=13.9 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1249, -0.0962], 'top': 0.0268, 'length': 0.0921, 'width': 0.0818, 'n': 5403, 'knob_r': 0.0105, 'plate_top': 0.0124, 'plate_r': 0.0503}, {'kind': 'cup', 'center': [0.1915, 0.0117], 'top': 0.042, 'length': 0.0941, 'width': 0.0853, 'n': 2626, 'outer_r': 0.0484, 'circ': 1.0}], 'skipped_hanging': 1}
+t=13.9 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': 3.5, 'turn_deg': 0.0}
+t=13.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.9 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0414, 0.1145, 0.1447], 'track_mm': 2.6, 'gap_mm': 17.0}
+```
+
+Practice scene 3: your program returned 'unreachable'
+Trace of your run (16 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1629, -0.0336], 'top': 0.0629, 'length': 0.087, 'width': 0.0763, 'n': 5203, 'knob_r': 0.0118, 'plate_top': 0.0477, 'plate_r': 0.0474}], 'skipped_hanging': 0}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.1871, 0.084], 'dist': 0.12}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -11.6, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0227, 'width_from_gap_mm': 22.7, 'planned_width_mm': 23.6, 'track_err_mm': None}
+t=6.4 check_holding {'ok': True, 'gap_mm': 22.7, 'gap_at_grasp_mm': 22.7, 'margin_mm': 3.1, 'track_mm': 2.3}
+t=10.2 lower {'target': [0.1871, 0.084, 0.002], 'drop_mm': 71.6, 'T': 3.58, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.8, 'searches': 0, 'track_mm': 6.0}
+t=10.2 put {'place': 'aside', 'xy': [0.1871, 0.084], 'seated': None}
+t=11.0 let_go {'gap_mm': 43.8, 'relaxed': False}
+t=13.7 step "remove_lid" done {'dt': 13.38, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.7 step "lift_pot" begins
+t=13.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2192, 0.0747], 'top': 0.0275, 'length': 0.0875, 'width': 0.0771, 'n': 3253, 'knob_r': 0.0123, 'plate_top': 0.0124, 'plate_r': 0.0476}, {'kind': 'cup', 'center': [0.1628, -0.0334], 'top': 0.0453, 'length': 0.088, 'width': 0.0805, 'n': 2565, 'outer_r': 0.0452, 'circ': 1.0}], 'skipped_hanging': 1}
+t=13.7 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -11.6, 'turn_deg': 0.0}
+t=13.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=13.7 step "lift_pot" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0397, 0.1151, 0.1448], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+Budget left: 2 tests, 5 submissions, 7 replies.

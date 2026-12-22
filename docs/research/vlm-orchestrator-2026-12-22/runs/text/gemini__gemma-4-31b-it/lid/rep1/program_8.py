@@ -1,0 +1,103 @@
+from lib3 import *
+
+def run(r, sk, **options):
+    """
+    Task: Take the lid off a pot, set it aside, and put it back.
+    
+    - Lid reference point: middle of the plate's underside.
+    - Lid skirt depth: 8mm (0.008m).
+    - Lid plate thickness: 4mm (0.004m).
+    - Lid rests on its skirt when on the table: reference point is at 8mm.
+    """
+    # Constants
+    SKIRT_DEPTH = 0.008
+    LID_REST_Z = 0.008  # Plate underside height when lid is on table (standing on skirt)
+    PLATE_THICKNESS = 0.004
+    
+    # --- Phase 1: Remove the lid ---
+    with step(r, 'remove_lid') as s:
+        sc = see(r)
+        lid = sc.find('lid')
+        if lid is None:
+            return s.fail('perception')
+        
+        # The pot's center is approximately the initial lid center.
+        initial_pot_pos = lid.center
+        
+        # The reference point is the plate's underside. 
+        # lid.knob['base_top'] is the top of the plate.
+        ref_z_on_pot = lid.knob['base_top'] - PLATE_THICKNESS
+        
+        # Scoring requirement: center distance > 2 * pot_radius + 6mm.
+        # Pot radius is roughly lid.base_radius - 3mm.
+        # Req: 2 * (lid.base_radius - 0.003) + 0.006 = 2 * lid.base_radius.
+        min_dist_req = 2 * lid.base_radius + 0.01  # Add buffer
+        
+        # Find a reachable spot for the lid on the table.
+        dest_aside = None
+        # Try a few distances to maximize reachability.
+        for dist in [min_dist_req, 0.12, 0.15, 0.10]:
+            actual_dist = max(dist, min_dist_req)
+            # Place aside from the current lid center.
+            dest_aside = place_aside(r, lid, dist=actual_dist, z=LID_REST_Z, scene=sc, clear_r=0.01)
+            if dest_aside is not None:
+                break
+        
+        if dest_aside is None:
+            return s.fail('unreachable')
+
+        # Pick the lid by the knob.
+        held, why = pick_for(r, lid, dest_aside, ref_z=ref_z_on_pot)
+        if held is None:
+            return s.fail(why)
+
+        # Put the lid down on the table.
+        why = put(r, held, dest_aside)
+        if why:
+            return s.fail(why)
+
+    # Required checkpoint: Lid center target xy.
+    r.checkpoint('aside', target=dest_aside.xy)
+
+    # --- Phase 2: Put the lid back ---
+    with step(r, 'replace_lid') as s:
+        # Home to clear the view for the next look.
+        r.home()
+        sc = see(r)
+        
+        # The pot is now seen as a 'cup' (open rim).
+        pot = sc.find('cup', near=initial_pot_pos, within=0.05)
+        if pot is None:
+            pot = sc.find('cup')
+            if pot is None:
+                return s.fail('perception')
+
+        # The lid on the table might be seen as a 'lid' or a 'block'.
+        lid_part = sc.find('lid', near=dest_aside.xy, within=0.06)
+        if lid_part is None:
+            lid_part = sc.find('block', near=dest_aside.xy, within=0.06)
+            if lid_part is None:
+                # Final attempt: find anything near the target that isn't the pot.
+                lid_part = sc.find(near=dest_aside.xy, within=0.06, exclude=(pot,))
+                if lid_part is None:
+                    return s.fail('perception')
+
+        # Target: Put lid back on pot.
+        # Reference point (plate underside) goes to pot.top.
+        # depth=SKIRT_DEPTH tells the library the part extends below the reference point.
+        dest_on = place_on(pot, lid_part, depth=SKIRT_DEPTH)
+
+        # Pick the lid from the table. 
+        # Use track_max=None because the lid is held by the knob and hangs.
+        held, why = pick_for(r, lid_part, dest_on, ref_z=LID_REST_Z, track_max=None)
+        if held is None:
+            return s.fail(why)
+
+        # Put the lid back.
+        # compliant=True allows the skirt to slide into the pot without pushing the pot.
+        # Low descent speed to avoid shifting the pot.
+        why = put(r, held, dest_on, compliant=True, descent_speed=0.01, wait=0.5)
+        if why:
+            return s.fail(why)
+
+    return None

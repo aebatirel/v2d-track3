@@ -1,0 +1,74 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    grasp_plan = plan_grasp(
+        r,
+    ...<7 lines>...
+        later=[pot_place]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1508, -0.0196]: add a height (e.g. np.r_[xy, z])
+```
+Error: ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1508, -0.0196]: add a height (e.g. np.r_[xy, z])')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    grasp_plan = plan_grasp(
+        r,
+    ...<7 lines>...
+        later=[pot_place]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1915, 0.0117]: add a height (e.g. np.r_[xy, z])
+```
+Error: ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1915, 0.0117]: add a height (e.g. np.r_[xy, z])')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    grasp_plan = plan_grasp(
+        r,
+    ...<7 lines>...
+        later=[pot_place]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1628, -0.0334]: add a height (e.g. np.r_[xy, z])
+```
+Error: ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1628, -0.0334]: add a height (e.g. np.r_[xy, z])')
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 0 tests, 5 submissions, 5 replies.

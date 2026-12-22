@@ -1,0 +1,45 @@
+SUBMIT on the 20 development scenes: 15/20 succeeded.
+Failures: 4 x unreachable, 1 x perception
+
+Development scene 91103: failure unreachable; scorer: {"seat_offset_mm":1.8,"seat_tilt_deg":0.0,"seat_dz_mm":-0.0,"pot_shift_mm":0.0,"sim_time_s":0.3}
+Trace of your run (6 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1463, -0.0983], 'top': 0.0627, 'length': 0.0824, 'width': 0.0725, 'n': 5229, 'knob_r': 0.0118, 'plate_top': 0.0455, 'plate_r': 0.045}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': False, 'dist': 0.13}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': False, 'dist': 0.12}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 91109: failure perception; scorer: {"attempts_pick":1,"seat_offset_mm":121.6,"seat_tilt_deg":0.0,"seat_dz_mm":-31.4,"pot_shift_mm":0.0,"sim_time_s":13.08,"aside_err_mm":1.2,"aside_on_table":true}
+Trace of your run (15 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1865, -0.0107], 'top': 0.063, 'length': 0.0896, 'width': 0.0789, 'n': 5088, 'knob_r': 0.0112, 'plate_top': 0.0437, 'plate_r': 0.0491}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': False, 'dist': 0.13}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.097, -0.0905], 'dist': 0.12}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -3.3, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.021, 'width_from_gap_mm': 21.3, 'planned_width_mm': 22.4, 'track_err_mm': None}
+t=6.4 check_holding {'ok': True, 'gap_mm': 21.0, 'gap_at_grasp_mm': 21.0, 'margin_mm': 2.6, 'track_mm': 2.0}
+t=9.6 lower {'target': [0.097, -0.0905, 0.01], 'drop_mm': 59.7, 'T': 2.99, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.1}
+t=9.6 put {'place': 'aside', 'xy': [0.097, -0.0905], 'seated': None}
+t=10.4 let_go {'gap_mm': 48.1, 'relaxed': False}
+t=13.1 step "remove_lid" done {'dt': 12.78, 'tcp': [-0.0413, 0.1147, 0.1449], 'track_mm': 2.4, 'gap_mm': 17.0}
+t=13.1 step "replace_lid" begins
+t=13.1 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.0439, -0.1233], 'top': 0.0944, 'length': 0.1162, 'width': 0.0799, 'n': 5329, 'outer_r': 0.0418, 'circ': 0.86, 'handle_deg': 28.2, 'handle_reach': 0.0625}, {'kind': 'cup', 'center': [0.1851, -0.009], 'top': 0.0419, 'length': 0.0912, 'width': 0.0834, 'n': 2538, 'outer_r': 0.0469, 'circ': 1.0}], 'skipped_hanging': 0}
+t=13.1 step "replace_lid" FAILED: perception {'dt': 0.0, 'tcp': [-0.0413, 0.1147, 0.1449], 'track_mm': 2.4, 'gap_mm': 17.0}
+```
+
+Development scene 91105: failure unreachable; scorer: {"seat_offset_mm":1.7,"seat_tilt_deg":0.0,"seat_dz_mm":-0.0,"pot_shift_mm":0.0,"sim_time_s":0.3}
+Trace of your run (6 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1696, -0.0805], 'top': 0.0677, 'length': 0.0992, 'width': 0.086, 'n': 7369, 'knob_r': 0.0095, 'plate_top': 0.053, 'plate_r': 0.0535}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': False, 'dist': 0.13}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': False, 'dist': 0.12}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 6 tests, 4 submissions, 10 replies.

@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"'dict' object has no attribute 'gap'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 27, in run
+    if hasattr(b, 'board') and b.board.gap is not None and b.board.gap > 0.005:
+                               ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'gap'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"'dict' object has no attribute 'gap'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 27, in run
+    if hasattr(b, 'board') and b.board.gap is not None and b.board.gap > 0.005:
+                               ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'gap'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError(\"'dict' object has no attribute 'gap'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 27, in run
+    if hasattr(b, 'board') and b.board.gap is not None and b.board.gap > 0.005:
+                               ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'gap'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

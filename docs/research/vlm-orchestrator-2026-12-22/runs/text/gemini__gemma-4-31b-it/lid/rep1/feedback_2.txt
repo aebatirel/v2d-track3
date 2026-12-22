@@ -1,0 +1,29 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"seat_offset_mm":0.9,"seat_tilt_deg":0.0,"seat_dz_mm":-0.0,"pot_shift_mm":0.0,"sim_time_s":0.3}
+Trace of your run (4 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1517, -0.0194], 'top': 0.0633, 'length': 0.087, 'width': 0.0761, 'n': 5039, 'knob_r': 0.0104, 'plate_top': 0.0486, 'plate_r': 0.0472}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': False, 'dist': 0.25}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'note': 'pot_not_found_using_fallback', 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"seat_offset_mm":1.0,"seat_tilt_deg":0.0,"seat_dz_mm":-0.0,"pot_shift_mm":0.0,"sim_time_s":0.3}
+Trace of your run (4 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.191, 0.0123], 'top': 0.0584, 'length': 0.0933, 'width': 0.0815, 'n': 5325, 'knob_r': 0.0108, 'plate_top': 0.0441, 'plate_r': 0.0504}], 'skipped_hanging': 1}
+t=0.3 place_aside {'ok': False, 'dist': 0.25}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'note': 'pot_not_found_using_fallback', 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"seat_offset_mm":0.2,"seat_tilt_deg":0.0,"seat_dz_mm":-0.0,"pot_shift_mm":0.0,"sim_time_s":0.3}
+Trace of your run (4 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 1, 'parts': [{'kind': 'lid', 'center': [0.1629, -0.0336], 'top': 0.0629, 'length': 0.087, 'width': 0.0763, 'n': 5203, 'knob_r': 0.0118, 'plate_top': 0.0477, 'plate_r': 0.0474}], 'skipped_hanging': 0}
+t=0.3 place_aside {'ok': False, 'dist': 0.25}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'note': 'pot_not_found_using_fallback', 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 96, in run
+    s.note("pick_for failed; attempting manual handle grasp")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: step.note() takes 1 positional argument but 2 were given
+```
+Error: TypeError('step.note() takes 1 positional argument but 2 were given')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 96, in run
+    s.note("pick_for failed; attempting manual handle grasp")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: step.note() takes 1 positional argument but 2 were given
+```
+Error: TypeError('step.note() takes 1 positional argument but 2 were given')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 96, in run
+    s.note("pick_for failed; attempting manual handle grasp")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: step.note() takes 1 positional argument but 2 were given
+```
+Error: TypeError('step.note() takes 1 positional argument but 2 were given')
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 5 submissions, 8 replies.
