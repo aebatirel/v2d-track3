@@ -5619,3 +5619,19 @@ arm and a no-policy replay floor to stage B.
     sim arm's errors depend on the stroke direction (stick-slip at the start of lines also visible). The flag moved
     from 0.3 to 2 mm (provisional) and the message no longer says "redo". These runs printed the old wording.
 - Code version: committed with this entry (the sim runs used this working tree before the slip-message change).
+- Mock-arm test `test_pen_real.py` (the kit's FakeBus and FakeClock, the owner's committed calibration; the "real"
+  pen is the model shifted by a hidden offset; photos are synth.photo() of what the true pen drew). It found and I
+  fixed:
+  - `session()`/`pen_rest()` bound `input` at definition (tests could not answer) -> looked up at call time;
+  - with the real arm lower than the model (touch-off < 0) every pose read 1 mm from the table, because table
+    clearance was capped at 4 mm -> `TABLE_MARGIN` 20 mm;
+  - **safety:** after a Ctrl-C mid-drawing, `--rest` took the arm for "at rest" (the kit's `at_rest_pose` only asks
+    whether the arm's lowest point is near the table, which is true while drawing) and would have switched the
+    motors off with the pen on the paper; a new run would also have started from there. Now rest means within 4 deg
+    (`--rest`) / 8 deg (session start, `--check`) of the saved rest pose; `--rest` judges "holder in" by the jaw gap,
+    not the load alone.
+  - Result `results/mock_test.txt`: 8/8 pass (check, dry, cancel, full V, full W, missed holder, Ctrl-C then --rest,
+    not at rest). [M] Full V (hidden shift 1.5, -1, +12 mm): touch-off 13/13 mm, copies 0.03-0.09 mm, slip 0.11 mm;
+    full W (-1, 1.5, -4 mm): touch-off -3/-3 mm, copies 0.05-0.17 mm, slip 0.08 mm.
+- Repeat sim session on the fixed code: `results/pen_sim/V_off1_seed2_b/` — identical numbers to V_off1_seed2
+  (deterministic), new slip wording.

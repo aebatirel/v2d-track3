@@ -236,6 +236,17 @@ def grip_reading(arm, jm, kin):
     return out
 
 
+def near_saved_rest(d, q, tol_deg):
+    """Is q within tol_deg (every arm joint) of the rest pose a run started from (rest_pose.json)? None if no run
+    has saved one. The kit's at_rest_pose (the arm's lowest point near the table) is also true while the pen
+    draws, so a stopped pen run must not be taken for rest by it alone."""
+    path = os.path.join(d, 'rest_pose.json')
+    if not os.path.exists(path):
+        return None
+    q_rest = np.array(json.load(open(path))['q'])
+    return bool(np.degrees(np.abs(np.asarray(q)[:N_ARM] - q_rest[:N_ARM])).max() <= tol_deg)
+
+
 # ------------------------------------------------------------------------------------------------ touch-off
 TOUCH_TAG = '[touch-off'
 
@@ -438,9 +449,10 @@ PHOTO_HOW = ('Photograph the sheet from straight above, the whole sheet in the p
              'Use the phone\'s main camera (1x), no zoom.')
 
 
-def session(arm, clock, jm, kin, pk, q0, sheet, rounds, opts, ask=input, say=print, log=None, photo_source=None,
+def session(arm, clock, jm, kin, pk, q0, sheet, rounds, opts, ask=None, say=print, log=None, photo_source=None,
             measured=None):
     """The whole session from rest to rest (see the module docstring). log: filled as it goes. Returns log."""
+    ask = ask or (lambda p: input(p))           # looked up at call time (tests replace input)
     import measure as M
     log = {} if log is None else log
     speed, run_dir = opts['speed'], opts['run_dir']
@@ -608,10 +620,11 @@ def give_back(ex, arm, jm, kin, pk, jaw, q_hold, ask, say, res, sim=False):
 
 
 # ------------------------------------------------------------------------------------------------ --rest
-def pen_rest(a, jm, kin, pk, d, say=print, ask=input, arm=None, clock=None):
+def pen_rest(a, jm, kin, pk, d, say=print, ask=None, arm=None, clock=None):
     """From wherever a stop left the arm: the pen up along its axis and to the tool pose (if the holder is in), the
     holder out, then the fold back to rest (the same path as the session's), motors off."""
-    from home.auto import at_rest_pose, open_arm
+    from home.auto import open_arm
+    ask = ask or (lambda p: input(p))
     path = os.path.join(d, 'rest_pose.json')
     if not os.path.exists(path):
         raise SystemExit(f'no rest pose saved yet ({path} is written by a run that starts at rest)')
@@ -622,7 +635,7 @@ def pen_rest(a, jm, kin, pk, d, say=print, ask=input, arm=None, clock=None):
     clock = clock or Clock()
     try:
         q = jm.to_q(arm.read())
-        if at_rest_pose(kin, q) or np.abs(q[:N_ARM] - q_rest[:N_ARM]).max() < np.radians(4):
+        if near_saved_rest(d, q, 4.0):
             say('the arm is at rest')
             if hasattr(arm, 'release'):
                 arm.release()
@@ -630,8 +643,16 @@ def pen_rest(a, jm, kin, pk, d, say=print, ask=input, arm=None, clock=None):
         jaw = jaw_angles(kin, pk.h)
         ex = HoldingExecutor(arm, jm, clock, kin, speed=0.5)
         q_tool = K.fixed_pose('tool', pk.h.side)
-        held = q[5] < jaw['nominal'] + np.radians(3) and hasattr(arm, 'gripper') and arm.gripper()['load'] > 5
-        if held or not hasattr(arm, 'gripper'):
+        # the holder still in? The jaws near its width, or squeezing something (a stop keeps the squeeze; a closed
+        # program softens it, so the gap decides, not the load alone). Unsure: treat it as in (the pen goes up
+        # first, which is safe either way).
+        g = grip_reading(arm, jm, kin)
+        near_width = abs(g['gap_mm'] / 1000 - pk.h.jaw_gap) <= GAP_TOL + 0.0015
+        squeezing = g.get('load', 0) > 5 and g['gap_mm'] < 1000 * K.JAW_OPEN_GAP - 6
+        held = near_width or squeezing or not hasattr(arm, 'gripper')
+        say(f'the jaws are at {g["gap_mm"]:.1f} mm' + (f', load {g["load"]:.0f} %' if 'load' in g else '')
+            + (': the holder is taken to be in' if held else ': the jaws are empty'))
+        if held:
             Q = pen_up_path(pk, q)
             if Q is None:
                 raise SystemExit('cannot plan the pen up and back to the tool pose from here: hold the holder, '
@@ -717,8 +738,9 @@ def pen_check(a, d, holder_path):
         arm = open_arm(a)
         q = jm.to_q(arm.read())
         line(True, f'all 6 servos answer on {a.port}')
-        line(at_rest_pose(kin, q), 'the arm is at rest', '' if at_rest_pose(kin, q) else 'fold it onto its rest '
-                                                                                          'stops by hand (or --rest)')
+        rest = at_rest_pose(kin, q) and near_saved_rest(d, q, 8.0) is not False
+        line(rest, 'the arm is at rest', '' if rest else 'a stopped run left it out: --rest --execute (or fold it onto '
+                                                         'its rest stops by hand, motors off)')
         if hasattr(arm, 'gripper'):
             g = arm.gripper()
             line(g['temp_c'] < 50, f'gripper at {g["pct"]:.1f} %, {g["temp_c"]} C')
@@ -884,7 +906,7 @@ def _main(argv=None):
     try:
         arm = open_arm(a)
         q0 = jm.to_q(arm.read())
-        if not at_rest_pose(kin, q0):
+        if not at_rest_pose(kin, q0) or near_saved_rest(d, q0, 8.0) is False:
             raise SystemExit('the arm is not at rest (a run stopped it partway?): --rest --execute first')
         if a.execute:
             json.dump(dict(q=q0.tolist(), t=log['t']), open(os.path.join(d, 'rest_pose.json'), 'w'))
@@ -894,9 +916,16 @@ def _main(argv=None):
         if log.get('result') in ('done', 'cancelled', 'no_plan') and a.execute and a.backend == 'raw':
             arm.release()
             print('motors off')
-        elif log.get('result') in ('stopped', 'stopped_check') and log.get('state', {}).get('holder') != 'out':
-            print('The arm holds where it is (motors on, the holder gripped). Next: --rest --execute (it lifts the '
-                  'pen, brings the holder to you, opens, and folds back).')
+        elif log.get('result') in ('stopped', 'stopped_check'):
+            where = log.get('state', {}).get('holder')
+            if where == 'in':
+                print('The arm holds where it is (motors on, the holder gripped). Next: --rest --execute (it lifts '
+                      'the pen, brings the holder to you, opens, and folds back).')
+            elif where == 'going_in':
+                print('The arm holds at the tool pose (motors on); the holder is not gripped: take it out if it is in '
+                      'the jaws. Next: --rest --execute (it folds back).')
+            elif where == 'out':
+                print('The arm holds where it is (motors on, the jaws empty). Next: --rest --execute (it folds back).')
     finally:
         json.dump(log, open(os.path.join(run_dir, 'run.json'), 'w'), indent=1,
                   default=lambda o: np.asarray(o).tolist())

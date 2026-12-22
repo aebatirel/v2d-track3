@@ -46,7 +46,8 @@ Z_PAPER = 0.0001         # paper on the table
 PEN_SPEED = 0.005        # m/s while drawing (the seam test's weld travel)
 STEP = 0.002             # IK sample spacing along a stroke (m)
 CLEAR = 0.002            # holder and arm this far from the table at least
-TABLE_MARGIN = 0.004     # contacts with the table are looked for this far out (clearances above it read as this)
+TABLE_MARGIN = 0.020     # contacts with the table are looked for this far out (clearances above it read as this;
+                         # wide enough that a touch-off finding the real arm lower still sees the true distance)
 SELF_CLEAR = 0.004       # the pen and sleeve this far from the arm's own links
 LIFT = (0.022, 0.018, 0.015)   # back off this far along the axis between strokes (first that works)
 T_APPROACH = 0.8         # s, lifted -> touching (and back)

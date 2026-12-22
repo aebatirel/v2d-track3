@@ -1,0 +1,80 @@
+simulation: seed 2, joint zero errors [-0.238, -0.286, 0.495, -0.221, -0.326] deg, sheet placed 1.7, 1.5 mm, -0.73 deg off
+planned sheet V, rounds 1 and 2 (12.3 s), pen leaning to +y (to the robot's left):
+  to the tool pose: 5 s
+  round 1: 28 strokes and lines, 182 s (139 s on the paper); the arm at least 20.0 mm from the table, the pen 50.0 mm from the arm's links, the free pen tip at least 12.1 mm over the paper between strokes; joint margins (deg) [28.4, 19.8, 15.9, 9.4, 69.4]; planned in 9.0 s
+  round 2: 8 strokes and lines, 100 s (69 s on the paper); the arm at least 20.0 mm from the table, the pen 50.0 mm from the arm's links, the free pen tip at least 12.1 mm over the paper between strokes; joint margins (deg) [28.4, 9.2, 14.2, 9.4, 69.4]; planned in 3.3 s
+  (round 2 planned with the copies uncorrected: its real commands come from the first photo)
+to the tool pose
+(simulation: the holder is part of the model; the jaws close to its width)
+
+touch-off: at two blank spots the pen comes down 2 mm at a time; watch its tip
+  spot 1: the pen is -1 mm higher than the plan (+- 1 mm)
+  spot 2: the pen is -1 mm higher than the plan (+- 1 mm)
+
+round 1: 172 s
+  L3.start/0
+  L3.start/1
+  L3
+  L3.end/0
+  L3.end/1
+  L1.start/0
+  L1.start/1
+  L1
+  L1.end/0
+  L1.end/1
+  corner3/0
+  corner3/1
+  L2.start/0
+  L2.start/1
+  L2
+  L2.end/0
+  L2.end/1
+  corner2/0
+  corner2/1
+  corner1/0
+  corner1/1
+  L4.start/0
+  L4.start/1
+  L4
+  L4.end/0
+  L4.end/1
+  corner4/0
+  corner4/1
+  to park
+round 1 drawn; the arm is parked
+sheet V, round 1: markers [40, 41, 42, 43], 11.4 px/mm in the photo, marker fit 0.029 mm
+  L1: cross-track median 0.719 mm, max 1.034 mm, mean -0.683 mm, drawn 100 %
+  L2: cross-track median 2.425 mm, max 3.404 mm, mean -2.427 mm, drawn 100 %
+  L3: cross-track median 2.038 mm, max 2.576 mm, mean 1.887 mm, drawn 100 %
+  L4: cross-track median 0.815 mm, max 1.099 mm, mean -0.783 mm, drawn 94 %
+  crosses found 12/12; spread after the rigid fit: median 0.323 mm
+  L1 after correction (median |e| mm): none 0.719, rigid 0.235, one_point 0.415, two_point 0.07, map 0.128
+  L2 after correction (median |e| mm): none 2.425, rigid 0.259, one_point 0.335, two_point 0.166, map 0.346
+  L3 after correction (median |e| mm): none 2.038, rigid 0.237, one_point 0.698, two_point 0.127, map 0.121
+  L4 after correction (median |e| mm): none 0.815, rigid 0.035, one_point 0.52, two_point 0.051, map 0.283
+
+round 2: 100 s
+  L1c
+  corner3.x/0
+  corner3.x/1
+  L2c
+  L4c
+  L3c
+  corner1.x/0
+  corner1.x/1
+  to park
+round 2 drawn; the arm is parked
+sheet V, round 2: markers [40, 41, 42, 43], 10.5 px/mm in the photo, marker fit 0.04 mm
+  L1c: cross-track median 0.085 mm, max 0.261 mm, mean -0.074 mm, drawn 91 %
+  L2c: cross-track median 0.113 mm, max 1.014 mm, mean -0.077 mm, drawn 98 %
+  L3c: cross-track median 0.115 mm, max 0.812 mm, mean -0.128 mm, drawn 100 %
+  L4c: cross-track median 0.03 mm, max 0.29 mm, mean -0.006 mm, drawn 100 %
+  L1c: median 0.085 mm (round 1 two-point predicted 0.07)
+  L2c: median 0.113 mm (round 1 two-point predicted 0.166)
+  L3c: median 0.115 mm (round 1 two-point predicted 0.127)
+  L4c: median 0.03 mm (round 1 two-point predicted 0.051)
+  slip check (x against + at the same command): max 1.309 mm (under 2.0 mm: no sign of a slip; the simulation shows 0.7-1.5 mm without one)
+
+back to the tool pose with the holder
+folding back to rest
+log: /tmp/pen_sim_calib_jw_hy9ez/runs/20261222_125238_pen_V/run.json
