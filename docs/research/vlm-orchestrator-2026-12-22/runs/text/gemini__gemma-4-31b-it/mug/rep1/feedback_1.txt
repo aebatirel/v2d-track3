@@ -1,0 +1,68 @@
+TEST on the 3 practice scenes: 3/3 succeeded.
+
+Practice scene 1: SUCCESS; scorer: {"attempts_pick":1,"tilt_deg":0.0,"handle_err_deg":0.7,"place_err_mm":12.0,"sim_time_s":14.83}
+Trace of your run (17 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.0192, 0.1867], 'top': 0.033, 'length': 0.1556, 'width': 0.1309, 'n': 4453, 'inside_size': [0.132, 0.134]}, {'kind': 'cup', 'center': [0.1898, -0.0199], 'top': 0.0677, 'length': 0.0584, 'width': 0.0429, 'n': 2125, 'outer_r': 0.0256, 'handle_deg': 77.9, 'handle_reach': 0.0244}, {'kind': 'cup', 'center': [0.0429, -0.1237], 'top': 0.0997, 'length': 0.0482, 'width': 0.0083, 'n': 313, 'outer_r': 0.0523}]}
+t=0.3 step "perception" done {'dt': 0.0, 'mug_pos': [0.1898, -0.0199], 'basket_pos': [0.0192, 0.1867], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': 7.9, 'turn_deg': -77.9}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0509, 'width_from_gap_mm': 45.5, 'planned_width_mm': 51.2, 'track_err_mm': 0.6}
+t=4.4 step "pick" done {'dt': 4.1, 'tcp': [0.164, -0.0233, 0.0492], 'track_mm': 0.6, 'gap_mm': 50.9}
+t=4.4 step "put" begins
+t=8.6 check_holding {'ok': True, 'gap_mm': 50.8, 'gap_at_grasp_mm': 50.9, 'margin_mm': 3.6, 'track_mm': 0.7}
+t=11.1 lower {'target': [0.007, 0.1867, 0.006], 'drop_mm': 47.0, 'T': 2.35, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 1.6}
+t=11.1 put {'place': 'in tray', 'xy': [0.007, 0.1867], 'seated': None}
+t=12.1 let_go {'gap_mm': 77.0, 'relaxed': False}
+t=14.8 step "put" done {'dt': 10.43, 'tcp': [-0.0395, 0.1154, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+t=14.8 step "verify" begins
+t=14.8 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.008, 0.1829], 'top': 0.0702, 'length': 0.1318, 'width': 0.1261, 'n': 5583, 'outer_r': 0.0266, 'handle_deg': -20.0, 'handle_reach': 0.0665}, {'kind': 'cup', 'center': [0.0432, -0.1196], 'top': 0.0995, 'length': 0.0487, 'width': 0.0085, 'n': 316, 'outer_r': 0.0472}]}
+t=14.8 check_in {'kind': 'cup', 'ok': True, 'offset_mm': 11.8}
+t=14.8 step "verify" done {'dt': 0.0, 'check_ok': True, 'offset': 11.8, 'tcp': [-0.0395, 0.1154, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+```
+
+Practice scene 2: SUCCESS; scorer: {"attempts_pick":1,"tilt_deg":0.0,"handle_err_deg":2.1,"place_err_mm":12.5,"sim_time_s":14.19}
+Trace of your run (17 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.0198, 0.1843], 'top': 0.0313, 'length': 0.1558, 'width': 0.1341, 'n': 3637, 'inside_size': [0.132, 0.134]}, {'kind': 'cup', 'center': [0.1933, 0.0502], 'top': 0.0646, 'length': 0.0589, 'width': 0.0338, 'n': 1516, 'outer_r': 0.0198, 'handle_deg': -130.4, 'handle_reach': 0.024}, {'kind': 'cup', 'center': [0.0422, -0.1217], 'top': 0.0998, 'length': 0.0482, 'width': 0.0088, 'n': 326, 'outer_r': 0.05}]}
+t=0.3 step "perception" done {'dt': 0.0, 'mug_pos': [0.1933, 0.0502], 'basket_pos': [0.0198, 0.1843], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': -0.4, 'turn_deg': 130.4}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0409, 'width_from_gap_mm': 37.2, 'planned_width_mm': 39.5, 'track_err_mm': 0.9}
+t=4.4 step "pick" done {'dt': 4.1, 'tcp': [0.1728, 0.0498, 0.0472], 'track_mm': 0.9, 'gap_mm': 40.9}
+t=4.4 step "put" begins
+t=8.0 check_holding {'ok': True, 'gap_mm': 40.8, 'gap_at_grasp_mm': 40.9, 'margin_mm': 5.3, 'track_mm': 1.0}
+t=10.5 lower {'target': [0.0078, 0.1843, 0.006], 'drop_mm': 45.3, 'T': 2.26, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.7}
+t=10.5 put {'place': 'in tray', 'xy': [0.0078, 0.1843], 'seated': None}
+t=11.5 let_go {'gap_mm': 65.2, 'relaxed': False}
+t=14.2 step "put" done {'dt': 9.79, 'tcp': [-0.0395, 0.1154, 0.1451], 'track_mm': 0.8, 'gap_mm': 17.0}
+t=14.2 step "verify" begins
+t=14.2 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.0075, 0.1846], 'top': 0.0674, 'length': 0.1431, 'width': 0.126, 'n': 5299, 'outer_r': 0.0208, 'handle_deg': -18.5, 'handle_reach': 0.0735}, {'kind': 'cup', 'center': [0.0417, -0.1203], 'top': 0.0996, 'length': 0.0476, 'width': 0.0081, 'n': 307, 'outer_r': 0.0471}]}
+t=14.2 check_in {'kind': 'cup', 'ok': True, 'offset_mm': 12.3}
+t=14.2 step "verify" done {'dt': 0.0, 'check_ok': True, 'offset': 12.3, 'tcp': [-0.0395, 0.1154, 0.1451], 'track_mm': 0.8, 'gap_mm': 17.0}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"tilt_deg":0.0,"handle_err_deg":3.1,"place_err_mm":17.5,"sim_time_s":14.52}
+Trace of your run (17 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.0122, 0.1819], 'top': 0.0317, 'length': 0.155, 'width': 0.1338, 'n': 3810, 'inside_size': [0.132, 0.134]}, {'kind': 'cup', 'center': [0.1414, -0.0306], 'top': 0.061, 'length': 0.0511, 'width': 0.0329, 'n': 1430, 'outer_r': 0.0198, 'handle_deg': 118.4, 'handle_reach': 0.0215}, {'kind': 'cup', 'center': [0.0381, -0.1152], 'top': 0.0994, 'length': 0.0482, 'width': 0.0079, 'n': 325, 'outer_r': 0.0385}]}
+t=0.3 step "perception" done {'dt': 0.0, 'mug_pos': [0.1414, -0.0306], 'basket_pos': [0.0122, 0.1819], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': 48.4, 'turn_deg': -118.4}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0404, 'width_from_gap_mm': 36.8, 'planned_width_mm': 39.5, 'track_err_mm': 1.3}
+t=4.4 step "pick" done {'dt': 4.1, 'tcp': [0.127, -0.0454, 0.0454], 'track_mm': 1.3, 'gap_mm': 40.4}
+t=4.4 step "put" begins
+t=8.3 check_holding {'ok': True, 'gap_mm': 40.4, 'gap_at_grasp_mm': 40.4, 'margin_mm': 4.8, 'track_mm': 0.9}
+t=10.8 lower {'target': [0.0015, 0.1819, 0.006], 'drop_mm': 45.7, 'T': 2.29, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.0, 'searches': 0, 'track_mm': 1.6}
+t=10.8 put {'place': 'in tray', 'xy': [0.0015, 0.1819], 'seated': None}
+t=11.8 let_go {'gap_mm': 65.3, 'relaxed': False}
+t=14.5 step "put" done {'dt': 10.12, 'tcp': [-0.0394, 0.1154, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+t=14.5 step "verify" begins
+t=14.5 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [-0.0043, 0.1756], 'top': 0.063, 'length': 0.1455, 'width': 0.1269, 'n': 4946, 'outer_r': 0.0212, 'handle_deg': 5.2, 'handle_reach': 0.0755}, {'kind': 'cup', 'center': [0.0411, -0.1255], 'top': 0.0997, 'length': 0.0481, 'width': 0.0079, 'n': 314, 'outer_r': 0.0499}]}
+t=14.5 check_in {'kind': 'cup', 'ok': True, 'offset_mm': 17.6}
+t=14.5 step "verify" done {'dt': 0.0, 'check_ok': True, 'offset': 17.6, 'tcp': [-0.0394, 0.1154, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.
