@@ -1,0 +1,62 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 53, in run
+    r.move_line(p_tcp, R_tcp, None)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                                                       ~~~~~~~~^^^
+  File "actions2/robot2.py", line 89, in duration
+    raise ValueError(f'{name} must be a duration in seconds; got {T!r}') from None
+ValueError: T must be a duration in seconds; got None
+```
+Error: ValueError('T must be a duration in seconds; got None')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 53, in run
+    r.move_line(p_tcp, R_tcp, None)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                                                       ~~~~~~~~^^^
+  File "actions2/robot2.py", line 89, in duration
+    raise ValueError(f'{name} must be a duration in seconds; got {T!r}') from None
+ValueError: T must be a duration in seconds; got None
+```
+Error: ValueError('T must be a duration in seconds; got None')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 53, in run
+    r.move_line(p_tcp, R_tcp, None)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                                                       ~~~~~~~~^^^
+  File "actions2/robot2.py", line 89, in duration
+    raise ValueError(f'{name} must be a duration in seconds; got {T!r}') from None
+ValueError: T must be a duration in seconds; got None
+```
+Error: ValueError('T must be a duration in seconds; got None')
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 10 replies.

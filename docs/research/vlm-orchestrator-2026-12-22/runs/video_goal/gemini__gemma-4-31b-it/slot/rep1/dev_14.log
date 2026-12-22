@@ -1,0 +1,81 @@
+seed 92102: perception  seat_height_mm -0.0 cross_err_deg 2.4 b_tilt_deg 0.0 slot_err_mm 108.8
+seed 92100: perception  seat_height_mm -0.0 cross_err_deg 50.5 b_tilt_deg 0.0 slot_err_mm 82.3
+seed 92103: perception  seat_height_mm -0.0 cross_err_deg 68.2 b_tilt_deg 0.0 slot_err_mm 99.7
+seed 92101: perception  seat_height_mm -0.0 cross_err_deg 65.1 b_tilt_deg 0.0 slot_err_mm 104.6
+seed 92104: perception  seat_height_mm -0.0 cross_err_deg 31.2 b_tilt_deg 0.0 slot_err_mm 85.3
+seed 92105: perception  seat_height_mm -0.0 cross_err_deg 16.1 b_tilt_deg 0.0 slot_err_mm 93.1
+seed 92106: perception  seat_height_mm -0.0 cross_err_deg 42.8 b_tilt_deg 0.0 slot_err_mm 99.1
+seed 92107: perception  seat_height_mm -0.0 cross_err_deg 20.3 b_tilt_deg 0.0 slot_err_mm 116.8
+seed 92108: perception  seat_height_mm -0.0 cross_err_deg 73.0 b_tilt_deg 0.0 slot_err_mm 84.1
+seed 92109: perception  seat_height_mm -0.0 cross_err_deg 62.1 b_tilt_deg 0.0 slot_err_mm 119.0
+seed 92110: perception  seat_height_mm -0.0 cross_err_deg 71.2 b_tilt_deg 0.0 slot_err_mm 116.9
+seed 92111: perception  seat_height_mm -0.0 cross_err_deg 70.2 b_tilt_deg 0.0 slot_err_mm 84.5
+seed 92112: perception  seat_height_mm -0.0 cross_err_deg 13.5 b_tilt_deg 0.0 slot_err_mm 121.3
+seed 92114: perception  seat_height_mm -0.0 cross_err_deg 73.4 b_tilt_deg 0.0 slot_err_mm 130.4
+seed 92113: perception  seat_height_mm -0.0 cross_err_deg 69.1 b_tilt_deg 0.0 slot_err_mm 130.6
+seed 92115: perception  seat_height_mm -0.0 cross_err_deg 27.3 b_tilt_deg 0.0 slot_err_mm 108.6
+seed 92116: perception  seat_height_mm -0.0 cross_err_deg 75.4 b_tilt_deg 0.0 slot_err_mm 128.6
+seed 92118: perception  seat_height_mm -0.0 cross_err_deg 71.9 b_tilt_deg 0.0 slot_err_mm 86.0
+seed 92117: perception  seat_height_mm -0.0 cross_err_deg 29.7 b_tilt_deg 0.0 slot_err_mm 91.0
+seed 92119: perception  seat_height_mm -0.0 cross_err_deg 48.3 b_tilt_deg 0.0 slot_err_mm 93.0
+{
+ "task": "slot_lib",
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 20,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "jammed": 0,
+  "twisted": 0,
+  "not_seated": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "seat_height_mm": null,
+  "cross_err_deg": null,
+  "b_tilt_deg": null,
+  "slot_err_mm": null
+ },
+ "metrics_all": {
+  "seat_height_mm": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": -0.0
+  },
+  "cross_err_deg": {
+   "median": 56.3,
+   "p95": 73.5,
+   "max": 75.4
+  },
+  "b_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "slot_err_mm": {
+   "median": 102.15,
+   "p95": 130.41,
+   "max": 130.6
+  }
+ },
+ "sim_time_s_median": 0.3,
+ "wall_s_total": 31.1,
+ "workers": 4,
+ "config": {
+  "task": "slot_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/wrap_program_14.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 92100
+ }
+}

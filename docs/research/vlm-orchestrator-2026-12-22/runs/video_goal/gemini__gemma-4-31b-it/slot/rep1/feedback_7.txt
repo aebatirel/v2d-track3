@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    if b.slot is not None:
+       ^^^^^^
+AttributeError: 'Part' object has no attribute 'slot'
+```
+Error: AttributeError("'Part' object has no attribute 'slot'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    if b.slot is not None:
+       ^^^^^^
+AttributeError: 'Part' object has no attribute 'slot'
+```
+Error: AttributeError("'Part' object has no attribute 'slot'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    if b.slot is not None:
+       ^^^^^^
+AttributeError: 'Part' object has no attribute 'slot'
+```
+Error: AttributeError("'Part' object has no attribute 'slot'")
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 5 submissions, 8 replies.

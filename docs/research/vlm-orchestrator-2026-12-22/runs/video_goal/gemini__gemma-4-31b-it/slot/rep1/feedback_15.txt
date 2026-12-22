@@ -1,0 +1,43 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 ended as in the demonstration.
+Others: 20 x your program returned 'perception'
+
+Development scene 92100: your program returned 'perception'
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.145, 0.0029], 'top': 0.0429, 'length': 0.066, 'width': 0.0116, 'n': 984, 'slot': [0.1455, 0.0048]}, {'kind': 'board', 'center': [0.1353, -0.0861], 'top': 0.0432, 'length': 0.0695, 'width': 0.0161, 'n': 802, 'slot': None}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'board_a_center': [0.145, 0.0029], 'board_b_center': [0.1353, -0.0861], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "planning" begins
+t=0.3 step "planning" done {'dt': 0.0, 'target_az': 1.1302, 'z_goal': 0.0214, 'hover': 0.0929, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick {'attempt': 0, 'failure': 'perception', 'reason': None}
+t=0.3 step "pick" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 92101: your program returned 'perception'
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1681, -0.0895], 'top': 0.046, 'length': 0.0693, 'width': 0.012, 'n': 805, 'slot': [0.1674, -0.0829]}, {'kind': 'board', 'center': [0.1572, 0.0197], 'top': 0.0455, 'length': 0.0729, 'width': 0.0162, 'n': 655, 'slot': None}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'board_a_center': [0.1572, 0.0197], 'board_b_center': [0.1681, -0.0895], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "planning" begins
+t=0.3 step "planning" done {'dt': 0.0, 'target_az': 0.2235, 'z_goal': 0.0228, 'hover': 0.0955, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick {'attempt': 0, 'failure': 'perception', 'reason': None}
+t=0.3 step "pick" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 92102: your program returned 'perception'
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1304, 0.063], 'top': 0.0429, 'length': 0.0675, 'width': 0.0117, 'n': 1171, 'slot': None}, {'kind': 'board', 'center': [0.1714, -0.0539], 'top': 0.0438, 'length': 0.0665, 'width': 0.0159, 'n': 650, 'slot': [0.1707, -0.0448]}], 'skipped_hanging': 0}
+t=0.3 step "perception" done {'dt': 0.0, 'board_a_center': [0.1714, -0.0539], 'board_b_center': [0.1304, 0.063], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "planning" begins
+t=0.3 step "planning" done {'dt': 0.0, 'target_az': -0.0231, 'z_goal': 0.0219, 'hover': 0.0938, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick {'attempt': 0, 'failure': 'perception', 'reason': None}
+t=0.3 step "pick" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 1 submissions, 0 replies.

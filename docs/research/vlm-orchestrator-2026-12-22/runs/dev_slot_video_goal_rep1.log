@@ -1,3 +1,35 @@
 [gemini/gemma-4-31b-it slot video_goal rep1] reply 1: calling the model
   reply 1: TEST 0/3  tokens in 9223 out 5182
 [gemini/gemma-4-31b-it slot video_goal rep1] reply 2: calling the model
+  reply 2: TEST 0/3  tokens in 10688 out 4165
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 3: calling the model
+  reply 3: TEST 0/3  tokens in 10778 out 2690
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 4: calling the model
+  reply 4: TEST 0/3  tokens in 10801 out 4671
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 5: calling the model
+  reply 5: TEST 0/3  tokens in 12077 out 6602
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 12979 out 3191
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 15989 out 4033
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 8: calling the model
+  reply 8: TEST 0/3  tokens in 10929 out 3747
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 9: calling the model
+  reply 9: TEST 0/3  tokens in 12480 out 4903
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 10: calling the model
+  reply 10: TEST 0/3  tokens in 12238 out 4905
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 11: calling the model
+  reply 11: SUBMIT None/-  tokens in 11063 out 3022
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 12: calling the model
+  reply 12: SUBMIT 0/20  tokens in 10896 out 3853
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 13: calling the model
+  reply 13: SUBMIT 0/20  tokens in 12409 out 4326
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 12631 out 6757
+[gemini/gemma-4-31b-it slot video_goal rep1] reply 15: calling the model
+  model call failed (attempt 1): 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
+  reply 15: SUBMIT 0/20  tokens in 12745 out 4843
+done: 10 tests, 4 submissions, best reply 15

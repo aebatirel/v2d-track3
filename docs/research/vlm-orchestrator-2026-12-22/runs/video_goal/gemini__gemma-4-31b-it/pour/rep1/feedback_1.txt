@@ -1,0 +1,59 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    carry(r, held, pour_place)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 324, in carry
+    p1 = point(p)
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.20399361, -0.00397387]), z=0.0964071457836849, hover=0.1344071457836849, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)
+```
+Error: ValueError("p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.20399361, -0.00397387]), z=0.0964071457836849, hover=0.1344071457836849, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    carry(r, held, pour_place)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 324, in carry
+    p1 = point(p)
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.21285664, -0.03639082]), z=0.09981113359518037, hover=0.13781113359518038, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)
+```
+Error: ValueError("p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.21285664, -0.03639082]), z=0.09981113359518037, hover=0.13781113359518038, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    carry(r, held, pour_place)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 324, in carry
+    p1 = point(p)
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.1968672 , -0.00459832]), z=0.0978402367880206, hover=0.1358402367880206, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)
+```
+Error: ValueError("p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.1968672 , -0.00459832]), z=0.0978402367880206, hover=0.1358402367880206, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False)")
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

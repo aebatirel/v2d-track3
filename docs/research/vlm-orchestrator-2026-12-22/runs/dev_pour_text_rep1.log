@@ -1,1 +1,35 @@
 [gemini/gemma-4-31b-it pour text rep1] reply 1: calling the model
+  reply 1: TEST 0/3  tokens in 7632 out 6728
+[gemini/gemma-4-31b-it pour text rep1] reply 2: calling the model
+  reply 2: TEST 0/3  tokens in 10506 out 5425
+[gemini/gemma-4-31b-it pour text rep1] reply 3: calling the model
+  reply 3: TEST 0/3  tokens in 10954 out 5955
+[gemini/gemma-4-31b-it pour text rep1] reply 4: calling the model
+  reply 4: TEST 0/3  tokens in 11033 out 6043
+[gemini/gemma-4-31b-it pour text rep1] reply 5: calling the model
+  reply 5: TEST 0/3  tokens in 10568 out 4356
+[gemini/gemma-4-31b-it pour text rep1] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 10929 out 5795
+[gemini/gemma-4-31b-it pour text rep1] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 10962 out 4644
+[gemini/gemma-4-31b-it pour text rep1] reply 8: calling the model
+  reply 8: TEST 0/3  tokens in 10983 out 6707
+[gemini/gemma-4-31b-it pour text rep1] reply 9: calling the model
+  reply 9: TEST 0/3  tokens in 11135 out 4308
+[gemini/gemma-4-31b-it pour text rep1] reply 10: calling the model
+  model call failed (attempt 1): 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
+  model call failed (attempt 2): 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
+  reply 10: TEST 0/3  tokens in 9907 out 4578
+[gemini/gemma-4-31b-it pour text rep1] reply 11: calling the model
+  reply 11: SUBMIT 0/20  tokens in 11522 out 5779
+[gemini/gemma-4-31b-it pour text rep1] reply 12: calling the model
+  reply 12: SUBMIT 0/20  tokens in 11521 out 6183
+[gemini/gemma-4-31b-it pour text rep1] reply 13: calling the model
+  reply 13: SUBMIT 0/20  tokens in 12642 out 4229
+[gemini/gemma-4-31b-it pour text rep1] reply 14: calling the model

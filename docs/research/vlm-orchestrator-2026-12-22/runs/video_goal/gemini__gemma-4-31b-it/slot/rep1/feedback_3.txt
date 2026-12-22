@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    if gap_at == 'top':
+       ^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Error: ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    if gap_at == 'top':
+       ^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Error: ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    if gap_at == 'top':
+       ^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Error: ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

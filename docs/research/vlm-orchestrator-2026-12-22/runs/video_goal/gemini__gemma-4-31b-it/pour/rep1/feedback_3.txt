@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 48, in run
+    p, R = r.tcp()
+    ^^^^
+ValueError: too many values to unpack (expected 2)
+```
+Error: ValueError('too many values to unpack (expected 2)')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 48, in run
+    p, R = r.tcp()
+    ^^^^
+ValueError: too many values to unpack (expected 2)
+```
+Error: ValueError('too many values to unpack (expected 2)')
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 48, in run
+    p, R = r.tcp()
+    ^^^^
+ValueError: too many values to unpack (expected 2)
+```
+Error: ValueError('too many values to unpack (expected 2)')
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

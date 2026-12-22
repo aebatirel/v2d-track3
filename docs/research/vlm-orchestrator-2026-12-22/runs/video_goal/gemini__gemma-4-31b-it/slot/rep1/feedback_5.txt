@@ -1,0 +1,72 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 84, in run
+    why = put(
+        r, held, dest,
+    ...<3 lines>...
+        descent_speed=0.01
+    )
+TypeError: put() got an unexpected keyword argument 'descent_speed'
+```
+Error: TypeError("put() got an unexpected keyword argument 'descent_speed'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 84, in run
+    why = put(
+        r, held, dest,
+    ...<3 lines>...
+        descent_speed=0.01
+    )
+TypeError: put() got an unexpected keyword argument 'descent_speed'
+```
+Error: TypeError("put() got an unexpected keyword argument 'descent_speed'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: your program returned 'grasp_miss'
+Trace of your run (29 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.174, 0.0083], 'top': 0.0451, 'length': 0.0715, 'width': 0.011, 'n': 1301, 'slot': None}, {'kind': 'board', 'center': [0.135, -0.0731], 'top': 0.045, 'length': 0.0693, 'width': 0.0112, 'n': 1163, 'slot': [0.1356, -0.0718]}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'board_a_center': [0.174, 0.0083], 'board_b_center': [0.135, -0.0731], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "planning" begins
+t=0.3 step "planning" done {'dt': 0.0, 'target_az': -1.2703, 'z_goal': 0.0225, 'hover': 0.0951, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0072, 'width_from_gap_mm': None, 'planned_width_mm': 11.2, 'track_err_mm': 14.4}
+t=4.4 pick_back_off {'attempt': 0, 'closed': False}
+t=7.2 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1742, 0.0087], 'top': 0.0448, 'length': 0.0714, 'width': 0.0107, 'n': 1269, 'slot': None}, {'kind': 'board', 'center': [0.136, -0.0728], 'top': 0.0447, 'length': 0.0694, 'width': 0.011, 'n': 1156, 'slot': [0.135, -0.072]}], 'skipped_hanging': 1}
+t=7.2 pick_for {'attempt': 1, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': 241.8, 'turn_deg': 0.0}
+t=11.3 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.0201, 'width_from_gap_mm': 20.6, 'planned_width_mm': 11.0, 'track_err_mm': 14.0}
+t=11.3 pick_back_off {'attempt': 1, 'closed': True}
+t=14.6 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1742, 0.0086], 'top': 0.0445, 'length': 0.0714, 'width': 0.0113, 'n': 1289, 'slot': None}, {'kind': 'board', 'center': [0.1353, -0.073], 'top': 0.0447, 'length': 0.0694, 'width': 0.0111, 'n': 1159, 'slot': [0.1353, -0.0721]}], 'skipped_hanging': 1}
+t=14.6 pick_for {'attempt': 2, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=18.7 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.007, 'width_from_gap_mm': None, 'planned_width_mm': 11.1, 'track_err_mm': 14.7}
+t=18.7 pick_back_off {'attempt': 2, 'closed': False}
+t=21.5 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=25.6 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0072, 'width_from_gap_mm': None, 'planned_width_mm': 11.2, 'track_err_mm': 23.1}
+t=25.6 pick_back_off {'attempt': 0, 'closed': False}
+t=28.4 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1742, 0.0086], 'top': 0.0445, 'length': 0.0714, 'width': 0.0111, 'n': 1277, 'slot': None}, {'kind': 'board', 'center': [0.135, -0.0731], 'top': 0.0444, 'length': 0.0693, 'width': 0.0109, 'n': 1156, 'slot': [0.1349, -0.072]}], 'skipped_hanging': 1}
+t=28.4 pick_for {'attempt': 1, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': 241.6, 'turn_deg': 0.0}
+t=32.5 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.0206, 'width_from_gap_mm': 21.0, 'planned_width_mm': 10.9, 'track_err_mm': 22.7}
+t=32.5 pick_back_off {'attempt': 1, 'closed': True}
+t=35.8 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1743, 0.0085], 'top': 0.0451, 'length': 0.0716, 'width': 0.011, 'n': 1307, 'slot': None}, {'kind': 'board', 'center': [0.1352, -0.073], 'top': 0.0449, 'length': 0.0692, 'width': 0.0112, 'n': 1171, 'slot': [0.1355, -0.0719]}], 'skipped_hanging': 1}
+t=35.8 pick_for {'attempt': 2, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=39.9 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0071, 'width_from_gap_mm': None, 'planned_width_mm': 11.2, 'track_err_mm': 23.2}
+t=39.9 pick_back_off {'attempt': 2, 'closed': False}
+t=42.7 step "pick" FAILED: grasp_miss {'dt': 42.4, 'tcp': [-0.041, 0.1148, 0.1451], 'track_mm': 2.0, 'gap_mm': 17.0}
+```
+Budget left: 5 tests, 5 submissions, 10 replies.

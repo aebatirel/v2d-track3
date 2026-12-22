@@ -56,6 +56,415 @@
     "crash",
     "crash"
    ]
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 10688,
+    "completion_tokens": 4165,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3068
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 128.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ],
+   "shown": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 10778,
+    "completion_tokens": 2690,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1633
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 76.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ],
+   "shown": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 10801,
+    "completion_tokens": 4671,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3629
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 132.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ],
+   "shown": [
+    "your program returned 'perception'",
+    "your program returned 'perception'",
+    "your program returned 'perception'"
+   ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 12077,
+    "completion_tokens": 6602,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5434
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 186.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "grasp_miss"
+   ],
+   "shown": [
+    "crash",
+    "crash",
+    "your program returned 'grasp_miss'"
+   ]
+  },
+  {
+   "reply": 6,
+   "usage": {
+    "prompt_tokens": 12979,
+    "completion_tokens": 3191,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2093
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 90.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "dropped",
+    "dropped",
+    "grasp_miss"
+   ],
+   "shown": [
+    "your program returned 'dropped'",
+    "your program returned 'dropped'",
+    "your program returned 'grasp_miss'"
+   ]
+  },
+  {
+   "reply": 7,
+   "usage": {
+    "prompt_tokens": 15989,
+    "completion_tokens": 4033,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2855
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 114.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ],
+   "shown": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 8,
+   "usage": {
+    "prompt_tokens": 10929,
+    "completion_tokens": 3747,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2469
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 109.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ],
+   "shown": [
+    "your program returned 'perception'",
+    "your program returned 'perception'",
+    "your program returned 'perception'"
+   ]
+  },
+  {
+   "reply": 9,
+   "usage": {
+    "prompt_tokens": 12480,
+    "completion_tokens": 4903,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3897
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 138.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ],
+   "shown": [
+    "your program returned 'perception'",
+    "your program returned 'perception'",
+    "your program returned 'perception'"
+   ]
+  },
+  {
+   "reply": 10,
+   "usage": {
+    "prompt_tokens": 12238,
+    "completion_tokens": 4905,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3839
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 138.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ],
+   "shown": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 11063,
+    "completion_tokens": 3022,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1722
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 85.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 43: name getattr is not allowed",
+    "line 62: name getattr is not allowed"
+   ],
+   "action": "SUBMIT",
+   "note": "static check failed"
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 10896,
+    "completion_tokens": 3853,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2704
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 108.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 20
+   },
+   "shown": {
+    "your program returned 'perception'": 20
+   }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 12409,
+    "completion_tokens": 4326,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3052
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 121.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 20
+   },
+   "shown": {
+    "your program returned 'perception'": 20
+   }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 12631,
+    "completion_tokens": 6757,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5403
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 190.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 20
+   },
+   "shown": {
+    "your program returned 'perception'": 20
+   }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 12745,
+    "completion_tokens": 4843,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3534
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 146.2,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 20
+   },
+   "shown": {
+    "your program returned 'perception'": 20
+   }
   }
  ],
  "started": "2026-12-22 20:17:51",
@@ -63,6 +472,11 @@
   "repo": "4b4b93a5",
   "kit": "86b9dcc"
  },
- "tests": 1,
- "submits": 0
+ "tests": 10,
+ "submits": 4,
+ "best_reply": 15,
+ "finished": "2026-12-22 21:06:18",
+ "tokens_in": 177926,
+ "tokens_out": 66890,
+ "model_wall_s": 1916.2
 }

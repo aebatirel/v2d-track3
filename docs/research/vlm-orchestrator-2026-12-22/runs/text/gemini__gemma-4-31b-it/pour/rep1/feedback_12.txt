@@ -1,0 +1,67 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 9 x knocked_target, 8 x dropped, 2 x spilled, 1 x not_poured
+
+Development scene 90100: failure knocked_target; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":0.633,"spilled_frac":0.367,"cup_tilt_deg":0.0,"target_tilt_deg":90.0,"target_shift_mm":62.3,"cup_back_err_mm":9.0,"sim_time_s":26.13}
+Trace of your run (17 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.205, 0.0162], 'top': 0.0535, 'length': 0.0785, 'width': 0.0699, 'n': 2697, 'outer_r': 0.0403, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1041, 0.1148], 'top': 0.062, 'length': 0.0434, 'width': 0.0364, 'n': 1460, 'outer_r': 0.0226, 'circ': 0.99}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0226, 'target_radius': 0.0403, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': 47.8, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0481, 'width_from_gap_mm': 43.1, 'planned_width_mm': 45.3, 'track_err_mm': 0.8}
+t=4.7 step "pick" done {'dt': 4.1, 'tcp': [0.0889, 0.0981, 0.0467], 'track_mm': 0.8, 'gap_mm': 48.1}
+t=4.7 step "pour" begins
+t=15.2 step "pour" done {'dt': 10.5, 'tcp': [0.1743, 0.1289, 0.2841], 'track_mm': 3.0, 'gap_mm': 47.9}
+t=15.2 step "place_back" begins
+t=16.3 move_warning {'what': 'move_object', 'worst_ik_mm': 69.7, 'target': [0.1041, 0.1148, 0.2502]}
+t=20.5 move_warning {'what': 'move_object', 'worst_ik_mm': 116.2, 'target': [0.1041, 0.1148, 0.04]}
+t=20.5 check_holding {'ok': True, 'gap_mm': 47.9, 'gap_at_grasp_mm': 48.1, 'margin_mm': 6.7, 'track_mm': 0.4}
+t=22.6 lower {'target': [0.1041, 0.1148, 0.002], 'drop_mm': 38.1, 'T': 1.91, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 4.1}
+t=22.6 put {'place': 'at', 'xy': [0.1041, 0.1148], 'seated': None}
+t=23.4 let_go {'gap_mm': 71.0, 'relaxed': False}
+t=26.1 step "place_back" done {'dt': 10.93, 'tcp': [-0.0396, 0.1152, 0.145], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Development scene 90103: failure dropped; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":0.485,"spilled_frac":0.515,"cup_tilt_deg":4.7,"target_tilt_deg":90.0,"target_shift_mm":81.0,"cup_back_err_mm":12.4,"sim_time_s":20.56}
+Trace of your run (14 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1872, -0.044], 'top': 0.0525, 'length': 0.076, 'width': 0.0685, 'n': 2479, 'outer_r': 0.0392, 'circ': 1.0}, {'kind': 'cup', 'center': [0.0902, -0.1231], 'top': 0.0707, 'length': 0.041, 'width': 0.0358, 'n': 1921, 'outer_r': 0.0217, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0217, 'target_radius': 0.0392, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': -53.8, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0474, 'width_from_gap_mm': 42.5, 'planned_width_mm': 43.3, 'track_err_mm': 0.7}
+t=4.7 step "pick" done {'dt': 4.1, 'tcp': [0.0772, -0.1053, 0.0508], 'track_mm': 0.7, 'gap_mm': 47.4}
+t=4.7 step "pour" begins
+t=15.2 step "pour" done {'dt': 10.5, 'tcp': [0.1382, -0.1546, 0.2974], 'track_mm': 2.2, 'gap_mm': 46.6}
+t=15.2 step "place_back" begins
+t=16.2 move_warning {'what': 'move_object', 'worst_ik_mm': 60.3, 'target': [0.0902, -0.1231, 0.2598]}
+t=20.6 move_warning {'what': 'move_object', 'worst_ik_mm': 118.9, 'target': [0.0902, -0.1231, 0.04]}
+t=20.6 check_holding {'ok': False, 'gap_mm': 41.9, 'gap_at_grasp_mm': 47.4, 'margin_mm': 2.6, 'track_mm': 0.4}
+t=20.6 step "place_back" FAILED: dropped {'dt': 5.36, 'tcp': [0.0778, -0.1063, 0.0751], 'track_mm': 0.4, 'gap_mm': 41.9}
+```
+
+Development scene 90107: failure spilled; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":0.583,"spilled_frac":0.417,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":12.8,"sim_time_s":26.04}
+Trace of your run (17 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1901, -0.0136], 'top': 0.0462, 'length': 0.0765, 'width': 0.0691, 'n': 2188, 'outer_r': 0.0393, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1178, -0.1073], 'top': 0.0617, 'length': 0.0463, 'width': 0.0404, 'n': 2005, 'outer_r': 0.0242, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0242, 'target_radius': 0.0393, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'az_deg': -42.3, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0537, 'width_from_gap_mm': 47.8, 'planned_width_mm': 48.4, 'track_err_mm': 0.8}
+t=4.7 step "pick" done {'dt': 4.1, 'tcp': [0.0994, -0.0904, 0.0458], 'track_mm': 0.8, 'gap_mm': 53.7}
+t=4.7 step "pour" begins
+t=15.2 step "pour" done {'dt': 10.5, 'tcp': [0.1629, -0.1452, 0.2843], 'track_mm': 3.3, 'gap_mm': 53.6}
+t=15.2 step "place_back" begins
+t=16.2 move_warning {'what': 'move_object', 'worst_ik_mm': 68.8, 'target': [0.1178, -0.1073, 0.2501]}
+t=20.4 move_warning {'what': 'move_object', 'worst_ik_mm': 114.5, 'target': [0.1178, -0.1073, 0.04]}
+t=20.4 check_holding {'ok': True, 'gap_mm': 53.6, 'gap_at_grasp_mm': 53.7, 'margin_mm': 9.2, 'track_mm': 0.4}
+t=22.5 lower {'target': [0.1178, -0.1073, 0.002], 'drop_mm': 38.1, 'T': 1.91, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 8.9}
+t=22.5 put {'place': 'at', 'xy': [0.1178, -0.1073], 'seated': None}
+t=23.3 let_go {'gap_mm': 74.2, 'relaxed': False}
+t=26.0 step "place_back" done {'dt': 10.84, 'tcp': [-0.0412, 0.1146, 0.145], 'track_mm': 2.3, 'gap_mm': 17.0}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

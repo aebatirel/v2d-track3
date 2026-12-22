@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":0.0,"sim_time_s":0.6}
+Trace of your run (9 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1191, 0.1018], 'top': 0.0653, 'length': 0.0485, 'width': 0.0411, 'n': 1808, 'outer_r': 0.0252, 'circ': 0.98}, {'kind': 'cup', 'center': [0.2039, -0.0039], 'top': 0.0445, 'length': 0.0659, 'width': 0.0589, 'n': 1787, 'outer_r': 0.0339, 'circ': 0.99}], 'skipped_hanging': 0}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0252, 'target_radius': 0.0339, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 40.5, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 40.5, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":0.0,"sim_time_s":0.6}
+Trace of your run (9 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.2128, -0.0363], 'top': 0.0487, 'length': 0.0661, 'width': 0.059, 'n': 2007, 'outer_r': 0.0341, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1547, 0.0875], 'top': 0.0678, 'length': 0.0461, 'width': 0.0388, 'n': 1713, 'outer_r': 0.0237, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0237, 'target_radius': 0.0341, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 29.5, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 29.5, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":0.0,"sim_time_s":0.6}
+Trace of your run (9 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1969, -0.0048], 'top': 0.0456, 'length': 0.0777, 'width': 0.0703, 'n': 2207, 'outer_r': 0.04, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1144, -0.0885], 'top': 0.0693, 'length': 0.0448, 'width': 0.039, 'n': 2068, 'outer_r': 0.0234, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_radius': 0.0234, 'target_radius': 0.04, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -37.7, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -37.7, 'turn_deg': 0.0}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.6 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 5 submissions, 5 replies.

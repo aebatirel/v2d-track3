@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 ended as in the demonstration.
+
+Practice scene 1: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    r.move_line(p, R_tilted)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: Robot2.move_line() missing 1 required positional argument: 'T'
+```
+Error: TypeError("Robot2.move_line() missing 1 required positional argument: 'T'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    r.move_line(p, R_tilted)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: Robot2.move_line() missing 1 required positional argument: 'T'
+```
+Error: TypeError("Robot2.move_line() missing 1 required positional argument: 'T'")
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: crash
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    r.move_line(p, R_tilted)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: Robot2.move_line() missing 1 required positional argument: 'T'
+```
+Error: TypeError("Robot2.move_line() missing 1 required positional argument: 'T'")
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

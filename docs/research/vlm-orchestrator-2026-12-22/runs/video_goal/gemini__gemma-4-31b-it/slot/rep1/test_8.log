@@ -1,0 +1,64 @@
+seed 92000: perception  seat_height_mm -0.0 cross_err_deg 24.3 b_tilt_deg 0.0 slot_err_mm 94.2
+seed 92001: perception  seat_height_mm -0.0 cross_err_deg 11.3 b_tilt_deg 0.0 slot_err_mm 99.9
+seed 92002: perception  seat_height_mm -0.0 cross_err_deg 82.6 b_tilt_deg 0.0 slot_err_mm 70.6
+{
+ "task": "slot_lib",
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 3,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "jammed": 0,
+  "twisted": 0,
+  "not_seated": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "seat_height_mm": null,
+  "cross_err_deg": null,
+  "b_tilt_deg": null,
+  "slot_err_mm": null
+ },
+ "metrics_all": {
+  "seat_height_mm": {
+   "median": 0.0,
+   "p95": -0.0,
+   "max": -0.0
+  },
+  "cross_err_deg": {
+   "median": 24.3,
+   "p95": 76.77,
+   "max": 82.6
+  },
+  "b_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "slot_err_mm": {
+   "median": 94.2,
+   "p95": 99.33,
+   "max": 99.9
+  }
+ },
+ "sim_time_s_median": 0.3,
+ "wall_s_total": 3.4,
+ "workers": 3,
+ "config": {
+  "task": "slot_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/wrap_program_8.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 92000
+ }
+}

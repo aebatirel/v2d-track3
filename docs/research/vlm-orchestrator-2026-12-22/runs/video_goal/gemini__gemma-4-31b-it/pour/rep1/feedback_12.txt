@@ -1,0 +1,15 @@
+SUBMIT on the 20 development scenes: 0/20 ended as in the demonstration.
+Others: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 70, in run
+    axis_world = np.cross(v_unit, np.array([0, 0, 1]))
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/numeric.py", line 1680, in cross
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.
+```
+Budget left: 0 tests, 3 submissions, 3 replies.
