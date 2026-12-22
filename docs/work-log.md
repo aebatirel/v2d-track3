@@ -5714,3 +5714,14 @@ arm and a no-policy replay floor to stage B.
   person holds (the can's peak tilt is partly out of frame); ep 24 two flat boards joined crosswise.
 - Started `run_m2.sh` (six dev sessions three at a time, then the finals one by one), cloud CPU, Gemma 4 31B free
   tier ($0).
+
+### 2026-12-22 — VLM orchestrator milestone 2 results (cloud CPU, Gemma 4 31B free tier, $0)
+- Driver `run_m2.sh` 19:35-21:36 UTC (repo c6931a42); kit folder checked clean afterwards.
+- [M] finals (100 seeds each): lid T 90/100 (perception 9, not_seated 1); lid V 0 (returned no_handle_detected 86,
+  unreachable 7, crash 7); slot T 0 (unreachable 97, perception 3); slot V 0 (perception 100); pour T 0 (spilled 56,
+  not_poured 26, dropped 13, dropped_cup 5); pour V 0 (returned a dict as its label 100). Tokens per session 125-191k
+  in, 51-81k out; model time 24-38 min each. Some free-tier calls got 429 and passed on retry.
+- H4 and H5 falsified. Readings (from programs and traces): lid V over-imitated the video (lifting the pot, which the
+  person's other hand moved; requiring a pot handle); slot hit v3.1 gaps (no board orientation; `turn_to`'s error
+  becomes 'perception' in `pick_for`; nested `part.board[...]` fields vs the flat `see` trace; `getattr` refusals);
+  pour had no tilt skill. Slot under v3.1 (0) is below v2b's 18 with the same model.

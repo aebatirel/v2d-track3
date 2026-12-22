@@ -415,5 +415,17 @@
  "finished": "2026-12-22 21:12:39",
  "tokens_in": 166077,
  "tokens_out": 80993,
- "model_wall_s": 2273.8
+ "model_wall_s": 2273.8,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "dropped": 13,
+   "not_poured": 26,
+   "spilled": 56,
+   "dropped_cup": 5
+  }
+ }
 }

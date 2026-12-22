@@ -4,3 +4,11 @@ dev lid video_goal ended 20:23:17Z: done: 10 tests, 4 submissions, best reply 14
 dev slot text ended 20:23:37Z: done: 10 tests, 1 submissions, best reply 15
 dev slot video_goal ended 21:06:19Z: done: 10 tests, 4 submissions, best reply 15
 dev pour text ended 21:12:39Z: done: 10 tests, 5 submissions, best reply 15
+dev pour video_goal ended 21:14:02Z: done: 10 tests, 5 submissions, best reply 15
+final lid text ended 21:17:17Z: final: 90/100 {'perception': 9, 'not_seated': 1}
+final lid video_goal ended 21:19:52Z: final: 0/100 {'crash': 7, 'unreachable': 7, 'no_handle_detected': 86}
+final slot text ended 21:21:36Z: final: 0/100 {'unreachable': 97, 'perception': 3}
+final slot video_goal ended 21:23:09Z: final: 0/100 {'perception': 100}
+final pour text ended 21:31:12Z: final: 0/100 {'dropped': 13, 'not_poured': 26, 'spilled': 56, 'dropped_cup': 5}
+final pour video_goal ended 21:35:34Z: final: 0/100 {"{'seated': None, 'offset': array([0., 0.": 100}
+all done 2026-12-22T21:35:34Z

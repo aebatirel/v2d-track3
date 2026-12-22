@@ -5,11 +5,14 @@
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.
 - But none of the three programs uses the video or `sk`: on mug the library defaults suffice, so the video's value
   is untested; and mug is a dev task for v3 (not held out). Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
-- Milestone 2 running (owner said go, 2026-12-22): library v3.1 grown on lid and frozen (gates lid 20/20, mug
-  20/20); pour and slot held out; conditions T (written spec + sk) and V (video only says what to do, judge hidden).
-  Driver `docs/research/vlm-orchestrator-2026-12-22/run_m2.sh`, log `runs/m2_driver.log` (started 19:35 UTC,
-  commit c6931a42). If the container restarted: check which `runs/<cond>/.../state.json` have `finished`; a dev
-  run without it must be restarted as rep2 (never overwrite); finals only via `run_vlm.py final`.
+- [M] Milestone 2 done (2026-12-22, $0): library v3.1 grown on lid and frozen (gates lid 20/20, mug 20/20). Final
+  scores of Gemma 4 31B's best programs (100 fresh scenes each): lid T 90, lid V 0, slot T 0, slot V 0, pour T 0,
+  pour V 0. H4 (held-out tasks under T >= 50) and H5 (video-only goal) falsified.
+- Readings: lid V understood the video but copied the person's incidental pot move (and its handle); slot fails on
+  library gaps (no board orientation; an orientation error mislabelled 'perception'; nested dict fields vs a flat
+  trace); pour lacks a tilt skill. Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
+- Next (owner's call): v3.2 fixing those gaps, tested on a new held-out task (pour and slot are no longer held out
+  once v3.2 is built from them); and for V, a separate "what matters in the video" step before the program.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

@@ -57,3 +57,46 @@ Runner bugs, recorded: (1) `final` passed a relative --out, so the trials were w
 state showed 0/0; `recover_final.py` moved them back and recorded the scores (the trials ran once, nothing was
 re-run; the empty folders left in the kit were removed). (2) My wait-for-the-previous-final loop matched the
 seeds entry's "final" key, so the three finals ran at the same time (no scene came near the 180 s wall limit).
+
+## Milestone 2: held-out tasks and the video as the only goal (2026-12-22)
+
+Gemma 4 31B, Gemini API free tier ($0; some calls got HTTP 429 and went through on retry), cloud CPU. Library v3.1
+(frozen at 54425afd), runner and specs at c6931a42. Driver `run_m2.sh` (log `runs/m2_driver.log`, 19:35-21:36
+UTC): `python3 -u run_vlm.py dev --model gemini/gemma-4-31b-it --task <t> --cond <text|video_goal> --rep 1`, three
+at a time, then `run_vlm.py final --run runs/<c>/gemini__gemma-4-31b-it/<t>/rep1` one after another.
+
+| task | condition | best dev submission | final (100 fresh scenes) | Wilson 95 % | final failures | replies (tests / submits) | tokens in / out | model time |
+|---|---|---|---|---|---|---|---|---|
+| lid (v3.1's dev task) | T text + sk | 17/20 (reply 13) | **90** | 82.6-94.5 % | perception 9, not_seated 1 | 13 (8 / 5) | 137k / 51k | 24 min |
+| lid | V video only | 0/20 | **0** | 0-3.7 % | no_handle_detected 86 (returned), unreachable 7, crash 7 | 15 (10 / 4) | 191k / 70k | 34 min |
+| slot (held out) | T | 0/20 (one submission, forced) | **0** | 0-3.7 % | unreachable 97, perception 3 | 15 (10 / 1) | 125k / 65k | 31 min |
+| slot | V | 0/20 | **0** | 0-3.7 % | perception 100 | 15 (10 / 4) | 178k / 67k | 32 min |
+| pour (held out) | T | 0/20 | **0** | 0-3.7 % | spilled 56, not_poured 26, dropped 13, dropped_cup 5 | 15 (10 / 5) | 166k / 81k | 38 min |
+| pour | V | 0/20 | **0** | 0-3.7 % | returned a dict as its label 100 (a program bug) | 15 (10 / 5) | 185k / 69k | 32 min |
+| for comparison: library v2, protocol v2b (2026-12-09), same model | T | | lid 0 (crash), slot 18, pour 0 | | | | | |
+
+Predictions (PLAN.md, fixed before the runs):
+- **H4 falsified** for both held-out tasks: pour 0 and slot 0 under T (falsified below 20). I expected pour to fail
+  (no tilting skill in v3.1); slot failing was not expected, and it is worse than v2b's 18.
+- **H5 falsified:** lid under V scored 0 (falsified below 20), 90 points below T. On slot and pour V and T are both 0,
+  so "V within 20 points of T" holds there only trivially.
+
+What went wrong, from the programs and traces (one repetition each; these are readings, not measured causes):
+- **Lid V, the video was understood but over-imitated.** The first program's plan reads "remove the lid, set it
+  aside; lift the pot and put it back down; put the lid back on". In the video the person's other hand moves the pot
+  (a side effect). Every program kept that step; the pot is wider than the gripper (`too_wide`), so no scene got
+  past it, and the hidden judge's feedback ("your program returned 'unreachable'") never told the model the step
+  was unnecessary. The final program also required a pot handle (the person's pot has one; the simulated pot has
+  none): 86 of 100 final scenes returned `no_handle_detected`.
+- **Slot (T and V), the library cannot express the task, and says so badly.** v3.1 has no way to orient a part
+  other than by a cup's handle: `place_at(..., orient=('axis', az))` raises inside `turn_to`, and `pick_for` turns
+  that error into the label `'perception'` (all 100 of slot V's final failures). Board fields are nested dicts
+  (`part.board['slot']`) while the `see` trace prints them flat (`'slot': [...]`); the programs wrote
+  `b.board.slot`, `b.gap`, `hasattr(b, 'slot')` and `getattr` (four static-check refusals in slot T). Slot V's
+  programs did infer the goal from the frames and the scene facts ("insert board B into board A to form a cross").
+- **Pour (T and V), the missing skill.** With no tilt/pour action, the programs built the tilt from `rot` and
+  `r.move_line` by hand; T's last submissions spilled (56) or did not pour (26) on the final scenes. V's best
+  program returned the dict from `lower()` as its label, so every final scene failed on that.
+
+Caveats: one repetition per cell; lid is v3.1's own dev task; V's prompts are longer (frames) and its feedback says
+less than T's, by design.
