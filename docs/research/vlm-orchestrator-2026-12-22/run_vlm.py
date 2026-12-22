@@ -255,6 +255,7 @@ def dev(a):
 
 
 def final(a):
+    a.run = os.path.abspath(a.run)          # run_trials runs in the kit's folder: a relative --out lands there
     state = json.load(open(f'{a.run}/state.json'))
     if state.get('best_reply') is None:
         raise SystemExit('no submission was scored')

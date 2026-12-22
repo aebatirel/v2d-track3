@@ -1,0 +1,77 @@
+{
+ "task": "mug_lib",
+ "n": 100,
+ "successes": 97,
+ "success_rate": 0.97,
+ "wilson95": [
+  0.9155,
+  0.9897
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 1,
+  "dropped": 0,
+  "outside_basket": 0,
+  "tipped": 1,
+  "handle": 1,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "place_err_mm": {
+   "median": 10.7,
+   "p95": 20.779999999999973,
+   "max": 29.2
+  },
+  "handle_err_deg": {
+   "median": 1.2,
+   "p95": 3.8199999999999985,
+   "max": 6.4
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.78,
+   "p95": 15.363999999999999,
+   "max": 15.74
+  }
+ },
+ "metrics_all": {
+  "place_err_mm": {
+   "median": 10.8,
+   "p95": 24.749999999999996,
+   "max": 166.2
+  },
+  "handle_err_deg": {
+   "median": 1.2,
+   "p95": 5.4,
+   "max": 115.9
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 50.8
+  },
+  "sim_time_s": {
+   "median": 14.774999999999999,
+   "p95": 15.3815,
+   "max": 22.5
+  }
+ },
+ "sim_time_s_median": 14.774999999999999,
+ "wall_s_total": 373.6,
+ "workers": 4,
+ "config": {
+  "task": "mug_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 93200
+ }
+}

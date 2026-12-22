@@ -5673,3 +5673,17 @@ arm and a no-policy replay floor to stage B.
   cup but says "gripping their sides" (the frames show a top grasp at the rim).
 - Started the three dev runs in the background (commit 13fe60ac): `python3 -u run_vlm.py dev --model
   gemini/gemma-4-31b-it --task mug --cond <c> --rep 1 > runs/dev_<c>_rep1.log`, c = text, video_sk, video.
+
+### 2026-12-22 — VLM orchestrator: dev runs done, C1 final, two runner bugs (cloud CPU, $0)
+- Dev runs (Gemma 4 31B, free tier): every condition TEST 3/3 on reply 1 and SUBMIT 20/20 on reply 2, which ends
+  the session: text (C1) 6.8k + 11.5k tokens in, 3.7k out; video_sk (C2) 10.1k + 14.5k in, 5.2k out; video (C3)
+  8.6k + 13.3k in, 3.8k out. The three programs are the same composition (see -> find cup/tray -> place_in(floor=
+  0.004, orient=('handle', 0)) -> pick_for -> put -> check_in) and none reads `sk` or anything from the video.
+- Bug 1: `run_vlm.py final` passed a relative --out; sim.run_trials runs in the kit's folder, so the final trials
+  went to <kit>/runs/... and the state recorded 0/0. Fixed (abspath). `recover_final.py` moves the trials (run once,
+  seeds 93200-93299) into the run folder and records the score; nothing re-run.
+- Bug 2: my "wait for the previous final" loop grepped state.json for "final", which the seeds entry already holds,
+  so the C2 and C3 finals started at once alongside C1's (load ~20 on 4 cores; no scene near the 180 s wall limit).
+  Each program is still scored once.
+- [M] C1 final: 97/100 (Wilson 95 % 91.5-99.0 %); failures: handle 1, tipped 1, grasp_miss 1. Under library v2
+  (v2b, 2026-12-09) the same model scored 0/100 on mug; the v2 reference program 99/100.
