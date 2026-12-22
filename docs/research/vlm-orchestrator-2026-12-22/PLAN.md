@@ -69,11 +69,21 @@ should help.
   images in the first message (and in every compact request). Not committed (regenerable); their sha256 are.
   No parquet is read; no mocap; no ground truth reaches the model.
 
+### Amendment 1 (2026-12-22, after the gate, before any model run): three conditions
+
+- C2's `sk` keeps the video's numbers, but its spec drops the sentence saying what the person does, and `sk` loses
+  its `task_in_video` field (it names the task). That leaves C1 and C2 differing only in prose against frames.
+- **C3 video only:** goal-only spec + frames, no `sk` (the spec says `sk` is not used). Tests whether the VLM can be
+  the extractor too, with the library's defaults standing in for the measured numbers.
+- Frames: 12 instead of 16, so every compact request stays under Gemma's 16k input tokens per minute (v2b's
+  quota); checked with countTokens before the runs.
+
 ### Predictions (falsifiable)
 
 - **H1 (library level):** under C1, Gemma 4 31B's final score is >= 50/100 (v2b: 0/100). Falsified if < 20/100.
 - **H2 (video):** C2's final score is within 15 points of C1's. Falsified if C2 < C1 - 15. One repetition each, so
   only large effects count; a second repetition is run if the two differ by 10-20 points.
+- **H3 (video only):** C3's final score is >= 50/100. Falsified if < 20/100.
 - Either way the runs report: final score with a Wilson 95 % interval, failure labels, tokens, model time and cost.
 
 ## Milestone 2 (after milestone 1): held-out tasks
