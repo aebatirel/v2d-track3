@@ -1,0 +1,65 @@
+partdown 2
+part "Pen holder" {
+  material "PLA"
+  color "#e2672d"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 0.00118 g/mm3)
+
+  param pen_d: length = 9.0 in 6..12 "Pen barrel diameter"
+  param fit: length = 0.35 in 0.2..0.6 "Bore clearance over the barrel"
+  param side: count = 1 in -1..1 "Lean side: 1 leans the pen to the gripper's +y, -1 to its -y"
+  param grip_w: length = 9.8 in 8..14 "Tongue width between the fingertips"
+
+  // Axes: the gripper's own frame (x = the way the jaws close, z = up the fingers), moved so that the origin is
+  // where the pen's axis leaves the holder's base: gripper x -2, y 0, z -117.5 mm.
+  // why: the arm's planning uses this axis point and the 45 deg lean; move them only together with it.
+  let s = [-1, 1, 1][side + 1]
+  let c45 = 0.70710678
+  // rough: from the kit's model of the SO-101 jaws at its 12 mm pad gap, not the printed robot. The fixed
+  // fingertip's inner face is at gripper x -7.9; the moving one's is 9.8 mm away and leans 4.4 deg, because that
+  // jaw turns about gripper y. Both fingertips end at gripper z -104.5 and step 2 mm outward at z -94.5.
+  let fixed_x = -5.9
+  let lean_m = 0.0763
+  let tip_z = 13.0
+  let top_z = 19.8
+  let half_y = 6.5
+  let tube_d = pen_d + 5
+  let seat_t = 24
+  let end_t = 35
+
+  // The base and the clamp tongue, seen along the gripper's y. The tongue fills the gap between the fingertips,
+  // up to 3 mm below the step in the fingers. The fixed fingertip stands on the ledge beside it, which sets how
+  // deep the holder sits. The moving side has no ledge: that fingertip dips below its closed height as it swings.
+  sketch side_view on xz {
+    outline = polygon([[-12.5, 0], [fixed_x + grip_w + (0 - 15.5) * lean_m, 0], [fixed_x + grip_w + (top_z - 15.5) * lean_m, top_z], [fixed_x, top_z], [fixed_x, tip_z], [-12.5, tip_z]])
+  }
+  base = extrude(side_view, half_y * 2, both: true)
+
+  // A 45 deg slope under the ledge, so that it prints without supports with the pen tube standing upright.
+  frame slope_plane = place(origin: [-5, half_y * s, 0], z: [c45, -0.5 * s, 0.5], x: [0, s * c45, c45])
+  sketch slope_plan on slope_plane { outline = rect(100, 100) }
+  ledge_slope = cut(slope_plan, depth: 40)
+
+  // Two low walls on the ledge, either side of the fixed fingertip, so the holder cannot turn about the jaws'
+  // closing axis. why: the fingertip is 4.4 and 4.0 mm either side of y 0 at their top (gripper z -100.5), plus 0.3.
+  sketch lip_plan on xy(tip_z) {
+    outline = rect(6.6, 1.8, center: [-9.2, -5.6]) + rect(6.6, 2.2, center: [-9.2, 5.4])
+  }
+  lips = extrude(lip_plan, 4)
+
+  // One straight tube along the pen's axis: below the base it is the 35 mm sleeve, leaning 45 deg; above, it runs
+  // out of the base's side and ends in the flat seat that the binder clip on the pen rests on.
+  sleeve = tube(along: [[0, -s * seat_t * c45, seat_t * c45], [0, s * end_t * c45, -end_t * c45]], d: tube_d)
+
+  // The bore: a close fit for 10 mm at each end, a little looser in between, so the pen slides under its own weight.
+  bore = cut(along: [[0, -s * (seat_t + 4) * c45, (seat_t + 4) * c45], [0, s * (end_t + 4) * c45, -(end_t + 4) * c45]], d: pen_d + fit)
+  relief = cut(along: [[0, -s * (seat_t - 10) * c45, (seat_t - 10) * c45], [0, s * (end_t - 10) * c45, -(end_t - 10) * c45]], d: pen_d + 1.2)
+  // A small chamfer at both mouths of the bore: a lead-in for the pen, and room for the first layer's spread.
+  bore_mouths = chamfer(edges(sleeve.end + sleeve.start, bore), 0.6)
+
+  // Where the parts meet: the jaws' frame, the moving jaw's pivot, and the seat that stops the pen.
+  frame grip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, -s * seat_t * c45, seat_t * c45], z: [0, -s * c45, c45], x: [1, 0, 0])
+  frame print_bed = place(sleeve.end, at: [0, 0])
+}

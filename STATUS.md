@@ -1,19 +1,25 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-22: pen kit, being built (CPU, $0; nothing run on the real arm; no boxes running)
-- Owner clicked "Build the pen kit". In `docs/research/pen-trace-2026-12-21/`:
-  - `pen_layout.py`, `pen_kin.py`, `make_sheets.py` -> `sheets/sheet_{V,W}.pdf`;
-  - `measure.py` (+ `synth.py`, `measure_test.py`; validated on synthetic photos: `results/measure_test/`, station p95
-    <= 0.04 mm, crosses <= 0.05 mm, slip error <= 0.04 mm);
-  - `pen.py` (kit style: --check, dry run, --execute, --sim, --rest); simulated sessions in `results/pen_sim/`.
-- [M] Sim: 2 deg joint zero errors lifted the pen off the paper (0 of 28 strokes). Added a touch-off: the pen is
-  lowered in 2 mm steps at two blank spots and the owner says when it touches; the plan's depth then varies
-  linearly with reach (offline fit residual <= 0.2 mm on V, <= 3.4 mm on W at +-2 deg). With it, all four sim
-  sessions drew every line. V at ~0.5 deg errors: corrected copies 0.03-0.12 mm median (predicted 0.05-0.17).
-- [M] Sim: the x-over-+ slip check reads 0.7-1.5 mm with no slip (stroke-direction-dependent arm errors); its flag
-  is now 2 mm, provisional. On W the end crosses disagree with the start crosses (two-point 0.3-2.8 mm).
-- Holder: 3D build (claude.ai artifact) with STLs; still to copy into the repo. Still to do: mock-arm test, run
-  sheet (RUN.md), the local-session prompt, commit.
+## 2026-12-22: pen kit built, ready for the real arm (CPU, $0; nothing run on the real arm; no boxes running)
+- Owner clicked "Build the pen kit". Everything is in `docs/research/pen-trace-2026-12-21/`:
+  - `RUN.md`: the run sheet for the owner;
+  - `PROMPT_LOCAL.md`: the prompt for the local session that drives the arm;
+  - `holder/`: STLs and the parametric source, plus the 3D build https://claude.ai/artifact/LPnUUHqs3viAXh6kyeJFo7;
+  - `sheets/sheet_{V,W}.pdf`;
+  - `pen.py`, `pen_kin.py`, `pen_layout.py`, `measure.py`.
+- [M] measure.py on synthetic photos (`results/measure_test/`): station p95 <= 0.04 mm, crosses <= 0.05 mm, slip
+  error <= 0.04 mm, nothing missed.
+- [M] pen.py on the kit's simulated arm (`results/pen_sim/`):
+  - 2 deg joint zero errors lifted the pen off the paper. A touch-off was added: two blank spots, the pen lowered
+    2 mm at a time, the owner says when it touches, then the depth is set linearly in reach.
+  - With it, every round-1 line was drawn in all runs. V at ~0.5 deg: copies 0.03-0.12 mm (predicted 0.05-0.17);
+    W: 0.1-1.9 mm.
+  - The x-over-+ slip check reads 0.7-1.5 mm with no slip, so it flags at 2 mm (provisional).
+- [M] Mock arm (`test_pen_real.py`, the kit's fake bus with the owner's calibration): 9/9 scenarios pass. It found a
+  safety bug, now fixed: after a Ctrl-C mid-drawing, `--rest` would have taken the arm for "at rest" and switched the
+  motors off.
+- Next: the owner prints the holder and sheets, measures the pen, and runs RUN.md, with the local session
+  (PROMPT_LOCAL.md). Open choices: pen barrel diameter, tongue width on the real jaws, lean side, clip position.
 
 ## 2026-12-21: real pen trace, planned (CPU, $0; nothing run on the real arm)
 - Owner asked for the plan. `docs/research/pen-trace-2026-12-21/PLAN.md`; predictions `pen_predict.py` ->

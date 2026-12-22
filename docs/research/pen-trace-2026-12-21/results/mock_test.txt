@@ -1,9 +1,10 @@
-PASS check    (  6.4 s) all good: next the dry run (--sheet V)
-PASS dry      (  6.7 s) plan ok in 6.1 s: rounds ['items1', 'items2']
-PASS cancel   ( 34.5 s) no / Ctrl-C / Ctrl-D: cancelled, no goal sent, motors off
-PASS full_v   ( 34.4 s) done; touch-off [13.0, 13.0] mm (true 12) in 24 steps; round-1 lines ; copies {'L1c': 0.029, 'L2c': 0.093, 'L3c': 0.053, 'L4c': 0.027} mm; slip 0.113 mm; back at rest, motors off
-PASS full_w   ( 24.3 s) done; touch-off [-3.0, -3.0] mm (true -4) in 8 steps; round-1 lines ; copies {'S1c': 0.052, 'S2c': 0.169, 'S3c': 0.053} mm; slip 0.079 mm; back at rest, motors off
-PASS miss     ( 10.2 s) nothing gripped twice: stopped at the tool pose; --rest folded back, motors off
-PASS stop     ( 26.4 s) stopped with the free tip at -7.4 mm; a new run and --check refuse; --rest: pen up, holder out, folded, motors off
-PASS notrest  (  0.5 s) the arm is not at rest (a run stopped it partway?): --rest --execute first
-8/8 passed
+PASS check    (  6.3 s) all good: next the dry run (--sheet V)
+PASS dry      (  6.8 s) plan ok in 6.2 s: rounds ['items1', 'items2']
+PASS cancel   ( 32.6 s) no / Ctrl-C / Ctrl-D: cancelled, no goal sent, motors off
+PASS full_v   ( 32.9 s) done; touch-off [13.0, 13.0] mm (true 12) in 24 steps; round-1 lines ; copies {'L1c': 0.029, 'L2c': 0.093, 'L3c': 0.053, 'L4c': 0.027} mm; slip 0.113 mm; back at rest, motors off
+PASS full_w   ( 28.9 s) done; touch-off [-3.0, -3.0] mm (true -4) in 8 steps; round-1 lines ; copies {'S1c': 0.052, 'S2c': 0.169, 'S3c': 0.053} mm; slip 0.079 mm; back at rest, motors off
+PASS later    ( 39.9 s) round 1, then round 2 from photo1_r1.json: copies {'L1c': 0.035, 'L2c': 0.101, 'L3c': 0.056, 'L4c': 0.031} mm, slip 0.117 mm
+PASS miss     ( 12.6 s) nothing gripped twice: stopped at the tool pose; --rest folded back, motors off
+PASS stop     ( 29.4 s) stopped with the free tip at -7.4 mm; a new run and --check refuse; --rest: pen up, holder out, folded, motors off
+PASS notrest  (  0.6 s) the arm is not at rest (a run stopped it partway?): --rest --execute first
+9/9 passed

@@ -19,19 +19,28 @@ The session, with --execute (each step says what it does and waits for you where
      holder's width, 12 mm in the kit's pad-to-pad measure, +-2.5 mm; closing all the way means nothing is there:
      it opens again and asks once more). The gripper's grip is then firmed up (home.rawarm.firm_grip) and held
      HOLD_SQUEEZE_DEG past where it stopped.
-  3. Round 1 is planned (pen_kin.plan_round, the joint ranges from your servo calibration less 3.5 deg), checked
+  3. The touch-off (skip with --no-touch-off): at two blank spots on the sheet (pen_layout.PROBES, one far from the
+     base and one near) the pen comes down 2 mm at a time from above the paper; at each step you say whether its
+     tip touches (t) or not (Enter). Where it first touches gives how much higher or lower the real pen is than
+     the plan (the joints' zero errors: about 1 cm at this reach for 2 deg; the pen tolerates the arm being lower,
+     it slides up, but not 10 mm higher). The plan then puts the pen that much deeper or shallower, varying
+     linearly with the distance from the base, and is re-planned; what it can no longer reach is left out. The
+     pen goes no deeper than the holder provably clears the table. It leaves a dot at each spot.
+  4. Round 1 is planned (pen_kin.plan_round, the joint ranges from your servo calibration less 3.5 deg), checked
      (table, the arm's own links, joint margins) and, when you type yes, drawn: each line with its two end crosses,
      and on sheet V the four corner crosses, at 5 mm/s on the paper, lifting 22 mm along the pen between strokes.
      The arm ends at the park pose (to the robot's left, out of a photo from above).
-  4. You photograph the sheet from above, all of it with its four markers, and drag the photo file into the
+  5. You photograph the sheet from above, all of it with its four markers, and drag the photo file into the
      terminal. measure.py rectifies it, measures every line and cross and fits the corrections. The round-2
      commands are the two-point correction's (PLAN.md).
-  5. Round 2 (yes again): the corrected copies on their cyan lines, and the slip check (an x over two of round 1's
-     crosses, commanded to the same points). Back to park; the second photo is measured (copies against their
-     targets, the slip check).
-  6. The arm brings the holder back to the tool pose. You hold it and press Enter; the jaws open; you take it out
+  6. Round 2 (yes again): the corrected copies on their cyan lines, and the slip check (an x over two of round 1's
+     crosses, commanded to the same points; it flags over 2 mm only: in the simulation the arm's direction-dependent
+     errors already put x and + 0.7-1.5 mm apart). Copies the corrections put out of reach are left out. Back to
+     park; the second photo is measured (copies against their targets, the slip check).
+  7. The arm brings the holder back to the tool pose. You hold it and press Enter; the jaws open; you take it out
      and press Enter; the arm folds back to rest and switches its motors off.
-Ctrl-C stops the arm where it is (motors on, the jaw keeps its grip); then --rest. Every run is logged to
+Ctrl-C stops the arm where it is (motors on, the jaw keeps its grip); then --rest (a new run refuses to start
+until the arm is back within 8 deg of the saved rest pose). Every run is logged to
 home_calib/runs/<time>_pen_<sheet>/ (run.json: every command, reading and answer; the photos' measurements).
 
 --sim runs the same code on the kit's simulated arm (home.simrig.SimRig: the servo model fitted to the owner's arm,
@@ -46,6 +55,7 @@ import argparse
 import copy
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -552,7 +562,12 @@ def session(arm, clock, jm, kin, pk, q0, sheet, rounds, opts, ask=None, say=prin
                 if r == 1:
                     break
                 continue
-            log[f'photo{r}_path'] = os.path.abspath(photo)
+            kept = os.path.join(run_dir, f'photo{r}{os.path.splitext(photo)[1].lower() or ".jpg"}')
+            if os.path.abspath(photo) != os.path.abspath(kept):
+                shutil.copy2(photo, kept)                # the photo kept with the run (measured from this copy)
+            log[f'photo{r}_original'] = os.path.abspath(photo)
+            photo = kept
+            log[f'photo{r}_path'] = kept
             try:
                 R = M.measure(photo, sheet, r, opts.get('ruler_mm', 100.0),
                               round1=log.get('photo1_json') or measured, out_dir=run_dir, say=say)

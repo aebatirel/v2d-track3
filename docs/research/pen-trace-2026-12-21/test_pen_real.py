@@ -240,6 +240,9 @@ def full(w, sheet):
     expect(not any(w.torque()) and w.at_rest() < 1.0, f'end: torque {w.torque()}, {w.at_rest():.1f} deg from rest')
     expect(w.bus.gripper_regs() == mockarm.LEROBOT_GRIP, f'gripper registers left as {w.bus.gripper_regs()}')
     expect(w.holder == 'out', 'the holder was not taken out')
+    run = os.path.dirname(log['photo1_path'])
+    kept = [os.path.basename(f) for f in sorted(glob.glob(os.path.join(run, 'photo*')))]
+    expect({'photo1.jpg', 'photo1_r1.json', 'photo2.jpg', 'photo2_r2.json'} <= set(kept), f'run folder: {kept}')
     n_touch = sum(p.strip().startswith('[touch-off') for p in prompts)
     return (f'done; touch-off {higher} mm (true {1000 * w.shift[2]:.0f}) in {n_touch} steps; round-1 lines '
             f'{ {k: v["median_abs_mm"] for k, v in r1["lines"].items()} if "lines" in r1 else "" }; copies {cop} mm; '
@@ -252,6 +255,21 @@ def sc_full_v(w):
 
 def sc_full_w(w):
     return full(w, 'W')
+
+
+def sc_later(w):
+    """Round 1 alone, then round 2 in a second run from its saved measurement (the sheet left in place)."""
+    code, out, log, _ = w.run(w.args('--sheet', 'V', '--execute', '--round', '1'))
+    expect(log['result'] == 'done' and code == 0, f'round 1: {log["result"]}\n{out}')
+    meas = os.path.join(os.path.dirname(log['photo1_path']), 'photo1_r1.json')
+    expect(os.path.exists(meas) and not any(w.torque()) and w.at_rest() < 1.0, 'round 1 did not end at rest')
+    w.strokes, w.cur = [s for s in w.strokes], []
+    code, out, log, _ = w.run(w.args('--sheet', 'V', '--execute', '--round', '2', '--measured', meas))
+    expect(log['result'] == 'done' and code == 0 and 'Traceback' not in out, f'round 2: {log["result"]}\n{out}')
+    cop = {k: v['median_abs_mm'] for k, v in log['photo2']['round2']['copies'].items()}
+    expect(cop and all(v is not None and v < 0.25 for v in cop.values()), f'round-2 copies: {cop}')
+    return f'round 1, then round 2 from {os.path.basename(meas)}: copies {cop} mm, slip ' \
+           f'{log["photo2"]["round2"]["max_slip_mm"]} mm'
 
 
 def sc_miss(w):
@@ -296,7 +314,8 @@ def sc_not_at_rest(w):
 
 
 SCENARIOS = dict(check=(sc_check, {}), dry=(sc_dry, {}), cancel=(sc_cancel, {}), full_v=(sc_full_v, {}),
-                 full_w=(sc_full_w, dict(shift=(-0.001, 0.0015, -0.004))), miss=(sc_miss, dict(holder=False)),
+                 full_w=(sc_full_w, dict(shift=(-0.001, 0.0015, -0.004))), later=(sc_later, {}),
+                 miss=(sc_miss, dict(holder=False)),
                  stop=(sc_stop, {}), notrest=(sc_not_at_rest, dict(start_at_rest=False)))
 
 

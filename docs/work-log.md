@@ -5635,3 +5635,12 @@ arm and a no-policy replay floor to stage B.
     full W (-1, 1.5, -4 mm): touch-off -3/-3 mm, copies 0.05-0.17 mm, slip 0.08 mm.
 - Repeat sim session on the fixed code: `results/pen_sim/V_off1_seed2_b/` — identical numbers to V_off1_seed2
   (deterministic), new slip wording.
+- Photos are now copied into the run folder (`photo1.<ext>`, measured from the copy, so round 1's measurement is
+  always `photo1_r1.json`). Mock test extended with that check and a `later` scenario (round 1, then `--round 2
+  --measured`): `results/mock_test.txt` 9/9 pass. Sim repeat `results/pen_sim/W_off1_seed1_b/` on this code:
+  identical numbers to W_off1_seed1.
+- Holder copied into `holder/` (print STL +y and -y lean, gripper-frame STL, `holder.part.txt`; [M] 6.9 cm3,
+  26 x 20 x 59 mm as printed) with `holder/README.md`. Run sheet `RUN.md` (with the changes from PLAN.md and why),
+  local-session prompt `PROMPT_LOCAL.md`. The PLAN's predictions were not rerun for the moved S2 (285 -> 270 mm);
+  RUN.md says so.
+- Code version: the commit with this entry.
