@@ -5590,3 +5590,32 @@ arm and a no-policy replay floor to stage B.
   Nothing built for the real arm yet; waiting for the owner's go-ahead.
 - Code version: the runs used the working tree that was then committed unchanged as 70d96173 (`pen_predict.py`,
   `preview_sheets.py`).
+
+### 22 Dec 2026 — pen kit build (owner clicked "Build the pen kit")
+- Built in `docs/research/pen-trace-2026-12-21/` on the cloud container (4 CPUs, $0), kit so101-viz 86b9dcc read-only:
+  `pen_layout.py`, `pen_kin.py`, `make_sheets.py` (sheets V and W as PDFs), `measure.py`, `synth.py`,
+  `measure_test.py`, `pen.py`.
+- measure.py validation (synthetic photos: tilted pinhole camera, uneven light, blur, noise, JPEG; 4 trials per
+  sheet per set): `python measure_test.py --trials 4 --mm {4,6} [--ink blue --blur 2.2]` ->
+  `results/measure_test/{black_mm4,black_mm6,blue_blur_mm4}`. [M] Round-1 station p95 worst 0.022/0.019/0.039 mm,
+  crosses max 0.023/0.035/0.053 mm, round-2 p95 0.022/0.024/0.064 mm, slip error max 0.01/0.044/0.031 mm; no line or
+  cross missed, no marker dropped. Fixes on the way: exact-coverage rendering (0.03 mm shift), per-channel ink
+  measure (white balance bias 0.11 mm), print mask, labels moved to 10 mm, markers moved in (a cross spoiled one),
+  ink normalised by its own scale (blue ink).
+- pen.py on the simulated rig (`--sim`, kit SimRig, fitted servos, hidden joint map with random zero errors):
+  - [M] with 2 deg zero errors (seed 1) the pen never touched (min free tip +2.1 mm), with 0 deg it drew 28 strokes.
+    The gravity-fed pen tolerates the arm being lower (it slides up), not 10 mm higher.
+  - Fix: a touch-off before round 1 (two blank spots per sheet, `PL.PROBES`, the pen lowered 2 mm at a time, never
+    deeper than the holder provably clears the table). Offline check (`free tip` error vs model over the drawn
+    poses, 200 random offset sets): linear-in-reach fit worst 0.2 mm (V) and 3.4 mm (W) at +-2 deg; a constant
+    3.3/6.1 mm; none 20/14 mm.
+  - Runs (`results/pen_sim/<sheet>_off<deg>_seed<n>/`, console.txt, run.json.gz, photo JSONs and overlays):
+    V off2 s1, V off1 s2, W off1 s1, W off2 s3. [M] Touch-off measured +19/+15, -1/-1, +7/+3, +3/+3 mm; every
+    round-1 line drawn. V off1: copies 0.03-0.12 mm median vs predicted 0.05-0.17. V off2: L3c out of reach (L3 was
+    13 mm off; the copy would be 164 mm from the base) -> round 2 now skips unreachable items. W: S1c 1.9 mm, S2c
+    0.1-1.7 mm, S3c 0.2-0.7 mm; the two-point predictions there were 0.12-2.8 mm (end crosses disagree with start
+    crosses).
+  - [M] The slip check (x over + at the same command) read 0.7-1.5 mm in all four runs, where nothing slips: the
+    sim arm's errors depend on the stroke direction (stick-slip at the start of lines also visible). The flag moved
+    from 0.3 to 2 mm (provisional) and the message no longer says "redo". These runs printed the old wording.
+- Code version: committed with this entry (the sim runs used this working tree before the slip-message change).

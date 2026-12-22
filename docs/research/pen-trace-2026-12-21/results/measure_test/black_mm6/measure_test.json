@@ -1,0 +1,552 @@
+{
+ "summary": {
+  "trials": 8,
+  "mm": 6.0,
+  "ink": "black",
+  "blur": null,
+  "wall_s": 56.1,
+  "r1_station_err_p95_mm_worst": 0.019,
+  "r1_station_err_median_mm_worst": 0.005,
+  "r1_stations_measured_min": 144,
+  "r1_cross_err_max_mm": 0.035,
+  "r2_station_err_p95_mm_worst": 0.024,
+  "line_bias_max_mm": 0.017,
+  "slip_err_max_mm": 0.044,
+  "markers_dropped": 0,
+  "not_found": []
+ },
+ "trials": [
+  {
+   "sheet": "V",
+   "seed": 100,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "V",
+    "markers": [
+     40,
+     41,
+     42,
+     43
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.031,
+    "photo_px_per_mm": 11.6,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.223,
+    "ink_scale": 0.79
+   },
+   "seconds_r1": 1.7,
+   "r1_bias_mm": {
+    "L1": 0.001,
+    "L2": 0.002,
+    "L3": -0.0,
+    "L4": -0.001
+   },
+   "r1": {
+    "true_error_median_mm": 4.11,
+    "station_err_mm": {
+     "median": 0.002,
+     "p95": 0.008,
+     "max": 0.011,
+     "n": 215
+    },
+    "cross_err_mm": {
+     "median": 0.004,
+     "max": 0.014,
+     "n": 12
+    }
+   },
+   "r2_bias_mm": {
+    "L1c": -0.002,
+    "L2c": 0.016,
+    "L3c": -0.007,
+    "L4c": 0.017
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.063,
+     0.302,
+     0.114,
+     0.13
+    ],
+    "station_err_mm": {
+     "median": 0.013,
+     "p95": 0.022,
+     "max": 0.027
+    },
+    "slip_true_mm": 0.165,
+    "slip_err_mm": [
+     0.009,
+     0.008
+    ]
+   }
+  },
+  {
+   "sheet": "V",
+   "seed": 101,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "V",
+    "markers": [
+     40,
+     41,
+     42,
+     43
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.026,
+    "photo_px_per_mm": 10.3,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.231,
+    "ink_scale": 0.8
+   },
+   "seconds_r1": 1.0,
+   "r1_bias_mm": {
+    "L1": 0.003,
+    "L2": 0.001,
+    "L3": 0.002,
+    "L4": -0.001
+   },
+   "r1": {
+    "true_error_median_mm": 3.83,
+    "station_err_mm": {
+     "median": 0.002,
+     "p95": 0.005,
+     "max": 0.009,
+     "n": 182
+    },
+    "cross_err_mm": {
+     "median": 0.007,
+     "max": 0.013,
+     "n": 12
+    }
+   },
+   "r2_bias_mm": {
+    "L1c": -0.006,
+    "L2c": 0.011,
+    "L3c": -0.011,
+    "L4c": 0.007
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.091,
+     0.202,
+     0.142,
+     0.398
+    ],
+    "station_err_mm": {
+     "median": 0.01,
+     "p95": 0.017,
+     "max": 0.022
+    },
+    "slip_true_mm": 0.3,
+    "slip_err_mm": [
+     0.006,
+     0.004
+    ]
+   }
+  },
+  {
+   "sheet": "V",
+   "seed": 102,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "V",
+    "markers": [
+     40,
+     41,
+     42,
+     43
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.038,
+    "photo_px_per_mm": 10.5,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.209,
+    "ink_scale": 0.75
+   },
+   "seconds_r1": 1.0,
+   "r1_bias_mm": {
+    "L1": 0.008,
+    "L2": -0.001,
+    "L3": 0.002,
+    "L4": -0.002
+   },
+   "r1": {
+    "true_error_median_mm": 3.53,
+    "station_err_mm": {
+     "median": 0.003,
+     "p95": 0.014,
+     "max": 0.019,
+     "n": 199
+    },
+    "cross_err_mm": {
+     "median": 0.005,
+     "max": 0.035,
+     "n": 12
+    }
+   },
+   "r2_bias_mm": {
+    "L1c": -0.0,
+    "L2c": 0.003,
+    "L3c": 0.008,
+    "L4c": 0.016
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.066,
+     0.041,
+     0.04,
+     0.083
+    ],
+    "station_err_mm": {
+     "median": 0.008,
+     "p95": 0.023,
+     "max": 0.148
+    },
+    "slip_true_mm": 0.111,
+    "slip_err_mm": [
+     0.032,
+     0.044
+    ]
+   }
+  },
+  {
+   "sheet": "V",
+   "seed": 103,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "V",
+    "markers": [
+     40,
+     41,
+     42,
+     43
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.045,
+    "photo_px_per_mm": 10.7,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.21,
+    "ink_scale": 0.696
+   },
+   "seconds_r1": 1.0,
+   "r1_bias_mm": {
+    "L1": 0.011,
+    "L2": -0.003,
+    "L3": 0.007,
+    "L4": -0.005
+   },
+   "r1": {
+    "true_error_median_mm": 4.7,
+    "station_err_mm": {
+     "median": 0.005,
+     "p95": 0.019,
+     "max": 0.029,
+     "n": 197
+    },
+    "cross_err_mm": {
+     "median": 0.014,
+     "max": 0.022,
+     "n": 12
+    }
+   },
+   "r2_bias_mm": {
+    "L1c": 0.004,
+    "L2c": -0.011,
+    "L3c": 0.015,
+    "L4c": -0.011
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.497,
+     0.248,
+     0.283,
+     0.088
+    ],
+    "station_err_mm": {
+     "median": 0.012,
+     "p95": 0.02,
+     "max": 0.024
+    },
+    "slip_true_mm": 0.07,
+    "slip_err_mm": [
+     0.003,
+     0.008
+    ]
+   }
+  },
+  {
+   "sheet": "W",
+   "seed": 100,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "W",
+    "markers": [
+     44,
+     45,
+     46,
+     47
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.04,
+    "photo_px_per_mm": 11.0,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.213,
+    "ink_scale": 0.751
+   },
+   "seconds_r1": 1.7,
+   "r1_bias_mm": {
+    "S1": 0.001,
+    "S2": 0.005,
+    "S3": 0.004
+   },
+   "r1": {
+    "true_error_median_mm": 4.42,
+    "station_err_mm": {
+     "median": 0.004,
+     "p95": 0.008,
+     "max": 0.01,
+     "n": 164
+    },
+    "cross_err_mm": {
+     "median": 0.007,
+     "max": 0.01,
+     "n": 6
+    }
+   },
+   "r2_bias_mm": {
+    "S1c": 0.0,
+    "S2c": -0.001,
+    "S3c": -0.009
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.047,
+     0.058,
+     0.164
+    ],
+    "station_err_mm": {
+     "median": 0.008,
+     "p95": 0.016,
+     "max": 0.023
+    },
+    "slip_true_mm": 0.104,
+    "slip_err_mm": [
+     0.012,
+     0.002
+    ]
+   }
+  },
+  {
+   "sheet": "W",
+   "seed": 101,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "W",
+    "markers": [
+     44,
+     45,
+     46,
+     47
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.036,
+    "photo_px_per_mm": 10.9,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.207,
+    "ink_scale": 0.785
+   },
+   "seconds_r1": 1.0,
+   "r1_bias_mm": {
+    "S1": -0.001,
+    "S2": 0.0,
+    "S3": 0.003
+   },
+   "r1": {
+    "true_error_median_mm": 4.28,
+    "station_err_mm": {
+     "median": 0.002,
+     "p95": 0.006,
+     "max": 0.009,
+     "n": 144
+    },
+    "cross_err_mm": {
+     "median": 0.005,
+     "max": 0.01,
+     "n": 6
+    }
+   },
+   "r2_bias_mm": {
+    "S1c": 0.001,
+    "S2c": 0.007,
+    "S3c": -0.017
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.088,
+     0.083,
+     0.217
+    ],
+    "station_err_mm": {
+     "median": 0.01,
+     "p95": 0.024,
+     "max": 0.026
+    },
+    "slip_true_mm": 0.079,
+    "slip_err_mm": [
+     0.002,
+     0.004
+    ]
+   }
+  },
+  {
+   "sheet": "W",
+   "seed": 102,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "W",
+    "markers": [
+     44,
+     45,
+     46,
+     47
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.046,
+    "photo_px_per_mm": 11.2,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.203,
+    "ink_scale": 0.725
+   },
+   "seconds_r1": 1.1,
+   "r1_bias_mm": {
+    "S1": -0.001,
+    "S2": 0.003,
+    "S3": 0.004
+   },
+   "r1": {
+    "true_error_median_mm": 3.64,
+    "station_err_mm": {
+     "median": 0.004,
+     "p95": 0.009,
+     "max": 0.013,
+     "n": 152
+    },
+    "cross_err_mm": {
+     "median": 0.006,
+     "max": 0.014,
+     "n": 6
+    }
+   },
+   "r2_bias_mm": {
+    "S1c": 0.007,
+    "S2c": 0.004,
+    "S3c": 0.003
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.053,
+     0.052,
+     0.049
+    ],
+    "station_err_mm": {
+     "median": 0.008,
+     "p95": 0.021,
+     "max": 0.027
+    },
+    "slip_true_mm": 0.138,
+    "slip_err_mm": [
+     0.012,
+     0.007
+    ]
+   }
+  },
+  {
+   "sheet": "W",
+   "seed": 103,
+   "mm": 6.0,
+   "rectify": {
+    "sheet": "W",
+    "markers": [
+     44,
+     45,
+     46,
+     47
+    ],
+    "dropped_markers": [],
+    "marker_fit_rms_mm": 0.037,
+    "photo_px_per_mm": 10.5,
+    "photo_size": [
+     4032,
+     3024
+    ],
+    "ink_floor": 0.212,
+    "ink_scale": 0.791
+   },
+   "seconds_r1": 1.0,
+   "r1_bias_mm": {
+    "S1": 0.002,
+    "S2": 0.001,
+    "S3": 0.003
+   },
+   "r1": {
+    "true_error_median_mm": 6.08,
+    "station_err_mm": {
+     "median": 0.003,
+     "p95": 0.007,
+     "max": 0.01,
+     "n": 151
+    },
+    "cross_err_mm": {
+     "median": 0.004,
+     "max": 0.008,
+     "n": 6
+    }
+   },
+   "r2_bias_mm": {
+    "S1c": -0.008,
+    "S2c": 0.014,
+    "S3c": 0.005
+   },
+   "r2": {
+    "copy_true_median_mm": [
+     0.462,
+     0.157,
+     0.531
+    ],
+    "station_err_mm": {
+     "median": 0.009,
+     "p95": 0.023,
+     "max": 0.028
+    },
+    "slip_true_mm": 0.195,
+    "slip_err_mm": [
+     0.006,
+     0.006
+    ]
+   }
+  }
+ ]
+}
