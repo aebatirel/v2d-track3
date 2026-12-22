@@ -1,0 +1,97 @@
+seed 93103: OK  place_err_mm 12.3 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 14.79
+seed 93100: OK  place_err_mm 11.6 handle_err_deg 1.7 tilt_deg 0.0 sim_time_s 14.75
+seed 93102: OK  place_err_mm 14.1 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 14.19
+seed 93101: OK  place_err_mm 5.9 handle_err_deg 0.3 tilt_deg 0.0 sim_time_s 15.31
+seed 93105: OK  place_err_mm 4.3 handle_err_deg 0.2 tilt_deg 0.0 sim_time_s 15.03
+seed 93107: OK  place_err_mm 5.3 handle_err_deg 1.0 tilt_deg 0.0 sim_time_s 15.33
+seed 93106: OK  place_err_mm 14.6 handle_err_deg 1.4 tilt_deg 0.0 sim_time_s 14.27
+seed 93104: OK  place_err_mm 12.8 handle_err_deg 1.3 tilt_deg 0.0 sim_time_s 15.01
+seed 93108: OK  place_err_mm 6.7 handle_err_deg 0.1 tilt_deg 0.0 sim_time_s 14.99
+seed 93109: OK  place_err_mm 14.1 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 14.04
+seed 93110: OK  place_err_mm 13.9 handle_err_deg 3.1 tilt_deg 0.0 sim_time_s 14.73
+seed 93111: OK  place_err_mm 10.3 handle_err_deg 1.2 tilt_deg 0.0 sim_time_s 14.32
+seed 93112: OK  place_err_mm 7.6 handle_err_deg 1.2 tilt_deg 0.0 sim_time_s 14.82
+seed 93113: OK  place_err_mm 9.1 handle_err_deg 2.9 tilt_deg 0.0 sim_time_s 13.99
+seed 93114: OK  place_err_mm 13.7 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 15.26
+seed 93115: OK  place_err_mm 10.8 handle_err_deg 1.9 tilt_deg 0.0 sim_time_s 14.16
+seed 93117: OK  place_err_mm 8.7 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 15.36
+seed 93116: OK  place_err_mm 18.2 handle_err_deg 4.9 tilt_deg 0.0 sim_time_s 14.22
+seed 93118: OK  place_err_mm 24.6 handle_err_deg 2.3 tilt_deg 0.0 sim_time_s 15.08
+seed 93119: OK  place_err_mm 9.6 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 14.82
+{
+ "task": "mug_lib",
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "outside_basket": 0,
+  "tipped": 0,
+  "handle": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "place_err_mm": {
+   "median": 11.2,
+   "p95": 18.520000000000003,
+   "max": 24.6
+  },
+  "handle_err_deg": {
+   "median": 1.1,
+   "p95": 3.1900000000000013,
+   "max": 4.9
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.805,
+   "p95": 15.3315,
+   "max": 15.36
+  }
+ },
+ "metrics_all": {
+  "place_err_mm": {
+   "median": 11.2,
+   "p95": 18.520000000000003,
+   "max": 24.6
+  },
+  "handle_err_deg": {
+   "median": 1.1,
+   "p95": 3.1900000000000013,
+   "max": 4.9
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.805,
+   "p95": 15.3315,
+   "max": 15.36
+  }
+ },
+ "sim_time_s_median": 14.805,
+ "wall_s_total": 33.9,
+ "workers": 4,
+ "config": {
+  "task": "mug_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 93100
+ }
+}
