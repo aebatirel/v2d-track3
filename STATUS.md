@@ -1,5 +1,16 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-22: VLM orchestrator over our action library, milestone 1 started (CPU, $0 so far)
+- Owner's direction: no VLA/WAM; a VLM (video-capable too) watches the demo video and writes a generalized policy
+  (a program over our library). Plan fixed before any run: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`.
+- Measured start (so101-viz `llm_test`, 2026-12-09): Gemma 4 31B on library v2 scored mug 0, pour 0, lid 0, slot 18
+  (of 100) vs references 99-100; failures mostly grasp/reach planning and the program's own perception.
+- v3 idea: typed parts (`see`) and sequence-aware moves (`pick_for`/`put`) so geometry is the library's job.
+  Milestone 1 = mug (dev task, not held out), conditions C1 text spec vs C2 goal + episode-11 video frames,
+  Gemma 4 31B (free tier), new seeds 93xxx. Gate: my own v3 mug program >= 18/20 dev seeds before any model run.
+- Container note: mujoco etc. were missing after the restart; `pip install mujoco robot_descriptions scipy
+  opencv-python-headless trimesh`; run with `MUJOCO_GL=egl`. [M] reference v2 mug program, seed 63200: success, 4.4 s.
+
 ## 2026-12-22: pen kit built, ready for the real arm (CPU, $0; nothing run on the real arm; no boxes running)
 - Owner clicked "Build the pen kit". Everything is in `docs/research/pen-trace-2026-12-21/`:
   - `RUN.md`: the run sheet for the owner;

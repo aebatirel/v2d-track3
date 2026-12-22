@@ -5644,3 +5644,17 @@ arm and a no-policy replay floor to stage B.
   local-session prompt `PROMPT_LOCAL.md`. The PLAN's predictions were not rerun for the moved S2 (285 -> 270 mm);
   RUN.md says so.
 - Code version: the commit with this entry.
+
+### 2026-12-22 — VLM orchestrator, milestone 1 planned (cloud CPU, $0)
+- Owner: "I dont want vla or wam I want to have the orchestration output a generalized policy based on our library",
+  then "I wanna build on top of vlm (can use video ables vlms too)".
+- Read so101-viz 86b9dcc `v2d_demo/llm_test` (README_v2, results_summary*, run_llm2.py, check_program.py),
+  `actions2/API_v2.md`, `programs/v2/{mug,lid}.py`, `programs/harness.py`, `specs_v2/{common,mug}.md`. Not read (held
+  out for milestone 2): pour and slot reference programs and specs.
+- Public videos exist: HF `nvidia/video_to_data_challenge` track_3/public/videos/chunk-000/observation.images.ego_cam_{a,b,c}/
+  episode_0000NN.mp4 (ep 11: 15.8 MB, cam a). Gemini API model list reachable (Gemma 4 31B / 26B A4B, Gemini 3.x Flash,
+  Gemini Robotics-ER 2 preview, ...).
+- Plan `docs/research/vlm-orchestrator-2026-12-22/PLAN.md` (protocol v3, hypotheses H1/H2, seeds 93xxx).
+- Environment: installed mujoco 4.2.0, robot_descriptions, scipy, opencv-python-headless, trimesh (pip, system
+  Python 3.13). `MUJOCO_GL=egl`. Check: `run_trial('mug', 63200, program='programs/v2/mug.py', api='v2',
+  diagnostics=False, time_limit=60, wall_limit=180)` -> success, place_err 21.1 mm, handle_err 1.8 deg, 4.4 s.
