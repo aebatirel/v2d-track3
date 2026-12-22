@@ -1,0 +1,285 @@
+"""Protocol v3 runner (PLAN.md): a VLM writes a task program on library v3 (lib3/API_v3.md), in so101-viz
+llm_test/run_llm2.py's v2b loop (compact context; TEST on 3 practice scenes, SUBMIT on 20 development scenes; the
+best submission scored once on 100 final scenes), with v3 seeds, v3 specs, the v3 static check and, for the video
+conditions, frames of the demo video sent as images.
+
+    python run_vlm.py count --model gemini/gemma-4-31b-it --task mug --cond video_sk
+    python run_vlm.py dev   --model gemini/gemma-4-31b-it --task mug --cond text --rep 1
+    python run_vlm.py final --run runs/text/gemini__gemma-4-31b-it/mug/rep1
+
+Conditions: text (C1: the written spec + sk), video_sk (C2: goal-only spec + frames + sk without task_in_video),
+video (C3: goal-only spec + frames, no sk). Everything is saved under runs/<cond>/<model>/<task>/rep<k>/: the prompt,
+every request, raw response, program, check, trials and the feedback sent back. The model sees only the feedback
+text: scorer result fields and a trace of its own program's logged events (diagnostics=False: no ground truth).
+"""
+import argparse
+import base64
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KIT = os.environ.get('V2D_DEMO', '/home/user/aebatirel/so101-home/v2d_demo')
+sys.path[:0] = [f'{KIT}/llm_test', KIT]
+import check_program                                   # noqa: E402
+from run_llm import MAX_TOKENS, TIME_LIMIT, WALL_LIMIT, _from_gemini, extract_code, slug   # noqa: E402
+from run_llm2 import (GEMINI_GAP_S, MAX_REPLIES, MAX_SUBMITS, MAX_TESTS, N_DEV, N_FINAL, N_PRACTICE,  # noqa: E402
+                      TRACE_LINES, budget_line, compact_messages, feedback_submit, feedback_test, history_line,
+                      parse_action)
+
+SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200)}     # PLAN.md; never used for anything else
+CONDS = {'text': ('mug.md', 'full'), 'video_sk': ('mug_video.md', 'no_task_name'), 'video': ('mug_video_only.md', None)}
+FRAMES = {'mug': 'frames/ep11_cam_a'}
+GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/{}:{}'
+PY = sys.executable
+check_program.ALLOWED_MODULES = check_program.ALLOWED_MODULES | {'lib3'}
+
+
+def check3(src):
+    return check_program.check(src, api='v2')          # v2 rules; lib3 (and actions2) importable
+
+
+def prompt(task, cond):
+    spec_file, sk_mode = CONDS[cond]
+    common = open(f'{HERE}/specs3/common.md').read()
+    api = open(f'{HERE}/lib3/API_v3.md').read()
+    spec = open(f'{HERE}/specs3/{spec_file}').read()
+    user = f'{common}\n\n---\n\n# API_v3.md\n\n{api}\n\n---\n\n{spec}\n\n---\n\n'
+    if sk_mode:
+        sk = json.load(open(f'{KIT}/skill_{task}.json'))['main']
+        if sk_mode == 'no_task_name':
+            sk = {k: v for k, v in sk.items() if k != 'task_in_video'}
+        user += f'# `sk` for this task (JSON)\n\n```json\n{json.dumps(sk, separators=(",", ":"))}\n```\n\n'
+    user += 'Write the program now.'
+    frames = None
+    if '[[FRAMES]]' in user:
+        d = f'{HERE}/{FRAMES[task]}'
+        meta = json.load(open(f'{d}/frames.json'))
+        frames = [(f['t_s'], f'{d}/{f["file"]}') for f in meta['frames']]
+    return [dict(role='user', content=user)], frames
+
+
+def _parts(text, frames):
+    if '[[FRAMES]]' not in text:
+        return [dict(text=text)]
+    a, b = text.split('[[FRAMES]]', 1)
+    parts = [dict(text=a)]
+    for t, path in frames:
+        parts += [dict(text=f'Frame at t = {t:.2f} s:'),
+                  dict(inline_data=dict(mime_type='image/jpeg', data=base64.b64encode(open(path, 'rb').read()).decode()))]
+    return parts + [dict(text=b)]
+
+
+def _body(messages, frames):
+    return dict(contents=[dict(role='model' if m['role'] == 'assistant' else 'user', parts=_parts(m['content'], frames))
+                          for m in messages], generationConfig=dict(maxOutputTokens=MAX_TOKENS))
+
+
+def _post(model, method, body, timeout=900):
+    if not model.startswith('gemini/'):
+        raise SystemExit('only the gemini/ route is wired for images in this runner')
+    req = urllib.request.Request(GEMINI.format(model.split('/', 1)[1], method), data=json.dumps(body).encode(),
+                                 method='POST', headers={'x-goog-api-key': 'proxy-injected',
+                                                         'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=timeout) as f:
+        return json.loads(f.read())
+
+
+def call_model(model, messages, frames, log_path):
+    body = _body(messages, frames)
+    for attempt in range(6):
+        t0 = time.time()
+        try:
+            out = _from_gemini(_post(model, 'generateContent', body), model)
+            if not model.split('/', 1)[1].startswith('gemma'):
+                out['usage'].update(cost=None, cost_note='not computed: check the provider bill')
+            out['_wall_s'] = round(time.time() - t0, 1)
+            json.dump(out, open(log_path, 'w'), indent=1)
+            return out
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as e:
+            detail = e.read().decode()[:500] if isinstance(e, urllib.error.HTTPError) else str(e)[:500]
+            code = getattr(e, 'code', None)
+            print(f'  model call failed (attempt {attempt + 1}): {code} {detail}', flush=True)
+            if code in (400, 401, 402, 403, 404):
+                raise SystemExit(f'model call refused: {code} {detail}')
+            time.sleep(min(300, 15 * 2 ** attempt))
+    raise SystemExit('model call failed 6 times')
+
+
+def wait_turn(model, gap=GEMINI_GAP_S):
+    """At least `gap` s between the starts of any two calls to this model from every run on this machine (the
+    free tier's input-token quota is per minute and per model, shared by runs going on at the same time)."""
+    import fcntl
+    os.makedirs(f'{HERE}/runs', exist_ok=True)
+    with open(f'{HERE}/runs/.last_call_{slug(model)}', 'a+') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        last = float(f.read().strip() or 0)
+        time.sleep(max(0.0, gap - (time.time() - last)))
+        f.seek(0)
+        f.truncate()
+        f.write(str(time.time()))
+        f.flush()
+        fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def run_trials(task, program, seed0, n, out):
+    cmd = [PY, '-m', 'sim.run_trials', '--task', f'{task}_lib', '--n', str(n), '--seed0', str(seed0), '--workers',
+           str(min(4, n)), '--out', out, '--opt', f'program={json.dumps(os.path.abspath(program))}', 'strict=true',
+           f'time_limit={TIME_LIMIT}', f'wall_limit={WALL_LIMIT}', 'diagnostics=false', 'api="v2"']
+    env = dict(os.environ, MUJOCO_GL='egl', PYTHONPATH=f'{KIT}:{HERE}', PYTHONDONTWRITEBYTECODE='1')
+    with open(out + '.log', 'w') as lf:
+        p = subprocess.run(cmd, cwd=KIT, env=env, stdout=lf, stderr=subprocess.STDOUT,
+                           timeout=n * WALL_LIMIT / min(4, n) + 600)
+    res = [json.loads(l) for l in open(f'{out}/trials.jsonl')] if os.path.exists(f'{out}/trials.jsonl') else []
+    return sorted(res, key=lambda x: x['seed']), p.returncode
+
+
+def _rev(path):
+    try:
+        return subprocess.run(['git', '-C', path, 'rev-parse', '--short', 'HEAD'], capture_output=True,
+                              text=True).stdout.strip()
+    except OSError:
+        return None
+
+
+def count(a):
+    """Input tokens of the first request and of a full-size compact request (the gate program and a SUBMIT
+    feedback made from the gate's trials), with Gemini's countTokens (free)."""
+    first, frames = prompt(a.task, a.cond)
+    code = open(f'{HERE}/programs3/{a.task}.py').read()
+    res = [json.loads(l) for l in open(f'{HERE}/results/gate_{a.task}_dev/trials.jsonl')]
+    res[0] = dict(res[0], success=False, failure='dropped')      # so the feedback carries a failed scene's trace
+    fb = feedback_submit(res, TRACE_LINES['compact']['submit']) + budget_line(3, 2, 6)
+    hist = [f'- reply {k}: TEST 1/3 (unreachable 2)' for k in range(1, 6)]
+    big = compact_messages(first, hist, code, 5, fb, 6)
+    for name, msgs in (('first', first), ('compact', big)):
+        n = _post(a.model, 'countTokens', dict(contents=_body(msgs, frames)['contents']))
+        print(f'{a.cond} {name}: {n.get("totalTokens")} input tokens')
+
+
+def dev(a):
+    out = f'{HERE}/runs/{a.cond}/{slug(a.model)}/{a.task}/rep{a.rep}'
+    nl = TRACE_LINES['compact']
+    if os.path.exists(f'{out}/state.json'):
+        raise SystemExit(f'{out} exists: runs are never overwritten')
+    os.makedirs(out, exist_ok=True)
+    first, frames = prompt(a.task, a.cond)
+    history, last_code, last_code_reply, fb = [], None, None, ''
+    sd = SEEDS[a.task]
+    state = dict(model=a.model, task=a.task, cond=a.cond, rep=a.rep, protocol='v3 (v2b loop)',
+                 seeds=dict(sd, n_practice=N_PRACTICE, n_dev=N_DEV), frames=frames and [f[1] for f in frames],
+                 replies=[], started=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 code_version=dict(repo=_rev(HERE), kit=_rev(KIT)))
+    json.dump(first, open(f'{out}/prompt.json', 'w'), indent=1)
+    tests = submits = 0
+    for k in range(1, MAX_REPLIES + 1):
+        print(f'[{a.model} {a.task} {a.cond} rep{a.rep}] reply {k}: calling the model', flush=True)
+        msgs = compact_messages(first, history, last_code, last_code_reply, fb, k)
+        json.dump(msgs, open(f'{out}/request_{k}.json', 'w'), indent=1)
+        wait_turn(a.model)
+        try:
+            resp = call_model(a.model, msgs, frames, f'{out}/response_{k}.json')
+        except SystemExit as e:
+            state['stopped'] = f'reply {k}: {e}'
+            print(f'  stopped: {e}', flush=True)
+            break
+        msg = resp['choices'][0]['message']
+        text = msg.get('content') or ''
+        finish = resp['choices'][0].get('finish_reason')
+        usage = resp.get('usage', {})
+        code = extract_code(text)
+        asked = parse_action(text)
+        rep = dict(reply=k, usage=usage, finish=finish, wall_s=resp['_wall_s'], provider=resp.get('provider'),
+                   action_asked=asked)
+        note = ''
+        if code is None and finish == 'length':
+            fb = (f'Your reply was cut off at the output limit ({MAX_TOKENS} tokens; reasoning counts toward it) '
+                  'before it contained a complete program. Reason more briefly and reply with the complete program '
+                  'in one ```python block and an ACTION line.')
+            rep.update(action=None, note='cut off at the output limit, no code')
+        elif code is None:
+            fb = 'Your reply had no ```python code block. Reply with the complete program in one ```python block.'
+            rep.update(action=None, note='no code')
+        else:
+            path = f'{out}/program_{k}.py'
+            open(path, 'w').write(code)
+            last_code, last_code_reply = code, k
+            v = check3(code)
+            rep['violations'] = v
+            action = asked or 'SUBMIT'
+            if action == 'TEST' and tests >= MAX_TESTS:
+                action, note = 'SUBMIT', 'No tests left, so this was run as a SUBMIT.\n'
+            rep['action'] = action
+            if v:
+                fb = ('Your program was not run: it failed the static check.\n' +
+                      '\n'.join(f'- {x}' for x in v) + '\n\nSend the complete corrected program.')
+                rep.update(note='static check failed')
+            elif action == 'TEST':
+                tests += 1
+                res, rc = run_trials(a.task, path, sd['practice'], N_PRACTICE, f'{out}/test_{k}')
+                rep.update(success=sum(r['success'] for r in res), n=len(res), returncode=rc,
+                           failures=[r['failure'] for r in res])
+                fb = feedback_test(res, nl['test'])
+            else:
+                submits += 1
+                res, rc = run_trials(a.task, path, sd['dev'], N_DEV, f'{out}/dev_{k}')
+                ok = sum(r['success'] for r in res)
+                rep.update(success=ok, n=len(res), returncode=rc,
+                           failures={l: sum(r['failure'] == l for r in res if not r['success'])
+                                     for l in {r['failure'] for r in res if not r['success']}})
+                fb = note + feedback_submit(res, nl['submit'])
+                note = ''
+        fb = note + fb + budget_line(tests, submits, k)
+        open(f'{out}/feedback_{k}.txt', 'w').write(fb)
+        state['replies'].append(rep)
+        history.append(history_line(rep))
+        state.update(tests=tests, submits=submits)
+        json.dump(state, open(f'{out}/state.json', 'w'), indent=1)
+        print(f'  reply {k}: {rep.get("action")} {rep.get("success")}/{rep.get("n", "-")}  tokens in '
+              f'{usage.get("prompt_tokens")} out {usage.get("completion_tokens")}', flush=True)
+        if (rep.get('action') == 'SUBMIT' and rep.get('success') == N_DEV) or submits >= MAX_SUBMITS:
+            break
+    scored = [r for r in state['replies'] if r.get('action') == 'SUBMIT' and r.get('success') is not None]
+    best = max(scored, key=lambda r: (r['success'], r['reply'])) if scored else None
+    state.update(best_reply=best and best['reply'], finished=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 tokens_in=sum((r['usage'] or {}).get('prompt_tokens') or 0 for r in state['replies']),
+                 tokens_out=sum((r['usage'] or {}).get('completion_tokens') or 0 for r in state['replies']),
+                 model_wall_s=round(sum(r.get('wall_s') or 0 for r in state['replies']), 1))
+    json.dump(state, open(f'{out}/state.json', 'w'), indent=1)
+    print(f'done: {tests} tests, {submits} submissions, best reply {state["best_reply"]}', flush=True)
+
+
+def final(a):
+    state = json.load(open(f'{a.run}/state.json'))
+    if state.get('best_reply') is None:
+        raise SystemExit('no submission was scored')
+    if os.path.exists(f'{a.run}/final'):
+        raise SystemExit('final already run: fresh seeds are scored once')
+    prog = f'{a.run}/program_{state["best_reply"]}.py'
+    res, rc = run_trials(state['task'], prog, SEEDS[state['task']]['final'], N_FINAL, f'{a.run}/final')
+    k = sum(r['success'] for r in res)
+    state['final'] = dict(success=k, n=len(res), returncode=rc, program=os.path.basename(prog),
+                          failures={l: sum(r['failure'] == l for r in res if not r['success'])
+                                    for l in {r['failure'] for r in res if not r['success']}})
+    json.dump(state, open(f'{a.run}/state.json', 'w'), indent=1)
+    print(f'final: {k}/{len(res)}', state['final']['failures'])
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    for name in ('count', 'dev'):
+        p = sub.add_parser(name)
+        p.add_argument('--model', required=True)
+        p.add_argument('--task', required=True, choices=sorted(SEEDS))
+        p.add_argument('--cond', required=True, choices=sorted(CONDS))
+        p.add_argument('--rep', type=int, default=1)
+    f = sub.add_parser('final')
+    f.add_argument('--run', required=True)
+    a = ap.parse_args()
+    {'count': count, 'dev': dev, 'final': final}[a.cmd](a)
