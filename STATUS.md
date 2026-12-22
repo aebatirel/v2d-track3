@@ -1,6 +1,14 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-22: VLM orchestrator over our action library, milestone 1 running (CPU, $0 so far)
+## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
+- [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
+  (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.
+- But none of the three programs uses the video or `sk`: on mug the library defaults suffice, so the video's value
+  is untested; and mug is a dev task for v3 (not held out). Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
+- Next (owner's call): milestone 2 = held-out tasks (pour, slot) + a task where only the video says what to do;
+  paid models only with a cost estimate and go-ahead.
+
+### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
   93100-93119 (placement median 13.1 mm, handle 0.7 deg).
 - Runner `run_vlm.py` (v2b loop, frames as images, cross-run rate limit); specs C1 text / C2 video+sk / C3 video only

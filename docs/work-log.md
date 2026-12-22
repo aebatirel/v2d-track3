@@ -5687,3 +5687,6 @@ arm and a no-policy replay floor to stage B.
   Each program is still scored once.
 - [M] C1 final: 97/100 (Wilson 95 % 91.5-99.0 %); failures: handle 1, tipped 1, grasp_miss 1. Under library v2
   (v2b, 2026-12-09) the same model scored 0/100 on mug; the v2 reference program 99/100.
+- [M] C2 final 98/100 (grasp_miss 1, tipped 1), C3 final 98/100 (the same two seeds), both recovered with
+  recover_final.py. Table and reading in `results/README.md`. The empty folders the path bug left in the kit
+  (<kit>/runs/...) were removed after the move (0 files left).

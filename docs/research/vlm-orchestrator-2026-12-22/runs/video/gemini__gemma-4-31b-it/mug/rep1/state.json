@@ -86,5 +86,16 @@
  "finished": "2026-12-22 14:52:01",
  "tokens_in": 21894,
  "tokens_out": 3789,
- "model_wall_s": 110.7
+ "model_wall_s": 110.7,
+ "final": {
+  "success": 98,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_2.py",
+  "failures": {
+   "grasp_miss": 1,
+   "tipped": 1
+  },
+  "note": "trials moved from the kit folder by recover_final.py (path bug); not re-run"
+ }
 }
