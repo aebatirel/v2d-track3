@@ -1,6 +1,15 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
-## 2026-12-22: VLM orchestrator over our action library, milestone 1 started (CPU, $0 so far)
+## 2026-12-22: VLM orchestrator over our action library, milestone 1 running (CPU, $0 so far)
+- [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
+  93100-93119 (placement median 13.1 mm, handle 0.7 deg).
+- Runner `run_vlm.py` (v2b loop, frames as images, cross-run rate limit); specs C1 text / C2 video+sk / C3 video only
+  (PLAN amendment 1); 12 frames of ep 11 cam a. [M] countTokens: first 6.8k / 10.1k / 8.6k, full compact 8.6k /
+  12.0k / 10.5k (under Gemma's 16k/min). [M] Gemma 4 31B on the frames alone: "picks up a white cylinder and places
+  it inside a blue cylinder ... gripping their sides" (the person grasps from above at the rim).
+- Running in the background (cloud session, started ~14:55 UTC): `python3 -u run_vlm.py dev --model
+  gemini/gemma-4-31b-it --task mug --cond {text,video_sk,video} --rep 1` -> `runs/<cond>/gemini__gemma-4-31b-it/mug/rep1/`,
+  logs `runs/dev_<cond>_rep1.log`. Then `run_vlm.py final --run <dir>` (final seeds 93200-93299, once).
 - Owner's direction: no VLA/WAM; a VLM (video-capable too) watches the demo video and writes a generalized policy
   (a program over our library). Plan fixed before any run: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`.
 - Measured start (so101-viz `llm_test`, 2026-12-09): Gemma 4 31B on library v2 scored mug 0, pour 0, lid 0, slot 18

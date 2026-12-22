@@ -5658,3 +5658,18 @@ arm and a no-policy replay floor to stage B.
 - Environment: installed mujoco 4.2.0, robot_descriptions, scipy, opencv-python-headless, trimesh (pip, system
   Python 3.13). `MUJOCO_GL=egl`. Check: `run_trial('mug', 63200, program='programs/v2/mug.py', api='v2',
   diagnostics=False, time_limit=60, wall_limit=180)` -> success, place_err 21.1 mm, handle_err 1.8 deg, 4.4 s.
+
+### 2026-12-22 — VLM orchestrator: library v3 gate, runner, runs started (cloud CPU, $0)
+- `lib3/__init__.py` (see, Part, Scene, turn_to, Place, place_in, place_at, pick_for, put, check_in on top of
+  actions2), `lib3/API_v3.md` (contracts per function). Gate `programs3/mug.py` (25 lines): [M] 20/20 on dev seeds
+  93100-93119, median placement 13.1 mm, handle 0.7 deg; `results/gate_mug_dev/`, command in `results/README.md`.
+  Library frozen as v3.0 at commit 07b87f4b.
+- PLAN amendment 1 (before any model run): C2 = goal-only spec + frames + sk without task_in_video; C3 = goal-only
+  spec + frames, no sk; 12 frames.
+- `get_frames.py --episode 11 --cam a --n 12 --out frames/ep11_cam_a` (137 frames at 20 fps; JPEGs not committed,
+  frames.json with sha256 is). Specs `specs3/{common,mug,mug_video,mug_video_only}.md`.
+- `run_vlm.py count` (Gemini countTokens, free): text 6771/8623, video_sk 10101/11953, video 8608/10460 tokens
+  (first / full compact request). One free Gemma 4 31B call on the frames: describes the cup going into the other
+  cup but says "gripping their sides" (the frames show a top grasp at the rim).
+- Started the three dev runs in the background (commit 13fe60ac): `python3 -u run_vlm.py dev --model
+  gemini/gemma-4-31b-it --task mug --cond <c> --rep 1 > runs/dev_<c>_rep1.log`, c = text, video_sk, video.
