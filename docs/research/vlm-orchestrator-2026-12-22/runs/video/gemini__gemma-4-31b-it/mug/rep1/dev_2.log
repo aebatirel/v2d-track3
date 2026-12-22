@@ -9,3 +9,89 @@ seed 93104: OK  place_err_mm 11.9 handle_err_deg 1.9 tilt_deg 0.0 sim_time_s 14.
 seed 93108: OK  place_err_mm 7.1 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 14.79
 seed 93110: OK  place_err_mm 13.7 handle_err_deg 3.3 tilt_deg 0.0 sim_time_s 14.53
 seed 93109: OK  place_err_mm 14.1 handle_err_deg 0.4 tilt_deg 0.0 sim_time_s 13.84
+seed 93111: OK  place_err_mm 10.5 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 14.12
+seed 93112: OK  place_err_mm 7.8 handle_err_deg 1.1 tilt_deg 0.0 sim_time_s 14.62
+seed 93113: OK  place_err_mm 9.0 handle_err_deg 2.9 tilt_deg 0.0 sim_time_s 13.79
+seed 93114: OK  place_err_mm 13.7 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 15.06
+seed 93115: OK  place_err_mm 10.8 handle_err_deg 1.9 tilt_deg 0.0 sim_time_s 13.96
+seed 93117: OK  place_err_mm 8.7 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 15.16
+seed 93116: OK  place_err_mm 18.3 handle_err_deg 5.5 tilt_deg 0.0 sim_time_s 14.02
+seed 93118: OK  place_err_mm 24.7 handle_err_deg 2.3 tilt_deg 0.0 sim_time_s 14.88
+seed 93119: OK  place_err_mm 9.6 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 14.62
+{
+ "task": "mug_lib",
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "outside_basket": 0,
+  "tipped": 0,
+  "handle": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "place_err_mm": {
+   "median": 11.350000000000001,
+   "p95": 18.620000000000005,
+   "max": 24.7
+  },
+  "handle_err_deg": {
+   "median": 0.8,
+   "p95": 3.4100000000000015,
+   "max": 5.5
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.605,
+   "p95": 15.1315,
+   "max": 15.16
+  }
+ },
+ "metrics_all": {
+  "place_err_mm": {
+   "median": 11.350000000000001,
+   "p95": 18.620000000000005,
+   "max": 24.7
+  },
+  "handle_err_deg": {
+   "median": 0.8,
+   "p95": 3.4100000000000015,
+   "max": 5.5
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.605,
+   "p95": 15.1315,
+   "max": 15.16
+  }
+ },
+ "sim_time_s_median": 14.605,
+ "wall_s_total": 108.7,
+ "workers": 4,
+ "config": {
+  "task": "mug_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 93100
+ }
+}
