@@ -101,3 +101,44 @@ should help.
 `lib3/` (library v3 on top of `actions2`, imported read-only from so101-viz), `lib3/API_v3.md`, `programs3/`,
 `specs3/`, `get_frames.py`, `run_vlm.py` (the runner: so101-viz `llm_test/run_llm2.py`'s loop, with v3 seeds, the
 v3 static check and image parts), `runs/` (every prompt, response, program, check, trial and feedback, as v2).
+
+## Milestone 2 (fixed 2026-12-22, after milestone 1's results, before any milestone-2 run)
+
+Milestone 1 showed the task-level library lets Gemma 4 31B write a working mug program (97-98/100), but the
+programs never used the video, and mug was not held out. Milestone 2 tests both.
+
+### Library v3.1 (grown on lid only, then frozen)
+
+- Read for this: lid's v2 spec (`llm_test/specs_v2/lid.md`), `skill_lid.json` field names, `programs/v2/lid.py`
+  (read in milestone 1), the v2 library's own code. **Not read** until v3.1 is frozen: anything about pour and slot
+  (specs, reference programs v1/v2, `sim/pour.py`, `sim/slot.py`, their skill files' contents). Only the episode
+  numbers of their skill files were read (pour: 21, slot: 24).
+- Additions, all generic: a circularity test so round rims (pots up to 7.5 cm radius) are cups and square baskets
+  stay trays; `place_aside` (a free reachable spot beside a part); `place_on` (on top of a cup's rim or a part's top,
+  with how deep the held part reaches below its reference point, e.g. a lid's skirt); `put(..., compliant=,
+  search_axis=)` exposing v2's compliant and searching descents (insertion); knob-held parts hang, so `pick_for`
+  does not judge them by the tracking error. No tilting/pouring skill is added: v2's `tilt_pose` stays the only
+  tool for that, so pour also measures what happens when the library lacks the action.
+- **Gates before freezing:** my v3.1 lid program >= 18/20 on lid dev seeds 91100-91119, and the milestone-1 mug
+  program still >= 18/20 on mug dev seeds 93100-93119 (no regression).
+
+### Tasks and conditions
+
+- Tasks: **lid** (dev task for v3.1, video = public episode 2), **pour** and **slot** (held out; videos = episodes
+  21 and 24, the sources of their skill files).
+- **T (text):** the v2 written spec (API references updated) + `sk`, as C1.
+- **V (video defines the goal):** the spec keeps the scene facts (what the parts are, sizes, physics, camera) and any
+  required checkpoint, but not the goal, the scoring rules, the failure labels or the video's numbers. It says:
+  "do with these parts what the person in the video does with theirs". 12 frames of the episode (cam a). No `sk`.
+  Feedback hides the scorer: a failed scene reads "did not end as in the demonstration" (or the label the program
+  itself returned), with no scorer measurements; the trace of the program's own logs is kept.
+- Model: Gemma 4 31B (free tier), protocol as milestone 1. One repetition.
+- Seeds (new): pour 90000/90100/90200, lid 91000/91100/91200, slot 92000/92100/92200 (practice / dev / final).
+
+### Predictions (falsifiable)
+
+- **H4 (held out, text):** under T, pour and slot each score >= 50/100 final. Falsified per task if < 20/100.
+  (v2b, same model: pour 0, slot 18.) My expectation, stated before running: slot may pass; pour is likely to fail,
+  because v3.1 has no tilting skill.
+- **H5 (video defines the goal):** under V, lid scores >= 50/100 (falsified if < 20), and on each task V is within 20
+  points of T (falsified if V < T - 20).
