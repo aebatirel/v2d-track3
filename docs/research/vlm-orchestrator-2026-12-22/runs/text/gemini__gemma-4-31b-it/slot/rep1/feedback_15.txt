@@ -1,0 +1,42 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x unreachable, 1 x perception
+
+Development scene 92100: failure unreachable; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":50.5,"slot_err_mm":82.3,"sim_time_s":0.3}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.145, 0.0029], 'top': 0.0429, 'length': 0.066, 'width': 0.0116, 'n': 984, 'slot': [0.1455, 0.0048]}, {'kind': 'board', 'center': [0.1353, -0.0861], 'top': 0.0432, 'length': 0.0695, 'width': 0.0161, 'n': 802, 'slot': None}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'a_center': [0.145, 0.0029], 'a_axis': [0.8959, -0.4443], 'b_center': [0.1353, -0.0861], 'slot': [0.1455, 0.0048], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick_b" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -32.5, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "pick_b" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 92115: failure perception; scorer: {"attempts_pick":2,"seat_height_mm":3.5,"b_tilt_deg":90.0,"cross_err_deg":13.6,"slot_err_mm":77.5,"sim_time_s":7.2}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.166, -0.0102], 'top': 0.0397, 'length': 0.0635, 'width': 0.0121, 'n': 816, 'slot': [0.1657, -0.0073]}, {'kind': 'board', 'center': [0.1297, 0.1045], 'top': 0.0397, 'length': 0.0663, 'width': 0.0114, 'n': 700, 'slot': None}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'a_center': [0.166, -0.0102], 'a_axis': [0.714, -0.7002], 'b_center': [0.1297, 0.1045], 'slot': [0.1657, -0.0073], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick_b" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'az_deg': 98.9, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0059, 'width_from_gap_mm': None, 'planned_width_mm': 11.4, 'track_err_mm': 32.3}
+t=4.4 pick_back_off {'attempt': 0, 'closed': False}
+t=7.2 see {'n': 3, 'parts': [{'kind': 'board', 'center': [0.166, -0.0106], 'top': 0.0399, 'length': 0.0638, 'width': 0.0123, 'n': 798, 'slot': [0.1654, -0.0075]}, {'kind': 'block', 'center': [0.1919, 0.0673], 'top': 0.01, 'length': 0.063, 'width': 0.0346, 'n': 582}, {'kind': 'block', 'center': [0.1293, 0.1101], 'top': 0.011, 'length': 0.0712, 'width': 0.0181, 'n': 214}], 'skipped_hanging': 1}
+t=7.2 pick {'attempt': 1, 'failure': 'perception', 'reason': None}
+t=7.2 step "pick_b" FAILED: perception {'dt': 6.9, 'tcp': [-0.0397, 0.1153, 0.1452], 'track_mm': 0.9, 'gap_mm': 17.0}
+```
+
+Development scene 92101: failure unreachable; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":65.1,"slot_err_mm":104.6,"sim_time_s":0.3}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1681, -0.0895], 'top': 0.046, 'length': 0.0693, 'width': 0.012, 'n': 805, 'slot': [0.1674, -0.0829]}, {'kind': 'board', 'center': [0.1572, 0.0197], 'top': 0.0455, 'length': 0.0729, 'width': 0.0162, 'n': 655, 'slot': None}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'a_center': [0.1681, -0.0895], 'a_axis': [-0.2138, -0.9769], 'b_center': [0.1572, 0.0197], 'slot': [0.1674, -0.0829], 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick_b" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 7.1, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "pick_b" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 4 submissions, 0 replies.

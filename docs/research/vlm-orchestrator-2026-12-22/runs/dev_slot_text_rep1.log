@@ -27,3 +27,5 @@
 [gemini/gemma-4-31b-it slot text rep1] reply 14: calling the model
   reply 14: TEST 0/3  tokens in 8220 out 2300
 [gemini/gemma-4-31b-it slot text rep1] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 9642 out 7340
+done: 10 tests, 1 submissions, best reply 15
