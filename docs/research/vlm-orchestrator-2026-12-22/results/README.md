@@ -12,6 +12,20 @@ Command (from so101-viz `v2d_demo`):
 [M] 20/20 succeeded; placement error median 13.1 mm, handle error median 0.7 deg. The gate (>= 18/20) is passed;
 the library is frozen as v3.0 at the commit that adds this file.
 
+## Gates for library v3.1 (milestone 2, before any milestone-2 model run)
+
+Library v3.1 adds, grown on lid only: the round-rim test (cups up to 7.5 cm radius; checked before trays and lids),
+lid before tray, things that hang above the table (the folded arm) skipped, `place_on`, `place_aside` (spot checked
+at the gripper's real set-down and hover heights), `put(compliant=, search_axis=)`, `pick_for(ref_z=)` and
+knob-hold defaults. Same command as above with `--task lid_lib --seed0 91100` (program `programs3/lid.py`) and
+`--task mug_lib --seed0 93100` (program `programs3/mug.py`, unchanged).
+
+- `gate_lid_dev_v31/`: [M] lid 20/20; seat offset median 1.3 mm (max 2.9), aside error median 2.2 mm (max 5.8).
+- `gate_mug_dev_v31/`: [M] mug 20/20 (no regression); placement error median 12.9 mm, handle error median 1.1 deg.
+
+Both gates passed (>= 18/20); the library is frozen as v3.1 at the commit that adds this section. Only now are the
+pour and slot specs read.
+
 ## Milestone 1: Gemma 4 31B writes the mug program (protocol v3, 2026-12-22)
 
 Gemini API free tier ($0), cloud CPU for the simulation. Library v3.0 (commit 07b87f4b), runner commit 13fe60ac

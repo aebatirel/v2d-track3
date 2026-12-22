@@ -5690,3 +5690,15 @@ arm and a no-policy replay floor to stage B.
 - [M] C2 final 98/100 (grasp_miss 1, tipped 1), C3 final 98/100 (the same two seeds), both recovered with
   recover_final.py. Table and reading in `results/README.md`. The empty folders the path bug left in the kit
   (<kit>/runs/...) were removed after the move (0 files left).
+
+### 2026-12-22 — VLM orchestrator milestone 2: library v3.1 grown on lid, gates passed, frozen (cloud CPU, $0)
+- Plan fixed first (PLAN.md "Milestone 2", commit 9b59fa81): held-out pour and slot; condition V where only the video
+  says what to do; predictions H4 and H5.
+- v3.1 changes found while writing my lid program (each from a failing dev scene): the lid's open pot (r 4.2-5.4 cm)
+  was out of the cup radius range and the square basket was not told apart from round rims -> round-rim test with
+  circularity >= 0.6 (measured: mug baskets 0.41-0.43, cups 1.0, the folded arm 0.64-0.88); the folded arm was seen
+  as a part -> skip things that do not reach within 3 cm of the table; seed 91101's aside spot was reachable at the
+  checked height but not at the gripper's real height -> check both set-down and hover; the lid on the table was
+  a `tray` -> knob test before the tray test.
+- [M] gates (dev seeds): lid 20/20 (91100-91119), mug 20/20 (93100-93119, no regression). Command and outputs:
+  `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, `results/gate_{lid,mug}_dev_v31/`.
