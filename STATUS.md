@@ -5,8 +5,11 @@
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.
 - But none of the three programs uses the video or `sk`: on mug the library defaults suffice, so the video's value
   is untested; and mug is a dev task for v3 (not held out). Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
-- Next (owner's call): milestone 2 = held-out tasks (pour, slot) + a task where only the video says what to do;
-  paid models only with a cost estimate and go-ahead.
+- Milestone 2 running (owner said go, 2026-12-22): library v3.1 grown on lid and frozen (gates lid 20/20, mug
+  20/20); pour and slot held out; conditions T (written spec + sk) and V (video only says what to do, judge hidden).
+  Driver `docs/research/vlm-orchestrator-2026-12-22/run_m2.sh`, log `runs/m2_driver.log` (started 19:35 UTC,
+  commit c6931a42). If the container restarted: check which `runs/<cond>/.../state.json` have `finished`; a dev
+  run without it must be restarted as rep2 (never overwrite); finals only via `run_vlm.py final`.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
