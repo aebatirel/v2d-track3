@@ -1,0 +1,80 @@
+{
+ "source": "https://huggingface.co/datasets/nvidia/video_to_data_challenge/resolve/main/track_3/public/videos/chunk-000/observation.images.ego_cam_a/episode_000002.mp4",
+ "video_sha256": "ccefecc6a10f41e321315a02d99ba8a8cf4e35aa6b06f6757d7915c994202417",
+ "n_frames": 343,
+ "fps": 20.0,
+ "frames": [
+  {
+   "file": "frame_00.jpg",
+   "frame": 0,
+   "t_s": 0.0,
+   "sha256": "1f2d6523e2f6ec3403377f4de20e3003c3bcbee9bd82419be0e66551df1811f6"
+  },
+  {
+   "file": "frame_01.jpg",
+   "frame": 31,
+   "t_s": 1.55,
+   "sha256": "9247b97a90b04d10493370721425956e618ea80c9fd7a240c422d43d020445f2"
+  },
+  {
+   "file": "frame_02.jpg",
+   "frame": 62,
+   "t_s": 3.1,
+   "sha256": "70a4c312b8cd9d866dced7aaa32067a6467e2d96afbd351428452064b881d070"
+  },
+  {
+   "file": "frame_03.jpg",
+   "frame": 93,
+   "t_s": 4.65,
+   "sha256": "a3589a7b8d2d56c24521ad9390b53321dd88a21c6ce746b48d2eda2bd56e7a81"
+  },
+  {
+   "file": "frame_04.jpg",
+   "frame": 124,
+   "t_s": 6.2,
+   "sha256": "3460080f947f36f0b086954e4f26f7e140bca0284b3fb449623565a5f7cfb2dc"
+  },
+  {
+   "file": "frame_05.jpg",
+   "frame": 155,
+   "t_s": 7.75,
+   "sha256": "8f418d34169385bd125af5f7b2f6bf679e47f1bb1f5fd9e136bc0aac34ef5b09"
+  },
+  {
+   "file": "frame_06.jpg",
+   "frame": 187,
+   "t_s": 9.35,
+   "sha256": "1e2ca67a7543ed8adf898183e84dfc53268baaf990394b9a40296d186bd98873"
+  },
+  {
+   "file": "frame_07.jpg",
+   "frame": 218,
+   "t_s": 10.9,
+   "sha256": "30add40facea19efadef1e8da043ef336d52ddbad00fa98d54653c6bb38c40f0"
+  },
+  {
+   "file": "frame_08.jpg",
+   "frame": 249,
+   "t_s": 12.45,
+   "sha256": "41946b8d23fc74a0937d578f11eeab2f5339f8584df2b6f33e3bb3ffd08dbdf0"
+  },
+  {
+   "file": "frame_09.jpg",
+   "frame": 280,
+   "t_s": 14.0,
+   "sha256": "ef1146326fa7467861ce6bfd8f7110a64e44be6bacbf94df1e0b9f92c0326fb0"
+  },
+  {
+   "file": "frame_10.jpg",
+   "frame": 311,
+   "t_s": 15.55,
+   "sha256": "1e185d3f8689b85a13ceee283df042ac12809b4eafc64264e25a99c55dfa3fa8"
+  },
+  {
+   "file": "frame_11.jpg",
+   "frame": 342,
+   "t_s": 17.1,
+   "sha256": "62a8197b33d7dacddcc747370e8d0c4cf0a5ca2673dbb4e7222a874ee5b569a5"
+  }
+ ]
+}

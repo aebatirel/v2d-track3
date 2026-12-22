@@ -1,0 +1,80 @@
+{
+ "source": "https://huggingface.co/datasets/nvidia/video_to_data_challenge/resolve/main/track_3/public/videos/chunk-000/observation.images.ego_cam_a/episode_000021.mp4",
+ "video_sha256": "82122cf91e92eedf8ee193b0d0202c5008744ee96f9fcafcdfa72f0b8f85c9ae",
+ "n_frames": 186,
+ "fps": 20.0,
+ "frames": [
+  {
+   "file": "frame_00.jpg",
+   "frame": 0,
+   "t_s": 0.0,
+   "sha256": "109152be894d82a20350dbf5f937ae33bd2f5e7bdf1b82f7464ee2f431a6d17f"
+  },
+  {
+   "file": "frame_01.jpg",
+   "frame": 17,
+   "t_s": 0.85,
+   "sha256": "f35459370cc99a66df4ea90a5ad4204d6b1a285d01779d4ff5719df5ff78ed0d"
+  },
+  {
+   "file": "frame_02.jpg",
+   "frame": 34,
+   "t_s": 1.7,
+   "sha256": "f9b546da21bcf168eef1ee85207e28851a495328761cbd288a87dc165a04a346"
+  },
+  {
+   "file": "frame_03.jpg",
+   "frame": 50,
+   "t_s": 2.5,
+   "sha256": "f0a83265b6183d27f0c640874e7ae09340b848a0716f86ed43f0d89dfe26e5d7"
+  },
+  {
+   "file": "frame_04.jpg",
+   "frame": 67,
+   "t_s": 3.35,
+   "sha256": "661a8241a98a8a3441b731f7c677519b9cc040b5da9510129240ee9c8b8c058c"
+  },
+  {
+   "file": "frame_05.jpg",
+   "frame": 84,
+   "t_s": 4.2,
+   "sha256": "b4cadfe9ad3ccba3ca41dce2bc42193b26ee8da03324ee86e173e2c64d7812aa"
+  },
+  {
+   "file": "frame_06.jpg",
+   "frame": 101,
+   "t_s": 5.05,
+   "sha256": "88d49691b0993931ad3c14fc96e1116f486d9c50dc078faa67e6da1429d73add"
+  },
+  {
+   "file": "frame_07.jpg",
+   "frame": 118,
+   "t_s": 5.9,
+   "sha256": "bb4ac28fbf154e77c1c8965a4cacd72834cffda88e665035a6e135a5659e6802"
+  },
+  {
+   "file": "frame_08.jpg",
+   "frame": 135,
+   "t_s": 6.75,
+   "sha256": "fc484baae264ad246aadfec9dbb56b942394725fb36c363134e6df42045b81ef"
+  },
+  {
+   "file": "frame_09.jpg",
+   "frame": 151,
+   "t_s": 7.55,
+   "sha256": "0f7b04cb4c84c2712ae74a25de1bf3a2164c4378675fee60753bdbbece87145a"
+  },
+  {
+   "file": "frame_10.jpg",
+   "frame": 168,
+   "t_s": 8.4,
+   "sha256": "a381c0d6b2d2e4323c3fd03b875f1cabceec5421eab26e5e016324978ea80880"
+  },
+  {
+   "file": "frame_11.jpg",
+   "frame": 185,
+   "t_s": 9.25,
+   "sha256": "f7b662090856768926acfbbd4a7463d8d5f760e4c30c080da17e6ef379c8b12c"
+  }
+ ]
+}

@@ -8,7 +8,9 @@ conditions, frames of the demo video sent as images.
     python run_vlm.py final --run runs/text/gemini__gemma-4-31b-it/mug/rep1
 
 Conditions: text (C1: the written spec + sk), video_sk (C2: goal-only spec + frames + sk without task_in_video),
-video (C3: goal-only spec + frames, no sk). Everything is saved under runs/<cond>/<model>/<task>/rep<k>/: the prompt,
+video (C3: goal-only spec + frames, no sk); milestone 2 (PLAN.md): text (T) and video_goal (V: scene facts + frames,
+no goal, no scoring rules, no sk; the feedback hides the judge: a failed scene reads 'did not end as in the
+demonstration' unless the program itself returned the label, crashed or ran out of time). Everything is saved under runs/<cond>/<model>/<task>/rep<k>/: the prompt,
 every request, raw response, program, check, trials and the feedback sent back. The model sees only the feedback
 text: scorer result fields and a trace of its own program's logged events (diagnostics=False: no ground truth).
 """
@@ -26,14 +28,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.environ.get('V2D_DEMO', '/home/user/aebatirel/so101-home/v2d_demo')
 sys.path[:0] = [f'{KIT}/llm_test', KIT]
 import check_program                                   # noqa: E402
-from run_llm import MAX_TOKENS, TIME_LIMIT, WALL_LIMIT, _from_gemini, extract_code, slug   # noqa: E402
+from run_llm import MAX_TOKENS, TIME_LIMIT, WALL_LIMIT, _from_gemini, _program_frames, extract_code, slug  # noqa: E402
 from run_llm2 import (GEMINI_GAP_S, MAX_REPLIES, MAX_SUBMITS, MAX_TESTS, N_DEV, N_FINAL, N_PRACTICE,  # noqa: E402
                       TRACE_LINES, budget_line, compact_messages, feedback_submit, feedback_test, history_line,
                       parse_action)
+from actions2.watch import summary                     # noqa: E402
 
-SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200)}     # PLAN.md; never used for anything else
-CONDS = {'text': ('mug.md', 'full'), 'video_sk': ('mug_video.md', 'no_task_name'), 'video': ('mug_video_only.md', None)}
-FRAMES = {'mug': 'frames/ep11_cam_a'}
+SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200),      # PLAN.md; never used for anything else
+         'pour': dict(practice=90000, dev=90100, final=90200),
+         'lid': dict(practice=91000, dev=91100, final=91200),
+         'slot': dict(practice=92000, dev=92100, final=92200)}
+# condition: (task spec, sk mode, common part)
+CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
+         'video': ('{task}_video_only.md', None, 'common.md'),
+         'video_goal': ('{task}_video_goal.md', None, 'common_video_goal.md')}
+HIDE_JUDGE = {'video_goal'}
+FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
+          'slot': 'frames/ep24_cam_a'}
 GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/{}:{}'
 PY = sys.executable
 check_program.ALLOWED_MODULES = check_program.ALLOWED_MODULES | {'lib3'}
@@ -44,10 +55,10 @@ def check3(src):
 
 
 def prompt(task, cond):
-    spec_file, sk_mode = CONDS[cond]
-    common = open(f'{HERE}/specs3/common.md').read()
+    spec_file, sk_mode, common_file = CONDS[cond]
+    common = open(f'{HERE}/specs3/{common_file}').read()
     api = open(f'{HERE}/lib3/API_v3.md').read()
-    spec = open(f'{HERE}/specs3/{spec_file}').read()
+    spec = open(f'{HERE}/specs3/{spec_file.format(task=task)}').read()
     user = f'{common}\n\n---\n\n# API_v3.md\n\n{api}\n\n---\n\n{spec}\n\n---\n\n'
     if sk_mode:
         sk = json.load(open(f'{KIT}/skill_{task}.json'))['main']
@@ -139,6 +150,85 @@ def run_trials(task, program, seed0, n, out):
     return sorted(res, key=lambda x: x['seed']), p.returncode
 
 
+WRAP = '''"""Runner's wrapper (condition video_goal): runs the model's program and logs what it returned, so that the
+feedback can tell the program's own failure labels from the judge's. Logging changes nothing in the scene."""
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location('model_program', {path!r})
+_prog = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_prog)
+
+
+def run(r, sk, **options):
+    out = _prog.run(r, sk, **options)
+    r.log('program_returned', label=None if out is None else str(out)[:40])
+    return out
+'''
+OWN = {'crash', 'time_limit', 'wall_limit'}       # the program's own run, not the judge
+
+
+def shown(r):
+    """What a hidden-judge condition may say about a scene: None (success), the program's own label (returned,
+    crash, time), or 'not as in the demonstration'."""
+    if r['success']:
+        return None
+    if r['failure'] in OWN:
+        return r['failure']
+    ev = r.get('log', {}).get('events', [])
+    ret = next((e for e in reversed(ev) if e.get('ev') == 'program_returned'), None)
+    if ret is not None and ret.get('label') is not None:
+        return f"your program returned '{ret['label']}'"
+    return 'did not end as in the demonstration'
+
+
+def _scene_v(r, label, max_lines):
+    out = [f'\n{label}: ' + ('ENDED AS IN THE DEMONSTRATION' if r['success'] else shown(r))]
+    tb = _program_frames(r.get('traceback'))
+    if tb:
+        out.append(f'Traceback:\n```\n{tb[-1500:]}\n```')
+    if r.get('error') and r['failure'] in OWN:
+        out.append(f"Error: {r['error'][:300]}")
+    ev = [e for e in r.get('log', {}).get('events', []) if e.get('ev') != 'program_returned']
+    out.append(f'Trace of your run ({len(ev)} logged events):\n```\n{summary(ev, max_lines=max_lines)}\n```')
+    return out
+
+
+def feedback_test_v(res, max_lines):
+    k = sum(r['success'] for r in res)
+    lines = [f'TEST on the {len(res)} practice scenes: {k}/{len(res)} ended as in the demonstration.']
+    for i, r in enumerate(res):
+        lines += _scene_v(r, f'Practice scene {i + 1}', max_lines)
+    return '\n'.join(lines)
+
+
+def feedback_submit_v(res, max_lines):
+    n, k = len(res), sum(r['success'] for r in res)
+    labels = {}
+    for r in res:
+        if not r['success']:
+            labels[shown(r)] = labels.get(shown(r), 0) + 1
+    lines = [f'SUBMIT on the {n} development scenes: {k}/{n} ended as in the demonstration.']
+    if labels:
+        lines.append('Others: ' + ', '.join(f'{c} x {l}' for l, c in sorted(labels.items(), key=lambda x: -x[1])))
+    tbs = []
+    for r in res:
+        tb = _program_frames(r.get('traceback'))
+        if tb and tb not in tbs:
+            tbs.append(tb)
+    for tb in tbs[:2]:
+        lines.append(f'\nTraceback (one of the crashes):\n```\n{tb[-1500:]}\n```')
+    fails = [r for r in res if not r['success'] and r['failure'] != 'crash']
+    shown_, seen = [], set()
+    for r in fails:
+        if shown(r) not in seen:
+            shown_.append(r)
+            seen.add(shown(r))
+    shown_ += [r for r in fails if r not in shown_]
+    for r in shown_[:3]:
+        lines += _scene_v(dict(r, traceback=None), f'Development scene {r["seed"]}', max_lines)
+    return '\n'.join(lines)
+
+
 def _rev(path):
     try:
         return subprocess.run(['git', '-C', path, 'rev-parse', '--short', 'HEAD'], capture_output=True,
@@ -151,10 +241,13 @@ def count(a):
     """Input tokens of the first request and of a full-size compact request (the gate program and a SUBMIT
     feedback made from the gate's trials), with Gemini's countTokens (free)."""
     first, frames = prompt(a.task, a.cond)
-    code = open(f'{HERE}/programs3/{a.task}.py').read()
-    res = [json.loads(l) for l in open(f'{HERE}/results/gate_{a.task}_dev/trials.jsonl')]
+    like = a.task if os.path.exists(f'{HERE}/programs3/{a.task}.py') else 'lid'   # held-out tasks: lid's sizes
+    code = open(f'{HERE}/programs3/{like}.py').read()
+    gate = next(g for g in (f'gate_{like}_dev', f'gate_{like}_dev_v31') if os.path.exists(f'{HERE}/results/{g}'))
+    res = [json.loads(l) for l in open(f'{HERE}/results/{gate}/trials.jsonl')]
     res[0] = dict(res[0], success=False, failure='dropped')      # so the feedback carries a failed scene's trace
-    fb = feedback_submit(res, TRACE_LINES['compact']['submit']) + budget_line(3, 2, 6)
+    fbf = feedback_submit_v if a.cond in HIDE_JUDGE else feedback_submit
+    fb = fbf(res, TRACE_LINES['compact']['submit']) + budget_line(3, 2, 6)
     hist = [f'- reply {k}: TEST 1/3 (unreachable 2)' for k in range(1, 6)]
     big = compact_messages(first, hist, code, 5, fb, 6)
     for name, msgs in (('first', first), ('compact', big)):
@@ -169,6 +262,13 @@ def dev(a):
         raise SystemExit(f'{out} exists: runs are never overwritten')
     os.makedirs(out, exist_ok=True)
     first, frames = prompt(a.task, a.cond)
+    hide = a.cond in HIDE_JUDGE
+
+    def wrap(path):
+        w = os.path.join(os.path.dirname(path), 'wrap_' + os.path.basename(path))
+        open(w, 'w').write(WRAP.format(path=os.path.abspath(path)))
+        return w
+
     history, last_code, last_code_reply, fb = [], None, None, ''
     sd = SEEDS[a.task]
     state = dict(model=a.model, task=a.task, cond=a.cond, rep=a.rep, protocol='v3 (v2b loop)',
@@ -221,23 +321,29 @@ def dev(a):
                 rep.update(note='static check failed')
             elif action == 'TEST':
                 tests += 1
-                res, rc = run_trials(a.task, path, sd['practice'], N_PRACTICE, f'{out}/test_{k}')
+                res, rc = run_trials(a.task, wrap(path) if hide else path, sd['practice'], N_PRACTICE,
+                                     f'{out}/test_{k}')
                 rep.update(success=sum(r['success'] for r in res), n=len(res), returncode=rc,
                            failures=[r['failure'] for r in res])
-                fb = feedback_test(res, nl['test'])
+                if hide:
+                    rep['shown'] = [shown(r) for r in res]
+                fb = (feedback_test_v if hide else feedback_test)(res, nl['test'])
             else:
                 submits += 1
-                res, rc = run_trials(a.task, path, sd['dev'], N_DEV, f'{out}/dev_{k}')
+                res, rc = run_trials(a.task, wrap(path) if hide else path, sd['dev'], N_DEV, f'{out}/dev_{k}')
                 ok = sum(r['success'] for r in res)
                 rep.update(success=ok, n=len(res), returncode=rc,
                            failures={l: sum(r['failure'] == l for r in res if not r['success'])
                                      for l in {r['failure'] for r in res if not r['success']}})
-                fb = note + feedback_submit(res, nl['submit'])
+                if hide:
+                    rep['shown'] = {l: sum(shown(r) == l for r in res if not r['success'])
+                                    for l in {shown(r) for r in res if not r['success']}}
+                fb = note + (feedback_submit_v if hide else feedback_submit)(res, nl['submit'])
                 note = ''
         fb = note + fb + budget_line(tests, submits, k)
         open(f'{out}/feedback_{k}.txt', 'w').write(fb)
         state['replies'].append(rep)
-        history.append(history_line(rep))
+        history.append(history_line(dict(rep, failures=rep['shown']) if 'shown' in rep else rep))
         state.update(tests=tests, submits=submits)
         json.dump(state, open(f'{out}/state.json', 'w'), indent=1)
         print(f'  reply {k}: {rep.get("action")} {rep.get("success")}/{rep.get("n", "-")}  tokens in '

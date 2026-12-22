@@ -5702,3 +5702,15 @@ arm and a no-policy replay floor to stage B.
   a `tray` -> knob test before the tray test.
 - [M] gates (dev seeds): lid 20/20 (91100-91119), mug 20/20 (93100-93119, no regression). Command and outputs:
   `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, `results/gate_{lid,mug}_dev_v31/`.
+- Read the pour and slot v2 specs only after the freeze (commit 54425afd). Wrote T specs (v2 specs verbatim) and V
+  specs (`specs3/*_video_goal.md`: scene facts, the lid checkpoint phrased conditionally, 12 frames, no goal, no
+  scoring, no sk) and `specs3/common_video_goal.md`. Runner: V runs the model's program through a wrapper that logs
+  its return value, and the feedback shows only "ended as in the demonstration", the program's own labels, crashes
+  and its own trace (checked on spare lid seed 91050: a scene without the checkpoint reads "did not end as in the
+  demonstration"; the checkpoint leaves no event in the trace).
+- countTokens (free): first / compact request, T vs V: lid 7.7k/10.0k vs 9.2k/11.4k, pour 7.6k/9.9k vs 9.1k/11.3k,
+  slot 6.8k/9.1k vs 9.2k/11.4k (free-tier limit 16k per minute).
+- Frames (cam a, 12 even): ep 2 shows lid off, set beside, back on; ep 21 a watering can poured into a cup the
+  person holds (the can's peak tilt is partly out of frame); ep 24 two flat boards joined crosswise.
+- Started `run_m2.sh` (six dev sessions three at a time, then the finals one by one), cloud CPU, Gemma 4 31B free
+  tier ($0).
