@@ -59,3 +59,119 @@ seed 93257: OK  place_err_mm 3.9 handle_err_deg 1.3 tilt_deg 0.0 sim_time_s 15.0
 seed 93258: OK  place_err_mm 14.2 handle_err_deg 1.1 tilt_deg 0.0 sim_time_s 15.07
 seed 93259: OK  place_err_mm 9.5 handle_err_deg 0.1 tilt_deg 0.0 sim_time_s 13.73
 seed 93260: OK  place_err_mm 6.3 handle_err_deg 2.2 tilt_deg 0.0 sim_time_s 14.75
+seed 93261: OK  place_err_mm 6.6 handle_err_deg 1.9 tilt_deg 0.0 sim_time_s 14.06
+seed 93263: OK  place_err_mm 8.4 handle_err_deg 3.0 tilt_deg 0.0 sim_time_s 15.01
+seed 93264: OK  place_err_mm 14.4 handle_err_deg 1.0 tilt_deg 0.0 sim_time_s 13.99
+seed 93262: OK  place_err_mm 20.2 handle_err_deg 2.5 tilt_deg 0.0 sim_time_s 13.92
+seed 93265: OK  place_err_mm 10.1 handle_err_deg 2.3 tilt_deg 0.0 sim_time_s 14.93
+seed 93266: OK  place_err_mm 0.9 handle_err_deg 1.3 tilt_deg 0.0 sim_time_s 14.74
+seed 93267: OK  place_err_mm 10.9 handle_err_deg 0.2 tilt_deg 0.0 sim_time_s 14.68
+seed 93269: OK  place_err_mm 11.2 handle_err_deg 0.2 tilt_deg 0.0 sim_time_s 13.5
+seed 93268: OK  place_err_mm 3.1 handle_err_deg 0.1 tilt_deg 0.0 sim_time_s 14.83
+seed 93270: OK  place_err_mm 11.8 handle_err_deg 1.9 tilt_deg 0.0 sim_time_s 13.81
+seed 93271: OK  place_err_mm 1.6 handle_err_deg 2.0 tilt_deg 0.0 sim_time_s 15.54
+seed 93274: OK  place_err_mm 5.6 handle_err_deg 0.2 tilt_deg 0.0 sim_time_s 14.66
+seed 93272: OK  place_err_mm 13.3 handle_err_deg 2.2 tilt_deg 0.0 sim_time_s 14.65
+seed 93273: grasp_miss  place_err_mm 166.2 handle_err_deg 115.9 tilt_deg 0.0 sim_time_s 22.5
+seed 93275: OK  place_err_mm 4.5 handle_err_deg 1.2 tilt_deg 0.0 sim_time_s 14.93
+seed 93276: OK  place_err_mm 16.0 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 15.25
+seed 93277: OK  place_err_mm 7.7 handle_err_deg 0.4 tilt_deg 0.0 sim_time_s 14.88
+seed 93278: OK  place_err_mm 10.0 handle_err_deg 0.7 tilt_deg 0.0 sim_time_s 14.13
+seed 93279: OK  place_err_mm 20.3 handle_err_deg 1.5 tilt_deg 0.0 sim_time_s 14.33
+seed 93281: OK  place_err_mm 17.0 handle_err_deg 1.1 tilt_deg 0.0 sim_time_s 14.01
+seed 93280: OK  place_err_mm 6.1 handle_err_deg 3.2 tilt_deg 0.0 sim_time_s 14.1
+seed 93282: OK  place_err_mm 14.4 handle_err_deg 0.9 tilt_deg 0.0 sim_time_s 15.18
+seed 93284: OK  place_err_mm 15.2 handle_err_deg 1.5 tilt_deg 0.0 sim_time_s 14.78
+seed 93283: OK  place_err_mm 14.4 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 14.34
+seed 93286: OK  place_err_mm 4.5 handle_err_deg 3.4 tilt_deg 0.0 sim_time_s 13.46
+seed 93285: OK  place_err_mm 17.0 handle_err_deg 1.5 tilt_deg 0.0 sim_time_s 14.22
+seed 93287: OK  place_err_mm 6.3 handle_err_deg 0.7 tilt_deg 0.0 sim_time_s 13.99
+seed 93288: OK  place_err_mm 5.9 handle_err_deg 0.1 tilt_deg 0.0 sim_time_s 14.69
+seed 93289: OK  place_err_mm 14.4 handle_err_deg 0.4 tilt_deg 0.0 sim_time_s 14.16
+seed 93290: OK  place_err_mm 2.9 handle_err_deg 2.4 tilt_deg 0.0 sim_time_s 15.21
+seed 93291: OK  place_err_mm 10.3 handle_err_deg 2.5 tilt_deg 0.0 sim_time_s 14.01
+seed 93292: OK  place_err_mm 9.0 handle_err_deg 1.0 tilt_deg 0.0 sim_time_s 14.36
+seed 93293: OK  place_err_mm 3.5 handle_err_deg 2.4 tilt_deg 0.0 sim_time_s 14.79
+seed 93295: OK  place_err_mm 14.9 handle_err_deg 0.4 tilt_deg 0.0 sim_time_s 14.63
+seed 93294: OK  place_err_mm 13.9 handle_err_deg 0.0 tilt_deg 0.0 sim_time_s 15.11
+seed 93296: OK  place_err_mm 14.5 handle_err_deg 0.1 tilt_deg 0.0 sim_time_s 13.56
+seed 93297: OK  place_err_mm 6.9 handle_err_deg 2.0 tilt_deg 0.0 sim_time_s 13.75
+seed 93298: OK  place_err_mm 9.3 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 15.26
+seed 93299: OK  place_err_mm 12.5 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 13.59
+{
+ "task": "mug_lib",
+ "n": 100,
+ "successes": 98,
+ "success_rate": 0.98,
+ "wilson95": [
+  0.93,
+  0.9945
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 1,
+  "dropped": 0,
+  "outside_basket": 0,
+  "tipped": 1,
+  "handle": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "place_err_mm": {
+   "median": 10.6,
+   "p95": 22.819999999999993,
+   "max": 35.0
+  },
+  "handle_err_deg": {
+   "median": 1.25,
+   "p95": 3.689999999999995,
+   "max": 7.4
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.575,
+   "p95": 15.163,
+   "max": 15.54
+  }
+ },
+ "metrics_all": {
+  "place_err_mm": {
+   "median": 10.75,
+   "p95": 24.034999999999997,
+   "max": 166.2
+  },
+  "handle_err_deg": {
+   "median": 1.3,
+   "p95": 4.4499999999999975,
+   "max": 115.9
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 53.3
+  },
+  "sim_time_s": {
+   "median": 14.575,
+   "p95": 15.1815,
+   "max": 22.5
+  }
+ },
+ "sim_time_s_median": 14.575,
+ "wall_s_total": 402.2,
+ "workers": 4,
+ "config": {
+  "task": "mug_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/video_sk/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 93200
+ }
+}
