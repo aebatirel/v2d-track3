@@ -5746,3 +5746,7 @@ arm and a no-policy replay floor to stage B.
 - countTokens (free), first / compact: rack 7.8k / 10.1k, pour 8.7k / 10.3k, slot 7.9k / 9.5k. Condition
   `text_v32` = `text` on library v3.2 (milestone 2's v3.1 runs stay under `text`).
 - Started `run_m3.sh` (three dev sessions at once, then the finals one by one).
+- 05:44 UTC: the session's worker restarted; the three dev sessions died on a dropped connection (not retried by
+  the runner) and the driver with them. rep1 kept as aborted (`ABORTED.md` in each folder; pour and slot had one
+  reply and one test, rack none). Runner now retries `ConnectionError`/`HTTPException`; `run_m3.sh` takes `REP`.
+  Restarted as rep2 (the counted repetition), library and prompts unchanged.

@@ -1,0 +1,56 @@
+TEST on the 3 practice scenes: 2/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":0.0,"sim_time_s":0.6}
+Trace of your run (7 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1191, 0.1018], 'top': 0.0653, 'length': 0.0485, 'width': 0.0411, 'n': 1808, 'outer_r': 0.0252, 'circ': 0.98}, {'kind': 'cup', 'center': [0.2039, -0.0039], 'top': 0.0445, 'length': 0.0659, 'width': 0.0589, 'n': 1787, 'outer_r': 0.0339, 'circ': 0.99}], 'skipped_hanging': 0}
+t=0.6 step "perception" done {'dt': 0.0, 'source_center': [0.2039, -0.0039], 'target_center': [0.1191, 0.1018], 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick_source" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'check_failed', 'place': 'pour', 'peak_deg': 92.0, 'worst_ik_mm': 41.1}
+t=0.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'check_failed'}
+t=0.6 step "pick_source" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+```
+
+Practice scene 2: SUCCESS; scorer: {"attempts_pick":1,"poured_frac":1.0,"left_frac":0.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":3.4,"sim_time_s":22.65}
+Trace of your run (16 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.2128, -0.0363], 'top': 0.0487, 'length': 0.0661, 'width': 0.059, 'n': 2007, 'outer_r': 0.0341, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1547, 0.0875], 'top': 0.0678, 'length': 0.0461, 'width': 0.0388, 'n': 1713, 'outer_r': 0.0237, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_center': [0.1547, 0.0875], 'target_center': [0.2128, -0.0363], 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick_source" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'place': 'pour', 'peak_deg': 100.0, 'worst_ik_mm': 0.2}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0515, 'width_from_gap_mm': 45.9, 'planned_width_mm': 47.3, 'track_err_mm': 1.1}
+t=4.7 step "pick_source" done {'dt': 4.1, 'tcp': [0.166, 0.0659, 0.0488], 'track_mm': 1.1, 'gap_mm': 51.5}
+t=4.7 step "pour_beads" begins
+t=14.3 poured {'peak_deg': 100.0, 'T': 8.85, 'worst_ik_mm': 0.2}
+t=15.8 step "pour_beads" done {'dt': 11.15, 'tcp': [0.1664, 0.0668, 0.0589], 'track_mm': 0.2, 'gap_mm': 51.7}
+t=15.8 step "put_source" begins
+t=17.0 check_holding {'ok': True, 'gap_mm': 51.7, 'gap_at_grasp_mm': 51.5, 'margin_mm': 8.4, 'track_mm': 0.4}
+t=19.2 lower {'target': [0.1547, 0.0875, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 4.7}
+t=19.2 put {'place': 'at', 'xy': [0.1547, 0.0875], 'seated': None}
+t=20.0 let_go {'gap_mm': 73.1, 'relaxed': False}
+t=22.7 step "put_source" done {'dt': 6.8, 'tcp': [-0.0399, 0.1155, 0.1453], 'track_mm': 0.9, 'gap_mm': 17.0}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"poured_frac":1.0,"left_frac":0.0,"spilled_frac":0.0,"cup_tilt_deg":0.0,"target_tilt_deg":0.0,"target_shift_mm":0.0,"cup_back_err_mm":1.4,"sim_time_s":22.86}
+Trace of your run (16 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1969, -0.0048], 'top': 0.0456, 'length': 0.0777, 'width': 0.0703, 'n': 2207, 'outer_r': 0.04, 'circ': 1.0}, {'kind': 'cup', 'center': [0.1144, -0.0885], 'top': 0.0693, 'length': 0.0448, 'width': 0.039, 'n': 2068, 'outer_r': 0.0234, 'circ': 1.0}], 'skipped_hanging': 1}
+t=0.6 step "perception" done {'dt': 0.0, 'source_center': [0.1144, -0.0885], 'target_center': [0.1969, -0.0048], 'tcp': [-0.0392, 0.1152, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.9}
+t=0.6 step "pick_source" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'place': 'pour', 'peak_deg': 98.0, 'worst_ik_mm': 0.2}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0522, 'width_from_gap_mm': 46.5, 'planned_width_mm': 46.8, 'track_err_mm': 0.8}
+t=4.7 step "pick_source" done {'dt': 4.1, 'tcp': [0.0997, -0.1071, 0.0503], 'track_mm': 0.8, 'gap_mm': 52.2}
+t=4.7 step "pour_beads" begins
+t=14.6 poured {'peak_deg': 98.0, 'T': 9.06, 'worst_ik_mm': 0.2}
+t=16.1 step "pour_beads" done {'dt': 11.36, 'tcp': [0.1002, -0.1071, 0.0597], 'track_mm': 0.2, 'gap_mm': 52.4}
+t=16.1 step "put_source" begins
+t=17.3 check_holding {'ok': True, 'gap_mm': 52.4, 'gap_at_grasp_mm': 52.2, 'margin_mm': 9.5, 'track_mm': 0.2}
+t=19.4 lower {'target': [0.1144, -0.0885, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 3.2}
+t=19.4 put {'place': 'at', 'xy': [0.1144, -0.0885], 'seated': None}
+t=20.2 let_go {'gap_mm': 72.6, 'relaxed': False}
+t=22.9 step "put_source" done {'dt': 6.8, 'tcp': [-0.0414, 0.1149, 0.1454], 'track_mm': 2.2, 'gap_mm': 17.0}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

@@ -1,0 +1,62 @@
+TEST on the 3 practice scenes: 3/3 succeeded.
+
+Practice scene 1: SUCCESS; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":0.5,"slot_err_mm":0.5,"sim_time_s":16.84}
+Trace of your run (15 logged events):
+```
+t=0.3 step "look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1714, -0.0086], 'top': 0.0441, 'length': 0.0669, 'width': 0.0113, 'n': 1096, 'slot': [0.1718, -0.0085], 'gap': 0.0109, 'az_deg': 14.5}, {'kind': 'board', 'center': [0.1014, -0.1101], 'top': 0.0447, 'length': 0.0657, 'width': 0.0163, 'n': 860, 'slot': None, 'gap': 0.0017, 'az_deg': -50.9}], 'skipped_hanging': 1}
+t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'place': 'in slot', 'view': 1.0, 'turn_deg': -24.6}
+t=4.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0085, 'width_from_gap_mm': 7.1, 'planned_width_mm': 7.0, 'track_err_mm': 1.9}
+t=4.5 step "pick" done {'dt': 4.2, 'tcp': [0.083, -0.0954, 0.0528], 'track_mm': 1.9, 'gap_mm': 8.5}
+t=4.5 step "put" begins
+t=7.2 check_holding {'ok': True, 'gap_mm': 8.5, 'gap_at_grasp_mm': 8.5, 'margin_mm': 5.5, 'track_mm': 0.8}
+t=7.2 aligned {'n_edge_pts': 106, 'shift_mm': 4.82, 'shift_n_mm': 0.76}
+t=11.4 lower {'target': [0.1763, -0.0066, -0.001], 'drop_mm': 45.4, 'T': 3.4, 'seated': True, 'offset_mm': [0.1, 0.0], 'worst_mm': 3.1, 'searches': 0, 'track_mm': 3.1}
+t=11.7 put {'place': 'in slot', 'xy': [0.1763, -0.0066], 'held_up': False, 'searches': 0}
+t=12.7 let_go {'gap_mm': 17.1, 'relaxed': True}
+t=16.8 crossing {'round': 0, 'cross_deg': 0.07}
+t=16.8 step "put" done {'dt': 12.34, 'tcp': [-0.0394, 0.1154, 0.1456], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: SUCCESS; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":1.0,"slot_err_mm":0.9,"sim_time_s":16.81}
+Trace of your run (15 logged events):
+```
+t=0.3 step "look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1631, -0.028], 'top': 0.0424, 'length': 0.0624, 'width': 0.0115, 'n': 987, 'slot': [0.1628, -0.0281], 'gap': 0.0113, 'az_deg': 24.4}, {'kind': 'board', 'center': [0.1047, -0.1384], 'top': 0.0425, 'length': 0.0622, 'width': 0.0161, 'n': 829, 'slot': None, 'gap': 0.0021, 'az_deg': -53.7}], 'skipped_hanging': 1}
+t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'place': 'in slot', 'view': 1.0, 'turn_deg': -11.9}
+t=4.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0088, 'width_from_gap_mm': 7.5, 'planned_width_mm': 7.0, 'track_err_mm': 1.4}
+t=4.5 step "pick" done {'dt': 4.2, 'tcp': [0.0896, -0.1229, 0.0507], 'track_mm': 1.4, 'gap_mm': 8.8}
+t=4.5 step "put" begins
+t=7.2 check_holding {'ok': True, 'gap_mm': 8.8, 'gap_at_grasp_mm': 8.8, 'margin_mm': 5.8, 'track_mm': 0.9}
+t=7.2 aligned {'n_edge_pts': 122, 'shift_mm': -4.36, 'shift_n_mm': 0.5}
+t=11.4 lower {'target': [0.1586, -0.0295, -0.001], 'drop_mm': 43.5, 'T': 3.4, 'seated': True, 'offset_mm': [0.3, 0.1], 'worst_mm': 2.1, 'searches': 0, 'track_mm': 0.5}
+t=11.7 put {'place': 'in slot', 'xy': [0.1586, -0.0295], 'held_up': False, 'searches': 0}
+t=12.7 let_go {'gap_mm': 17.1, 'relaxed': True}
+t=16.8 crossing {'round': 0, 'cross_deg': -0.67}
+t=16.8 step "put" done {'dt': 12.31, 'tcp': [-0.0394, 0.1154, 0.1456], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":0.8,"slot_err_mm":1.0,"sim_time_s":16.81}
+Trace of your run (15 logged events):
+```
+t=0.3 step "look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1737, 0.0103], 'top': 0.0454, 'length': 0.0693, 'width': 0.011, 'n': 1301, 'slot': None, 'gap': 0.0017, 'az_deg': 17.1}, {'kind': 'board', 'center': [0.1351, -0.0721], 'top': 0.0453, 'length': 0.0692, 'width': 0.0112, 'n': 1163, 'slot': [0.1356, -0.0718], 'gap': 0.0115, 'az_deg': 24.7}], 'skipped_hanging': 1}
+t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'place': 'in slot', 'view': 1.0, 'turn_deg': -82.4}
+t=4.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.009, 'width_from_gap_mm': 7.7, 'planned_width_mm': 7.0, 'track_err_mm': 1.0}
+t=4.5 step "pick" done {'dt': 4.2, 'tcp': [0.1499, 0.0066, 0.0534], 'track_mm': 1.0, 'gap_mm': 9.0}
+t=4.5 step "put" begins
+t=7.2 check_holding {'ok': True, 'gap_mm': 9.0, 'gap_at_grasp_mm': 9.0, 'margin_mm': 6.0, 'track_mm': 0.4}
+t=7.2 aligned {'n_edge_pts': 163, 'shift_mm': 0.26, 'shift_n_mm': 1.15}
+t=11.4 lower {'target': [0.1354, -0.0707, -0.001], 'drop_mm': 46.4, 'T': 3.4, 'seated': True, 'offset_mm': [-0.2, 0.1], 'worst_mm': 4.2, 'searches': 0, 'track_mm': 0.3}
+t=11.7 put {'place': 'in slot', 'xy': [0.1354, -0.0707], 'held_up': False, 'searches': 0}
+t=12.7 let_go {'gap_mm': 17.1, 'relaxed': True}
+t=16.8 crossing {'round': 0, 'cross_deg': -0.63}
+t=16.8 step "put" done {'dt': 12.31, 'tcp': [-0.0394, 0.1154, 0.1456], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

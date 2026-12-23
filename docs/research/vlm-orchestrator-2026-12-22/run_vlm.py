@@ -16,6 +16,7 @@ text: scorer result fields and a trace of its own program's logged events (diagn
 """
 import argparse
 import base64
+import http.client
 import json
 import os
 import subprocess
@@ -113,7 +114,8 @@ def call_model(model, messages, frames, log_path):
             out['_wall_s'] = round(time.time() - t0, 1)
             json.dump(out, open(log_path, 'w'), indent=1)
             return out
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as e:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError,
+                ConnectionError, http.client.HTTPException) as e:    # a dropped connection: retry too
             detail = e.read().decode()[:500] if isinstance(e, urllib.error.HTTPError) else str(e)[:500]
             code = getattr(e, 'code', None)
             print(f'  model call failed (attempt {attempt + 1}): {code} {detail}', flush=True)
