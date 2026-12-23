@@ -142,3 +142,43 @@ programs never used the video, and mug was not held out. Milestone 2 tests both.
   because v3.1 has no tilting skill.
 - **H5 (video defines the goal):** under V, lid scores >= 50/100 (falsified if < 20), and on each task V is within 20
   points of T (falsified if V < T - 20).
+
+## Milestone 3 (fixed 2026-12-23, after milestone 2's results, before any milestone-3 code or run)
+
+The owner chose to fix the library gaps milestone 2 found. Evidence (results/README.md, milestone 2) and a short
+review:
+- Code as Policies (Liang et al. 2022, arXiv 2209.07753): what a model can write is bounded by the perception and
+  control primitives it is given. Pour had no tilt action; slot had no way to turn a part except by a cup handle.
+- Olausson et al., "Is Self-Repair a Silver Bullet for Code Generation?" (ICLR 2024, arXiv 2306.09896): repair is
+  bottlenecked by feedback quality. v3.1 reported a bad orientation request as `'perception'` (all 100 of slot V's
+  final failures), which points the repair the wrong way.
+- Anthropic, "Writing effective tools for agents" (2025): design interfaces for the agent, with specific, actionable
+  errors and consistent structures. v3.1's `see` trace printed board fields flat while the objects nested them in
+  dicts; the programs wrote `b.board.slot`, `b.gap`, `hasattr`, `getattr`.
+
+### Library v3.2 (grown on pour and slot, which become dev tasks; then frozen)
+
+- Read for this: pour's and slot's v2 reference programs (`programs/v2/{pour,slot}.py`) and the v2 library's own
+  code. Pour and slot are therefore **no longer held out**.
+- Changes, each tied to an observed failure: (1) every `Part` has the same flat attributes (None where they do not
+  apply) and its sub-records read both as `part.board['slot']` and `part.board.slot`; (2) orientation goals by a
+  part's long axis (`orient=('axis', az)`), with `across(part)`; (3) an impossible request raises an error that
+  says what is wrong and what to do instead, never a misleading label; (4) a pouring skill (`pour_into`); (5) an
+  insertion place for a slotted part onto a slotted board. Nothing specific to plates or racks.
+- **Gates before freezing** (dev seeds): my v3.2 programs for slot (92100-92119) and pour (90100-90119) >= 18/20
+  each; mug (93100-93119) and lid (91100-91119) still >= 18/20.
+
+### Held-out task: rack (plate into a dish rack; kit `sim/rack.py`, `rack_lib`)
+
+- Partly exposed, stated in advance: on 2026-12-15 (the audit) I read 25 lines of `sim/rack.py` (`plate_state`) and
+  a grep line of `programs/v2/rack.py`, and the audit's appendix walked through the plate-carrying example. I have
+  not read rack's scene parameters, scoring, or reference program; I read them only after v3.2 is frozen, to write
+  its task description (T: the scene, the scoring and the `sk` fields, in the v2 specs' format).
+- Seeds: rack practice 94000-94002, dev 94100-94119, final 94200-94299.
+
+### Runs and predictions
+
+- Gemma 4 31B (free tier), condition T only, one repetition each, protocol as before: rack (held out), pour and
+  slot (now dev tasks, to see whether the fixes reach the model).
+- **H6:** on v3.2, pour and slot each >= 50/100 final; falsified per task below 20.
+- **H7 (main):** rack >= 50/100 final; falsified below 20.
