@@ -1,0 +1,56 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError('r.close: not part of the robot API (see API.md)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    r.close(0.015) # Close on the knob (12-15mm)
+    ^^^^^^^
+  File "actions2/robot2.py", line 109, in __getattr__
+    return getattr(self._r, name)
+  File "programs/harness.py", line 209, in __getattr__
+    raise AttributeError(f'r.{name}: not part of the robot API (see API.md)')
+AttributeError: r.close: not part of the robot API (see API.md)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError('r.close: not part of the robot API (see API.md)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    r.close(0.015) # Close on the knob (12-15mm)
+    ^^^^^^^
+  File "actions2/robot2.py", line 109, in __getattr__
+    return getattr(self._r, name)
+  File "programs/harness.py", line 209, in __getattr__
+    raise AttributeError(f'r.{name}: not part of the robot API (see API.md)')
+AttributeError: r.close: not part of the robot API (see API.md)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError('r.close: not part of the robot API (see API.md)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    r.close(0.015) # Close on the knob (12-15mm)
+    ^^^^^^^
+  File "actions2/robot2.py", line 109, in __getattr__
+    return getattr(self._r, name)
+  File "programs/harness.py", line 209, in __getattr__
+    raise AttributeError(f'r.{name}: not part of the robot API (see API.md)')
+AttributeError: r.close: not part of the robot API (see API.md)
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 0 tests, 5 submissions, 5 replies.

@@ -22,28 +22,22 @@
 - rep1 of milestone 3 was aborted by a worker restart (kept, `ABORTED.md`); rep2 is the counted run.
 - Next (owner's call): generic primitives rather than task skills (see plates/discs and rows of slots, a tilted grasp
   to stand a part up, self-explaining argument checks), held out on several new tasks at once.
-- **Milestone 4 in progress** (owner: "Build generic primitives", 2026-12-23; plan in PLAN.md, milestone 4).
-  - `lib4/` (not frozen yet): v3.2 + seeing without the robot, `disc`/`rack` kinds, `outline_circle`, edge pinch,
-    `reorient`, `look_held`, `place_in_gap`, argument checks; doc `lib4/API_v4.md`; my gate programs `programs4/`.
-  - [M] Gates try 1 (kit runner, 20 dev seeds each): rack 20/20, pour (on `reorient`) 20/20, slot 20/20, mug 20/20,
-    lid 9/20 (the open pot was read as a 2-gap rack). Fixed with a wall-coverage test. [M] Final gates: all five
-    20/20. **v4 frozen** (commit adding the v4 gates section to `results/README.md`).
-  - Held-out tasks `tower`, `drawer`, `sorter` built by a separate agent, committed unread at 261e9cf4 (oracles 20/20).
-  - Task texts reviewed against their modules: no factual error, used unchanged (`specs4/`). v4 sees every object
-    of the new tasks as `block` (recorded, not changed).
-  - **Running** since 08:03 UTC (commit 162714f4): `runs/m4_driver_rep1.log` = `run_m4.sh`: 7 Gemma 4 31B sessions,
-    task text, 4 at a time (tower/drawer/sorter on `text_v4` and `text_v32`, rack on `text_v4`), then the finals.
-    Outputs `runs/text_v4/...` and `runs/text_v32/gemini__gemma-4-31b-it/{tower,drawer,sorter}/rep1`. $0.
-    If the container restarts, the driver dies: keep the partial runs (`ABORTED.md`) and re-run as rep2.
-  - [M] So far (09:40 UTC): rack v4 done, best SUBMIT 17/20 (M3 on v3.2: 0/100 final); drawer v4 done, 5 SUBMITs
-    0/20 (crash, then `unreachable`: on its second look the program excludes the cabinet of its first look, but
-    `find(exclude=...)` compares parts by identity, so it gets the new look's cabinet as the 'marker' and
-    `pick_for` refuses it, `too_wide`).
-    tower v4 and sorter v4 rep1 were **stopped by HTTP 429** (6 failed attempts; four parallel ~15k-token
-    sessions; retries bypassed the queue): `ABORTED.md` in each, not counted. Fix b485e18b (a 429 retry waits its
-    turn in the cross-run queue, up to 12 times); the v3.2 controls started on it. Re-runs as rep2 (`run_m4_rep2.sh`,
-    log `runs/m4_rep2_driver.log`, commit 0900d184) running since 09:06 UTC, then their finals.
-  - Controls so far: tower v3.2 SUBMIT 3/20, 1/20; drawer v3.2 0/20 x2; sorter v3.2 0/20 (NameError in the program).
+- [M] **Milestone 4 done** ("build generic primitives", 2026-12-23, $0). Library v4 frozen at a72a16a8 (gates rack,
+  pour, slot, lid, mug 20/20 each). Held-out `tower`, `drawer`, `sorter` (sealed builder, 261e9cf4). Gemma 4 31B,
+  task text, final 100 scenes each: v4 tower 3, drawer 0, sorter 0 (mean 1.0); v3.2 control tower 38, drawer 0,
+  sorter 0 (mean 12.7); rack on v4 **69** (M3 on v3.2: 0). **H8 and H9 falsified, H10 holds.**
+- [M] Diagnostics after the runs (no library change): tower's gap is the programs, not the libraries (each program
+  scores the same on lib3 and lib4: 3/3, 38/40). Rack: my reference program 98/100 on the same scenes; the model's
+  program with `enter_clear`/`hover_clear` in diameters, as the doc says, 95 (it passed metres; all 28 losses).
+  Drawer: both sessions fell into the same trap, `find(exclude=[part of an earlier look])` compares by identity, so
+  the cabinet is picked as the marker (91-92/100 `too_wide`). Sorter: no library reader for holes in a surface.
+  The new primitives were barely used on the held-out tasks (only `outline_circle`, once).
+- Infrastructure: tower and sorter on v4 rep1 were stopped by HTTP 429 (kept, `ABORTED.md`); fixed in b485e18b (429
+  retries queue up); re-run as rep2 (the counted runs). After the fix: 0-3 429s per session, none stopped.
+- Next (owner's call; drawer/tower/sorter are no longer held out): v5 = self-explaining checks for unit-like
+  arguments, `exclude`/`near` that match parts across looks, a reason on every `unreachable`; primitives for holes
+  in a surface, face-square grasps of small blocks, pull/push along a slide; a new sealed set; 3 sessions per cell.
+  Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, "Milestone 4".
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

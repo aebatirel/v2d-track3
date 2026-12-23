@@ -1,0 +1,46 @@
+seed 97103: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.3 sim_time_s 13.31
+seed 97100: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 21.48
+seed 97104: perception  n_in 0 cube_in False cyl_in False box_shift_mm 22.5 sim_time_s 7.7
+seed 97101: grasp_miss  n_in 1 cube_in False cyl_in True box_shift_mm 0.0 sim_time_s 34.37
+seed 97102: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 27.67
+seed 97106: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 0.3
+seed 97108: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 0.3
+seed 97105: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 41.6 sim_time_s 19.79
+seed 97110: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.1 sim_time_s 13.63
+seed 97109: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.1 sim_time_s 12.86
+seed 97107: perception  n_in 1 cube_in False cyl_in True box_shift_mm 83.0 sim_time_s 27.83
+seed 97111: perception  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 7.7
+seed 97112: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.1 sim_time_s 13.79
+seed 97113: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.1 sim_time_s 13.91
+seed 97115: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 13.58
+seed 97114: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 7.5 sim_time_s 14.14
+seed 97119: perception  n_in 0 cube_in False cyl_in False box_shift_mm 0.0 sim_time_s 7.7
+seed 97116: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 0.2 sim_time_s 12.79
+seed 97117: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 23.1 sim_time_s 19.84
+seed 97118: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 3.3 sim_time_s 13.67
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 4,
+  "unreachable": 15,
+  "grasp_miss": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 31.7,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 97100
+ }
+}

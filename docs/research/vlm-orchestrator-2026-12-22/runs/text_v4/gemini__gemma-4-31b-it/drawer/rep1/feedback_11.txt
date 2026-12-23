@@ -1,0 +1,13 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 55, in run
+    approach_pos = knob_pos_closed + S * 0.05
+                   ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Budget left: 0 tests, 4 submissions, 4 replies.

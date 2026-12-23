@@ -1,0 +1,44 @@
+seed 96101: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 14.7 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96103: unreachable  drawer_open_mm -0.0 marker_in False marker_yaw_deg 24.2 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96102: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 56.5 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96100: unreachable  drawer_open_mm 3.4 marker_in False marker_yaw_deg 59.1 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96104: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 41.6 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96105: unreachable  drawer_open_mm 3.2 marker_in False marker_yaw_deg 37.3 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96107: unreachable  drawer_open_mm 1.7 marker_in False marker_yaw_deg 37.1 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96106: unreachable  drawer_open_mm 0.4 marker_in False marker_yaw_deg 78.8 cabinet_shift_mm 4.0 sim_time_s 7.7
+seed 96110: unreachable  drawer_open_mm 0.8 marker_in False marker_yaw_deg 18.3 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96109: unreachable  drawer_open_mm 5.0 marker_in False marker_yaw_deg 6.1 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96108: unreachable  drawer_open_mm 3.4 marker_in False marker_yaw_deg 13.7 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96111: unreachable  drawer_open_mm 0.7 marker_in False marker_yaw_deg 55.7 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96115: unreachable  drawer_open_mm 1.4 marker_in False marker_yaw_deg 7.6 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96112: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 35.9 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96114: unreachable  drawer_open_mm -0.0 marker_in False marker_yaw_deg 51.2 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96113: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 41.9 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96119: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 38.6 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96117: unreachable  drawer_open_mm -0.9 marker_in False marker_yaw_deg 56.1 cabinet_shift_mm 0.1 sim_time_s 7.7
+seed 96116: unreachable  drawer_open_mm 1.0 marker_in False marker_yaw_deg 77.8 cabinet_shift_mm 0.0 sim_time_s 7.7
+seed 96118: unreachable  drawer_open_mm 0.0 marker_in False marker_yaw_deg 42.8 cabinet_shift_mm 0.0 sim_time_s 7.7
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "unreachable": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 39.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_13.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 96100
+ }
+}

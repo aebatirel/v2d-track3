@@ -1,0 +1,74 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":11.9,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":44.9,"box_tilt_deg":0.0}
+Trace of your run (17 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.005], 'top': 0.0475, 'length': 0.1396, 'width': 0.0722, 'n': 6278}, {'kind': 'block', 'center': [0.0838, -0.1763], 'top': 0.0344, 'length': 0.0315, 'width': 0.0287, 'n': 1065}, {'kind': 'block', 'center': [0.105, -0.067], 'top': 0.0318, 'length': 0.0359, 'width': 0.0311, 'n': 949}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'box_center': [0.188, -0.005], 'box_axis': [0.5131, -0.8583], 'C1': [0.2059, -0.035], 'C2': [0.1701, 0.0249], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "probe_holes" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -32.6, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0411, 'width_from_gap_mm': 37.3, 'planned_width_mm': 31.1, 'track_err_mm': 1.0}
+t=6.3 check_holding {'ok': True, 'gap_mm': 41.0, 'gap_at_grasp_mm': 41.1, 'margin_mm': 14.0, 'track_mm': 3.3}
+t=8.4 lower {'target': [0.2059, -0.035, 0.006], 'drop_mm': 38.0, 'T': 1.9, 'seated': True, 'offset_mm': [4.0, -0.4], 'worst_mm': 3.7, 'searches': 0, 'track_mm': 0.8}
+t=8.4 put {'place': 'at', 'xy': [0.2059, -0.035], 'seated': True}
+t=9.2 let_go {'gap_mm': 56.8, 'relaxed': False}
+t=11.9 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2209, 0.0151], 'top': 0.0479, 'length': 0.1393, 'width': 0.0965, 'n': 7435}, {'kind': 'block', 'center': [0.0837, -0.1764], 'top': 0.0343, 'length': 0.0318, 'width': 0.0287, 'n': 1074}], 'skipped_hanging': 1}
+t=11.9 step "probe_holes" done {'dt': 11.6, 'round_hole_idx': 2, 'square_hole_idx': 1, 'cyl_done': False, 'tcp': [-0.0401, 0.1152, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=11.9 step "insert_cylinder" begins
+t=11.9 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2209, 0.0141], 'top': 0.0469, 'length': 0.1396, 'width': 0.0965, 'n': 7206}, {'kind': 'block', 'center': [0.084, -0.1764], 'top': 0.0348, 'length': 0.0317, 'width': 0.0287, 'n': 1084}], 'skipped_hanging': 1}
+t=11.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': 17.3, 'turn_deg': 0.0}
+t=11.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=11.9 step "insert_cylinder" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0401, 0.1152, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError('only 0-dimensional arrays can be converted to Python scalars')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 129, in run
+    held, why = pick_for(r, cube_final, dest_cube)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 432, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 411, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 273, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 240, in turn_to
+    d = float(wrap(az - part.az))
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('only 0-dimensional arrays can be converted to Python scalars')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 129, in run
+    held, why = pick_for(r, cube_final, dest_cube)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 432, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 411, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 273, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 240, in turn_to
+    d = float(wrap(az - part.az))
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

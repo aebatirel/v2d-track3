@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"Robot2.insert() missing 1 required positional argument: 'h_fn'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    seated, offset, worst, searches = r.insert(p1, z_insert_start, box_floor, T=2.0, R=R_p1, search_axis=box_axis)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Robot2.insert() missing 1 required positional argument: 'h_fn'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"Robot2.insert() missing 1 required positional argument: 'h_fn'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    seated, offset, worst, searches = r.insert(p1, z_insert_start, box_floor, T=2.0, R=R_p1, search_axis=box_axis)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Robot2.insert() missing 1 required positional argument: 'h_fn'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"Robot2.insert() missing 1 required positional argument: 'h_fn'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    seated, offset, worst, searches = r.insert(p1, z_insert_start, box_floor, T=2.0, R=R_p1, search_axis=box_axis)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Robot2.insert() missing 1 required positional argument: 'h_fn'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 10 replies.

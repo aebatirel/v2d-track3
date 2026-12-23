@@ -1,0 +1,28 @@
+seed 97001: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 52.1 sim_time_s 10.6
+seed 97002: stuck  n_in 0 cube_in False cyl_in False box_shift_mm 100.8 sim_time_s 24.33
+seed 97000: stuck  n_in 0 cube_in False cyl_in False box_shift_mm 44.0 sim_time_s 31.65
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "unreachable": 1,
+  "stuck": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 6.7,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_5.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 97000
+ }
+}

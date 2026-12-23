@@ -1,0 +1,76 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 6 x grasp_miss, 5 x dropped, 3 x time_limit, 3 x unreachable, 3 x perception
+
+Development scene 95100: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":29.83,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (16 logged events):
+```
+t=2.2 step "perception" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1975, 0.0486], 'top': 0.0338, 'length': 0.0447, 'width': 0.0399, 'n': 1260}, {'kind': 'block', 'center': [0.135, -0.1642], 'top': 0.0226, 'length': 0.0345, 'width': 0.0333, 'n': 1118}, {'kind': 'block', 'center': [0.1183, -0.0615], 'top': 0.0184, 'length': 0.0304, 'width': 0.0251, 'n': 453}], 'skipped_hanging': 0, 'robot_points_dropped': 15619}
+t=2.2 step "perception" done {'dt': 0.0, 'h_wide': 0.0338, 'h_mid': 0.0563, 'h_narrow': 0.0747, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+t=2.2 step "place_wide_base" begins
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 13.8, 'turn_deg': -77.6}
+t=6.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0531, 'width_from_gap_mm': 47.3, 'planned_width_mm': 39.9, 'track_err_mm': 0.9}
+t=8.9 check_holding {'ok': True, 'gap_mm': 53.1, 'gap_at_grasp_mm': 53.1, 'margin_mm': 17.2, 'track_mm': 0.4}
+t=18.7 lower {'target': [0.18, 0.0, 0.002], 'drop_mm': 48.0, 'T': 9.6, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.1}
+t=18.7 put {'place': 'at', 'xy': [0.18, 0.0], 'seated': None}
+t=19.7 let_go {'gap_mm': 65.7, 'relaxed': False}
+t=22.4 step "place_wide_base" done {'dt': 20.23, 'tcp': [-0.0399, 0.1152, 0.1451], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=22.4 step "place_mid" begins
+t=22.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -50.6, 'turn_deg': -76.0}
+t=26.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0329, 'width_from_gap_mm': 30.7, 'planned_width_mm': 33.3, 'track_err_mm': 1.9}
+t=29.8 check_holding {'ok': False, 'gap_mm': 29.3, 'gap_at_grasp_mm': 32.9, 'margin_mm': 0.1, 'track_mm': 1.4}
+t=29.8 step "place_mid" FAILED: dropped {'dt': 7.4, 'tcp': [0.1893, 0.0133, 0.0832], 'track_mm': 1.4, 'gap_mm': 29.3}
+```
+
+Development scene 95101: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":21.4,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (16 logged events):
+```
+t=2.2 step "perception" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1491, 0.0257], 'top': 0.0324, 'length': 0.0469, 'width': 0.0419, 'n': 1384}, {'kind': 'block', 'center': [0.1355, -0.1516], 'top': 0.0229, 'length': 0.0361, 'width': 0.0321, 'n': 1061}, {'kind': 'block', 'center': [0.1244, -0.0624], 'top': 0.0178, 'length': 0.0267, 'width': 0.0227, 'n': 444}], 'skipped_hanging': 0, 'robot_points_dropped': 15555}
+t=2.2 step "perception" done {'dt': 0.0, 'h_wide': 0.0324, 'h_mid': 0.0553, 'h_narrow': 0.0731, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+t=2.2 step "place_wide_base" begins
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 9.8, 'turn_deg': -78.0}
+t=5.8 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0377, 'width_from_gap_mm': None, 'planned_width_mm': 41.9, 'track_err_mm': None}
+t=5.8 pick_back_off {'attempt': 0, 'closed': False}
+t=8.6 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1539, 0.0459], 'top': 0.0321, 'length': 0.0457, 'width': 0.0406, 'n': 1305}, {'kind': 'block', 'center': [0.1353, -0.1513], 'top': 0.0227, 'length': 0.0366, 'width': 0.0324, 'n': 1047}, {'kind': 'block', 'center': [0.1244, -0.0624], 'top': 0.0176, 'length': 0.0249, 'width': 0.023, 'n': 437}], 'skipped_hanging': 0, 'robot_points_dropped': 15435}
+t=8.6 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 286.6, 'turn_deg': -86.9}
+t=12.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0377, 'width_from_gap_mm': None, 'planned_width_mm': 40.6, 'track_err_mm': None}
+t=12.2 pick_back_off {'attempt': 1, 'closed': False}
+t=15.0 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1667, 0.0404], 'top': 0.0323, 'length': 0.0455, 'width': 0.0404, 'n': 1304}, {'kind': 'block', 'center': [0.1353, -0.1514], 'top': 0.0228, 'length': 0.036, 'width': 0.0319, 'n': 1062}, {'kind': 'block', 'center': [0.1244, -0.0626], 'top': 0.0181, 'length': 0.0257, 'width': 0.0227, 'n': 443}], 'skipped_hanging': 0, 'robot_points_dropped': 15479}
+t=15.0 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 13.6, 'turn_deg': 83.2}
+t=18.6 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0369, 'width_from_gap_mm': None, 'planned_width_mm': 40.4, 'track_err_mm': None}
+t=18.6 pick_back_off {'attempt': 2, 'closed': False}
+t=21.4 step "place_wide_base" FAILED: grasp_miss {'dt': 19.2, 'tcp': [-0.0398, 0.1151, 0.145], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+
+Development scene 95102: failure time_limit; scorer: {"attempts_pick":1,"sim_time_s":60.2,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":90.0,"error":"TimeoutError('simulated time limit 60.3 s reached (t=60.2 s, next move T=5.941111788238542)')"}
+Trace of your run (32 logged events):
+```
+t=2.2 step "perception" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1324, 0.0443], 'top': 0.0301, 'length': 0.0455, 'width': 0.0401, 'n': 1249}, {'kind': 'block', 'center': [0.1906, -0.0372], 'top': 0.0246, 'length': 0.0362, 'width': 0.0328, 'n': 928}, {'kind': 'block', 'center': [0.0987, -0.1093], 'top': 0.0181, 'length': 0.0249, 'width': 0.0222, 'n': 474}], 'skipped_hanging': 0, 'robot_points_dropped': 15811}
+t=2.2 step "perception" done {'dt': 0.0, 'h_wide': 0.0301, 'h_mid': 0.0547, 'h_narrow': 0.0728, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+t=2.2 step "place_wide_base" begins
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 18.5, 'turn_deg': 58.2}
+t=6.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0476, 'width_from_gap_mm': 42.7, 'planned_width_mm': 40.1, 'track_err_mm': 0.9}
+... (7 events left out) ...
+t=25.6 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0288, 'width_from_gap_mm': None, 'planned_width_mm': 32.8, 'track_err_mm': None}
+t=25.6 pick_back_off {'attempt': 0, 'closed': False}
+t=28.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1817, -0.0045], 'top': 0.0295, 'length': 0.0467, 'width': 0.0408, 'n': 1362}, {'kind': 'block', 'center': [0.1875, -0.065], 'top': 0.0245, 'length': 0.0356, 'width': 0.0321, 'n': 942}, {'kind': 'block', 'center': [0.0986, -0.1098], 'top': 0.0178, 'length': 0.0249, 'width': 0.0221, 'n': 484}], 'skipped_hanging': 0, 'robot_points_dropped': 15779}
+t=28.4 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 250.9, 'turn_deg': 81.1}
+t=32.0 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0294, 'width_from_gap_mm': None, 'planned_width_mm': 32.1, 'track_err_mm': None}
+t=32.0 pick_back_off {'attempt': 1, 'closed': False}
+t=34.8 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.182, -0.0045], 'top': 0.0297, 'length': 0.0456, 'width': 0.0406, 'n': 1358}, {'kind': 'block', 'center': [0.2005, -0.0823], 'top': 0.0385, 'length': 0.0356, 'width': 0.0202, 'n': 729}, {'kind': 'block', 'center': [0.0988, -0.1099], 'top': 0.0178, 'length': 0.0249, 'width': 0.0223, 'n': 486}], 'skipped_hanging': 0, 'robot_points_dropped': 15744}
+t=34.8 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -22.3, 'turn_deg': -80.5}
+t=39.1 pick {'attempt': 2, 'held': True, 'closed': True, 'gap': 0.0269, 'width_from_gap_mm': 25.9, 'planned_width_mm': 20.2, 'track_err_mm': 0.9}
+t=41.8 check_holding {'ok': True, 'gap_mm': 26.9, 'gap_at_grasp_mm': 26.9, 'margin_mm': 10.6, 'track_mm': 0.9}
+t=48.0 lower {'target': [0.18, 0.0, 0.0301], 'drop_mm': 30.0, 'T': 6.0, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.1}
+t=48.0 put {'place': 'on block', 'xy': [0.18, 0.0], 'seated': None}
+t=49.3 let_go {'gap_mm': 45.9, 'relaxed': True}
+t=52.0 step "place_mid" done {'dt': 30.0, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=52.0 step "place_narrow" begins
+t=52.0 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -47.9, 'turn_deg': 56.2}
+t=56.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0274, 'width_from_gap_mm': 26.3, 'planned_width_mm': 22.2, 'track_err_mm': 1.0}
+t=59.4 check_holding {'ok': True, 'gap_mm': 27.4, 'gap_at_grasp_mm': 27.4, 'margin_mm': 9.2, 'track_mm': 1.7}
+t=60.2 step "place_narrow" RAISED TimeoutError: simulated time limit 60.3 s reached (t=60.2 s, next move T=5.941111788238542); sensors {'dt': 8.21, 'tcp': [0.1684, -0.0018, 0.1039], 'track_mm': 0.1, 'gap_mm': 27.4}
+```
+Budget left: 0 tests, 0 submissions, 0 replies.

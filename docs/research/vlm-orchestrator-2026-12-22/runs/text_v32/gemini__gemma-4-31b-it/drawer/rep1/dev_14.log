@@ -1,0 +1,45 @@
+seed 96102: grasp_miss  drawer_open_mm -5.8 marker_in False marker_yaw_deg 56.1 cabinet_shift_mm 0.4 sim_time_s 4.4
+seed 96100: grasp_miss  drawer_open_mm -5.4 marker_in False marker_yaw_deg 59.2 cabinet_shift_mm 0.2 sim_time_s 4.4
+seed 96103: grasp_miss  drawer_open_mm -7.0 marker_in False marker_yaw_deg 24.1 cabinet_shift_mm 0.6 sim_time_s 4.4
+seed 96101: grasp_miss  drawer_open_mm -7.8 marker_in False marker_yaw_deg 15.3 cabinet_shift_mm 0.7 sim_time_s 4.4
+seed 96104: perception  drawer_open_mm -0.0 marker_in False marker_yaw_deg 41.6 cabinet_shift_mm 0.0 sim_time_s 0.3
+seed 96105: grasp_miss  drawer_open_mm -6.4 marker_in False marker_yaw_deg 37.1 cabinet_shift_mm 0.2 sim_time_s 4.4
+seed 96106: perception  drawer_open_mm 1.3 marker_in False marker_yaw_deg 77.0 cabinet_shift_mm 0.0 sim_time_s 0.3
+seed 96107: perception  drawer_open_mm 1.7 marker_in False marker_yaw_deg 37.1 cabinet_shift_mm 0.0 sim_time_s 0.3
+seed 96108: perception  drawer_open_mm 3.4 marker_in False marker_yaw_deg 13.7 cabinet_shift_mm 0.0 sim_time_s 0.3
+seed 96110: grasp_miss  drawer_open_mm -6.2 marker_in False marker_yaw_deg 18.2 cabinet_shift_mm 0.2 sim_time_s 4.4
+seed 96109: grasp_miss  drawer_open_mm -6.4 marker_in False marker_yaw_deg 6.2 cabinet_shift_mm 0.3 sim_time_s 4.4
+seed 96111: grasp_miss  drawer_open_mm -4.5 marker_in False marker_yaw_deg 55.6 cabinet_shift_mm 0.4 sim_time_s 4.4
+seed 96112: grasp_miss  drawer_open_mm -6.4 marker_in False marker_yaw_deg 36.0 cabinet_shift_mm 0.3 sim_time_s 4.4
+seed 96114: grasp_miss  drawer_open_mm -4.2 marker_in False marker_yaw_deg 51.4 cabinet_shift_mm 0.4 sim_time_s 4.4
+seed 96113: grasp_miss  drawer_open_mm -0.0 marker_in False marker_yaw_deg 42.0 cabinet_shift_mm 0.1 sim_time_s 4.4
+seed 96115: grasp_miss  drawer_open_mm -6.0 marker_in False marker_yaw_deg 7.4 cabinet_shift_mm 5.8 sim_time_s 4.4
+seed 96116: grasp_miss  drawer_open_mm -6.4 marker_in False marker_yaw_deg 77.7 cabinet_shift_mm 0.5 sim_time_s 4.4
+seed 96117: grasp_miss  drawer_open_mm -5.5 marker_in False marker_yaw_deg 56.1 cabinet_shift_mm 0.0 sim_time_s 4.4
+seed 96119: perception  drawer_open_mm 0.0 marker_in False marker_yaw_deg 38.6 cabinet_shift_mm 0.0 sim_time_s 0.3
+seed 96118: grasp_miss  drawer_open_mm -4.4 marker_in False marker_yaw_deg 42.7 cabinet_shift_mm 0.2 sim_time_s 4.4
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 5,
+  "grasp_miss": 15
+ },
+ "other_failures": [],
+ "wall_s_total": 11.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_14.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 96100
+ }
+}

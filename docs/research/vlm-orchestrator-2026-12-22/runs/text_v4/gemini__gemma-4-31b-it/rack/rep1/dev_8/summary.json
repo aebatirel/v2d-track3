@@ -1,0 +1,89 @@
+{
+ "task": "rack_lib",
+ "n": 20,
+ "successes": 15,
+ "success_rate": 0.75,
+ "wilson95": [
+  0.5313,
+  0.8881
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 3,
+  "grasp_miss": 0,
+  "dropped": 1,
+  "not_in_slot": 1,
+  "tilted": 0,
+  "shared_slot": 0,
+  "knocked": 0,
+  "time_limit": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "slot": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "lean_deg": {
+   "median": 14.1,
+   "p95": 16.22,
+   "max": 17.2
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 0.1299999999999999,
+   "max": 0.2
+  },
+  "bottom_mm": {
+   "median": 0.5,
+   "p95": 0.6,
+   "max": 0.6
+  },
+  "sim_time_s": {
+   "median": 20.23,
+   "p95": 21.893,
+   "max": 22.11
+  }
+ },
+ "metrics_all": {
+  "slot": {
+   "median": 0.0,
+   "p95": 0.25,
+   "max": 1.0
+  },
+  "lean_deg": {
+   "median": 15.149999999999999,
+   "p95": 89.61,
+   "max": 89.8
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 69.70500000000001,
+   "max": 83.1
+  },
+  "bottom_mm": {
+   "median": 0.5,
+   "p95": 58.245000000000005,
+   "max": 59.1
+  },
+  "sim_time_s": {
+   "median": 20.225,
+   "p95": 22.321500000000004,
+   "max": 26.34
+  }
+ },
+ "sim_time_s_median": 20.225,
+ "wall_s_total": 58.2,
+ "workers": 4,
+ "config": {
+  "task": "rack_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_8.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 94100
+ }
+}

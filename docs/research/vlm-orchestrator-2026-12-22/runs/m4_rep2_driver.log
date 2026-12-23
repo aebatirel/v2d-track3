@@ -1,0 +1,6 @@
+start 2026-12-23T09:06:42Z repo 0900d184
+dev tower text_v4 rep2 ended 10:11:39Z: done: 10 tests, 5 submissions, best reply 13
+dev sorter text_v4 rep2 ended 10:22:32Z: done: 10 tests, 5 submissions, best reply 15
+final tower text_v4 rep2 ended 10:25:41Z: final: 3/100 {'toppled': 2, 'perception': 28, 'off_centre': 2, 'dropped': 24, 'grasp_miss': 21, 'unreachable': 20}
+final sorter text_v4 rep2 ended 10:26:52Z: final: 0/100 {'cylinder_stuck': 100}
+all done 2026-12-23T10:26:52Z

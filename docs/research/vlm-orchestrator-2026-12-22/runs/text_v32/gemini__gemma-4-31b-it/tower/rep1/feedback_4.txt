@@ -1,0 +1,45 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 62, in run
+    others = [p for p in sc.parts if p != b_tower]
+                                     ^^^^^^^^^^^^
+  File "<string>", line 24, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 62, in run
+    others = [p for p in sc.parts if p != b_tower]
+                                     ^^^^^^^^^^^^
+  File "<string>", line 24, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":7.89,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1544, 0.0565], 'top': 0.0313, 'length': 0.0538, 'width': 0.0456, 'n': 1366}, {'kind': 'block', 'center': [0.1196, -0.1319], 'top': 0.0214, 'length': 0.0356, 'width': 0.0312, 'n': 974}, {'kind': 'block', 'center': [0.1851, -0.0333], 'top': 0.0231, 'length': 0.0283, 'width': 0.026, 'n': 566}], 'skipped_hanging': 1}
+t=0.3 step "initial_look" done {'dt': 0.0, 'wide': [0.1544, 0.0565], 'mid': [0.1196, -0.1319], 'narrow': [0.1851, -0.0333], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "stack_mid_on_wide" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -47.8, 'turn_deg': 0.0}
+t=4.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0333, 'width_from_gap_mm': 31.1, 'planned_width_mm': 31.2, 'track_err_mm': 1.3}
+t=7.9 check_holding {'ok': False, 'gap_mm': 27.2, 'gap_at_grasp_mm': 33.3, 'margin_mm': -0.0, 'track_mm': 1.1}
+t=7.9 step "stack_mid_on_wide" FAILED: dropped {'dt': 7.59, 'tcp': [0.1441, 0.0689, 0.0607], 'track_mm': 1.1, 'gap_mm': 27.2}
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

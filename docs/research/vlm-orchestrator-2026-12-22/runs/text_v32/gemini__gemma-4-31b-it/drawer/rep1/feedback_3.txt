@@ -1,0 +1,74 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.14055604, -0.02499401]), array([[-0.91071081,  0.41304458,  0.        ],\\n       [-0.41304458, -0.91071081,  0.        ],\\n       [ 0.        ,  0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 71, in run
+    grasp = plan_grasp(r, front_center, width=0.03, top=knob_z + 0.01, z=knob_z,
+                       later=[(open_pos, target_R)])
+  File "actions2/skills.py", line 181, in plan_grasp
+    later = [_as_pose(x) for x in later]
+             ~~~~~~~~^^^
+  File "actions2/skills.py", line 104, in _as_pose
+    return point(x), 0.0, False, 0.003
+           ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.14055604, -0.02499401]), array([[-0.91071081,  0.41304458,  0.        ],
+       [-0.41304458, -0.91071081,  0.        ],
+       [ 0.        ,  0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.1013439, -0.1058513]), array([[-0.97386498, -0.22712774,  0.        ],\\n       [ 0.22712774, -0.97386498,  0.        ],\\n       [ 0.        ,  0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 71, in run
+    grasp = plan_grasp(r, front_center, width=0.03, top=knob_z + 0.01, z=knob_z,
+                       later=[(open_pos, target_R)])
+  File "actions2/skills.py", line 181, in plan_grasp
+    later = [_as_pose(x) for x in later]
+             ~~~~~~~~^^^
+  File "actions2/skills.py", line 104, in _as_pose
+    return point(x), 0.0, False, 0.003
+           ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.1013439, -0.1058513]), array([[-0.97386498, -0.22712774,  0.        ],
+       [ 0.22712774, -0.97386498,  0.        ],
+       [ 0.        ,  0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.12185795, -0.02685546]), array([[-0.93420137,  0.35674612,  0.        ],\\n       [-0.35674612, -0.93420137,  0.        ],\\n       [ 0.        ,  0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 71, in run
+    grasp = plan_grasp(r, front_center, width=0.03, top=knob_z + 0.01, z=knob_z,
+                       later=[(open_pos, target_R)])
+  File "actions2/skills.py", line 181, in plan_grasp
+    later = [_as_pose(x) for x in later]
+             ~~~~~~~~^^^
+  File "actions2/skills.py", line 104, in _as_pose
+    return point(x), 0.0, False, 0.003
+           ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.12185795, -0.02685546]), array([[-0.93420137,  0.35674612,  0.        ],
+       [-0.35674612, -0.93420137,  0.        ],
+       [ 0.        ,  0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

@@ -1,0 +1,44 @@
+seed 96100: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96103: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96102: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96101: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96107: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96104: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96105: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96106: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96108: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96111: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96110: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96109: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96112: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96113: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96114: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96115: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96117: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96116: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96118: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+seed 96119: crash  drawer_open_mm None marker_in None marker_yaw_deg None cabinet_shift_mm None sim_time_s None
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "crash": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 10.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_11.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 96100
+ }
+}

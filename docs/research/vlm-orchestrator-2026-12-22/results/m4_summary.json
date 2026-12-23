@@ -1,0 +1,565 @@
+[
+ {
+  "task": "tower",
+  "cond": "text_v4",
+  "rep": 2,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 13,
+  "dev": [
+   [
+    11,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    12,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    1,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   3,
+   100,
+   [
+    1.0,
+    8.5
+   ],
+   {
+    "toppled": 2,
+    "perception": 28,
+    "off_centre": 2,
+    "dropped": 24,
+    "grasp_miss": 21,
+    "unreachable": 20
+   }
+  ],
+  "tokens": [
+   221094,
+   58749
+  ],
+  "model_min": 28.8,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_at",
+   "place_on"
+  ],
+  "lines": 106,
+  "finished": "2026-12-23 10:11:38"
+ },
+ {
+  "task": "drawer",
+  "cond": "text_v4",
+  "rep": 1,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 15,
+  "dev": [
+   [
+    11,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    12,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   0,
+   100,
+   [
+    0.0,
+    3.7
+   ],
+   {
+    "unreachable": 92,
+    "perception": 8
+   }
+  ],
+  "tokens": [
+   210779,
+   75483
+  ],
+  "model_min": 35.3,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_at",
+   "r.move_line"
+  ],
+  "lines": 131,
+  "finished": "2026-12-23 09:06:41"
+ },
+ {
+  "task": "sorter",
+  "cond": "text_v4",
+  "rep": 2,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 15,
+  "dev": [
+   [
+    11,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    12,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   0,
+   100,
+   [
+    0.0,
+    3.7
+   ],
+   {
+    "cylinder_stuck": 100
+   }
+  ],
+  "tokens": [
+   226482,
+   77778
+  ],
+  "model_min": 36.4,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "place_at",
+   "outline_circle",
+   "let_go",
+   "r.insert",
+   "r.move_line"
+  ],
+  "lines": 139,
+  "finished": "2026-12-23 10:22:32"
+ },
+ {
+  "task": "rack",
+  "cond": "text_v4",
+  "rep": 1,
+  "counted": true,
+  "replies": 9,
+  "tests": 4,
+  "submits": 5,
+  "best": 9,
+  "dev": [
+   [
+    2,
+    "SUBMIT",
+    17,
+    20
+   ],
+   [
+    3,
+    "SUBMIT",
+    16,
+    20
+   ],
+   [
+    4,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    8,
+    "SUBMIT",
+    15,
+    20
+   ],
+   [
+    9,
+    "SUBMIT",
+    17,
+    20
+   ]
+  ],
+  "final": [
+   69,
+   100,
+   [
+    59.4,
+    77.2
+   ],
+   {
+    "not_in_slot": 2,
+    "dropped": 1,
+    "unreachable": 28
+   }
+  ],
+  "tokens": [
+   134037,
+   37509
+  ],
+  "model_min": 17.7,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_in_gap",
+   "check_in"
+  ],
+  "lines": 101,
+  "finished": "2026-12-23 08:36:29"
+ },
+ {
+  "task": "tower",
+  "cond": "text_v32",
+  "rep": 1,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 11,
+  "dev": [
+   [
+    11,
+    "SUBMIT",
+    3,
+    20
+   ],
+   [
+    12,
+    "SUBMIT",
+    1,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    2,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    2,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    1,
+    20
+   ]
+  ],
+  "final": [
+   38,
+   100,
+   [
+    29.1,
+    47.8
+   ],
+   {
+    "toppled": 2,
+    "off_centre": 7,
+    "perception": 8,
+    "dropped": 43,
+    "unreachable": 2
+   }
+  ],
+  "tokens": [
+   183518,
+   71944
+  ],
+  "model_min": 33.7,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_on"
+  ],
+  "lines": 114,
+  "finished": "2026-12-23 09:43:43"
+ },
+ {
+  "task": "drawer",
+  "cond": "text_v32",
+  "rep": 1,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 15,
+  "dev": [
+   [
+    11,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    12,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   0,
+   100,
+   [
+    0.0,
+    3.7
+   ],
+   {
+    "perception": 8,
+    "unreachable": 92
+   }
+  ],
+  "tokens": [
+   158291,
+   75920
+  ],
+  "model_min": 35.5,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_at",
+   "plan_grasp",
+   "grab",
+   "let_go",
+   "r.move_line"
+  ],
+  "lines": 134,
+  "finished": "2026-12-23 09:47:16"
+ },
+ {
+  "task": "sorter",
+  "cond": "text_v32",
+  "rep": 1,
+  "counted": true,
+  "replies": 15,
+  "tests": 10,
+  "submits": 5,
+  "best": 15,
+  "dev": [
+   [
+    4,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    8,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    13,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    14,
+    "SUBMIT",
+    0,
+    20
+   ],
+   [
+    15,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   0,
+   100,
+   [
+    0.0,
+    3.7
+   ],
+   {
+    "perception": 12,
+    "dropped": 1,
+    "stuck": 5,
+    "unreachable": 79,
+    "grasp_miss": 3
+   }
+  ],
+  "tokens": [
+   163677,
+   67638
+  ],
+  "model_min": 31.6,
+  "stopped": null,
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_at"
+  ],
+  "lines": 139,
+  "finished": "2026-12-23 10:00:53"
+ },
+ {
+  "task": "tower",
+  "cond": "text_v4",
+  "rep": 1,
+  "counted": false,
+  "replies": 5,
+  "tests": 5,
+  "submits": 0,
+  "best": null,
+  "dev": [],
+  "final": null,
+  "tokens": [
+   71154,
+   23005
+  ],
+  "model_min": 10.9,
+  "stopped": "reply 6: model call failed 6 times",
+  "uses": [],
+  "lines": null,
+  "finished": "2026-12-23 08:37:37"
+ },
+ {
+  "task": "sorter",
+  "cond": "text_v4",
+  "rep": 1,
+  "counted": false,
+  "replies": 9,
+  "tests": 8,
+  "submits": 1,
+  "best": 6,
+  "dev": [
+   [
+    6,
+    "SUBMIT",
+    0,
+    20
+   ]
+  ],
+  "final": [
+   0,
+   100,
+   [
+    0.0,
+    3.7
+   ],
+   {
+    "crash": 100
+   }
+  ],
+  "tokens": [
+   122161,
+   44023
+  ],
+  "model_min": 22.5,
+  "stopped": "reply 10: model call failed 6 times",
+  "uses": [
+   "see",
+   "pick_for",
+   "put",
+   "place_at",
+   "let_go",
+   "r.insert",
+   "r.move_line"
+  ],
+  "lines": 139,
+  "finished": "2026-12-23 08:55:03"
+ }
+]

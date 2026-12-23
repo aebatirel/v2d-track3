@@ -1,0 +1,51 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x cylinder_stuck
+
+Development scene 97100: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (11 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1618, -0.1063], 'top': 0.0494, 'length': 0.1414, 'width': 0.0736, 'n': 7689}, {'kind': 'block', 'center': [0.1825, 0.1087], 'top': 0.0367, 'length': 0.0425, 'width': 0.0335, 'n': 870}, {'kind': 'block', 'center': [0.1234, 0.0385], 'top': 0.0301, 'length': 0.0366, 'width': 0.0326, 'n': 826}], 'skipped_hanging': 0, 'robot_points_dropped': 15519}
+t=0.3 step "perception" done {'dt': 0.0, 'box_id': 139962621183376, 'cyl_id': 139962621136400, 'cube_id': 139962621136080, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_0" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 17.3, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_0" done {'dt': 0.0, 'msg': 'Hole 0 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 17.3, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_1" done {'dt': 0.0, 'msg': 'Hole 1 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 97101: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (11 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.154, -0.1341], 'top': 0.0475, 'length': 0.1371, 'width': 0.0723, 'n': 7862}, {'kind': 'block', 'center': [0.1995, 0.0218], 'top': 0.0341, 'length': 0.0366, 'width': 0.0315, 'n': 852}, {'kind': 'block', 'center': [0.1051, 0.0531], 'top': 0.0344, 'length': 0.0384, 'width': 0.0312, 'n': 816}], 'skipped_hanging': 0, 'robot_points_dropped': 15672}
+t=0.3 step "perception" done {'dt': 0.0, 'box_id': 139962621150944, 'cyl_id': 139962623070032, 'cube_id': 139962623070352, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_0" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 6.2, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_0" done {'dt': 0.0, 'msg': 'Hole 0 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 6.2, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_1" done {'dt': 0.0, 'msg': 'Hole 1 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 97102: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (11 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1715, -0.0643], 'top': 0.0469, 'length': 0.1409, 'width': 0.0733, 'n': 7112}, {'kind': 'block', 'center': [0.0862, -0.1891], 'top': 0.032, 'length': 0.0364, 'width': 0.0316, 'n': 1232}, {'kind': 'block', 'center': [0.1621, 0.1168], 'top': 0.0352, 'length': 0.0413, 'width': 0.0332, 'n': 819}], 'skipped_hanging': 0, 'robot_points_dropped': 15530}
+t=0.3 step "perception" done {'dt': 0.0, 'box_id': 139962621183712, 'cyl_id': 139962623070992, 'cube_id': 139962623071312, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_0" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -65.5, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_0" done {'dt': 0.0, 'msg': 'Hole 0 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_try_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -65.5, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "cylinder_try_1" done {'dt': 0.0, 'msg': 'Hole 1 unreachable, trying next', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 0 submissions, 0 replies.

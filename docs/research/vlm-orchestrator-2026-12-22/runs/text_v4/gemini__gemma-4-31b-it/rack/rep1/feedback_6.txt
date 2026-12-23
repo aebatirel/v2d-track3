@@ -1,0 +1,62 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"slot":null,"lean_deg":61.3,"yaw_deg":11.8,"bottom_mm":111.7,"across_mm":-2.5,"n_pre":0,"sim_time_s":7.1}
+Trace of your run (15 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2977, 0.0386], 'top': 0.064, 'length': 0.1462, 'width': 0.1511, 'n': 13632, 'n_slots': 3, 'free': [2, 1, 0], 'pitch': 0.0338, 'row_deg': 10.1, 'wall_top': 0.064, 'floor': 0.0065, 'fin_top': 0.054}, {'kind': 'disc', 'center': [0.1542, -0.0866], 'top': 0.0174, 'length': 0.1078, 'width': 0.0985, 'n': 5375, 'radius': 0.0588, 'inner_r': 0.0304, 'brim_top': 0.0174}], 'skipped_hanging': 0, 'robot_points_dropped': 15751}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0588, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 22.3, 'az_deg': -29.3}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 0, 'az_deg': -29.3}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0204, 'width_from_gap_mm': 20.8, 'planned_width_mm': 16.3, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1852, -0.1045, 0.0819], 'track_mm': 0.8, 'gap_mm': 20.4}
+t=6.1 step "reconfigure" begins
+t=7.1 step "reconfigure" done {'dt': 1.0, 'tcp': [0.2108, 0.0028, 0.1767], 'track_mm': 6.8, 'gap_mm': 20.3}
+t=7.1 step "put" begins
+t=7.1 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 71.6, 'worst_rot_deg': 43.2}
+t=7.1 step "put" FAILED: unreachable {'dt': 0.0, 'tcp': [0.2108, 0.0028, 0.1767], 'track_mm': 6.8, 'gap_mm': 20.3}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"slot":null,"lean_deg":62.2,"yaw_deg":13.8,"bottom_mm":118.8,"across_mm":-3.3,"n_pre":0,"sim_time_s":7.1}
+Trace of your run (15 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2898, 0.0566], 'top': 0.0668, 'length': 0.1391, 'width': 0.1498, 'n': 13102, 'n_slots': 3, 'free': [2, 1, 0], 'pitch': 0.0341, 'row_deg': 10.7, 'wall_top': 0.0668, 'floor': 0.0065, 'fin_top': 0.0568}, {'kind': 'disc', 'center': [0.1112, -0.1351], 'top': 0.0163, 'length': 0.0979, 'width': 0.0895, 'n': 4677, 'radius': 0.0531, 'inner_r': 0.0288, 'brim_top': 0.0163}], 'skipped_hanging': 0, 'robot_points_dropped': 15307}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0531, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 17.6, 'az_deg': -50.5}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 0, 'az_deg': -50.5}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0155, 'width_from_gap_mm': 16.1, 'planned_width_mm': 11.6, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1333, -0.1617, 0.0807], 'track_mm': 0.9, 'gap_mm': 15.5}
+t=6.1 step "reconfigure" begins
+t=7.1 step "reconfigure" done {'dt': 1.0, 'tcp': [0.2113, 0.0043, 0.1763], 'track_mm': 8.2, 'gap_mm': 15.5}
+t=7.1 step "put" begins
+t=7.1 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 73.9, 'worst_rot_deg': 43.6}
+t=7.1 step "put" FAILED: unreachable {'dt': 0.0, 'tcp': [0.2113, 0.0043, 0.1763], 'track_mm': 8.2, 'gap_mm': 15.5}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"slot":null,"lean_deg":62.0,"yaw_deg":0.3,"bottom_mm":115.4,"across_mm":26.6,"n_pre":1,"sim_time_s":7.1}
+Trace of your run (15 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2934, -0.0031], 'top': 0.0691, 'length': 0.1471, 'width': 0.1653, 'n': 15218, 'n_slots': 4, 'free': [2, 1, 0], 'pitch': 0.0279, 'row_deg': -3.0, 'wall_top': 0.0691, 'floor': 0.0065, 'fin_top': 0.0591}, {'kind': 'disc', 'center': [0.1024, -0.1274], 'top': 0.0141, 'length': 0.109, 'width': 0.1001, 'n': 5580, 'radius': 0.0592, 'inner_r': 0.0329, 'brim_top': 0.0141}], 'skipped_hanging': 0, 'robot_points_dropped': 15664}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0592, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 21.7, 'az_deg': -51.2}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 0, 'az_deg': -51.2}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0191, 'width_from_gap_mm': 19.7, 'planned_width_mm': 15.7, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1257, -0.156, 0.0789], 'track_mm': 0.8, 'gap_mm': 19.1}
+t=6.1 step "reconfigure" begins
+t=7.1 step "reconfigure" done {'dt': 1.0, 'tcp': [0.2117, 0.0042, 0.1765], 'track_mm': 8.3, 'gap_mm': 19.1}
+t=7.1 step "put" begins
+t=7.1 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 74.0, 'worst_rot_deg': 43.7}
+t=7.1 step "put" FAILED: unreachable {'dt': 0.0, 'tcp': [0.2117, 0.0042, 0.1765], 'track_mm': 8.3, 'gap_mm': 19.1}
+```
+Budget left: 7 tests, 2 submissions, 9 replies.

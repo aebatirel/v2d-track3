@@ -1,0 +1,27 @@
+seed 97000: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 26.5 sim_time_s 22.78
+seed 97001: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 26.2 sim_time_s 22.8
+seed 97002: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 275.7 sim_time_s 22.54
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {},
+ "other_failures": [
+  "cylinder_stuck"
+ ],
+ "wall_s_total": 3.3,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_7.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 97000
+ }
+}

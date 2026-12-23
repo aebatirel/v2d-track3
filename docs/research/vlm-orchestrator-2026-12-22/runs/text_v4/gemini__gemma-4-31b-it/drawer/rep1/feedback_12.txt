@@ -1,0 +1,55 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x unreachable, 1 x dropped
+
+Development scene 96100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.7,"drawer_open_mm":3.4,"marker_in":false,"marker_yaw_deg":59.1,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2552, -0.0201], 'top': 0.0563, 'length': 0.1229, 'width': 0.1101, 'n': 9846}, {'kind': 'block', 'center': [0.1458, -0.137], 'top': 0.0203, 'length': 0.0805, 'width': 0.0163, 'n': 1141}], 'skipped_hanging': 0, 'robot_points_dropped': 15637}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2552, -0.0201], 'slide_axis': [-0.9969, 0.0785], 'knob_xy': [0.1804, -0.0142], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.1252, -0.0102, 0.0275], 'track_mm': 0.9, 'gap_mm': 39.9}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2552, -0.0204], 'top': 0.0566, 'length': 0.1237, 'width': 0.1102, 'n': 9866}, {'kind': 'block', 'center': [0.1457, -0.1364], 'top': 0.0206, 'length': 0.0803, 'width': 0.0162, 'n': 1143}, {'kind': 'cup', 'center': [0.1262, 0.0223], 'top': 0.0995, 'length': 0.0748, 'width': 0.0294, 'n': 902, 'outer_r': 0.0622, 'circ': 0.86}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': -9.3, 'turn_deg': -10.3}
+t=7.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=7.7 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [0.1252, -0.0102, 0.0275], 'track_mm': 0.9, 'gap_mm': 39.9}
+```
+
+Development scene 96106: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":28.46,"drawer_open_mm":-0.5,"marker_in":false,"marker_yaw_deg":17.3,"cabinet_shift_mm":2.5,"cabinet_turn_deg":1.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2384, -0.1109], 'top': 0.0549, 'length': 0.1281, 'width': 0.1112, 'n': 12480}, {'kind': 'board', 'center': [0.1379, 0.0711], 'top': 0.0256, 'length': 0.0772, 'width': 0.0182, 'n': 965, 'slot': None, 'gap': 0.0026, 'az_deg': -24.1}], 'skipped_hanging': 0, 'robot_points_dropped': 15451}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2384, -0.1109], 'slide_axis': [-0.9067, 0.4218], 'knob_xy': [0.1699, -0.079], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.1198, -0.0569, 0.0271], 'track_mm': 1.1, 'gap_mm': 39.9}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1212, -0.0469], 'top': 0.0898, 'length': 0.1777, 'width': 0.1091, 'n': 13078, 'outer_r': 0.0423, 'circ': 0.78, 'handle_deg': -27.2, 'handle_reach': 0.1481}, {'kind': 'block', 'center': [0.1442, 0.0661], 'top': 0.025, 'length': 0.0754, 'width': 0.0178, 'n': 838}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 24.6, 'turn_deg': -88.0}
+t=11.8 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0243, 'width_from_gap_mm': 23.9, 'planned_width_mm': 17.8, 'track_err_mm': 1.3}
+t=14.5 check_holding {'ok': True, 'gap_mm': 23.2, 'gap_at_grasp_mm': 24.3, 'margin_mm': 9.4, 'track_mm': 8.2}
+t=16.6 lower {'target': [0.1517, -0.0706, 0.012], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 17.7}
+t=16.6 put {'place': 'at', 'xy': [0.1517, -0.0706], 'seated': None}
+t=17.4 let_go {'gap_mm': 35.6, 'relaxed': False}
+t=20.1 step "place_marker" done {'dt': 12.36, 'tcp': [-0.0405, 0.115, 0.1451], 'track_mm': 1.5, 'gap_mm': 17.0}
+t=20.1 step "close_drawer" begins
+t=28.5 step "close_drawer" done {'dt': 8.4, 'tcp': [0.0675, -0.1702, 0.2936], 'track_mm': 0.3, 'gap_mm': 39.9}
+```
+
+Development scene 96101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.7,"drawer_open_mm":0.0,"marker_in":false,"marker_yaw_deg":14.7,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2443, -0.0338], 'top': 0.057, 'length': 0.1198, 'width': 0.1014, 'n': 10053}, {'kind': 'block', 'center': [0.1294, -0.1524], 'top': 0.0242, 'length': 0.0791, 'width': 0.0194, 'n': 1430}], 'skipped_hanging': 0, 'robot_points_dropped': 15596}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2443, -0.0338], 'slide_axis': [-0.9906, 0.137], 'knob_xy': [0.1743, -0.0241], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.1172, -0.016, 0.0268], 'track_mm': 2.6, 'gap_mm': 40.0}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2443, -0.0338], 'top': 0.0569, 'length': 0.1198, 'width': 0.1014, 'n': 10050}, {'kind': 'block', 'center': [0.1295, -0.1522], 'top': 0.0242, 'length': 0.0793, 'width': 0.0193, 'n': 1422}, {'kind': 'cup', 'center': [0.1244, 0.0211], 'top': 0.0996, 'length': 0.0759, 'width': 0.0286, 'n': 900, 'outer_r': 0.0622, 'circ': 0.87}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': -3.7, 'turn_deg': 10.8}
+t=7.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=7.7 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [0.1172, -0.016, 0.0268], 'track_mm': 2.6, 'gap_mm': 40.0}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

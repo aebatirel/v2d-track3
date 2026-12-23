@@ -1,0 +1,32 @@
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 1: calling the model
+  reply 1: TEST 0/3  tokens in 7415 out 6301
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 2: calling the model
+  reply 2: TEST 0/3  tokens in 9574 out 4048
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 3: calling the model
+  reply 3: TEST 0/3  tokens in 9648 out 3397
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 4: calling the model
+  reply 4: SUBMIT 0/20  tokens in 11584 out 3394
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 5: calling the model
+  reply 5: TEST 0/3  tokens in 9038 out 4581
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 10960 out 4455
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 13342 out 3981
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 8: calling the model
+  model call failed (attempt 1): None [Errno 104] Connection reset by peer
+  reply 8: SUBMIT 0/20  tokens in 13659 out 5555
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 9: calling the model
+  reply 9: TEST 0/3  tokens in 9142 out 3761
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 10: calling the model
+  reply 10: TEST 0/3  tokens in 11014 out 6462
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 11: calling the model
+  reply 11: TEST 0/3  tokens in 10980 out 3896
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 12: calling the model
+  reply 12: TEST 0/3  tokens in 11203 out 3768
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 13: calling the model
+  reply 13: SUBMIT 0/20  tokens in 11245 out 4499
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 13469 out 5169
+[gemini/gemma-4-31b-it sorter text_v32 rep1] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 11404 out 4371
+done: 10 tests, 5 submissions, best reply 15

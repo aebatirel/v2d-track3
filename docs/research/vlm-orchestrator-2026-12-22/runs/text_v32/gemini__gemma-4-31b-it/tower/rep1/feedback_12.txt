@@ -1,0 +1,59 @@
+SUBMIT on the 20 development scenes: 1/20 succeeded.
+Failures: 8 x dropped, 6 x perception, 2 x grasp_miss, 2 x unreachable, 1 x toppled
+
+Development scene 95100: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":23.76,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (15 logged events):
+```
+t=0.3 step "setup_base" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1975, 0.0486], 'top': 0.0338, 'length': 0.0447, 'width': 0.0399, 'n': 1260}, {'kind': 'block', 'center': [0.135, -0.1642], 'top': 0.0226, 'length': 0.0345, 'width': 0.0333, 'n': 1118}, {'kind': 'block', 'center': [0.1183, -0.0615], 'top': 0.0184, 'length': 0.0304, 'width': 0.0251, 'n': 453}], 'skipped_hanging': 1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 13.8, 'turn_deg': 0.0}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0534, 'width_from_gap_mm': 47.6, 'planned_width_mm': 39.9, 'track_err_mm': 1.0}
+t=7.6 check_holding {'ok': True, 'gap_mm': 53.5, 'gap_at_grasp_mm': 53.4, 'margin_mm': 17.6, 'track_mm': 2.7}
+t=11.6 lower {'target': [0.15, 0.0, 0.002], 'drop_mm': 38.0, 'T': 3.8, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.1}
+t=11.6 put {'place': 'at', 'xy': [0.15, 0.0], 'seated': None}
+t=12.6 let_go {'gap_mm': 65.7, 'relaxed': False}
+t=15.3 step "setup_base" done {'dt': 14.98, 'tcp': [-0.04, 0.1152, 0.1452], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=15.3 step "stack_mid" begins
+t=17.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1525, 0.003], 'top': 0.0328, 'length': 0.0447, 'width': 0.0405, 'n': 1367}, {'kind': 'block', 'center': [0.1351, -0.164], 'top': 0.0228, 'length': 0.0369, 'width': 0.0333, 'n': 1125}, {'kind': 'block', 'center': [0.1184, -0.0616], 'top': 0.0184, 'length': 0.0295, 'width': 0.0251, 'n': 455}], 'skipped_hanging': 1}
+t=17.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -50.5, 'turn_deg': 0.0}
+t=21.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0314, 'width_from_gap_mm': 29.5, 'planned_width_mm': 33.3, 'track_err_mm': 3.3}
+t=23.8 check_holding {'ok': False, 'gap_mm': 29.5, 'gap_at_grasp_mm': 31.4, 'margin_mm': 0.2, 'track_mm': 1.3}
+t=23.8 step "stack_mid" FAILED: dropped {'dt': 8.48, 'tcp': [0.1429, 0.0154, 0.0623], 'track_mm': 1.3, 'gap_mm': 29.5}
+```
+
+Development scene 95101: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":20.2,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (14 logged events):
+```
+t=0.3 step "setup_base" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1491, 0.0257], 'top': 0.0324, 'length': 0.0469, 'width': 0.0419, 'n': 1384}, {'kind': 'block', 'center': [0.1355, -0.1516], 'top': 0.0229, 'length': 0.0361, 'width': 0.0321, 'n': 1061}, {'kind': 'block', 'center': [0.1244, -0.0624], 'top': 0.0178, 'length': 0.0267, 'width': 0.0227, 'n': 444}], 'skipped_hanging': 1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 9.8, 'turn_deg': 0.0}
+t=5.4 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0369, 'width_from_gap_mm': None, 'planned_width_mm': 41.9, 'track_err_mm': None}
+t=5.4 pick_back_off {'attempt': 0, 'closed': False}
+t=8.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1555, 0.0513], 'top': 0.0325, 'length': 0.0458, 'width': 0.0411, 'n': 1315}, {'kind': 'block', 'center': [0.1353, -0.1513], 'top': 0.0227, 'length': 0.0366, 'width': 0.0324, 'n': 1047}, {'kind': 'block', 'center': [0.1244, -0.0624], 'top': 0.0178, 'length': 0.025, 'width': 0.0229, 'n': 438}], 'skipped_hanging': 1}
+t=8.2 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 288.3, 'turn_deg': 0.0}
+t=11.4 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0375, 'width_from_gap_mm': None, 'planned_width_mm': 41.1, 'track_err_mm': None}
+t=11.4 pick_back_off {'attempt': 1, 'closed': False}
+t=14.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1598, 0.0477], 'top': 0.0315, 'length': 0.0455, 'width': 0.0407, 'n': 1286}, {'kind': 'block', 'center': [0.1352, -0.1514], 'top': 0.0223, 'length': 0.0353, 'width': 0.032, 'n': 1057}, {'kind': 'block', 'center': [0.1243, -0.0626], 'top': 0.0175, 'length': 0.0259, 'width': 0.0227, 'n': 438}], 'skipped_hanging': 1}
+t=14.2 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 16.6, 'turn_deg': 0.0}
+t=17.4 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0354, 'width_from_gap_mm': None, 'planned_width_mm': 40.7, 'track_err_mm': None}
+t=17.4 pick_back_off {'attempt': 2, 'closed': False}
+t=20.2 step "setup_base" FAILED: grasp_miss {'dt': 19.9, 'tcp': [-0.0398, 0.1151, 0.145], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+
+Development scene 95102: failure perception; scorer: {"attempts_pick":1,"sim_time_s":16.9,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (12 logged events):
+```
+t=0.3 step "setup_base" begins
+t=2.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1324, 0.0443], 'top': 0.0301, 'length': 0.0455, 'width': 0.0401, 'n': 1249}, {'kind': 'block', 'center': [0.1906, -0.0372], 'top': 0.0246, 'length': 0.0362, 'width': 0.0328, 'n': 928}, {'kind': 'block', 'center': [0.0987, -0.1093], 'top': 0.0181, 'length': 0.0249, 'width': 0.0222, 'n': 474}], 'skipped_hanging': 1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 18.5, 'turn_deg': 0.0}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0478, 'width_from_gap_mm': 42.9, 'planned_width_mm': 40.1, 'track_err_mm': 0.9}
+t=7.3 check_holding {'ok': True, 'gap_mm': 47.8, 'gap_at_grasp_mm': 47.8, 'margin_mm': 11.7, 'track_mm': 3.8}
+t=11.3 lower {'target': [0.15, 0.0, 0.002], 'drop_mm': 38.0, 'T': 3.8, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.1}
+t=11.3 put {'place': 'at', 'xy': [0.15, 0.0], 'seated': None}
+t=12.3 let_go {'gap_mm': 65.8, 'relaxed': False}
+t=15.0 step "setup_base" done {'dt': 14.7, 'tcp': [-0.04, 0.1151, 0.1452], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=15.0 step "stack_mid" begins
+t=16.9 see {'n': 2, 'parts': [{'kind': 'tray', 'center': [0.163, -0.0073], 'top': 0.0294, 'length': 0.0991, 'width': 0.0394, 'n': 2269, 'inside_size': [0.073, 0.074]}, {'kind': 'block', 'center': [0.0986, -0.1098], 'top': 0.018, 'length': 0.025, 'width': 0.0221, 'n': 485}], 'skipped_hanging': 1}
+t=16.9 step "stack_mid" FAILED: perception {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 17.0}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

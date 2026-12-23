@@ -1,0 +1,65 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.11308835, -0.02947666,  0.0570717 ]), array([[ 0.99981607, -0.01917904,  0.        ],\\n       [ 0.01917904,  0.99981607,  0.        ],\\n       [ 0.        ,  0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 76, in run
+    r.move_line(held_knob.tcp_for(p_open_3d, 0), held_knob.plan.R, 3.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                             ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.11308835, -0.02947666,  0.0570717 ]), array([[ 0.99981607, -0.01917904,  0.        ],
+       [ 0.01917904,  0.99981607,  0.        ],
+       [ 0.        ,  0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.07518655, -0.09178763,  0.05556898]), array([[ 0.81221577,  0.58335713,  0.        ],\\n       [-0.58335713,  0.81221577,  0.        ],\\n       [ 0.        , -0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 76, in run
+    r.move_line(held_knob.tcp_for(p_open_3d, 0), held_knob.plan.R, 3.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                             ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.07518655, -0.09178763,  0.05556898]), array([[ 0.81221577,  0.58335713,  0.        ],
+       [-0.58335713,  0.81221577,  0.        ],
+       [ 0.        , -0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z) in metres; got (array([ 0.09402927, -0.030237  ,  0.05811168]), array([[ 0.99994943,  0.01005669,  0.        ],\\n       [-0.01005669,  0.99994943,  0.        ],\\n       [ 0.        , -0.        ,  1.        ]]))')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 76, in run
+    r.move_line(held_knob.tcp_for(p_open_3d, 0), held_knob.plan.R, 3.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 148, in move_line
+    return self._r.move_line(point(p), orientation(R), duration(T), jaw_fn, w_rot=w_rot)
+                             ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got (array([ 0.09402927, -0.030237  ,  0.05811168]), array([[ 0.99994943,  0.01005669,  0.        ],
+       [-0.01005669,  0.99994943,  0.        ],
+       [ 0.        , -0.        ,  1.        ]]))
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 10 replies.

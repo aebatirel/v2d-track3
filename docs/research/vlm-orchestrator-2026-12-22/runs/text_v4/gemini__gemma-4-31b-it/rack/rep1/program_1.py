@@ -1,0 +1,76 @@
+from lib4 import *
+
+def run(r, sk, **options):
+    """
+    Task: Pick up a plate lying flat on the table and place it into a free slot 
+    of a dish rack, standing on its edge.
+    """
+    
+    # 1. Perception: Find the plate and the dish rack
+    with step(r, 'perception') as s:
+        sc = see(r)
+        # The plate is identified as a 'disc' and the rack as a 'rack'
+        plate = sc.find('disc')
+        rack = sc.find('rack')
+        
+        if plate is None:
+            return s.fail('perception')
+        if rack is None:
+            return s.fail('perception')
+            
+        # Ensure there is at least one free slot in the rack
+        if not rack.rack.free:
+            return s.fail('perception')
+        
+        s.note(plate_radius=plate.radius, free_slots=rack.rack.free)
+
+    # 2. Setup Parameters from video numbers (sk)
+    # Measurements are based on the dish's diameter for this task
+    plate_diam = plate.radius * 2
+    
+    # clearances provided as fractions of diameter
+    enter_clear = sk['clearance_at_enter_over_dish_height'] * plate_diam
+    hover_clear = sk['hover_clearance_over_dish_height'] * plate_diam
+    
+    # Descent speed and wait duration
+    descent_speed = sk['final_descent_speed_mps']
+    # TIME_SCALE = 2.0 as per API: multiply video durations by it
+    wait = sk['release_wait_s'] * TIME_SCALE
+
+    # 3. Create the gap place plan
+    # place_in_gap returns a GapPlace which contains the specific 
+    # pick-and-put logic for standing a disc in a rack slot.
+    with step(r, 'plan') as s:
+        try:
+            gp = place_in_gap(
+                rack, 
+                plate, 
+                enter_clear=enter_clear, 
+                hover_clear=hover_clear, 
+                descent_speed=descent_speed, 
+                wait=wait,
+                look=True # Use look_held to correct lean and offset
+            )
+        except ValueError as e:
+            return s.fail(f'planning_error: {str(e)}')
+
+    # 4. Pick the plate
+    # For GapPlace, pick_for automatically uses an edge pinch ('at=edge')
+    with step(r, 'pick') as s:
+        held, why = pick_for(r, plate, gp)
+        if held is None:
+            return s.fail(why)
+
+    # 5. Put the plate into the rack
+    # put() with a GapPlace performs the reorient, carry, 
+    # look_held correction, and compliant descent.
+    with step(r, 'put') as s:
+        why = put(r, held, gp)
+        if why:
+            return s.fail(why)
+
+    # Final check to verify the plate is in the rack (optional but good for logs)
+    check_in(r, 'disc', gp)
+    
+    return None
+

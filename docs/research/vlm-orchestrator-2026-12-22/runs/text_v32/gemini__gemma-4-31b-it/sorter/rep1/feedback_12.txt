@@ -1,0 +1,38 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.005], 'top': 0.0475, 'length': 0.1396, 'width': 0.0722, 'n': 6278}, {'kind': 'block', 'center': [0.0838, -0.1763], 'top': 0.0344, 'length': 0.0315, 'width': 0.0287, 'n': 1065}, {'kind': 'block', 'center': [0.105, -0.067], 'top': 0.0318, 'length': 0.0359, 'width': 0.0311, 'n': 949}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'box_center': [0.188, -0.005], 'box_az': -1.032, 'C1': [0.2059, -0.035], 'C2': [0.1701, 0.0249], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cylinder" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -32.6, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "insert_cylinder" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.029], 'top': 0.0493, 'length': 0.1364, 'width': 0.0707, 'n': 6510}, {'kind': 'block', 'center': [0.1122, -0.1479], 'top': 0.033, 'length': 0.034, 'width': 0.0298, 'n': 1004}, {'kind': 'block', 'center': [0.1282, 0.0876], 'top': 0.0335, 'length': 0.0394, 'width': 0.032, 'n': 750}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'box_center': [0.188, -0.029], 'box_az': -2.0328, 'C1': [0.1728, -0.0595], 'C2': [0.2032, 0.0016], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cylinder" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 34.4, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "insert_cylinder" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.0,"box_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1422, -0.1053], 'top': 0.0477, 'length': 0.1426, 'width': 0.0741, 'n': 7705}, {'kind': 'block', 'center': [0.1134, 0.0553], 'top': 0.0367, 'length': 0.0391, 'width': 0.0329, 'n': 917}, {'kind': 'block', 'center': [0.203, 0.015], 'top': 0.0315, 'length': 0.0376, 'width': 0.0331, 'n': 899}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'box_center': [0.1422, -0.1053], 'box_az': -2.0055, 'C1': [0.1272, -0.1376], 'C2': [0.1572, -0.0729], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cylinder" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 4.2, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "insert_cylinder" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

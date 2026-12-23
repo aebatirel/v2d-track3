@@ -1,0 +1,26 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.3,"drawer_open_mm":0.0,"marker_in":false,"marker_yaw_deg":1.1,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "open_drawer" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2636, 0.0308], 'top': 0.0571, 'length': 0.1292, 'width': 0.1102, 'n': 9901}, {'kind': 'block', 'center': [0.1109, -0.1517], 'top': 0.0242, 'length': 0.0869, 'width': 0.0196, 'n': 1543}], 'skipped_hanging': 0, 'robot_points_dropped': 15572}
+t=0.3 step "open_drawer" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.3,"drawer_open_mm":1.1,"marker_in":false,"marker_yaw_deg":24.9,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "open_drawer" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2336, -0.1367], 'top': 0.0556, 'length': 0.1274, 'width': 0.1117, 'n': 14256}, {'kind': 'board', 'center': [0.138, 0.0793], 'top': 0.0253, 'length': 0.0891, 'width': 0.0205, 'n': 1012, 'slot': None, 'gap': 0.0022, 'az_deg': -79.7}], 'skipped_hanging': 0, 'robot_points_dropped': 15610}
+t=0.3 step "open_drawer" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.3,"drawer_open_mm":2.7,"marker_in":false,"marker_yaw_deg":72.4,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "open_drawer" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2503, 0.0222], 'top': 0.0581, 'length': 0.132, 'width': 0.115, 'n': 9591}, {'kind': 'block', 'center': [0.1373, -0.1287], 'top': 0.0234, 'length': 0.0819, 'width': 0.0185, 'n': 1370}], 'skipped_hanging': 0, 'robot_points_dropped': 15580}
+t=0.3 step "open_drawer" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

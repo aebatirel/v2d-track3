@@ -1,0 +1,79 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 6 x cylinder_stuck, 5 x perception, 4 x unreachable, 3 x dropped, 1 x stuck, 1 x knocked
+
+Development scene 97100: failure perception; scorer: {"attempts_pick":3,"sim_time_s":30.16,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":83.1,"box_tilt_deg":0.0}
+Trace of your run (24 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1618, -0.1063], 'top': 0.0494, 'length': 0.1414, 'width': 0.0736, 'n': 7689}, {'kind': 'block', 'center': [0.1825, 0.1087], 'top': 0.0367, 'length': 0.0425, 'width': 0.0335, 'n': 870}, {'kind': 'block', 'center': [0.1234, 0.0385], 'top': 0.0301, 'length': 0.0366, 'width': 0.0326, 'n': 826}], 'skipped_hanging': 0, 'robot_points_dropped': 15519}
+t=0.3 step "initial_perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1623, -0.1064], 'top': 0.0489, 'length': 0.1414, 'width': 0.0735, 'n': 7579}, {'kind': 'block', 'center': [0.1824, 0.1086], 'top': 0.0362, 'length': 0.0423, 'width': 0.0342, 'n': 879}, {'kind': 'block', 'center': [0.1234, 0.0388], 'top': 0.0299, 'length': 0.037, 'width': 0.0325, 'n': 827}], 'skipped_hanging': 0, 'robot_points_dropped': 15525}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 30.8, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0436, 'width_from_gap_mm': 39.4, 'planned_width_mm': 34.2, 'track_err_mm': 0.6}
+t=12.7 let_go {'gap_mm': 59.8, 'relaxed': False}
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1553, -0.1882], 'top': 0.0493, 'length': 0.1412, 'width': 0.0731, 'n': 8605}, {'kind': 'block', 'center': [0.1781, -0.0696], 'top': 0.0358, 'length': 0.034, 'width': 0.0305, 'n': 998}, {'kind': 'block', 'center': [0.1231, 0.039], 'top': 0.0297, 'length': 0.0371, 'width': 0.0323, 'n': 822}], 'skipped_hanging': 0, 'robot_points_dropped': 15447}
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1555, -0.1881], 'top': 0.0492, 'length': 0.1413, 'width': 0.0731, 'n': 8571}, {'kind': 'block', 'center': [0.178, -0.0698], 'top': 0.036, 'length': 0.0356, 'width': 0.0306, 'n': 984}, {'kind': 'block', 'center': [0.1232, 0.0384], 'top': 0.0299, 'length': 0.0366, 'width': 0.0326, 'n': 833}], 'skipped_hanging': 0, 'robot_points_dropped': 15498}
+t=15.4 check_in {'kind': 'block', 'ok': True, 'offset_mm': 0.2}
+t=15.4 step "cylinder_insertion" done {'dt': 15.06, 'tcp': [-0.0414, 0.1147, 0.1451], 'track_mm': 2.4, 'gap_mm': 17.0}
+t=15.4 step "cube_insertion" begins
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1553, -0.1883], 'top': 0.0493, 'length': 0.1413, 'width': 0.0732, 'n': 8623}, {'kind': 'block', 'center': [0.178, -0.0699], 'top': 0.036, 'length': 0.0365, 'width': 0.031, 'n': 997}, {'kind': 'block', 'center': [0.1231, 0.0385], 'top': 0.0301, 'length': 0.0373, 'width': 0.0324, 'n': 834}], 'skipped_hanging': 0, 'robot_points_dropped': 15506}
+t=15.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -21.4, 'turn_deg': 7.8}
+t=19.5 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0295, 'width_from_gap_mm': 28.0, 'planned_width_mm': 31.0, 'track_err_mm': 11.5}
+t=19.5 pick_back_off {'attempt': 0, 'closed': True}
+t=22.8 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1557, -0.1881], 'top': 0.049, 'length': 0.1413, 'width': 0.0733, 'n': 8506}, {'kind': 'block', 'center': [0.1927, -0.0613], 'top': 0.0358, 'length': 0.0333, 'width': 0.0299, 'n': 949}, {'kind': 'block', 'center': [0.1234, 0.0384], 'top': 0.0301, 'length': 0.0371, 'width': 0.0324, 'n': 834}], 'skipped_hanging': 0, 'robot_points_dropped': 15544}
+t=22.8 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -17.7, 'turn_deg': -16.7}
+t=26.9 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.029, 'width_from_gap_mm': 27.7, 'planned_width_mm': 29.9, 'track_err_mm': 11.9}
+t=26.9 pick_back_off {'attempt': 1, 'closed': True}
+t=30.2 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1552, -0.1882], 'top': 0.0493, 'length': 0.1413, 'width': 0.0731, 'n': 8623}, {'kind': 'block', 'center': [0.2054, -0.0161], 'top': 0.0361, 'length': 0.0334, 'width': 0.0301, 'n': 901}, {'kind': 'block', 'center': [0.1232, 0.039], 'top': 0.0294, 'length': 0.0368, 'width': 0.0327, 'n': 831}], 'skipped_hanging': 0, 'robot_points_dropped': 15516}
+t=30.2 pick {'attempt': 2, 'failure': 'perception', 'reason': None}
+t=30.2 step "cube_insertion" FAILED: perception {'dt': 14.8, 'tcp': [-0.0403, 0.115, 0.1449], 'track_mm': 1.5, 'gap_mm': 17.0}
+```
+
+Development scene 97103: failure stuck; scorer: {"attempts_pick":1,"sim_time_s":30.44,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":63.5,"box_tilt_deg":0.0}
+Trace of your run (18 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1918, -0.052], 'top': 0.0493, 'length': 0.143, 'width': 0.0743, 'n': 7211}, {'kind': 'block', 'center': [0.1007, -0.1801], 'top': 0.0319, 'length': 0.0374, 'width': 0.0323, 'n': 1265}, {'kind': 'block', 'center': [0.1387, 0.0768], 'top': 0.0366, 'length': 0.0438, 'width': 0.0351, 'n': 945}], 'skipped_hanging': 0, 'robot_points_dropped': 15551}
+t=0.3 step "initial_perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1921, -0.0518], 'top': 0.0495, 'length': 0.1429, 'width': 0.0742, 'n': 7259}, {'kind': 'block', 'center': [0.1004, -0.1803], 'top': 0.0318, 'length': 0.0373, 'width': 0.0323, 'n': 1278}, {'kind': 'block', 'center': [0.139, 0.0765], 'top': 0.0369, 'length': 0.0436, 'width': 0.0351, 'n': 962}], 'skipped_hanging': 0, 'robot_points_dropped': 15586}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 28.8, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0485, 'width_from_gap_mm': 43.5, 'planned_width_mm': 35.1, 'track_err_mm': 1.0}
+t=12.7 let_go {'gap_mm': 60.8, 'relaxed': False}
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2085, -0.0527], 'top': 0.0494, 'length': 0.1431, 'width': 0.0742, 'n': 7096}, {'kind': 'block', 'center': [0.1006, -0.1802], 'top': 0.0322, 'length': 0.0373, 'width': 0.0324, 'n': 1265}, {'kind': 'block', 'center': [0.1361, -0.0253], 'top': 0.0367, 'length': 0.0433, 'width': 0.0353, 'n': 1051}], 'skipped_hanging': 0, 'robot_points_dropped': 15539}
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2085, -0.0528], 'top': 0.0493, 'length': 0.1433, 'width': 0.0742, 'n': 7066}, {'kind': 'block', 'center': [0.1005, -0.1803], 'top': 0.0325, 'length': 0.037, 'width': 0.0325, 'n': 1273}, {'kind': 'block', 'center': [0.136, -0.0251], 'top': 0.0364, 'length': 0.0432, 'width': 0.0354, 'n': 1063}], 'skipped_hanging': 0, 'robot_points_dropped': 15525}
+t=15.4 check_in {'kind': 'block', 'ok': True, 'offset_mm': 0.2}
+t=15.4 step "cylinder_insertion" done {'dt': 15.1, 'tcp': [-0.0405, 0.1151, 0.1451], 'track_mm': 1.5, 'gap_mm': 17.0}
+t=15.4 step "cube_insertion" begins
+t=15.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2087, -0.0522], 'top': 0.0497, 'length': 0.1432, 'width': 0.0742, 'n': 7230}, {'kind': 'block', 'center': [0.1006, -0.1801], 'top': 0.0326, 'length': 0.0374, 'width': 0.0322, 'n': 1270}, {'kind': 'block', 'center': [0.1361, -0.0256], 'top': 0.0372, 'length': 0.0432, 'width': 0.0359, 'n': 1061}], 'skipped_hanging': 0, 'robot_points_dropped': 15577}
+t=15.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -0.8, 'turn_deg': -66.8}
+t=19.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0434, 'width_from_gap_mm': 39.2, 'planned_width_mm': 32.2, 'track_err_mm': 1.0}
+t=27.7 let_go {'gap_mm': 58.0, 'relaxed': False}
+t=30.4 step "cube_insertion" done {'dt': 15.04, 'tcp': [-0.0401, 0.1153, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Development scene 97104: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":22.73,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":13.8,"box_tilt_deg":0.0}
+Trace of your run (19 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.189, -0.0224], 'top': 0.0473, 'length': 0.1418, 'width': 0.0735, 'n': 6467}, {'kind': 'block', 'center': [0.1164, -0.112], 'top': 0.0356, 'length': 0.0415, 'width': 0.0344, 'n': 1124}, {'kind': 'block', 'center': [0.1618, 0.1238], 'top': 0.0342, 'length': 0.0377, 'width': 0.033, 'n': 815}], 'skipped_hanging': 0, 'robot_points_dropped': 15746}
+t=0.3 step "initial_perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1889, -0.0225], 'top': 0.047, 'length': 0.1421, 'width': 0.0735, 'n': 6408}, {'kind': 'block', 'center': [0.1162, -0.112], 'top': 0.0356, 'length': 0.0412, 'width': 0.0344, 'n': 1119}, {'kind': 'block', 'center': [0.1618, 0.1241], 'top': 0.0341, 'length': 0.0378, 'width': 0.0329, 'n': 799}], 'skipped_hanging': 0, 'robot_points_dropped': 15740}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -43.9, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0336, 'width_from_gap_mm': 31.3, 'planned_width_mm': 34.4, 'track_err_mm': 11.5}
+t=4.4 pick_back_off {'attempt': 0, 'closed': True}
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1942, -0.0151], 'top': 0.047, 'length': 0.1416, 'width': 0.0735, 'n': 6446}, {'kind': 'block', 'center': [0.1274, -0.1123], 'top': 0.0356, 'length': 0.0337, 'width': 0.0306, 'n': 1064}, {'kind': 'block', 'center': [0.162, 0.1241], 'top': 0.0335, 'length': 0.0382, 'width': 0.0329, 'n': 800}], 'skipped_hanging': 0, 'robot_points_dropped': 15641}
+t=7.7 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 228.6, 'turn_deg': 0.0}
+t=11.8 pick {'attempt': 1, 'held': True, 'closed': True, 'gap': 0.0382, 'width_from_gap_mm': 35.0, 'planned_width_mm': 30.6, 'track_err_mm': 0.7}
+t=20.0 let_go {'gap_mm': 56.3, 'relaxed': False}
+t=22.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1876, -0.0386], 'top': 0.0748, 'length': 0.1416, 'width': 0.0715, 'n': 6885, 'knob_r': 0.014, 'plate_top': 0.0453, 'plate_r': 0.1077}, {'kind': 'block', 'center': [0.162, 0.1242], 'top': 0.034, 'length': 0.0381, 'width': 0.0327, 'n': 798}], 'skipped_hanging': 0, 'robot_points_dropped': 15790}
+t=22.7 see {'n': 2, 'parts': [{'kind': 'cup', 'center': [0.1969, -0.0603], 'top': 0.076, 'length': 0.1415, 'width': 0.0715, 'n': 6801, 'outer_r': 0.0375, 'circ': 0.62, 'handle_deg': 111.1, 'handle_reach': 0.0925}, {'kind': 'block', 'center': [0.1616, 0.1242], 'top': 0.0335, 'length': 0.0378, 'width': 0.0329, 'n': 799}], 'skipped_hanging': 0, 'robot_points_dropped': 15736}
+t=22.7 check_in {'kind': 'block', 'ok': False, 'offset_mm': None}
+t=22.7 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1877, -0.0386], 'top': 0.0747, 'length': 0.1418, 'width': 0.0715, 'n': 6870, 'knob_r': 0.0141, 'plate_top': 0.0453, 'plate_r': 0.1078}, {'kind': 'block', 'center': [0.1618, 0.124], 'top': 0.0341, 'length': 0.039, 'width': 0.033, 'n': 801}], 'skipped_hanging': 0, 'robot_points_dropped': 15744}
+t=22.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 37.5, 'turn_deg': 0.0}
+t=22.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=22.7 step "cylinder_insertion" FAILED: cylinder_stuck {'dt': 22.43, 'tcp': [-0.0403, 0.1152, 0.1451], 'track_mm': 1.4, 'gap_mm': 17.0}
+```
+Budget left: 0 tests, 4 submissions, 4 replies.

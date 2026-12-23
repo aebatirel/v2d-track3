@@ -1,0 +1,74 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":19.11,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":6.7,"box_tilt_deg":0.0}
+Trace of your run (19 logged events):
+```
+t=0.3 step "perception_1" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.005], 'top': 0.0475, 'length': 0.1396, 'width': 0.0722, 'n': 6278}, {'kind': 'block', 'center': [0.0838, -0.1763], 'top': 0.0344, 'length': 0.0315, 'width': 0.0287, 'n': 1065}, {'kind': 'block', 'center': [0.105, -0.067], 'top': 0.0318, 'length': 0.0359, 'width': 0.0311, 'n': 949}], 'skipped_hanging': 0, 'robot_points_dropped': 15533}
+t=0.3 step "perception_1" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cyl_h1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -32.6, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0411, 'width_from_gap_mm': 37.3, 'planned_width_mm': 31.1, 'track_err_mm': 1.0}
+t=6.9 check_holding {'ok': True, 'gap_mm': 41.1, 'gap_at_grasp_mm': 41.1, 'margin_mm': 14.0, 'track_mm': 2.5}
+t=15.6 lower {'target': [0.2059, -0.035, 0.007], 'drop_mm': 70.5, 'T': 3.52, 'seated': False, 'offset_mm': [4.3, -2.7], 'worst_mm': 17.4, 'searches': 4, 'track_mm': 17.4}
+t=15.6 put {'place': 'at', 'xy': [0.2059, -0.035], 'seated': False}
+t=16.4 let_go {'gap_mm': 56.8, 'relaxed': False}
+t=19.1 step "insert_cyl_h1" done {'dt': 18.81, 'tcp': [-0.0401, 0.1152, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=19.1 step "verify_holes" begins
+t=19.1 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2092, -0.0315], 'top': 0.0744, 'length': 0.1394, 'width': 0.0719, 'n': 6787, 'knob_r': 0.0177, 'plate_top': 0.0448, 'plate_r': 0.12}, {'kind': 'block', 'center': [0.0837, -0.1766], 'top': 0.0349, 'length': 0.0318, 'width': 0.0287, 'n': 1080}], 'skipped_hanging': 0, 'robot_points_dropped': 15528}
+t=19.1 step "verify_holes" done {'dt': 0.0, 'tcp': [-0.0401, 0.1152, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=19.1 step "insert_cube" begins
+t=19.1 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.2093, -0.0318], 'top': 0.0748, 'length': 0.1394, 'width': 0.072, 'n': 6784, 'knob_r': 0.0177, 'plate_top': 0.045, 'plate_r': 0.1201}, {'kind': 'block', 'center': [0.084, -0.1764], 'top': 0.0343, 'length': 0.0316, 'width': 0.0287, 'n': 1080}], 'skipped_hanging': 0, 'robot_points_dropped': 15571}
+t=19.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -64.5, 'turn_deg': -11.2}
+t=19.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=19.1 step "insert_cube" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0401, 0.1152, 0.1451], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":19.58,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":0.1,"box_tilt_deg":0.0}
+Trace of your run (19 logged events):
+```
+t=0.3 step "perception_1" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.029], 'top': 0.0493, 'length': 0.1364, 'width': 0.0707, 'n': 6510}, {'kind': 'block', 'center': [0.1122, -0.1479], 'top': 0.033, 'length': 0.034, 'width': 0.0298, 'n': 1004}, {'kind': 'block', 'center': [0.1282, 0.0876], 'top': 0.0335, 'length': 0.0394, 'width': 0.032, 'n': 750}], 'skipped_hanging': 0, 'robot_points_dropped': 15644}
+t=0.3 step "perception_1" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cyl_h1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 34.4, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.041, 'width_from_gap_mm': 37.3, 'planned_width_mm': 32.0, 'track_err_mm': 0.8}
+t=7.6 check_holding {'ok': True, 'gap_mm': 41.1, 'gap_at_grasp_mm': 41.0, 'margin_mm': 13.1, 'track_mm': 1.8}
+t=16.1 lower {'target': [0.1728, -0.0595, 0.007], 'drop_mm': 72.3, 'T': 3.61, 'seated': False, 'offset_mm': [3.2, -4.8], 'worst_mm': 18.8, 'searches': 4, 'track_mm': 18.7}
+t=16.1 put {'place': 'at', 'xy': [0.1728, -0.0595], 'seated': False}
+t=16.9 let_go {'gap_mm': 57.7, 'relaxed': False}
+t=19.6 step "insert_cyl_h1" done {'dt': 19.28, 'tcp': [-0.0405, 0.1151, 0.1452], 'track_mm': 1.5, 'gap_mm': 17.0}
+t=19.6 step "verify_holes" begins
+t=19.6 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1741, -0.0507], 'top': 0.0692, 'length': 0.1358, 'width': 0.0704, 'n': 7070, 'knob_r': 0.0153, 'plate_top': 0.0462, 'plate_r': 0.1014}, {'kind': 'block', 'center': [0.1121, -0.1479], 'top': 0.0327, 'length': 0.0341, 'width': 0.0297, 'n': 1008}], 'skipped_hanging': 0, 'robot_points_dropped': 15677}
+t=19.6 step "verify_holes" done {'dt': 0.0, 'tcp': [-0.0405, 0.1151, 0.1452], 'track_mm': 1.5, 'gap_mm': 17.0}
+t=19.6 step "insert_cube" begins
+t=19.6 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1739, -0.0501], 'top': 0.0694, 'length': 0.1359, 'width': 0.0704, 'n': 7098, 'knob_r': 0.0151, 'plate_top': 0.0464, 'plate_r': 0.1013}, {'kind': 'block', 'center': [0.1122, -0.1475], 'top': 0.0328, 'length': 0.0338, 'width': 0.0297, 'n': 1007}], 'skipped_hanging': 0, 'robot_points_dropped': 15661}
+t=19.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -52.7, 'turn_deg': -52.7}
+t=19.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=19.6 step "insert_cube" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0405, 0.1151, 0.1452], 'track_mm': 1.5, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":19.92,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":1.2,"box_tilt_deg":0.0}
+Trace of your run (19 logged events):
+```
+t=0.3 step "perception_1" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1422, -0.1053], 'top': 0.0477, 'length': 0.1426, 'width': 0.0741, 'n': 7705}, {'kind': 'block', 'center': [0.1134, 0.0553], 'top': 0.0367, 'length': 0.0391, 'width': 0.0329, 'n': 917}, {'kind': 'block', 'center': [0.203, 0.015], 'top': 0.0315, 'length': 0.0376, 'width': 0.0331, 'n': 899}], 'skipped_hanging': 0, 'robot_points_dropped': 15537}
+t=0.3 step "perception_1" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "insert_cyl_h1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 4.2, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0425, 'width_from_gap_mm': 38.5, 'planned_width_mm': 33.1, 'track_err_mm': 0.9}
+t=7.8 check_holding {'ok': True, 'gap_mm': 42.5, 'gap_at_grasp_mm': 42.5, 'margin_mm': 13.4, 'track_mm': 1.4}
+t=16.4 lower {'target': [0.1272, -0.1376, 0.007], 'drop_mm': 70.7, 'T': 3.54, 'seated': False, 'offset_mm': [2.6, -3.7], 'worst_mm': 18.0, 'searches': 4, 'track_mm': 17.8}
+t=16.4 put {'place': 'at', 'xy': [0.1272, -0.1376], 'seated': False}
+t=17.2 let_go {'gap_mm': 58.9, 'relaxed': False}
+t=19.9 step "insert_cyl_h1" done {'dt': 19.62, 'tcp': [-0.0415, 0.1147, 0.1451], 'track_mm': 2.5, 'gap_mm': 17.0}
+t=19.9 step "verify_holes" begins
+t=19.9 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1602, -0.123], 'top': 0.0744, 'length': 0.1428, 'width': 0.0757, 'n': 7752, 'knob_r': 0.0191, 'plate_top': 0.0447, 'plate_r': 0.0967}, {'kind': 'block', 'center': [0.1137, 0.0556], 'top': 0.0361, 'length': 0.0394, 'width': 0.033, 'n': 907}], 'skipped_hanging': 0, 'robot_points_dropped': 15453}
+t=19.9 step "verify_holes" done {'dt': 0.0, 'tcp': [-0.0415, 0.1147, 0.1451], 'track_mm': 2.5, 'gap_mm': 17.0}
+t=19.9 step "insert_cube" begins
+t=19.9 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1603, -0.123], 'top': 0.0748, 'length': 0.1427, 'width': 0.0757, 'n': 7863, 'knob_r': 0.0191, 'plate_top': 0.0452, 'plate_r': 0.0967}, {'kind': 'block', 'center': [0.1135, 0.0556], 'top': 0.0366, 'length': 0.0399, 'width': 0.0331, 'n': 911}], 'skipped_hanging': 0, 'robot_points_dropped': 15469}
+t=19.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 26.1, 'turn_deg': -75.4}
+t=19.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=19.9 step "insert_cube" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0415, 0.1147, 0.1451], 'track_mm': 2.5, 'gap_mm': 17.0}
+```
+Budget left: 2 tests, 4 submissions, 6 replies.

@@ -1,0 +1,109 @@
+seed 94100: unreachable  slot None lean_deg 89.6 yaw_deg 83.1 bottom_mm 58.2 sim_time_s 6.1
+seed 94102: OK  slot 3 lean_deg 15.2 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 22.13
+seed 94103: OK  slot 1 lean_deg 17.3 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 20.92
+seed 94101: dropped  slot None lean_deg 50.7 yaw_deg 0.0 bottom_mm -6.1 sim_time_s 20.96
+seed 94104: OK  slot 2 lean_deg 15.0 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 21.16
+seed 94105: OK  slot 1 lean_deg 15.2 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 20.57
+seed 94106: OK  slot 1 lean_deg 8.1 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 21.03
+seed 94107: OK  slot 1 lean_deg 15.8 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 20.41
+seed 94108: OK  slot 2 lean_deg 18.1 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 21.4
+seed 94111: unreachable  slot None lean_deg 89.3 yaw_deg 69.0 bottom_mm 57.0 sim_time_s 6.1
+seed 94110: OK  slot 2 lean_deg 7.3 yaw_deg 0.1 bottom_mm 0.1 sim_time_s 21.33
+seed 94109: OK  slot 1 lean_deg 13.6 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 21.26
+seed 94112: OK  slot 1 lean_deg 14.3 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 20.54
+seed 94113: OK  slot 2 lean_deg 18.3 yaw_deg 0.1 bottom_mm 0.7 sim_time_s 21.93
+seed 94116: unreachable  slot None lean_deg 89.8 yaw_deg 22.9 bottom_mm 59.1 sim_time_s 6.1
+seed 94114: OK  slot 1 lean_deg 12.3 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 20.39
+seed 94115: OK  slot 0 lean_deg 13.4 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 22.11
+seed 94118: OK  slot 2 lean_deg 14.1 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 21.12
+seed 94117: OK  slot 2 lean_deg 5.8 yaw_deg 0.0 bottom_mm 0.0 sim_time_s 21.75
+seed 94119: OK  slot 2 lean_deg 10.0 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 21.26
+{
+ "task": "rack_lib",
+ "n": 20,
+ "successes": 16,
+ "success_rate": 0.8,
+ "wilson95": [
+  0.584,
+  0.9193
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 3,
+  "grasp_miss": 0,
+  "dropped": 1,
+  "not_in_slot": 0,
+  "tilted": 0,
+  "shared_slot": 0,
+  "knocked": 0,
+  "time_limit": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "slot": {
+   "median": 1.5,
+   "p95": 2.25,
+   "max": 3.0
+  },
+  "lean_deg": {
+   "median": 14.2,
+   "p95": 18.150000000000002,
+   "max": 18.3
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 0.1,
+   "max": 0.1
+  },
+  "bottom_mm": {
+   "median": 0.5,
+   "p95": 0.625,
+   "max": 0.7
+  },
+  "sim_time_s": {
+   "median": 21.21,
+   "p95": 22.115,
+   "max": 22.13
+  }
+ },
+ "metrics_all": {
+  "slot": {
+   "median": 1.5,
+   "p95": 2.25,
+   "max": 3.0
+  },
+  "lean_deg": {
+   "median": 15.1,
+   "p95": 89.61,
+   "max": 89.8
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 69.70500000000001,
+   "max": 83.1
+  },
+  "bottom_mm": {
+   "median": 0.5,
+   "p95": 58.245000000000005,
+   "max": 59.1
+  },
+  "sim_time_s": {
+   "median": 21.075000000000003,
+   "p95": 22.111,
+   "max": 22.13
+  }
+ },
+ "sim_time_s_median": 21.075000000000003,
+ "wall_s_total": 46.7,
+ "workers": 4,
+ "config": {
+  "task": "rack_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_3.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 94100
+ }
+}

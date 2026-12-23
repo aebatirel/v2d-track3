@@ -1,0 +1,59 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z); got 2 numbers [0.2059, -0.035]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    R_cyl = held.tcp_for(p1, held.plan.info['turn'])
+  File "actions2/skills.py", line 239, in tcp_for
+    return point(p) - R @ self.ref_local, R
+           ~~~~~^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: p must be a 3-D point (x, y, z); got 2 numbers [0.2059, -0.035]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z); got 2 numbers [0.1728, -0.0595]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    R_cyl = held.tcp_for(p1, held.plan.info['turn'])
+  File "actions2/skills.py", line 239, in tcp_for
+    return point(p) - R @ self.ref_local, R
+           ~~~~~^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: p must be a 3-D point (x, y, z); got 2 numbers [0.1728, -0.0595]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('p must be a 3-D point (x, y, z); got 2 numbers [0.1272, -0.1376]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    R_cyl = held.tcp_for(p1, held.plan.info['turn'])
+  File "actions2/skills.py", line 239, in tcp_for
+    return point(p) - R @ self.ref_local, R
+           ~~~~~^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: p must be a 3-D point (x, y, z); got 2 numbers [0.1272, -0.1376]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

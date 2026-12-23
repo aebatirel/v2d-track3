@@ -1,0 +1,44 @@
+seed 97102: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97100: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97103: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97104: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97105: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97106: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97108: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97109: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97110: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97111: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97101: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97112: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97113: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97107: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97114: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97115: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97117: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97116: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97119: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+seed 97118: crash  n_in None cube_in None cyl_in None box_shift_mm None sim_time_s None
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "crash": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 0.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_4.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 97100
+ }
+}

@@ -5853,3 +5853,23 @@ arm and a no-policy replay floor to stage B.
   closed at -47.8 deg, ~40 deg off its faces. Hypothesis: the jaws close near the diagonal, turn the block square
   to them, and the low-friction heavy block slips on the lift. Falsifier: the same program with the jaws square to
   the block's faces still drops it on 95002. Not run now (it would be tuning on a held-out task); for v5.
+
+## 2026-12-23 10:27-11:40 UTC — M4 done: finals, diagnostics, report
+- [M] All runs done: `runs/m4_driver_rep1.log` (all done 10:20:40), `runs/m4_rep2_driver.log` (all done 10:26:52).
+  Finals (100 scenes, best submission once): v4 tower 3 (rep2), drawer 0, sorter 0 (rep2); v3.2 tower 38, drawer
+  0, sorter 0; rack v4 69 (59.4-77.2). H8 falsified (mean 1.0 < 20), H9 falsified (-11.7 < 10), H10 holds (69).
+  Not counted: tower v4 rep1 (no submission), sorter v4 rep1 (final of its reply 6: 0/100 crash).
+- Diagnostics (cloud CPU, $0; outputs kept; no library change):
+  - determinism: tower/v3.2 reply 11 re-scored on dev 95100-95119: 3/20, same labels (`.../tower/rep1/diag_dev11_rescore`).
+  - tower swap (`results/m4_tower_swap/`, final seeds 95200-95299, `run_trials4.py ... --workers 4`): v4 program on
+    lib3 3/100, v3.2 program on lib4 40/100.
+  - rack (kit runner, seeds 94200-94299, 4 workers): `programs4/rack.py` 98/100
+    (`results/diag_rack_final_v4_reference/`); the model's reply 9 with the library's slot 72, with the library's
+    lift 71, with clearances in diameters 95 (`results/diag_rack_final_v4_model_{default_slot,default_lift,clear_units}/`).
+  - drawer: both programs' second look uses `find('block', exclude=[cabinet])` with a part of the first look; 91 and
+    92 of 100 final trials refuse the cabinet as the marker (`too_wide`).
+  - sorter: v4's program guesses hole centres at box centre +- length/4; every pick refused `later_unreachable`.
+  - wall limits: 0 of 1,771 M4 trials hit the 180 s limit (longest 106 s); the 20-crash submissions are NameErrors.
+- 429: sessions on 162714f4 hit 8-15 each; on b485e18b 0-3; requests up to 19,026 input tokens succeeded.
+- Tokens, all 9 sessions: 1.49M in, 0.53M out, 252 model-minutes; $0.
+- Report: `results/README.md` "Milestone 4"; summary `results/m4_summary.json` (`m4_summary.py`).

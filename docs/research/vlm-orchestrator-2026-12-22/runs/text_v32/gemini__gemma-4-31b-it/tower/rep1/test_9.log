@@ -1,0 +1,27 @@
+seed 95002: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 9.49
+seed 95001: OK  levels 3 off_mid_mm 2.9 off_top_mm 3.9 max_tilt_deg 0.0 sim_time_s 25.87
+seed 95000: OK  levels 3 off_mid_mm 3.3 off_top_mm 8.2 max_tilt_deg 0.0 sim_time_s 26.38
+{
+ "n": 3,
+ "successes": 2,
+ "success_rate": 0.6667,
+ "wilson95": [
+  0.2077,
+  0.9385
+ ],
+ "failures": {
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 6.2,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_9.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 95000
+ }
+}

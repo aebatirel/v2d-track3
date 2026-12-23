@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"argument of type 'method' is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 121, in run
+    if 'hole_type' in s.note and s.note['hole_type'] == 'h1_is_square':
+       ^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'method' is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"argument of type 'method' is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 121, in run
+    if 'hole_type' in s.note and s.note['hole_type'] == 'h1_is_square':
+       ^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'method' is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"argument of type 'method' is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 121, in run
+    if 'hole_type' in s.note and s.note['hole_type'] == 'h1_is_square':
+       ^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'method' is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 4 submissions, 7 replies.

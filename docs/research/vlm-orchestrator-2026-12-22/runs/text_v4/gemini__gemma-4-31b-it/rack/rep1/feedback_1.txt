@@ -1,0 +1,92 @@
+TEST on the 3 practice scenes: 3/3 succeeded.
+
+Practice scene 1: SUCCESS; scorer: {"attempts_pick":1,"slot":2,"lean_deg":9.7,"yaw_deg":0.0,"bottom_mm":0.3,"across_mm":-2.0,"n_pre":0,"sim_time_s":21.05}
+Trace of your run (25 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2977, 0.0386], 'top': 0.064, 'length': 0.1462, 'width': 0.1511, 'n': 13632, 'n_slots': 3, 'free': [2, 1, 0], 'pitch': 0.0338, 'row_deg': 10.1, 'wall_top': 0.064, 'floor': 0.0065, 'fin_top': 0.054}, {'kind': 'disc', 'center': [0.1542, -0.0866], 'top': 0.0174, 'length': 0.1078, 'width': 0.0985, 'n': 5375, 'radius': 0.0588, 'inner_r': 0.0304, 'brim_top': 0.0174}], 'skipped_hanging': 0, 'robot_points_dropped': 15751}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0588, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 22.3, 'az_deg': -29.3}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 2, 'az_deg': -29.3}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0204, 'width_from_gap_mm': 20.8, 'planned_width_mm': 16.3, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1858, -0.105, 0.0475], 'track_mm': 0.9, 'gap_mm': 20.4}
+t=6.1 step "put" begins
+t=8.6 reorient {'ok': True, 'angle_deg': 90.0, 'end_deg': 90.0, 'T': 2.46, 'worst_track_mm': 0.2}
+t=8.6 check_holding {'ok': True, 'gap_mm': 20.3, 'gap_at_grasp_mm': 20.4, 'margin_mm': 8.0, 'track_mm': 1.2}
+t=11.9 check_holding {'ok': True, 'gap_mm': 20.3, 'gap_at_grasp_mm': 20.4, 'margin_mm': 7.9, 'track_mm': 0.6}
+t=13.0 look_held {'found': True, 'n': 1571, 'lean_deg': -3.3, 'z_low_mm': 62.1, 'across_mm': -2.9}
+t=14.1 look_held {'found': True, 'n': 1789, 'lean_deg': -0.0, 'z_low_mm': 61.7, 'across_mm': -3.6}
+t=14.1 gap_step {'name': 'looked', 'tilt_deg': 86.7, 'z_low_mm': -93.7, 'floor_mm': 6.5}
+t=15.1 put {'place': 'in gap', 'gap': 2, 'held_up': False, 'searches': 0, 'offset_mm': [0.0, 0.0]}
+t=16.2 gap_step {'name': 'seated'}
+t=16.5 gap_step {'name': 'relaxed'}
+t=17.1 gap_step {'name': 'opened', 'gap_mm': 46.2}
+t=18.6 gap_step {'name': 'backed_out'}
+t=21.1 step "put" done {'dt': 14.95, 'tcp': [-0.0397, 0.1147, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=21.1 see {'n': 1, 'parts': [{'kind': 'rack', 'center': [0.2924, 0.0323], 'top': 0.0649, 'length': 0.159, 'width': 0.1627, 'n': 13467, 'n_slots': 3, 'free': [1, 0], 'pitch': 0.034, 'row_deg': 9.6, 'wall_top': 0.0649, 'floor': 0.0072, 'fin_top': 0.0549}], 'skipped_hanging': 0, 'robot_points_dropped': 15720}
+t=21.1 check_in {'kind': 'disc', 'ok': False, 'offset_mm': None}
+```
+
+Practice scene 2: SUCCESS; scorer: {"attempts_pick":1,"slot":2,"lean_deg":16.9,"yaw_deg":0.0,"bottom_mm":0.5,"across_mm":-0.9,"n_pre":0,"sim_time_s":22.3}
+Trace of your run (25 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2898, 0.0566], 'top': 0.0668, 'length': 0.1391, 'width': 0.1498, 'n': 13102, 'n_slots': 3, 'free': [2, 1, 0], 'pitch': 0.0341, 'row_deg': 10.7, 'wall_top': 0.0668, 'floor': 0.0065, 'fin_top': 0.0568}, {'kind': 'disc', 'center': [0.1112, -0.1351], 'top': 0.0163, 'length': 0.0979, 'width': 0.0895, 'n': 4677, 'radius': 0.0531, 'inner_r': 0.0288, 'brim_top': 0.0163}], 'skipped_hanging': 0, 'robot_points_dropped': 15307}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0531, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 17.6, 'az_deg': -50.5}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 2, 'az_deg': -50.5}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0155, 'width_from_gap_mm': 16.1, 'planned_width_mm': 11.6, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1336, -0.1621, 0.0461], 'track_mm': 0.6, 'gap_mm': 15.5}
+t=6.1 step "put" begins
+t=8.5 reorient {'ok': True, 'angle_deg': 90.0, 'end_deg': 90.0, 'T': 2.44, 'worst_track_mm': 0.2}
+t=8.5 check_holding {'ok': True, 'gap_mm': 15.5, 'gap_at_grasp_mm': 15.5, 'margin_mm': 7.9, 'track_mm': 1.1}
+t=13.2 check_holding {'ok': True, 'gap_mm': 15.5, 'gap_at_grasp_mm': 15.5, 'margin_mm': 7.9, 'track_mm': 0.3}
+t=14.3 look_held {'found': True, 'n': 1368, 'lean_deg': -0.2, 'z_low_mm': 63.5, 'across_mm': 1.2}
+t=15.4 look_held {'found': True, 'n': 1355, 'lean_deg': -0.3, 'z_low_mm': 63.5, 'across_mm': 3.1}
+t=15.4 gap_step {'name': 'looked', 'tilt_deg': 89.8, 'z_low_mm': -88.2, 'floor_mm': 6.5}
+t=16.4 put {'place': 'in gap', 'gap': 2, 'held_up': False, 'searches': 0, 'offset_mm': [-0.0, -0.0]}
+t=17.5 gap_step {'name': 'seated'}
+t=17.8 gap_step {'name': 'relaxed'}
+t=18.4 gap_step {'name': 'opened', 'gap_mm': 41.4}
+t=19.8 gap_step {'name': 'backed_out'}
+t=22.3 step "put" done {'dt': 16.2, 'tcp': [-0.0397, 0.1147, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.1}
+t=22.3 see {'n': 1, 'parts': [{'kind': 'rack', 'center': [0.2864, 0.0493], 'top': 0.0677, 'length': 0.1478, 'width': 0.1654, 'n': 13208, 'n_slots': 3, 'free': [1, 0], 'pitch': 0.034, 'row_deg': 10.1, 'wall_top': 0.0677, 'floor': 0.0072, 'fin_top': 0.0577}], 'skipped_hanging': 0, 'robot_points_dropped': 15255}
+t=22.3 check_in {'kind': 'disc', 'ok': False, 'offset_mm': None}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"slot":2,"lean_deg":5.8,"yaw_deg":0.0,"bottom_mm":0.3,"across_mm":-1.9,"n_pre":1,"sim_time_s":21.46}
+Trace of your run (25 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'rack', 'center': [0.2934, -0.0031], 'top': 0.0691, 'length': 0.1471, 'width': 0.1653, 'n': 15218, 'n_slots': 4, 'free': [2, 1, 0], 'pitch': 0.0279, 'row_deg': -3.0, 'wall_top': 0.0691, 'floor': 0.0065, 'fin_top': 0.0591}, {'kind': 'disc', 'center': [0.1024, -0.1274], 'top': 0.0141, 'length': 0.109, 'width': 0.1001, 'n': 5580, 'radius': 0.0592, 'inner_r': 0.0329, 'brim_top': 0.0141}], 'skipped_hanging': 0, 'robot_points_dropped': 15664}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_radius': 0.0592, 'free_slots': [2, 1, 0], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "plan" begins
+t=0.8 step "plan" done {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 edge_grasp {'ok': True, 'reason': None, 'brim_mm': 21.7, 'az_deg': -51.2}
+t=0.8 pick_for {'attempt': 0, 'kind': 'disc', 'ok': True, 'reason': None, 'place': 'in gap', 'gap': 2, 'az_deg': -51.2}
+t=6.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0191, 'width_from_gap_mm': 19.7, 'planned_width_mm': 15.7, 'track_err_mm': None}
+t=6.1 step "pick" done {'dt': 5.3, 'tcp': [0.1263, -0.1566, 0.0442], 'track_mm': 0.9, 'gap_mm': 19.1}
+t=6.1 step "put" begins
+t=8.6 reorient {'ok': True, 'angle_deg': 90.0, 'end_deg': 90.0, 'T': 2.53, 'worst_track_mm': 0.2}
+t=8.6 check_holding {'ok': True, 'gap_mm': 19.0, 'gap_at_grasp_mm': 19.1, 'margin_mm': 7.4, 'track_mm': 0.8}
+t=12.4 check_holding {'ok': True, 'gap_mm': 19.0, 'gap_at_grasp_mm': 19.1, 'margin_mm': 7.4, 'track_mm': 0.5}
+t=13.5 look_held {'found': True, 'n': 1104, 'lean_deg': -1.9, 'z_low_mm': 67.3, 'across_mm': -4.2}
+t=14.6 look_held {'found': True, 'n': 1238, 'lean_deg': 0.6, 'z_low_mm': 66.6, 'across_mm': 2.7}
+t=14.6 gap_step {'name': 'looked', 'tilt_deg': 88.1, 'z_low_mm': -95.5, 'floor_mm': 6.5}
+t=15.6 put {'place': 'in gap', 'gap': 2, 'held_up': False, 'searches': 0, 'offset_mm': [0.0, 0.0]}
+t=16.7 gap_step {'name': 'seated'}
+t=17.0 gap_step {'name': 'relaxed'}
+t=17.6 gap_step {'name': 'opened', 'gap_mm': 45.5}
+t=19.0 gap_step {'name': 'backed_out'}
+t=21.5 step "put" done {'dt': 15.36, 'tcp': [-0.0398, 0.1147, 0.1454], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=21.5 see {'n': 1, 'parts': [{'kind': 'rack', 'center': [0.286, 0.0012], 'top': 0.0692, 'length': 0.162, 'width': 0.1566, 'n': 14969, 'n_slots': 4, 'free': [1, 0], 'pitch': 0.0279, 'row_deg': -2.9, 'wall_top': 0.0692, 'floor': 0.0067, 'fin_top': 0.0592}], 'skipped_hanging': 0, 'robot_points_dropped': 15620}
+t=21.5 check_in {'kind': 'disc', 'ok': False, 'offset_mm': None}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

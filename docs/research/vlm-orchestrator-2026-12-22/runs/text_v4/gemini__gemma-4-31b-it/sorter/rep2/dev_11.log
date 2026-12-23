@@ -1,0 +1,50 @@
+seed 97103: stuck  n_in 0 cube_in False cyl_in False box_shift_mm 63.5 sim_time_s 30.44
+seed 97102: perception  n_in 0 cube_in False cyl_in False box_shift_mm 50.6 sim_time_s 25.96
+seed 97100: perception  n_in 0 cube_in False cyl_in False box_shift_mm 83.1 sim_time_s 30.16
+seed 97105: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 145.0 sim_time_s 15.1
+seed 97101: perception  n_in 0 cube_in False cyl_in False box_shift_mm 25.1 sim_time_s 57.29
+seed 97104: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 13.8 sim_time_s 22.73
+seed 97106: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 291.3 sim_time_s 15.3
+seed 97107: perception  n_in 0 cube_in False cyl_in False box_shift_mm 45.9 sim_time_s 15.3
+seed 97109: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 33.9 sim_time_s 15.37
+seed 97108: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 83.1 sim_time_s 15.35
+seed 97110: dropped  n_in 0 cube_in False cyl_in False box_shift_mm 17.3 sim_time_s 30.44
+seed 97111: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 39.0 sim_time_s 15.41
+seed 97113: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 11.5 sim_time_s 15.35
+seed 97112: knocked  n_in 0 cube_in False cyl_in False box_shift_mm 298.8 sim_time_s 30.51
+seed 97114: perception  n_in 0 cube_in False cyl_in False box_shift_mm 83.0 sim_time_s 15.44
+seed 97116: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 53.9 sim_time_s 15.38
+seed 97115: dropped  n_in 0 cube_in False cyl_in False box_shift_mm 8.8 sim_time_s 37.13
+seed 97118: dropped  n_in 1 cube_in True cyl_in False box_shift_mm 81.6 sim_time_s 28.52
+seed 97117: unreachable  n_in 0 cube_in False cyl_in False box_shift_mm 36.6 sim_time_s 22.85
+seed 97119: cylinder_stuck  n_in 0 cube_in False cyl_in False box_shift_mm 8.0 sim_time_s 22.81
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 5,
+  "unreachable": 4,
+  "dropped": 3,
+  "stuck": 1,
+  "knocked": 1
+ },
+ "other_failures": [
+  "cylinder_stuck"
+ ],
+ "wall_s_total": 195.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_11.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 97100
+ }
+}

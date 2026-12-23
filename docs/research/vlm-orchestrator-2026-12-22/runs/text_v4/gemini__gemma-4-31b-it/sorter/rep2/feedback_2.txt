@@ -1,0 +1,84 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError('az must be an angle in rad (a number), not a vector [0.5131, -0.8583]: for a direction v use np.arctan2(v[1], v[0])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 88, in run
+    held, why = pick_for(r, cube, dest_cube)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 498, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 473, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 323, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 288, in turn_to
+    az = _angle(az, 'az')
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 888, in _angle
+    raise TypeError(f'{name} must be an angle in rad (a number), not a vector {np.round(a, 4).tolist()}: for '
+                    f'a direction v use np.arctan2(v[1], v[0])')
+TypeError: az must be an angle in rad (a number), not a vector [0.5131, -0.8583]: for a direction v use np.arctan2(v[1], v[0])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":2,"sim_time_s":18.32,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":71.7,"box_tilt_deg":0.0}
+Trace of your run (21 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.029], 'top': 0.0493, 'length': 0.1364, 'width': 0.0707, 'n': 6510}, {'kind': 'block', 'center': [0.1122, -0.1479], 'top': 0.033, 'length': 0.034, 'width': 0.0298, 'n': 1004}, {'kind': 'block', 'center': [0.1282, 0.0876], 'top': 0.0335, 'length': 0.0394, 'width': 0.032, 'n': 750}], 'skipped_hanging': 0, 'robot_points_dropped': 15644}
+t=0.3 step "perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_p1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 34.4, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.041, 'width_from_gap_mm': 37.3, 'planned_width_mm': 32.0, 'track_err_mm': 0.8}
+t=6.9 check_holding {'ok': True, 'gap_mm': 38.9, 'gap_at_grasp_mm': 41.0, 'margin_mm': 10.9, 'track_mm': 1.6}
+t=7.9 lower {'target': [0.1728, -0.0595, 0.006], 'drop_mm': 38.0, 'T': 1.9, 'seated': False, 'offset_mm': [-1.6, -0.3], 'worst_mm': 12.3, 'searches': 0, 'track_mm': 12.3}
+t=7.9 put {'place': 'at', 'xy': [0.1728, -0.0595], 'seated': False}
+t=8.7 let_go {'gap_mm': 55.6, 'relaxed': False}
+t=11.4 step "cylinder_p1" done {'dt': 11.12, 'tcp': [-0.0404, 0.1151, 0.1452], 'track_mm': 1.4, 'gap_mm': 17.0}
+t=11.4 step "check_cylinder" begins
+t=11.4 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2355, -0.0804], 'top': 0.0488, 'length': 0.1363, 'width': 0.0682, 'n': 6527}, {'kind': 'block', 'center': [0.1121, -0.1479], 'top': 0.0329, 'length': 0.0341, 'width': 0.0297, 'n': 1008}, {'kind': 'block', 'center': [0.1617, -0.0602], 'top': 0.0332, 'length': 0.0375, 'width': 0.0311, 'n': 856}], 'skipped_hanging': 0, 'robot_points_dropped': 15685}
+t=11.4 step "cylinder_to_p2" begins
+t=11.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 34.4, 'turn_deg': 0.0}
+t=15.5 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0279, 'width_from_gap_mm': None, 'planned_width_mm': 32.0, 'track_err_mm': 1.1}
+t=15.5 pick_back_off {'attempt': 0, 'closed': False}
+t=18.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2354, -0.0806], 'top': 0.0489, 'length': 0.1362, 'width': 0.0683, 'n': 6515}, {'kind': 'block', 'center': [0.1122, -0.1478], 'top': 0.0331, 'length': 0.0338, 'width': 0.0297, 'n': 1007}, {'kind': 'block', 'center': [0.162, -0.0606], 'top': 0.0332, 'length': 0.0381, 'width': 0.0316, 'n': 869}], 'skipped_hanging': 0, 'robot_points_dropped': 15718}
+t=18.3 pick {'attempt': 1, 'failure': 'perception', 'reason': None}
+t=18.3 step "cylinder_to_p2" FAILED: perception {'dt': 6.9, 'tcp': [-0.0397, 0.1152, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+t=18.3 step "check_cylinder" done {'dt': 6.9, 'result': 'wrong_hole', 'tcp': [-0.0397, 0.1152, 0.1451], 'track_mm': 0.9, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('az must be an angle in rad (a number), not a vector [-0.4211, -0.907]: for a direction v use np.arctan2(v[1], v[0])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 88, in run
+    held, why = pick_for(r, cube, dest_cube)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 498, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 473, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 323, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 288, in turn_to
+    az = _angle(az, 'az')
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 888, in _angle
+    raise TypeError(f'{name} must be an angle in rad (a number), not a vector {np.round(a, 4).tolist()}: for '
+                    f'a direction v use np.arctan2(v[1], v[0])')
+TypeError: az must be an angle in rad (a number), not a vector [-0.4211, -0.907]: for a direction v use np.arctan2(v[1], v[0])
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

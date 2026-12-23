@@ -1,0 +1,64 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":10.6,"drawer_open_mm":36.3,"marker_in":false,"marker_yaw_deg":2.1,"cabinet_shift_mm":0.9,"cabinet_turn_deg":1.0}
+Trace of your run (13 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2636, 0.0308], 'top': 0.0571, 'length': 0.1292, 'width': 0.1102, 'n': 9901}, {'kind': 'block', 'center': [0.1109, -0.1517], 'top': 0.0242, 'length': 0.0869, 'width': 0.0196, 'n': 1543}], 'skipped_hanging': 0, 'robot_points_dropped': 15572}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2636, 0.0308], 'slide_axis': [-0.9932, -0.1161], 'knob_xy': [0.189, 0.0221], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=4.4 grab {'held': False, 'closed': True, 'gap': 0.0294, 'width_from_gap_mm': 28.0, 'planned_width_mm': 20.0, 'track_err_mm': 38.9}
+t=4.4 check_holding {'ok': True, 'gap_mm': 29.4, 'gap_at_grasp_mm': 29.4, 'margin_mm': 13.4, 'track_mm': 38.9}
+t=7.9 let_go {'gap_mm': 48.6, 'relaxed': False}
+t=10.6 step "open_drawer" done {'dt': 10.3, 'tcp': [-0.0399, 0.1151, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=10.6 step "place_marker" begins
+t=10.6 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2491, 0.0323], 'top': 0.0561, 'length': 0.1653, 'width': 0.1255, 'n': 12251}, {'kind': 'block', 'center': [0.1109, -0.1514], 'top': 0.0238, 'length': 0.087, 'width': 0.0196, 'n': 1557}], 'skipped_hanging': 0, 'robot_points_dropped': 15570}
+t=10.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': 410.0, 'turn_deg': -73.4}
+t=10.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=10.6 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0399, 0.1151, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":10.6,"drawer_open_mm":25.5,"marker_in":false,"marker_yaw_deg":25.6,"cabinet_shift_mm":0.8,"cabinet_turn_deg":0.7}
+Trace of your run (13 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2336, -0.1367], 'top': 0.0556, 'length': 0.1274, 'width': 0.1117, 'n': 14256}, {'kind': 'board', 'center': [0.138, 0.0793], 'top': 0.0253, 'length': 0.0891, 'width': 0.0205, 'n': 1012, 'slot': None, 'gap': 0.0022, 'az_deg': -79.7}], 'skipped_hanging': 0, 'robot_points_dropped': 15610}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2336, -0.1367], 'slide_axis': [-0.8631, 0.505], 'knob_xy': [0.1682, -0.0984], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=4.4 grab {'held': False, 'closed': True, 'gap': 0.0348, 'width_from_gap_mm': 32.3, 'planned_width_mm': 20.0, 'track_err_mm': 32.8}
+t=4.4 check_holding {'ok': True, 'gap_mm': 34.8, 'gap_at_grasp_mm': 34.8, 'margin_mm': 18.8, 'track_mm': 32.8}
+t=7.9 let_go {'gap_mm': 47.5, 'relaxed': False}
+t=10.6 step "open_drawer" done {'dt': 10.3, 'tcp': [-0.0409, 0.1146, 0.1446], 'track_mm': 2.2, 'gap_mm': 17.0}
+t=10.6 step "place_marker" begins
+t=10.6 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2234, -0.1313], 'top': 0.0559, 'length': 0.1526, 'width': 0.1224, 'n': 16547}, {'kind': 'board', 'center': [0.1371, 0.0788], 'top': 0.0261, 'length': 0.0876, 'width': 0.0204, 'n': 1017, 'slot': None, 'gap': 0.0018, 'az_deg': -80.4}], 'skipped_hanging': 0, 'robot_points_dropped': 15540}
+t=10.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': 270.7, 'turn_deg': 88.9}
+t=10.6 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=10.6 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0409, 0.1146, 0.1446], 'track_mm': 2.2, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure grasp_miss; scorer: {"attempts_pick":1,"sim_time_s":26.88,"drawer_open_mm":2.0,"marker_in":false,"marker_yaw_deg":31.6,"cabinet_shift_mm":0.2,"cabinet_turn_deg":0.4}
+Trace of your run (21 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2503, 0.0222], 'top': 0.0581, 'length': 0.132, 'width': 0.115, 'n': 9591}, {'kind': 'block', 'center': [0.1373, -0.1287], 'top': 0.0234, 'length': 0.0819, 'width': 0.0185, 'n': 1370}], 'skipped_hanging': 0, 'robot_points_dropped': 15580}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2503, 0.0222], 'slide_axis': [-0.9961, -0.0883], 'knob_xy': [0.1731, 0.0154], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=4.4 grab {'held': False, 'closed': False, 'gap': 0.017, 'width_from_gap_mm': None, 'planned_width_mm': 20.0, 'track_err_mm': 44.3}
+t=4.4 check_holding {'ok': True, 'gap_mm': 17.0, 'gap_at_grasp_mm': 17.0, 'margin_mm': 1.0, 'track_mm': 44.3}
+t=7.9 let_go {'gap_mm': 45.7, 'relaxed': False}
+t=10.6 step "open_drawer" done {'dt': 10.3, 'tcp': [-0.0399, 0.1151, 0.1459], 'track_mm': 0.7, 'gap_mm': 17.0}
+t=10.6 step "place_marker" begins
+t=10.6 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2508, 0.0223], 'top': 0.0579, 'length': 0.1279, 'width': 0.1126, 'n': 9527}, {'kind': 'block', 'center': [0.1374, -0.1286], 'top': 0.0234, 'length': 0.0823, 'width': 0.0185, 'n': 1377}], 'skipped_hanging': 0, 'robot_points_dropped': 15652}
+t=10.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 282.8, 'turn_deg': -67.7}
+t=14.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0225, 'width_from_gap_mm': 22.5, 'planned_width_mm': 18.5, 'track_err_mm': 1.6}
+t=17.2 check_holding {'ok': True, 'gap_mm': 21.8, 'gap_at_grasp_mm': 22.5, 'margin_mm': 7.3, 'track_mm': 1.6}
+t=19.3 lower {'target': [0.1333, 0.0118, 0.012], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.5}
+t=19.3 put {'place': 'at', 'xy': [0.1333, 0.0118], 'seated': None}
+t=20.1 let_go {'gap_mm': 44.2, 'relaxed': False}
+t=22.8 step "place_marker" done {'dt': 12.18, 'tcp': [-0.0399, 0.1152, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=22.8 step "close_drawer" begins
+t=26.9 grab {'held': False, 'closed': False, 'gap': 0.0159, 'width_from_gap_mm': None, 'planned_width_mm': 20.0, 'track_err_mm': 0.8}
+t=26.9 check_holding {'ok': False, 'gap_mm': 15.9, 'gap_at_grasp_mm': 15.9, 'margin_mm': -0.1, 'track_mm': 0.8}
+t=26.9 step "close_drawer" FAILED: grasp_miss {'dt': 4.1, 'tcp': [0.0836, 0.0074, 0.0448], 'track_mm': 0.8, 'gap_mm': 15.9}
+```
+Budget left: 4 tests, 5 submissions, 9 replies.

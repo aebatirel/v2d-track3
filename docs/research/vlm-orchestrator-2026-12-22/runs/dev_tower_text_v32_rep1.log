@@ -1,0 +1,35 @@
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 1: calling the model
+  model call failed (attempt 1): 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
+  reply 1: TEST 2/3  tokens in 7342 out 4923
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 2: calling the model
+  reply 2: TEST 2/3  tokens in 12646 out 4839
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 3: calling the model
+  reply 3: TEST 2/3  tokens in 12747 out 4216
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 4: calling the model
+  reply 4: TEST 0/3  tokens in 12907 out 4591
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 5: calling the model
+  reply 5: TEST 0/3  tokens in 9604 out 4182
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 6: calling the model
+  reply 6: TEST 2/3  tokens in 9815 out 4670
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 7: calling the model
+  reply 7: TEST 2/3  tokens in 13198 out 5051
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 8: calling the model
+  reply 8: TEST 2/3  tokens in 13135 out 4584
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 9: calling the model
+  reply 9: TEST 2/3  tokens in 13240 out 4760
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 10: calling the model
+  reply 10: TEST 2/3  tokens in 13268 out 4229
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 11: calling the model
+  reply 11: SUBMIT 3/20  tokens in 13339 out 4007
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 12: calling the model
+  reply 12: SUBMIT 1/20  tokens in 11286 out 4459
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 13: calling the model
+  reply 13: SUBMIT 2/20  tokens in 12412 out 5378
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 14: calling the model
+  reply 14: SUBMIT 2/20  tokens in 14196 out 5918
+[gemini/gemma-4-31b-it tower text_v32 rep1] reply 15: calling the model
+  reply 15: SUBMIT 1/20  tokens in 14383 out 6137
+done: 10 tests, 5 submissions, best reply 11

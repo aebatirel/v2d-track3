@@ -1,0 +1,48 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x unreachable
+
+Development scene 96100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.7,"drawer_open_mm":3.4,"marker_in":false,"marker_yaw_deg":59.1,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2552, -0.0201], 'top': 0.0563, 'length': 0.1229, 'width': 0.1101, 'n': 9846}, {'kind': 'block', 'center': [0.1458, -0.137], 'top': 0.0203, 'length': 0.0805, 'width': 0.0163, 'n': 1141}], 'skipped_hanging': 0, 'robot_points_dropped': 15637}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2552, -0.0201], 'slide_axis': [-0.9969, 0.0785], 'knob_xy': [0.1804, -0.0142], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.1256, -0.0102, 0.0278], 'track_mm': 0.9, 'gap_mm': 39.9}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2552, -0.0203], 'top': 0.0564, 'length': 0.1236, 'width': 0.1102, 'n': 9859}, {'kind': 'block', 'center': [0.1457, -0.1364], 'top': 0.0204, 'length': 0.0803, 'width': 0.0162, 'n': 1143}, {'kind': 'cup', 'center': [0.126, 0.0248], 'top': 0.0995, 'length': 0.075, 'width': 0.0293, 'n': 902, 'outer_r': 0.0642, 'circ': 0.88}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': -9.3, 'turn_deg': -10.2}
+t=7.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=7.7 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [0.1256, -0.0102, 0.0278], 'track_mm': 0.9, 'gap_mm': 39.9}
+```
+
+Development scene 96101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.7,"drawer_open_mm":0.0,"marker_in":false,"marker_yaw_deg":14.7,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2443, -0.0338], 'top': 0.057, 'length': 0.1198, 'width': 0.1014, 'n': 10053}, {'kind': 'block', 'center': [0.1294, -0.1524], 'top': 0.0242, 'length': 0.0791, 'width': 0.0194, 'n': 1430}], 'skipped_hanging': 0, 'robot_points_dropped': 15596}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.2443, -0.0338], 'slide_axis': [-0.9906, 0.137], 'knob_xy': [0.1743, -0.0241], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.119, -0.0161, 0.0277], 'track_mm': 0.8, 'gap_mm': 39.9}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2443, -0.0339], 'top': 0.0572, 'length': 0.1198, 'width': 0.1014, 'n': 10055}, {'kind': 'block', 'center': [0.1295, -0.1521], 'top': 0.024, 'length': 0.0793, 'width': 0.0193, 'n': 1420}, {'kind': 'cup', 'center': [0.1249, 0.0177], 'top': 0.0995, 'length': 0.0745, 'width': 0.0286, 'n': 881, 'outer_r': 0.059, 'circ': 0.85}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': -3.7, 'turn_deg': 10.8}
+t=7.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=7.7 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [0.119, -0.0161, 0.0277], 'track_mm': 0.8, 'gap_mm': 39.9}
+```
+
+Development scene 96102: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.7,"drawer_open_mm":0.0,"marker_in":false,"marker_yaw_deg":56.5,"cabinet_shift_mm":0.0,"cabinet_turn_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.251, -0.0038], 'top': 0.0582, 'length': 0.1262, 'width': 0.1106, 'n': 10814}, {'kind': 'block', 'center': [0.108, -0.1507], 'top': 0.0218, 'length': 0.0865, 'width': 0.0171, 'n': 1425}], 'skipped_hanging': 0, 'robot_points_dropped': 15515}
+t=0.3 step "perception" done {'dt': 0.0, 'cabinet_center': [0.251, -0.0038], 'slide_axis': [-0.9999, 0.0153], 'knob_xy': [0.1757, -0.0027], 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "open_drawer" begins
+t=7.7 step "open_drawer" done {'dt': 7.4, 'tcp': [0.1198, -0.0015, 0.0283], 'track_mm': 0.9, 'gap_mm': 39.9}
+t=7.7 step "place_marker" begins
+t=7.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.2509, -0.0037], 'top': 0.0585, 'length': 0.126, 'width': 0.1105, 'n': 10832}, {'kind': 'block', 'center': [0.1082, -0.1507], 'top': 0.0225, 'length': 0.0863, 'width': 0.0171, 'n': 1432}, {'kind': 'cup', 'center': [0.12, 0.0404], 'top': 0.0995, 'length': 0.076, 'width': 0.0286, 'n': 917, 'outer_r': 0.0664, 'circ': 0.89}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': 5.4, 'turn_deg': 8.8}
+t=7.7 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=7.7 step "place_marker" FAILED: unreachable {'dt': 0.0, 'tcp': [0.1198, -0.0015, 0.0283], 'track_mm': 0.9, 'gap_mm': 39.9}
+```
+Budget left: 0 tests, 2 submissions, 2 replies.

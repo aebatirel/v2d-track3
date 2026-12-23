@@ -1,0 +1,27 @@
+seed 96002: cabinet_moved  drawer_open_mm -0.5 marker_in False marker_yaw_deg 20.5 cabinet_shift_mm 34.8 sim_time_s 34.87
+seed 96000: cabinet_moved  drawer_open_mm -0.6 marker_in False marker_yaw_deg 10.6 cabinet_shift_mm 49.5 sim_time_s 35.36
+seed 96001: cabinet_moved  drawer_open_mm -0.6 marker_in False marker_yaw_deg 36.4 cabinet_shift_mm 59.9 sim_time_s 35.76
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "cabinet_moved": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 5.0,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_10.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 96000
+ }
+}

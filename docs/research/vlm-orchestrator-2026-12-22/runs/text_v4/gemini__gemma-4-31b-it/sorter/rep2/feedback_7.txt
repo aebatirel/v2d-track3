@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":22.78,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":26.5,"box_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.005], 'top': 0.0475, 'length': 0.1396, 'width': 0.0722, 'n': 6278}, {'kind': 'block', 'center': [0.0838, -0.1763], 'top': 0.0344, 'length': 0.0315, 'width': 0.0287, 'n': 1065}, {'kind': 'block', 'center': [0.105, -0.067], 'top': 0.0318, 'length': 0.0359, 'width': 0.0311, 'n': 949}], 'skipped_hanging': 0, 'robot_points_dropped': 15533}
+t=0.3 step "perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -32.6, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0419, 'width_from_gap_mm': 38.0, 'planned_width_mm': 31.1, 'track_err_mm': 1.8}
+t=20.1 let_go {'gap_mm': 56.8, 'relaxed': False}
+t=22.8 step "cylinder_insertion" FAILED: cylinder_stuck {'dt': 22.48, 'result': 'p1_failed_trying_p2', 'tcp': [-0.0399, 0.1152, 0.1451], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":22.8,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":26.2,"box_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.188, -0.029], 'top': 0.0493, 'length': 0.1364, 'width': 0.0707, 'n': 6510}, {'kind': 'block', 'center': [0.1122, -0.1479], 'top': 0.033, 'length': 0.034, 'width': 0.0298, 'n': 1004}, {'kind': 'block', 'center': [0.1282, 0.0876], 'top': 0.0335, 'length': 0.0394, 'width': 0.032, 'n': 750}], 'skipped_hanging': 0, 'robot_points_dropped': 15644}
+t=0.3 step "perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 34.4, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0409, 'width_from_gap_mm': 37.2, 'planned_width_mm': 32.0, 'track_err_mm': 0.7}
+t=20.1 let_go {'gap_mm': 57.7, 'relaxed': False}
+t=22.8 step "cylinder_insertion" FAILED: cylinder_stuck {'dt': 22.5, 'result': 'p1_failed_trying_p2', 'tcp': [-0.04, 0.1152, 0.145], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure cylinder_stuck; scorer: {"attempts_pick":1,"sim_time_s":22.54,"n_in":0,"cube_in":false,"cyl_in":false,"box_shift_mm":275.7,"box_tilt_deg":59.4}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1422, -0.1053], 'top': 0.0477, 'length': 0.1426, 'width': 0.0741, 'n': 7705}, {'kind': 'block', 'center': [0.1134, 0.0553], 'top': 0.0367, 'length': 0.0391, 'width': 0.0329, 'n': 917}, {'kind': 'block', 'center': [0.203, 0.015], 'top': 0.0315, 'length': 0.0376, 'width': 0.0331, 'n': 899}], 'skipped_hanging': 0, 'robot_points_dropped': 15537}
+t=0.3 step "perception" done {'dt': 0.0, 'box_kind': 'block', 'cyl_kind': 'block', 'cube_kind': 'block', 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "cylinder_insertion" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 26.0, 'turn_deg': 0.0}
+t=4.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0375, 'width_from_gap_mm': 34.5, 'planned_width_mm': 32.9, 'track_err_mm': 0.7}
+t=19.8 let_go {'gap_mm': 58.3, 'relaxed': False}
+t=22.5 step "cylinder_insertion" FAILED: cylinder_stuck {'dt': 22.24, 'result': 'p1_failed_trying_p2', 'tcp': [-0.0411, 0.1171, 0.1536], 'track_mm': 8.1, 'gap_mm': 25.2}
+```
+Budget left: 3 tests, 5 submissions, 8 replies.

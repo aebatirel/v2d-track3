@@ -1,0 +1,68 @@
+seed 94002: unreachable  slot None lean_deg 62.0 yaw_deg 0.3 bottom_mm 115.4 sim_time_s 7.1
+seed 94000: unreachable  slot None lean_deg 61.3 yaw_deg 11.8 bottom_mm 111.7 sim_time_s 7.1
+seed 94001: unreachable  slot None lean_deg 62.2 yaw_deg 13.8 bottom_mm 118.8 sim_time_s 7.1
+{
+ "task": "rack_lib",
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 3,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "not_in_slot": 0,
+  "tilted": 0,
+  "shared_slot": 0,
+  "knocked": 0,
+  "time_limit": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "slot": null,
+  "lean_deg": null,
+  "yaw_deg": null,
+  "bottom_mm": null,
+  "sim_time_s": null
+ },
+ "metrics_all": {
+  "slot": null,
+  "lean_deg": {
+   "median": 62.0,
+   "p95": 62.18,
+   "max": 62.2
+  },
+  "yaw_deg": {
+   "median": 11.8,
+   "p95": 13.600000000000001,
+   "max": 13.8
+  },
+  "bottom_mm": {
+   "median": 115.4,
+   "p95": 118.46,
+   "max": 118.8
+  },
+  "sim_time_s": {
+   "median": 7.1,
+   "p95": 7.1,
+   "max": 7.1
+  }
+ },
+ "sim_time_s_median": 7.1,
+ "wall_s_total": 4.9,
+ "workers": 3,
+ "config": {
+  "task": "rack_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_6.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 94000
+ }
+}

@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 51, in run
+    p_open_3d = p_closed_3d + pull_dir * 0.08
+                ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 51, in run
+    p_open_3d = p_closed_3d + pull_dir * 0.08
+                ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 51, in run
+    p_open_3d = p_closed_3d + pull_dir * 0.08
+                ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 1 tests, 5 submissions, 6 replies.

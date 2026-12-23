@@ -1,0 +1,89 @@
+{
+ "task": "rack_lib",
+ "n": 100,
+ "successes": 72,
+ "success_rate": 0.72,
+ "wilson95": [
+  0.6251,
+  0.7986
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 28,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "not_in_slot": 0,
+  "tilted": 0,
+  "shared_slot": 0,
+  "knocked": 0,
+  "time_limit": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "slot": {
+   "median": 2.0,
+   "p95": 3.0,
+   "max": 3.0
+  },
+  "lean_deg": {
+   "median": 14.95,
+   "p95": 18.39,
+   "max": 19.3
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 0.04500000000000029,
+   "max": 1.1
+  },
+  "bottom_mm": {
+   "median": 0.5,
+   "p95": 0.7,
+   "max": 0.8
+  },
+  "sim_time_s": {
+   "median": 21.58,
+   "p95": 22.8385,
+   "max": 28.76
+  }
+ },
+ "metrics_all": {
+  "slot": {
+   "median": 2.0,
+   "p95": 3.0,
+   "max": 3.0
+  },
+  "lean_deg": {
+   "median": 16.05,
+   "p95": 89.6,
+   "max": 89.9
+  },
+  "yaw_deg": {
+   "median": 0.0,
+   "p95": 57.584999999999994,
+   "max": 67.4
+  },
+  "bottom_mm": {
+   "median": 0.6,
+   "p95": 38.005,
+   "max": 39.5
+  },
+  "sim_time_s": {
+   "median": 21.375,
+   "p95": 22.723,
+   "max": 28.76
+  }
+ },
+ "sim_time_s_median": 21.375,
+ "wall_s_total": 212.7,
+ "workers": 4,
+ "config": {
+  "task": "rack_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/diag_rack_final_v4_model_default_slot/program_9_default_slot.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 94200
+ }
+}

@@ -1,0 +1,62 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError('part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    held_knob, why = pick_for(r, knob_part, pick_place, at='mid')
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 449, in pick_for
+    _part(part, 'part')
+    ~~~~~^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 904, in _part
+    raise TypeError(f'{name} must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), '
+                    f'got {what}')
+TypeError: part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError('part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    held_knob, why = pick_for(r, knob_part, pick_place, at='mid')
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 449, in pick_for
+    _part(part, 'part')
+    ~~~~~^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 904, in _part
+    raise TypeError(f'{name} must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), '
+                    f'got {what}')
+TypeError: part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    held_knob, why = pick_for(r, knob_part, pick_place, at='mid')
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 449, in pick_for
+    _part(part, 'part')
+    ~~~~~^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 904, in _part
+    raise TypeError(f'{name} must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), '
+                    f'got {what}')
+TypeError: part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got KnobPart
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

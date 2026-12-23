@@ -1,0 +1,57 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":22.4,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1272, -0.1425], 'top': 0.0347, 'length': 0.0529, 'width': 0.0449, 'n': 1894}, {'kind': 'block', 'center': [0.1714, 0.0623], 'top': 0.0263, 'length': 0.0373, 'width': 0.0334, 'n': 807}, {'kind': 'block', 'center': [0.1875, -0.0596], 'top': 0.0222, 'length': 0.0271, 'width': 0.0235, 'n': 508}], 'skipped_hanging': 0, 'robot_points_dropped': 15618}
+t=0.3 step "perception" done {'dt': 0.0, 'h_wide': 0.0347, 'h_mid': 0.0263, 'h_narrow': 0.0222, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_wide" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -48.3, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0403, 'width_from_gap_mm': None, 'planned_width_mm': 44.9, 'track_err_mm': 13.3}
+t=4.7 pick_back_off {'attempt': 0, 'closed': False}
+t=7.5 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1314, -0.1441], 'top': 0.0349, 'length': 0.0527, 'width': 0.0451, 'n': 1891}, {'kind': 'block', 'center': [0.1716, 0.0635], 'top': 0.026, 'length': 0.0372, 'width': 0.0334, 'n': 795}, {'kind': 'block', 'center': [0.1876, -0.0596], 'top': 0.0222, 'length': 0.0262, 'width': 0.0239, 'n': 507}], 'skipped_hanging': 0, 'robot_points_dropped': 15525}
+t=7.5 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 222.4, 'turn_deg': 0.0}
+t=11.9 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.041, 'width_from_gap_mm': None, 'planned_width_mm': 45.1, 'track_err_mm': 1.1}
+t=11.9 pick_back_off {'attempt': 1, 'closed': False}
+t=14.7 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.157, -0.1661], 'top': 0.0468, 'length': 0.044, 'width': 0.0308, 'n': 1667}, {'kind': 'block', 'center': [0.1716, 0.0626], 'top': 0.0269, 'length': 0.0375, 'width': 0.0332, 'n': 816}, {'kind': 'block', 'center': [0.1875, -0.0594], 'top': 0.022, 'length': 0.0268, 'width': 0.0234, 'n': 507}], 'skipped_hanging': 0, 'robot_points_dropped': 15522}
+t=14.7 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -46.6, 'turn_deg': 0.0}
+t=19.1 pick {'attempt': 2, 'held': False, 'closed': True, 'gap': 0.0288, 'width_from_gap_mm': 27.5, 'planned_width_mm': 30.8, 'track_err_mm': 20.0}
+t=19.1 pick_back_off {'attempt': 2, 'closed': True}
+t=22.4 step "move_wide" FAILED: grasp_miss {'dt': 22.1, 'tcp': [-0.0413, 0.1147, 0.1449], 'track_mm': 2.4, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":6.82,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.135, -0.1208], 'top': 0.0272, 'length': 0.043, 'width': 0.0387, 'n': 1541}, {'kind': 'block', 'center': [0.1923, -0.0321], 'top': 0.0231, 'length': 0.0337, 'width': 0.0303, 'n': 781}, {'kind': 'block', 'center': [0.1531, 0.0579], 'top': 0.0187, 'length': 0.0284, 'width': 0.0238, 'n': 399}], 'skipped_hanging': 0, 'robot_points_dropped': 15601}
+t=0.3 step "perception" done {'dt': 0.0, 'h_wide': 0.0272, 'h_mid': 0.0231, 'h_narrow': 0.0187, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_wide" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -41.8, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0419, 'width_from_gap_mm': 38.0, 'planned_width_mm': 38.7, 'track_err_mm': 5.0}
+t=6.8 check_holding {'ok': False, 'gap_mm': 34.8, 'gap_at_grasp_mm': 41.9, 'margin_mm': 0.2, 'track_mm': 2.0}
+t=6.8 step "move_wide" FAILED: dropped {'dt': 6.52, 'tcp': [0.1356, 0.0143, 0.0595], 'track_mm': 2.0, 'gap_mm': 34.8}
+```
+
+Practice scene 3: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":18.32,"levels":1,"off_mid_mm":null,"off_top_mm":null,"max_tilt_deg":0.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'block', 'center': [0.1544, 0.0565], 'top': 0.0313, 'length': 0.0538, 'width': 0.0456, 'n': 1366}, {'kind': 'block', 'center': [0.1196, -0.1319], 'top': 0.0214, 'length': 0.0356, 'width': 0.0312, 'n': 974}, {'kind': 'block', 'center': [0.1851, -0.0333], 'top': 0.0231, 'length': 0.0283, 'width': 0.026, 'n': 566}], 'skipped_hanging': 0, 'robot_points_dropped': 15539}
+t=0.3 step "perception" done {'dt': 0.0, 'h_wide': 0.0313, 'h_mid': 0.0214, 'h_narrow': 0.0231, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_wide" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 20.1, 'turn_deg': 0.0}
+t=4.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0629, 'width_from_gap_mm': 55.5, 'planned_width_mm': 45.6, 'track_err_mm': 1.0}
+t=6.0 check_holding {'ok': True, 'gap_mm': 62.8, 'gap_at_grasp_mm': 62.9, 'margin_mm': 21.2, 'track_mm': 3.2}
+t=8.1 lower {'target': [0.15, 0.0, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.3}
+t=8.1 put {'place': 'at', 'xy': [0.15, 0.0], 'seated': None}
+t=8.9 let_go {'gap_mm': 71.5, 'relaxed': False}
+t=11.6 step "move_wide" done {'dt': 11.33, 'tcp': [-0.04, 0.1152, 0.1451], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=11.6 step "place_mid" begins
+t=11.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -47.8, 'turn_deg': 0.0}
+t=16.0 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0334, 'width_from_gap_mm': 31.1, 'planned_width_mm': 31.2, 'track_err_mm': 1.2}
+t=18.3 check_holding {'ok': False, 'gap_mm': 27.2, 'gap_at_grasp_mm': 33.4, 'margin_mm': -0.0, 'track_mm': 1.8}
+t=18.3 step "place_mid" FAILED: dropped {'dt': 6.69, 'tcp': [0.1396, 0.013, 0.0607], 'track_mm': 1.8, 'gap_mm': 27.2}
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

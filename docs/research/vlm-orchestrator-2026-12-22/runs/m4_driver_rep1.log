@@ -1,0 +1,16 @@
+start 2026-12-23T08:03:08Z repo 162714f4
+dev rack text_v4 ended 08:36:29Z: done: 4 tests, 5 submissions, best reply 9
+dev tower text_v4 ended 08:37:37Z: done: 5 tests, 0 submissions, best reply None
+dev sorter text_v4 ended 08:55:03Z: done: 8 tests, 1 submissions, best reply 6
+dev drawer text_v4 ended 09:06:41Z: done: 10 tests, 5 submissions, best reply 15
+dev tower text_v32 ended 09:43:43Z: done: 10 tests, 5 submissions, best reply 11
+dev drawer text_v32 ended 09:47:16Z: done: 10 tests, 5 submissions, best reply 15
+dev sorter text_v32 ended 10:00:54Z: done: 10 tests, 5 submissions, best reply 15
+final tower text_v4 ended 10:00:54Z: no submission was scored
+final drawer text_v4 ended 10:04:38Z: final: 0/100 {'unreachable': 92, 'perception': 8}
+final sorter text_v4 ended 10:04:39Z: final: 0/100 {'crash': 100}
+final rack text_v4 ended 10:10:56Z: final: 69/100 {'not_in_slot': 2, 'dropped': 1, 'unreachable': 28}
+final tower text_v32 ended 10:14:40Z: final: 38/100 {'toppled': 2, 'off_centre': 7, 'perception': 8, 'dropped': 43, 'unreachable': 2}
+final drawer text_v32 ended 10:17:04Z: final: 0/100 {'perception': 8, 'unreachable': 92}
+final sorter text_v32 ended 10:20:40Z: final: 0/100 {'perception': 12, 'dropped': 1, 'stuck': 5, 'unreachable': 79, 'grasp_miss': 3}
+all done 2026-12-23T10:20:40Z

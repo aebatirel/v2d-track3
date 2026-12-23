@@ -1,0 +1,29 @@
+{
+ "n": 100,
+ "successes": 3,
+ "success_rate": 0.03,
+ "wilson95": [
+  0.0103,
+  0.0845
+ ],
+ "failures": {
+  "perception": 28,
+  "unreachable": 20,
+  "grasp_miss": 21,
+  "dropped": 24,
+  "off_centre": 2,
+  "toppled": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 185.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m4_tower_swap/v4prog_on_lib3.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 95200
+ }
+}

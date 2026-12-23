@@ -217,3 +217,106 @@ workers, $0):
   94100 and 94103: plate picked by its edge, tilted 29 deg and back, set down flat 4 cm closer.
 - The sealed held-out tasks were committed unread at 261e9cf4 (before this freeze). v4 is frozen at the commit that
   adds this section.
+
+## Milestone 4: generic primitives (library v4), three new held-out tasks (2026-12-23)
+
+Plan and hypotheses: PLAN.md "Milestone 4", fixed before any code. Library v4 frozen at a72a16a8 (gates above: rack,
+pour, slot, lid, mug 20/20 each). Held-out tasks `tower`, `drawer`, `sorter` built by a separate agent and committed
+unread at 261e9cf4 (builder's oracles 20/20 each); their texts read and checked only after the freeze, used unchanged
+(`specs4/`). Gemma 4 31B (`gemini/gemma-4-31b-it`, Gemini API free tier), task text only (sk `{}` on the new tasks;
+rack's sk as in milestone 3), protocol v3, one counted session per cell. Machine: this cloud container (4 CPUs).
+
+- `./run_m4.sh` (repo 162714f4), 08:03-10:20 UTC: 7 sessions 4 at a time, then the 7 finals (`runs/m4_driver_rep1.log`).
+- Two sessions were stopped by the runner on HTTP 429 (the free tier's per-minute token quota; four parallel
+  sessions of ~15k-token requests, and retries that bypassed the cross-run queue): tower/text_v4 at reply 6 with no
+  submission, sorter/text_v4 at reply 10 (`ABORTED.md` in each; not counted). Fix b485e18b (infrastructure only: a
+  429 retry takes a turn in the queue, up to 12 times); the three v3.2 controls started on it. The 4 sessions on the
+  old code hit 8-15 429s each; the 5 on the fix 0-3, none stopped. Requests up to 19,026 input tokens succeeded.
+- `./run_m4_rep2.sh` (repo 0900d184), 09:06-10:27 UTC: tower and sorter on text_v4 again as rep2, then their
+  finals (`runs/m4_rep2_driver.log`). These are the counted sessions.
+
+### Final scores (each best submission once on its 100 final scenes) [M]
+
+| task | library | final (Wilson 95%) | final failures | dev SUBMITs (best) | replies (tests, submits) | tokens in / out | model time |
+|---|---|---|---|---|---|---|---|
+| tower | v4 (rep2) | **3/100** (1.0-8.5) | 28 perception, 24 dropped, 21 grasp_miss, 20 unreachable, 2 toppled, 2 off_centre | 0, 0, 1, 0, 0 (r13) | 15 (10, 5) | 221.1k / 58.7k | 28.8 min |
+| drawer | v4 | **0/100** (0-3.7) | 92 unreachable (91 `too_wide`), 8 perception | 0 x5 (r15) | 15 (10, 5) | 210.8k / 75.5k | 35.3 min |
+| sorter | v4 (rep2) | **0/100** (0-3.7) | 100 `cylinder_stuck` (the program's own label) | 0 x5 (r15) | 15 (10, 5) | 226.5k / 77.8k | 36.4 min |
+| tower | v3.2 (control) | **38/100** (29.1-47.8) | 43 dropped, 8 perception, 7 off_centre, 2 toppled, 2 unreachable | 3, 1, 2, 2, 1 (r11) | 15 (10, 5) | 183.5k / 71.9k | 33.7 min |
+| drawer | v3.2 (control) | **0/100** (0-3.7) | 92 unreachable (all `too_wide`), 8 perception | 0 x5 (r15) | 15 (10, 5) | 158.3k / 75.9k | 35.5 min |
+| sorter | v3.2 (control) | **0/100** (0-3.7) | 79 unreachable, 12 perception, 5 stuck, 3 grasp_miss, 1 dropped (8 cylinders in) | 0 x5 (r15) | 15 (10, 5) | 163.7k / 67.6k | 31.6 min |
+| rack | v4 (a v4 dev task) | **69/100** (59.4-77.2) | 28 unreachable, 2 not_in_slot, 1 dropped | 17, 16, 0, 15, 17 (r9) | 9 (4, 5) | 134.0k / 37.5k | 17.7 min |
+
+Not counted (stopped by 429): tower/text_v4 rep1, five TESTs at 2/3, no submission (71.2k / 23.0k, 10.9 min);
+sorter/text_v4 rep1, 9 replies, one SUBMIT 0/20 (crashes), its final 0/100 crash (scored by the driver, kept as a
+record; 122.2k / 44.0k, 22.5 min). Totals, all 9 sessions: 1.49M tokens in, 0.53M out, 252 model-minutes; cost **$0**
+(free tier) plus this container's CPU. Per-session details: `results/m4_summary.json` (`python3 m4_summary.py`).
+
+### Against the hypotheses
+
+- **H8 falsified** (v4 mean over the three held-out tasks >= 50; falsified below 20): mean **1.0** (3, 0, 0).
+- **H9 falsified** (v4 minus v3.2 >= 30 points; falsified below 10): **-11.7** (v4 1.0, v3.2 12.7). The sign comes
+  from tower alone, and the swap below shows it is the programs, not the libraries.
+- **H10 holds** (rack on v4 >= 50; falsified below 20): **69/100** (59.4-77.2); milestone 3's model program on v3.2
+  got 0/100 on the same scenes. The model composed `place_in_gap` + edge pinch, so the primitives are usable at
+  this level; what it lost is in the diagnostics below.
+
+### Diagnostics after the runs (no library change; nothing here feeds back into v4) [M]
+
+- **Determinism:** tower/v3.2's reply-11 program re-scored on its 20 dev seeds: 3/20 again, the same label on
+  every seed (`runs/text_v32/.../tower/rep1/diag_dev11_rescore/`). Its 38/100 final against 3/20 on dev is scene
+  variance, not noise in the runner (no planning code reads the clock; no M4 trial hit the 180 s wall limit, the
+  longest took 106 s).
+- **Tower, library swap** (`results/m4_tower_swap/`, 100 final scenes each): the v4 session's program on lib3 3/100
+  (labels identical to lib4); the v3.2 session's program on lib4 40/100 (on lib3 38). The library changes tower by
+  0-2 points; the 35-point gap is between the two programs. The v4 program first moves the widest block to a free
+  spot (three picks instead of two) and grasps every block `at='mid'`.
+- **Rack, reference on the final scenes:** my gate program `programs4/rack.py` 98/100 (2 dropped)
+  (`results/diag_rack_final_v4_reference/`). One change at a time to the model's reply-9 program:
+  slot left to the library (it chose slot 0) 72/100, 28 unreachable; the library's lift (it set 0.03) 71/100,
+  28 unreachable; **`enter_clear` and `hover_clear` in part diameters, as the doc says, 95/100** (3 not_in_slot, 2
+  dropped). The model wrote `enter_clear = sk[...] * plate_diam`, i.e. metres where the doc asks for diameters, 5x
+  too low; every one of the 28 then failed in `reorient` inside `put` with a bare `unreachable`. v4 checks angles and
+  vectors but not this range, and the trace does not say why the turn was unreachable.
+
+### Why the held-out tasks fail (from the traces)
+
+- **drawer: the same API trap in both sessions.** After a second `see()`, both programs call
+  `find('block', exclude=[cabinet])` with the cabinet of the first look; `exclude` compares parts by identity, so the
+  new look's cabinet (the largest block) comes back as the "marker" and `pick_for` refuses it (`too_wide`, 91 and 92
+  of 100). The marker is 16 mm across. The v3.2 program had opened the drawer >= 30 mm in 63/100 scenes by then; the
+  v4 program in 1/100 (median 0.15 mm).
+- **sorter: no reader for holes in a surface.** Both libraries see the sorter box as one `block`. The programs guess
+  the holes at the box centre +- a quarter of its length; on v4 every grasp is refused at planning
+  (`later_unreachable` at the guessed hole) and the program returns its own label; on v3.2 8 cylinders went in,
+  no cube.
+- **tower: square blocks drop.** 43 of 100 for the better program. Hypothesis (one scene, ground truth read by a
+  probe after the runs): on practice seed 95002 the middle block (33.9 mm, 57 g, friction 0.40, the sampler's lowest)
+  is grasped about 40 deg off its faces; the jaws turn it square and it slips on the lift (gap 33.3 -> 27.2 mm).
+  v4 chooses face-square jaws only for blocks longer than 8 cm. Falsifier: the same program with face-square jaws
+  still drops it on 95002. Not run: it would be tuning on a held-out task.
+- **The new primitives were barely used.** No held-out program called `reorient`, `look_held`, `place_in_gap` or
+  `drop_robot`; sorter/v4 used `outline_circle` once (to tell the cylinder from the cube). Every held-out object was
+  read as a `block`. What the three tasks needed (face-square grasps of small blocks, pulling and pushing a part on a
+  slide, holes in a top surface, turning a part to a hole's yaw) is not in v4.
+
+### Reading
+
+v4's primitives are generic within the family they were made from: rack went from 0/100 (v3.2, milestone 3) to 69,
+and to 95 with one unit fix, against 98 for my own program. They did not carry over to three new kinds of task
+(stacking, an articulated drawer, a shape sorter), where v4 and v3.2 scored the same (1.0 vs 12.7, the difference
+being one program). A library grown from five development tasks covers what those tasks need, the same finding as
+library learning from tasks (DreamCoder, LILO: abstractions are only as wide as the tasks they are mined from).
+
+Two of the largest losses were API traps, not missing skills: units (rack, 26 points) and identity in `exclude`
+(drawer, 91-92% of scenes in both conditions). Each is a few lines and helps every task; v4's argument checks covered
+angles but not these. One session per cell is also too few: tower on v4 went 2/3 on practice five times in rep1 and
+0/3 nine times in rep2, and the library swap shows a 35-point difference with no library effect.
+
+Next (hypotheses for the owner's choice; drawer, tower and sorter are no longer held out, so a v5 built from them
+must be tested on a new sealed set): (1) self-explaining checks for unit-like arguments (clearances in diameters,
+speeds, heights), `exclude` and `near` that match parts across looks by overlap, and a reason on every
+`unreachable` (which constraint failed); (2) primitives for the new families: holes and openings in a surface,
+face-square grasps of small blocks, pull/push along a slide; (3) three sessions per cell. Falsifier for (1): on a new
+sealed set, the share of failures that are API traps (wrong units, stale parts, unexplained unreachable) does not
+fall below a third of milestone 4's.

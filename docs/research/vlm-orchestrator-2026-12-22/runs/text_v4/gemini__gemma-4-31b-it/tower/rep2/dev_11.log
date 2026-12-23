@@ -1,0 +1,48 @@
+seed 95103: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 6.6
+seed 95100: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 27.62
+seed 95102: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 26.6
+seed 95104: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 27.45
+seed 95101: grasp_miss  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 19.5
+seed 95105: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 27.19
+seed 95106: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 25.1 sim_time_s 26.78
+seed 95109: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 26.67
+seed 95107: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 90.0 sim_time_s 32.43
+seed 95110: dropped  levels 2 off_mid_mm None off_top_mm None max_tilt_deg 0.1 sim_time_s 42.74
+seed 95108: perception  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 13.1
+seed 95111: unreachable  levels 2 off_mid_mm 18.2 off_top_mm None max_tilt_deg 0.1 sim_time_s 37.15
+seed 95113: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 6.9
+seed 95115: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 26.57
+seed 95114: perception  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 90.0 sim_time_s 6.7
+seed 95116: dropped  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 5.9
+seed 95112: perception  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 33.9 sim_time_s 33.89
+seed 95118: unreachable  levels 2 off_mid_mm 11.0 off_top_mm None max_tilt_deg 0.1 sim_time_s 36.83
+seed 95119: perception  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 0.0 sim_time_s 6.7
+seed 95117: time_limit  levels 1 off_mid_mm None off_top_mm None max_tilt_deg 90.0 sim_time_s 57.76
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 4,
+  "unreachable": 2,
+  "grasp_miss": 1,
+  "dropped": 12,
+  "time_limit": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 29.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_11.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 95100
+ }
+}
