@@ -123,8 +123,13 @@ def _post(model, method, body, timeout=900):
 
 
 def call_model(model, messages, frames, log_path):
+    """One model call with retries. A 429 (the free tier's per-minute token quota) is retried up to 12 times, each
+    retry after a backoff and then a turn in the cross-run queue (wait_turn), so that the retries of parallel runs
+    do not race each other for the same minute's quota (milestone 4: four parallel runs of ~15k-token requests hit
+    429 five times in a row when retries bypassed the queue). Other errors: 6 attempts, as before."""
     body = _body(messages, frames)
-    for attempt in range(6):
+    n429 = 0
+    for attempt in range(18):
         t0 = time.time()
         try:
             out = _from_gemini(_post(model, 'generateContent', body), model)
@@ -140,7 +145,16 @@ def call_model(model, messages, frames, log_path):
             print(f'  model call failed (attempt {attempt + 1}): {code} {detail}', flush=True)
             if code in (400, 401, 402, 403, 404):
                 raise SystemExit(f'model call refused: {code} {detail}')
-            time.sleep(min(300, 15 * 2 ** attempt))
+            if code == 429:
+                n429 += 1
+                if n429 > 12:
+                    raise SystemExit('model call failed: 429 13 times')
+                time.sleep(min(120, 15 * 2 ** min(n429 - 1, 3)))
+                wait_turn(model)
+                continue
+            if attempt - n429 >= 5:
+                break
+            time.sleep(min(300, 15 * 2 ** (attempt - n429)))
     raise SystemExit('model call failed 6 times')
 
 
