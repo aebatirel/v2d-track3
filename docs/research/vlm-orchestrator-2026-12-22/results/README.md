@@ -58,6 +58,27 @@ state showed 0/0; `recover_final.py` moved them back and recorded the scores (th
 re-run; the empty folders left in the kit were removed). (2) My wait-for-the-previous-final loop matched the
 seeds entry's "final" key, so the three finals ran at the same time (no scene came near the 180 s wall limit).
 
+## Gates for library v3.2 (milestone 3, before any milestone-3 model run)
+
+v3.2 (grown on pour and slot, which are no longer held out): flat `Part` attributes and two-way records; `orient=
+('axis', az)` and `across()`; errors that say what to do; `place_in_slot` and `pour_plan`/`pour_into` ported from
+the v2 reference programs; `put` rises above the part's top before folding away. Same command as above with
+`--task <t>_lib --seed0 <dev seed0>` and `programs3/<t>.py`.
+
+First try (`gate_*_dev_v32_try1/`, kept): slot 17/20, pour 20/20, mug 20/20, lid 20/20. The three slot failures:
+one scene where board B had seated but my port returned 'not_seated' from the descent's held-up flag (the v2
+reference ignores it), and two where boards took their centre, top, length and axis from the generic blob instead
+of the board finder; the v2 reference program succeeded on all three seeds. Fixed both (library, not the gate
+program), then ran every gate again on the code that is frozen:
+
+- `gate_slot_dev_v32/`: [M] slot 20/20, slot_err_mm median 0.90 (max 1.00), cross_err_deg median 0.70 (max 2.00)
+- `gate_pour_dev_v32/`: [M] pour 20/20, poured_frac median 1.00 (max 1.00), spilled_frac median 0.00 (max 0.00)
+- `gate_mug_dev_v32/`: [M] mug 20/20, place_err_mm median 12.95 (max 25.30), handle_err_deg median 1.05 (max 5.50)
+- `gate_lid_dev_v32/`: [M] lid 20/20, seat_offset_mm median 1.30 (max 2.80), aside_err_mm median 2.15 (max 5.80)
+
+All four gates passed (>= 18/20); the library is frozen as v3.2 at the commit that adds this section. Only now are
+rack's simulation, scoring and reference program read.
+
 ## Milestone 2: held-out tasks and the video as the only goal (2026-12-22)
 
 Gemma 4 31B, Gemini API free tier ($0; some calls got HTTP 429 and went through on retry), cloud CPU. Library v3.1

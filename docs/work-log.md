@@ -5725,3 +5725,16 @@ arm and a no-policy replay floor to stage B.
   person's other hand moved; requiring a pot handle); slot hit v3.1 gaps (no board orientation; `turn_to`'s error
   becomes 'perception' in `pick_for`; nested `part.board[...]` fields vs the flat `see` trace; `getattr` refusals);
   pour had no tilt skill. Slot under v3.1 (0) is below v2b's 18 with the same model.
+
+### 2026-12-23 — VLM orchestrator milestone 3: library v3.2 built from the pour and slot gaps, gates, frozen (cloud CPU, $0)
+- Owner chose "fix library gaps". Plan fixed first (PLAN.md "Milestone 3", commit 1f79326c), with a short review:
+  Code as Policies (primitives bound what a model can write), Olausson et al. ICLR 2024 (repair limited by
+  feedback quality), Anthropic's tool-design guidance (specific errors, consistent structures). Rack chosen as the
+  held-out task; my partial exposure (25 lines of sim/rack.py on 2026-12-15, the audit's plate example) is stated
+  in the plan.
+- Read programs/v2/{slot,pour}.py (pour and slot are now dev tasks). v3.2: flat Part attributes + two-way records,
+  orient by axis + across(), honest ValueErrors, place_in_slot and pour_plan/pour_into ported from the v2
+  references, put rises above the part's top before folding (the put-back knocked the poured cup over otherwise).
+- [M] first gate try: slot 17/20 (one false 'not_seated' from the descent flag; two from blob vs board-finder
+  geometry; the v2 reference passed all three seeds), pour/mug/lid 20/20. After both library fixes, all four
+  gates again on the frozen code: slot 20/20, pour 20/20, mug 20/20, lid 20/20.

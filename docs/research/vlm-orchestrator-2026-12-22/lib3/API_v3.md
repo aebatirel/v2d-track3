@@ -1,4 +1,4 @@
-# Action library v3.1: reference for writing SO-101 task programs
+# Action library v3.2: reference for writing SO-101 task programs
 
 A task program is one Python module with a function `run(r, sk, **options)`. It receives:
 
@@ -21,13 +21,19 @@ The library does the geometry; the program makes the task's decisions:
 1. **See:** `sc = see(r)` gives typed parts. Choose them by kind and relation (`sc.find('cup')`, the tray, the one
    nearest to something).
 2. **Say where a part goes:** a `Place` (`place_in(container, part, ...)`, `place_on(base, part, ...)`,
-   `place_aside(r, part, dist, ...)`, `place_at(xy, ...)`), with an orientation goal if the task has one (`orient=('handle', 0.0)`: the handle ends pointing at +x).
+   `place_aside(r, part, dist, ...)`, `place_at(xy, ...)`, `place_in_slot(board, part, ...)`), with an orientation
+   goal if the task has one (`orient=('handle', 0.0)`: the handle ends pointing at +x; `orient=('axis', az)`: the
+   part's long axis ends along az). Or an action that is not a placing: `pour_plan(source, target, ...)`.
 3. **Pick for that place:** `held, why = pick_for(r, part, place)`. The library searches the grasp (side, azimuth,
    height) so that every pose of the place is reachable with it, keeps the jaws clear of handles, and retries from
    the other side after looking again.
 4. **Put:** `why = put(r, held, place)`: up, across, check it is still held, down at the place's speed, wait, let
    go, fold the arm away.
 5. **Check:** `check_in(r, kind, place)` looks again.
+
+A request that cannot work (an orientation goal the part has no feature for, pouring from something that is not a
+cup, a board with no slot seen) raises `ValueError` with a message that says what to use instead: read it in the
+traceback.
 
 Every function below lists what it **needs**, what it **does**, when it **ends**, how it is **checked** and its
 **failure labels**.
@@ -57,16 +63,24 @@ Every function below lists what it **needs**, what it **does**, when it **ends**
 | `tray` | low (top < 4.5 cm) and long (> 9 cm), with no round rim and no knob: a basket, a box | `inside`: `center` (xy, middle of the walls' top band), `size` (xy extent) |
 | `block` | anything else | |
 
-- Every `Part` has `kind`, `center` (xy; a cup's rim centre, a lid's knob centre, a tray's inside middle), `top`
-  (a cup's rim height), `length`, `width`, `axis`, `n` (points), `P` (its points), `radius` (cup: outer; lid:
-  plate; else half the width).
+- **Every `Part` has every one of these attributes** (None where it does not apply): `kind`, `center` (xy; a cup's
+  rim centre, a lid's knob centre, a tray's inside middle), `top` (a cup's rim height), `length`, `width`, `axis`
+  (xy unit vector of the long side), `az` (its azimuth, rad, in (-pi/2, pi/2]), `normal` (xy unit vector across
+  the long side; a board's face normal), `radius` (cup: outer; lid: plate; else half the width), `n` (points), `P`
+  (its points), `rim`, `handle`, `knob`, `board`, `inside` (the records in the table), `slot` (board: xy of the
+  slot seen in its top edge), `gap` (board: width of that gap, m). The records read both ways: `cup.rim['outer']`
+  and `cup.rim.outer`. The `see` event in the trace prints the same names.
 - **Ends:** at once. **Check:** a `see` event in the log lists every part with its measurements.
 - `Scene`: `.parts` (largest first), `.all(kind=None)`, `.find(kind=None, near=None, within=None, exclude=())` (the
   largest of that kind, or the nearest to `near` within `within` m; None if none), `.P`, `.rgb`.
 - Parts taller than `z_cut` are cut at that height (the folded arm can sit above them). `roi`: (x0, x1, y0, y1).
 
 `turn_to(part, feature='handle', az=0.0)` → the turn (rad, about the vertical, applied while carrying) that points
-the part's feature at azimuth `az`. Raises `ValueError` if the part has no such feature.
+the part's feature at azimuth `az`: `'handle'` (a cup's handle) or `'axis'` (the part's long axis lies along `az`,
+either way round). Raises `ValueError` if the part has no such feature.
+
+`across(part)` → the azimuth square to the part's long axis: `orient=('axis', across(a))` makes the held part cross
+`a`.
 
 ## Places
 
@@ -121,6 +135,8 @@ height `z` (default the table); `hover` default `z + 0.04`.
 - `held.plan.info`: `turn` (the carry's turn for the orientation goal), `target` (xy for the part's body).
 - `ref_z`: the height of the part's reference point, if you know it better than the library (by default: 0 for parts
   on the table, the plate's underside for a lid).
+- `place` may also be a `SlotPlace` (from `place_in_slot`) or a `PourPlan` (from `pour_plan`): the grasp is then
+  chosen for the insertion or the pour (see below).
 - grab_options (v2's `pick`): `lift=0.015`, `close_s=0.5`, `check_before_lift=False`, `track_max=0.006` (None:
   do not judge by the tracking error, e.g. a part that hangs), `set_down=0.002`. For a `lid` (held by its knob,
   it hangs) the defaults are `track_max=None`, `check_before_lift=True`, `close_s=0.4`.
@@ -129,12 +145,40 @@ height `z` (default the table); `hover` default `z + 0.04`.
 - **Needs:** a part held by `pick_for` for this place.
 - **Does:** up, across at the place's hover height (over its obstacles), turning to the orientation goal; checks
   the part is still in the jaw; lowers it at the place's descent speed to its set-down height; waits `wait` s;
-  opens, goes up and folds the arm away. `relax=True`: first stop pushing (after an insertion).
+  opens, rises above the part's top and folds the arm away. `relax=True`: first stop pushing (after an insertion).
   `compliant=True`: the descent gives way sideways and stops if held up (for a fit with play: it slides into a
   lead-in). `search_axis` (a unit xy vector): if held up, back up and retry shifted along it (an insertion into a
   slot you can only see roughly).
 - **Ends:** with the arm folded. **Check:** `check_holding` after the carry (logged), the lowering's own log
   (`seated`, offset; `seated` is None for a plain descent). **Label:** `'dropped'`.
+
+### Inserting into a slot
+
+`place_in_slot(board, part, thickness=None, align=None, profile=None, T=None, verify=True)` → `SlotPlace`
+- **Needs:** `board`: a `board` part whose slot is seen in its top edge (`board.slot` not None, else `ValueError`);
+  `part`: a board standing on the table whose slot opens at its bottom edge.
+- **Does:** with `pick_for(r, part, sp)`: grips the part near its top edge, off centre (fingers clear of `board`),
+  jaws across its faces, every pose of the insertion reachable. With `put(r, held, sp)`: lifts it straight up,
+  carries it above the slot turned across `board` (90 degrees), holds it `align` above its seat, looks again and
+  corrects the offset, goes down (`profile` = (s, h_over_h0), its shape; `T` its duration, s) giving way sideways
+  and searching along `board`'s axis if held up, until its bottom edge reaches the table; releases; with `verify`,
+  checks the crossing with the camera and straightens it if it turned.
+- `thickness`: the boards' thickness (give the task's value). `align`: default the board's height.
+- **Ends:** with the arm folded. **Check:** `aligned`, `put` (`held_up`, `searches`), `crossing` events.
+  **Label** (from `put`): `'dropped'`. The camera check after the release is logged (`crossing`), not judged.
+
+### Pouring
+
+`pour_plan(source, target, peak_deg=None, profile=None, T=None, lip_above=0.025, lip_out=0.6)` → `PourPlan`
+- **Needs:** two `cup` parts: `source` (holds what is poured) and `target`.
+- **Does:** with `pick_for(r, source, pp)`: grasps the cup at mid-height, jaws closing tangentially, on the side and
+  with the largest peak tilt for which the whole pour is reachable. With `pour_into(r, held, pp)`: lifts the cup,
+  carries its lip over the target (`lip_above` m above its rim, `lip_out` target radii from its axis, on the arm's
+  side), tilts about the lip with `profile` = (s, tilt_over_peak) over `T` s (default: up in the first third, hold,
+  back in the last third, 5 s) up to `peak_deg` (default: the largest of 100, 98, ... 92 deg the arm can reach),
+  comes back upright and returns to carry height above where the cup stood. Then put it down:
+  `put(r, held, place_at(source.center))`.
+- **Ends:** `pour_into` returns None with the cup held upright. **Check:** the `poured` event (peak, time, tracking).
 
 `check_in(r, kind, place, within=0.03)` → `dict(ok, offset_mm)`: looks again; is a part of that kind within
 `within` m of the place's xy? Logged. (A lid or a cup changes kind when a lid comes off: a pot with its lid is a
@@ -173,6 +217,8 @@ Use these only when the parts above cannot say what the task needs.
   `r.hold(T)`, `r.open(gap)`, `r.home()`, `r.show(rgb, polys, texts)`.
 - Geometry: `topdown_R(az)`, `rot(axis, a)`, `wrap(a)`, `radial(xy)`, `tangent(xy)`, `circle_pts(c, r, z)`,
   `min_jerk(s)`. Constants: `PAD_HALF_H` (0.0165), `MAX_GRASP_WIDTH` (0.08), `HOME`, `WORKSPACE`.
+
+Return only `None` or a string label from `run`.
 
 ## Example (a part into a tray)
 
