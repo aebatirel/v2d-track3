@@ -35,6 +35,13 @@
     task text, 4 at a time (tower/drawer/sorter on `text_v4` and `text_v32`, rack on `text_v4`), then the finals.
     Outputs `runs/text_v4/...` and `runs/text_v32/gemini__gemma-4-31b-it/{tower,drawer,sorter}/rep1`. $0.
     If the container restarts, the driver dies: keep the partial runs (`ABORTED.md`) and re-run as rep2.
+  - [M] So far (09:40 UTC): rack v4 done, best SUBMIT 17/20 (M3 on v3.2: 0/100 final); drawer v4 done, 5 SUBMITs
+    0/20 (crash, then `unreachable`: the marker is read as a block too wide for the jaws, `too_wide`).
+    tower v4 and sorter v4 rep1 were **stopped by HTTP 429** (6 failed attempts; four parallel ~15k-token
+    sessions; retries bypassed the queue): `ABORTED.md` in each, not counted. Fix b485e18b (a 429 retry waits its
+    turn in the cross-run queue, up to 12 times); the v3.2 controls started on it. Re-runs as rep2 (`run_m4_rep2.sh`,
+    log `runs/m4_rep2_driver.log`, commit 0900d184) running since 09:06 UTC, then their finals.
+  - Controls so far: tower v3.2 SUBMIT 3/20, 1/20; drawer v3.2 0/20 x2; sorter v3.2 0/20 (NameError in the program).
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

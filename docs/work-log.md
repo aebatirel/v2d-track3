@@ -5822,3 +5822,21 @@ arm and a no-policy replay floor to stage B.
   `text_v4` (lib4, API_v4.md, specs4/common4.md); new tasks run by `run_trials4.py` with sk {}; the static check
   allows only the condition's library.
 - Launch: `nohup ./run_m4.sh > runs/m4_driver_rep1.log` (cloud container, 4 sessions at a time, Gemini free tier, $0).
+
+## 2026-12-23 09:40 UTC — M4 runs in progress: two sessions stopped by 429, re-run as rep2
+- [M] rack/text_v4 rep1 done (08:36): SUBMITs 17, 16, 0, 15, 17 /20; best reply 9 (`place_in_gap` with the sk
+  numbers, `look=True`). M3's rack on v3.2 was 0/100 on the finals.
+- [M] tower/text_v4 rep1: five TESTs at 2/3 (practice scene 3 `dropped`: the middle block slipped in the jaws,
+  gap 33.3 -> 27.2 mm, jaws at -47.8 deg), then reply 6 got HTTP 429 six times and the runner (162714f4) stopped it,
+  no submission. sorter/text_v4 rep1: stopped the same way at reply 10 (one SUBMIT, 0/20, NameError). Cause: four
+  parallel sessions of ~15k-token requests on a ~16k/min quota, and retries that bypassed the cross-run queue.
+  Both kept with `ABORTED.md`, not counted.
+- Fix (infrastructure only), b485e18b: a 429 retry backs off and then takes a turn in the cross-run queue, up to 12
+  times. Offline test with a fake model call: 3 x 429 then success, 3 queue turns. The three v3.2 controls started
+  on this code (their `state.json` records b485e18b).
+- Re-runs: `run_m4_rep2.sh` (commit 0900d184), tower and sorter on text_v4 as rep2, 2 at a time, then their
+  finals; log `runs/m4_rep2_driver.log`, started 09:06:42 UTC.
+- [M] drawer/text_v4 rep1 done (09:06): SUBMITs 0/20 x5 (crash x1, then `unreachable` x4: the program picks the
+  marker with `pick_for`, which refuses it as `too_wide`; see `feedback_15.txt`).
+- [M] The 20-crash submissions are program errors (NameError 'TEST', a shape mismatch), not wall-clock limits
+  (load average < 1 on 4 CPUs).
