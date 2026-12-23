@@ -13,6 +13,16 @@
   trace); pour lacks a tilt skill. Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
 - Next (owner's call): v3.2 fixing those gaps, tested on a new held-out task (pour and slot are no longer held out
   once v3.2 is built from them); and for V, a separate "what matters in the video" step before the program.
+- Milestone 3 ("fix library gaps", 2026-12-23, $0), in progress. Plan: PLAN.md "Milestone 3" (1f79326c).
+  - [M] Library v3.2 frozen (a3946f8e): flat attributes, orient by axis, honest errors, place_in_slot,
+    pour_plan/pour_into. Gates on dev seeds: slot 20/20, pour 20/20, mug 20/20, lid 20/20 (first try slot 17/20,
+    kept as `_try1`).
+  - Held-out task rack: spec `specs3/rack.md` (3ae1e9ca), written after the freeze. v3.2's see() shows the rack and
+    the plate only as `block`s (probe); a library limit, recorded, not fixed.
+  - Running since 05:39 UTC: `run_m3.sh` (Gemma 4 31B, condition `text_v32`: rack, pour, slot dev sessions in
+    parallel, then the finals). Logs `runs/m3_driver.log`, `runs/dev_<t>_text_v32_rep1.log`. If the container dies:
+    re-run `./run_m3.sh` from `docs/research/vlm-orchestrator-2026-12-22/` (a dev session in a fresh rep folder).
+  - Then report against H6 (pour, slot >= 50/100 each) and H7 (rack >= 50).
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
