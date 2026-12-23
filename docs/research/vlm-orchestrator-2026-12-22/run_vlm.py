@@ -13,6 +13,10 @@ no goal, no scoring rules, no sk; the feedback hides the judge: a failed scene r
 demonstration' unless the program itself returned the label, crashed or ran out of time). Everything is saved under runs/<cond>/<model>/<task>/rep<k>/: the prompt,
 every request, raw response, program, check, trials and the feedback sent back. The model sees only the feedback
 text: scorer result fields and a trace of its own program's logged events (diagnostics=False: no ground truth).
+
+Milestone 4: condition text_v4 (task text, library v4: lib4/API_v4.md, specs4/common4.md); the held-out tasks
+tower, drawer, sorter are task modules outside the kit (sealed/m4_tasks/<task>.py, run by run_trials4.py with
+harness4.py; their texts are specs4/<task>.md; sk is empty). text_v32 on them is the v3.2 control.
 """
 import argparse
 import base64
@@ -39,32 +43,47 @@ SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200),      # PLAN.md; ne
          'pour': dict(practice=90000, dev=90100, final=90200),
          'lid': dict(practice=91000, dev=91100, final=91200),
          'slot': dict(practice=92000, dev=92100, final=92200),
-         'rack': dict(practice=94000, dev=94100, final=94200)}       # milestone 3, held out
+         'rack': dict(practice=94000, dev=94100, final=94200),       # milestone 3, held out
+         'tower': dict(practice=95000, dev=95100, final=95200),      # milestone 4, held out (sealed builder)
+         'drawer': dict(practice=96000, dev=96100, final=96200),
+         'sorter': dict(practice=97000, dev=97100, final=97200)}
+SEALED = os.path.abspath(f'{HERE}/../../../sealed/m4_tasks')
+NEW_TASKS = {'tower', 'drawer', 'sorter'}         # task modules outside the kit: run_trials4.py, sk = {}
 # condition: (task spec, sk mode, common part)
 CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
          'video': ('{task}_video_only.md', None, 'common.md'),
          'video_goal': ('{task}_video_goal.md', None, 'common_video_goal.md'),
-         'text_v32': ('{task}.md', 'full', 'common.md')}    # milestone 3: as text, on library v3.2
+         'text_v32': ('{task}.md', 'full', 'common.md'),    # milestone 3: as text, on library v3.2
+         'text_v4': ('{task}.md', 'full', 'common4.md')}    # milestone 4: as text, on library v4
+LIBS = {'text_v4': ('lib4', 'lib4/API_v4.md', 'API_v4.md')}   # (module, doc, its name); other conditions: v3
+LIB_V3 = ('lib3', 'lib3/API_v3.md', 'API_v3.md')
 HIDE_JUDGE = {'video_goal'}
 FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
           'slot': 'frames/ep24_cam_a'}
 GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/{}:{}'
 PY = sys.executable
-check_program.ALLOWED_MODULES = check_program.ALLOWED_MODULES | {'lib3'}
+BASE_MODULES = set(check_program.ALLOWED_MODULES)
+check_program.ALLOWED_MODULES = BASE_MODULES | {'lib3'}
+
+
+def use_lib(cond):
+    """The static check allows the condition's library only (lib3, or lib4 under text_v4)."""
+    check_program.ALLOWED_MODULES = BASE_MODULES | {LIBS.get(cond, LIB_V3)[0]}
 
 
 def check3(src):
-    return check_program.check(src, api='v2')          # v2 rules; lib3 (and actions2) importable
+    return check_program.check(src, api='v2')          # v2 rules; the condition's library (and actions2) importable
 
 
 def prompt(task, cond):
     spec_file, sk_mode, common_file = CONDS[cond]
-    common = open(f'{HERE}/specs3/{common_file}').read()
-    api = open(f'{HERE}/lib3/API_v3.md').read()
-    spec = open(f'{HERE}/specs3/{spec_file.format(task=task)}').read()
-    user = f'{common}\n\n---\n\n# API_v3.md\n\n{api}\n\n---\n\n{spec}\n\n---\n\n'
+    common = open(f'{HERE}/{"specs4" if common_file == "common4.md" else "specs3"}/{common_file}').read()
+    _, api_file, api_name = LIBS.get(cond, LIB_V3)
+    api = open(f'{HERE}/{api_file}').read()
+    spec = open(f'{HERE}/{"specs4" if task in NEW_TASKS else "specs3"}/{spec_file.format(task=task)}').read()
+    user = f'{common}\n\n---\n\n# {api_name}\n\n{api}\n\n---\n\n{spec}\n\n---\n\n'
     if sk_mode:
-        sk = json.load(open(f'{KIT}/skill_{task}.json'))['main']
+        sk = {} if task in NEW_TASKS else json.load(open(f'{KIT}/skill_{task}.json'))['main']
         if sk_mode == 'no_task_name':
             sk = {k: v for k, v in sk.items() if k != 'task_in_video'}
         user += f'# `sk` for this task (JSON)\n\n```json\n{json.dumps(sk, separators=(",", ":"))}\n```\n\n'
@@ -143,6 +162,16 @@ def wait_turn(model, gap=GEMINI_GAP_S):
 
 
 def run_trials(task, program, seed0, n, out):
+    if task in NEW_TASKS:                              # outside the kit: harness4 via run_trials4 (same robot API)
+        cmd = [PY, f'{HERE}/run_trials4.py', '--task', f'{SEALED}/{task}.py', '--program', os.path.abspath(program),
+               '--n', str(n), '--seed0', str(seed0), '--workers', str(min(4, n)), '--out', out, '--api', 'v2',
+               '--time_limit', str(TIME_LIMIT), '--wall_limit', str(WALL_LIMIT)]
+        env = dict(os.environ, MUJOCO_GL='egl', PYTHONDONTWRITEBYTECODE='1')
+        with open(out + '.log', 'w') as lf:
+            p = subprocess.run(cmd, cwd=HERE, env=env, stdout=lf, stderr=subprocess.STDOUT,
+                               timeout=n * WALL_LIMIT / min(4, n) + 600)
+        res = [json.loads(l) for l in open(f'{out}/trials.jsonl')] if os.path.exists(f'{out}/trials.jsonl') else []
+        return sorted(res, key=lambda x: x['seed']), p.returncode
     cmd = [PY, '-m', 'sim.run_trials', '--task', f'{task}_lib', '--n', str(n), '--seed0', str(seed0), '--workers',
            str(min(4, n)), '--out', out, '--opt', f'program={json.dumps(os.path.abspath(program))}', 'strict=true',
            f'time_limit={TIME_LIMIT}', f'wall_limit={WALL_LIMIT}', 'diagnostics=false', 'api="v2"']
@@ -244,6 +273,7 @@ def _rev(path):
 def count(a):
     """Input tokens of the first request and of a full-size compact request (the gate program and a SUBMIT
     feedback made from the gate's trials), with Gemini's countTokens (free)."""
+    use_lib(a.cond)
     first, frames = prompt(a.task, a.cond)
     like = a.task if os.path.exists(f'{HERE}/programs3/{a.task}.py') else 'lid'   # held-out tasks: lid's sizes
     code = open(f'{HERE}/programs3/{like}.py').read()
@@ -265,6 +295,7 @@ def dev(a):
     if os.path.exists(f'{out}/state.json'):
         raise SystemExit(f'{out} exists: runs are never overwritten')
     os.makedirs(out, exist_ok=True)
+    use_lib(a.cond)
     first, frames = prompt(a.task, a.cond)
     hide = a.cond in HIDE_JUDGE
 
@@ -277,7 +308,7 @@ def dev(a):
     sd = SEEDS[a.task]
     state = dict(model=a.model, task=a.task, cond=a.cond, rep=a.rep, protocol='v3 (v2b loop)',
                  seeds=dict(sd, n_practice=N_PRACTICE, n_dev=N_DEV), frames=frames and [f[1] for f in frames],
-                 replies=[], started=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 library=LIBS.get(a.cond, LIB_V3)[0], replies=[], started=time.strftime('%Y-%m-%d %H:%M:%S'),
                  code_version=dict(repo=_rev(HERE), kit=_rev(KIT)))
     json.dump(first, open(f'{out}/prompt.json', 'w'), indent=1)
     tests = submits = 0

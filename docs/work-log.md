@@ -5801,3 +5801,24 @@ arm and a no-policy replay floor to stage B.
 - Freeze: lib4 + API_v4.md + programs4 at the commit that adds the v4 gates section to results/README.md.
 - Next: read the sealed tasks and review their specs for factual errors (record any change), extend run_vlm.py for
   tasks outside the kit, then 7 Gemma 4 31B sessions (3 held-out x {v4, v3.2} + rack on v4), finals, H8-H10.
+
+## 2026-12-23 — M4: sealed tasks read and reviewed; runner extended; 7 sessions launched
+- Read after the v4 freeze: `sealed/m4_tasks/REPORT.md` and the three tasks (manifest verified with
+  `sha256sum -c`): `tower` (stack three square blocks, widest at the bottom, centred within 10 mm), `drawer` (pull a
+  free-standing cabinet's drawer open by its knob, put a marker in across it, push it closed, cabinet moved < 15 mm),
+  `sorter` (cube and cylinder through their own holes in a shape-sorter lid; the cube must be turned within ~7.7 deg
+  of its square hole). Builder's oracles (ground truth) 20/20 each on dev seeds.
+- Review of the task texts against their modules' samplers and scorers (sizes, ranges, clearances, labels): no
+  factual error found; texts copied unchanged to `specs4/`. The scorer's list fields (true final poses) never reach
+  the model (`_measurements` drops lists and dicts); the shown fields are the documented scalar measurements.
+- [M] Plumbing check (a look-only program through `run_vlm.run_trials` on each task's 3 practice scenes): runs,
+  labels and feedback as expected. v4's `see()` reads every object of the three new tasks as `block` (no v4 kind
+  fits a stacking block, cabinet, marker, sorter box, cube or cylinder): the model must work from block geometry.
+  Recorded, not changed (v4 is frozen; the tasks are held out).
+- [M] countTokens (free): text_v4 first 10.2-10.7k, compact estimate 12.5-13.0k; text_v32 first 7.3k. M3's real
+  requests reached first + 4.2k, so v4 requests may reach ~15k of the free tier's 16k per minute (risk recorded:
+  a request over the limit stops its session after the retries; its best submission is still scored).
+- `run_vlm.py`: seeds tower 95000/95100/95200, drawer 96000/96100/96200, sorter 97000/97100/97200; condition
+  `text_v4` (lib4, API_v4.md, specs4/common4.md); new tasks run by `run_trials4.py` with sk {}; the static check
+  allows only the condition's library.
+- Launch: `nohup ./run_m4.sh > runs/m4_driver_rep1.log` (cloud container, 4 sessions at a time, Gemini free tier, $0).
