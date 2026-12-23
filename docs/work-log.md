@@ -5759,3 +5759,15 @@ arm and a no-policy replay floor to stage B.
   model's hand-built brim grasp + `place_at(orient=('axis', ...))` carries to unreachable targets; the plate never
   leaves the table. Library errors that still need words: `orient=('axis', vector)` (numpy TypeError), iterating a
   Part, calling a GraspPlan. Report in results/README.md "Milestone 3".
+
+### 2026-12-23 — VLM orchestrator milestone 4: generic primitives, sealed held-out tasks (cloud CPU, $0)
+- Owner: "Build generic primitives". Plan fixed first (PLAN.md "Milestone 4", 5772c929): review (Code as Policies;
+  CaP-X, ICML 2026, arXiv 2603.22435: hand-made abstractions help coding agents, removing them hurts; DreamCoder/
+  LILO: grow the library from what recurs across solved programs; ReKep: a geometric task-independent layer).
+  Library v4 = v3.2 + seven generic primitives, each a pattern recurring in the reference programs; gates on all
+  five dev tasks (rack now a dev task); three new held-out tasks built by a separate agent from a brief that says
+  nothing about v4 (`m4_task_builder_brief.md`), committed unread before the freeze. H8 (held-out mean >= 50), H9
+  (v4 - v3.2 >= 30), H10 (rack on v4 >= 50).
+- `harness4.py` / `run_trials4.py`: runner for task modules outside the kit (kit robot, sim start, program loader
+  imported read-only). [M] Parity: kit rack + v2 reference, seeds 94050-94052, identical to the kit harness (3/3,
+  same slot, lean, bottom, sim time).

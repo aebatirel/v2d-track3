@@ -236,8 +236,8 @@ programs, each named with the dev programs that use it:
 - Disclosed limits: the builder is another instance of the same model, and the brief names the object kinds the
   kit can build; tasks may share object kinds with the dev tasks (that is the point of composition). I review each
   task text after the freeze only for errors of fact against its code, and record any change.
-- Seeds: held-out task k (1-3) practice 9k000+k·1000... set in the brief: task 1 95000/95100/95200, task 2
-  96000/96100/96200, task 3 97000/97100/97200 (practice 3, dev 20, final 100).
+- Seeds (practice / dev / final first seed; 3, 20 and 100 scenes): task 1 95000/95100/95200, task 2
+  96000/96100/96200, task 3 97000/97100/97200.
 - New tasks run through `harness4.py` / `run_trials4.py` (the kit's robot, simulation start and program loader,
   imported read-only; scoring by the task's own `finish`), checked first for parity on the kit's rack task.
 
