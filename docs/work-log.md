@@ -5837,6 +5837,8 @@ arm and a no-policy replay floor to stage B.
 - Re-runs: `run_m4_rep2.sh` (commit 0900d184), tower and sorter on text_v4 as rep2, 2 at a time, then their
   finals; log `runs/m4_rep2_driver.log`, started 09:06:42 UTC.
 - [M] drawer/text_v4 rep1 done (09:06): SUBMITs 0/20 x5 (crash x1, then `unreachable` x4: the program picks the
-  marker with `pick_for`, which refuses it as `too_wide`; see `feedback_15.txt`).
+  'marker' from a second look with `find('block', exclude=[cabinet])`, `cabinet` being a part of the first look;
+  `exclude` compares by identity, so the new look's cabinet (the largest block) is returned and `pick_for` refuses
+  it, `too_wide`; the real marker is 16 mm across; see `feedback_15.txt` and `program_15.py`).
 - [M] The 20-crash submissions are program errors (NameError 'TEST', a shape mismatch), not wall-clock limits
   (load average < 1 on 4 CPUs).
