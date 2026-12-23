@@ -13,17 +13,15 @@
   trace); pour lacks a tilt skill. Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
 - Next (owner's call): v3.2 fixing those gaps, tested on a new held-out task (pour and slot are no longer held out
   once v3.2 is built from them); and for V, a separate "what matters in the video" step before the program.
-- Milestone 3 ("fix library gaps", 2026-12-23, $0), in progress. Plan: PLAN.md "Milestone 3" (1f79326c).
-  - [M] Library v3.2 frozen (a3946f8e): flat attributes, orient by axis, honest errors, place_in_slot,
-    pour_plan/pour_into. Gates on dev seeds: slot 20/20, pour 20/20, mug 20/20, lid 20/20 (first try slot 17/20,
-    kept as `_try1`).
-  - Held-out task rack: spec `specs3/rack.md` (3ae1e9ca), written after the freeze. v3.2's see() shows the rack and
-    the plate only as `block`s (probe); a library limit, recorded, not fixed.
-  - rep1 (05:39 UTC) aborted by a worker restart at 05:44 (kept, `ABORTED.md`). Running since 05:45 UTC:
-    `REP=2 ./run_m3.sh` (Gemma 4 31B, condition `text_v32`: rack, pour, slot dev sessions in parallel, then the
-    finals). Logs `runs/m3_driver_rep2.log`, `runs/dev_<t>_text_v32_rep2.log`. If it dies again: keep that rep and
-    run `REP=3 ./run_m3.sh` from `docs/research/vlm-orchestrator-2026-12-22/` (runs are never overwritten).
-  - Then report against H6 (pour, slot >= 50/100 each) and H7 (rack >= 50).
+- [M] Milestone 3 done ("fix library gaps", 2026-12-23, $0). Library v3.2 grown on pour and slot, frozen at a3946f8e
+  (gates slot, pour, mug, lid 20/20 each). Gemma 4 31B, task text, final 100 scenes each: pour 100, slot 96 (M2: 0
+  and 0), held-out rack 0 (100 dropped). H6 holds; H7 (rack >= 50) falsified.
+- Readings: pour and slot rose because their skills were moved into the library (the model wires them); rack needs a
+  perception of plates and racks and a tilted grasp that stands a part on its edge, which v3.2 lacks, and the model
+  did not build them in 15 replies. Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`.
+- rep1 of milestone 3 was aborted by a worker restart (kept, `ABORTED.md`); rep2 is the counted run.
+- Next (owner's call): generic primitives rather than task skills (see plates/discs and rows of slots, a tilted grasp
+  to stand a part up, self-explaining argument checks), held out on several new tasks at once.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

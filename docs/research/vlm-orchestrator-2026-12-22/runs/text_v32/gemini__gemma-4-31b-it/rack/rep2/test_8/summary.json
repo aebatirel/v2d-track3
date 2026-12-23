@@ -1,0 +1,65 @@
+{
+ "task": "rack_lib",
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 3,
+  "not_in_slot": 0,
+  "tilted": 0,
+  "shared_slot": 0,
+  "knocked": 0,
+  "time_limit": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "slot": null,
+  "lean_deg": null,
+  "yaw_deg": null,
+  "bottom_mm": null,
+  "sim_time_s": null
+ },
+ "metrics_all": {
+  "slot": null,
+  "lean_deg": {
+   "median": 90.0,
+   "p95": 90.0,
+   "max": 90.0
+  },
+  "yaw_deg": {
+   "median": 90.0,
+   "p95": 90.0,
+   "max": 90.0
+  },
+  "bottom_mm": {
+   "median": 6.1,
+   "p95": 8.26,
+   "max": 8.5
+  },
+  "sim_time_s": {
+   "median": 9.71,
+   "p95": 9.935,
+   "max": 9.96
+  }
+ },
+ "sim_time_s_median": 9.71,
+ "wall_s_total": 4.3,
+ "workers": 3,
+ "config": {
+  "task": "rack_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_8.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 94000
+ }
+}

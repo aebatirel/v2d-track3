@@ -1,0 +1,14 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 87, in run
+    held = pick(r, plan, retries=2)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+TypeError: 'GraspPlan' object is not callable
+```
+Budget left: 0 tests, 3 submissions, 2 replies.

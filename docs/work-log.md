@@ -5750,3 +5750,12 @@ arm and a no-policy replay floor to stage B.
   the runner) and the driver with them. rep1 kept as aborted (`ABORTED.md` in each folder; pour and slot had one
   reply and one test, rack none). Runner now retries `ConnectionError`/`HTTPException`; `run_m3.sh` takes `REP`.
   Restarted as rep2 (the counted repetition), library and prompts unchanged.
+- [M] rep2 (05:45-06:37 UTC, repo 14b409ab, `REP=2 ./run_m3.sh`): finals pour 100/100 (2 replies), slot 96/100
+  (8 replies; 2 unreachable, 1 perception, 1 not_seated), rack 0/100 (15 replies, 100 dropped). Tokens in/out: pour
+  21.7k/6.2k, slot 84.3k/27.4k, rack 153.5k/80.7k; $0. H6 holds, H7 falsified.
+- After the run read programs/v2/rack.py: 570 lines of rack-only perception (plate outline and brim, rack's fin
+  row, the hanging plate), a hook grasp across the brim, and a gripper tilt to horizontal that stands the plate up;
+  none of these are in v3.2. Rack's traces: see() merges the plate with the folded arm in the first look, and the
+  model's hand-built brim grasp + `place_at(orient=('axis', ...))` carries to unreachable targets; the plate never
+  leaves the table. Library errors that still need words: `orient=('axis', vector)` (numpy TypeError), iterating a
+  Part, calling a GraspPlan. Report in results/README.md "Milestone 3".

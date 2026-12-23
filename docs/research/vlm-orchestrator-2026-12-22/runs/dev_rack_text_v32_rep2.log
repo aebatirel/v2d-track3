@@ -1,0 +1,31 @@
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 1: calling the model
+  reply 1: TEST 0/3  tokens in 7782 out 8377
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 2: calling the model
+  reply 2: TEST 0/3  tokens in 10018 out 4125
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 3: calling the model
+  reply 3: TEST 0/3  tokens in 10452 out 4121
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 4: calling the model
+  reply 4: TEST 0/3  tokens in 10863 out 5512
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 5: calling the model
+  reply 5: TEST None/-  tokens in 10921 out 5211
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 9224 out 5301
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 9745 out 3931
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 8: calling the model
+  reply 8: TEST 0/3  tokens in 10548 out 8432
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 9: calling the model
+  reply 9: TEST 0/3  tokens in 11794 out 4972
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 10: calling the model
+  reply 10: TEST 0/3  tokens in 10877 out 6313
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 11: calling the model
+  reply 11: TEST 0/3  tokens in 10290 out 3384
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 12: calling the model
+  reply 12: SUBMIT 0/20  tokens in 9743 out 3930
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 13: calling the model
+  reply 13: SUBMIT 0/20  tokens in 9927 out 5137
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 9424 out 5599
+[gemini/gemma-4-31b-it rack text_v32 rep2] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 11849 out 6398
+done: 10 tests, 4 submissions, best reply 15

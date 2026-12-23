@@ -1,0 +1,17 @@
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 1: calling the model
+  reply 1: TEST 3/3  tokens in 7898 out 2393
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 2: calling the model
+  reply 2: SUBMIT 19/20  tokens in 12309 out 3006
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 3: calling the model
+  reply 3: SUBMIT 0/20  tokens in 9635 out 4677
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 4: calling the model
+  reply 4: TEST 3/3  tokens in 10423 out 2965
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 5: calling the model
+  reply 5: SUBMIT 0/20  tokens in 11612 out 1949
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 6: calling the model
+  reply 6: TEST 3/3  tokens in 10526 out 3905
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 7: calling the model
+  reply 7: SUBMIT 19/20  tokens in 11881 out 3166
+[gemini/gemma-4-31b-it slot text_v32 rep2] reply 8: calling the model
+  reply 8: SUBMIT 12/20  tokens in 9988 out 5292
+done: 3 tests, 5 submissions, best reply 7

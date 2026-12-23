@@ -1,0 +1,77 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError('only 0-dimensional arrays can be converted to Python scalars')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 85, in run
+    held, why = pick_for(r, plate, dest)
+                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 432, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 411, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 273, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 240, in turn_to
+    d = float(wrap(az - part.az))
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError('only 0-dimensional arrays can be converted to Python scalars')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 85, in run
+    held, why = pick_for(r, plate, dest)
+                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 432, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 411, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 273, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 240, in turn_to
+    d = float(wrap(az - part.az))
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('only 0-dimensional arrays can be converted to Python scalars')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 85, in run
+    held, why = pick_for(r, plate, dest)
+                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 432, in pick_for
+    return pick(r, find, retries=retries, tag='pick', **grab_kw)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 411, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 273, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 240, in turn_to
+    d = float(wrap(az - part.az))
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

@@ -1,0 +1,40 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 87, in run
+    plan = plan_grasp(
+        r,
+    ...<4 lines>...
+        az=jaws_az
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.0368, -0.1178]: add a height (e.g. np.r_[xy, z])
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 87, in run
+    plan = plan_grasp(
+        r,
+    ...<4 lines>...
+        az=jaws_az
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1624, -0.0989]: add a height (e.g. np.r_[xy, z])
+```
+Budget left: 0 tests, 4 submissions, 3 replies.

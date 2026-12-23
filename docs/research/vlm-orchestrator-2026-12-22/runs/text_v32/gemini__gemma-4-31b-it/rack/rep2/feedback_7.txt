@@ -1,0 +1,30 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":9.6,"across_mm":-98.4,"n_pre":0,"sim_time_s":0.8}
+Trace of your run (3 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.3072, 0.0389], 'top': 0.064, 'length': 0.1489, 'width': 0.1309, 'n': 13632}, {'kind': 'tray', 'center': [0.1542, -0.0873], 'top': 0.0203, 'length': 0.1078, 'width': 0.0985, 'n': 5375, 'inside_size': [0.109, 0.109]}], 'skipped_hanging': 1}
+t=0.8 step "perception" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception; scorer: {"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":8.5,"across_mm":-155.6,"n_pre":0,"sim_time_s":0.8}
+Trace of your run (3 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2948, 0.0566], 'top': 0.0667, 'length': 0.1463, 'width': 0.131, 'n': 13102}, {'kind': 'tray', 'center': [0.111, -0.1356], 'top': 0.019, 'length': 0.0979, 'width': 0.0895, 'n': 4677, 'inside_size': [0.099, 0.099]}], 'skipped_hanging': 0}
+t=0.8 step "perception" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":6.1,"across_mm":-137.5,"n_pre":1,"sim_time_s":0.8}
+Trace of your run (7 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.294, -0.0046], 'top': 0.0744, 'length': 0.1691, 'width': 0.1265, 'n': 15218}, {'kind': 'cup', 'center': [0.045, -0.1252], 'top': 0.0941, 'length': 0.1366, 'width': 0.0992, 'n': 5892, 'outer_r': 0.0468, 'circ': 0.88, 'handle_deg': -4.0, 'handle_reach': 0.0646}], 'skipped_hanging': 0}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_kind': 'cup', 'rack_kind': 'block', 'plate_center': [0.045, -0.1252], 'rack_center': [0.294, -0.0046], 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=0.8 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': -74.0, 'turn_deg': -50.1}
+t=0.8 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=0.8 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+```
+Budget left: 4 tests, 5 submissions, 8 replies.

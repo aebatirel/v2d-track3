@@ -121,3 +121,65 @@ What went wrong, from the programs and traces (one repetition each; these are re
 
 Caveats: one repetition per cell; lid is v3.1's own dev task; V's prompts are longer (frames) and its feedback says
 less than T's, by design.
+
+## Milestone 3: library v3.2 grown on pour and slot, tested on held-out rack (2026-12-23)
+
+Plan and hypotheses: PLAN.md "Milestone 3" (1f79326c), fixed before any code. Library v3.2 frozen at a3946f8e
+(gates above); rack's task text `specs3/rack.md` written after the freeze (3ae1e9ca). Gemma 4 31B
+(`gemini/gemma-4-31b-it`, Gemini API free tier), condition `text_v32` (task text + the video's numbers, as `text`
+in milestone 2, on library v3.2), protocol v3, one counted repetition each. Machine: this cloud container (4 CPUs).
+Command: `REP=2 ./run_m3.sh` (repo 14b409ab), 05:45-06:37 UTC.
+
+rep1 (05:39 UTC) was aborted at 05:44 by a restart of the session's worker before anything was submitted (rack on
+reply 1, pour and slot on reply 2): kept in `runs/text_v32/.../rep1/` with `ABORTED.md`, not scored. The runner now
+retries a dropped connection; nothing else changed.
+
+### Final scores (each best submission once on its 100 final scenes) [M]
+
+| task | role | final (Wilson 95%) | final failures | best dev submission | replies (tests, submits) | tokens in / out | model time |
+|---|---|---|---|---|---|---|---|
+| pour | dev task for v3.2 | **100/100** (96.3-100) | none | reply 2: 20/20 | 2 (1, 1) | 21.7k / 6.2k | 2.9 min |
+| slot | dev task for v3.2 | **96/100** (90.2-98.4) | 2 unreachable, 1 perception, 1 not_seated | reply 7: 19/20 | 8 (3, 5) | 84.3k / 27.4k | 12.8 min |
+| rack | **held out** | **0/100** (0-3.7) | 100 dropped | reply 15: 0/20 | 15 (10, 4) | 153.5k / 80.7k | 37.8 min |
+
+Cost $0 (free tier). Same model before: milestone 2 on v3.1, pour T 0 and slot T 0; library v2 (v2b loop), pour 0 and
+slot 18. Slot's dev submissions: 19, 0 (20 unreachable), 0 (20 unreachable), 19, 12 (8 unreachable); the protocol
+scores the best (the later one on ties), reply 7.
+
+### Against the hypotheses
+
+- **H6 holds** (pour and slot each >= 50/100): 100 and 96. But read it for what it is: v3.2's `pour_plan`/`pour_into`
+  and `place_in_slot` are the v2 reference programs' methods moved into the library, and the model's programs are
+  thin wirings of them (pour: one try). It shows that the model finds and uses a skill once the library has it,
+  and that milestone 2's failures were the library's. It is not generalization.
+- **H7 falsified** (rack >= 50; falsified if < 20): 0/100. This is the generalization test, and the model did not
+  write rack from the library's parts.
+
+### Why rack fails (measured from the traces; the reasons read from the v2 reference after the run)
+
+- **Perception: rack and plate are not kinds v3.2 knows.** The rack is a `block`; the plate is a `tray` (once a
+  `cup`), and in the first look of most scenes it merges with the folded arm into one "cup" 8 cm off the plate's
+  centre (`skipped_hanging` 0). Program 15's grasp went to that wrong centre.
+- **No skill stands a flat part on its edge.** Every v3.2 grasp points down; a plate in a slot needs the gripper tilted
+  until it points horizontally (v2's reference: a hook grasp across the brim, tilt 90 degrees about the horizontal
+  axis square to the row, measure the hanging plate, correct, lower). The model tried `place_at(..., orient=('axis',
+  row_az))` with a hand-built `plan_grasp` on the brim; the carry's targets were out of reach (IK error up to 280
+  mm) and the plate stayed on the table in all 100 final scenes (lean 90 degrees, i.e. lying).
+- **Errors that still do not explain themselves** (library gaps for the next version): `orient=('axis', vector)`
+  crashes inside `turn_to` with a numpy TypeError instead of saying "az is an angle in rad"; iterating a `Part`
+  and calling a `GraspPlan` give bare TypeErrors.
+- The rack session spent 10 of its 15 replies on tests (0/3 each) and moved from perception failures (replies 1-7)
+  to grasping the plate (reply 8) to `dropped` in the carry (replies 8-15); 3 practice scenes and 15 replies were not
+  enough to build the missing perception and reorientation from v2 primitives (v2's reference is 570 lines).
+
+### Reading
+
+Over three milestones the pattern is the same: Gemma 4 31B solves a task in a few replies when the library has a skill
+for each of its hard steps (mug, lid, pour, slot: 90-100/100 finals), and fails when one step has no skill (lid V's
+goal, M2's slot and pour, now rack), whatever the feedback. This matches Code as Policies' finding that the
+primitives bound what the model can write. Growing the library one task at a time is a treadmill: each held-out task
+so far has needed a new kind of primitive (reorienting about a horizontal axis, a perception of a new kind of
+object). A next step that would test generalization rather than porting (hypothesis, not tested): grow the library
+by **generic** primitives (`see` for flat discs and for rows of fins/slots; a tilted grasp, "turn the held part
+about a horizontal axis"; self-explaining argument checks everywhere), not task skills, and hold out several tasks at
+once; it is falsified if the held-out tasks stay below 20/100.

@@ -1,0 +1,39 @@
+SUBMIT on the 20 development scenes: 12/20 succeeded.
+Failures: 8 x unreachable
+
+Development scene 92101: failure unreachable; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":65.1,"slot_err_mm":104.6,"sim_time_s":0.3}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1674, -0.0826], 'top': 0.0462, 'length': 0.0675, 'width': 0.012, 'n': 804, 'slot': [0.1674, -0.0829], 'gap': 0.0095, 'az_deg': 77.7}, {'kind': 'board', 'center': [0.1567, 0.0249], 'top': 0.0459, 'length': 0.0643, 'width': 0.0162, 'n': 654, 'slot': None, 'gap': 0.0029, 'az_deg': -78.1}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': False, 'reason': 'later_unreachable', 'place': 'in slot', 'view': 0.0, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 92103: failure unreachable; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":68.2,"slot_err_mm":99.7,"sim_time_s":0.3}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1683, 0.0661], 'top': 0.0455, 'length': 0.0742, 'width': 0.0113, 'n': 1381, 'slot': None, 'gap': 0.0018, 'az_deg': -14.2}, {'kind': 'board', 'center': [0.1729, -0.0337], 'top': 0.0455, 'length': 0.0736, 'width': 0.011, 'n': 1254, 'slot': [0.1733, -0.0337], 'gap': 0.0106, 'az_deg': 7.6}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': False, 'reason': 'later_unreachable', 'place': 'in slot', 'view': 0.0, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 92104: failure unreachable; scorer: {"attempts_pick":1,"seat_height_mm":-0.0,"b_tilt_deg":0.0,"cross_err_deg":31.2,"slot_err_mm":85.3,"sim_time_s":0.3}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1591, 0.0468], 'top': 0.0454, 'length': 0.0697, 'width': 0.0115, 'n': 937, 'slot': None, 'gap': 0.0019, 'az_deg': 68.5}, {'kind': 'board', 'center': [0.1375, -0.0646], 'top': 0.0449, 'length': 0.0726, 'width': 0.012, 'n': 832, 'slot': [0.1372, -0.0642], 'gap': 0.0124, 'az_deg': -52.9}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': False, 'reason': 'later_unreachable', 'place': 'in slot', 'view': 0.0, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "pick" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 7 tests, 0 submissions, 7 replies.

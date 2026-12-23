@@ -1,0 +1,52 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x dropped
+
+Development scene 94100: failure dropped; scorer: {"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":7.6,"across_mm":-124.5,"n_pre":0,"sim_time_s":11.74}
+Trace of your run (11 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2853, 0.0728], 'top': 0.0679, 'length': 0.1688, 'width': 0.1518, 'n': 13670}, {'kind': 'cup', 'center': [0.0368, -0.1178], 'top': 0.096, 'length': 0.1368, 'width': 0.0824, 'n': 4079, 'outer_r': 0.0433, 'circ': 0.75, 'handle_deg': 7.5, 'handle_reach': 0.0775}], 'skipped_hanging': 0}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_dist': 0.1234, 'rack_dist': 0.2944, 'plate_radius': 0.0433, 'plate_thickness': 0.096, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=4.9 grab {'held': False, 'closed': False, 'gap': 0.0919, 'width_from_gap_mm': None, 'planned_width_mm': 96.0, 'track_err_mm': 0.7}
+t=4.9 step "pick" done {'dt': 4.1, 'tcp': [-0.017, -0.0819, 0.0637], 'track_mm': 0.7, 'gap_mm': 91.9}
+t=4.9 step "put" begins
+t=7.6 move_warning {'what': 'move_object', 'worst_ik_mm': 193.5, 'target': [0.0368, -0.1178, 0.15]}
+t=11.7 move_warning {'what': 'move_object', 'worst_ik_mm': 105.8, 'target': [0.2471, 0.063, 0.15]}
+t=11.7 check_holding {'ok': False, 'gap_mm': 91.9, 'gap_at_grasp_mm': 91.9, 'margin_mm': -0.0, 'track_mm': 0.9}
+t=11.7 step "put" FAILED: dropped {'dt': 6.84, 'tcp': [0.2396, 0.1216, 0.2433], 'track_mm': 0.9, 'gap_mm': 91.9}
+```
+
+Development scene 94101: failure dropped; scorer: {"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":5.3,"across_mm":-104.7,"n_pre":2,"sim_time_s":10.14}
+Trace of your run (11 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2814, 0.0366], 'top': 0.0944, 'length': 0.165, 'width': 0.1179, 'n': 12078}, {'kind': 'tray', 'center': [0.1624, -0.0989], 'top': 0.0162, 'length': 0.1074, 'width': 0.0982, 'n': 5162, 'inside_size': [0.107, 0.108]}], 'skipped_hanging': 1}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_dist': 0.1901, 'rack_dist': 0.2838, 'plate_radius': 0.0491, 'plate_thickness': 0.0162, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=4.9 grab {'held': False, 'closed': False, 'gap': 0.0124, 'width_from_gap_mm': None, 'planned_width_mm': 16.2, 'track_err_mm': 21.1}
+t=4.9 step "pick" done {'dt': 4.1, 'tcp': [0.1065, -0.0813, 0.022], 'track_mm': 21.1, 'gap_mm': 12.4}
+t=4.9 step "put" begins
+t=7.6 move_warning {'what': 'move_object', 'worst_ik_mm': 109.9, 'target': [0.1624, -0.0989, 0.15]}
+t=10.1 move_warning {'what': 'move_object', 'worst_ik_mm': 86.7, 'target': [0.2529, 0.0329, 0.15]}
+t=10.1 check_holding {'ok': False, 'gap_mm': 12.4, 'gap_at_grasp_mm': 12.4, 'margin_mm': 0.2, 'track_mm': 1.5}
+t=10.1 step "put" FAILED: dropped {'dt': 5.24, 'tcp': [0.2669, 0.0445, 0.2188], 'track_mm': 1.5, 'gap_mm': 12.4}
+```
+
+Development scene 94102: failure dropped; scorer: {"slot":null,"lean_deg":90.0,"yaw_deg":90.0,"bottom_mm":4.9,"across_mm":-139.3,"n_pre":0,"sim_time_s":10.94}
+Trace of your run (11 logged events):
+```
+t=0.8 step "perception" begins
+t=0.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.3001, 0.053], 'top': 0.0658, 'length': 0.1523, 'width': 0.1433, 'n': 14537}, {'kind': 'tray', 'center': [0.1344, -0.1346], 'top': 0.0158, 'length': 0.1071, 'width': 0.0984, 'n': 5169, 'inside_size': [0.107, 0.108]}], 'skipped_hanging': 1}
+t=0.8 step "perception" done {'dt': 0.0, 'plate_dist': 0.1902, 'rack_dist': 0.3048, 'plate_radius': 0.0492, 'plate_thickness': 0.0158, 'tcp': [-0.0392, 0.1153, 0.1452], 'track_mm': 0.7, 'gap_mm': 16.9}
+t=0.8 step "pick" begins
+t=4.9 grab {'held': False, 'closed': False, 'gap': 0.0119, 'width_from_gap_mm': None, 'planned_width_mm': 15.8, 'track_err_mm': 19.3}
+t=4.9 step "pick" done {'dt': 4.1, 'tcp': [0.0798, -0.1201, 0.0235], 'track_mm': 19.3, 'gap_mm': 11.9}
+t=4.9 step "put" begins
+t=7.6 move_warning {'what': 'move_object', 'worst_ik_mm': 104.3, 'target': [0.1344, -0.1346, 0.15]}
+t=10.9 move_warning {'what': 'move_object', 'worst_ik_mm': 97.1, 'target': [0.2511, 0.0444, 0.15]}
+t=10.9 check_holding {'ok': False, 'gap_mm': 11.9, 'gap_at_grasp_mm': 11.9, 'margin_mm': 0.1, 'track_mm': 1.1}
+t=10.9 step "put" FAILED: dropped {'dt': 6.04, 'tcp': [0.2646, 0.0559, 0.2191], 'track_mm': 1.1, 'gap_mm': 11.9}
+```
+Budget left: 0 tests, 2 submissions, 1 replies.

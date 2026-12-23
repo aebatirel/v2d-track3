@@ -1,0 +1,23 @@
+SUBMIT on the 20 development scenes: 19/20 succeeded.
+Failures: 1 x dropped
+
+Development scene 92116: failure dropped; scorer: {"attempts_pick":1,"seat_height_mm":3.5,"b_tilt_deg":90.0,"cross_err_deg":83.3,"slot_err_mm":43.5,"sim_time_s":20.91}
+Trace of your run (15 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'board', 'center': [0.1686, -0.0435], 'top': 0.0451, 'length': 0.0706, 'width': 0.0112, 'n': 1117, 'slot': [0.1701, -0.0442], 'gap': 0.01, 'az_deg': -24.2}, {'kind': 'board', 'center': [0.0906, -0.149], 'top': 0.0453, 'length': 0.0708, 'width': 0.0163, 'n': 1007, 'slot': None, 'gap': 0.0011, 'az_deg': -39.3}], 'skipped_hanging': 1}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1435], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "pick" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'board', 'ok': True, 'reason': None, 'place': 'in slot', 'view': 1.0, 'turn_deg': -75.0}
+t=4.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0089, 'width_from_gap_mm': 7.6, 'planned_width_mm': 7.0, 'track_err_mm': 1.0}
+t=4.5 step "pick" done {'dt': 4.2, 'tcp': [0.0696, -0.1368, 0.0532], 'track_mm': 1.0, 'gap_mm': 8.9}
+t=4.5 step "put" begins
+t=7.3 check_holding {'ok': True, 'gap_mm': 8.9, 'gap_at_grasp_mm': 8.9, 'margin_mm': 5.9, 'track_mm': 0.7}
+t=7.3 aligned {'n_edge_pts': 163, 'shift_mm': -0.66, 'shift_n_mm': 1.42}
+t=15.5 lower {'target': [0.1713, -0.0432, -0.001], 'drop_mm': 46.2, 'T': 2.26, 'seated': True, 'offset_mm': [-0.8, -1.7], 'worst_mm': 11.2, 'searches': 3, 'track_mm': 5.9}
+t=15.8 put {'place': 'in slot', 'xy': [0.1713, -0.0432], 'held_up': False, 'searches': 3}
+t=16.8 let_go {'gap_mm': 17.1, 'relaxed': True}
+t=20.9 crossing {'round': 0, 'cross_deg': None}
+t=20.9 step "put" done {'dt': 16.41, 'tcp': [-0.0394, 0.1154, 0.1456], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+Budget left: 9 tests, 4 submissions, 13 replies.

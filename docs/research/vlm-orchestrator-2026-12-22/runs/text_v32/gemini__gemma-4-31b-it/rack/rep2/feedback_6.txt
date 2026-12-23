@@ -1,0 +1,50 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"'Part' object is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 30, in run
+    rack = sc.find('block', exclude=(plate if plate else None))
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 151, in find
+    c = [p for p in self.all(kind) if not any(p is e for e in exclude)]
+                                                              ^^^^^^^
+TypeError: 'Part' object is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"'Part' object is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 30, in run
+    rack = sc.find('block', exclude=(plate if plate else None))
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 151, in find
+    c = [p for p in self.all(kind) if not any(p is e for e in exclude)]
+                                                              ^^^^^^^
+TypeError: 'Part' object is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"'Part' object is not iterable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 30, in run
+    rack = sc.find('block', exclude=(plate if plate else None))
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib3/__init__.py", line 151, in find
+    c = [p for p in self.all(kind) if not any(p is e for e in exclude)]
+                                                              ^^^^^^^
+TypeError: 'Part' object is not iterable
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 9 replies.
