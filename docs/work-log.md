@@ -5771,3 +5771,20 @@ arm and a no-policy replay floor to stage B.
 - `harness4.py` / `run_trials4.py`: runner for task modules outside the kit (kit robot, sim start, program loader
   imported read-only). [M] Parity: kit rack + v2 reference, seeds 94050-94052, identical to the kit harness (3/3,
   same slot, lean, bottom, sim time).
+
+## 2026-12-23 — M4: library v4 in progress (not frozen)
+- `lib4/` = v3.2 + generic primitives: `drop_robot` (the folded arm's own voxels, measured with an empty table by
+  `probes/arm_points.py`), `outline_circle`, part kinds `disc` (flat round part) and `rack` (a row of evenly spaced thin
+  walls: a comb fitted along either side of its outline, contrast check), the edge pinch (`at='edge'`), `reorient`
+  (turn the held part about a horizontal axis through the grip, its lip or a point, with a profile, while the pivot
+  moves), `look_held` (the part hanging in the jaws, against an earlier look), `place_in_gap` (stand a disc up into a
+  gap), argument checks (`_angle`, `_part`, a Part is not iterable).
+- Probe (diagnostic, true layout read only to score the probe): v4's rack on dev seeds 94100–94109 finds the true
+  slot count, pitch (≤ 0.5 mm) and row direction (≤ 1.3°) on all 10; no false rack or disc on lid 91100–91105 or
+  mug 93100–93101 after a contrast check was added (before it, lid 91101 read as a 3-slot rack).
+- Failed then fixed: the first arm mask kept 1,754 table-level noise voxels (z 4–12 mm, all over the table); they
+  erased rack floor points, floor 12.2 mm vs 7.5 mm (seed 94101), the plate seated 5 mm high and came out with the
+  hand. Voxels below 16 mm are now dropped (9,616 of 11,902 kept). Floors then match the v2 reference's.
+- v4 rack program (`programs4/rack.py`, on place_in_gap) on dev seeds 94100–94105: 6/6 after the fix (94101 failed
+  before it). Pour on `reorient` (pivot at the lip, not pour_into): 90100, 90101 both 100% poured.
+- `harness4.run_trial(..., diag_bodies=...)`: development probes only (adds true body poses to the log).

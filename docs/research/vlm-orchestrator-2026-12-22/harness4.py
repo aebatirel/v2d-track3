@@ -55,7 +55,9 @@ def task_module(task):
 
 
 def run_trial(task, seed, program, recorder=None, cal_err=None, api='v2', time_limit=None, wall_limit=None,
-              diagnostics=False, oracle=False, **opts):
+              diagnostics=False, oracle=False, diag_bodies=(), **opts):
+    """diag_bodies (development probes only, never for a model's runs): add each named body's true position and
+    tilt to every logged event (the log is then not fit to show a program's writer)."""
     mod = task_module(task)
     kit_name = task[4:] if task.startswith('kit:') else None
     if kit_name and kit_name not in KIT_TASKS:
@@ -70,8 +72,16 @@ def run_trial(task, seed, program, recorder=None, cal_err=None, api='v2', time_l
     d, rb, cam = start_sim(m, recorder)
     truth = lambda name: (d.xpos[m.body(name).id].copy(), d.xmat[m.body(name).id].reshape(3, 3).copy())
     log = dict(seed=seed, scene=asdict(s), events=[])
-    r = Robot(rb, cam, d, rng, recorder=recorder, events=log['events'], report=result, on_event=None,
-              on_checkpoint=lambda name, kw: None)
+    def diag(ev, kw):
+        out = {}
+        for b in diag_bodies:
+            p, R = truth(b)
+            out[f'{b}_xyz_mm'] = np.round(p * 1000, 1).tolist()
+            out[f'{b}_tilt_deg'] = round(float(np.degrees(np.arccos(np.clip(abs(R[2, 2]), 0, 1)))), 1)
+        return out or None
+
+    r = Robot(rb, cam, d, rng, recorder=recorder, events=log['events'], report=result,
+              on_event=diag if diag_bodies else None, on_checkpoint=lambda name, kw: None)
     r.time_limit = None if time_limit is None else settle + time_limit
     rb.hold(settle, jaw=HOME[5])
     if wall_limit:
