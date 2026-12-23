@@ -250,3 +250,113 @@ programs, each named with the dev programs that use it:
 - **H10 (can the model compose the primitives):** rack on v4 >= 50/100; falsified below 20. If H10 fails while my
   rack program passes its gate, the primitives are too low-level for this model (CaP-X's finding), not missing.
 - Cost: $0 (Gemini API free tier; CPU in this container). The task builder agent costs Claude usage only.
+
+## Milestone 5 (fixed 2026-12-23, after milestone 4's results, before any milestone-5 code or run)
+
+The owner chose "plan milestone 5" after milestone 4. Evidence (results/README.md, "Milestone 4"):
+- v4's generic primitives carried over inside the family they were made from (rack: v3.2 0/100, v4 69, the model's
+  program with one unit fixed 95, my program 98) but not to three new kinds of task (held-out mean v4 1.0, v3.2 12.7;
+  each tower program scores the same on either library: 3/3, 38/40).
+- Interface traps cost as much as missing skills: clearances passed in metres where the doc asks for diameters (rack,
+  28 of 100); a part from an earlier look in `find(exclude=...)`, which compares by identity (drawer, 91-92 of 100 in
+  both conditions); refusals that do not say why (`unreachable` in all 28 rack losses; `later_unreachable` in all 100
+  sorter/v4 scenes); 27 replies (21 TESTs, 6 SUBMITs) crashed on every scene, 12 of them on errors checkable against
+  the library's signatures before running (undefined names 3, unknown keywords 4, wrong argument counts 3, robot
+  methods that do not exist 2); most of the rest mixed xy and xyz or tested an array's truth value.
+- One session per cell is too few (tower/v4: 2/3 on practice five times in rep1, 0/3 nine times in rep2).
+
+Review:
+- SWE-agent (Yang et al., NeurIPS 2024, arXiv 2405.15793): the agent-computer interface changes success as much
+  as the model; a linter that refuses a broken edit and shows the error, the attempted edit and the original was
+  the single most important component in their ablation; feedback should be informative and concise; guardrails
+  stop errors from propagating.
+- Hsieh et al. 2023 (arXiv 2308.00675): documentation of each tool alone gives zero-shot tool use on par with
+  demonstrations. So units and usual ranges belong in each signature's doc, and the same words in the error.
+- Karayiannidis et al. (ICRA 2013, "Model-free robot manipulation of doors and drawers by means of fixed-grasps";
+  T-RO 2016): open drawers and doors without a kinematic model by compliant motion along a direction re-estimated
+  online from the measured motion. Basis of a generic "slide along a joint" primitive.
+- DreamCoder and LILO (as in milestone 4): abstractions are as wide as the tasks they are mined from; milestone 4
+  agrees. So the held-out set separates near tasks (step kinds the dev tasks cover) from far ones (a step kind none
+  covers). CaP-X (as in milestone 4): keep each primitive at one geometric act.
+
+### Library v5 (grown on all eight dev tasks; then frozen)
+
+Kept: all of v4 (its five gate programs keep working). Added, each named with the milestone-4 failure it answers:
+
+Interface (every task):
+1. **Units and ranges** on every unit-like argument (clearances in part diameters, heights and lifts in m, speeds
+   in m/s, waits in s, angles in rad): outside its documented range, a ValueError that names the argument, its unit,
+   its usual range, the value given and the likely slip ("enter_clear is in part diameters, usually 0.2-1.5; got
+   0.106: did you multiply by the diameter?"). Each signature in the doc states the unit. (rack)
+2. **Parts keep their identity across looks:** `see()` matches each part to the previous look's by footprint
+   overlap and keeps its id; `find(exclude=...)`, `near=`, `==` and `in` accept parts from an earlier look.
+   (drawer, both conditions)
+3. **Every refusal says why:** `unreachable` / `later_unreachable` come with the pose that failed (grasp, lift,
+   carry, place, turn), its IK error and the constraint (reach, keep_above, table), in the trace and in the reason
+   string. The failure label stays the same, so scoring is unchanged. (rack, sorter)
+4. **Pre-run check** (in the runner, for both conditions of this milestone, each against its own library):
+   undefined names, calls to library functions with unknown keywords or the wrong number of positional arguments,
+   `r.<name>` not in the robot API. Reported as the static check is now (the program is not run; costs a reply, not
+   a TEST or SUBMIT), each with the signature it should match. (12 of milestone 4's 27 all-crash replies)
+
+New primitives (geometric, from tower, drawer and sorter, now dev tasks):
+5. **Openings in a part's top surface** (`openings(part)`): enclosed empty regions among its top points, each with
+   centre, shape (round, square, other, by outline fit), size and yaw. (sorter)
+6. **Face-square grasps and yaw targets for box-like parts of any size:** jaws square to the faces (from the
+   outline's minimum-area rectangle), and a target yaw for a held part modulo its symmetry (a cube to a square
+   hole). (tower: drops; sorter: the cube)
+7. **Features on a part's side:** protrusions (knob, handle) with position, size and the face's normal. (drawer)
+8. **`slide`:** pull or push a grasped feature along a line, compliant, its direction re-estimated from the
+   measured motion, stopping on travel or resistance, with a look before and after that reports how far the base
+   moved. (drawer)
+- **Gates before freezing** (my programs on v5, dev seeds, >= 18/20 each): mug, lid, slot, pour, rack (seeds as in
+  milestone 4) and tower 95100-95119, drawer 96100-96119, sorter 97100-97119. tower, drawer and sorter are dev tasks
+  now: their code, oracles and milestone-4 runs may be read and their constants borrowed.
+
+### Held-out tasks: four new tasks built sealed, two near and two far
+
+- Built as in milestone 4 by a separate agent with a fresh context, from `m5_task_builder_brief.md` (committed with
+  this plan), which says nothing about any library. The brief lists the eight dev tasks' step kinds (placing with
+  an orientation, lifting a lid by its knob and covering, pouring by tilting, inserting a thin edge into a slot,
+  standing a flat round part on its edge in a gap, stacking, pulling and pushing a slide by its knob, putting a
+  shape through a matching hole). **Near** tasks (1 and 2): every step is one of these kinds, with new objects or a
+  new combination, not one dev task with new sizes. **Far** tasks (3 and 4): at least one step of a kind none of
+  them has. The builder labels each task with one line of why; after the freeze I check only the label against
+  this definition and facts against the code, and record any change.
+- Committed unread to `/sealed/m5_tasks/` with a hash manifest before v5 is frozen; read only after the freeze.
+- Seeds (practice / dev / final; 3, 20 and 100 scenes): near 1 98000/98100/98200, near 2 99000/99100/99200, far 1
+  86000/86100/86200, far 2 87000/87100/87200 (unused anywhere in the repo or the kit).
+
+### Runs and predictions
+
+- Gemma 4 31B (free tier), condition T (task text; sk `{}` on the new tasks; rack's sk as before), protocol v3 plus
+  the pre-run check, **3 sessions per cell**: the four held-out tasks on v5 and on v4 (control, frozen a72a16a8),
+  3 x 4 x 2 = 24 sessions, and rack on v5 x 3. 27 sessions, 4 at a time, queued round-robin over (task,
+  condition) so that quota trouble spreads over cells. The driver skips finished sessions, so it can resume.
+- A cell's score is the mean over its 3 sessions of each session's final (its best submission once on the 100
+  final scenes). Also reported: per-session Wilson intervals, the spread, and the selected final (the session with
+  the best dev score, a rule one could deploy).
+- **H11 (near transfer, main):** on v5, the near tasks' mean >= 50/100; falsified below 20.
+- **H12 (attribution):** v5 minus v4 on the near tasks >= 30 points; falsified below 10.
+- **H13 (the library bounds the model):** on v5, the far tasks' mean < 20; falsified at >= 35 (the model would
+  then be composing skills the library lacks).
+- **H14 (interface):** rack on v5, the median of 3 sessions >= 90 (milestone 4 on v4: 69; my program 98); falsified
+  below 75.
+- Measured, not predicted: per condition, how often milestone 4's trap classes recur (v5 logs each argument check
+  that fires; the pre-run check's catches per reply; refusals by their stated reason).
+- Time and cost: milestone 4 ran at about one model request a minute (the free tier's per-minute token quota and
+  the runner's 62 s queue); 27 sessions of up to 15 replies are about 400 requests, roughly 7 hours unattended in
+  this container. $0 API, no rental; Claude usage for the builder agent and for me. A paid Gemini tier would lift
+  the quota, at a cost to estimate and approve first.
+- A container restart kills the driver: partial sessions are kept with `ABORTED.md`, re-run as the next rep, and
+  the driver resumes the rest of the queue.
+
+### Order of work
+
+1. This plan and the brief committed before any code.
+2. The builder agent starts; I build v5 meanwhile (`lib5/`, `lib5/API_v5.md`, `programs5/` for the eight dev
+   tasks) and the pre-run check.
+3. The sealed folder committed unread when the builder reports.
+4. Gates on all eight dev tasks; freeze v5 at the commit that adds the v5 gates to results/README.md.
+5. After the freeze: read the sealed tasks, check texts and labels, add seeds and conditions to the runner,
+   plumbing check, countTokens; then the 27 sessions, their finals, and the report on H11-H14.

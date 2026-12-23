@@ -5873,3 +5873,17 @@ arm and a no-policy replay floor to stage B.
 - 429: sessions on 162714f4 hit 8-15 each; on b485e18b 0-3; requests up to 19,026 input tokens succeeded.
 - Tokens, all 9 sessions: 1.49M in, 0.53M out, 252 model-minutes; $0.
 - Report: `results/README.md` "Milestone 4"; summary `results/m4_summary.json` (`m4_summary.py`).
+
+## 2026-12-23 — Milestone 5 planned (no code yet)
+- Owner: "Plan milestone 5". Plan appended to PLAN.md ("Milestone 5") with the builder brief
+  `m5_task_builder_brief.md`, both before any code.
+- Evidence counted for it from the M4 runs: 27 replies (21 TESTs, 6 SUBMITs) crashed on every scene; 12 of them on
+  errors checkable against the library's signatures before running (undefined names 3, unknown keywords 4, wrong
+  argument counts 3, robot methods that do not exist 2); 5 on xy/xyz shape mixing in the program, 4 on an array's
+  truth value; v4's argument checks fired 3 times with their hints. A failed static check already costs a reply but
+  not a TEST or SUBMIT (run_vlm.py), so the pre-run check fits the loop.
+- Review: SWE-agent (arXiv 2405.15793; linter guardrail most important in its ablation), Hsieh et al. 2023 (arXiv
+  2308.00675; tool documentation alone gives zero-shot tool use), Karayiannidis et al. ICRA 2013 / T-RO 2016
+  (drawers and doors opened along an online-estimated direction). Free-tier Gemma limits not found in the docs;
+  the run-time estimate uses M4's measured rate (about one request a minute).
+- Seeds checked unused: 98000-99299, 86000-87299.

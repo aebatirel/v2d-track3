@@ -38,6 +38,12 @@
   arguments, `exclude`/`near` that match parts across looks, a reason on every `unreachable`; primitives for holes
   in a surface, face-square grasps of small blocks, pull/push along a slide; a new sealed set; 3 sessions per cell.
   Details `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, "Milestone 4".
+- **Milestone 5 planned** (owner: "Plan milestone 5", 2026-12-23): PLAN.md "Milestone 5" and
+  `m5_task_builder_brief.md`, fixed before any code. Library v5 = v4 + interface fixes (units and ranges, parts
+  matched across looks, a reason on every refusal, a pre-run signature check in the runner for both conditions) +
+  primitives from tower/drawer/sorter (openings in a surface, face-square grasps and yaw targets, side features,
+  `slide`); gates on all eight dev tasks. Four new sealed tasks (2 near, 2 far); 27 Gemma sessions (4 tasks x {v5,
+  v4} x 3, rack on v5 x 3), about 7 h at $0. H11-H14. **Waiting for the owner's go-ahead** before any code.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
