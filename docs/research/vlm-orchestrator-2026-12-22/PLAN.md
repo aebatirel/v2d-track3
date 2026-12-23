@@ -182,3 +182,71 @@ review:
   slot (now dev tasks, to see whether the fixes reach the model).
 - **H6:** on v3.2, pour and slot each >= 50/100 final; falsified per task below 20.
 - **H7 (main):** rack >= 50/100 final; falsified below 20.
+
+## Milestone 4 (fixed 2026-12-23, after milestone 3's results, before any milestone-4 code or run)
+
+The owner chose "build generic primitives". Evidence (results/README.md, milestones 1-3): the model succeeds when
+the library has a skill for every hard step (mug, lid, pour, slot: 90-100/100) and fails when one step has none
+(rack: perception of a plate and a rack, a grasp across a thin brim, turning the held part about a horizontal axis
+to stand it on its edge). Adding one task's skills at a time is a treadmill: each held-out task so far needed a new
+kind of primitive. Review:
+- Code as Policies (Liang et al. 2022, arXiv 2209.07753): primitives bound what the model can write.
+- CaP-X (Fu et al., ICML 2026, arXiv 2603.22435): coding agents score higher with hand-made high-level skills and
+  lower as the abstractions are removed; multi-turn feedback and synthesised skills narrow the gap. So generic
+  primitives can cost the model accuracy on tasks a task skill covers: they must stay at the level of "one
+  geometric act", not joint commands.
+- DreamCoder (Ellis et al., PLDI 2021) and LILO (Grand et al., ICLR 2024, arXiv 2310.19791): a library grows by
+  abstracting what recurs across solved programs, and documentation of each abstraction is what lets a model use
+  it. Here the solved programs are the five v2 reference programs plus my v3 programs.
+- ReKep (Huang et al., CoRL 2024, arXiv 2409.01652): a task-independent interface of keypoints and constraints
+  that a model composes per task. Taken here only as the idea that the generic layer is geometry (points, axes,
+  edges, gaps), not object names.
+
+### Library v4 (grown on all five dev tasks; then frozen)
+
+Kept: all of v3.2 (mug, lid, slot, pour programs keep working). Added, each a pattern that recurs in the reference
+programs, each named with the dev programs that use it:
+1. **Seeing without the robot:** drop the robot's own points (its base's keep-out box and the folded arm) before
+   segmenting (rack: the plate merged with the robot in the first look).
+2. **Geometric queries on any part:** outline circle (centre, radius, circularity); thin walls along an axis and
+   the gaps between them (rack's fins; a slot in a board's top edge); a part's thin edges. Two new kinds named by
+   that geometry: `disc` (a flat round part: plate, saucer) and `rack` (a row of parallel thin walls on a base).
+3. **Edge pinch:** grasp across a thin wall or brim at a chosen point (fixed pad on one side, moving pad on the
+   other; the owner's rim grasp, home/rimgrasp.py, as v2's rack applies it to a plate's brim). Rack; a board's top
+   edge (slot).
+4. **Reorient the held part:** turn it about a horizontal axis through a pivot by an angle, along a timed profile,
+   with a reachability search (pour: tilt about the lip and back; rack: stand the plate on its edge).
+5. **Look at the held part:** measure the held part's points below the jaws (lowest point, lean, offset) to correct
+   before a descent (rack's hanging plate; slot's second look).
+6. **Lower a thin held part into a gap** between walls, compliant, searching along the gap (slot; rack).
+7. **Every public function checks its arguments** and says what to pass (the three M3 cases: an azimuth given as a
+   vector, iterating a Part, calling a GraspPlan).
+- **Gates before freezing** (dev seeds, my programs on v4): mug 93100-93119, lid 91100-91119, slot 92100-92119,
+  pour 90100-90119 (written on primitive 4, not `pour_into`), rack 94100-94119 (on primitives 1-6, no rack-only
+  skill) >= 18/20 each. Rack is a dev task now: its v2 reference program may be read and its constants borrowed.
+
+### Held-out tasks: three new tasks built sealed
+
+- No held-out task is left in the kit (all five are dev tasks). Three new tasks are built by a separate agent with
+  a fresh context, from a brief that says nothing about library v4 (`m4_task_builder_brief.md`, committed with this
+  plan). It writes each task's simulation, scoring, task text (the format of `specs3/rack.md`) and a ground-truth
+  oracle that shows the task is feasible for the arm (>= 16/20; the oracle reads the simulator and is used for
+  nothing else). Its files go to `/sealed/m4_tasks/` at the repo root and are committed unread, with a hash
+  manifest, before v4 is frozen; I read them only after the freeze.
+- Disclosed limits: the builder is another instance of the same model, and the brief names the object kinds the
+  kit can build; tasks may share object kinds with the dev tasks (that is the point of composition). I review each
+  task text after the freeze only for errors of fact against its code, and record any change.
+- Seeds: held-out task k (1-3) practice 9k000+k·1000... set in the brief: task 1 95000/95100/95200, task 2
+  96000/96100/96200, task 3 97000/97100/97200 (practice 3, dev 20, final 100).
+- New tasks run through `harness4.py` / `run_trials4.py` (the kit's robot, simulation start and program loader,
+  imported read-only; scoring by the task's own `finish`), checked first for parity on the kit's rack task.
+
+### Runs and predictions
+
+- Gemma 4 31B (free tier), condition T (task text; the task's `sk` if it has one, else `{}`), protocol v3, one
+  repetition each: the three held-out tasks on v4; the same three on v3.2 (control); rack on v4.
+- **H8 (main):** on v4, the mean final score over the three held-out tasks >= 50/100; falsified below 20.
+- **H9 (attribution):** v4 minus v3.2 on the held-out tasks >= 30 points (mean); falsified below 10.
+- **H10 (can the model compose the primitives):** rack on v4 >= 50/100; falsified below 20. If H10 fails while my
+  rack program passes its gate, the primitives are too low-level for this model (CaP-X's finding), not missing.
+- Cost: $0 (Gemini API free tier; CPU in this container). The task builder agent costs Claude usage only.
