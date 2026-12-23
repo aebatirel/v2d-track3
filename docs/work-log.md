@@ -5842,3 +5842,14 @@ arm and a no-policy replay floor to stage B.
   it, `too_wide`; the real marker is 16 mm across; see `feedback_15.txt` and `program_15.py`).
 - [M] The 20-crash submissions are program errors (NameError 'TEST', a shape mismatch), not wall-clock limits
   (load average < 1 on 4 CPUs).
+
+## 2026-12-23 10:20 UTC — M4: controls tower/drawer v3.2 done; tower diagnosis (hypothesis)
+- [M] tower/text_v32 rep1 done 09:43: SUBMITs 3, 1, 2, 2, 1 /20, best reply 11. drawer/text_v32 rep1 done 09:47:
+  SUBMITs 0/20 x5. sorter/text_v32 rep1 at reply 14: SUBMITs 0/20 x4.
+- [M] tower/text_v4 rep2: TESTs 1/3 then 0/3 x9, SUBMIT 0/20 (reply 11). Practice scene 3 fails `dropped` in
+  both reps (the middle block, gap 33.3 -> 27.2 mm after the lift).
+- Diagnostic after inference (ground truth read by this probe only, nothing changed): practice scene 3 is seed
+  95002; its middle block is 33.9 mm wide, 57 g, friction 0.40 (the sampler's lowest), turned 2.2 deg; the jaws
+  closed at -47.8 deg, ~40 deg off its faces. Hypothesis: the jaws close near the diagonal, turn the block square
+  to them, and the low-friction heavy block slips on the lift. Falsifier: the same program with the jaws square to
+  the block's faces still drops it on 95002. Not run now (it would be tuning on a held-out task); for v5.
