@@ -5738,3 +5738,11 @@ arm and a no-policy replay floor to stage B.
 - [M] first gate try: slot 17/20 (one false 'not_seated' from the descent flag; two from blob vs board-finder
   geometry; the v2 reference passed all three seeds), pour/mug/lid 20/20. After both library fixes, all four
   gates again on the frozen code: slot 20/20, pour 20/20, mug 20/20, lid 20/20.
+- After the freeze (a3946f8e) read sim/rack.py (scene, scoring) and skill_rack.json, not programs/v2/rack.py (so
+  the task text carries no solution); wrote specs3/rack.md in the v2 specs' format. The v2 reference solved spare
+  seeds 94050-94052 (3/3), so the task works in this harness. Probe of v3.2's see() on spare seeds: the rack and
+  the plate both come out as `block`s (94050); in 94051 the plate merged with the folded arm into a `cup` (a
+  library limit, recorded, not fixed: v3.2 is frozen).
+- countTokens (free), first / compact: rack 7.8k / 10.1k, pour 8.7k / 10.3k, slot 7.9k / 9.5k. Condition
+  `text_v32` = `text` on library v3.2 (milestone 2's v3.1 runs stay under `text`).
+- Started `run_m3.sh` (three dev sessions at once, then the finals one by one).

@@ -37,11 +37,13 @@ from actions2.watch import summary                     # noqa: E402
 SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200),      # PLAN.md; never used for anything else
          'pour': dict(practice=90000, dev=90100, final=90200),
          'lid': dict(practice=91000, dev=91100, final=91200),
-         'slot': dict(practice=92000, dev=92100, final=92200)}
+         'slot': dict(practice=92000, dev=92100, final=92200),
+         'rack': dict(practice=94000, dev=94100, final=94200)}       # milestone 3, held out
 # condition: (task spec, sk mode, common part)
 CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
          'video': ('{task}_video_only.md', None, 'common.md'),
-         'video_goal': ('{task}_video_goal.md', None, 'common_video_goal.md')}
+         'video_goal': ('{task}_video_goal.md', None, 'common_video_goal.md'),
+         'text_v32': ('{task}.md', 'full', 'common.md')}    # milestone 3: as text, on library v3.2
 HIDE_JUDGE = {'video_goal'}
 FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
           'slot': 'frames/ep24_cam_a'}
@@ -243,7 +245,7 @@ def count(a):
     first, frames = prompt(a.task, a.cond)
     like = a.task if os.path.exists(f'{HERE}/programs3/{a.task}.py') else 'lid'   # held-out tasks: lid's sizes
     code = open(f'{HERE}/programs3/{like}.py').read()
-    gate = next(g for g in (f'gate_{like}_dev', f'gate_{like}_dev_v31') if os.path.exists(f'{HERE}/results/{g}'))
+    gate = next(g for g in (f'gate_{like}_dev', f'gate_{like}_dev_v31', f'gate_{like}_dev_v32') if os.path.exists(f'{HERE}/results/{g}'))
     res = [json.loads(l) for l in open(f'{HERE}/results/{gate}/trials.jsonl')]
     res[0] = dict(res[0], success=False, failure='dropped')      # so the feedback carries a failed scene's trace
     fbf = feedback_submit_v if a.cond in HIDE_JUDGE else feedback_submit
