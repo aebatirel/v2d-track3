@@ -19,9 +19,10 @@
     kept as `_try1`).
   - Held-out task rack: spec `specs3/rack.md` (3ae1e9ca), written after the freeze. v3.2's see() shows the rack and
     the plate only as `block`s (probe); a library limit, recorded, not fixed.
-  - Running since 05:39 UTC: `run_m3.sh` (Gemma 4 31B, condition `text_v32`: rack, pour, slot dev sessions in
-    parallel, then the finals). Logs `runs/m3_driver.log`, `runs/dev_<t>_text_v32_rep1.log`. If the container dies:
-    re-run `./run_m3.sh` from `docs/research/vlm-orchestrator-2026-12-22/` (a dev session in a fresh rep folder).
+  - rep1 (05:39 UTC) aborted by a worker restart at 05:44 (kept, `ABORTED.md`). Running since 05:45 UTC:
+    `REP=2 ./run_m3.sh` (Gemma 4 31B, condition `text_v32`: rack, pour, slot dev sessions in parallel, then the
+    finals). Logs `runs/m3_driver_rep2.log`, `runs/dev_<t>_text_v32_rep2.log`. If it dies again: keep that rep and
+    run `REP=3 ./run_m3.sh` from `docs/research/vlm-orchestrator-2026-12-22/` (runs are never overwritten).
   - Then report against H6 (pour, slot >= 50/100 each) and H7 (rack >= 50).
 
 ### Earlier today (milestone 1 setup)
