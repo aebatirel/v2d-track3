@@ -1,0 +1,24 @@
+{
+ "n": 6,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.3903
+ ],
+ "failures": {
+  "not_stacked": 6
+ },
+ "other_failures": [],
+ "wall_s_total": 2.4,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+  "program": "/home/user/v2d-track3/sealed/m4_tasks/scratch/neg/tower_half.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 95100
+ }
+}

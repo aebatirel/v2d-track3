@@ -1,0 +1,25 @@
+{
+ "n": 6,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.3903
+ ],
+ "failures": {
+  "dropped": 5,
+  "cabinet_moved": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 2.9,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/sealed/m4_tasks/scratch/neg/drawer_lengthwise.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 96100
+ }
+}

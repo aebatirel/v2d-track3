@@ -1,0 +1,25 @@
+{
+ "n": 20,
+ "successes": 17,
+ "success_rate": 0.85,
+ "wilson95": [
+  0.6396,
+  0.9476
+ ],
+ "failures": {
+  "unreachable": 2,
+  "cabinet_moved": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 8.7,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/sealed/m4_tasks/oracle_drawer.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 96100
+ }
+}
