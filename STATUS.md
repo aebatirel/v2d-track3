@@ -29,8 +29,12 @@
     lid 9/20 (the open pot was read as a 2-gap rack). Fixed with a wall-coverage test. [M] Final gates: all five
     20/20. **v4 frozen** (commit adding the v4 gates section to `results/README.md`).
   - Held-out tasks `tower`, `drawer`, `sorter` built by a separate agent, committed unread at 261e9cf4 (oracles 20/20).
-  - Next: read them, review their specs, extend `run_vlm.py`, 7 Gemma sessions (3 held-out x {v4, v3.2} + rack on
-    v4), finals, report H8-H10.
+  - Task texts reviewed against their modules: no factual error, used unchanged (`specs4/`). v4 sees every object
+    of the new tasks as `block` (recorded, not changed).
+  - **Running** since 08:03 UTC (commit 162714f4): `runs/m4_driver_rep1.log` = `run_m4.sh`: 7 Gemma 4 31B sessions,
+    task text, 4 at a time (tower/drawer/sorter on `text_v4` and `text_v32`, rack on `text_v4`), then the finals.
+    Outputs `runs/text_v4/...` and `runs/text_v32/gemini__gemma-4-31b-it/{tower,drawer,sorter}/rep1`. $0.
+    If the container restarts, the driver dies: keep the partial runs (`ABORTED.md`) and re-run as rep2.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
