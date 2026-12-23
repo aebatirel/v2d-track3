@@ -1085,6 +1085,8 @@ def _split_standing(tu, thick=0.015, bin_=0.002):
 RACK_TOP = 0.04                   # a rack's walls reach above this
 RACK_MIN = 0.08                   # its footprint is at least this on its short side
 RACK_CONTRAST = 0.4               # the walls' tops stand out from the gaps between them (share of the peak)
+RACK_COVER = 0.5                  # each inner wall's points fill this share of the inside's width (dev: racks
+                                  # 0.80-1.00, an open pot's round wall 0.15-0.27)
 
 
 def _rack(o, min_pitch=0.02):
@@ -1149,6 +1151,14 @@ def _rack(o, min_pitch=0.02):
                  for f in fins]
         if np.median(spans) < 0.5 * (Lv - 0.024):
             continue
+        # straight walls across the inside: their points fill its width (a round wall meets a line at two points)
+        vb = np.arange(-(Lv / 2 - 0.012), Lv / 2 - 0.012 + 1e-9, 0.005)
+        cover = []
+        for f in fins:
+            m = band & (np.abs(qu - f) < 0.002)
+            cover.append(float((np.histogram(qv[m], bins=vb)[0] > 0).mean()) if m.sum() >= 5 and len(vb) > 2 else 0.0)
+        if np.median(cover) < RACK_COVER:
+            continue
         score = contrast
         if best is None or score > best[0]:
             mids = (fins[:-1] + fins[1:]) / 2
@@ -1158,6 +1168,7 @@ def _rack(o, min_pitch=0.02):
             best = (score, dict(center=c, u=u, v=v, length=float(Lu), width=float(Lv), wall_top=z_wall, floor=floor,
                                 fin_top=z_wall - 0.01, pitch=pitch, fins=[c + u * f for f in fins], slots=slots,
                                 occupied=occ, free=free, standing=standing, contrast=round(contrast, 2),
+                                cover=round(float(np.median(cover)), 2),
                                 top=float(np.percentile(Q[:, 2], 99.5))))
     return None if best is None else best[1]
 
@@ -1431,7 +1442,6 @@ class GapPlace:
     """A thin part into a gap between two walls of a rack (made by place_in_gap)."""
     holder: Part
     index: Optional[int]
-    stand: bool
     enter_clear: float
     hover_clear: float
     descent_speed: float
@@ -1460,7 +1470,7 @@ class GapPlace:
         sc = np.asarray(self.holder.rack['slots'][i], float)
         out = []
         for z in self.heights(p):
-            tcp, R, _ = _tilt_pose(np.r_[sc, z], np.pi / 2 if self.stand else 0.0, ref_local, a_rel)
+            tcp, R, _ = _tilt_pose(np.r_[sc, z], np.pi / 2, ref_local, a_rel)
             out.append((tcp, R))
         return out
 
@@ -1519,7 +1529,7 @@ class GapPlace:
         # 1. stand the part up while lifting it (reorient about the grip, its lowest point kept off the table)
         a_rel = float(wrap(held.plan.az - np.arctan2(r.tcp()[1], r.tcp()[0])))
         z1 = _tilt_pose(np.r_[held.where(r)[:2], carry_z], np.pi / 2, held.ref_local, a_rel)[0][2]
-        why = reorient(r, held, np.pi / 2 if self.stand else 0.0, pivot='grip', to=np.r_[r.tcp()[:2], z1], T=2.4,
+        why = reorient(r, held, np.pi / 2, pivot='grip', to=np.r_[r.tcp()[:2], z1], T=2.4,
                        keep_above=TABLE_CLEAR)
         if why:
             return why
@@ -1599,12 +1609,12 @@ class GapPlace:
         return None
 
 
-def place_in_gap(holder, part, index=None, stand=None, enter_clear=0.53, hover_clear=0.114, descent_speed=None,
-                 wait=None, look=True):
+def place_in_gap(holder, part, index=None, enter_clear=0.53, hover_clear=0.114, descent_speed=None, wait=None,
+                 look=True):
     """A GapPlace: `part` (a disc lying flat: a plate, a saucer) stood up on its edge into a gap between two walls of
     `holder` (a rack part), its face across the row.
     index: which gap (holder.rack.slots[index]); default None: the farthest free gap the arm can reach with the
-      grasp (the gripper then never reaches over a part already standing there). stand: turn it up (default True).
+      grasp (the gripper then never reaches over a part already standing there).
     enter_clear, hover_clear: the part's bottom above the rack's walls when it comes over the rack, and above the
       fins before the final descent, in part diameters (defaults: people putting dishes in a rack).
     descent_speed: m/s of the final descent (default 0.067 / TIME_SCALE); wait: s before letting go (default
@@ -1624,7 +1634,7 @@ def place_in_gap(holder, part, index=None, stand=None, enter_clear=0.53, hover_c
             raise ValueError(f'place_in_gap: gap {index} already holds a part; free gaps: {list(k["free"])}')
     if not k['free']:
         raise ValueError('place_in_gap: this rack has no free gap seen')
-    return GapPlace(holder, index, True if stand is None else bool(stand), float(enter_clear), float(hover_clear),
+    return GapPlace(holder, index, float(enter_clear), float(hover_clear),
                     0.067 / TIME_SCALE if descent_speed is None else float(descent_speed),
                     0.55 * TIME_SCALE if wait is None else float(wait), bool(look))
 

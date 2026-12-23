@@ -183,3 +183,37 @@ object). A next step that would test generalization rather than porting (hypothe
 by **generic** primitives (`see` for flat discs and for rows of fins/slots; a tilted grasp, "turn the held part
 about a horizontal axis"; self-explaining argument checks everywhere), not task skills, and hold out several tasks at
 once; it is falsified if the held-out tasks stay below 20/100.
+
+## Gates for library v4 (milestone 4, before any milestone-4 model run)
+
+Library v4 (`lib4/`, doc `lib4/API_v4.md`) = v3.2 + generic primitives (PLAN.md, milestone 4). My gate programs in
+`programs4/`: mug, lid and slot are the v3.2 programs with `from lib4 import *`; pour is written on `reorient`
+(pivot at the lip), not `pour_into`; rack is written on `place_in_gap` (edge pinch, `reorient` to stand the plate
+up, `look_held`, `r.insert`), with no rack-only skill. Command per task (from so101-viz `v2d_demo`, cloud CPU, 2
+workers, $0):
+
+    MUJOCO_GL=egl PYTHONPATH=$PWD:<this folder> python -m sim.run_trials --task <task>_lib --n 20 --seed0 <seed0> \
+      --workers 2 --out <this folder>/results/gate_<task>_dev_v4 --opt 'program="<this folder>/programs4/<task>.py"' \
+      strict=true time_limit=60 wall_limit=180 diagnostics=false 'api="v2"'
+
+- First try (`gate_*_dev_v4_try1/`): rack 20/20, pour 20/20, slot 20/20, mug 20/20, **lid 9/20** (11
+  `not_removed`: after the lid came off, the open pot was read as a 2-gap `rack`, so the program's own check found
+  no cup). Fix: a rack's inner walls must be straight across it (their points fill at least half the inside's width;
+  measured on dev scenes: racks 0.80-1.00 on rack 94100-94119, open pots 0.15-0.27 on lid 91100-91108). Also removed
+  before the final gates: `place_in_gap`'s untested `stand` option.
+- `gate_rack_dev_v4_h4/`: rack 20/20 through `harness4.py` (same trials, the new runner); the other kit tasks are
+  refused by `harness4` (their `finish()` predates its contract), so the gates use the kit runner.
+- Final gates, on the frozen code (each 20/20, Wilson 95 % 83.9-100) [M]:
+  - `gate_rack_dev_v4/`: rack 20/20 (seeds 94100-94119; v3.2's model program: 0/100 finals); lean median 14.9 deg
+    (max 18.4)
+  - `gate_pour_dev_v4/`: pour 20/20, poured_frac median 1.00, spilled_frac median 0.00
+  - `gate_slot_dev_v4/`: slot 20/20, cross_err_deg median 0.70 (max 2.00)
+  - `gate_lid_dev_v4/`: lid 20/20, seat_offset_mm median 1.30 (max 2.80), aside_err_mm median 2.15 (max 5.80)
+  - `gate_mug_dev_v4/`: mug 20/20, place_err_mm median 12.95 (max 25.30), handle_err_deg median 1.05 (max 5.50)
+- Probes behind v4 (diagnostic; the true layout was read only to score the probes, never by a program): the folded
+  arm's own points (`probes/arm_points.py`, empty table, 12 camera draws; the first mask kept table noise and was
+  regenerated without points below 16 mm); v4's rack read on rack 94100-94109 matches the true slot count, pitch
+  (≤ 0.5 mm) and row direction (≤ 1.3 deg) on all 10; edge pinch + `reorient` with a plain `place_at` on rack
+  94100 and 94103: plate picked by its edge, tilted 29 deg and back, set down flat 4 cm closer.
+- The sealed held-out tasks were committed unread at 261e9cf4 (before this freeze). v4 is frozen at the commit that
+  adds this section.

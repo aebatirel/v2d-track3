@@ -5788,3 +5788,16 @@ arm and a no-policy replay floor to stage B.
 - v4 rack program (`programs4/rack.py`, on place_in_gap) on dev seeds 94100–94105: 6/6 after the fix (94101 failed
   before it). Pour on `reorient` (pivot at the lip, not pour_into): 90100, 90101 both 100% poured.
 - `harness4.run_trial(..., diag_bodies=...)`: development probes only (adds true body poses to the log).
+
+## 2026-12-23 — M4: library v4 gated and frozen; sealed tasks committed unread
+- Sealed builder agent finished (its reply: names and oracle results only): `tower`, `drawer`, `sorter`, oracle
+  20/20 each on dev seeds, 3/3 each on practice seeds, final seeds never run. Folder committed unread at 261e9cf4
+  (88 files, 1.6 MB; sha256 of MANIFEST.sha256 181d8d67...ea18).
+- Gates (kit runner, 2 workers): first try lid 9/20 (open pot read as a 2-gap rack: the probe had only covered the
+  first look); fixed by a straight-wall coverage test (racks 0.80-1.00, open pots 0.15-0.27; threshold 0.5).
+  `place_in_gap`'s untested `stand` option removed. Final gates on the frozen code: rack, pour, slot, lid, mug 20/20
+  each. A first gate script ran the non-rack kit tasks through harness4, which refuses them by design (0 trials ran;
+  those empty outputs were deleted); the rack output of that script is kept as `gate_rack_dev_v4_h4`.
+- Freeze: lib4 + API_v4.md + programs4 at the commit that adds the v4 gates section to results/README.md.
+- Next: read the sealed tasks and review their specs for factual errors (record any change), extend run_vlm.py for
+  tasks outside the kit, then 7 Gemma 4 31B sessions (3 held-out x {v4, v3.2} + rack on v4), finals, H8-H10.

@@ -1,0 +1,87 @@
+seed 91101: not_removed  seat_offset_mm 125.9 seat_tilt_deg 0.0 aside_err_mm 1.5
+seed 91100: not_removed  seat_offset_mm 116.6 seat_tilt_deg 0.0 aside_err_mm 1.6
+seed 91102: not_removed  seat_offset_mm 120.0 seat_tilt_deg 0.0 aside_err_mm 1.0
+seed 91103: OK  seat_offset_mm 0.6 seat_tilt_deg 0.0 aside_err_mm 2.9
+seed 91104: OK  seat_offset_mm 1.6 seat_tilt_deg 0.0 aside_err_mm 2.5
+seed 91105: not_removed  seat_offset_mm 131.4 seat_tilt_deg 0.0 aside_err_mm 1.3
+seed 91106: not_removed  seat_offset_mm 128.1 seat_tilt_deg 0.0 aside_err_mm 3.0
+seed 91107: OK  seat_offset_mm 0.9 seat_tilt_deg 0.0 aside_err_mm 2.5
+seed 91108: not_removed  seat_offset_mm 123.0 seat_tilt_deg 0.0 aside_err_mm 2.2
+seed 91109: not_removed  seat_offset_mm 119.3 seat_tilt_deg 0.0 aside_err_mm 1.3
+seed 91110: OK  seat_offset_mm 0.9 seat_tilt_deg 0.0 aside_err_mm 2.4
+seed 91111: OK  seat_offset_mm 1.1 seat_tilt_deg 0.0 aside_err_mm 1.5
+seed 91112: not_removed  seat_offset_mm 117.7 seat_tilt_deg 0.0 aside_err_mm 1.8
+seed 91113: OK  seat_offset_mm 1.3 seat_tilt_deg 0.0 aside_err_mm 2.1
+seed 91114: not_removed  seat_offset_mm 132.5 seat_tilt_deg 0.0 aside_err_mm 3.8
+seed 91116: OK  seat_offset_mm 1.9 seat_tilt_deg 0.0 aside_err_mm 1.9
+seed 91115: not_removed  seat_offset_mm 126.6 seat_tilt_deg 0.0 aside_err_mm 4.1
+seed 91117: OK  seat_offset_mm 0.0 seat_tilt_deg 0.0 aside_err_mm 3.6
+seed 91118: not_removed  seat_offset_mm 134.1 seat_tilt_deg 0.0 aside_err_mm 1.2
+seed 91119: OK  seat_offset_mm 0.8 seat_tilt_deg 0.0 aside_err_mm 5.8
+{
+ "task": "lid_lib",
+ "n": 20,
+ "successes": 9,
+ "success_rate": 0.45,
+ "wilson95": [
+  0.2582,
+  0.6579
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "not_removed": 11,
+  "not_seated": 0,
+  "pot_moved": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "seat_offset_mm": {
+   "median": 0.9,
+   "p95": 1.7799999999999998,
+   "max": 1.9
+  },
+  "seat_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "aside_err_mm": {
+   "median": 2.5,
+   "p95": 4.919999999999999,
+   "max": 5.8
+  }
+ },
+ "metrics_all": {
+  "seat_offset_mm": {
+   "median": 117.15,
+   "p95": 132.58,
+   "max": 134.1
+  },
+  "seat_tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "aside_err_mm": {
+   "median": 2.1500000000000004,
+   "p95": 4.1850000000000005,
+   "max": 5.8
+  }
+ },
+ "sim_time_s_median": 14.309999999999999,
+ "wall_s_total": 42.9,
+ "workers": 2,
+ "config": {
+  "task": "lid_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs4/lid.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 91100
+ }
+}

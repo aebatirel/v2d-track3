@@ -22,6 +22,15 @@
 - rep1 of milestone 3 was aborted by a worker restart (kept, `ABORTED.md`); rep2 is the counted run.
 - Next (owner's call): generic primitives rather than task skills (see plates/discs and rows of slots, a tilted grasp
   to stand a part up, self-explaining argument checks), held out on several new tasks at once.
+- **Milestone 4 in progress** (owner: "Build generic primitives", 2026-12-23; plan in PLAN.md, milestone 4).
+  - `lib4/` (not frozen yet): v3.2 + seeing without the robot, `disc`/`rack` kinds, `outline_circle`, edge pinch,
+    `reorient`, `look_held`, `place_in_gap`, argument checks; doc `lib4/API_v4.md`; my gate programs `programs4/`.
+  - [M] Gates try 1 (kit runner, 20 dev seeds each): rack 20/20, pour (on `reorient`) 20/20, slot 20/20, mug 20/20,
+    lid 9/20 (the open pot was read as a 2-gap rack). Fixed with a wall-coverage test. [M] Final gates: all five
+    20/20. **v4 frozen** (commit adding the v4 gates section to `results/README.md`).
+  - Held-out tasks `tower`, `drawer`, `sorter` built by a separate agent, committed unread at 261e9cf4 (oracles 20/20).
+  - Next: read them, review their specs, extend `run_vlm.py`, 7 Gemma sessions (3 held-out x {v4, v3.2} + rack on
+    v4), finals, report H8-H10.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
