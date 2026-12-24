@@ -78,3 +78,13 @@ after development on 7T080-7T099. Rack is run too (74600-74619, stock and change
 Also reported: stops, peak commanded joint speed and acceleration, against the UR5e's own limits.
 Time, still and stop definitions as the parent's (`run_trials6.py`): from the program's start to its end; still = the
 pinch point slower than 1 cm/s for 0.12 s or more. Looking and planning cost no simulated time.
+
+## Amendment 3 (2026-12-24, fixed before gate 2): the rack, and everything again on the changed layer
+Changes since the smooth comparison: base at (-0.22, 0.133) instead of (-0.30, 0) (away from the wrist singularity);
+orientation turned along a line instead of in its first tick; library change 2 in `lib_changed/` (the rack gap is chosen where the
+hand clears the rack). Grasp check `SQUEEZE` 8 mm (since the unseen tasks). Because the base moved, all tasks are gated again.
+- **H9.** Rack with the unchanged program and the changed library: >= 18/20 on the smooth UR5e.
+- **H10.** The other seven tasks stay >= 18/20 each, stock lib5.
+- **H11.** `bridge` >= 18/20 with the corrected grasp check, stock lib5. `ring_stacker` is run too.
+- Run once, smooth UR5e: seeds 7T620-7T639; bridge 79620-79639; ring_stacker 79520-79539. Also rack 74620-74639 with the
+  stock library, with the stop-and-go UR5e, and with the SO-101 (changed library). The kit's own solver setting everywhere.
