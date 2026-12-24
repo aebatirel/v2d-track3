@@ -286,6 +286,34 @@
     "perception": 15,
     "dropped": 1
    }
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 21313,
+    "completion_tokens": 4172,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2498
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 119.6,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 1,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 11,
+    "unreachable": 1,
+    "time_limit": 6,
+    "grasp_miss": 1
+   }
   }
  ],
  "started": "2026-12-24 11:58:48",
@@ -294,5 +322,10 @@
   "kit": "86b9dcc"
  },
  "tests": 6,
- "submits": 4
+ "submits": 5,
+ "best_reply": 11,
+ "finished": "2026-12-24 13:03:55",
+ "tokens_in": 217495,
+ "tokens_out": 50534,
+ "model_wall_s": 1456.2
 }

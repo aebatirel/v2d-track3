@@ -24,3 +24,6 @@
 [gemini/gemma-4-31b-it toybox text_v4c rep2] reply 12: calling the model
   reply 12: SUBMIT 0/20  tokens in 14033 out 3738
 [gemini/gemma-4-31b-it toybox text_v4c rep2] reply 13: calling the model
+  model call refused (429, try 1, ~16508 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 49 s
+  reply 13: SUBMIT 0/20  tokens in 15437 out 3384
+[gemini/gemma-4-31b-it toybox text_v4c rep2] reply 14: calling the model

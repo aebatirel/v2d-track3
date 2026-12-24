@@ -1,5 +1,13 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+
+## 2026-12-24 ~13:08 UTC: milestone 6, smooth motion (in progress)
+- Asked by the owner: continuous motion, no trip home between steps. Plan and H15-H17: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`
+  ("Milestone 6"). Code there: `smooth6.py`, `run_trials6.py`, `gates6.sh`; results in `results/m6/`.
+- Development gate running in this container: old robot (`dev1`) against smooth robot (`dev2`), 8 tasks x 20 scenes. Next: fix what
+  fails, then one check on fresh seeds (`gates6.sh ... 300`), then the report. Not in the model's prompt or runner yet.
+- Other robots (UR5e first): separate session on branch `claude/embodiments-ur5e`.
+- Milestone 5 goes on unchanged on library v5 (see below).
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.

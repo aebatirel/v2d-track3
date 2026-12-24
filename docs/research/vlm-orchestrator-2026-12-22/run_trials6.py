@@ -1,6 +1,7 @@
 """run_trials4.py with a choice of robot: --robot kit (moves from rest to rest) or smooth (smooth6.py), and the motion
 measured at every control tick up to the program's end: time, time standing still, stops, visits home, peak joint speed
 and acceleration of the commands. Same scenes, programs and scoring; other arguments as run_trials4.py."""
+import gc
 import sys
 import time
 import traceback
@@ -75,6 +76,9 @@ def one(seed):
         arm = made[0]._arm
         out['motion'] = motion(Q, C, np.array([arm.fk(q)[0] for q in Q]), arm.ctrl_dt, HOME)
         out['motion'].update(getattr(made[0], 'stats', {}))
+    rec.clear()
+    made.clear()
+    gc.collect()                                             # free the scene's renderer now (it is in a cycle)
     return out
 
 
@@ -89,5 +93,5 @@ if __name__ == '__main__':
     import harness4                                          # noqa: F401  loaded once, before the workers fork: an
     import smooth6                                           # noqa: F401  edit during a run cannot reach it
     T4.one = one
-    T4.Pool = lambda n: multiprocessing.Pool(n, maxtasksperchild=3)      # the renderers leak ~0.3 GB per scene
+    T4.Pool = lambda n: multiprocessing.Pool(n, maxtasksperchild=1)      # the renderers leak ~0.3 GB per scene
     T4.main()

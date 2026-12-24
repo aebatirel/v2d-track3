@@ -25,3 +25,7 @@
 [gemini/gemma-4-31b-it corner text_v4c rep1] reply 13: calling the model
   reply 13: SUBMIT None/-  tokens in 12784 out 5273
 [gemini/gemma-4-31b-it corner text_v4c rep1] reply 14: calling the model
+  reply 14: TEST 0/3  tokens in 12636 out 4375
+[gemini/gemma-4-31b-it corner text_v4c rep1] reply 15: calling the model
+  reply 15: TEST 0/3  tokens in 13314 out 5109
+done: 7 tests, 0 submissions, best reply None

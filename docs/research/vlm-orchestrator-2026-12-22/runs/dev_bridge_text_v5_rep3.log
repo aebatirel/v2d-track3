@@ -24,3 +24,5 @@
 [gemini/gemma-4-31b-it bridge text_v5 rep3] reply 10: calling the model
   reply 10: SUBMIT 0/20  tokens in 19653 out 4352
 [gemini/gemma-4-31b-it bridge text_v5 rep3] reply 11: calling the model
+  reply 11: SUBMIT 1/20  tokens in 21313 out 4172
+done: 6 tests, 5 submissions, best reply 11

@@ -1,0 +1,27 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x perception
+
+Development scene 98100: failure perception; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.8,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1745, -0.0749], 'top': 0.0654, 'length': 0.0873, 'width': 0.0759, 'n': 5269, 'knob_r': 0.0111, 'plate_top': 0.0464, 'plate_r': 0.0514}, {'kind': 'block', 'center': [0.1527, 0.0807], 'top': 0.0256, 'length': 0.0277, 'width': 0.0222, 'n': 376}], 'skipped_hanging': 0, 'robot_points_dropped': 15797}
+t=0.3 step "initial_look" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 98101: failure perception; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.2,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1886, 0.0094], 'top': 0.0632, 'length': 0.0902, 'width': 0.0795, 'n': 5020, 'knob_r': 0.0097, 'plate_top': 0.0479, 'plate_r': 0.054}, {'kind': 'block', 'center': [0.0921, -0.1013], 'top': 0.0289, 'length': 0.027, 'width': 0.024, 'n': 645}], 'skipped_hanging': 0, 'robot_points_dropped': 15718}
+t=0.3 step "initial_look" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 98102: failure perception; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.1,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1872, -0.058], 'top': 0.0673, 'length': 0.0958, 'width': 0.0824, 'n': 5604, 'knob_r': 0.0095, 'plate_top': 0.0509, 'plate_r': 0.0536}, {'kind': 'block', 'center': [0.1372, 0.0649], 'top': 0.0289, 'length': 0.0328, 'width': 0.0273, 'n': 534}], 'skipped_hanging': 0, 'robot_points_dropped': 15528}
+t=0.3 step "initial_look" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 3 submissions, 2 replies.

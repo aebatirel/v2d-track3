@@ -6105,3 +6105,24 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   software, ~0.4 s per new frame; ffmpeg encodes): rack rep1 seed 94200 (success), bridge rep2 seeds 99200 (success)
   and 99201 (toppled), text_v5. All three replays ended as scored. The clips are sent to the owner, not in git.
 - [M] A first attempt used the CPU for 4 m 40 s next to the live sessions: no wall-limit failure, slowest scene 11.6 s.
+
+## 2026-12-24 12:45-13:08 UTC — milestone 6 (smooth motion) starts; other robots get their own session
+- Owner: no trip home between steps, continuous motion supported by the library, inspiration AsyncRUA; and work on
+  other robots in another session: "Action library on other robots (UR5e first)", branch `claude/embodiments-ur5e`,
+  session_01D9UJC6RSBPrVVdM4NcoTzG. It makes no model calls and may not touch this folder.
+- [M] Why the arm goes home: `let_go` folds it out of the fixed camera's view after every release; every move starts
+  and ends at rest; fixed waits. Bridge 99200: 29 stops, 34 % of the time still. Rack 94200: 13 stops, 40 %.
+- Built `smooth6.py`: the kit's robot calls with a motion queue (overlapping minimum-jerk moves, looks while moving,
+  settle-by-encoder instead of fixed waits, joint speed limit). lib5, the kit and the programs are unchanged.
+  `run_trials6.py`, `gates6.sh`: same scenes and scoring on either robot, with motion measured at every tick.
+- [M] Found on the way, development scenes only:
+  - The kit's IK can jump 0.74 rad in one tick (rack 94101, also on the old robot; the simulated servo smears it).
+    smooth6 spreads such jumps at 4 rad/s or less.
+  - Overlaps next to parts nudged them (slot 92101, 92103 twisted; I first blamed the camera picture, wrongly).
+    Now 3 mm of corner cutting next to parts, 8 mm carrying, 15 mm empty.
+  - Servos trail by damping / stiffness = 34 ms x speed; the integral term winds up in a swing and the hand ends
+    ~5 mm off. Tower 95107: three misses, track error 5.4 mm. With speed and weight fed forward: 1.6 mm, success.
+- Mistakes: my gate workers leaked ~0.4 GB per scene (reference cycle). First run stopped at 13 scenes
+  (`results/m6/stopped_dev1`); at 13:03 the kernel killed one of my workers (1.5 GB) for lack of memory. Milestone 5
+  was not hit (its workers are at 0.8 GB, all sessions went on). Fixed: collect after each scene, one scene per worker.
+- Running: `bash gates6.sh kit dev1 100` (old robot; tower 20/20 so far) and `bash gates6.sh smooth dev2 100`.
