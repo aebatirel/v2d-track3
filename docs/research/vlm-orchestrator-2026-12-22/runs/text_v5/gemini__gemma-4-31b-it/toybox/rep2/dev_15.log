@@ -5,3 +5,43 @@ seed 98102: dropped  toy_in False lid_dz_mm -26.9 lid_tilt_deg 23.8 lid_yaw_err_
 seed 98105: perception  toy_in True lid_dz_mm -73.4 lid_tilt_deg 0.0 lid_yaw_err_deg 42.8 box_shift_mm 148.1 sim_time_s 28.08
 seed 98104: perception  toy_in False lid_dz_mm -39.6 lid_tilt_deg 0.1 lid_yaw_err_deg 11.6 box_shift_mm 21.5 sim_time_s 26.44
 seed 98106: perception  toy_in True lid_dz_mm -39.2 lid_tilt_deg 0.0 lid_yaw_err_deg 13.9 box_shift_mm 166.9 sim_time_s 29.41
+seed 98109: perception  toy_in True lid_dz_mm -74.9 lid_tilt_deg 0.0 lid_yaw_err_deg 30.6 box_shift_mm 152.7 sim_time_s 27.94
+seed 98108: perception  toy_in True lid_dz_mm -56.0 lid_tilt_deg 0.2 lid_yaw_err_deg 36.6 box_shift_mm 129.1 sim_time_s 29.61
+seed 98107: grasp_miss  toy_in True lid_dz_mm -36.9 lid_tilt_deg 8.0 lid_yaw_err_deg 28.6 box_shift_mm 127.6 sim_time_s 51.74
+seed 98110: perception  toy_in True lid_dz_mm -36.7 lid_tilt_deg 0.0 lid_yaw_err_deg 23.1 box_shift_mm 140.3 sim_time_s 28.52
+seed 98111: perception  toy_in True lid_dz_mm -35.3 lid_tilt_deg 0.0 lid_yaw_err_deg 41.1 box_shift_mm 258.6 sim_time_s 28.56
+seed 98112: perception  toy_in True lid_dz_mm -34.1 lid_tilt_deg 0.0 lid_yaw_err_deg 11.3 box_shift_mm 345.1 sim_time_s 28.45
+seed 98113: perception  toy_in True lid_dz_mm -37.0 lid_tilt_deg 0.0 lid_yaw_err_deg 26.9 box_shift_mm 277.7 sim_time_s 29.29
+seed 98114: unreachable  toy_in True lid_dz_mm -35.2 lid_tilt_deg 0.0 lid_yaw_err_deg 36.6 box_shift_mm 231.8 sim_time_s 28.65
+seed 98115: perception  toy_in False lid_dz_mm -40.4 lid_tilt_deg 0.0 lid_yaw_err_deg 2.2 box_shift_mm 66.1 sim_time_s 27.65
+seed 98118: perception  toy_in False lid_dz_mm -23.5 lid_tilt_deg 20.8 lid_yaw_err_deg 20.8 box_shift_mm 2.4 sim_time_s 13.52
+seed 98117: perception  toy_in True lid_dz_mm -33.3 lid_tilt_deg 0.0 lid_yaw_err_deg 17.2 box_shift_mm 262.7 sim_time_s 27.73
+seed 98116: perception  toy_in False lid_dz_mm -39.0 lid_tilt_deg 0.0 lid_yaw_err_deg 25.2 box_shift_mm 82.2 sim_time_s 26.72
+seed 98119: perception  toy_in True lid_dz_mm -18.9 lid_tilt_deg 24.9 lid_yaw_err_deg 16.0 box_shift_mm 24.3 sim_time_s 27.23
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 17,
+  "unreachable": 1,
+  "grasp_miss": 1,
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 358.9,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/toybox/rep2/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98100
+ }
+}

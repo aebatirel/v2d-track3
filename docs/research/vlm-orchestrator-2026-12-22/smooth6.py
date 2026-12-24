@@ -9,6 +9,7 @@ do not change.
 - Calls that measure or touch (gap, tracking error, contact descents, closing or opening the jaw) run the queue out
   first: contacts happen exactly where the skills put them.
 - A straight move down may end in contact: it is never cut short, and nothing blends out of it.
+- A short sideways step after the jaw opens (off a knob, off a board) is finished before the hand rises.
 - hold(T <= SETTLE_MAX) means "wait until settled": it ends when the encoders say the joints are still.
 - home() is only queued. look() then runs it until the arm hides nothing of the work area, takes the picture there and
   removes the arm's own points at its measured pose; the next move blends in from that point.
@@ -31,6 +32,7 @@ SETTLE_MAX = 0.5          # s: holds up to this long only wait for the arm to se
 HOVER = 0.2               # s: a wait this short with a part in the air is passed through
 STILL = 0.03              # rad/s: joints slower than this (encoders) are still
 STILL_TICKS = 3
+CLEAR_S = 0.2             # s: at most this long to be clear of a part after stepping off it sideways
 READ = 10                 # ticks before the end of the grasp's lift at which the hand is checked
 DOWN = 0.002              # m: a straight move down by more than this may end in contact: never cut short
 DQ_MAX = 4.0              # rad/s: no command moves a joint faster (the kit's IK can jump: 0.74 rad in one tick)
@@ -82,7 +84,7 @@ class SmoothRobot(Robot):
         super().__init__(*a, **kw)
         self._P = np.empty((0, 6))        # joint commands still to be sent
         self._going_home = False
-        self._holding = self._down = self._up = False
+        self._holding = self._down = self._up = self._opened = self._step_off = False
         self._skin = self._see_home = None
         m = self._arm.m
         self._kp = m.actuator_gainprm[:5, 0].copy()          # servo stiffness and damping: on a real arm, measured once
@@ -158,6 +160,11 @@ class SmoothRobot(Robot):
         up = b[2] > a[2] + DOWN and np.linalg.norm(b[:2] - a[:2]) < 0.5 * (b[2] - a[2])
         if self._down and not down:
             self.flush()                                     # leave a place only after having been there
+        if self._step_off:                                   # stepped sideways off a part: be clear of it first
+            self.flush()
+            self._settle(CLEAR_S)
+        step_off = self._opened and not up and np.linalg.norm(b - a) < 0.03
+        self._opened = False
         if len(self._P):
             end = self._end()
             M = min(len(self._P), len(S))
@@ -172,6 +179,7 @@ class SmoothRobot(Robot):
             self.stats['blends'] += m > 0
             self.stats['overlap_s'] = round(self.stats['overlap_s'] + m * self._arm.ctrl_dt, 2)
         self._P, self._going_home, self._down, self._up = S, False, down, up
+        self._step_off = step_off
 
     def _corner(self, S, end, M, r):
         """The longest overlap whose path stays within r of the two moves done one after the other."""
@@ -286,6 +294,10 @@ class SmoothRobot(Robot):
         self.flush()
         if T > SETTLE_MAX or jaw is not None:
             return self._arm.hold(T, jaw)
+        self._settle(T)
+
+    def _settle(self, T):
+        """Wait until the encoders say the joints are still, at most T."""
         q0, still = self._d.qpos[:6].copy(), 0
         for _ in range(int(round(T / self._arm.ctrl_dt))):
             self._arm.hold(self._arm.ctrl_dt)
@@ -297,7 +309,7 @@ class SmoothRobot(Robot):
 
     def open(self, gap, T=0.3):
         self.move_joints(self._end(), T, jaw=self.jaw(gap))
-        self._holding = False
+        self._holding, self._opened = False, True
 
     def home(self, T=1.5, settle=0.4):
         self.move_joints(HOME, T, jaw=HOME[5])

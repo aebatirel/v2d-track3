@@ -34,3 +34,5 @@
   request 14 was above 63000 characters: trace lines 25 -> 20, cut 0
   reply 14: SUBMIT 0/20  tokens in 21284 out 4640
 [gemini/gemma-4-31b-it toybox text_v5 rep2] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 20908 out 2620
+done: 10 tests, 4 submissions, best reply 15

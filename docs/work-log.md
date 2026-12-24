@@ -6126,3 +6126,18 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   (`results/m6/stopped_dev1`); at 13:03 the kernel killed one of my workers (1.5 GB) for lack of memory. Milestone 5
   was not hit (its workers are at 0.8 GB, all sessions went on). Fixed: collect after each scene, one scene per worker.
 - Running: `bash gates6.sh kit dev1 100` (old robot; tower 20/20 so far) and `bash gates6.sh smooth dev2 100`.
+
+## 2026-12-24 13:11-13:18 UTC — milestone 5 check-in; milestone 6 drawer fix
+- Milestone 5 runs: driver alive. New: corner text_v4c rep1 done, no scored submission (counts 0). bridge text_v5 rep3
+  finished developing (best reply 11); its final is being scored. Running: toybox text_v5 rep2, toybox text_v4c rep2,
+  bridge text_v4c rep2.
+- [M] My milestone 6 gates slowed that scoring: scenes took up to 178 s of real time against the 180 s wall limit. No
+  scene of the last 613 hit the limit, so no result changed (outcomes depend on simulated time only). `renice` did not
+  hold, because pool threads fork new workers at normal priority. Now each worker calls os.nice(19), one thread, one
+  gate at a time, and its own wall limit is 1800 s. Milestone 5 scenes back to 40-80 s.
+- [M] Old robot, development gate: tower 20/20, drawer 19/20, sorter 20/20. Smooth robot (dev2): tower 20/20, drawer
+  17/20 (cabinet_moved). Cause, by tracing the cabinet: the closing push is gentler than before, but the hand began to
+  rise during the 5 mm step off the knob, caught it and dragged the cabinet (6.8 -> 14.4 mm, seed 96107).
+- Fix: a short sideways step after the jaw opens is finished, and settled, before the next move. 96106, 96107 and slot
+  92103 (failed in every version until now) succeed; 96110 still fails, as on the old robot. Gate restarted as `dev3`:
+  `nice -n 19 bash results/m6/dev_rest.sh` (smooth, 8 tasks; then the old robot's five remaining tasks).

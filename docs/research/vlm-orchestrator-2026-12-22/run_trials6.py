@@ -2,6 +2,7 @@
 measured at every control tick up to the program's end: time, time standing still, stops, visits home, peak joint speed
 and acceleration of the commands. Same scenes, programs and scoring; other arguments as run_trials4.py."""
 import gc
+import os
 import sys
 import time
 import traceback
@@ -28,6 +29,7 @@ def motion(Q, C, X, dt, home):
 
 
 def one(seed):
+    os.nice(19)                                              # milestone 5 scores next door against a real-time limit
     import harness4
     from actions import Robot
     from smooth6 import HOME, SmoothRobot
