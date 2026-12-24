@@ -1,0 +1,27 @@
+seed 87000: not_cornered  back_gap_mm 22.5 side_gap_mm 138.3 box_turn_deg 19.8 small_on True small_off_mm 7.7 sim_time_s 19.53
+seed 87001: not_cornered  back_gap_mm 126.9 side_gap_mm 56.2 box_turn_deg 20.0 small_on True small_off_mm 12.0 sim_time_s 18.16
+seed 87002: not_cornered  back_gap_mm 90.5 side_gap_mm 65.0 box_turn_deg 11.9 small_on False small_off_mm 10.1 sim_time_s 25.99
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "not_cornered": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 6.1,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/corner/rep3/program_7.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 87000
+ }
+}
