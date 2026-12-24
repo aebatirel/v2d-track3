@@ -6195,3 +6195,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Peak acceleration not lower (sorter, lid higher). Computing from picture to next move 0.00-0.68 s CPU on three scenes, more than
   the motion still queued on some: a real arm would sometimes pause.
 - Written up in results/README.md. Milestone 5: bridge text_v4c rep2 is being scored.
+
+## 2026-12-24 14:19 UTC — before/after film of all eight tasks (owner asked for a video)
+- `probes/film7.py`: replays a scored fresh scene through `run_trials6.py` and draws old and smooth motion side by side. Scene per
+  task: both robots succeed and the time ratio is closest to the task's median (tower 95304, drawer 96306, sorter 97306, lid 91309,
+  rack 94307, pour 90306, mug 93311, slot 92305). [M] All 16 replays give the scored result and time. Film kept out of git.
