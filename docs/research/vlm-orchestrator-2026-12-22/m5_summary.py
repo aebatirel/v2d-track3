@@ -84,6 +84,7 @@ def session(d):
                                                failures=fin['failures']),
                 final_score=(fin['success'] if fin else (0 if best is None and not aborted else None)),
                 static_fails=sum(1 for r in reps if r.get('violations')),
+                shortened=sum(1 for r in reps if r.get('request_shortened')),
                 precheck_fails=len(pre), precheck_items=[x for r in pre for x in r['precheck']],
                 no_code=sum(1 for r in reps if r.get('action') is None),
                 crashes=dict(crashes), refusals=dict(refusals),
@@ -135,6 +136,7 @@ def main():
                        else 'robot API' if 'robot API' in it else 'arguments' if 'argument' in it else 'other')] += 1
         traps[cond] = dict(sessions=len(ss), replies=sum(x['replies'] for x in ss),
                            precheck_fails=sum(x['precheck_fails'] for x in ss), precheck_kinds=dict(kinds),
+                           shortened_requests=sum(x['shortened'] for x in ss),
                            static_fails=sum(x['static_fails'] for x in ss), crashed_trials=dict(cr),
                            refusals=dict(rf), tokens_in=sum(x['tokens_in'] or 0 for x in ss),
                            tokens_out=sum(x['tokens_out'] or 0 for x in ss),

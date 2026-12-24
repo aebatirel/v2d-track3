@@ -15,3 +15,9 @@
 2026-12-24T10:24:08Z final toybox text_v5 rep1: start
 2026-12-24T10:25:36Z final toybox text_v5 rep1: 0/100 {'perception': 2, 'crash': 98}
 2026-12-24T10:25:36Z dev corner text_v5 rep1: start
+2026-12-24T10:28:22Z dev bridge text_v5 rep1: ABORTED (runner exit code -15); aborts in a row 1
+2026-12-24T10:28:22Z dev bridge text_v5 rep2: start
+2026-12-24T10:28:28Z dev stove text_v5 rep1: ABORTED (runner exit code -15); aborts in a row 2
+2026-12-24T10:28:28Z dev stove text_v5 rep2: start
+2026-12-24T10:28:34Z dev corner text_v5 rep1: ABORTED (runner exit code -15, no state.json); aborts in a row 3
+2026-12-24T10:28:34Z dev corner text_v5 rep2: start

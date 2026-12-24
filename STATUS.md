@@ -75,7 +75,10 @@
   - **Cost claim corrected (2026-12-24):** the Gemini key is on Paid Tier 2, not the free tier as every milestone
     says. Gemma 4 has no published paid price ("Not available"), so billing is unconfirmed: the owner should check
     the project's billing page. Limit: 16k input tokens/min.
-  - Runner queue fixed 10:18 UTC: a refused (429) request keeps its turn (large v5 requests were starved).
+  - Runner fixed 10:28 UTC: the API refuses any Gemma request above ~64,000 characters (measured), so longer ones get
+    fewer trace lines (`request_shortened`; a deviation from the plan, only v5 has come near). A 429 keeps its turn.
+    bridge/stove/corner text_v5 rep1 stopped for this (not for scores), re-run as rep2.
+  - Finals so far: bridge v4c 1/100, toybox v4c 0/100, toybox v5 0/100.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
