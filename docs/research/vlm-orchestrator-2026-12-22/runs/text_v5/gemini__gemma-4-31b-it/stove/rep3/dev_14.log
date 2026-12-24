@@ -1,0 +1,44 @@
+seed 86100: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86102: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86101: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86103: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86104: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86106: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86105: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86107: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86108: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86110: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86111: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86109: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86112: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86113: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86114: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86115: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86116: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86117: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86118: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86119: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "crash": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 45.9,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/stove/rep3/program_14.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 86100
+ }
+}

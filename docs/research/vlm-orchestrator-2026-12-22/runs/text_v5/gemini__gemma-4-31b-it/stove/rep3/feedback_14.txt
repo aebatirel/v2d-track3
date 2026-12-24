@@ -1,0 +1,21 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 33, in run
+    burner_pts = P[mask_burner]
+                 ~^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 14253 but size of corresponding boolean axis is 480
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 33, in run
+    burner_pts = P[mask_burner]
+                 ~^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 14872 but size of corresponding boolean axis is 480
+```
+Budget left: 0 tests, 4 submissions, 1 replies.

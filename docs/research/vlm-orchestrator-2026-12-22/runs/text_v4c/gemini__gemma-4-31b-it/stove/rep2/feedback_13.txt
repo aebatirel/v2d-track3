@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (480,3) (13852,) (480,3) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    red_mask &= (P[:, 2] > S_top - 0.005) & (P[:, 2] < S_top + 0.01)
+ValueError: operands could not be broadcast together with shapes (480,3) (13852,) (480,3) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (480,3) (13927,) (480,3) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    red_mask &= (P[:, 2] > S_top - 0.005) & (P[:, 2] < S_top + 0.01)
+ValueError: operands could not be broadcast together with shapes (480,3) (13927,) (480,3) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (480,3) (13902,) (480,3) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    red_mask &= (P[:, 2] > S_top - 0.005) & (P[:, 2] < S_top + 0.01)
+ValueError: operands could not be broadcast together with shapes (480,3) (13902,) (480,3) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 2 tests, 5 submissions, 2 replies.

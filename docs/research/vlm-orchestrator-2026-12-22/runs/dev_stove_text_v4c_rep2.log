@@ -25,3 +25,9 @@
 [gemini/gemma-4-31b-it stove text_v4c rep2] reply 12: calling the model
   reply 12: TEST 0/3  tokens in 13926 out 5839
 [gemini/gemma-4-31b-it stove text_v4c rep2] reply 13: calling the model
+  reply 13: TEST 0/3  tokens in 13397 out 7168
+[gemini/gemma-4-31b-it stove text_v4c rep2] reply 14: calling the model
+  reply 14: SUBMIT None/-  tokens in 13594 out 6345
+[gemini/gemma-4-31b-it stove text_v4c rep2] reply 15: calling the model
+  reply 15: SUBMIT None/-  tokens in 13012 out 4262
+done: 8 tests, 0 submissions, best reply None
