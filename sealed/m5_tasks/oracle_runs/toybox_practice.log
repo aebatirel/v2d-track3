@@ -1,0 +1,25 @@
+seed 98002: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 37.32
+seed 98001: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 35.54
+seed 98000: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 36.49
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 3.4,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_toybox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 98000
+ }
+}

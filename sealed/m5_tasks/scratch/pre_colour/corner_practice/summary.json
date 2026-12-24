@@ -1,0 +1,22 @@
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 1.9,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_corner.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 87000
+ }
+}

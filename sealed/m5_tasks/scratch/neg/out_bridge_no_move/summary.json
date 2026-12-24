@@ -1,0 +1,25 @@
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "unreachable": 1,
+  "dropped": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 1.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/bridge_no_move.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 99100
+ }
+}

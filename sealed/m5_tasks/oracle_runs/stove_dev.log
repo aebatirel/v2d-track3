@@ -1,0 +1,42 @@
+seed 86102: OK  pot_off_mm 0.8 pot_tilt_deg 0.0 knob_deg -73.9 target_deg -74.1 knob_err_deg 0.3 sim_time_s 23.42
+seed 86100: OK  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg -133.6 target_deg -133.7 knob_err_deg 0.1 sim_time_s 25.09
+seed 86101: OK  pot_off_mm 0.2 pot_tilt_deg 0.0 knob_deg -126.5 target_deg -126.6 knob_err_deg 0.1 sim_time_s 24.84
+seed 86103: OK  pot_off_mm 0.1 pot_tilt_deg 0.0 knob_deg -81.6 target_deg -81.4 knob_err_deg 0.2 sim_time_s 24.66
+seed 86106: OK  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg -89.3 target_deg -89.5 knob_err_deg 0.2 sim_time_s 23.38
+seed 86107: OK  pot_off_mm 0.5 pot_tilt_deg 0.0 knob_deg -119.3 target_deg -119.6 knob_err_deg 0.3 sim_time_s 25.3
+seed 86105: OK  pot_off_mm 0.2 pot_tilt_deg 0.0 knob_deg -70.5 target_deg -72.2 knob_err_deg 1.7 sim_time_s 23.37
+seed 86104: OK  pot_off_mm 1.4 pot_tilt_deg 0.0 knob_deg -61.1 target_deg -60.5 knob_err_deg 0.6 sim_time_s 24.37
+seed 86108: OK  pot_off_mm 2.4 pot_tilt_deg 0.0 knob_deg 73.3 target_deg 73.5 knob_err_deg 0.1 sim_time_s 24.61
+seed 86109: OK  pot_off_mm 2.3 pot_tilt_deg 0.0 knob_deg -62.2 target_deg -62.5 knob_err_deg 0.4 sim_time_s 23.38
+seed 86110: OK  pot_off_mm 0.4 pot_tilt_deg 0.0 knob_deg -89.9 target_deg -89.9 knob_err_deg 0.0 sim_time_s 23.56
+seed 86111: OK  pot_off_mm 0.5 pot_tilt_deg 0.0 knob_deg 90.1 target_deg 90.0 knob_err_deg 0.2 sim_time_s 24.69
+seed 86115: OK  pot_off_mm 1.4 pot_tilt_deg 0.0 knob_deg 103.3 target_deg 103.7 knob_err_deg 0.4 sim_time_s 23.57
+seed 86112: OK  pot_off_mm 0.6 pot_tilt_deg 0.0 knob_deg -125.5 target_deg -125.3 knob_err_deg 0.2 sim_time_s 23.88
+seed 86113: OK  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg 100.2 target_deg 100.2 knob_err_deg 0.1 sim_time_s 23.58
+seed 86114: OK  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg 81.3 target_deg 81.4 knob_err_deg 0.1 sim_time_s 24.39
+seed 86116: OK  pot_off_mm 0.4 pot_tilt_deg 0.0 knob_deg 66.7 target_deg 66.8 knob_err_deg 0.0 sim_time_s 24.68
+seed 86118: OK  pot_off_mm 1.8 pot_tilt_deg 0.0 knob_deg -131.3 target_deg -131.4 knob_err_deg 0.0 sim_time_s 24.2
+seed 86117: OK  pot_off_mm 1.1 pot_tilt_deg 0.0 knob_deg -142.4 target_deg -142.8 knob_err_deg 0.4 sim_time_s 24.05
+seed 86119: OK  pot_off_mm 0.6 pot_tilt_deg 0.0 knob_deg 73.4 target_deg 74.7 knob_err_deg 1.3 sim_time_s 23.56
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 39.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_stove.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 86100
+ }
+}

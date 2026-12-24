@@ -1,0 +1,25 @@
+{
+ "n": 20,
+ "successes": 17,
+ "success_rate": 0.85,
+ "wilson95": [
+  0.6396,
+  0.9476
+ ],
+ "failures": {
+  "unreachable": 1,
+  "not_cornered": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 7.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/corner_benign.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 87100
+ }
+}

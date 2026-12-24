@@ -1,0 +1,29 @@
+seed 98100: not_covered  toy_in True lid_dz_mm 6.5 lid_tilt_deg 8.3 lid_yaw_err_deg 18.5 box_shift_mm 0.0 sim_time_s 36.01
+seed 98101: not_covered  toy_in True lid_dz_mm 7.0 lid_tilt_deg 5.9 lid_yaw_err_deg 20.0 box_shift_mm 0.1 sim_time_s 36.43
+seed 98102: not_covered  toy_in True lid_dz_mm 7.3 lid_tilt_deg 0.1 lid_yaw_err_deg 19.9 box_shift_mm 0.0 sim_time_s 36.24
+seed 98103: not_covered  toy_in True lid_dz_mm 7.2 lid_tilt_deg 0.2 lid_yaw_err_deg 21.4 box_shift_mm 0.0 sim_time_s 36.31
+seed 98104: not_covered  toy_in True lid_dz_mm 7.1 lid_tilt_deg 0.3 lid_yaw_err_deg 20.7 box_shift_mm 0.4 sim_time_s 36.71
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "not_covered": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 5.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/toybox_lid_turned.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 98100
+ }
+}

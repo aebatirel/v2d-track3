@@ -1,0 +1,29 @@
+seed 87101: not_cornered  back_gap_mm 0.0 side_gap_mm 35.5 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 20.43
+seed 87100: not_cornered  back_gap_mm 0.0 side_gap_mm 28.4 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 20.55
+seed 87102: not_cornered  back_gap_mm -0.0 side_gap_mm 40.9 box_turn_deg 0.0 small_on True small_off_mm 0.9 sim_time_s 20.17
+seed 87103: not_cornered  back_gap_mm 2.8 side_gap_mm 58.8 box_turn_deg 1.9 small_on True small_off_mm 1.1 sim_time_s 31.7
+seed 87104: OK  back_gap_mm 0.1 side_gap_mm 0.7 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 24.3
+{
+ "n": 5,
+ "successes": 1,
+ "success_rate": 0.2,
+ "wilson95": [
+  0.0362,
+  0.6245
+ ],
+ "failures": {
+  "not_cornered": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 1.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/corner_back_only.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 87100
+ }
+}

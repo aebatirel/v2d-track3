@@ -1,0 +1,42 @@
+seed 87102: OK  back_gap_mm 0.6 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.9 sim_time_s 25.71
+seed 87100: OK  back_gap_mm 0.4 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 24.96
+seed 87101: OK  back_gap_mm 0.6 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.2 sim_time_s 24.97
+seed 87104: OK  back_gap_mm 0.1 side_gap_mm 0.7 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 24.3
+seed 87103: OK  back_gap_mm 0.2 side_gap_mm 0.0 box_turn_deg 0.1 small_on True small_off_mm 1.1 sim_time_s 36.68
+seed 87105: OK  back_gap_mm 0.3 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.8 sim_time_s 24.1
+seed 87106: OK  back_gap_mm 0.4 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.4 sim_time_s 28.11
+seed 87108: OK  back_gap_mm 0.3 side_gap_mm 0.0 box_turn_deg 0.0 small_on True small_off_mm 0.2 sim_time_s 28.58
+seed 87107: OK  back_gap_mm 0.1 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 30.34
+seed 87111: OK  back_gap_mm 0.5 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.7 sim_time_s 24.88
+seed 87110: OK  back_gap_mm 0.0 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.5 sim_time_s 29.99
+seed 87109: OK  back_gap_mm 0.4 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 1.1 sim_time_s 29.74
+seed 87112: OK  back_gap_mm 0.3 side_gap_mm 0.0 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 25.23
+seed 87113: OK  back_gap_mm 1.5 side_gap_mm 0.0 box_turn_deg 0.1 small_on True small_off_mm 0.2 sim_time_s 24.77
+seed 87114: OK  back_gap_mm 0.1 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.5 sim_time_s 29.95
+seed 87115: OK  back_gap_mm 0.5 side_gap_mm 0.0 box_turn_deg 0.0 small_on True small_off_mm 0.9 sim_time_s 29.04
+seed 87116: OK  back_gap_mm 0.3 side_gap_mm 0.0 box_turn_deg 0.1 small_on True small_off_mm 0.1 sim_time_s 24.99
+seed 87117: OK  back_gap_mm 0.3 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.3 sim_time_s 29.46
+seed 87118: OK  back_gap_mm 1.6 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 1.1 sim_time_s 24.7
+seed 87119: OK  back_gap_mm 0.4 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.1 sim_time_s 29.9
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 12.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_corner.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 87100
+ }
+}

@@ -1,0 +1,25 @@
+seed 86001: OK  pot_off_mm 2.9 pot_tilt_deg 0.0 knob_deg -124.6 target_deg -124.5 knob_err_deg 0.1 sim_time_s 24.36
+seed 86000: OK  pot_off_mm 0.3 pot_tilt_deg 0.0 knob_deg 136.0 target_deg 136.0 knob_err_deg 0.0 sim_time_s 24.09
+seed 86002: OK  pot_off_mm 1.2 pot_tilt_deg 0.0 knob_deg -54.6 target_deg -54.9 knob_err_deg 0.3 sim_time_s 24.73
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 9.0,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_stove.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 86000
+ }
+}

@@ -1,0 +1,25 @@
+seed 99001: OK  on_both True gap_mm 50.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 24.2
+seed 99002: OK  on_both True gap_mm 54.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 25.96
+seed 99000: OK  on_both True gap_mm 54.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 26.92
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 2.9,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_bridge.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 99000
+ }
+}

@@ -1,0 +1,25 @@
+seed 87000: OK  back_gap_mm 0.3 side_gap_mm 0.0 box_turn_deg 0.0 small_on True small_off_mm 0.4 sim_time_s 28.91
+seed 87001: OK  back_gap_mm 0.2 side_gap_mm 0.0 box_turn_deg 0.0 small_on True small_off_mm 0.1 sim_time_s 24.79
+seed 87002: OK  back_gap_mm 0.4 side_gap_mm -0.0 box_turn_deg 0.0 small_on True small_off_mm 0.9 sim_time_s 25.33
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 2.9,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/oracle_corner.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 87000
+ }
+}

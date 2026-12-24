@@ -1,0 +1,29 @@
+seed 99101: not_placed  on_both False gap_mm 82.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+seed 99103: not_placed  on_both False gap_mm 156.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+seed 99100: not_placed  on_both False gap_mm -24.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+seed 99102: not_placed  on_both False gap_mm 0.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+seed 99104: not_placed  on_both False gap_mm 114.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "not_placed": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 1.2,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/noop.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 99100
+ }
+}

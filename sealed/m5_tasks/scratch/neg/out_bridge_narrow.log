@@ -1,0 +1,29 @@
+seed 99103: gap_too_small  on_both True gap_mm 27.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 25.12
+seed 99101: gap_too_small  on_both True gap_mm 30.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 25.49
+seed 99102: gap_too_small  on_both True gap_mm 25.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 26.43
+seed 99100: gap_too_small  on_both True gap_mm 24.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 26.61
+seed 99104: gap_too_small  on_both True gap_mm 28.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 26.67
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "gap_too_small": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 2.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/bridge_narrow.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 99100
+ }
+}

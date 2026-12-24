@@ -1,0 +1,30 @@
+seed 99103: unreachable  on_both False gap_mm 156.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.3
+seed 99101: dropped  on_both False gap_mm 140.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 13.93
+seed 99100: dropped  on_both False gap_mm 187.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 14.03
+seed 99102: dropped  on_both False gap_mm 192.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 14.46
+seed 99104: dropped  on_both False gap_mm 145.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 14.5
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "unreachable": 1,
+  "dropped": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 1.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/bridge_no_move.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 99100
+ }
+}

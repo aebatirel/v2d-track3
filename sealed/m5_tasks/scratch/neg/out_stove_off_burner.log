@@ -1,0 +1,29 @@
+seed 86101: off_burner  pot_off_mm 21.9 pot_tilt_deg 0.1 knob_deg -126.5 target_deg -126.6 knob_err_deg 0.1 sim_time_s 25.1
+seed 86102: off_burner  pot_off_mm 22.3 pot_tilt_deg 0.1 knob_deg -73.9 target_deg -74.1 knob_err_deg 0.3 sim_time_s 23.2
+seed 86100: off_burner  pot_off_mm 21.4 pot_tilt_deg 0.0 knob_deg -133.6 target_deg -133.7 knob_err_deg 0.1 sim_time_s 25.36
+seed 86103: off_burner  pot_off_mm 21.9 pot_tilt_deg 0.0 knob_deg -81.6 target_deg -81.4 knob_err_deg 0.2 sim_time_s 24.9
+seed 86104: off_burner  pot_off_mm 21.2 pot_tilt_deg 0.1 knob_deg -61.1 target_deg -60.5 knob_err_deg 0.6 sim_time_s 24.61
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "off_burner": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 5.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/sealed/m5_tasks/scratch/neg/stove_off_burner.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 86100
+ }
+}
