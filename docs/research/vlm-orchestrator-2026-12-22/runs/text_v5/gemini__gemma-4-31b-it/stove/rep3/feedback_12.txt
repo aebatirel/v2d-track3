@@ -1,0 +1,26 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception: burner not found; scorer: {"sim_time_s":2.2,"pot_off_mm":159.9,"pot_tilt_deg":0.0,"pot_dz_mm":-15.2,"knob_deg":4.8,"target_deg":136.0,"start_deg":4.8,"knob_err_deg":131.2}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=2.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1757, 0.0004], 'top': 0.0188, 'length': 0.1745, 'width': 0.103, 'n': 11008, 'inside_size': [0.108, 0.171]}, {'id': 2, 'kind': 'cup', 'center': [0.1288, -0.1648], 'top': 0.0445, 'length': 0.0576, 'width': 0.0533, 'n': 1525, 'outer_r': 0.03, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15945}
+t=2.2 step "perception" FAILED: perception: burner not found {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception: burner not found; scorer: {"sim_time_s":2.2,"pot_off_mm":193.2,"pot_tilt_deg":0.0,"pot_dz_mm":-15.8,"knob_deg":-1.1,"target_deg":-124.5,"start_deg":-1.1,"knob_err_deg":123.4}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=2.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1758, 0.0235], 'top': 0.0189, 'length': 0.1759, 'width': 0.1053, 'n': 10684, 'inside_size': [0.127, 0.172]}, {'id': 2, 'kind': 'cup', 'center': [0.0911, -0.1497], 'top': 0.0375, 'length': 0.0645, 'width': 0.0595, 'n': 1573, 'outer_r': 0.0333, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15818}
+t=2.2 step "perception" FAILED: perception: burner not found {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure perception: burner not found; scorer: {"sim_time_s":2.2,"pot_off_mm":219.0,"pot_tilt_deg":0.0,"pot_dz_mm":-15.7,"knob_deg":18.0,"target_deg":-54.9,"start_deg":18.0,"knob_err_deg":73.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=2.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.182, 0.0134], 'top': 0.0189, 'length': 0.1793, 'width': 0.1039, 'n': 10905, 'inside_size': [0.109, 0.175]}, {'id': 2, 'kind': 'cup', 'center': [0.1128, -0.1737], 'top': 0.0417, 'length': 0.0629, 'width': 0.0582, 'n': 1587, 'outer_r': 0.0325, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15700}
+t=2.2 step "perception" FAILED: perception: burner not found {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+Budget left: 1 tests, 5 submissions, 3 replies.

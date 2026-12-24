@@ -1,0 +1,27 @@
+seed 86000: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86001: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+seed 86002: crash  pot_off_mm None pot_tilt_deg None knob_deg None target_deg None knob_err_deg None sim_time_s None
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "crash": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 3.4,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/stove/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 86000
+ }
+}
