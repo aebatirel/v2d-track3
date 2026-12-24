@@ -336,6 +336,60 @@
     "time_limit": 2,
     "grasp_miss": 1
    }
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 22243,
+    "completion_tokens": 3909,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2299
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 117.4,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 17,
+    "toppled": 1,
+    "perception": 2
+   }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 21624,
+    "completion_tokens": 4527,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2893
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 131.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 16,
+    "grasp_miss": 3,
+    "perception": 1
+   }
   }
  ],
  "started": "2026-12-24 10:28:22",
@@ -344,5 +398,10 @@
   "kit": "86b9dcc"
  },
  "tests": 8,
- "submits": 3
+ "submits": 5,
+ "best_reply": 11,
+ "finished": "2026-12-24 11:37:21",
+ "tokens_in": 259850,
+ "tokens_out": 57277,
+ "model_wall_s": 1645.6
 }

@@ -1,0 +1,86 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 16 x unreachable, 3 x grasp_miss, 1 x perception
+
+Development scene 99100: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":34.92,"on_both":false,"gap_mm":-27.0,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (28 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1746, -0.0398], 'top': 0.0104, 'length': 0.1233, 'width': 0.0277, 'n': 1958, 'shape': 'rect', 'face_deg': -26.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.0848, -0.1109], 'top': 0.0403, 'length': 0.0283, 'width': 0.0282, 'n': 947, 'shape': 'square', 'face_deg': -8.0, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1735, 0.0925], 'top': 0.0397, 'length': 0.0299, 'width': 0.0271, 'n': 665, 'shape': 'square', 'face_deg': -0.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15323}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "place_pillar_1" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1743, -0.0397], 'top': 0.0102, 'length': 0.1236, 'width': 0.028, 'n': 1944, 'shape': 'rect', 'face_deg': -26.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.0848, -0.1109], 'top': 0.0401, 'length': 0.0284, 'width': 0.028, 'n': 939, 'shape': 'square', 'face_deg': -8.0, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1734, 0.0923], 'top': 0.0396, 'length': 0.0309, 'width': 0.0272, 'n': 661, 'shape': 'square', 'face_deg': -2.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15348}
+t=1.7 via_above {'z_mm': 88.0, 'tallest_mm': 39.6}
+... (3 events left out) ...
+t=10.7 lower {'target': [0.16, 0.05, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': True, 'offset_mm': [0.2, 0.3], 'worst_mm': 1.2, 'searches': 0, 'track_mm': 0.4}
+t=10.7 put {'place': 'at', 'xy': [0.16, 0.05], 'seated': True}
+t=11.5 let_go {'gap_mm': 53.7, 'relaxed': False}
+t=14.2 step "place_pillar_1" done {'dt': 13.92, 'tcp': [-0.0398, 0.1153, 0.1452], 'track_mm': 0.9, 'gap_mm': 17.0}
+t=14.2 step "place_pillar_2" begins
+t=14.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1745, -0.0396], 'top': 0.0106, 'length': 0.1235, 'width': 0.0278, 'n': 1971, 'shape': 'rect', 'face_deg': -26.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1686, 0.07], 'top': 0.0402, 'length': 0.0758, 'width': 0.0289, 'n': 1297, 'shape': 'rect', 'face_deg': 79.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15418}
+t=14.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 349.5, 'turn_deg': -79.5}
+t=18.3 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0248, 'width_from_gap_mm': None, 'planned_width_mm': 28.9, 'track_err_mm': 1.3}
+t=18.3 pick_back_off {'attempt': 0, 'closed': False}
+t=21.1 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1746, -0.0398], 'top': 0.0105, 'length': 0.1235, 'width': 0.0277, 'n': 1966, 'shape': 'rect', 'face_deg': -26.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1694, 0.07], 'top': 0.0401, 'length': 0.0764, 'width': 0.0299, 'n': 1301, 'shape': 'rect', 'face_deg': 77.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15369}
+t=21.1 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 347.5, 'turn_deg': -77.5}
+t=25.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0258, 'width_from_gap_mm': None, 'planned_width_mm': 29.9, 'track_err_mm': 1.1}
+t=25.2 pick_back_off {'attempt': 1, 'closed': False}
+t=28.0 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1746, -0.0396], 'top': 0.0105, 'length': 0.1234, 'width': 0.0278, 'n': 1958, 'shape': 'rect', 'face_deg': -26.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.169, 0.0703], 'top': 0.0402, 'length': 0.0768, 'width': 0.03, 'n': 1294, 'shape': 'rect', 'face_deg': 79.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15408}
+t=28.0 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 349.5, 'turn_deg': -79.5}
+t=32.1 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0259, 'width_from_gap_mm': None, 'planned_width_mm': 30.0, 'track_err_mm': 1.1}
+t=32.1 pick_back_off {'attempt': 2, 'closed': False}
+t=34.9 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=34.9 step "place_pillar_2" FAILED: grasp_miss {'dt': 20.7, 'tcp': [-0.0397, 0.1152, 0.145], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+
+Development scene 99101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":24.44,"on_both":false,"gap_mm":20.0,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":90.0}
+Trace of your run (31 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1498, -0.0462], 'top': 0.011, 'length': 0.1358, 'width': 0.0298, 'n': 2392, 'shape': 'rect', 'face_deg': 18.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1392, -0.1201], 'top': 0.0428, 'length': 0.0272, 'width': 0.0266, 'n': 822, 'shape': 'square', 'face_deg': 9.5, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.2002, 0.0465], 'top': 0.0428, 'length': 0.0287, 'width': 0.0271, 'n': 771, 'shape': 'square', 'face_deg': 24.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15751}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "place_pillar_1" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1497, -0.0463], 'top': 0.0112, 'length': 0.1356, 'width': 0.0296, 'n': 2390, 'shape': 'rect', 'face_deg': 19.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1392, -0.12], 'top': 0.043, 'length': 0.0278, 'width': 0.0265, 'n': 820, 'shape': 'square', 'face_deg': 9.5, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.2, 0.0465], 'top': 0.043, 'length': 0.0291, 'width': 0.027, 'n': 767, 'shape': 'square', 'face_deg': 19.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15729}
+t=1.7 via_above {'z_mm': 88.0, 'tallest_mm': 43.0}
+... (6 events left out) ...
+t=14.1 step "place_pillar_1" done {'dt': 13.85, 'tcp': [-0.0398, 0.1153, 0.1452], 'track_mm': 0.9, 'gap_mm': 17.0}
+t=14.1 step "place_pillar_2" begins
+t=14.1 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1496, -0.0463], 'top': 0.011, 'length': 0.1354, 'width': 0.0297, 'n': 2373, 'shape': 'rect', 'face_deg': 19.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1786, 0.0473], 'top': 0.0429, 'length': 0.0728, 'width': 0.0307, 'n': 1459, 'shape': 'rect', 'face_deg': -3.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15816}
+t=14.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 87.0, 'turn_deg': 3.0}
+t=18.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0295, 'width_from_gap_mm': 28.0, 'planned_width_mm': 30.7, 'track_err_mm': 0.7}
+t=19.6 check_holding {'ok': True, 'gap_mm': 29.5, 'gap_at_grasp_mm': 29.5, 'margin_mm': 2.8, 'track_mm': 4.1}
+t=20.9 lower {'target': [0.235, 0.05, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': False, 'offset_mm': [0.9, -0.5], 'worst_mm': 12.8, 'searches': 0, 'track_mm': 12.8}
+t=20.9 put {'place': 'at', 'xy': [0.235, 0.05], 'seated': False}
+t=21.7 let_go {'gap_mm': 56.4, 'relaxed': False}
+t=24.4 step "place_pillar_2" done {'dt': 10.29, 'tcp': [-0.04, 0.1154, 0.1451], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=24.4 step "place_plank" begins
+t=24.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1497, -0.0465], 'top': 0.0109, 'length': 0.1354, 'width': 0.0298, 'n': 2381, 'shape': 'rect', 'face_deg': 19.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.2101, 0.0523], 'top': 0.0263, 'length': 0.0933, 'width': 0.0295, 'n': 1719, 'shape': 'rect', 'face_deg': 10.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=24.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 309.0, 'turn_deg': -19.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.192, 0.064, 0.146), 20.3 cm from the base and 14.6 cm high, and misses it by 67 mm / 30 deg'}
+t=24.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=24.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.192, 0.064, 0.146), 20.3 cm from the base and 14.6 cm high, and misses it by 67 mm / 30 deg'}
+t=24.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 309.0, 'turn_deg': -19.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.192, 0.084, 0.146), 21.0 cm from the base and 14.6 cm high, and misses it by 68 mm / 31 deg'}
+t=24.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=24.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.192, 0.084, 0.146), 21.0 cm from the base and 14.6 cm high, and misses it by 68 mm / 31 deg'}
+t=24.4 step "place_plank" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.04, 0.1154, 0.1451], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+
+Development scene 99112: failure perception; scorer: {"attempts_pick":1,"sim_time_s":13.63,"on_both":false,"gap_mm":-4.1,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":90.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1579, -0.0256], 'top': 0.0115, 'length': 0.1307, 'width': 0.0262, 'n': 1963, 'shape': 'rect', 'face_deg': 36.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1199, -0.1598], 'top': 0.038, 'length': 0.0291, 'width': 0.0283, 'n': 930, 'shape': 'square', 'face_deg': -38.0, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1394, 0.0627], 'top': 0.0377, 'length': 0.0295, 'width': 0.0293, 'n': 785, 'shape': 'square', 'face_deg': -39.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15480}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "place_pillar_1" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.158, -0.0256], 'top': 0.0115, 'length': 0.131, 'width': 0.0265, 'n': 1948, 'shape': 'rect', 'face_deg': 36.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.12, -0.1598], 'top': 0.0379, 'length': 0.0288, 'width': 0.0282, 'n': 926, 'shape': 'square', 'face_deg': -38.0, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1394, 0.0627], 'top': 0.0377, 'length': 0.0305, 'width': 0.0296, 'n': 785, 'shape': 'square', 'face_deg': -40.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15485}
+t=1.7 via_above {'z_mm': 88.0, 'tallest_mm': 37.7}
+t=1.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -38.0, 'turn_deg': 38.0}
+t=5.8 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.031, 'width_from_gap_mm': 29.3, 'planned_width_mm': 28.2, 'track_err_mm': 0.8}
+t=9.1 check_holding {'ok': True, 'gap_mm': 31.0, 'gap_at_grasp_mm': 31.0, 'margin_mm': 6.8, 'track_mm': 0.9}
+t=10.1 lower {'target': [0.16, 0.05, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': False, 'offset_mm': [4.0, -0.4], 'worst_mm': 15.4, 'searches': 0, 'track_mm': 15.4}
+t=10.1 put {'place': 'at', 'xy': [0.16, 0.05], 'seated': False}
+t=10.9 let_go {'gap_mm': 53.9, 'relaxed': False}
+t=13.6 step "place_pillar_1" done {'dt': 13.33, 'tcp': [-0.0398, 0.1153, 0.1451], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=13.6 step "place_pillar_2" begins
+t=13.6 see {'n': 1, 'parts': [{'id': 2, 'kind': 'lid', 'center': [0.1387, 0.062], 'top': 0.0393, 'length': 0.1397, 'width': 0.0846, 'n': 3578, 'knob_r': 0.0169, 'plate_top': 0.0281, 'plate_r': 0.0703}], 'skipped_hanging': 0, 'robot_points_dropped': 15518}
+t=13.6 step "place_pillar_2" FAILED: perception {'dt': 0.0, 'tcp': [-0.0398, 0.1153, 0.1451], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+Budget left: 2 tests, 0 submissions, 2 replies.
