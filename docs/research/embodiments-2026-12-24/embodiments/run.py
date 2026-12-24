@@ -24,7 +24,9 @@ KIT_TASKS = ('mug', 'lid', 'slot', 'pour', 'rack')
 CFG = {}
 
 
-def use_robot(name):
+def use_robot(name, lib='stock'):
+    if lib == 'changed':                               # lib_changed/lib5: the parent's lib5 with recorded changes
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed'))
     if name == 'so101':
         return                                         # the stock robot: the control
     import sim.scene
@@ -54,7 +56,7 @@ def use_robot(name):
 def one(seed):
     t = time.time()
     try:
-        use_robot(CFG['robot'])
+        use_robot(CFG['robot'], CFG['lib'])
         if CFG['task'] in KIT_TASKS:
             from programs.harness import run_trial
             r = run_trial(CFG['task'], seed, program=CFG['program'], strict=True, time_limit=CFG['time_limit'],
@@ -74,6 +76,7 @@ def main():
     ap.add_argument('--robot', required=True)
     ap.add_argument('--task', required=True)
     ap.add_argument('--program')
+    ap.add_argument('--lib', choices=('stock', 'changed'), default='stock')
     ap.add_argument('--n', type=int, default=20)
     ap.add_argument('--seed0', type=int, required=True)
     ap.add_argument('--workers', type=int, default=4)
@@ -82,7 +85,7 @@ def main():
     a = ap.parse_args()
     assert 70000 <= a.seed0 < 78000, 'seeds 70000-77999 only (PLAN.md)'
     prog = os.path.abspath(a.program or os.path.join(PARENT, 'programs5', a.task + '.py'))
-    CFG.update(robot=a.robot, task=a.task, program=prog, time_limit=a.time_limit)
+    CFG.update(robot=a.robot, lib=a.lib, task=a.task, program=prog, time_limit=a.time_limit)
     os.makedirs(a.out, exist_ok=True)
     sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
     t0, res = time.time(), []
@@ -102,10 +105,10 @@ def main():
         if not r['success']:
             fails[str(r['failure'])] = fails.get(str(r['failure']), 0) + 1
     st = sorted(r['sim_time_s'] for r in res if r.get('sim_time_s') is not None)
-    code = {'program': sha(prog), 'lib5': sha(os.path.join(PARENT, 'lib5/__init__.py'))}
+    code = {'program': sha(prog), 'lib5': sha(os.path.join(PARENT if a.lib == 'stock' else os.path.join(os.path.dirname(HERE), 'lib_changed'), 'lib5/__init__.py'))}
     if a.robot != 'so101':
         code['layer'] = sha(os.path.join(HERE, a.robot + '.py'))
-    s = dict(robot=a.robot, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,
+    s = dict(robot=a.robot, lib=a.lib, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,
              sim_time_s_median=st[len(st) // 2] if st else None, wall_s_total=round(time.time() - t0, 1),
              seed0=a.seed0, program=os.path.relpath(prog, PARENT), sha256_16=code)
     json.dump(s, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1)
