@@ -67,6 +67,28 @@
     "perception",
     "not_cornered"
    ]
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 19301,
+    "completion_tokens": 6112,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4260
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 168.1,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 134: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 22:31:52",
