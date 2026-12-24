@@ -1,0 +1,50 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"'DummyPart' object has no attribute 'rim'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 108, in run
+    dest_pot = place_on(burner, pot)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 372, in place_on
+    xy = np.asarray(base.rim['center'] if base.rim is not None else base.center, float)
+                                          ^^^^^^^^
+AttributeError: 'DummyPart' object has no attribute 'rim'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"'DummyPart' object has no attribute 'rim'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 108, in run
+    dest_pot = place_on(burner, pot)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 372, in place_on
+    xy = np.asarray(base.rim['center'] if base.rim is not None else base.center, float)
+                                          ^^^^^^^^
+AttributeError: 'DummyPart' object has no attribute 'rim'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError(\"'DummyPart' object has no attribute 'rim'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 108, in run
+    dest_pot = place_on(burner, pot)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib4/__init__.py", line 372, in place_on
+    xy = np.asarray(base.rim['center'] if base.rim is not None else base.center, float)
+                                          ^^^^^^^^
+AttributeError: 'DummyPart' object has no attribute 'rim'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.
