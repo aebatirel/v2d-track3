@@ -12,6 +12,8 @@ do not change.
 - hold(T <= SETTLE_MAX) means "wait until settled": it ends when the encoders say the joints are still.
 - home() is only queued. look() then runs it until the arm hides nothing of the work area, takes the picture there and
   removes the arm's own points at its measured pose; the next move blends in from that point.
+- The servos are told in advance what speed and weight will ask of them; without it they trail by 34 ms x speed, their
+  integral term winds up during a swing and the hand ends ~5 mm off (three misses in a row, tower seed 95107).
 Reads the encoders, the camera and the robot's own model only. Idea of early target switching and of observing in
 motion: AsyncRUA (arXiv 2612.35234); overlapping minimum-jerk moves: Flash and Henis 1991. No code copied."""
 import mujoco
@@ -24,6 +26,7 @@ BLEND_FREE = 0.015        # m: blend radius with an empty hand
 BLEND_HELD = 0.008        # m: with something in the jaws
 BLEND_NEAR = 0.003        # m: next to things: into a move down to a grasp or a place, out of a move straight up (the
 #                           joints are ~0.02 rad off their commands during a swing, ~5 mm at the hand, on top of this)
+FF_SPEED, FF_WEIGHT = True, True        # tell the servos in advance what speed and the arm's weight will ask of them
 SETTLE_MAX = 0.5          # s: holds up to this long only wait for the arm to settle
 HOVER = 0.2               # s: a wait this short with a part in the air is passed through
 STILL = 0.03              # rad/s: joints slower than this (encoders) are still
@@ -81,6 +84,10 @@ class SmoothRobot(Robot):
         self._going_home = False
         self._holding = self._down = self._up = False
         self._skin = self._see_home = None
+        m = self._arm.m
+        self._kp = m.actuator_gainprm[:5, 0].copy()          # servo stiffness and damping: on a real arm, measured once
+        self._lag = m.dof_damping[:5] / self._kp             # with a swing (here 34 ms)
+        self._ff, self._g = np.zeros(5), None
         self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, rechecks=0)
 
     # ---------------------------------------------------------------- the queue
@@ -93,8 +100,28 @@ class SmoothRobot(Robot):
         for q in self._P[:n]:
             if self.time_limit is not None and self._arm.t > self.time_limit:
                 raise TimeoutError(f'simulated time limit {self.time_limit} s reached (t={self._arm.t:.1f} s)')
+            v = (q[:5] - self._arm.q_des[:5]) / self._arm.ctrl_dt
+            self._feed(self._lag * v * FF_SPEED, q)
             self._arm.tick(q[:5].copy(), float(q[5]))
         self._P = self._P[n:]
+        if not len(self._P):
+            self._feed(np.zeros(5), self._arm.q_des)
+
+    def _feed(self, ff, q):
+        """Feed-forward through the servos' integral term, which then only has to correct what the model misses."""
+        g = self._weight(q) / self._kp if FF_WEIGHT else np.zeros(5)
+        self._arm.I = self._arm.I + ff - self._ff + (0 if self._g is None else g - self._g)
+        self._ff, self._g = ff, g
+
+    def _weight(self, q):
+        """Joint torques that hold the empty arm still at q (its own model)."""
+        d, m, out = self._arm.dk, self._arm.m, np.zeros(self._arm.m.nv)
+        d.qpos[:6], d.qvel[:] = q, 0
+        mujoco.mj_kinematics(m, d)
+        mujoco.mj_comPos(m, d)
+        mujoco.mj_comVel(m, d)
+        mujoco.mj_rne(m, d, 0, out)
+        return out[:5].copy()
 
     def flush(self):
         self._run()

@@ -85,5 +85,9 @@ if __name__ == '__main__':
         KIND = sys.argv[i + 1]
         del sys.argv[i:i + 2]
     assert KIND in ('kit', 'smooth')
+    import multiprocessing
+    import harness4                                          # noqa: F401  loaded once, before the workers fork: an
+    import smooth6                                           # noqa: F401  edit during a run cannot reach it
     T4.one = one
+    T4.Pool = lambda n: multiprocessing.Pool(n, maxtasksperchild=3)      # the renderers leak ~0.3 GB per scene
     T4.main()
