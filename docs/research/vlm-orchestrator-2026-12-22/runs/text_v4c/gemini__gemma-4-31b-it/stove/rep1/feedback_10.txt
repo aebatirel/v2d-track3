@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"IndexError('too many indices for array: array is 2-dimensional, but 3 were indexed')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    on_stove_mask = (np.abs(P[:, :, 2] - stove_top) < 0.01)
+                            ~^^^^^^^^^
+IndexError: too many indices for array: array is 2-dimensional, but 3 were indexed
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"IndexError('too many indices for array: array is 2-dimensional, but 3 were indexed')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    on_stove_mask = (np.abs(P[:, :, 2] - stove_top) < 0.01)
+                            ~^^^^^^^^^
+IndexError: too many indices for array: array is 2-dimensional, but 3 were indexed
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"IndexError('too many indices for array: array is 2-dimensional, but 3 were indexed')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    on_stove_mask = (np.abs(P[:, :, 2] - stove_top) < 0.01)
+                            ~^^^^^^^^^
+IndexError: too many indices for array: array is 2-dimensional, but 3 were indexed
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 4 tests, 5 submissions, 5 replies.
