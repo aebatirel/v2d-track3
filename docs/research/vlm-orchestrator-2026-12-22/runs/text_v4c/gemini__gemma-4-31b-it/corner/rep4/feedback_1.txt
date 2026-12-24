@@ -1,0 +1,6 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 151: name 'TEST' is not defined (not in the program, not in the library)
+- line 86: r.close is not part of the robot API
+
+Send the complete corrected program.
+Budget left: 10 tests, 5 submissions, 14 replies.

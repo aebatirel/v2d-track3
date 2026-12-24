@@ -1,1 +1,8 @@
 [gemini/gemma-4-31b-it rack text_v5 rep3] reply 1: calling the model
+  reply 1: TEST 3/3  tokens in 13403 out 4798
+[gemini/gemma-4-31b-it rack text_v5 rep3] reply 2: calling the model
+  model call refused (429, try 1, ~19437 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  model call refused (429, try 2, ~19437 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 60 s
+  model call refused (429, try 3, ~19437 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 59 s
+  reply 2: SUBMIT 20/20  tokens in 18612 out 2049
+done: 1 tests, 1 submissions, best reply 2
