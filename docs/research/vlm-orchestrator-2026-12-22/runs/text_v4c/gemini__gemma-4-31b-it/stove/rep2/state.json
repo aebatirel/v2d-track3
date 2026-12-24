@@ -84,6 +84,54 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 12427,
+    "completion_tokens": 6185,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4377
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 177.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 13002,
+    "completion_tokens": 4900,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2939
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 141.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 48: name locals is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-24 13:25:24",
@@ -91,6 +139,6 @@
   "repo": "5ca410c1",
   "kit": "86b9dcc"
  },
- "tests": 1,
+ "tests": 2,
  "submits": 0
 }

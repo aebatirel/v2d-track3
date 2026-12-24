@@ -89,6 +89,51 @@
     "perception: burner not found",
     "perception: burner not found"
    ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 16127,
+    "completion_tokens": 7881,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6013
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 229.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 12: name setattr is not allowed",
+    "line 15: name getattr is not allowed",
+    "line 15: name getattr is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 15358,
+    "completion_tokens": 6111,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4271
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 176.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 117: r.close is not part of the robot API"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 13:21:03",

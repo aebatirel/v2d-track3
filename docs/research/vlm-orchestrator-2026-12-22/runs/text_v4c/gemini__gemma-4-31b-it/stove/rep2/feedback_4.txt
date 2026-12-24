@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 26, in run
+    dark_pts = np.array([p[:2] for p, c in zip(sc.P, sc.rgb) if max(c) < 80])
+                                                                ~~~^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 26, in run
+    dark_pts = np.array([p[:2] for p, c in zip(sc.P, sc.rgb) if max(c) < 80])
+                                                                ~~~^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 26, in run
+    dark_pts = np.array([p[:2] for p, c in zip(sc.P, sc.rgb) if max(c) < 80])
+                                                                ~~~^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 11 replies.

@@ -1,0 +1,7 @@
+Your program was not run: it failed the static check.
+- line 12: name setattr is not allowed
+- line 15: name getattr is not allowed
+- line 15: name getattr is not allowed
+
+Send the complete corrected program.
+Budget left: 8 tests, 5 submissions, 11 replies.
