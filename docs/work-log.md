@@ -6097,3 +6097,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Owner asked about the architecture and other robots. Answer: programs and part finding should carry over (not
   tested); the robot layer (~20 calls), grasping (one fixed, one moving finger) and tuning are SO-101 specific.
   Proposed for milestone 6, awaiting the owner: the same programs, unchanged, on a simulated UR5e.
+- [M] 11:53 UTC: rack text_v5 rep1 **98/100** (Wilson 93.0-99.4; dropped 2), written in 2 replies. Milestone 4 on v4:
+  69/100. First of three sessions for H14 (median >= 90). Rack is not a clean held-out task (seen in milestones 3-4).
