@@ -320,3 +320,41 @@ speeds, heights), `exclude` and `near` that match parts across looks by overlap,
 face-square grasps of small blocks, pull/push along a slide; (3) three sessions per cell. Falsifier for (1): on a new
 sealed set, the share of failures that are API traps (wrong units, stale parts, unexplained unreachable) does not
 fall below a third of milestone 4's.
+
+## Gates for library v5 (milestone 5, before any milestone-5 model run)
+
+Library v5 (`lib5/`, doc `lib5/API_v5.md`) = v4 + the interface layer (identity across looks, `Why` labels with a
+detail, unit and range checks) + primitives grown on the three milestone-4 tasks, now dev tasks: block box fit
+(`box`, face-square grasps, `orient=('faces', az)`), stacks split by `see`, `openings` / `fits` /
+`place_in_opening` (with a look at the hanging part), `protrusions`, `slide`, approach from above past taller parts.
+My gate programs: `programs5/<task>.py` (mug, lid, slot, pour, rack as in v4 on `lib5`; tower, drawer, sorter new).
+Command: `bash gates5.sh <suffix>` (kit tasks through `sim.run_trials` from the kit, the other three through
+`run_trials4.py`; cloud CPU, 4 workers, $0); it writes the sha256 of `lib5/__init__.py` used.
+
+- First try (`gate_*_dev_v5_try1/`, kept; lib5 at dacce856, sha256 e6b06722...): mug, lid, slot, pour, rack, tower
+  20/20, sorter 19/20, **drawer 16/20** (cabinet_moved 3, dropped 1). Causes, measured with truth probes after the
+  runs (work log 2026-12-24), and the four library fixes: the pull's direction update followed the stiff arm's own
+  motion and turned pulls 7-10 deg off the rail (update off; mean cabinet shift 6.0 -> 3.65 mm on 24 seeds); `put`
+  opened to less than the jaws already held (it now opens at least 4 mm wider than the grip); a 9 cm marker read as a
+  `tray` (trays must be wider than 4 cm); a square hole read as 'other' at a fill threshold, so the cube was not
+  turned and jammed (square/rect from fill > 0.65). After them, on calibration seeds (not gates): drawer 40/40,
+  sorter 40/40.
+- Final gates, on the frozen code (`gate_*_dev_v5_try2/`, lib5 sha256 d6499876..., `gates_v5_try2_lib5.sha256`) [M]:
+  - `gate_mug_dev_v5_try2/`: mug 20/20 (seeds 93100-93119), place_err_mm median 12.95 (max 25.30), handle_err_deg
+    median 1.05 (max 5.50)
+  - `gate_lid_dev_v5_try2/`: lid 20/20 (91100-91119), seat_offset_mm median 1.30 (max 2.90), aside_err_mm median
+    2.15 (max 5.80)
+  - `gate_slot_dev_v5_try2/`: slot 20/20 (92100-92119), slot_err_mm median 0.90 (max 1.00), cross_err_deg median
+    0.70 (max 2.00)
+  - `gate_pour_dev_v5_try2/`: pour 20/20 (90100-90119), poured_frac median 1.00, spilled_frac median 0.00
+  - `gate_rack_dev_v5_try2/`: rack 20/20 (94100-94119), lean median 14.9 deg (max 18.4)
+  - `gate_tower_dev_v5_try2/`: tower 20/20 (95100-95119), off_mid_mm median 3.3 (max 6.3), off_top_mm median 2.85
+    (max 6.2), max tilt 0.1 deg
+  - `gate_drawer_dev_v5_try2/`: drawer 19/20 (96100-96119; Wilson 95 % 76.4-99.1), cabinet shift median 2.1 mm
+    (max 14.1), turn median 0.85 deg; the failure (96110, cabinet_moved: turned 6.2 deg, limit 5) is the knob
+    grasps pushing the cabinet by their detection error (2-4 mm each: the kit's centring close), a known limit
+  - `gate_sorter_dev_v5_try2/`: sorter 20/20 (97100-97119), box shift median 0.0 mm (max 0.9)
+  Each 20/20 is Wilson 95 % 83.9-100.
+
+All eight gates passed (>= 18/20); the library is frozen as v5 at the commit that adds this section. Only now are the
+sealed milestone-5 tasks (`sealed/m5_tasks/`, committed unread at 14316111) read, and their texts written.

@@ -5997,3 +5997,10 @@ Code: lib5 at dacce856 (sha256 e6b06722..., `results/gates_v5_try1_lib5.sha256`)
   text_v4c 10.7k / 13.0k (M4 requests up to 19.0k succeeded). M4 runs at 4 sessions at a time had 0 wall_limit
   failures in 2,319 scenes (median 6.3 s, max 106 s of the 180 s limit).
 - Next: every gate again on this code (`gates5.sh _try2`); freeze if all >= 18/20.
+
+## 2026-12-24 — v5 gates passed; library v5 frozen
+Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), this container, 4 workers, $0.
+- [M] mug 20/20, lid 20/20, slot 20/20, pour 20/20, rack 20/20, tower 20/20, sorter 20/20, drawer 19/20
+  (96110 cabinet_moved: turned 6.2 deg; the knob grasps' push, a known limit). All >= 18/20.
+- Frozen: library v5 at the commit adding "Gates for library v5" to results/README.md. lib4 untouched (frozen at
+  a72a16a8). Next: the sealed tasks are read now, not before.

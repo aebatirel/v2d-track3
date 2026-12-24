@@ -66,7 +66,10 @@
     Four library fixes from measured causes (work log): no pull-direction update, put opens wider than it holds,
     trays wider than 4 cm, square holes from fill > 0.65. Calibration after: drawer 40/40, sorter 40/40.
   - API_v5.md, runner conditions text_v5/text_v4c with the pre-run check, specs5/common5.md, drive_m5.py: done.
-  - Next: gates try2 on all 8, then freeze; then read the sealed tasks, write specs5, plumbing check, runs.
+  - [M] Gates try2 (all on the same code): mug, lid, slot, pour, rack, tower, sorter 20/20; drawer 19/20.
+    **Library v5 frozen** at the commit that adds "Gates for library v5" to results/README.md.
+  - Next: read the sealed M5 tasks, check labels and facts, copy texts to specs5/, plumbing check
+    (`probes/m5_plumb.py`), countTokens, then `drive_m5.py` (27 sessions + finals).
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
