@@ -1,0 +1,62 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":14.07,"toy_in":false,"lid_dz_mm":-37.6,"lid_tilt_deg":0.0,"lid_yaw_err_deg":4.1,"lid_off_mm":104.9,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (18 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.155, -0.0837], 'top': 0.065, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'kind': 'block', 'center': [0.1472, 0.0807], 'top': 0.0259, 'length': 0.0263, 'width': 0.0222, 'n': 388}], 'skipped_hanging': 0, 'robot_points_dropped': 15547}
+t=0.3 step "initial_look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "remove_lid" begins
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.1075, -0.1717], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0183, 'width_from_gap_mm': 19.0, 'planned_width_mm': 19.6, 'track_err_mm': None}
+t=6.1 check_holding {'ok': True, 'gap_mm': 18.3, 'gap_at_grasp_mm': 18.3, 'margin_mm': 2.8, 'track_mm': 2.6}
+t=10.6 lower {'target': [0.1075, -0.1717, 0.002], 'drop_mm': 72.5, 'T': 3.62, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 1.6, 'searches': 0, 'track_mm': 3.8}
+t=10.6 put {'place': 'aside', 'xy': [0.1075, -0.1717], 'seated': None}
+t=11.4 let_go {'gap_mm': 44.2, 'relaxed': False}
+t=14.1 step "remove_lid" done {'dt': 13.77, 'tcp': [-0.0415, 0.1145, 0.1448], 'track_mm': 2.7, 'gap_mm': 17.0}
+t=14.1 step "put_block" begins
+t=14.1 see {'n': 3, 'parts': [{'kind': 'lid', 'center': [0.1424, -0.1867], 'top': 0.0278, 'length': 0.0797, 'width': 0.0735, 'n': 5584, 'knob_r': 0.0097, 'plate_top': 0.0113, 'plate_r': 0.0516}, {'kind': 'block', 'center': [0.1528, -0.0813], 'top': 0.0465, 'length': 0.0766, 'width': 0.0728, 'n': 2963}, {'kind': 'block', 'center': [0.1476, 0.0811], 'top': 0.0251, 'length': 0.0265, 'width': 0.0232, 'n': 376}], 'skipped_hanging': 0, 'robot_points_dropped': 15415}
+t=14.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 28.8, 'turn_deg': 0.0}
+t=14.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=14.1 step "put_block" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0415, 0.1145, 0.1448], 'track_mm': 2.7, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.3,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'kind': 'block', 'center': [0.1296, 0.0528], 'top': 0.0268, 'length': 0.0288, 'width': 0.0239, 'n': 427}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+t=0.3 step "initial_look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "remove_lid" begins
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': False, 'dist': 0.1}
+t=0.3 step "remove_lid" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":14.13,"toy_in":false,"lid_dz_mm":-39.2,"lid_tilt_deg":0.0,"lid_yaw_err_deg":3.2,"lid_off_mm":103.4,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (20 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1633, -0.0917], 'top': 0.067, 'length': 0.0857, 'width': 0.0768, 'n': 5954, 'knob_r': 0.01, 'plate_top': 0.0504, 'plate_r': 0.0532}, {'kind': 'block', 'center': [0.1674, 0.1212], 'top': 0.0262, 'length': 0.0263, 'width': 0.0222, 'n': 395}], 'skipped_hanging': 0, 'robot_points_dropped': 15597}
+t=0.3 step "initial_look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "remove_lid" begins
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.1143, -0.1789], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -29.3, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0188, 'width_from_gap_mm': 19.4, 'planned_width_mm': 20.0, 'track_err_mm': None}
+t=6.1 move_warning {'what': 'move_object', 'worst_ik_mm': 7.4, 'target': [0.1143, -0.1789, 0.0764]}
+t=6.1 check_holding {'ok': True, 'gap_mm': 18.8, 'gap_at_grasp_mm': 18.8, 'margin_mm': 2.8, 'track_mm': 2.7}
+t=6.7 move_warning {'what': 'move_object', 'worst_ik_mm': 11.0, 'target': [0.1143, -0.1789, 0.076]}
+t=10.6 lower {'target': [0.1143, -0.1789, 0.002], 'drop_mm': 73.6, 'T': 3.68, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 10.2, 'searches': 0, 'track_mm': 3.8}
+t=10.6 put {'place': 'aside', 'xy': [0.1143, -0.1789], 'seated': None}
+t=11.4 let_go {'gap_mm': 45.6, 'relaxed': False}
+t=14.1 step "remove_lid" done {'dt': 13.83, 'tcp': [-0.0416, 0.1146, 0.1449], 'track_mm': 2.6, 'gap_mm': 17.0}
+t=14.1 step "put_block" begins
+t=14.1 see {'n': 3, 'parts': [{'kind': 'lid', 'center': [0.1477, -0.1949], 'top': 0.0284, 'length': 0.0926, 'width': 0.0797, 'n': 6006, 'knob_r': 0.01, 'plate_top': 0.0116, 'plate_r': 0.053}, {'kind': 'block', 'center': [0.1611, -0.0888], 'top': 0.0482, 'length': 0.0869, 'width': 0.0805, 'n': 3343}, {'kind': 'block', 'center': [0.1676, 0.1212], 'top': 0.0264, 'length': 0.0261, 'width': 0.0228, 'n': 394}], 'skipped_hanging': 0, 'robot_points_dropped': 15537}
+t=14.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 35.9, 'turn_deg': 0.0}
+t=14.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=14.1 step "put_block" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0416, 0.1146, 0.1449], 'track_mm': 2.6, 'gap_mm': 17.0}
+```
+Budget left: 2 tests, 5 submissions, 7 replies.

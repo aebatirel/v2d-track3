@@ -11,3 +11,9 @@
 [gemini/gemma-4-31b-it bridge text_v5 rep3] reply 5: calling the model
   reply 5: TEST 0/3  tokens in 20422 out 5558
 [gemini/gemma-4-31b-it bridge text_v5 rep3] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 19147 out 3193
+[gemini/gemma-4-31b-it bridge text_v5 rep3] reply 7: calling the model
+  model call refused (429, try 1, ~21389 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  model call refused (429, try 2, ~21389 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 33 s
+  reply 7: SUBMIT 1/20  tokens in 21351 out 4479
+[gemini/gemma-4-31b-it bridge text_v5 rep3] reply 8: calling the model

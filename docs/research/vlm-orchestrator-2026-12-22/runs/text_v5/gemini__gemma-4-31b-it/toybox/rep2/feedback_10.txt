@@ -1,0 +1,78 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError(\"orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 140, in run
+    held_lid, why = pick_for(r, lid, place_lid_back)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 855, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 631, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 595, in turn_to
+    raise ValueError(f"orient=('faces', ...): this {part.kind} has no straight sides seen "
+                     f"({'round top' if part.box is not None else 'no box fit'}); it needs no turn: "
+                     f"use orient=None")
+ValueError: orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":1,"sim_time_s":13.86,"toy_in":false,"lid_dz_mm":-14.2,"lid_tilt_deg":25.1,"lid_yaw_err_deg":13.5,"lid_off_mm":89.4,"box_shift_mm":15.9,"box_turn_deg":2.3}
+Trace of your run (15 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'id': 2, 'kind': 'block', 'center': [0.1287, 0.0568], 'top': 0.0233, 'length': 0.0252, 'width': 0.0242, 'n': 427, 'shape': 'square', 'face_deg': -24.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+t=0.3 place_aside {'ok': False, 'dist': 0.05}
+t=0.3 place_aside {'ok': True, 'xy': [0.2097, 0.0535], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -13.2, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0175, 'width_from_gap_mm': 18.3, 'planned_width_mm': 18.6, 'track_err_mm': None}
+t=6.1 check_holding {'ok': True, 'gap_mm': 17.5, 'gap_at_grasp_mm': 17.5, 'margin_mm': 2.9, 'track_mm': 2.6}
+t=6.7 move_warning {'what': 'move_object', 'worst_ik_mm': 5.3, 'target': [0.2097, 0.0535, 0.0705]}
+t=10.4 lower {'target': [0.2097, 0.0535, 0.002], 'drop_mm': 68.2, 'T': 3.41, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 4.8, 'searches': 0, 'track_mm': 19.1}
+t=10.4 put {'place': 'aside', 'xy': [0.2097, 0.0535], 'seated': None}
+t=11.2 let_go {'gap_mm': 45.9, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.56, 'tcp': [-0.0399, 0.1155, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=13.9 step "block_in_box" begins
+t=13.9 see {'n': 1, 'parts': [{'id': 3, 'kind': 'block', 'center': [0.1782, -0.0322], 'top': 0.0405, 'length': 0.1309, 'width': 0.1049, 'n': 6012, 'shape': 'rect', 'face_deg': -62.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15827}
+t=13.9 step "block_in_box" FAILED: perception {'dt': 0.0, 'tcp': [-0.0399, 0.1155, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError(\"orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 140, in run
+    held_lid, why = pick_for(r, lid, place_lid_back)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 855, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 631, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 595, in turn_to
+    raise ValueError(f"orient=('faces', ...): this {part.kind} has no straight sides seen "
+                     f"({'round top' if part.box is not None else 'no box fit'}); it needs no turn: "
+                     f"use orient=None")
+ValueError: orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 1 tests, 5 submissions, 5 replies.
