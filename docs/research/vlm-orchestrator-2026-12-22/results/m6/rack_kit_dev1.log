@@ -17,3 +17,26 @@ seed 94115: OK  slot 0 lean_deg 13.4 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 22.73
 seed 94116: OK  slot 1 lean_deg 15.3 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 22.68
 seed 94117: OK  slot 2 lean_deg 12.9 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 23.34
 seed 94118: OK  slot 2 lean_deg 14.0 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 22.79
+seed 94119: OK  slot 2 lean_deg 15.3 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 22.83
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 115.8,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/rack.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 94100
+ }
+}
