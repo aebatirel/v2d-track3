@@ -4,8 +4,8 @@ do not change.
 
 - Moves are queued as joint commands at the control rate. The next move's displacement is added to the end of the
   queued one, so the two overlap (a sum of minimum-jerk moves: position, speed and acceleration stay continuous). The
-  overlap is the longest with max_t min(left(t), done(t)) <= the blend radius, where left = distance the first move has
-  still to go and done = distance the second has gone (TCP, plus turning * 5 cm, or the jaw gap if larger).
+  overlap is the longest that keeps the hand within the blend radius of the path the two moves have one after the
+  other (turning counts 5 cm per rad, the jaw by its gap).
 - Calls that measure or touch (gap, tracking error, contact descents, closing or opening the jaw) run the queue out
   first: contacts happen exactly where the skills put them.
 - A straight move down may end in contact: it is never cut short, and nothing blends out of it.
@@ -22,6 +22,8 @@ from sim.control import min_jerk, rot_err
 
 BLEND_FREE = 0.015        # m: blend radius with an empty hand
 BLEND_HELD = 0.008        # m: with something in the jaws
+BLEND_NEAR = 0.003        # m: next to things: into a move down to a grasp or a place, out of a move straight up (the
+#                           joints are ~0.02 rad off their commands during a swing, ~5 mm at the hand, on top of this)
 SETTLE_MAX = 0.5          # s: holds up to this long only wait for the arm to settle
 HOVER = 0.2               # s: a wait this short with a part in the air is passed through
 STILL = 0.03              # rad/s: joints slower than this (encoders) are still
@@ -32,7 +34,7 @@ DQ_MAX = 4.0              # rad/s: no command moves a joint faster (the kit's IK
 DQ_FREE = 3.0             # rad/s: a free joint move is not slower than this limit asks for...
 T_MIN = 0.4               # s: ...nor shorter than this
 VIEW6 = (-0.10, 0.40, -0.30, 0.30)      # work area that must be free to see (lib5 VIEW)
-SEE_LOSS = 0.004          # the arm may hide this fraction of the work area more than it does folded
+SEE_LOSS = 0.0             # share of the work area (0-12 cm high) the arm may hide more than it does folded
 SKIN = 0.010              # m: camera points this close to the arm's surface are the arm
 
 
@@ -77,9 +79,9 @@ class SmoothRobot(Robot):
         super().__init__(*a, **kw)
         self._P = np.empty((0, 6))        # joint commands still to be sent
         self._going_home = False
-        self._holding = self._down = False
+        self._holding = self._down = self._up = False
         self._skin = self._see_home = None
-        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0)
+        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, rechecks=0)
 
     # ---------------------------------------------------------------- the queue
     def _end(self):
@@ -126,23 +128,35 @@ class SmoothRobot(Robot):
         S = self._limited(S)
         a, b = self._arm.fk(self._end())[0], self._arm.fk(S[-1])[0]
         down = b[2] < a[2] - DOWN and np.linalg.norm(b[:2] - a[:2]) < 0.5 * (a[2] - b[2])
+        up = b[2] > a[2] + DOWN and np.linalg.norm(b[:2] - a[:2]) < 0.5 * (b[2] - a[2])
         if self._down and not down:
             self.flush()                                     # leave a place only after having been there
         if len(self._P):
             end = self._end()
             M = min(len(self._P), len(S))
-            r = BLEND_HELD if self._holding else BLEND_FREE
-            if self._going_home:                             # folding away has no goal of its own: turn in mid-air
+            r = BLEND_NEAR if down or up or self._up else BLEND_HELD if self._holding else BLEND_FREE
+            if self._going_home and not down:                             # folding away has no goal of its own: turn in mid-air
                 m = self._turn(S, end, M)
             else:
-                left, done = self._dist(self._P[-M:], end), self._dist(S[:M], end)
-                m = next((m for m in range(M, 0, -2) if np.minimum(left[M - m:], done[:m]).max() <= r), 0)
+                m = self._corner(S, end, M, r)
             self._run(len(self._P) - m)
             rest = np.vstack([self._P, np.tile(end, (len(S) - m, 1))])
             S = rest + (S - end)
             self.stats['blends'] += m > 0
             self.stats['overlap_s'] = round(self.stats['overlap_s'] + m * self._arm.ctrl_dt, 2)
-        self._P, self._going_home, self._down = S, False, down
+        self._P, self._going_home, self._down, self._up = S, False, down, up
+
+    def _corner(self, S, end, M, r):
+        """The longest overlap whose path stays within r of the two moves done one after the other."""
+        A, B = self._P[-M:], S[:M]
+        pa, pb = (np.array([self._arm.fk(q)[0] for q in Q]) for Q in (A, B))
+        c, way = self._arm.fk(end)[0], cKDTree(np.vstack([pa, pb]))
+        ta, tb = self._dist(A, end) - np.linalg.norm(pa - c, axis=1), self._dist(B, end) - np.linalg.norm(pb - c, axis=1)
+        for m in range(M, 0, -max(1, M // 25)):
+            x = pa[M - m:] + pb[:m] - c
+            if (way.query(x)[0] + np.maximum(0, np.minimum(ta[M - m:], tb[:m]))).max() <= r:
+                return m
+        return 0
 
     def _turn(self, S, end, M):
         """The longest overlap for which the hand, on the joined path, stays above the lower of its two ends."""
@@ -183,7 +197,8 @@ class SmoothRobot(Robot):
             self._run(len(self._P) - max(READ, n - k))
 
     def tcp_measured(self):
-        self._ready()
+        if not self._going_home:                             # skills compare it with tcp(), the end of the last move
+            self.flush()
         return super().tcp_measured()
 
     def tracking_error(self):
@@ -263,7 +278,7 @@ class SmoothRobot(Robot):
 
     # ---------------------------------------------------------------- camera
     def _grid(self):
-        x, y, z = np.meshgrid(np.arange(VIEW6[0] + 0.15, VIEW6[1], 0.05), np.arange(VIEW6[2], VIEW6[3], 0.05), (0.0, 0.06))
+        x, y, z = np.meshgrid(np.arange(VIEW6[0] + 0.15, VIEW6[1], 0.05), np.arange(VIEW6[2], VIEW6[3], 0.05), (0.0, 0.04, 0.08, 0.12))
         return np.c_[x.ravel(), y.ravel(), z.ravel()]
 
     def look(self, *a):
@@ -300,10 +315,16 @@ class SmoothRobot(Robot):
             return Grasp(False, False, self.gap(), None, g1, R, width, gap_open)
         self.move_line(g1 + [0, 0, lift], R, lift_s)
         self._run(len(self._P) - READ)
-        gap, track = Robot.gap(self), None
-        if track_max is not None:
-            track = float(np.linalg.norm(self._arm.fk(self._d.qpos[:6].copy())[0] - self._arm.fk(self._arm.q_des)[0]))
-        closed = gap > thr
+        for moving in (True, False):                         # a hand that looks wrong while moving is checked at rest
+            gap, track = Robot.gap(self), None
+            if track_max is not None:
+                track = float(np.linalg.norm(self._arm.fk(self._d.qpos[:6].copy())[0] - self._arm.fk(self._arm.q_des)[0]))
+            closed = gap > thr
+            if not moving or (closed and (track_max is None or track < track_max)):
+                break
+            self.flush()
+            self._arm.hold(0.2)
+            self.stats['rechecks'] += 1
         self._holding = bool(closed)
         return Grasp(closed and (track_max is None or track < track_max), closed, gap, track, g1, R, width, gap_open)
 
