@@ -35,6 +35,7 @@ Everything from actions2 (and v1) stays available. See API_v5.md.
 """
 import json as _json
 import os as _os
+import weakref as _weakref
 
 from dataclasses import dataclass, field
 from typing import Optional
@@ -96,6 +97,7 @@ class Part:
     rack: Optional[dict] = None     # rack: center, u, v, length, width, wall_top, floor, fin_top, pitch, slots, ...
     box: Optional[dict] = None      # v5, a block with straight sides: center, yaw (a face's normal), size, sym, rect
     id: int = 0                     # v5: the same thing keeps its id from look to look (see())
+    on: Optional[object] = None     # v5: the Part this one stands on (a stack seen as one blob, split by see())
 
     def __post_init__(self):
         for k in ('rim', 'handle', 'knob', 'board', 'inside', 'disc', 'rack', 'box'):
@@ -159,6 +161,8 @@ class Part:
     def summary(self):
         s = dict(id=self.id, kind=self.kind, center=np.round(self.center, 4), top=round(self.top, 4),
                  length=round(self.length, 4), width=round(self.width, 4), n=self.n)
+        if self.on is not None:
+            s['on'] = self.on.id
         if self.rim is not None:
             s['outer_r'] = round(float(self.rim['outer']), 4)
             s['circ'] = round(float(self.rim.get('circ', 1.0)), 2)
@@ -184,8 +188,8 @@ class Part:
                      wall_top=round(float(k['wall_top']), 4), floor=round(float(k['floor']), 4),
                      fin_top=round(float(k['fin_top']), 4))
         if self.box is not None:
-            s.update(face_deg=round(float(np.degrees(self.box['yaw'])), 1), sym_deg=int(self.box['sym']),
-                     box_size=np.round(self.box['size'], 4))
+            s.update(shape=self.box['shape'], face_deg=round(float(np.degrees(self.box['yaw'])), 1),
+                     sym_deg=int(self.box['sym_deg']))
         return s
 
 
@@ -250,10 +254,164 @@ def _rim(r, P):
     return rim
 
 
+BOX_BAND = 0.0025         # a block's top face: its points within this of the top's median height (m); a wider
+                          # band lets depth noise along the slanted view stretch the face (calibration on 80 blocks:
+                          # 4 mm: sides up to +4.1 mm, 3 not square; 2.5 mm: up to +2.7 mm, all square)
+TOP_BAND = 0.004          # the band for the top's height, and for openings (a hole's bevel counts as surface)
+BOX_Q = 1.0               # percentile trimmed off each side of the top face's extent (noise), corrected for
+ROUND_RATIO = 1.18        # a top face whose bounding area changes less than this with direction is round
+SQUARE_TOL = 0.10         # sides within this fraction (and 3 mm) of each other: a square top
+BOARD_TALL = 1.8          # v5: a board stands on its edge: its top at least this many times its width (a lying
+                          # marker passed the kit's top-edge test in one of three drawer scenes)
+
+
+def _top_band(P, band=BOX_BAND):
+    """The points of the top face and its height: the median of the band around the highest points' median
+    (that median alone sits in the upper half of the depth noise: +1.9 mm on the tower's blocks)."""
+    z = P[:, 2]
+    zt = float(np.median(z[z >= np.percentile(z, 80)]))
+    for _ in range(2):
+        zt = float(np.median(z[np.abs(z - zt) < TOP_BAND]))
+    return P[np.abs(z - zt) < band], zt
+
+
+def _rect_fit(P2, step_deg=0.5, q=BOX_Q):
+    """Smallest-area rectangle (percentile extents) over directions in [0, 90) deg: (theta, (a0, a1, b0, b1),
+    max/min area over the directions)."""
+    ths = np.radians(np.arange(0.0, 90.0, step_deg))
+    A = P2 @ np.c_[np.cos(ths), np.sin(ths)].T
+    B = P2 @ np.c_[-np.sin(ths), np.cos(ths)].T
+    a0, a1 = np.percentile(A, [q, 100 - q], axis=0)
+    b0, b1 = np.percentile(B, [q, 100 - q], axis=0)
+    area = (a1 - a0) * (b1 - b0)
+    i = int(np.argmin(area))
+    return float(ths[i]), (float(a0[i]), float(a1[i]), float(b0[i]), float(b1[i])), float(area.max() / area[i])
+
+
+def _box(P):
+    """The top face of a block: a rectangle (or a circle) fitted to the points of its top. None if too few."""
+    band, zt = _top_band(P)
+    if len(band) < 40:
+        return None
+    th, (a0, a1, b0, b1), ratio = _rect_fit(band[:, :2])
+    k = 1.0 - 2 * BOX_Q / 100
+    la, lb = (a1 - a0) / k, (b1 - b0) / k
+    u = np.array([np.cos(th), np.sin(th)])
+    v = np.array([-u[1], u[0]])
+    c = u * (a0 + a1) / 2 + v * (b0 + b1) / 2
+    if lb > la:
+        la, lb, u, v = lb, la, v, -u
+    yaw = float(np.arctan2(u[1], u[0]))
+    if ratio < ROUND_RATIO:
+        d = float(np.sqrt(la * lb))
+        shape, sym, yaw, size = 'round', 0, 0.0, (d, d)
+    else:
+        square = la - lb < max(0.003, SQUARE_TOL * lb)
+        shape, sym = ('square', 90) if square else ('rect', 180)
+        per = np.pi / 2 if square else np.pi
+        yaw = float((yaw + per / 2) % per - per / 2)
+        size = (float(la), float(lb))
+    corners = np.array([c + su * u * la / 2 + sv * v * lb / 2 for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    return dict(center=c, yaw=yaw, size=np.asarray(size), sym_deg=sym, shape=shape, top=zt, u=u, v=v,
+                corners=corners, n_top=int(len(band)))
+
+
+STACK_STEP = 0.006        # v5: a second face at least this far below the top face, showing beyond at least two sides
+STACK_RING = 0.0015       # of the top face's outline (by this; the upper part hides it on the sides away from the
+STACK_MIN = 20            # camera), is a part the top one stands on. A side counts with this many points beyond it,
+STACK_ALONG = 0.5         # spread along at least this fraction of the side (a knob covers a sixth of a cabinet's
+STACK_OUT = 0.003         # front), and reaching this far out (a lying cylinder's flank reaches 2.3 mm)
+STACK_FLAT = 0.25         # ... and level: its height changes less than this per m away from the top face (a lying
+                          # cylinder's flanks fall away at 0.5-1)
+
+
+def _blob(P):
+    c = np.median(P[:, :2], axis=0)
+    X = P[:, :2] - c
+    w, V = np.linalg.eigh(X.T @ X / max(1, len(X)))
+    a = V[:, 1]
+    u, v = X @ a, X @ np.array([-a[1], a[0]])
+    return dict(center=c, top=float(np.percentile(P[:, 2], 97)), axis=a,
+                length=float(np.percentile(u, 98) - np.percentile(u, 2)),
+                width=float(np.percentile(v, 98) - np.percentile(v, 2)), n=int(len(P)), P=P)
+
+
+def _split_stack(o):
+    """A block standing on another, seen as one blob: (upper blob, lower blob), or None."""
+    P = o['P']
+    band, zt = _top_band(P)
+    if len(band) < 40:
+        return None
+    th, (a0, a1, b0, b1), _ = _rect_fit(band[:, :2])
+    u = np.array([np.cos(th), np.sin(th)])
+    v = np.array([-u[1], u[0]])
+    A, B = P[:, :2] @ u, P[:, :2] @ v
+    m = STACK_RING
+    outside = (A < a0 - m) | (A > a1 + m) | (B < b0 - m) | (B > b1 + m)
+    low = P[outside & (P[:, 2] < zt - STACK_STEP) & (P[:, 2] > PROT_LOW)]
+    if len(low) < 2 * STACK_MIN:
+        return None
+    h, e = np.histogram(low[:, 2], bins=np.arange(PROT_LOW, zt - STACK_STEP + 0.001, 0.001))
+    if not len(h) or h.max() < STACK_MIN:
+        return None
+    z2 = float(e[int(np.argmax(h))] + 0.0005)
+    sel = np.abs(low[:, 2] - z2) < BOX_BAND
+    z2 = float(np.median(low[sel, 2]))
+    if z2 > zt - STACK_STEP:
+        return None
+    face = low[np.abs(low[:, 2] - z2) < BOX_BAND]
+    fa, fb = face[:, :2] @ u, face[:, :2] @ v
+    beyond = np.maximum.reduce([a0 - fa, fa - a1, b0 - fb, fb - b1])
+    if np.ptp(beyond) > 0.002 and len(face) >= 20:
+        slope = float(np.polyfit(beyond, face[:, 2], 1)[0])
+        if abs(slope) > STACK_FLAT:                   # it falls away from the top face: a curved side, no face
+            return None
+    sides = 0
+    for out_, along, length in ((a0 - fa, fb, b1 - b0), (fa - a1, fb, b1 - b0), (b0 - fb, fa, a1 - a0),
+                                (fb - b1, fa, a1 - a0)):
+        k_ = out_ > m
+        if (k_.sum() >= STACK_MIN and np.ptp(along[k_]) >= STACK_ALONG * length
+                and np.percentile(out_[k_], 95) >= STACK_OUT):
+            sides += 1
+    if sides < 2:                                     # one side only: a knob, a handle, a part beside it
+        return None
+    up = (~outside) & (P[:, 2] > z2 + 0.003)
+    if up.sum() < 40 or (~up).sum() < 40:
+        return None
+    return _blob(P[up]), _blob(P[~up])
+
+
+def _classify_all(r, o, boards, depth=0, under=False):
+    """_classify, and a block that is a stack (one part standing on another) split into its parts, top first.
+    under: the part under a stack is a block (its top face, partly hidden, could read as a rim)."""
+    p = _as_block(o) if under else _classify(r, o, boards)
+    if p.kind != 'block' or depth >= 3:
+        return [p]
+    sp = _split_stack(o)
+    if sp is None:
+        return [p]
+    upper = _classify_all(r, sp[0], boards, depth + 1)
+    lower = _classify_all(r, sp[1], boards, depth + 1, under=True)
+    upper[-1].on = lower[0]
+    return upper + lower
+
+
+def _as_block(o):
+    base = dict(center=np.asarray(o['center'], float), top=float(o['top']), length=float(o['length']),
+                width=float(o['width']), axis=np.asarray(o['axis'], float), n=int(o['n']), P=o['P'])
+    bx = _box(o['P'])
+    if bx is not None:
+        base.update(center=np.asarray(bx['center'], float), top=float(bx['top']), length=float(bx['size'][0]),
+                    width=float(bx['size'][1]), axis=np.asarray(bx['u'], float))
+    return Part('block', box=bx, **base)
+
+
 def _classify(r, o, boards):
     base = dict(center=np.asarray(o['center'], float), top=float(o['top']), length=float(o['length']),
                 width=float(o['width']), axis=np.asarray(o['axis'], float), n=int(o['n']), P=o['P'])
     for b in boards:
+        if base['top'] < BOARD_TALL * base['width']:
+            break                                    # v5: too low for its width to stand on an edge
         if np.linalg.norm(np.asarray(b['center'])[:2] - base['center']) < 0.02:
             # a board's geometry from the board finder (its top edge), which is more exact than the blob's
             base.update(center=np.asarray(b['center'], float)[:2], top=float(b['top']), length=float(b['length']),
@@ -287,7 +445,7 @@ def _classify(r, o, boards):
         lo, hi = np.percentile(band[:, :2], 2, axis=0), np.percentile(band[:, :2], 98, axis=0)
         base['center'] = (lo + hi) / 2
         return Part('tray', inside=dict(center=(lo + hi) / 2, size=hi - lo), **base)
-    return Part('block', **base)
+    return _as_block(o)                               # v5: a block's top face (its sides, its true size)
 
 
 def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
@@ -308,7 +466,7 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     boards = find_boards(P) or []
     objs = objects(P)
     standing = [o for o in objs if np.percentile(o['P'][:, 2], 2) < STANDS]
-    parts = [_classify(r, o, boards) for o in standing]
+    parts = [q for o in standing for q in _classify_all(r, o, boards)]
     _match_ids(r, parts)
     r.log('see', n=len(parts), parts=[p.summary() for p in parts], skipped_hanging=len(objs) - len(standing),
           robot_points_dropped=n_robot)
@@ -324,7 +482,7 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     return sc
 
 
-_SEEN = {}                          # id(robot) -> dict(t, next, prev=[(id, cells)]): the parts of earlier looks
+_SEEN = _weakref.WeakKeyDictionary()   # robot -> dict(t, next, prev=[(id, cells)]): the parts of earlier looks
 ID_CELL = 0.005                     # footprint cells (m) for matching a part to an earlier look's
 ID_OVERLAP = 0.4                    # shared cells / the larger footprint's cells: the same thing
 
@@ -337,17 +495,30 @@ def _match_ids(r, parts):
     """Give each part the id of the earlier look's part whose footprint it overlaps most (shared cells over the
     larger footprint >= ID_OVERLAP), else a new id. Parts not seen now are remembered (they may be seen again)."""
     t = float(r.t)
-    st = _SEEN.get(id(r))
-    if st is None or t < st['t'] or st.get('rng') != id(r.rng):           # a new trial
-        st = dict(t=t, next=1, prev=[], rng=id(r.rng))
+    try:
+        st = _SEEN.get(r)
+    except TypeError:                                                      # not weakly referable: no memory
+        st = None
+    if st is None or t < st['t']:                                          # a new trial
+        st = dict(t=t, next=1, prev=[])
     cells = [_cells(p.P) for p in parts]
+    used_i, used_id = set(), set()
+    mv = st.pop('moved', None)
+    if mv is not None:                     # the part put() set down last: the highest part at its target now
+        pid, xy = mv
+        near = [i for i, p in enumerate(parts) if np.linalg.norm(np.asarray(p.center) - xy) < 0.03]
+        if near:
+            i = max(near, key=lambda i: parts[i].top)
+            parts[i].id = pid
+            used_i.add(i)
+            used_id.add(pid)
+        st['prev'] = [x for x in st['prev'] if x[0] != pid]          # its old place is empty
     pairs = []
     for i, cs in enumerate(cells):
         for pid, pcs in st['prev']:
             ov = len(cs & pcs) / max(1, len(cs), len(pcs))
             if ov >= ID_OVERLAP:
                 pairs.append((ov, i, pid))
-    used_i, used_id = set(), set()
     for ov, i, pid in sorted(pairs, reverse=True):
         if i not in used_i and pid not in used_id:
             parts[i].id = pid
@@ -359,8 +530,46 @@ def _match_ids(r, parts):
             st['next'] += 1
     now = {p.id for p in parts}
     st['prev'] = [(p.id, cs) for p, cs in zip(parts, cells)] + [x for x in st['prev'] if x[0] not in now]
+    st['tops'] = [(p.id, np.asarray(p.center, float)[:2].copy(), float(p.top)) for p in parts]
     st['t'] = t
-    _SEEN[id(r)] = st
+    try:
+        _SEEN[r] = st
+    except TypeError:
+        pass
+
+
+VIA_CLEAR = 0.035                   # come in from above: the via point's TCP this far above the tallest part near
+VIA_MIN_Z = 0.088                   # ... and at least this high (the tower oracle's via height)
+
+
+def _via_above(r, plan, part):
+    """Before the grasp: if a part of the last look other than `part` stands taller than the pre-grasp height,
+    go first to above the pre-grasp at a safe height, so the swing from the folded arm does not sweep low over it
+    (a two-block stack knocked down in 2 of 20 tower trials)."""
+    if not plan.ok:
+        return
+    try:
+        st = _SEEN.get(r)
+    except TypeError:
+        st = None
+    tops = [] if st is None else [t for pid, xy, t in st.get('tops', []) if pid != part.id]
+    if not tops or max(tops) < plan.above[2] - 0.03:
+        return
+    z = max(VIA_MIN_Z, max(tops) + VIA_CLEAR, float(plan.above[2]))
+    ok, q = r.reach(np.r_[plan.above[:2], z], plan.R, plan.q_pre)
+    if ok:
+        r.move_joints(q, 1.4, jaw=r.jaw(plan.gap_open))
+        r.log('via_above', z_mm=round(z * 1000, 1), tallest_mm=round(max(tops) * 1000, 1))
+
+
+def _moved(r, part, xy):
+    """Remember that `part` was set down at xy (its id goes with it to the next look)."""
+    try:
+        st = _SEEN.get(r)
+        if st is not None and part is not None:
+            st['moved'] = (part.id, np.asarray(xy, float)[:2])
+    except TypeError:
+        pass
 
 
 def turn_to(part, feature='handle', az=0.0):
@@ -376,8 +585,16 @@ def turn_to(part, feature='handle', az=0.0):
             raise ValueError(f"orient=('handle', ...): this {part.kind} has no handle seen. Use orient=None, or "
                              f"('axis', az) to turn a part by its long axis")
         return float(wrap(az - part.handle['az']))
-    raise ValueError(f"orient=({feature!r}, ...): unknown feature. Use ('handle', az) for a cup's handle or "
-                     f"('axis', az) for a part's long axis (boards, blocks)")
+    if feature == 'faces':
+        if part.box is None or part.box['shape'] == 'round':
+            raise ValueError(f"orient=('faces', ...): this {part.kind} has no straight sides seen "
+                             f"({'round top' if part.box is not None else 'no box fit'}); it needs no turn: "
+                             f"use orient=None")
+        per = np.radians(part.box['sym_deg'])
+        return float((az - part.box['yaw'] + per / 2) % per - per / 2)
+    raise ValueError(f"orient=({feature!r}, ...): unknown feature. Use ('handle', az) for a cup's handle, "
+                     f"('axis', az) for a part's long axis (boards, blocks), or ('faces', az) to line up a block's "
+                     f"sides with az (part.box.yaw of another block, opening.yaw of a square hole)")
 
 
 def across(part):
@@ -400,6 +617,8 @@ class Place:
     descent_speed: float = 0.02      # m/s for the last descent
     name: str = 'place'
     loose: bool = False              # the tool may tilt up to 0.35 rad at this place (a spot on the table)
+    compliant: bool = False          # v5: the last descent gives way sideways (an opening's bevel)
+    pads_above: Optional[float] = None   # v5: pick_for grips this high on the part (pads above the part's bottom)
 
     def turn(self, part):
         return 0.0 if self.orient is None else turn_to(part, *self.orient)
@@ -528,11 +747,35 @@ def _grip(part, at):
         k = part.knob
         return k['center'], 2 * k['radius'], k['top'], k['base_top'], np.r_[k['center'], k['base_top'] - LID_T], None
     w = min(part.length, part.width)
+    if part.box is not None:
+        w = float(part.box['size'][1])                # across the faces the jaws close on (a round's diameter)
     z = part.top - PAD_HALF_H + 0.003 if at in ('top', 'high') else None
     return part.center, w, part.top, 0.0, np.r_[part.center, 0.0], z
 
 
+FACE_OFFSETS = (0, 10, -10)          # deg: face-square grasp azimuths tried, squarest first
+
+
+def _face_cost(part):
+    """plan_grasp check: the jaws' closing direction's angle from the nearest face normal costs (squarest first)."""
+    per = np.radians(part.box['sym_deg'])
+    base = part.box['yaw'] + (0.0 if part.box['shape'] == 'square' else np.pi / 2)
+
+    def check(plan):
+        d = abs(float((plan.az - base + per / 2) % per - per / 2))
+        return True, 4.0 * d
+    return check
+
+
 def _azimuths(part, attempt):
+    if part.box is not None and part.box['shape'] in ('square', 'rect') and part.handle is None:
+        b = part.box                                   # v5: jaws square to a pair of faces
+        if b['shape'] == 'square':
+            ks = (0, 1, 2, 3) if attempt % 2 == 0 else (2, 3, 0, 1)
+            return [b['yaw'] + k * np.pi / 2 + np.radians(o) for o in FACE_OFFSETS for k in ks]
+        a = b['yaw'] + np.pi / 2                       # across the long sides (the short way)
+        sides = (0, np.pi) if attempt % 2 == 0 else (np.pi, 0)
+        return [a + s_ + np.radians(o) for o in FACE_OFFSETS + (20, -20) for s_ in sides]
     if part.handle is not None:                       # jaws square to the handle, so they close on the wall
         sides = (1, -1) if attempt % 2 == 0 else (-1, 1)
         return [part.handle['az'] + s * np.pi / 2 + np.radians(o) for s in sides for o in (0, 20, -20, 40, -40)]
@@ -543,7 +786,7 @@ def _azimuths(part, attempt):
     return None
 
 
-def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, **grab_kw):
+def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_above=None, **grab_kw):
     """Grasp `part` so that the whole of `place` is reachable with the same grasp, with retries.
     at: 'rim'/'top'/'high' (pads near the top, as a person grasping a cup at its rim) or 'mid'/'auto' (mid-height).
     The library chooses the azimuth (jaws square to a handle; across a long part's short side; else around the
@@ -554,7 +797,10 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, **grab_
     held.plan.info has 'turn' (the carry's turn for the orientation goal) and 'target' (xy for the body).
     `place` may also be a SlotPlace (place_in_slot) or a PourPlan (pour_plan): the grasp is then chosen for that.
     Raises ValueError (with what to do instead) for a request that cannot work, e.g. an orientation goal the part
-    has no feature for."""
+    has no feature for.
+    v5: a block with straight sides is grasped square to a pair of faces (part.box); pads_above (m): the pads'
+    bottom this far above the part's bottom (default: what the place needs, e.g. place_in_opening keeps the pads
+    above the hole's rim). Refusals come as Why labels with a .detail."""
     _part(part, 'part')
     if place is None:
         raise TypeError('pick_for: place is None (place_aside returns None when no free spot fits: check it first)')
@@ -566,6 +812,10 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, **grab_
     retries = int(_num(retries, 'retries', 0, 6, 'tries', '1-3'))
     if ref_z is not None:
         ref_z = _num(ref_z, 'ref_z', -0.05, 0.3, 'm', 'a height on the part')
+    if pads_above is None:
+        pads_above = getattr(place, 'pads_above', None)
+    if pads_above is not None:
+        pads_above = _num(pads_above, 'pads_above', 0.0, 0.1, 'm', '0.005-0.02')
     for k_, (lo_, hi_, us_) in GRAB_RANGES.items():
         if grab_kw.get(k_) is not None:
             _num(grab_kw[k_], k_, lo_, hi_, 's' if k_.endswith('_s') else 'm', us_)
@@ -593,17 +843,24 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, **grab_
             return plan
         turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
         c, w, top, floor, ref, z = _grip(p, at)
+        if pads_above is not None:
+            z = float(ref[2]) + pads_above + PAD_HALF_H
         if ref_z is not None:
             ref = np.r_[ref[:2], float(ref_z)]
         later = place.poses(p)
-        plan = plan_grasp(r, c, w, top, z=z, floor=floor, ref=ref, az=_azimuths(p, attempt), later=later,
-                          flip=attempt % 2 == 1, first_ok=False)
+        az_ = _azimuths(p, attempt)
+        square = az_ is not None and p.box is not None and p.box['shape'] in ('square', 'rect')
+        plan = plan_grasp(r, c, w, top, z=z, floor=floor, ref=ref, az=az_, later=later,
+                          flip=attempt % 2 == 1, first_ok=False, check=_face_cost(p) if square else None,
+                          **({'open_extra': 0.012} if pads_above is not None else {}))
         plan._later = [_as_pose(x) for x in later]
         plan.info.update(turn=turn, target=place.target(p), height=float(top - ref[2]), part=p,
                          part_P=np.vstack([p.P, np.c_[p.P[:, :2], np.full(len(p.P), float(ref[2]))]]))
         state['plan'] = plan
         detail = None if plan.ok else _explain_grasp(r, plan, [f'over the place ({place.name}, at the carry height)',
                                                                f'down at the place ({place.name})'])
+        if plan.ok:
+            _via_above(r, plan, p)
         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason,
               az_deg=round(float(np.degrees(plan.az)), 1), turn_deg=round(float(np.degrees(turn)), 1),
               **({} if detail is None else dict(detail=detail)))
@@ -664,7 +921,8 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     if not check_holding(r, held)['ok']:
         r.log('refusal', what='put', label='dropped', detail='the part was no longer in the jaw after the carry')
         return Why('dropped', 'the part was no longer in the jaw after the carry (it slipped while moving)')
-    out = lower(r, held, np.r_[xy, place.z], speed=place.descent_speed, compliant=compliant, search_axis=search_axis)
+    out = lower(r, held, np.r_[xy, place.z], speed=place.descent_speed, compliant=compliant or place.compliant,
+                search_axis=search_axis)
     r.log('put', place=place.name, xy=np.round(xy, 4), seated=out.get('seated'))
     if wait:
         r.hold(wait)
@@ -672,6 +930,7 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     tcp = r.tcp()
     up_to = None if h is None else np.r_[tcp[:2], max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02)]
     let_go(r, held, relax=relax, to=up_to)            # up above the part's top before folding away
+    _moved(r, held.plan.info.get('part'), xy)
     return None
 
 
@@ -1075,7 +1334,7 @@ def _explain_grasp(r, plan, names=None):
         return f'{plan.reason} ({type(e).__name__} while explaining it)'
 
 
-GRIP_AT = ('auto', 'mid', 'rim', 'top', 'high', 'edge', 'faces')
+GRIP_AT = ('auto', 'mid', 'rim', 'top', 'high', 'edge')
 GRAB_RANGES = dict(lift=(0.0, 0.15, '0.01-0.04'), close_s=(0.1, 3.0, '0.4-0.8'), lift_s=(0.1, 3.0, '0.4-0.8'),
                    set_down=(0.0, 0.05, '0.001-0.005'), back_up=(0.0, 0.1, '0.02-0.05'), settle=(0.0, 3.0, '0.2-0.6'))
 
@@ -1883,7 +2142,303 @@ def place_in_gap(holder, part, index=None, enter_clear=0.53, hover_clear=0.114, 
                     0.55 * TIME_SCALE if wait is None else float(wait), bool(look))
 
 
+# ---------------------------------------------------------------------- v5: openings, protrusions, slide
+OPEN_CELL = 0.002                   # grid cell for a top face's holes (m)
+OPEN_GROW = 0.0016                  # a round hole's diameter from its cells' area misses about this much
+OPEN_ROUND_RATIO = 1.3              # calibration (sorter, 20 scenes): round holes 1.05-1.24, square 1.51-1.91
+OPEN_SQUARE_TOL = 0.15              # a hole's sides within this fraction (and 4 mm): square (the near bevel is
+                                    # seen less: holes look up to 4 mm longer towards the camera)
+
+
+def _grid_components(mask):
+    """4-connected components of True cells: list of (k x 2 int array of cells, touches the border)."""
+    H, W = mask.shape
+    seen = np.zeros_like(mask, bool)
+    out = []
+    for i0, j0 in zip(*np.nonzero(mask)):
+        if seen[i0, j0]:
+            continue
+        stack, cells, border = [(i0, j0)], [], False
+        seen[i0, j0] = True
+        while stack:
+            i, j = stack.pop()
+            cells.append((i, j))
+            border |= i == 0 or j == 0 or i == H - 1 or j == W - 1
+            for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                if 0 <= a < H and 0 <= b < W and mask[a, b] and not seen[a, b]:
+                    seen[a, b] = True
+                    stack.append((a, b))
+        out.append((np.array(cells), border))
+    return out
+
+
+def openings(part, min_size=0.008):
+    """Holes in the part's top face (a shape sorter's lid, a box with a slot, a pegboard): every region inside the
+    top face where the camera sees no top surface. Returns a list of Recs, largest first (empty if none):
+      center (xy), xyz (center at the top's height), shape ('round' | 'square' | 'rect' | 'other'),
+      size ((length, width) in m; a round's is (d, d)), width (the most that passes: a round's diameter, a
+      square's side, a rect's short side), yaw (rad: a side's direction; 0 for round), sym_deg (90 square,
+      180 rect, 0 round), area (m^2), floor (height seen inside it, or None).
+    min_size: smaller holes (equivalent diameter, m) are noise. Use fits(part, opening) and place_in_opening."""
+    _part(part, 'part')
+    min_size = _num(min_size, 'min_size', 0.002, 0.1, 'm', '0.005-0.015')
+    band, zt = _top_band(part.P, TOP_BAND)
+    if len(band) < 40:
+        return []
+    th, (a0, a1, b0, b1), _ = _rect_fit(band[:, :2])
+    u = np.array([np.cos(th), np.sin(th)])
+    v = np.array([-u[1], u[0]])
+    A, B = band[:, :2] @ u, band[:, :2] @ v
+    ia = np.floor((A - a0) / OPEN_CELL).astype(int)
+    ib = np.floor((B - b0) / OPEN_CELL).astype(int)
+    keep = (ia >= 0) & (ib >= 0) & (ia <= int((a1 - a0) / OPEN_CELL)) & (ib <= int((b1 - b0) / OPEN_CELL))
+    H, W = int((a1 - a0) / OPEN_CELL) + 1, int((b1 - b0) / OPEN_CELL) + 1
+    filled = np.zeros((H, W), bool)
+    filled[ia[keep], ib[keep]] = True
+    out = []
+    for cells, border in _grid_components(~filled):
+        if border:
+            continue
+        area = len(cells) * OPEN_CELL ** 2
+        if 2 * np.sqrt(area / np.pi) < min_size:
+            continue
+        ca = a0 + (cells[:, 0] + 0.5) * OPEN_CELL
+        cb = b0 + (cells[:, 1] + 0.5) * OPEN_CELL
+        Q = np.c_[ca, cb] @ np.vstack([u, v])                    # cell centres, world xy
+        c = Q.mean(axis=0)
+        if len(cells) >= 12:
+            th2, (p0, p1, q0, q1), ratio = _rect_fit(Q - c, step_deg=1.0, q=0.0)
+        else:
+            th2, (p0, p1, q0, q1), ratio = 0.0, (Q[:, 0].min() - c[0], Q[:, 0].max() - c[0],
+                                                 Q[:, 1].min() - c[1], Q[:, 1].max() - c[1]), 1.0
+        la, lb = p1 - p0 + OPEN_CELL, q1 - q0 + OPEN_CELL           # cell-edge extents
+        uu = np.array([np.cos(th2), np.sin(th2)])
+        if lb > la:
+            la, lb, uu = lb, la, np.array([-uu[1], uu[0]])
+        fill = area / max(1e-9, la * lb)
+        if ratio < OPEN_ROUND_RATIO and fill > 0.6:
+            d = float(np.sqrt(4 * area / np.pi)) + OPEN_GROW
+            shape, size, yaw, sym, width = 'round', (d, d), 0.0, 0, d
+        elif fill > 0.75:
+            square = la - lb < max(0.004, OPEN_SQUARE_TOL * lb)
+            shape, sym = ('square', 90) if square else ('rect', 180)
+            per = np.radians(sym)
+            yaw = float((np.arctan2(uu[1], uu[0]) + per / 2) % per - per / 2)
+            size, width = (float(la), float(lb)), float(lb)
+        else:
+            shape, sym, yaw = 'other', 0, 0.0
+            size, width = (float(la), float(lb)), float(lb)
+        inside = part.P[np.linalg.norm(part.P[:, :2] - c, axis=1) < 0.35 * width]
+        low = inside[inside[:, 2] < zt - 0.006]
+        out.append(Rec(center=c, xyz=np.r_[c, zt], shape=shape, size=np.asarray(size), width=float(width), yaw=yaw,
+                       sym_deg=sym, area=float(area), floor=float(np.median(low[:, 2])) if len(low) >= 5 else None,
+                       fill=round(float(fill), 3), ratio=round(float(ratio), 3)))
+    return sorted(out, key=lambda o: -o.area)
+
+
+def _across(part):
+    """The most of the part that must pass through an opening, falling straight down: (shape, size)."""
+    b = part.box
+    if b is None:
+        return 'round', 2 * float(part.radius)
+    return b['shape'], float(b['size'][1])
+
+
+def fits(part, opening, margin=0.001):
+    """True if `part` (standing as it is) can pass straight down through `opening` (from openings()), turned to
+    line up with it if it has sides: a round part through a round or square hole by its diameter, a square-topped
+    part through a square hole by its side (turned) or through a round hole by its diagonal."""
+    _part(part, 'part')
+    shape, w = _across(part)
+    if opening.shape == 'round':
+        need = w * np.sqrt(2) if shape == 'square' else (np.hypot(*part.box['size']) if shape == 'rect' else w)
+        return bool(need + margin < opening.width)
+    if opening.shape in ('square', 'rect'):
+        if shape == 'rect' and part.box is not None:
+            return bool(part.box['size'][0] + margin < opening.size[0] and part.box['size'][1] + margin < opening.size[1])
+        return bool(w + margin < opening.width)
+    return bool(w + margin < opening.width)
+
+
+def place_in_opening(holder, opening, part, depth=0.009, hover=0.008, descent_speed=0.02):
+    """A Place that puts `part` down into `opening` (from openings(holder)): carried over the holder, its bottom
+    `hover` m above the holder's top, turned to line up with a square or rect hole, lowered until its bottom is
+    `depth` m below the holder's top (giving way sideways at the hole's edge), then let go (it drops in).
+    pick_for(r, part, place) then grips the part high enough that the pads stay above the hole's rim.
+    Raises ValueError if the part does not fit through the opening (see fits)."""
+    _part(holder, 'holder')
+    _part(part, 'part')
+    if not isinstance(opening, dict) or 'shape' not in opening:
+        raise TypeError('place_in_opening: opening must be one of openings(holder)')
+    depth = _num(depth, 'depth', 0.0, 0.05, 'm', '0.005-0.015 (how far the part goes in before letting go)')
+    hover = _num(hover, 'hover', 0.002, 0.08, 'm', '0.005-0.02 (the part\'s bottom above the holder\'s top)')
+    descent_speed = _num(descent_speed, 'descent_speed', 0.002, 0.2, 'm/s', '0.01-0.03')
+    if not fits(part, opening):
+        shape, w = _across(part)
+        raise ValueError(f'place_in_opening: this {shape} part ({w * 1000:.0f} mm across) does not pass through this '
+                         f'{opening.shape} opening ({opening.width * 1000:.0f} mm): try another opening (fits(part, o))')
+    top = float(holder.box['top']) if holder.box is not None else float(holder.top)
+    orient = None
+    if part.box is not None and part.box['shape'] in ('square', 'rect') and opening.shape in ('square', 'rect'):
+        orient = ('faces', float(opening.yaw))
+    xy = np.asarray(opening.center, float)
+    rad = float(np.hypot(holder.length, holder.width)) / 2 + 0.01
+    pl = Place(xy, top - depth, top + hover, [(np.asarray(holder.center, float), rad, top)], orient, False,
+               descent_speed, f'in {opening.shape} opening', compliant=True, pads_above=depth + 0.006)
+    return pl
+
+
+PROT_OUT = 0.003                    # protrusion: points this far outside the top face's outline (m) ...
+PROT_LOW = 0.006                    # ... and this far above the table
+
+
+def protrusions(part, min_reach=0.006):
+    """Things sticking out of the part's sides below its top (a drawer's knob, a handle, a tab): clusters of its
+    points outside the outline of its top face. Returns a list of Recs, largest first (empty if none):
+      center (xy of the middle of what sticks out), base (xy where it leaves the face), normal (xy unit vector out
+      of that face), az (of normal), reach (how far it sticks out, m), width (along the face, m), top and bottom
+      (heights seen), z (its middle's height: top - width / 2, for a round knob), xyz (center at z), n (points).
+    Needs a part with a box fit (a block). Use slide(r, part, feature, distance) to pull or push it."""
+    _part(part, 'part')
+    min_reach = _num(min_reach, 'min_reach', 0.001, 0.1, 'm', '0.004-0.01')
+    b = part.box
+    if b is None:
+        raise ValueError(f'protrusions: this {part.kind} has no straight-sided top face seen (part.box is None)')
+    u, v, c = np.asarray(b['u']), np.asarray(b['v']), np.asarray(b['center'])
+    L, W = float(b['size'][0]), float(b['size'][1])
+    P = part.P[part.P[:, 2] > PROT_LOW]
+    a, bb = (P[:, :2] - c) @ u, (P[:, :2] - c) @ v
+    out_a, out_b = np.abs(a) - L / 2, np.abs(bb) - W / 2
+    sel = (np.maximum(out_a, out_b) > PROT_OUT) & (P[:, 2] < b['top'] - 0.004)
+    Q = P[sel]
+    if len(Q) < 10:
+        return []
+    cell = 0.003
+    ij = np.floor(Q[:, :2] / cell).astype(int)
+    ij0 = ij.min(axis=0)
+    G = np.zeros(tuple(ij.max(axis=0) - ij0 + 1), bool)
+    G[ij[:, 0] - ij0[0], ij[:, 1] - ij0[1]] = True
+    lab = -np.ones(G.shape, int)
+    comps = _grid_components(G)
+    for k, (cells, _) in enumerate(comps):
+        lab[cells[:, 0], cells[:, 1]] = k
+    pl = lab[ij[:, 0] - ij0[0], ij[:, 1] - ij0[1]]
+    res = []
+    for k in range(len(comps)):
+        X = Q[pl == k]
+        if len(X) < 12:
+            continue
+        xa, xb = (X[:, :2] - c) @ u, (X[:, :2] - c) @ v
+        oa, ob = np.median(np.abs(xa)) - L / 2, np.median(np.abs(xb)) - W / 2
+        if oa >= ob:
+            n = u * np.sign(np.median(xa))
+            half, along = L / 2, xb
+            t = v
+        else:
+            n = v * np.sign(np.median(xb))
+            half, along = W / 2, xa
+            t = u
+        d_out = (X[:, :2] - c) @ n - half
+        reach = float(np.percentile(d_out, 98))
+        if reach < min_reach:
+            continue
+        a_lo, a_hi = np.percentile(along, [2, 98])
+        width = float(a_hi - a_lo)
+        mid = float((a_lo + a_hi) / 2)
+        base_xy = c + n * half + t * mid
+        top, bottom = float(np.percentile(X[:, 2], 98)), float(np.percentile(X[:, 2], 2))
+        z = max(bottom, top - width / 2)
+        cen = base_xy + n * reach / 2
+        res.append(Rec(center=cen, base=base_xy, normal=n, az=float(np.arctan2(n[1], n[0])), reach=reach,
+                       width=width, top=top, bottom=bottom, z=z, xyz=np.r_[cen, z], n=int(len(X))))
+    return sorted(res, key=lambda f: -f.n)
+
+
+SLIDE_STEP = 0.004                  # m per step of a slide
+SLIDE_LAG = 0.003                   # the hand this far behind the command: something resists (an end stop)
+SLIDE_GRIP = 0.6                    # grip a protrusion this far out along its reach (fraction)
+
+
+def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True, roi=VIEW):
+    """Grasp `feature` (one of protrusions(part): a drawer's knob, a handle) with the jaws closing along the face it
+    sticks out of, move it `distance` m along the feature's normal (> 0: pull it out, < 0: push it in) at `speed`
+    m/s, in 4 mm steps, let go and fold away. After each step the direction is re-estimated from how the hand
+    actually moved (a drawer runs on its own rail), and the slide stops early if the hand lags the command by more
+    than stop_lag m (an end stop, or something blocking). look: see() again afterwards and measure how far the
+    part's far side (away from the feature) moved (a drawer's cabinet should not move).
+    Returns (Rec(moved (m along the pull direction, + = out), stopped ('distance' | 'resistance'), direction (xy),
+    part_shift (m, or None), scene (the new look, or None)), None) or (None, Why label)."""
+    _part(part, 'part')
+    if not isinstance(feature, dict) or 'normal' not in feature:
+        raise TypeError('slide: feature must be one of protrusions(part)')
+    distance = _num(distance, 'distance', -0.2, 0.2, 'm', '-0.1 to 0.1 (+ pulls out, - pushes in)')
+    speed = _num(speed, 'speed', 0.005, 0.1, 'm/s', '0.02-0.05')
+    stop_lag = _num(stop_lag, 'stop_lag', 0.0005, 0.02, 'm', '0.002-0.005')
+    n = np.asarray(feature['normal'], float)
+    t = np.array([-n[1], n[0]])
+    grip_xy = np.asarray(feature['base'], float) + n * SLIDE_GRIP * float(feature['reach'])
+    k = np.r_[grip_xy, float(feature['z'])]
+    yaw = float(np.arctan2(t[1], t[0]))
+    top = float(part.box['top'] if part.box is not None else part.top)
+    w = float(min(feature['width'], 2 * (feature['top'] - feature['z']) + 1e-3, MAX_GRASP_WIDTH))
+    far0 = _far_side(part, n)
+
+    def find(attempt):
+        return plan_grasp(r, k[:2], w, top + 0.005, z=k[2], floor=k[2] - w / 2, ref=k, az=[yaw, yaw + np.pi],
+                          later=[pose(k + np.r_[n * distance, 0.0])], first_ok=False, flip=attempt % 2 == 1)
+
+    held, why = pick(r, find, retries=2, tag='slide_grasp', lift=0.0, track_max=None)
+    if held is None:
+        r.log('refusal', what='slide', label=str(why), detail='the grasp of the feature failed')
+        return None, Why(why, f'slide: the grasp of the {feature["width"] * 1000:.0f} mm feature failed ({why})')
+    R = held.R()
+    d = n * np.sign(distance)
+    p0 = r.tcp().copy()
+    m0 = r.tcp_measured().copy()
+    cmd = p0.copy()
+    m_prev = m0.copy()
+    stopped, n_steps = 'distance', int(np.ceil(abs(distance) / SLIDE_STEP))
+    lag = 0.0
+    for i in range(n_steps):
+        stp = min(SLIDE_STEP, abs(distance) - i * SLIDE_STEP)
+        cmd = cmd + np.r_[d * stp, 0.0]
+        r.move_line(cmd, R, max(0.08, stp / speed))
+        m = r.tcp_measured()
+        lag = float(np.linalg.norm((cmd - m)[:2]))
+        dm = (m - m_prev)[:2]
+        if i >= 1 and np.linalg.norm(dm) > 0.001 and dm @ d > 0:
+            d_new = 0.7 * d + 0.3 * dm / np.linalg.norm(dm)        # the rail's direction, from the hand's motion
+            d = d_new / np.linalg.norm(d_new)
+        m_prev = m
+        if lag > stop_lag:
+            stopped = 'resistance'
+            back = np.r_[m[:2], cmd[2]]
+            r.move_line(back, R, 0.3)                                # stop pushing: go to where the hand is
+            break
+    r.hold(0.2)
+    moved = float((r.tcp_measured() - m0)[:2] @ n)
+    r.log('slide', distance_mm=round(distance * 1000, 1), moved_mm=round(moved * 1000, 1), stopped=stopped,
+          lag_mm=round(lag * 1000, 1), dir_change_deg=round(float(np.degrees(np.arccos(np.clip(abs(d @ n), -1, 1)))), 1))
+    let_go(r, held, open_to=held.plan.gap_open, up=max(0.03, top - r.tcp()[2] + 0.015))
+    shift, sc = None, None
+    if look:
+        sc = see(r, roi=roi, show=False)
+        p2 = sc.get(part) or sc.find(part.kind, near=part.center, within=0.08)
+        if p2 is not None:
+            far1 = _far_side(p2, n)
+            shift = None if far0 is None or far1 is None else round(float(far1 - far0), 4)
+        r.log('slide_look', part_found=p2 is not None, far_side_shift_mm=None if shift is None else round(shift * 1000, 1))
+    return Rec(moved=moved, stopped=stopped, direction=d, part_shift=shift, scene=sc), None
+
+
+def _far_side(part, n):
+    """Position (m, along n) of the part's side facing away from n (its back): the 3rd percentile of its points."""
+    P = part.P[part.P[:, 2] > PROT_LOW]
+    return None if len(P) < 20 else float(np.percentile(P[:, :2] @ n, 3))
+
+
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
                            'place_on', 'place_aside', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
-                           'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap']
+                           'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
+                           'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']

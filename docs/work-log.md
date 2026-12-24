@@ -5905,3 +5905,23 @@ arm and a no-policy replay floor to stage B.
   the TESTs never reached. Gate programs `programs4/*` and `programs5/*` pass.
 - Smoke test, kit runner, this container (4 CPUs), $0: `programs5/mug.py` 2/2 on 93100-93101 and `programs5/rack.py`
   2/2 on 94100-94101 (scratch outputs, not kept: not gates).
+
+## 2026-12-24 — v5 primitives, first part (work in progress; nothing frozen)
+- Probes (`probes/m5_see.py`, `probes/m5_stack.py`; diagnostic `probes/m5_calib.py` reads the true scene after
+  inference): 20 scenes each of tower 95010-95029, drawer 96010-96029, sorter 97010-97029 (seeds unused by practice,
+  dev gates or finals), this container, $0. Outputs in the session scratchpad (regenerable; not kept).
+- Measured on v4's `see()`: block sizes from the point spread (a 44.4 mm block read 52.9 x 44.9 mm), tops +1.9 to
+  +2.4 mm high, the lying marker read as a `board` in 1 of 3 drawer scenes, cube and cylinder both plain blocks.
+- lib5 changes, each checked against the true geometry on those scenes:
+  - `part.box` (top-face rectangle, 2.5 mm band, 1-99 % extents): tower sides +0.6 mm median (max +2.7), yaw within
+    4 deg, 80/80 blocks square; top height within +-0.5 mm after re-centring the band (was +1.9 mm).
+  - `openings()`: 2 holes found in 20/20 sorter lids, shapes 20/20 round and 20/20 square (area-ratio rule 1.3),
+    round width -0.2 to +0.9 mm, square width -1.5 to +2.4 mm, square yaw within 4.5 deg.
+  - `protrusions()`: the knob found in 20/20 cabinets, reach -0.2 mm, width -1.0 mm, face normal within 2.1 deg.
+  - board guard (a board stands at least 1.8x as tall as wide: slot boards 2.7x, the marker 1.2x).
+  - stack split in `see()`: 8/8 two-block stacks split, 0/183 single blocks (after two false splits fixed: a
+    cabinet's knob, a lying marker's curved flank); the part under a stack is a block; `put()` hands its part's
+    id to the highest part at its target.
+  - `pick_for` comes in from above when the last look has a taller part (the 2nd pick swept a stack down in 2/20).
+- `programs5/tower.py` on 95010-95029: 0/20 (stack merged) -> 18/20 (2 toppled) -> 20/20. Not a gate (gates run
+  on 95100-95119 after all changes).
