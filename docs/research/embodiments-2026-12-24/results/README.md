@@ -136,3 +136,53 @@ against at most 0.47 s of motion still queued, so a real arm may pause there whe
 
 Next: (1) rack: where the joint jumps come from and whether they turn the plate [H]; the smooth robot limits them and is no
 better, so they are at most part of the cause. (2) `bridge` again on fresh scenes 79620-79639.
+
+# Gate 2: the rack solved, everything re-run (amendment 3, 2026-12-24)
+
+**All ten tasks now pass on the smooth UR5e with unchanged programs: rack 19/20, `bridge` 20/20, the others 19-20/20. Nine
+use the stock library; rack needs two library changes.** H9, H10 and H11 hold.
+
+Fresh scenes, each run once, frozen at 6600bd4 (`ur5e.py` 9e11acf6bef99c6e, `ur5e_smooth.py` 0f5eaeea17ab054f,
+`lib_changed` b3b91b14f14fd2a4). `bash embodiments/gate2.sh results/gate2`. The kit's own solver setting. [M], $0.
+
+| task | seeds | smooth UR5e | failures | median time s | peak joint speed rad/s |
+|---|---|---|---|---|---|
+| mug | 73620- | 20/20 [0.84, 1.00] | | 12.1 | 2.8 |
+| tower | 75620- | 20/20 [0.84, 1.00] | | 15.2 | 2.8 |
+| lid | 71620- | 19/20 [0.76, 0.99] | not_seated 1 | 17.8 | 2.3 |
+| slot | 72620- | 20/20 [0.84, 1.00] | | 16.5 | 2.8 |
+| pour | 70620- | 20/20 [0.84, 1.00] | | 18.2 | 2.8 |
+| drawer | 76620- | 20/20 [0.84, 1.00] | | 26.3 | 2.8 |
+| sorter | 77620- | 20/20 [0.84, 1.00] | | 18.9 | 2.8 |
+| bridge (unseen task, corrected grasp check) | 79620- | 20/20 [0.84, 1.00] | | 19.3 | 2.8 |
+| ring_stacker (unseen task) | 79520- | 20/20 [0.84, 1.00] | | 20.5 | 2.5 |
+| **rack, library changes 1 + 2** | 74620- | **19/20** [0.76, 0.99] | not_in_slot 1 | 16.8 | 2.8 |
+| rack, stock library | 74620- | 1/20 [0.01, 0.24] | mostly dropped, not_in_slot | 19.9 | 2.8 |
+| rack, changes 1 + 2, stop-and-go UR5e | 74620- | 16/20 [0.58, 0.92] | dropped 2, not_in_slot 1, shared_slot 1 | 21.0 | 3.9 |
+| rack, changes 1 + 2, SO-101 | 74620- | 20/20 [0.84, 1.00] | | 21.5 | 77 (commanded) |
+
+No scene of the smooth UR5e went over the joint speed limit. Film (development scene 74040): `results/gate2/ur5e_rack.mp4`.
+
+## What was wrong with the rack
+My gate 1 explanation ("the plate turns in the jaws") was mostly a symptom. Causes, each checked on its own:
+1. **Arm posture.** With the hand on its side over the plate, the wrist came to 27 cm from the base, next to its singular pose:
+   the joints jumped, or the wrist flipped below the hand and stood on the table while the hand was told to go down.
+   Fix: base moved 13 cm sideways and 8 cm forward (worst |sin(wrist 2)| 0.04 -> 0.46, largest joint step 0.62 -> 0.06 rad).
+2. **The hand did not fit over the rack** (library). The gap was chosen by reach alone; at the far gaps the 2F-85's
+   knuckle stood on the near wall and the plate was let go 1 cm too high. Library change 2: choose the farthest gap where
+   `hand_points` clears the walls. The SO-101's choices and results are identical with it (10/10 scenes compared).
+3. **The library's background picture** (change 1, as before). Still needed: 1/20 without the two changes.
+4. **Orientation steps.** The library asks for a corrected angle in one tick; the layer now turns to it along the line.
+   The kit's SO-101 does get such steps: up to 77 rad/s commanded, in 20 of 20 rack scenes here.
+5. **Simulator creep.** A pinched plate turned 73 deg, 0.2 deg and 0.3 deg in the same scene with 5, 20 and 100 solver
+   iterations. The kit's setting (5) was kept for the gate. With 50, four of the five missed UR5e scenes pass (74632, 74636
+   twice, 74637; not 74624), so most remaining misses are numerical. Diagnosis on known scenes, not a score.
+
+Tried and falsified on the way: steep plate wall as the cause; more pad friction; opening the fingers less.
+
+## Limits
+- The base position is now fitted to these tasks, rack included. Another set of tasks may want another place; a rule or
+  a search for it (`rack_kin.py`, `base_scan.py`) would be needed for a new robot.
+- `bridge` was an unseen task in its first run (16/20, the score that counts as unseen). 20/20 is after a fix made from it.
+- Time is not compared with the earlier runs scene by scene; the paired numbers above were with the old base.
+- One lid failure (71625, the lid 6.5 mm off its seat) is not diagnosed. Still simulation only.

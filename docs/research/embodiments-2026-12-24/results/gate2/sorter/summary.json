@@ -1,0 +1,22 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "stock",
+ "task": "sorter",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 19.2,
+ "wall_s_total": 217.1,
+ "seed0": 77620,
+ "program": "programs5/sorter.py",
+ "sha256_16": {
+  "program": "32da646fcd7ac343",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "0f5eaeea17ab054f"
+ },
+ "noslip": "kit"
+}

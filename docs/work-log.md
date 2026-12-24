@@ -6147,3 +6147,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   look that fails on every robot; then two fixes for joint speed (moves get time for their distance; slightly fast
   paths are stretched) and 35/35. Found on the way: the stop-and-go robot breaks the joint speed limit (12/140; rack 37/40,
   jumps up to 122 rad/s).
+- **Rack** (owner: "continue fix the track", read as the rack): base (-0.22, 0.133), orientation along the line, library
+  change 2 (`GapPlace` picks the farthest gap the hand clears). Falsified on the way: wall slope, pad friction, opening less.
+  Solver creep shown by 5/20/100 noslip iterations (73 / 0.2 / 0.3 deg). One batch of 20 runs crashed from an import order
+  mistake of mine in `run.py` (fixed; no result used). **Gate 2** (6600bd4, seeds 7T620-, 79620-, 79520-): rack 19/20, bridge
+  20/20, lid 19/20, all others 20/20; rack stock lib5 1/20, stop-and-go 16/20, SO-101 20/20. Details results/README.md.

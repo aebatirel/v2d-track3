@@ -16,7 +16,11 @@
   140 -> 140 of 140, time per scene -32 %, standing still -54 %. Rack unsolved either way (13-14/20 with the library fix).
 - **Correction:** the stop-and-go UR5e exceeds the real arm's joint speed limit in 12 of 140 scenes, and in 37 of 40 rack
   scenes; gate 1 had not checked this. The smooth robot: 1 of 140, 8 of 40.
-- Next: rack (why the plate turns, joint jumps), then bridge on 79620-79639.
+- [M] **Gate 2: the rack is solved.** Smooth UR5e, fresh scenes, programs unchanged: rack **19/20** (with two library changes;
+  1/20 with stock lib5), bridge 20/20, the other eight tasks 19-20/20; no scene over the joint speed limit. SO-101 rack with
+  the changes 20/20. Causes: base position next to a wrist singularity, and a gap chosen where the hand does not fit.
+- For library v6: take both changes of `lib_changed/`; turn to a new orientation along the move, not in one tick.
+- Next (owner's call): another robot (Franka), more unseen tasks, or a computing-time check for a real arm.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

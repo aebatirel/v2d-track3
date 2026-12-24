@@ -1,0 +1,181 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71620: OK  attempts_pick 1 seat_offset_mm 1.3 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.44 aside_err_mm 3.5 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71621: OK  attempts_pick 1 seat_offset_mm 0.9 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.47 aside_err_mm 2.6 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71622: OK  attempts_pick 1 seat_offset_mm 2.6 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.7 sim_time_s 18.67 aside_err_mm 2.1 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71623: OK  attempts_pick 1 seat_offset_mm 1.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.18 aside_err_mm 2.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71624: OK  attempts_pick 1 seat_offset_mm 1.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.07 aside_err_mm 2.9 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71625: not_seated  attempts_pick 1 seat_offset_mm 6.5 seat_tilt_deg 5.8 seat_dz_mm 4.7 pot_shift_mm 3.9 sim_time_s 17.84 aside_err_mm 0.8 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71626: OK  attempts_pick 1 seat_offset_mm 0.9 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.05 aside_err_mm 0.9 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71627: OK  attempts_pick 1 seat_offset_mm 0.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 17.93 aside_err_mm 0.2 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71628: OK  attempts_pick 1 seat_offset_mm 0.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 17.78 aside_err_mm 3.2 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71629: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.1 sim_time_s 18.26 aside_err_mm 0.9 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71630: OK  attempts_pick 1 seat_offset_mm 0.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.55 aside_err_mm 0.8 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71631: OK  attempts_pick 1 seat_offset_mm 2.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 17.8 aside_err_mm 2.4 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71632: OK  attempts_pick 1 seat_offset_mm 0.6 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 17.85 aside_err_mm 1.0 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71633: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.31 aside_err_mm 2.7 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71634: OK  attempts_pick 1 seat_offset_mm 1.7 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.06 aside_err_mm 1.2 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71635: OK  attempts_pick 1 seat_offset_mm 1.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 17.7 aside_err_mm 1.0 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71636: OK  attempts_pick 1 seat_offset_mm 1.3 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.09 aside_err_mm 1.4 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71637: OK  attempts_pick 1 seat_offset_mm 1.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.26 aside_err_mm 3.0 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71638: OK  attempts_pick 1 seat_offset_mm 0.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.22 aside_err_mm 1.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 71639: OK  attempts_pick 1 seat_offset_mm 0.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 18.54 aside_err_mm 0.1 aside_on_table True 
+{"robot": "ur5e_smooth", "lib": "stock", "task": "lid", "n": 20, "successes": 19, "wilson95": [0.7639, 0.9911], "failures": {"not_seated": 1}, "sim_time_s_median": 18.18, "wall_s_total": 229.4, "seed0": 71620, "program": "programs5/lid.py", "sha256_16": {"program": "e12a36f620fd8a4b", "lib5": "d64998767d8fd5b9", "layer": "0f5eaeea17ab054f"}, "noslip": "kit"}

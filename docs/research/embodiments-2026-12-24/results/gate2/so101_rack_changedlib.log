@@ -1,0 +1,21 @@
+seed 74620: OK  attempts_pick 1 slot 1 lean_deg 11.0 yaw_deg 0.0 bottom_mm 0.5 across_mm -3.4 n_pre 1 sim_time_s 22.08 
+seed 74621: OK  attempts_pick 1 slot 2 lean_deg 14.2 yaw_deg 0.0 bottom_mm 0.4 across_mm 3.7 n_pre 1 sim_time_s 23.05 
+seed 74622: OK  attempts_pick 1 slot 2 lean_deg 17.1 yaw_deg 0.0 bottom_mm 0.6 across_mm 0.7 n_pre 1 sim_time_s 21.56 
+seed 74623: OK  attempts_pick 1 slot 3 lean_deg 12.2 yaw_deg 0.0 bottom_mm 0.3 across_mm 0.1 n_pre 0 sim_time_s 22.99 
+seed 74624: OK  attempts_pick 1 slot 3 lean_deg 17.7 yaw_deg 0.0 bottom_mm 0.7 across_mm 2.6 n_pre 0 sim_time_s 22.16 
+seed 74625: OK  attempts_pick 1 slot 1 lean_deg 10.2 yaw_deg 0.0 bottom_mm 0.3 across_mm -2.9 n_pre 2 sim_time_s 22.3 
+seed 74626: OK  attempts_pick 1 slot 1 lean_deg 14.7 yaw_deg 0.0 bottom_mm 0.4 across_mm 3.2 n_pre 1 sim_time_s 21.31 
+seed 74627: OK  attempts_pick 1 slot 3 lean_deg 16.0 yaw_deg 0.0 bottom_mm 0.6 across_mm -3.1 n_pre 0 sim_time_s 23.08 
+seed 74628: OK  attempts_pick 1 slot 1 lean_deg 13.7 yaw_deg 0.0 bottom_mm 0.4 across_mm 3.7 n_pre 2 sim_time_s 21.89 
+seed 74629: OK  attempts_pick 1 slot 3 lean_deg 12.2 yaw_deg 0.0 bottom_mm 0.4 across_mm -5.2 n_pre 0 sim_time_s 22.99 
+seed 74630: OK  attempts_pick 1 slot 0 lean_deg 11.8 yaw_deg 0.0 bottom_mm 0.3 across_mm 2.0 n_pre 2 sim_time_s 21.73 
+seed 74631: OK  attempts_pick 1 slot 1 lean_deg 16.6 yaw_deg 0.0 bottom_mm 0.6 across_mm 4.9 n_pre 2 sim_time_s 23.33 
+seed 74632: OK  attempts_pick 1 slot 1 lean_deg 13.1 yaw_deg 0.0 bottom_mm 0.5 across_mm -1.0 n_pre 1 sim_time_s 22.99 
+seed 74633: OK  attempts_pick 1 slot 3 lean_deg 17.5 yaw_deg 0.1 bottom_mm 0.5 across_mm -0.7 n_pre 0 sim_time_s 24.07 
+seed 74634: OK  attempts_pick 1 slot 2 lean_deg 14.2 yaw_deg 0.0 bottom_mm 0.4 across_mm -3.5 n_pre 0 sim_time_s 23.19 
+seed 74635: OK  attempts_pick 1 slot 1 lean_deg 18.3 yaw_deg 0.0 bottom_mm 0.8 across_mm -2.4 n_pre 2 sim_time_s 22.28 
+seed 74636: OK  attempts_pick 1 slot 2 lean_deg 17.5 yaw_deg 0.0 bottom_mm 0.7 across_mm -5.8 n_pre 1 sim_time_s 21.95 
+seed 74637: OK  attempts_pick 1 slot 0 lean_deg 13.2 yaw_deg 0.0 bottom_mm 0.5 across_mm -9.8 n_pre 2 sim_time_s 21.57 
+seed 74638: OK  attempts_pick 1 slot 0 lean_deg 10.8 yaw_deg 0.0 bottom_mm 0.5 across_mm -0.4 n_pre 2 sim_time_s 21.89 
+seed 74639: OK  attempts_pick 1 slot 2 lean_deg 6.3 yaw_deg 0.2 bottom_mm 0.0 across_mm 3.0 n_pre 1 sim_time_s 22.76 
+{"robot": "so101", "lib": "changed", "task": "rack", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 22.3, "wall_s_total": 262.8, "seed0": 74620, "program": "programs5/rack.py", "sha256_16": {"program": "a5b60843987a76e6", "lib5": "b3b91b14f14fd2a4"}, "noslip": "kit"}

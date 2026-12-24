@@ -7,7 +7,7 @@ import numpy as np
 task, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 if len(sys.argv) > 4:                                            # replay one robot, save its motion
     import run
-    run.use_robot(sys.argv[4])
+    run.use_robot(sys.argv[4], os.environ.get('LIB', 'stock'))
     import harness4, programs.harness as K
     Q, made = [], []
 

@@ -1,0 +1,22 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "stock",
+ "task": "mug",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 12.43,
+ "wall_s_total": 192.5,
+ "seed0": 73620,
+ "program": "programs5/mug.py",
+ "sha256_16": {
+  "program": "5fbe246f636e477a",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "0f5eaeea17ab054f"
+ },
+ "noslip": "kit"
+}

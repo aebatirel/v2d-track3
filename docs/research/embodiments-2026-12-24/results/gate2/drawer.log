@@ -1,0 +1,181 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76620: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.84 drawer_open_mm -0.3 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 2.4 cabinet_turn_deg 1.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76621: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.17 drawer_open_mm -0.3 marker_in True marker_yaw_deg 1.2 cabinet_shift_mm 6.2 cabinet_turn_deg 2.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76622: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.79 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.8 cabinet_shift_mm 1.6 cabinet_turn_deg 0.9 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76623: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.45 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.6 cabinet_shift_mm 1.1 cabinet_turn_deg 0.5 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76624: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 27.37 drawer_open_mm -0.8 marker_in True marker_yaw_deg 1.4 cabinet_shift_mm 3.0 cabinet_turn_deg 1.5 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76625: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.87 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 0.3 cabinet_turn_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76626: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.67 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.9 cabinet_shift_mm 5.0 cabinet_turn_deg 1.5 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76627: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.19 drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.1 cabinet_shift_mm 3.3 cabinet_turn_deg 0.2 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76628: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.66 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.9 cabinet_shift_mm 2.7 cabinet_turn_deg 1.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76629: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.6 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 5.4 cabinet_turn_deg 2.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76630: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.66 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 3.4 cabinet_turn_deg 1.5 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76631: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.96 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.9 cabinet_shift_mm 1.7 cabinet_turn_deg 1.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76632: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 27.9 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 2.9 cabinet_turn_deg 1.3 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76633: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.39 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 4.0 cabinet_turn_deg 2.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76634: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.15 drawer_open_mm -0.3 marker_in True marker_yaw_deg 1.6 cabinet_shift_mm 8.5 cabinet_turn_deg 3.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76635: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 28.72 drawer_open_mm -0.3 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 0.8 cabinet_turn_deg 0.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76636: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 27.03 drawer_open_mm -0.9 marker_in True marker_yaw_deg 0.6 cabinet_shift_mm 1.4 cabinet_turn_deg 0.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76637: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.18 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.3 cabinet_shift_mm 8.8 cabinet_turn_deg 0.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76638: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 27.57 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 3.2 cabinet_turn_deg 0.3 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/drawer.py:198: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  m = spec.compile()
+seed 76639: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 26.57 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 3.7 cabinet_turn_deg 2.0 
+{"robot": "ur5e_smooth", "lib": "stock", "task": "drawer", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 26.66, "wall_s_total": 285.0, "seed0": 76620, "program": "programs5/drawer.py", "sha256_16": {"program": "441fa593ccebdea1", "lib5": "d64998767d8fd5b9", "layer": "0f5eaeea17ab054f"}, "noslip": "kit"}

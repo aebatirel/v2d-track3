@@ -33,6 +33,7 @@
 |---|---|---|
 | the arm is thin: a look taken with the hand over the table is used as the empty background | lib5:2029 (`GapPlace.insert`) | rack 4/20 -> **16/20** in gate 1 with the fix (`lib_changed/`, change 1) |
 | `look_held` / `_held_xy` need to see the held part past the fingers | lib5:1868 on, `_held_xy` | sorter: no correction in about half the looks (first posture); the layer's search covers it |
+| the gap in a rack is chosen by reach, not by whether the hand fits over the rack | lib5:1986 on (`GapPlace.plan`) | knuckle on the rack wall; `lib_changed/` change 2 |
 | no whole-arm clearance: only the hand is checked, and only over the target | lib5:1188, 1798 | wrist 2 hit the table in pour and rack; solved in the layer by the wrist branch |
 | turning a part is one pitch in the vertical plane through the origin | lib5:1666-1712, 1751 | works, but a 6-joint arm could do more |
 | directions "towards the base" order the grasps and the pour side | lib5:1225, 1932, 2015, 2036-2090; skills.py:55-80 | works, with the origin as a stand-in for the base |
