@@ -34,7 +34,7 @@ API = [0, 1, 2, 3, 5]              # arm joints in slots 0-4 of the joint vector
 F_GUARD = 6.0                      # N: descend_compliant stops pressing above this
 F_DEAD, ADMIT = 0.8, 1.0e-4        # N, m per N per tick: sideways admittance
 ADMIT_MAX = 0.004                  # m (as the SO-101 layer)
-F_LIMIT = None                     # N: optional limit of the horizontal force of tool moves while holding
+SPIRAL_PITCH, SPIRAL_V = 0.001, 0.015   # m per turn, m/s: search when a compliant descent is held up
 
 
 def _paths():
@@ -189,6 +189,7 @@ class UR5eRobot(Robot):
         self._h = None                 # latched half gap while a part is held (and until the hand goes home)
         self._play = 0.0
         self._hp = None
+        self._inserting = False
 
     # ---------------------------------------------------------------- joint vector, TCP
     def _pack(self, a, jaw):
@@ -420,6 +421,13 @@ class UR5eRobot(Robot):
                            self._tool(self._arm.jaw_des))
         self.move_joints(self._pack(a, 0.0), T)
 
+    def insert(self, *a, **kw):
+        self._inserting = True
+        try:
+            return super().insert(*a, **kw)
+        finally:
+            self._inserting = False
+
     def descend_compliant(self, xy, z_from, z_to, T, R, h_fn, admittance=True, push_max=None):
         """As the contract, on the wrist force sensor: sideways the command moves with the force; the descent waits
         while the part presses down with more than F_GUARD, and is 'held up' after JAM_T of waiting."""
@@ -429,27 +437,33 @@ class UR5eRobot(Robot):
         F0, F = arm.force(), np.zeros(3)
         off, worst, wait, i = np.zeros(2), 0.0, 0, 0
         a = arm.a_des.copy()
-        p = np.r_[xy, z_from]
+        p, th, spiral = np.r_[xy, z_from], 0.0, np.zeros(2)
         while i < n:
             if F[2] > F_GUARD:
                 wait += 1
                 if wait * arm.ctrl_dt > JAM_T:
-                    if p[2] > z_to + 0.003:
+                    if p[2] <= z_to + 0.003:
+                        break                             # resting on its seat
+                    if self._inserting:
+                        return False, p, off, worst       # insert() backs up and searches itself
+                    th = 0.0 if not admittance else th + SPIRAL_V * arm.ctrl_dt / max(SPIRAL_PITCH, SPIRAL_PITCH * th / 6.283)
+                    rad = SPIRAL_PITCH * th / 6.283       # held up: slide in a spiral under the same press
+                    if not admittance or rad > ADMIT_MAX:
                         return False, p, off, worst
-                    break                                 # resting on its seat
+                    spiral = rad * np.array([np.cos(th), np.sin(th)])
             else:
                 wait, i = 0, i + 1
-            p = np.r_[np.asarray(xy) + off, z_to + (z_from - z_to) * h_fn(i / n)]
+            p = np.r_[np.asarray(xy) + off + spiral, z_to + (z_from - z_to) * h_fn(i / n)]
             a, _, _ = self._ik(p, R, a, tool)
             arm.tick(a, arm.jaw_des)
             F = 0.7 * F + 0.3 * (arm.force() - F0)
             worst = max(worst, self.tracking_error())
             f = np.linalg.norm(F[:2])
-            if admittance and f > F_DEAD:
+            if admittance and f > F_DEAD and th == 0:
                 off = off + ADMIT * F[:2] * (1 - F_DEAD / f)
                 if np.linalg.norm(off) > ADMIT_MAX:
                     off = off * ADMIT_MAX / np.linalg.norm(off)
-        return True, p, off, worst
+        return True, p, off + spiral, worst
 
 
 # fixed configurations (arm joints), found by IK once: elbow up, tool down
@@ -470,8 +484,8 @@ def _configure():
     best = None
     for pan in np.radians(np.arange(-180, 180, 30)):
         for w2 in (-1.57, 1.57):
-            for w3 in (-1.57, 0, 1.57, 3.14):
-                a = k.ik(np.array([BASE_XY[0] + 0.6, BASE_XY[1], 0.25]), R, [pan, -1.4, 1.9, -2.0, w2, w3], 300, 0.25)
+            for w3, lift, elbow in [(w, *le) for w in (-1.57, 0, 1.57, 3.14) for le in ((-1.4, 1.9), (-1.8, -1.9))]:
+                a = k.ik(np.array([BASE_XY[0] + 0.6, BASE_XY[1], 0.25]), R, [pan, lift, elbow, -2.0, w2, w3], 300, 0.25)
                 p, Rx = k.flange(a)
                 if np.linalg.norm(p - [BASE_XY[0] + 0.6, 0, 0.25]) > 1e-3 or np.linalg.norm(rot_err(R, Rx)) > 0.01:
                     continue
@@ -480,8 +494,10 @@ def _configure():
                 if (k.dk.xpos[k.mk.body('wrist_2_link').id][0] < p[0] + 0.02) if WRIST_OUT else (
                         k.dk.xpos[k.mk.body('wrist_2_link').id][0] > p[0] - 0.02):
                     continue
-                elbow = k.dk.xpos[k.mk.body('forearm_link').id][2]
-                cost = np.abs(np.asarray(a)[[0, 5]]).sum() - 20 * elbow
+                # shoulder branch: the forearm (13 cm beside the shoulder-tool line) on the side away from the camera
+                if k.dk.xpos[k.mk.body('wrist_1_link').id][1] * ARM_SIDE < 0:
+                    continue
+                cost = np.abs(np.asarray(a)[[0, 5]]).sum() - 20 * k.dk.xpos[k.mk.body('forearm_link').id][2]
                 if best is None or cost < best[0]:
                     best = cost, a
     A_SEED = best[1]
@@ -495,7 +511,8 @@ def _configure():
 
 
 WRIST_OUT = True
-HOME_FLANGE = (-0.19, 0.24, 0.42)      # beside the camera's view, high enough to swing over the scene
+ARM_SIDE = 1                          # +1: the forearm on the +y side (the camera stands at y = -0.30)
+HOME_FLANGE = (-0.19, -0.24, 0.42)     # nothing of the arm in the view (home_scan.py), high enough to swing over parts
 _configure()
 
 
