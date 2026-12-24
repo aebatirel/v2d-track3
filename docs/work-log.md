@@ -6150,3 +6150,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   can no longer hold: even two finals of 100 would give 38. Whether it counts as falsified (below 20) is still open.
 - [M] Milestone 6, smooth robot (dev3): tower 20/20, drawer 19/20 (cabinet_moved 1), sorter 20/20, rack 20/20,
   mug 20/20. Running: lid, slot, pour; then the old robot's rack, mug, lid, slot, pour.
+
+## 2026-12-24 13:33 UTC — milestone 6: smooth robot 159/160 on the development gate; smooth6.py frozen
+- [M] dev3, smooth robot: tower 20, drawer 19, sorter 20, rack 20, mug 20, lid 20, slot 20, pour 20 of 20. The one
+  failure (drawer 96110, cabinet_moved) also fails on the old robot.
+- [M] Against the old robot, same scenes, median per scene: time tower -40 %, drawer -34 %, sorter -37 %; standing
+  still -64 %, -59 %, -54 %. Old robot's other five tasks are running (`results/m6/dev_rest.sh`).
+- smooth6.py is frozen at this commit. Next, once: fresh scenes, both robots, `bash results/m6/fresh.sh`
+  (-> `results/m6/*_fresh1`), compared with `python3 m6_compare.py fresh1 fresh1`. No tuning after it.

@@ -40,6 +40,28 @@
     "perception: stove not found",
     "perception: stove not found"
    ]
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 15917,
+    "completion_tokens": 7279,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5878
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 209.5,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 120: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 13:21:03",
