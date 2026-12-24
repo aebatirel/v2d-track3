@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError('cannot unpack non-iterable Held object')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 123, in run
+    grab_ok, why_grab = grab(r, plan)
+    ^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable Held object
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError('cannot unpack non-iterable Held object')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 123, in run
+    grab_ok, why_grab = grab(r, plan)
+    ^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable Held object
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('cannot unpack non-iterable Held object')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 123, in run
+    grab_ok, why_grab = grab(r, plan)
+    ^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable Held object
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 2 tests, 5 submissions, 1 replies.
