@@ -114,3 +114,12 @@ cone: parent has 0 (default), child has 1, keeping parent value
 impratio: parent has 1 (default), child has 10, keeping parent value
 cone: parent has 0 (default), child has 1, keeping parent value
   return spec.compile()
+seed 75612: OK  attempts_pick 1 sim_time_s 23.69 levels 3 off_mid_mm 2.4 off_top_mm 2.6 max_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
