@@ -1,0 +1,25 @@
+{
+ "n": 3,
+ "successes": 1,
+ "success_rate": 0.3333,
+ "wilson95": [
+  0.0615,
+  0.7923
+ ],
+ "failures": {
+  "perception": 1,
+  "gap_too_small": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 7.7,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/bridge/rep1/program_4.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99000
+ }
+}

@@ -1,0 +1,30 @@
+seed 98001: too_wide  toy_in False lid_dz_mm -19.3 lid_tilt_deg 21.2 lid_yaw_err_deg 4.3 box_shift_mm 0.0 sim_time_s 13.91
+seed 98000: perception  toy_in False lid_dz_mm -50.3 lid_tilt_deg 8.9 lid_yaw_err_deg 5.2 box_shift_mm 146.6 sim_time_s 27.92
+seed 98002: grasp_miss  toy_in False lid_dz_mm -39.2 lid_tilt_deg 0.0 lid_yaw_err_deg 7.9 box_shift_mm 0.0 sim_time_s 36.99
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 1,
+  "grasp_miss": 1
+ },
+ "other_failures": [
+  "too_wide"
+ ],
+ "wall_s_total": 6.5,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/toybox/rep1/program_2.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98000
+ }
+}

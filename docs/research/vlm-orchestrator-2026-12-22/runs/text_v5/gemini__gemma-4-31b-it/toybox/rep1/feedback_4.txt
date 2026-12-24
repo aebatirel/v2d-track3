@@ -1,0 +1,66 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"attempts_pick":1,"sim_time_s":14.7,"toy_in":false,"lid_dz_mm":-26.7,"lid_tilt_deg":21.0,"lid_yaw_err_deg":3.6,"lid_off_mm":144.2,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (13 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.155, -0.0837], 'top': 0.065, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'id': 2, 'kind': 'block', 'center': [0.1472, 0.0859], 'top': 0.0224, 'length': 0.0248, 'width': 0.0237, 'n': 388, 'shape': 'square', 'face_deg': -14.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15547}
+t=0.3 place_aside {'ok': True, 'xy': [0.1121, 0.06], 'dist': 0.15}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0183, 'width_from_gap_mm': 19.0, 'planned_width_mm': 19.6, 'track_err_mm': None}
+t=6.8 check_holding {'ok': True, 'gap_mm': 18.3, 'gap_at_grasp_mm': 18.3, 'margin_mm': 2.8, 'track_mm': 1.6}
+t=11.2 lower {'target': [0.1121, 0.06, 0.002], 'drop_mm': 72.6, 'T': 3.63, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.6, 'searches': 0, 'track_mm': 13.3}
+t=11.2 put {'place': 'aside', 'xy': [0.1121, 0.06], 'seated': None}
+t=12.0 let_go {'gap_mm': 43.7, 'relaxed': False}
+t=14.7 step "remove_lid" done {'dt': 14.4, 'tcp': [-0.0398, 0.1155, 0.1455], 'track_mm': 0.7, 'gap_mm': 17.0}
+t=14.7 step "place_block" begins
+t=14.7 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1084, 0.0647], 'top': 0.0383, 'length': 0.1063, 'width': 0.0743, 'n': 3912, 'inside_size': [0.076, 0.056]}, {'id': 3, 'kind': 'block', 'center': [0.156, -0.0823], 'top': 0.0445, 'length': 0.0784, 'width': 0.0774, 'n': 3052, 'shape': 'square', 'face_deg': -7.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15579}
+t=14.7 step "place_block" FAILED: perception {'dt': 0.0, 'tcp': [-0.0398, 0.1155, 0.1455], 'track_mm': 0.7, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":1,"sim_time_s":13.91,"toy_in":false,"lid_dz_mm":-19.3,"lid_tilt_deg":21.2,"lid_yaw_err_deg":4.3,"lid_off_mm":113.5,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (13 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'id': 2, 'kind': 'block', 'center': [0.1287, 0.0568], 'top': 0.0233, 'length': 0.0252, 'width': 0.0242, 'n': 427, 'shape': 'square', 'face_deg': -24.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+t=0.3 place_aside {'ok': True, 'xy': [0.1078, 0.0836], 'dist': 0.15}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -13.2, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0175, 'width_from_gap_mm': 18.3, 'planned_width_mm': 18.6, 'track_err_mm': None}
+t=6.8 check_holding {'ok': True, 'gap_mm': 17.5, 'gap_at_grasp_mm': 17.5, 'margin_mm': 2.9, 'track_mm': 1.7}
+t=10.4 lower {'target': [0.1078, 0.0836, 0.002], 'drop_mm': 68.8, 'T': 3.44, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 21.5}
+t=10.4 put {'place': 'aside', 'xy': [0.1078, 0.0836], 'seated': None}
+t=11.2 let_go {'gap_mm': 42.5, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.61, 'tcp': [-0.0397, 0.1155, 0.1455], 'track_mm': 0.7, 'gap_mm': 17.0}
+t=13.9 step "place_block" begins
+t=13.9 see {'n': 2, 'parts': [{'id': 3, 'kind': 'block', 'center': [0.1859, -0.0421], 'top': 0.0398, 'length': 0.0836, 'width': 0.0828, 'n': 3008, 'shape': 'square', 'face_deg': 28.5, 'sym_deg': 90}, {'id': 4, 'kind': 'tray', 'center': [0.1194, 0.0242], 'top': 0.0435, 'length': 0.0939, 'width': 0.0773, 'n': 2766, 'inside_size': [0.069, 0.066]}], 'skipped_hanging': 0, 'robot_points_dropped': 15856}
+t=13.9 step "place_block" FAILED: perception {'dt': 0.0, 'tcp': [-0.0397, 0.1155, 0.1455], 'track_mm': 0.7, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError(\"orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 105, in run
+    held_lid, why = pick_for(r, lid, dest_lid_back)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 855, in find
+    turn = place.turn(p)                  # a ValueError here explains itself: it is not caught
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 631, in turn
+    return 0.0 if self.orient is None else turn_to(part, *self.orient)
+                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 595, in turn_to
+    raise ValueError(f"orient=('faces', ...): this {part.kind} has no straight sides seen "
+                     f"({'round top' if part.box is not None else 'no box fit'}); it needs no turn: "
+                     f"use orient=None")
+ValueError: orient=('faces', ...): this lid has no straight sides seen (no box fit); it needs no turn: use orient=None
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

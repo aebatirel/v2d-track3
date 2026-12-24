@@ -1,0 +1,38 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":-25.9,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1451, -0.0755], 'top': 0.0159, 'length': 0.1294, 'width': 0.0275, 'n': 2640, 'inside_size': [0.122, 0.061]}, {'kind': 'block', 'center': [0.1292, -0.1729], 'top': 0.0457, 'length': 0.0368, 'width': 0.0305, 'n': 1090}, {'kind': 'block', 'center': [0.187, 0.0122], 'top': 0.046, 'length': 0.0383, 'width': 0.0297, 'n': 951}], 'skipped_hanging': 0, 'robot_points_dropped': 15662}
+t=0.3 step "perception" done {'dt': 0.0, 'pillar_height': 0.046, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 3.7, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_1" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":130.6,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1258, -0.1313], 'top': 0.0171, 'length': 0.1195, 'width': 0.0232, 'n': 2332, 'inside_size': [0.097, 0.081]}, {'kind': 'block', 'center': [0.1953, -0.0935], 'top': 0.0399, 'length': 0.0315, 'width': 0.0272, 'n': 858}, {'kind': 'block', 'center': [0.1063, 0.0605], 'top': 0.0401, 'length': 0.0368, 'width': 0.029, 'n': 780}], 'skipped_hanging': 0, 'robot_points_dropped': 15685}
+t=0.3 step "perception" done {'dt': 0.0, 'pillar_height': 0.0401, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 29.6, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_1" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":68.7,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (7 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1186, -0.1459], 'top': 0.014, 'length': 0.1302, 'width': 0.0267, 'n': 2958, 'inside_size': [0.107, 0.089]}, {'kind': 'block', 'center': [0.1861, -0.1163], 'top': 0.038, 'length': 0.0343, 'width': 0.0283, 'n': 805}, {'kind': 'block', 'center': [0.1946, 0.0532], 'top': 0.0376, 'length': 0.0356, 'width': 0.0285, 'n': 721}], 'skipped_hanging': 0, 'robot_points_dropped': 15613}
+t=0.3 step "perception" done {'dt': 0.0, 'pillar_height': 0.0376, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_1" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 15.3, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_1" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 7 tests, 5 submissions, 12 replies.
