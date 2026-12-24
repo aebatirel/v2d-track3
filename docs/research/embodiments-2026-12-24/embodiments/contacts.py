@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
 task, seed = sys.argv[1], int(sys.argv[2])
 trace = sys.argv[3] if len(sys.argv) > 3 else None
-run.use_robot('ur5e')
+run.use_robot('ur5e', os.environ.get('LIB', 'stock'))
 import numpy as np
 C = collections.OrderedDict()
 

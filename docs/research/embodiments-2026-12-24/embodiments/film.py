@@ -5,7 +5,7 @@ import run
 task, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 robot = sys.argv[4] if len(sys.argv) > 4 else 'ur5e'
 t0, t1 = (float(sys.argv[5]), float(sys.argv[6])) if len(sys.argv) > 6 else (0, 1e9)
-run.use_robot(robot)
+run.use_robot(robot, os.environ.get('LIB', 'stock'))
 import cv2, mujoco, numpy as np
 
 

@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_XY = (-0.30, 0.0)             # the arm's base in the work frame
 PAD_HALF_H, PAD_HALF_W = 0.01875, 0.011   # 2F-85 pad boxes
 GAP_MAX = 0.085
+PADS = os.environ.get('UR_PADS', 'menagerie')     # pad friction: 'kit' (1.0, as the SO-101 model) or 'menagerie' (0.6-0.7)
 KD_KP = 0.2                        # Menagerie's servo: kd / kp (s), both joint sizes
 CTRL_PER_RAD = 255 / 0.8
 API = [0, 1, 2, 3, 5]              # arm joints in slots 0-4 of the joint vector; slot 6 is arm joint 4 (wrist 2)
@@ -78,6 +79,11 @@ def base_spec(mjcf_path=None, center=(0.12, 0.05, 0.1)):
     spec.attach(grip, site=spec.site('attachment_site'), prefix='g_')
     for b in spec.bodies[1:]:
         b.gravcomp = 1.0
+    if PADS == 'kit':                                  # the same rubber as the kit gives the SO-101's pads
+        for side in ('left', 'right'):
+            for i in (1, 2):
+                g = spec.geom(f'g_{side}_pad{i}')
+                g.friction, g.condim = [1.0, 0.01, 0.0001], 4
     spec.option.timestep = 0.002
     spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
     spec.option.impratio = 10
@@ -395,8 +401,9 @@ class UR5eRobot(Robot):
         g1 = width - SQUEEZE
         gfn = lambda s: gap_open + min_jerk(s / close_s) * (g1 - gap_open)
         self.play_tool(lambda s: mid, lambda s: R, close_s, jaw_fn=lambda s: self.jaw(gfn(s)),
-                       tool_fn=lambda s: tool(max(gfn(s), width)))
-        self.hold(0.3)
+                       tool_fn=lambda s: tool(max(gfn(s), self.gap())))
+        # the fingers stop on the part, wherever that is: keep the pads level by the measured gap, not the planned one
+        self.play_tool(lambda s: mid, lambda s: R, 0.3, tool_fn=lambda s: tool(self.gap()))
         gap = self.gap()
         self._h = max(gap, 0.0) / 2                       # latched: the TCP is finger A's face on the part
         thr = width - SQUEEZE + GRASP_MARGIN

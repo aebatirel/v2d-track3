@@ -108,6 +108,8 @@ def main():
     code = {'program': sha(prog), 'lib5': sha(os.path.join(PARENT if a.lib == 'stock' else os.path.join(os.path.dirname(HERE), 'lib_changed'), 'lib5/__init__.py'))}
     if a.robot != 'so101':
         code['layer'] = sha(os.path.join(HERE, a.robot + '.py'))
+    if a.robot == 'ur5e':
+        code['pads'] = os.environ.get('UR_PADS', 'menagerie')
     s = dict(robot=a.robot, lib=a.lib, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,
              sim_time_s_median=st[len(st) // 2] if st else None, wall_s_total=round(time.time() - t0, 1),
              seed0=a.seed0, program=os.path.relpath(prog, PARENT), sha256_16=code)
