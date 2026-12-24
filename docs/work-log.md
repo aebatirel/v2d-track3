@@ -6099,3 +6099,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   Proposed for milestone 6, awaiting the owner: the same programs, unchanged, on a simulated UR5e.
 - [M] 11:53 UTC: rack text_v5 rep1 **98/100** (Wilson 93.0-99.4; dropped 2), written in 2 replies. Milestone 4 on v4:
   69/100. First of three sessions for H14 (median >= 90). Rack is not a clean held-out task (seen in milestones 3-4).
+
+## 2026-12-24 ~12:10 UTC — clips of milestone 5 finals for the owner
+- `probes/film_motion.py` (replay a scored final scene, save its motion) and `probes/film_draw.py` (render it, EGL
+  software, ~0.4 s per new frame; ffmpeg encodes): rack rep1 seed 94200 (success), bridge rep2 seeds 99200 (success)
+  and 99201 (toppled), text_v5. All three replays ended as scored. The clips are sent to the owner, not in git.
+- [M] A first attempt used the CPU for 4 m 40 s next to the live sessions: no wall-limit failure, slowest scene 11.6 s.
