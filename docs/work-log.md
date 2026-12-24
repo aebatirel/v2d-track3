@@ -6076,3 +6076,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   not their scores (bridge rep1's best TEST was 2/3). stove text_v4c rep1 continues.
 - Owner's decision (2026-12-24, after being told that the key is on Paid Tier 2 and that billing is unconfirmed, with
   the illustrative ~$12 for all of M5): keep the milestone 5 runs going.
+
+## 2026-12-24 11:10 UTC — M5 check-in: 4 sessions running, no new finals
+- [M] bridge text_v5 rep2: TEST 3/3 at reply 8 (first full TEST of M5; its request 7 was shortened from 30 to 25
+  trace lines). Requests that fit are still refused now and then (up to 3 times), and all got through.
+- [M] All pre-run catches so far read by hand (19 lines, 8 sessions): no false alarm. Most frequent: Gemma puts
+  `ACTION: TEST` inside the code block (its last line), which Python would run and fail on; the request then counts as
+  a reply without a test. corner text_v5 rep2 lost replies 3-6 to it: the feedback names the line ("name 'TEST' is not
+  defined") but not the cause. Programs with it: text_v5 7/47, text_v4c 2/39; milestone 4: 3/140.
+- Decision: the protocol stays as planned (the prompt says the line goes after the block; same rule in milestone 4).
+  Counted separately in `m5_summary.py`. It costs far-task sessions replies, so it can only push H13 toward "holds":
+  to be said in the report. Next milestone: accept the line inside the block, or say so in the feedback.

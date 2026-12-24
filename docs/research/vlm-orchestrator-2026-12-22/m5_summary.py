@@ -132,7 +132,8 @@ def main():
             cr.update(x['crashes'])
             rf.update(x['refusals'])
             for it in x['precheck_items']:
-                kinds[('undefined name' if 'is not defined' in it else 'unknown keyword' if 'unexpected keyword' in it
+                kinds[('ACTION line inside the code block' if re.search(r"name '(TEST|SUBMIT)' is not defined", it) else
+                       'undefined name' if 'is not defined' in it else 'unknown keyword' if 'unexpected keyword' in it
                        else 'robot API' if 'robot API' in it else 'arguments' if 'argument' in it else 'other')] += 1
         traps[cond] = dict(sessions=len(ss), replies=sum(x['replies'] for x in ss),
                            precheck_fails=sum(x['precheck_fails'] for x in ss), precheck_kinds=dict(kinds),
