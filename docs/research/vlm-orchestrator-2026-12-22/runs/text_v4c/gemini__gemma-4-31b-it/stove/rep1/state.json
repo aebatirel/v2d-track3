@@ -138,6 +138,33 @@
    ],
    "action": "TEST",
    "note": "static check failed"
+  },
+  {
+   "reply": 6,
+   "usage": {
+    "prompt_tokens": 12260,
+    "completion_tokens": 4302,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2975
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 121.4,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
   }
  ],
  "started": "2026-12-24 10:21:36",
@@ -145,6 +172,6 @@
   "repo": "17fc8c07",
   "kit": "86b9dcc"
  },
- "tests": 3,
+ "tests": 4,
  "submits": 0
 }

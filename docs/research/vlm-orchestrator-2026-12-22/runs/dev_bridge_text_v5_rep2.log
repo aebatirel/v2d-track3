@@ -9,3 +9,8 @@
   reply 4: TEST 0/3  tokens in 18230 out 4648
 [gemini/gemma-4-31b-it bridge text_v5 rep2] reply 5: calling the model
   model call refused (429, try 1, ~21461 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 42 s
+  reply 5: TEST 0/3  tokens in 21292 out 4066
+[gemini/gemma-4-31b-it bridge text_v5 rep2] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 15643 out 3578
+[gemini/gemma-4-31b-it bridge text_v5 rep2] reply 7: calling the model
+  request 7 was above 63000 characters: trace lines 30 -> 25, cut 0
