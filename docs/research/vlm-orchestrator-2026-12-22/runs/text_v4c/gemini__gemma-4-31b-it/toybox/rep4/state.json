@@ -355,6 +355,54 @@
    "failures": {
     "unreachable": 20
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 13549,
+    "completion_tokens": 5404,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4152
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 151.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 100: place_at(...): got an unexpected keyword argument 'depth'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 12129,
+    "completion_tokens": 4458,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3137
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 122.7,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 18,
+    "perception": 2
+   }
   }
  ],
  "started": "2026-12-24 21:02:48",
@@ -363,5 +411,20 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 2
+ "submits": 3,
+ "best_reply": 15,
+ "finished": "2026-12-24 22:18:54",
+ "tokens_in": 215289,
+ "tokens_out": 69491,
+ "model_wall_s": 1945.9,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "unreachable": 82,
+   "perception": 18
+  }
+ }
 }
