@@ -1,0 +1,47 @@
+seed 99102: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99101: perception  on_both False gap_mm 38.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 27.73
+seed 99100: perception  on_both False gap_mm 63.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 35.84
+seed 99103: perception  on_both False gap_mm 5.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 36.66
+seed 99105: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99104: OK  on_both True gap_mm 49.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 41.76
+seed 99107: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99106: OK  on_both True gap_mm 52.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 41.55
+seed 99108: toppled  on_both False gap_mm 80.7 plank_tilt_deg 28.1 max_pillar_tilt_deg 90.0 sim_time_s 41.2
+seed 99109: OK  on_both True gap_mm 51.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 42.28
+seed 99110: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99111: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99113: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99112: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99115: perception  on_both False gap_mm 46.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 36.61
+seed 99114: grasp_miss  on_both False gap_mm 1.7 plank_tilt_deg 55.5 max_pillar_tilt_deg 90.0 sim_time_s 47.31
+seed 99117: perception  on_both False gap_mm 21.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 28.67
+seed 99116: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99118: perception  on_both False gap_mm 3.5 plank_tilt_deg 0.1 max_pillar_tilt_deg 23.4 sim_time_s 27.94
+seed 99119: toppled  on_both False gap_mm -16.4 plank_tilt_deg 26.5 max_pillar_tilt_deg 89.9 sim_time_s 42.21
+{
+ "n": 20,
+ "successes": 3,
+ "success_rate": 0.15,
+ "wilson95": [
+  0.0524,
+  0.3604
+ ],
+ "failures": {
+  "perception": 6,
+  "grasp_miss": 1,
+  "toppled": 2,
+  "crash": 8
+ },
+ "other_failures": [],
+ "wall_s_total": 66.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/bridge/rep5/program_5.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99100
+ }
+}

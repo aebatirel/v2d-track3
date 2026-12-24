@@ -121,6 +121,55 @@
     "unreachable",
     "crash"
    ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 12880,
+    "completion_tokens": 3454,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1927
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 97.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 54: name 'numpy' is not defined (not in the program, not in the library)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 6,
+   "usage": {
+    "prompt_tokens": 12173,
+    "completion_tokens": 3824,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2420
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 106.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "unreachable",
+    "grasp_miss"
+   ]
   }
  ],
  "started": "2026-12-24 21:02:48",
@@ -128,6 +177,6 @@
   "repo": "8f046a1a",
   "kit": "86b9dcc"
  },
- "tests": 4,
+ "tests": 5,
  "submits": 0
 }

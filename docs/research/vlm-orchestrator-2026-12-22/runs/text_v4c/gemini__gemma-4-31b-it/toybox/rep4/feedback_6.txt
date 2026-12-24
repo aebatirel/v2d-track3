@@ -1,0 +1,71 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"attempts_pick":1,"sim_time_s":26.51,"toy_in":false,"lid_dz_mm":-37.6,"lid_tilt_deg":0.1,"lid_yaw_err_deg":0.8,"lid_off_mm":87.9,"box_shift_mm":12.8,"box_turn_deg":4.2}
+Trace of your run (23 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.155, -0.0837], 'top': 0.065, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'kind': 'block', 'center': [0.1472, 0.0807], 'top': 0.0259, 'length': 0.0263, 'width': 0.0222, 'n': 388}], 'skipped_hanging': 0, 'robot_points_dropped': 15547}
+t=0.3 place_aside {'ok': False, 'dist': 0.06}
+t=0.3 place_aside {'ok': True, 'xy': [0.193, -0.0133], 'dist': 0.08}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -28.4, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0183, 'width_from_gap_mm': 19.0, 'planned_width_mm': 19.6, 'track_err_mm': None}
+t=5.9 check_holding {'ok': True, 'gap_mm': 18.3, 'gap_at_grasp_mm': 18.3, 'margin_mm': 2.8, 'track_mm': 3.1}
+t=9.7 lower {'target': [0.193, -0.0133, 0.002], 'drop_mm': 72.7, 'T': 3.64, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 10.2}
+t=9.7 put {'place': 'aside', 'xy': [0.193, -0.0133], 'seated': None}
+t=10.5 let_go {'gap_mm': 42.9, 'relaxed': False}
+t=13.2 step "remove_lid" done {'dt': 12.94, 'tcp': [-0.04, 0.1151, 0.1449], 'track_mm': 1.3, 'gap_mm': 17.0}
+t=13.2 step "put_block_in_box" begins
+t=13.2 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.1854, -0.0568], 'top': 0.0458, 'length': 0.1743, 'width': 0.0832, 'n': 6362}, {'kind': 'block', 'center': [0.1476, 0.0811], 'top': 0.0252, 'length': 0.0265, 'width': 0.0232, 'n': 376}], 'skipped_hanging': 0, 'robot_points_dropped': 15511}
+t=13.2 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 28.8, 'turn_deg': 0.0}
+t=17.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0311, 'width_from_gap_mm': 29.3, 'planned_width_mm': 23.2, 'track_err_mm': 1.1}
+t=20.0 check_holding {'ok': True, 'gap_mm': 31.0, 'gap_at_grasp_mm': 31.1, 'margin_mm': 11.9, 'track_mm': 1.8}
+t=23.0 lower {'target': [0.1854, -0.0568, 0.006], 'drop_mm': 54.0, 'T': 5.4, 'seated': False, 'offset_mm': [0.1, -0.2], 'worst_mm': 9.6, 'searches': 0, 'track_mm': 9.6}
+t=23.0 put {'place': 'at', 'xy': [0.1854, -0.0568], 'seated': False}
+t=23.8 let_go {'gap_mm': 48.9, 'relaxed': False}
+t=26.5 step "put_block_in_box" done {'dt': 13.27, 'tcp': [-0.0403, 0.1152, 0.1452], 'track_mm': 1.4, 'gap_mm': 17.0}
+t=26.5 step "replace_lid" begins
+t=26.5 see {'n': 1, 'parts': [{'kind': 'block', 'center': [0.1854, -0.057], 'top': 0.0459, 'length': 0.1743, 'width': 0.0831, 'n': 6419}], 'skipped_hanging': 0, 'robot_points_dropped': 15537}
+t=26.5 step "replace_lid" FAILED: perception {'dt': 0.0, 'tcp': [-0.0403, 0.1152, 0.1452], 'track_mm': 1.4, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure unreachable; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.3,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (6 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'kind': 'block', 'center': [0.1296, 0.0528], 'top': 0.0268, 'length': 0.0288, 'width': 0.0239, 'n': 427}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+t=0.3 place_aside {'ok': False, 'dist': 0.06}
+t=0.3 place_aside {'ok': False, 'dist': 0.08}
+t=0.3 place_aside {'ok': False, 'dist': 0.04}
+t=0.3 step "remove_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":34.59,"toy_in":false,"lid_dz_mm":-39.2,"lid_tilt_deg":0.1,"lid_yaw_err_deg":3.2,"lid_off_mm":92.0,"box_shift_mm":1.2,"box_turn_deg":0.8}
+Trace of your run (25 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1633, -0.0917], 'top': 0.067, 'length': 0.0857, 'width': 0.0768, 'n': 5954, 'knob_r': 0.01, 'plate_top': 0.0504, 'plate_r': 0.0532}, {'kind': 'block', 'center': [0.1674, 0.1212], 'top': 0.0262, 'length': 0.0263, 'width': 0.0222, 'n': 395}], 'skipped_hanging': 0, 'robot_points_dropped': 15597}
+t=0.3 place_aside {'ok': False, 'dist': 0.06}
+t=0.3 place_aside {'ok': True, 'xy': [0.2025, -0.022], 'dist': 0.08}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -29.3, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0188, 'width_from_gap_mm': 19.4, 'planned_width_mm': 20.0, 'track_err_mm': None}
+t=5.9 check_holding {'ok': True, 'gap_mm': 18.8, 'gap_at_grasp_mm': 18.8, 'margin_mm': 2.8, 'track_mm': 3.0}
+t=10.4 lower {'target': [0.2025, -0.022, 0.002], 'drop_mm': 73.9, 'T': 3.69, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 4.2, 'searches': 0, 'track_mm': 3.9}
+t=10.4 put {'place': 'aside', 'xy': [0.2025, -0.022], 'seated': None}
+t=11.2 let_go {'gap_mm': 39.5, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.59, 'tcp': [-0.04, 0.1151, 0.1449], 'track_mm': 1.3, 'gap_mm': 17.0}
+t=13.9 step "put_block_in_box" begins
+t=13.9 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2082, -0.0603], 'top': 0.0472, 'length': 0.1805, 'width': 0.087, 'n': 6946}, {'kind': 'block', 'center': [0.1676, 0.1212], 'top': 0.0263, 'length': 0.0261, 'width': 0.0228, 'n': 394}], 'skipped_hanging': 0, 'robot_points_dropped': 15634}
+t=13.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 35.9, 'turn_deg': 0.0}
+t=18.0 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0187, 'width_from_gap_mm': None, 'planned_width_mm': 22.8, 'track_err_mm': 0.9}
+t=18.0 pick_back_off {'attempt': 0, 'closed': False}
+t=20.8 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2078, -0.0606], 'top': 0.0475, 'length': 0.1805, 'width': 0.0868, 'n': 7064}, {'kind': 'block', 'center': [0.1593, 0.1222], 'top': 0.0269, 'length': 0.0305, 'width': 0.0239, 'n': 397}], 'skipped_hanging': 0, 'robot_points_dropped': 15637}
+t=20.8 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 307.5, 'turn_deg': 0.0}
+t=24.9 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.021, 'width_from_gap_mm': None, 'planned_width_mm': 23.9, 'track_err_mm': 9.1}
+t=24.9 pick_back_off {'attempt': 1, 'closed': False}
+t=27.7 see {'n': 2, 'parts': [{'kind': 'block', 'center': [0.2073, -0.0609], 'top': 0.0476, 'length': 0.1806, 'width': 0.0866, 'n': 7073}, {'kind': 'block', 'center': [0.176, 0.1013], 'top': 0.0269, 'length': 0.028, 'width': 0.0237, 'n': 418}], 'skipped_hanging': 0, 'robot_points_dropped': 15632}
+t=27.7 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 29.9, 'turn_deg': 0.0}
+t=31.8 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0196, 'width_from_gap_mm': None, 'planned_width_mm': 23.7, 'track_err_mm': 1.0}
+t=31.8 pick_back_off {'attempt': 2, 'closed': False}
+t=34.6 step "put_block_in_box" FAILED: grasp_miss {'dt': 20.7, 'tcp': [-0.0397, 0.1152, 0.145], 'track_mm': 1.1, 'gap_mm': 17.0}
+```
+Budget left: 5 tests, 5 submissions, 9 replies.
