@@ -15,3 +15,32 @@ seed 99115: unreachable  on_both False gap_mm 59.4 plank_tilt_deg 0.1 max_pillar
 seed 99114: unreachable  on_both False gap_mm -22.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 32.11
 seed 99112: grasp_miss  on_both False gap_mm 14.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 59.96
 seed 99116: unreachable  on_both False gap_mm 4.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 57.1 sim_time_s 37.36
+seed 99117: unreachable  on_both False gap_mm 19.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 31.79
+seed 99118: grasp_miss  on_both False gap_mm 20.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 45.34
+seed 99119: unreachable  on_both False gap_mm 23.4 plank_tilt_deg 0.3 max_pillar_tilt_deg 77.5 sim_time_s 45.63
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 5,
+  "unreachable": 12,
+  "grasp_miss": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 89.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep2/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99100
+ }
+}
