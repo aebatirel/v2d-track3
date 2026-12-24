@@ -6074,3 +6074,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Decision: the three running text_v5 sessions without the limit are stopped now and re-run as the next rep (bridge
   rep1 at reply 11, stuck; stove rep1 after 2 replies; corner rep1 at its first reply). Reason: the runner version,
   not their scores (bridge rep1's best TEST was 2/3). stove text_v4c rep1 continues.
+- Owner's decision (2026-12-24, after being told that the key is on Paid Tier 2 and that billing is unconfirmed, with
+  the illustrative ~$12 for all of M5): keep the milestone 5 runs going.
