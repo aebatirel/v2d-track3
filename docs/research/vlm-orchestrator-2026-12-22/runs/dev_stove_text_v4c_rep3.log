@@ -10,3 +10,5 @@
   reply 5: SUBMIT None/-  tokens in 12692 out 4720
 [gemini/gemma-4-31b-it stove text_v4c rep3] reply 6: calling the model
   model call failed (attempt 1): None [Errno 104] Connection reset by peer
+  reply 6: TEST 0/3  tokens in 12530 out 3259
+[gemini/gemma-4-31b-it stove text_v4c rep3] reply 7: calling the model
