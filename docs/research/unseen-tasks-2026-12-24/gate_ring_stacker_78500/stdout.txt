@@ -1,0 +1,44 @@
+seed 78503: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 32.29
+seed 78501: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.5
+seed 78500: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.66
+seed 78502: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 32.35
+seed 78505: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 29.75
+seed 78507: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.04
+seed 78504: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.51
+seed 78506: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 39.4
+seed 78508: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.69
+seed 78509: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.23
+seed 78510: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 33.34
+seed 78511: not_threaded  n_on 1 big_gap_mm -0.0 small_gap_mm 10.1 max_tilt_deg 63.8 stand_shift_mm 0.1 sim_time_s 29.46
+seed 78513: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 29.68
+seed 78512: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.0
+seed 78514: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.29
+seed 78515: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 38.92
+seed 78516: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 32.87
+seed 78517: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.46
+seed 78518: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 27.95
+seed 78519: OK  n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 sim_time_s 31.48
+{
+ "n": 20,
+ "successes": 19,
+ "success_rate": 0.95,
+ "wilson95": [
+  0.7639,
+  0.9911
+ ],
+ "failures": {
+  "not_threaded": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 60.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78500
+ }
+}

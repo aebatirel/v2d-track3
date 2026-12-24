@@ -1,0 +1,42 @@
+seed 78600: OK  n_supports 2 passage_mm 62.6 off_line_mm 2.4 cover_mm 8.6 plank_tilt_deg 0.0 sim_time_s 27.56
+seed 78603: OK  n_supports 2 passage_mm 61.0 off_line_mm 1.1 cover_mm 4.8 plank_tilt_deg 0.0 sim_time_s 27.76
+seed 78601: OK  n_supports 2 passage_mm 57.3 off_line_mm 1.1 cover_mm 3.4 plank_tilt_deg 0.0 sim_time_s 29.73
+seed 78602: OK  n_supports 2 passage_mm 57.7 off_line_mm 4.1 cover_mm 9.8 plank_tilt_deg 0.0 sim_time_s 36.0
+seed 78605: OK  n_supports 2 passage_mm 59.2 off_line_mm 4.3 cover_mm 2.1 plank_tilt_deg 0.0 sim_time_s 29.86
+seed 78604: OK  n_supports 2 passage_mm 62.2 off_line_mm 2.5 cover_mm 6.3 plank_tilt_deg 0.0 sim_time_s 29.33
+seed 78607: OK  n_supports 2 passage_mm 49.8 off_line_mm 0.8 cover_mm 0.9 plank_tilt_deg 0.0 sim_time_s 27.48
+seed 78606: OK  n_supports 2 passage_mm 61.5 off_line_mm 6.9 cover_mm 6.8 plank_tilt_deg 0.0 sim_time_s 30.17
+seed 78608: OK  n_supports 2 passage_mm 56.4 off_line_mm 5.2 cover_mm 3.4 plank_tilt_deg 0.0 sim_time_s 29.18
+seed 78610: OK  n_supports 2 passage_mm 57.3 off_line_mm 1.9 cover_mm 6.9 plank_tilt_deg 0.0 sim_time_s 30.63
+seed 78611: OK  n_supports 2 passage_mm 64.7 off_line_mm 0.6 cover_mm 7.4 plank_tilt_deg 0.0 sim_time_s 28.13
+seed 78609: OK  n_supports 2 passage_mm 51.7 off_line_mm 3.2 cover_mm 3.1 plank_tilt_deg 0.0 sim_time_s 29.81
+seed 78613: OK  n_supports 2 passage_mm 64.5 off_line_mm 2.0 cover_mm 8.2 plank_tilt_deg 0.0 sim_time_s 29.91
+seed 78612: OK  n_supports 2 passage_mm 55.0 off_line_mm 2.0 cover_mm 4.6 plank_tilt_deg 0.0 sim_time_s 28.81
+seed 78614: OK  n_supports 2 passage_mm 53.9 off_line_mm 0.6 cover_mm 4.9 plank_tilt_deg 0.0 sim_time_s 29.75
+seed 78615: OK  n_supports 2 passage_mm 64.6 off_line_mm 3.4 cover_mm 10.0 plank_tilt_deg 0.0 sim_time_s 29.36
+seed 78618: OK  n_supports 2 passage_mm 59.6 off_line_mm 1.9 cover_mm 6.3 plank_tilt_deg 0.0 sim_time_s 27.1
+seed 78616: OK  n_supports 2 passage_mm 56.0 off_line_mm 2.2 cover_mm 4.9 plank_tilt_deg 0.0 sim_time_s 29.41
+seed 78619: OK  n_supports 2 passage_mm 63.5 off_line_mm 1.1 cover_mm 5.2 plank_tilt_deg 0.0 sim_time_s 28.08
+seed 78617: OK  n_supports 2 passage_mm 61.5 off_line_mm 2.5 cover_mm 4.3 plank_tilt_deg 0.0 sim_time_s 28.86
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 33.7,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78600
+ }
+}

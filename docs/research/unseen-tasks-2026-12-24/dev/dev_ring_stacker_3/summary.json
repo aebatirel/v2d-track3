@@ -1,0 +1,24 @@
+{
+ "n": 8,
+ "successes": 5,
+ "success_rate": 0.625,
+ "wilson95": [
+  0.3057,
+  0.8632
+ ],
+ "failures": {
+  "not_threaded": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 11.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78000
+ }
+}

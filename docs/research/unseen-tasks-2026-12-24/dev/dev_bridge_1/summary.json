@@ -1,0 +1,25 @@
+{
+ "n": 8,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.3244
+ ],
+ "failures": {
+  "perception": 3,
+  "crash": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 7.7,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78100
+ }
+}
