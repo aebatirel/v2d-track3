@@ -6230,3 +6230,21 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   up to 77 rad/s commanded on the kit's SO-101 in 20 of 20 rack scenes; `smooth6.py` spreads such jumps already).
 - Limits it states: the base position is fitted to these tasks; one lid failure not diagnosed; simulation only.
 - Milestone 5 healthy: four sessions at reply 7-8 of 15, none finished since the restart.
+
+## 2026-12-24 22:35 UTC — milestone 5: three finals; H11 and H12 are decided; what "perception" really is
+- [M] bridge text_v5 rep5 20/100 (perception 31, crash 30, grasp_miss 11), toybox text_v4c rep4 0 (unreachable 82, perception 18), toybox
+  text_v5 rep4 0 (unreachable 48, perception 41). Slowest scene 32 s of the 180 s limit. 20 of 27 sessions counted.
+- [M] H11 falsified: near mean on v5 is 8.3 (toybox 0, 0, 0; bridge 23, 7, 20), below 20. H12 falsified whatever the last bridge v4c
+  session gives: v5 - v4 on near is at most 8.2 (< 10).
+- [M] `probes/m5_perception.py` over the five finished v5 finals of toybox and bridge that report it: in 136 of 197 "perception" failures the last
+  look shows fewer parts than there are. In the samples read, a part had been put down against or on another one, and see() returns the two as one
+  part (box + lid = "rack", pillar + plank = "lid").
+- Two causes in the programs, both invited by library v5:
+  1. `place_aside(..., clear_r=0.02)` in all three toybox programs. clear_r is measured from the spot's centre, the lid reaches ~6 cm.
+     The API says so, but the argument reads like a margin and its suggested range is 0-0.05.
+  2. bridge programs put the pillars at fixed coordinates; `place_at` neither checks nor says that the plank lies there.
+- toybox rep1 is separate: one program error (an id passed where a Part is expected) crashed 98 of 100 scenes; the runner's feedback showed it on
+  the last reply.
+- Hypotheses for library v6, not tested: (a) set-down spots measured from the part's outline and refused when occupied, with what is there; (b) see()
+  splits touching parts or says that a part looks merged. Test: these six programs unchanged on v6, on new scenes of the same tasks (development by
+  then, no longer held out).
