@@ -6176,3 +6176,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   -37, rack -21, mug -22, lid -34, slot -20, pour -19. Standing still: -64, -59, -54, -37, -34, -57, -28, -51 %.
 - [M] Fresh scenes, smooth robot: tower 20, drawer 18 (cabinet_moved 2), sorter 20, rack 20, mug 18 (unreachable 1,
   dropped 1), lid 20, slot 20, pour 20 of 20 = 156/160. The old robot on the same scenes is running.
+
+## 2026-12-24 14:05 UTC — UR5e session: unseen tasks and first smooth numbers (its branch, a7a97660)
+- [M, its runs; totals checked here against its summary.json files] Two unseen tasks, built on the SO-101 by a separate
+  agent, run once on the UR5e with everything frozen: ring_stacker 20/20 (SO-101 19/20), bridge 16/20 (SO-101 18/20;
+  under the bar of 18; its own task, not milestone 5's of the same name). Three of the four bridge misses it traces to
+  its grasp check (a good grip called a miss when the camera reads a part 3 mm too wide); fixed, not re-tested on
+  fresh scenes.
+- Reported by it, development scenes only, not checked here: smooth layer on the UR5e, tower 5/5 in ~15 s against ~25 s;
+  lid, slot, pour 5/5. Paired comparison on fresh scenes next.
+- [M] Milestone 6, old robot on the fresh scenes so far: tower 20/20, drawer 18/20 (cabinet_moved 2, as many as the
+  smooth robot), sorter 20/20, rack 20/20.

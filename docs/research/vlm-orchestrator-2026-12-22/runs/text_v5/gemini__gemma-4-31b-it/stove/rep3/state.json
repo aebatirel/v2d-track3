@@ -215,6 +215,33 @@
     "perception: knob not found",
     "perception: knob not found"
    ]
+  },
+  {
+   "reply": 9,
+   "usage": {
+    "prompt_tokens": 16613,
+    "completion_tokens": 4911,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3070
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 138.4,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ]
   }
  ],
  "started": "2026-12-24 13:21:03",
@@ -222,6 +249,6 @@
   "repo": "5ca410c1",
   "kit": "86b9dcc"
  },
- "tests": 5,
+ "tests": 6,
  "submits": 0
 }
