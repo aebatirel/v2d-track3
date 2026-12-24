@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    fence_candidates = [t for t in trays if t != big_box]
+                                            ^^^^^^^^^^^^
+  File "<string>", line 26, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    fence_candidates = [t for t in trays if t != big_box]
+                                            ^^^^^^^^^^^^
+  File "<string>", line 26, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 25, in run
+    fence_candidates = [t for t in trays if t != big_box]
+                                            ^^^^^^^^^^^^
+  File "<string>", line 26, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.
