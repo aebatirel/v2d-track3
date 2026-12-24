@@ -1,0 +1,29 @@
+seed 99002: perception  on_both False gap_mm 34.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 21.31
+seed 99001: dropped  on_both False gap_mm 14.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.02
+seed 99000: grasp_miss  on_both False gap_mm -37.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 49.34
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 1,
+  "grasp_miss": 1,
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 11.9,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep1/program_11.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99000
+ }
+}

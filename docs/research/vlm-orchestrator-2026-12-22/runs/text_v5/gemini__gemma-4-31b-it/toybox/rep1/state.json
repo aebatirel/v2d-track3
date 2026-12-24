@@ -229,6 +229,33 @@
     "too_wide",
     "crash"
    ]
+  },
+  {
+   "reply": 9,
+   "usage": {
+    "prompt_tokens": 18050,
+    "completion_tokens": 6894,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5307
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 190.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "not_covered"
+   ]
   }
  ],
  "started": "2026-12-24 08:54:57",
@@ -236,6 +263,6 @@
   "repo": "32992622",
   "kit": "86b9dcc"
  },
- "tests": 8,
+ "tests": 9,
  "submits": 0
 }

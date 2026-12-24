@@ -1,0 +1,47 @@
+seed 99101: perception  on_both False gap_mm 81.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.6
+seed 99103: perception  on_both False gap_mm 104.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 28.19
+seed 99102: grasp_miss  on_both False gap_mm 58.3 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 48.24
+seed 99100: time_limit  on_both False gap_mm -24.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.81
+seed 99106: perception  on_both False gap_mm 85.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 19.89
+seed 99105: perception  on_both False gap_mm -2.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 39.33
+seed 99107: dropped  on_both False gap_mm -9.6 plank_tilt_deg 6.2 max_pillar_tilt_deg 0.0 sim_time_s 14.57
+seed 99104: perception  on_both False gap_mm -33.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 44.84
+seed 99108: dropped  on_both False gap_mm 84.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 8.27
+seed 99110: perception  on_both False gap_mm -25.7 plank_tilt_deg 90.0 max_pillar_tilt_deg 0.0 sim_time_s 14.0
+seed 99109: dropped  on_both False gap_mm 130.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.4
+seed 99112: perception  on_both False gap_mm 107.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 15.4
+seed 99111: perception  on_both False gap_mm 65.1 plank_tilt_deg 16.6 max_pillar_tilt_deg 90.0 sim_time_s 52.15
+seed 99114: grasp_miss  on_both False gap_mm 114.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 27.2
+seed 99113: grasp_miss  on_both False gap_mm 61.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 28.6
+seed 99117: perception  on_both False gap_mm 142.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 15.4
+seed 99115: time_limit  on_both False gap_mm -30.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 58.71
+seed 99118: grasp_miss  on_both False gap_mm 70.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 27.2
+seed 99116: time_limit  on_both False gap_mm 50.0 plank_tilt_deg 89.8 max_pillar_tilt_deg 0.0 sim_time_s 59.94
+seed 99119: time_limit  on_both False gap_mm 149.8 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 60.13
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 9,
+  "grasp_miss": 4,
+  "dropped": 3,
+  "time_limit": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 71.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep1/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99100
+ }
+}
