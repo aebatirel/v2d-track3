@@ -1,5 +1,17 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
+## 2026-12-24: other robots, first test: UR5e + Robotiq 2F-85 in simulation (CPU, $0; branch `claude/embodiments-ur5e`)
+- [M] Gate 1 (20 new scenes per task): **7 of 8 reference programs run unchanged on the UR5e with lib5 unchanged, 20/20
+  each** (mug, tower, lid, slot, pour, drawer, sorter). **Rack is not portable: 4/20**; 16/20 with one library fix,
+  still under the 18/20 bar. SO-101 control on the same scenes: 19-20/20 on every task; 40/40 records identical to
+  the parent's runner.
+- Rack's causes: the library takes a background picture with the arm in the way (fixed in a copy, `lib_changed/`); the
+  plate turns in the jaws while carried (open).
+- Lesson for library v6: hand poses carry over; what the rest of the arm hides or hits was not in the interface.
+- Not shown: new (held-out) tasks, a real UR5e, other robots. The layer was tuned on these eight tasks.
+- Everything: `docs/research/embodiments-2026-12-24/` (PLAN, CONTRACT, AUDIT, `results/README.md`).
+- Next (owner's call): fix rack and gate it on 74520-74539; or a held-out task on the UR5e; or a Franka.
+
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.

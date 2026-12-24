@@ -1,2 +1,21 @@
 seed 73500: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.0 place_err_mm 9.9 sim_time_s 14.59 
 seed 73501: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.7 place_err_mm 15.3 sim_time_s 14.57 
+seed 73502: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.4 place_err_mm 7.6 sim_time_s 14.88 
+seed 73503: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.5 place_err_mm 8.4 sim_time_s 14.46 
+seed 73504: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.6 place_err_mm 29.0 sim_time_s 14.27 
+seed 73505: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.9 place_err_mm 5.0 sim_time_s 15.03 
+seed 73506: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.5 place_err_mm 9.0 sim_time_s 14.57 
+seed 73507: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.5 place_err_mm 9.5 sim_time_s 15.22 
+seed 73508: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.2 place_err_mm 12.5 sim_time_s 13.64 
+seed 73509: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.7 place_err_mm 7.6 sim_time_s 15.0 
+seed 73510: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.1 place_err_mm 9.4 sim_time_s 15.01 
+seed 73511: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.1 place_err_mm 13.7 sim_time_s 14.73 
+seed 73512: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.0 place_err_mm 9.3 sim_time_s 14.83 
+seed 73513: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.7 place_err_mm 21.9 sim_time_s 14.82 
+seed 73514: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.2 place_err_mm 9.8 sim_time_s 14.72 
+seed 73515: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.1 place_err_mm 5.3 sim_time_s 15.24 
+seed 73516: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.9 place_err_mm 19.5 sim_time_s 15.04 
+seed 73517: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.5 place_err_mm 18.6 sim_time_s 13.67 
+seed 73518: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.3 place_err_mm 13.6 sim_time_s 14.23 
+seed 73519: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.4 place_err_mm 7.5 sim_time_s 14.2 
+{"robot": "so101", "lib": "stock", "task": "mug", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 14.73, "wall_s_total": 150.5, "seed0": 73500, "program": "programs5/mug.py", "sha256_16": {"program": "5fbe246f636e477a", "lib5": "d64998767d8fd5b9"}}

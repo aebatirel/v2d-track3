@@ -6131,3 +6131,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
      (friction 1.0: 8/20). Measured: pads overlapped the brim 1.0 mm (SO-101 2.7 mm), because the pads' height was
      corrected for the planned and not the measured opening. Fixed: 19/20 (stock library on the same scenes 5/20).
 - Frozen for gate 1 at d29e127 (layer sha 8c3151e448a6b041).
+- **Gate 1** (`results/gate1/`, seeds 7T500-7T519, `bash embodiments/gate.sh 500 results/gate1`): UR5e with stock lib5: mug,
+  tower, lid, slot, pour, drawer, sorter 20/20 each; rack 4/20 (with library change 1: 16/20). SO-101 on the same
+  scenes: tower and drawer 19/20, the rest 20/20 (rack with change 1 also 20/20). Identity with the parent's runners 40/40.
+- The four rack failures with change 1 (74500, 74501, 74503, 74516) traced after the gate: the plate turns in the jaws
+  during the carry (arrives at 57-73 deg instead of 80-90). Not fixed; these seeds are now used up for tuning.

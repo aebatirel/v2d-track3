@@ -1,0 +1,27 @@
+seed 76500: OK  drawer_open_mm 0.0 marker_in True marker_yaw_deg 13.6 cabinet_shift_mm 0.2 sim_time_s 36.92
+seed 76501: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 1.0 sim_time_s 38.41
+seed 76502: OK  drawer_open_mm -0.5 marker_in True marker_yaw_deg 1.5 cabinet_shift_mm 5.3 sim_time_s 38.38
+seed 76503: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 1.0 sim_time_s 38.91
+seed 76504: OK  drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 5.3 sim_time_s 38.87
+{
+ "n": 5,
+ "successes": 5,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.5655,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 59.8,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/drawer.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 76500
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "robot": "so101",
+ "lib": "stock",
+ "task": "lid",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 25.73,
+ "wall_s_total": 180.7,
+ "seed0": 71500,
+ "program": "programs5/lid.py",
+ "sha256_16": {
+  "program": "e12a36f620fd8a4b",
+  "lib5": "d64998767d8fd5b9"
+ }
+}

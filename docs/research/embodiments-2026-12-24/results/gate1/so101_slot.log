@@ -1,0 +1,21 @@
+seed 72500: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.4 slot_err_mm 0.8 sim_time_s 19.72 
+seed 72501: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.6 slot_err_mm 0.5 sim_time_s 20.31 
+seed 72502: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.2 slot_err_mm 0.7 sim_time_s 20.42 
+seed 72503: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.2 slot_err_mm 0.8 sim_time_s 20.46 
+seed 72504: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.2 slot_err_mm 0.8 sim_time_s 20.41 
+seed 72505: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.7 slot_err_mm 0.8 sim_time_s 20.48 
+seed 72506: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.1 slot_err_mm 0.9 sim_time_s 20.37 
+seed 72507: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.9 slot_err_mm 0.4 sim_time_s 20.4 
+seed 72508: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.5 slot_err_mm 0.7 sim_time_s 20.33 
+seed 72509: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.1 slot_err_mm 1.0 sim_time_s 20.43 
+seed 72510: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.7 slot_err_mm 0.9 sim_time_s 20.4 
+seed 72511: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.0 slot_err_mm 0.9 sim_time_s 20.38 
+seed 72512: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.0 slot_err_mm 0.7 sim_time_s 19.73 
+seed 72513: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.5 slot_err_mm 0.5 sim_time_s 20.34 
+seed 72514: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.0 slot_err_mm 0.9 sim_time_s 19.98 
+seed 72515: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.7 slot_err_mm 0.9 sim_time_s 20.44 
+seed 72516: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.3 slot_err_mm 0.8 sim_time_s 20.43 
+seed 72517: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.1 slot_err_mm 1.0 sim_time_s 20.65 
+seed 72518: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.3 slot_err_mm 0.9 sim_time_s 20.31 
+seed 72519: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.5 slot_err_mm 0.4 sim_time_s 20.33 
+{"robot": "so101", "lib": "stock", "task": "slot", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 20.4, "wall_s_total": 126.8, "seed0": 72500, "program": "programs5/slot.py", "sha256_16": {"program": "58cb1d799e54b6e1", "lib5": "d64998767d8fd5b9"}}

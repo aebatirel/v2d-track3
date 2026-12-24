@@ -1,0 +1,82 @@
+seed 73500: OK  place_err_mm 9.9 handle_err_deg 0.0 tilt_deg 0.0 sim_time_s 14.59
+seed 73501: OK  place_err_mm 15.3 handle_err_deg 1.7 tilt_deg 0.0 sim_time_s 14.57
+seed 73502: OK  place_err_mm 7.6 handle_err_deg 0.4 tilt_deg 0.0 sim_time_s 14.88
+seed 73503: OK  place_err_mm 8.4 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 14.46
+seed 73504: OK  place_err_mm 29.0 handle_err_deg 2.6 tilt_deg 0.0 sim_time_s 14.27
+{
+ "task": "mug_lib",
+ "n": 5,
+ "successes": 5,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.5655,
+  1.0
+ ],
+ "failures": {
+  "perception": 0,
+  "unreachable": 0,
+  "grasp_miss": 0,
+  "dropped": 0,
+  "outside_basket": 0,
+  "tipped": 0,
+  "handle": 0,
+  "crash": 0
+ },
+ "metrics_successes": {
+  "place_err_mm": {
+   "median": 9.9,
+   "p95": 26.259999999999998,
+   "max": 29.0
+  },
+  "handle_err_deg": {
+   "median": 0.5,
+   "p95": 2.42,
+   "max": 2.6
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.57,
+   "p95": 14.822000000000001,
+   "max": 14.88
+  }
+ },
+ "metrics_all": {
+  "place_err_mm": {
+   "median": 9.9,
+   "p95": 26.259999999999998,
+   "max": 29.0
+  },
+  "handle_err_deg": {
+   "median": 0.5,
+   "p95": 2.42,
+   "max": 2.6
+  },
+  "tilt_deg": {
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "sim_time_s": {
+   "median": 14.57,
+   "p95": 14.822000000000001,
+   "max": 14.88
+  }
+ },
+ "sim_time_s_median": 14.57,
+ "wall_s_total": 38.4,
+ "workers": 1,
+ "config": {
+  "task": "mug_lib",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/mug.py",
+  "strict": true,
+  "time_limit": 60,
+  "wall_limit": 180,
+  "diagnostics": false,
+  "api": "v2",
+  "seed0": 73500
+ }
+}

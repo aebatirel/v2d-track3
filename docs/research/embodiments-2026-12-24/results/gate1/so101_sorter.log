@@ -1,0 +1,21 @@
+seed 77500: OK  attempts_pick 1 sim_time_s 29.11 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77501: OK  attempts_pick 1 sim_time_s 29.23 n_in 2 cube_in True cyl_in True box_shift_mm 7.6 box_tilt_deg 0.0 
+seed 77502: OK  attempts_pick 1 sim_time_s 27.68 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77503: OK  attempts_pick 1 sim_time_s 29.61 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77504: OK  attempts_pick 1 sim_time_s 27.93 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77505: OK  attempts_pick 1 sim_time_s 29.69 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77506: OK  attempts_pick 1 sim_time_s 29.87 n_in 2 cube_in True cyl_in True box_shift_mm 1.6 box_tilt_deg 0.0 
+seed 77507: OK  attempts_pick 1 sim_time_s 29.3 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77508: OK  attempts_pick 1 sim_time_s 29.48 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77509: OK  attempts_pick 1 sim_time_s 28.37 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77510: OK  attempts_pick 1 sim_time_s 27.83 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77511: OK  attempts_pick 1 sim_time_s 29.56 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77512: OK  attempts_pick 1 sim_time_s 27.19 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77513: OK  attempts_pick 1 sim_time_s 28.46 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77514: OK  attempts_pick 1 sim_time_s 30.41 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77515: OK  attempts_pick 1 sim_time_s 28.39 n_in 2 cube_in True cyl_in True box_shift_mm 4.0 box_tilt_deg 0.0 
+seed 77516: OK  attempts_pick 1 sim_time_s 27.46 n_in 2 cube_in True cyl_in True box_shift_mm 4.7 box_tilt_deg 0.0 
+seed 77517: OK  attempts_pick 1 sim_time_s 29.23 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77518: OK  attempts_pick 1 sim_time_s 28.49 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77519: OK  attempts_pick 1 sim_time_s 29.28 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+{"robot": "so101", "lib": "stock", "task": "sorter", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 29.23, "wall_s_total": 186.1, "seed0": 77500, "program": "programs5/sorter.py", "sha256_16": {"program": "32da646fcd7ac343", "lib5": "d64998767d8fd5b9"}}

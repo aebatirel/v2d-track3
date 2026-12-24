@@ -1,0 +1,836 @@
+{
+ "so101_drawer": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "drawer",
+  "n": 20,
+  "successes": 19,
+  "wilson95": [
+   0.7639,
+   0.9911
+  ],
+  "failures": {
+   "cabinet_moved": 1
+  },
+  "sim_time_s_median": 38.38,
+  "wall_s_total": 210.6,
+  "seed0": 76500,
+  "program": "programs5/drawer.py",
+  "sha256_16": {
+   "program": "441fa593ccebdea1",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_lid": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "lid",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 25.73,
+  "wall_s_total": 180.7,
+  "seed0": 71500,
+  "program": "programs5/lid.py",
+  "sha256_16": {
+   "program": "e12a36f620fd8a4b",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_mug": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "mug",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 14.73,
+  "wall_s_total": 150.5,
+  "seed0": 73500,
+  "program": "programs5/mug.py",
+  "sha256_16": {
+   "program": "5fbe246f636e477a",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_pour": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "pour",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 21.06,
+  "wall_s_total": 205.4,
+  "seed0": 70500,
+  "program": "programs5/pour.py",
+  "sha256_16": {
+   "program": "5d04e4856b925b5f",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_rack": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "rack",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 22.61,
+  "wall_s_total": 179.6,
+  "seed0": 74500,
+  "program": "programs5/rack.py",
+  "sha256_16": {
+   "program": "a5b60843987a76e6",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_rack_changedlib": {
+  "robot": "so101",
+  "lib": "changed",
+  "task": "rack",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 22.62,
+  "wall_s_total": 204.4,
+  "seed0": 74500,
+  "program": "programs5/rack.py",
+  "sha256_16": {
+   "program": "a5b60843987a76e6",
+   "lib5": "67d83fd489bf0afb"
+  }
+ },
+ "so101_slot": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "slot",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 20.4,
+  "wall_s_total": 126.8,
+  "seed0": 72500,
+  "program": "programs5/slot.py",
+  "sha256_16": {
+   "program": "58cb1d799e54b6e1",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_sorter": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "sorter",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 29.23,
+  "wall_s_total": 186.1,
+  "seed0": 77500,
+  "program": "programs5/sorter.py",
+  "sha256_16": {
+   "program": "32da646fcd7ac343",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "so101_tower": {
+  "robot": "so101",
+  "lib": "stock",
+  "task": "tower",
+  "n": 20,
+  "successes": 19,
+  "wilson95": [
+   0.7639,
+   0.9911
+  ],
+  "failures": {
+   "grasp_miss": 1
+  },
+  "sim_time_s_median": 25.01,
+  "wall_s_total": 190.5,
+  "seed0": 75500,
+  "program": "programs5/tower.py",
+  "sha256_16": {
+   "program": "9da5e3ce79a75049",
+   "lib5": "d64998767d8fd5b9"
+  }
+ },
+ "stock_drawer": {
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {},
+  "other_failures": [],
+  "wall_s_total": 59.8,
+  "workers": 1,
+  "config": {
+   "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/drawer.py",
+   "api": "v2",
+   "time_limit": 60,
+   "wall_limit": 180,
+   "oracle": false,
+   "seed0": 76500
+  }
+ },
+ "stock_lid": {
+  "task": "lid_lib",
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {
+   "perception": 0,
+   "unreachable": 0,
+   "grasp_miss": 0,
+   "dropped": 0,
+   "not_removed": 0,
+   "not_seated": 0,
+   "pot_moved": 0,
+   "crash": 0
+  },
+  "metrics_successes": {
+   "seat_offset_mm": {
+    "median": 1.2,
+    "p95": 1.44,
+    "max": 1.5
+   },
+   "seat_tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "aside_err_mm": {
+    "median": 2.0,
+    "p95": 4.079999999999999,
+    "max": 4.6
+   }
+  },
+  "metrics_all": {
+   "seat_offset_mm": {
+    "median": 1.2,
+    "p95": 1.44,
+    "max": 1.5
+   },
+   "seat_tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "aside_err_mm": {
+    "median": 2.0,
+    "p95": 4.079999999999999,
+    "max": 4.6
+   }
+  },
+  "sim_time_s_median": 25.51,
+  "wall_s_total": 45.9,
+  "workers": 1,
+  "config": {
+   "task": "lid_lib",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/lid.py",
+   "strict": true,
+   "time_limit": 60,
+   "wall_limit": 180,
+   "diagnostics": false,
+   "api": "v2",
+   "seed0": 71500
+  }
+ },
+ "stock_mug": {
+  "task": "mug_lib",
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {
+   "perception": 0,
+   "unreachable": 0,
+   "grasp_miss": 0,
+   "dropped": 0,
+   "outside_basket": 0,
+   "tipped": 0,
+   "handle": 0,
+   "crash": 0
+  },
+  "metrics_successes": {
+   "place_err_mm": {
+    "median": 9.9,
+    "p95": 26.259999999999998,
+    "max": 29.0
+   },
+   "handle_err_deg": {
+    "median": 0.5,
+    "p95": 2.42,
+    "max": 2.6
+   },
+   "tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "sim_time_s": {
+    "median": 14.57,
+    "p95": 14.822000000000001,
+    "max": 14.88
+   }
+  },
+  "metrics_all": {
+   "place_err_mm": {
+    "median": 9.9,
+    "p95": 26.259999999999998,
+    "max": 29.0
+   },
+   "handle_err_deg": {
+    "median": 0.5,
+    "p95": 2.42,
+    "max": 2.6
+   },
+   "tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "sim_time_s": {
+    "median": 14.57,
+    "p95": 14.822000000000001,
+    "max": 14.88
+   }
+  },
+  "sim_time_s_median": 14.57,
+  "wall_s_total": 38.4,
+  "workers": 1,
+  "config": {
+   "task": "mug_lib",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/mug.py",
+   "strict": true,
+   "time_limit": 60,
+   "wall_limit": 180,
+   "diagnostics": false,
+   "api": "v2",
+   "seed0": 73500
+  }
+ },
+ "stock_pour": {
+  "task": "pour_lib",
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {
+   "perception": 0,
+   "unreachable": 0,
+   "grasp_miss": 0,
+   "dropped_cup": 0,
+   "knocked_target": 0,
+   "spilled": 0,
+   "not_poured": 0,
+   "crash": 0
+  },
+  "metrics_successes": {
+   "poured_frac": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "spilled_frac": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "left_frac": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "peak_tilt_deg": null
+  },
+  "metrics_all": {
+   "poured_frac": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "spilled_frac": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "left_frac": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "peak_tilt_deg": null
+  },
+  "sim_time_s_median": 21.21,
+  "wall_s_total": 47.5,
+  "workers": 1,
+  "config": {
+   "task": "pour_lib",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/pour.py",
+   "strict": true,
+   "time_limit": 60,
+   "wall_limit": 180,
+   "diagnostics": false,
+   "api": "v2",
+   "seed0": 70500
+  }
+ },
+ "stock_rack": {
+  "task": "rack_lib",
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {
+   "perception": 0,
+   "unreachable": 0,
+   "grasp_miss": 0,
+   "dropped": 0,
+   "not_in_slot": 0,
+   "tilted": 0,
+   "shared_slot": 0,
+   "knocked": 0,
+   "time_limit": 0,
+   "crash": 0
+  },
+  "metrics_successes": {
+   "slot": {
+    "median": 2.0,
+    "p95": 3.0,
+    "max": 3.0
+   },
+   "lean_deg": {
+    "median": 14.3,
+    "p95": 17.36,
+    "max": 17.7
+   },
+   "yaw_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "bottom_mm": {
+    "median": 0.5,
+    "p95": 0.6,
+    "max": 0.6
+   },
+   "sim_time_s": {
+    "median": 22.61,
+    "p95": 23.336000000000002,
+    "max": 23.35
+   }
+  },
+  "metrics_all": {
+   "slot": {
+    "median": 2.0,
+    "p95": 3.0,
+    "max": 3.0
+   },
+   "lean_deg": {
+    "median": 14.3,
+    "p95": 17.36,
+    "max": 17.7
+   },
+   "yaw_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "bottom_mm": {
+    "median": 0.5,
+    "p95": 0.6,
+    "max": 0.6
+   },
+   "sim_time_s": {
+    "median": 22.61,
+    "p95": 23.336000000000002,
+    "max": 23.35
+   }
+  },
+  "sim_time_s_median": 22.61,
+  "wall_s_total": 42.6,
+  "workers": 1,
+  "config": {
+   "task": "rack_lib",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/rack.py",
+   "strict": true,
+   "time_limit": 60,
+   "wall_limit": 180,
+   "diagnostics": false,
+   "api": "v2",
+   "seed0": 74500
+  }
+ },
+ "stock_slot": {
+  "task": "slot_lib",
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {
+   "perception": 0,
+   "unreachable": 0,
+   "grasp_miss": 0,
+   "dropped": 0,
+   "jammed": 0,
+   "twisted": 0,
+   "not_seated": 0,
+   "crash": 0
+  },
+  "metrics_successes": {
+   "seat_height_mm": {
+    "median": 0.0,
+    "p95": -0.0,
+    "max": -0.0
+   },
+   "cross_err_deg": {
+    "median": 0.4,
+    "p95": 1.0799999999999998,
+    "max": 1.2
+   },
+   "b_tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "slot_err_mm": {
+    "median": 0.8,
+    "p95": 0.8,
+    "max": 0.8
+   }
+  },
+  "metrics_all": {
+   "seat_height_mm": {
+    "median": 0.0,
+    "p95": -0.0,
+    "max": -0.0
+   },
+   "cross_err_deg": {
+    "median": 0.4,
+    "p95": 1.0799999999999998,
+    "max": 1.2
+   },
+   "b_tilt_deg": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "slot_err_mm": {
+    "median": 0.8,
+    "p95": 0.8,
+    "max": 0.8
+   }
+  },
+  "sim_time_s_median": 20.41,
+  "wall_s_total": 35.5,
+  "workers": 1,
+  "config": {
+   "task": "slot_lib",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/slot.py",
+   "strict": true,
+   "time_limit": 60,
+   "wall_limit": 180,
+   "diagnostics": false,
+   "api": "v2",
+   "seed0": 72500
+  }
+ },
+ "stock_sorter": {
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {},
+  "other_failures": [],
+  "wall_s_total": 65.4,
+  "workers": 1,
+  "config": {
+   "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/sorter.py",
+   "api": "v2",
+   "time_limit": 60,
+   "wall_limit": 180,
+   "oracle": false,
+   "seed0": 77500
+  }
+ },
+ "stock_tower": {
+  "n": 5,
+  "successes": 5,
+  "success_rate": 1.0,
+  "wilson95": [
+   0.5655,
+   1.0
+  ],
+  "failures": {},
+  "other_failures": [],
+  "wall_s_total": 51.0,
+  "workers": 1,
+  "config": {
+   "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+   "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/tower.py",
+   "api": "v2",
+   "time_limit": 60,
+   "wall_limit": 180,
+   "oracle": false,
+   "seed0": 75500
+  }
+ },
+ "ur5e_drawer": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "drawer",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 35.54,
+  "wall_s_total": 234.4,
+  "seed0": 76500,
+  "program": "programs5/drawer.py",
+  "sha256_16": {
+   "program": "441fa593ccebdea1",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_lid": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "lid",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 25.58,
+  "wall_s_total": 182.0,
+  "seed0": 71500,
+  "program": "programs5/lid.py",
+  "sha256_16": {
+   "program": "e12a36f620fd8a4b",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_mug": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "mug",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 14.67,
+  "wall_s_total": 123.6,
+  "seed0": 73500,
+  "program": "programs5/mug.py",
+  "sha256_16": {
+   "program": "5fbe246f636e477a",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_pour": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "pour",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 21.06,
+  "wall_s_total": 241.7,
+  "seed0": 70500,
+  "program": "programs5/pour.py",
+  "sha256_16": {
+   "program": "5d04e4856b925b5f",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_rack": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "rack",
+  "n": 20,
+  "successes": 4,
+  "wilson95": [
+   0.0807,
+   0.416
+  ],
+  "failures": {
+   "dropped": 9,
+   "not_in_slot": 7
+  },
+  "sim_time_s_median": 23.71,
+  "wall_s_total": 154.5,
+  "seed0": 74500,
+  "program": "programs5/rack.py",
+  "sha256_16": {
+   "program": "a5b60843987a76e6",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_rack_changedlib": {
+  "robot": "ur5e",
+  "lib": "changed",
+  "task": "rack",
+  "n": 20,
+  "successes": 16,
+  "wilson95": [
+   0.584,
+   0.9193
+  ],
+  "failures": {
+   "not_in_slot": 2,
+   "dropped": 1,
+   "shared_slot": 1
+  },
+  "sim_time_s_median": 26.6,
+  "wall_s_total": 172.3,
+  "seed0": 74500,
+  "program": "programs5/rack.py",
+  "sha256_16": {
+   "program": "a5b60843987a76e6",
+   "lib5": "67d83fd489bf0afb",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_slot": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "slot",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 20.45,
+  "wall_s_total": 113.2,
+  "seed0": 72500,
+  "program": "programs5/slot.py",
+  "sha256_16": {
+   "program": "58cb1d799e54b6e1",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_sorter": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "sorter",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 29.29,
+  "wall_s_total": 267.8,
+  "seed0": 77500,
+  "program": "programs5/sorter.py",
+  "sha256_16": {
+   "program": "32da646fcd7ac343",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ },
+ "ur5e_tower": {
+  "robot": "ur5e",
+  "lib": "stock",
+  "task": "tower",
+  "n": 20,
+  "successes": 20,
+  "wilson95": [
+   0.8389,
+   1.0
+  ],
+  "failures": {},
+  "sim_time_s_median": 25.05,
+  "wall_s_total": 154.5,
+  "seed0": 75500,
+  "program": "programs5/tower.py",
+  "sha256_16": {
+   "program": "9da5e3ce79a75049",
+   "lib5": "d64998767d8fd5b9",
+   "layer": "8c3151e448a6b041",
+   "pads": "menagerie"
+  }
+ }
+}

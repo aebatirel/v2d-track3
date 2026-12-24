@@ -1,0 +1,21 @@
+seed 75500: OK  attempts_pick 1 sim_time_s 24.48 levels 3 off_mid_mm 1.8 off_top_mm 1.2 max_tilt_deg 0.0 
+seed 75501: OK  attempts_pick 1 sim_time_s 24.13 levels 3 off_mid_mm 4.7 off_top_mm 3.7 max_tilt_deg 0.0 
+seed 75502: OK  attempts_pick 1 sim_time_s 25.07 levels 3 off_mid_mm 4.1 off_top_mm 0.9 max_tilt_deg 0.1 
+seed 75503: OK  attempts_pick 1 sim_time_s 25.46 levels 3 off_mid_mm 3.3 off_top_mm 2.1 max_tilt_deg 0.0 
+seed 75504: OK  attempts_pick 1 sim_time_s 25.19 levels 3 off_mid_mm 0.7 off_top_mm 1.8 max_tilt_deg 0.0 
+seed 75505: OK  attempts_pick 1 sim_time_s 25.03 levels 3 off_mid_mm 1.3 off_top_mm 2.6 max_tilt_deg 0.0 
+seed 75506: OK  attempts_pick 1 sim_time_s 24.81 levels 3 off_mid_mm 4.4 off_top_mm 3.4 max_tilt_deg 0.0 
+seed 75507: OK  attempts_pick 1 sim_time_s 24.02 levels 3 off_mid_mm 4.0 off_top_mm 4.8 max_tilt_deg 0.0 
+seed 75508: OK  attempts_pick 1 sim_time_s 24.96 levels 3 off_mid_mm 0.4 off_top_mm 5.0 max_tilt_deg 0.0 
+seed 75509: grasp_miss  attempts_pick 3 sim_time_s 23.8 levels 1 max_tilt_deg 0.0 
+seed 75510: OK  attempts_pick 1 sim_time_s 24.85 levels 3 off_mid_mm 7.2 off_top_mm 6.4 max_tilt_deg 0.1 
+seed 75511: OK  attempts_pick 1 sim_time_s 24.59 levels 3 off_mid_mm 1.6 off_top_mm 1.6 max_tilt_deg 0.0 
+seed 75512: OK  attempts_pick 1 sim_time_s 24.76 levels 3 off_mid_mm 2.7 off_top_mm 3.1 max_tilt_deg 0.0 
+seed 75513: OK  attempts_pick 1 sim_time_s 25.45 levels 3 off_mid_mm 2.8 off_top_mm 4.3 max_tilt_deg 0.0 
+seed 75514: OK  attempts_pick 1 sim_time_s 25.03 levels 3 off_mid_mm 2.0 off_top_mm 2.3 max_tilt_deg 0.0 
+seed 75515: OK  attempts_pick 1 sim_time_s 25.01 levels 3 off_mid_mm 5.5 off_top_mm 0.8 max_tilt_deg 0.0 
+seed 75516: OK  attempts_pick 1 sim_time_s 25.4 levels 3 off_mid_mm 2.2 off_top_mm 1.7 max_tilt_deg 0.0 
+seed 75517: OK  attempts_pick 1 sim_time_s 25.3 levels 3 off_mid_mm 2.7 off_top_mm 1.0 max_tilt_deg 0.0 
+seed 75518: OK  attempts_pick 1 sim_time_s 24.94 levels 3 off_mid_mm 3.8 off_top_mm 2.9 max_tilt_deg 0.0 
+seed 75519: OK  attempts_pick 1 sim_time_s 25.13 levels 3 off_mid_mm 3.1 off_top_mm 1.1 max_tilt_deg 0.0 
+{"robot": "so101", "lib": "stock", "task": "tower", "n": 20, "successes": 19, "wilson95": [0.7639, 0.9911], "failures": {"grasp_miss": 1}, "sim_time_s_median": 25.01, "wall_s_total": 190.5, "seed0": 75500, "program": "programs5/tower.py", "sha256_16": {"program": "9da5e3ce79a75049", "lib5": "d64998767d8fd5b9"}}

@@ -1,0 +1,20 @@
+{
+ "robot": "so101",
+ "lib": "stock",
+ "task": "mug",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 14.73,
+ "wall_s_total": 150.5,
+ "seed0": 73500,
+ "program": "programs5/mug.py",
+ "sha256_16": {
+  "program": "5fbe246f636e477a",
+  "lib5": "d64998767d8fd5b9"
+ }
+}

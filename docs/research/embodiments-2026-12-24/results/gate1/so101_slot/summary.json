@@ -1,0 +1,20 @@
+{
+ "robot": "so101",
+ "lib": "stock",
+ "task": "slot",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 20.4,
+ "wall_s_total": 126.8,
+ "seed0": 72500,
+ "program": "programs5/slot.py",
+ "sha256_16": {
+  "program": "58cb1d799e54b6e1",
+  "lib5": "d64998767d8fd5b9"
+ }
+}

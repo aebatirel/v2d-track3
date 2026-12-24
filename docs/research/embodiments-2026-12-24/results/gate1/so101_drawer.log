@@ -1,0 +1,21 @@
+seed 76500: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 36.92 drawer_open_mm 0.0 marker_in True marker_yaw_deg 13.6 cabinet_shift_mm 0.2 cabinet_turn_deg 0.1 
+seed 76501: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.41 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 1.0 cabinet_turn_deg 0.4 
+seed 76502: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.38 drawer_open_mm -0.5 marker_in True marker_yaw_deg 1.5 cabinet_shift_mm 5.3 cabinet_turn_deg 2.2 
+seed 76503: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.91 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 1.0 cabinet_turn_deg 0.5 
+seed 76504: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.87 drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 5.3 cabinet_turn_deg 2.1 
+seed 76505: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.34 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.4 cabinet_shift_mm 4.1 cabinet_turn_deg 2.1 
+seed 76506: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 37.64 drawer_open_mm -0.4 marker_in True marker_yaw_deg 1.0 cabinet_shift_mm 1.1 cabinet_turn_deg 0.5 
+seed 76507: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.37 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 4.5 cabinet_turn_deg 2.1 
+seed 76508: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.4 drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.3 cabinet_shift_mm 3.7 cabinet_turn_deg 1.6 
+seed 76509: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.34 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 2.8 cabinet_turn_deg 1.3 
+seed 76510: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.65 drawer_open_mm -0.9 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 2.2 cabinet_turn_deg 1.0 
+seed 76511: cabinet_moved  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 37.97 drawer_open_mm -0.9 marker_in True marker_yaw_deg 0.6 cabinet_shift_mm 12.1 cabinet_turn_deg 5.1 
+seed 76512: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.02 drawer_open_mm -0.3 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 3.1 cabinet_turn_deg 1.4 
+seed 76513: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.41 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.6 cabinet_shift_mm 3.6 cabinet_turn_deg 1.7 
+seed 76514: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.57 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 3.4 cabinet_turn_deg 1.1 
+seed 76515: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.75 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.4 cabinet_shift_mm 1.9 cabinet_turn_deg 0.9 
+seed 76516: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.2 drawer_open_mm -0.9 marker_in True marker_yaw_deg 1.2 cabinet_shift_mm 11.9 cabinet_turn_deg 4.6 
+seed 76517: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.07 drawer_open_mm -0.4 marker_in True marker_yaw_deg 1.1 cabinet_shift_mm 2.2 cabinet_turn_deg 1.0 
+seed 76518: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.3 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 1.9 cabinet_turn_deg 1.0 
+seed 76519: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 38.54 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 5.5 cabinet_turn_deg 2.3 
+{"robot": "so101", "lib": "stock", "task": "drawer", "n": 20, "successes": 19, "wilson95": [0.7639, 0.9911], "failures": {"cabinet_moved": 1}, "sim_time_s_median": 38.38, "wall_s_total": 210.6, "seed0": 76500, "program": "programs5/drawer.py", "sha256_16": {"program": "441fa593ccebdea1", "lib5": "d64998767d8fd5b9"}}
