@@ -49,7 +49,7 @@ def error_kind(r):
     cls = m.group(1) if m else 'unknown'
     if cls == 'ValueError' and 'is outside its range: it is in' in e:
         return 'v5 range check'
-    if cls == 'TypeError' and re.search(r'must be (one number|a number|an xy point)|is one part, not a list', e):
+    if cls == 'TypeError' and re.search(r'must be (one number|a number|an? \w+)|is one part, not a list', e):
         return 'v5 type check'
     return cls
 
