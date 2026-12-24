@@ -1,0 +1,6 @@
+seed 98103: perception  toy_in True lid_dz_mm -37.6 lid_tilt_deg 0.0 lid_yaw_err_deg 17.1 box_shift_mm 152.2 sim_time_s 29.78
+seed 98100: perception  toy_in True lid_dz_mm -72.6 lid_tilt_deg 0.0 lid_yaw_err_deg 15.6 box_shift_mm 271.0 sim_time_s 29.56
+seed 98101: perception  toy_in False lid_dz_mm -36.5 lid_tilt_deg 0.1 lid_yaw_err_deg 10.3 box_shift_mm 14.7 sim_time_s 26.21
+seed 98102: dropped  toy_in False lid_dz_mm -26.9 lid_tilt_deg 23.8 lid_yaw_err_deg 15.3 box_shift_mm 2.6 sim_time_s 37.38
+seed 98105: perception  toy_in True lid_dz_mm -73.4 lid_tilt_deg 0.0 lid_yaw_err_deg 42.8 box_shift_mm 148.1 sim_time_s 28.08
+seed 98104: perception  toy_in False lid_dz_mm -39.6 lid_tilt_deg 0.1 lid_yaw_err_deg 11.6 box_shift_mm 21.5 sim_time_s 26.44

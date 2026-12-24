@@ -16,3 +16,7 @@ seed 99214: dropped  on_both False gap_mm 12.2 plank_tilt_deg 0.0 max_pillar_til
 seed 99215: time_limit  on_both False gap_mm -31.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.1 sim_time_s 58.78
 seed 99217: perception  on_both False gap_mm 74.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 27.0
 seed 99216: toppled  on_both False gap_mm 50.7 plank_tilt_deg 10.1 max_pillar_tilt_deg 90.0 sim_time_s 56.39
+seed 99219: perception  on_both False gap_mm 100.3 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 25.48
+seed 99218: time_limit  on_both False gap_mm 8.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.27
+seed 99220: toppled  on_both False gap_mm 44.5 plank_tilt_deg 6.9 max_pillar_tilt_deg 90.0 sim_time_s 54.57
+seed 99221: OK  on_both True gap_mm 62.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 57.1
