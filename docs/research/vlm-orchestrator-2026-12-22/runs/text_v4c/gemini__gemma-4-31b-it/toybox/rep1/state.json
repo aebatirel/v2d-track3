@@ -339,6 +339,55 @@
     "perception": 1,
     "grasp_miss": 1
    }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 16147,
+    "completion_tokens": 3801,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2452
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 104.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 132: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 12232,
+    "completion_tokens": 2852,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1589
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 79.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 12,
+    "perception": 1,
+    "crash": 7
+   }
   }
  ],
  "started": "2026-12-24 08:55:02",
@@ -347,5 +396,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 2
+ "submits": 3
 }
