@@ -1,0 +1,92 @@
+TEST on the 3 practice scenes: 1/3 succeeded.
+
+Practice scene 1: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":40.43,"on_both":false,"gap_mm":-29.8,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":90.0}
+Trace of your run (28 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1451, -0.0755], 'top': 0.0159, 'length': 0.1294, 'width': 0.0275, 'n': 2640, 'inside_size': [0.122, 0.061]}, {'kind': 'block', 'center': [0.1292, -0.1729], 'top': 0.0457, 'length': 0.0368, 'width': 0.0305, 'n': 1090}, {'kind': 'block', 'center': [0.187, 0.0122], 'top': 0.046, 'length': 0.0383, 'width': 0.0297, 'n': 951}], 'skipped_hanging': 0, 'robot_points_dropped': 15662}
+t=0.3 step "perception" done {'dt': 0.0, 'z_pillar': 0.046, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "clear_plank" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': -27.5, 'turn_deg': 0.0}
+t=4.2 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0249, 'width_from_gap_mm': None, 'planned_width_mm': 27.5, 'track_err_mm': 7.8}
+t=4.2 pick_back_off {'attempt': 0, 'closed': False}
+t=7.0 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1431, -0.0732], 'top': 0.0159, 'length': 0.1296, 'width': 0.0276, 'n': 2621, 'inside_size': [0.123, 0.06]}, {'kind': 'block', 'center': [0.1291, -0.1729], 'top': 0.046, 'length': 0.037, 'width': 0.0305, 'n': 1097}, {'kind': 'block', 'center': [0.187, 0.0121], 'top': 0.0461, 'length': 0.0385, 'width': 0.0301, 'n': 950}], 'skipped_hanging': 0, 'robot_points_dropped': 15658}
+t=7.0 pick_for {'attempt': 1, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': 242.9, 'turn_deg': 0.0}
+t=10.9 pick {'attempt': 1, 'held': True, 'closed': True, 'gap': 0.0294, 'width_from_gap_mm': 28.0, 'planned_width_mm': 27.6, 'track_err_mm': 0.8}
+t=13.9 check_holding {'ok': True, 'gap_mm': 28.5, 'gap_at_grasp_mm': 29.4, 'margin_mm': 4.9, 'track_mm': 1.3}
+t=16.0 lower {'target': [0.12, 0.12, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.4}
+t=16.0 put {'place': 'at', 'xy': [0.12, 0.12], 'seated': None}
+t=16.8 let_go {'gap_mm': 53.3, 'relaxed': False}
+t=19.5 step "clear_plank" done {'dt': 19.23, 'tcp': [-0.0395, 0.1151, 0.1448], 'track_mm': 1.1, 'gap_mm': 17.0}
+t=19.5 step "move_pillar_1" begins
+t=19.5 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 3.7, 'turn_deg': 0.0}
+t=23.5 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0257, 'width_from_gap_mm': None, 'planned_width_mm': 29.7, 'track_err_mm': 1.2}
+t=23.5 pick_back_off {'attempt': 0, 'closed': False}
+t=26.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1228, 0.1167], 'top': 0.0165, 'length': 0.1299, 'width': 0.0284, 'n': 1816, 'inside_size': [0.12, 0.067]}, {'kind': 'block', 'center': [0.1291, -0.1729], 'top': 0.0456, 'length': 0.0368, 'width': 0.0299, 'n': 1086}, {'kind': 'block', 'center': [0.2059, 0.0411], 'top': 0.0328, 'length': 0.0438, 'width': 0.0284, 'n': 995}], 'skipped_hanging': 0, 'robot_points_dropped': 15682}
+t=26.3 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 281.3, 'turn_deg': 0.0}
+t=30.3 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.032, 'width_from_gap_mm': 30.1, 'planned_width_mm': 28.4, 'track_err_mm': 10.9}
+t=30.3 pick_back_off {'attempt': 1, 'closed': True}
+t=33.6 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1224, 0.1171], 'top': 0.0162, 'length': 0.13, 'width': 0.0285, 'n': 1837, 'inside_size': [0.12, 0.067]}, {'kind': 'block', 'center': [0.1291, -0.1728], 'top': 0.046, 'length': 0.0368, 'width': 0.0305, 'n': 1097}, {'kind': 'block', 'center': [0.2047, 0.0381], 'top': 0.0325, 'length': 0.0441, 'width': 0.0283, 'n': 992}], 'skipped_hanging': 0, 'robot_points_dropped': 15673}
+t=33.6 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 10.5, 'turn_deg': 0.0}
+t=37.6 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0238, 'width_from_gap_mm': None, 'planned_width_mm': 28.3, 'track_err_mm': 11.8}
+t=37.6 pick_back_off {'attempt': 2, 'closed': False}
+t=40.4 step "move_pillar_1" FAILED: grasp_miss {'dt': 20.9, 'tcp': [-0.0399, 0.1152, 0.145], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":19.0,"on_both":false,"gap_mm":116.0,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":90.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1258, -0.1313], 'top': 0.0171, 'length': 0.1195, 'width': 0.0232, 'n': 2332, 'inside_size': [0.097, 0.081]}, {'kind': 'block', 'center': [0.1953, -0.0935], 'top': 0.0399, 'length': 0.0315, 'width': 0.0272, 'n': 858}, {'kind': 'block', 'center': [0.1063, 0.0605], 'top': 0.0401, 'length': 0.0368, 'width': 0.029, 'n': 780}], 'skipped_hanging': 0, 'robot_points_dropped': 15685}
+t=0.3 step "perception" done {'dt': 0.0, 'z_pillar': 0.0401, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "clear_plank" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': -46.2, 'turn_deg': 0.0}
+t=3.5 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0195, 'width_from_gap_mm': None, 'planned_width_mm': 23.2, 'track_err_mm': None}
+t=3.5 pick_back_off {'attempt': 0, 'closed': False}
+t=6.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1113, -0.1154], 'top': 0.0167, 'length': 0.1199, 'width': 0.0232, 'n': 2238, 'inside_size': [0.097, 0.081]}, {'kind': 'block', 'center': [0.1953, -0.0935], 'top': 0.0396, 'length': 0.0313, 'width': 0.027, 'n': 856}, {'kind': 'block', 'center': [0.1063, 0.0613], 'top': 0.0391, 'length': 0.0369, 'width': 0.0287, 'n': 777}], 'skipped_hanging': 0, 'robot_points_dropped': 15575}
+t=6.3 pick_for {'attempt': 1, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': 74.0, 'turn_deg': 0.0}
+t=10.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0192, 'width_from_gap_mm': None, 'planned_width_mm': 23.2, 'track_err_mm': 1.2}
+t=10.2 pick_back_off {'attempt': 1, 'closed': False}
+t=13.0 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1078, -0.1192], 'top': 0.0275, 'length': 0.12, 'width': 0.0133, 'n': 1619, 'inside_size': [0.103, 0.062]}, {'kind': 'block', 'center': [0.195, -0.0938], 'top': 0.0397, 'length': 0.0314, 'width': 0.027, 'n': 855}, {'kind': 'block', 'center': [0.1065, 0.0611], 'top': 0.0403, 'length': 0.0368, 'width': 0.0292, 'n': 782}], 'skipped_hanging': 0, 'robot_points_dropped': 15631}
+t=13.0 pick_for {'attempt': 2, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': -47.9, 'turn_deg': 0.0}
+t=16.2 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0094, 'width_from_gap_mm': None, 'planned_width_mm': 13.3, 'track_err_mm': None}
+t=16.2 pick_back_off {'attempt': 2, 'closed': False}
+t=19.0 step "clear_plank" FAILED: grasp_miss {'dt': 18.7, 'tcp': [-0.0413, 0.1144, 0.1449], 'track_mm': 2.5, 'gap_mm': 17.1}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"sim_time_s":57.33,"on_both":true,"gap_mm":41.4,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (40 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1186, -0.1459], 'top': 0.014, 'length': 0.1302, 'width': 0.0267, 'n': 2958, 'inside_size': [0.107, 0.089]}, {'kind': 'block', 'center': [0.1861, -0.1163], 'top': 0.038, 'length': 0.0343, 'width': 0.0283, 'n': 805}, {'kind': 'block', 'center': [0.1946, 0.0532], 'top': 0.0376, 'length': 0.0356, 'width': 0.0285, 'n': 721}], 'skipped_hanging': 0, 'robot_points_dropped': 15613}
+t=0.3 step "perception" done {'dt': 0.0, 'z_pillar': 0.0376, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "clear_plank" begins
+t=0.3 pick_for {'attempt': 0, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': -50.9, 'turn_deg': 0.0}
+t=3.5 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0225, 'width_from_gap_mm': None, 'planned_width_mm': 26.7, 'track_err_mm': None}
+t=3.5 pick_back_off {'attempt': 0, 'closed': False}
+... (10 events left out) ...
+t=23.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0423, 'width_from_gap_mm': 38.3, 'planned_width_mm': 28.5, 'track_err_mm': 0.4}
+t=25.2 check_holding {'ok': True, 'gap_mm': 42.3, 'gap_at_grasp_mm': 42.3, 'margin_mm': 17.8, 'track_mm': 2.5}
+t=27.3 lower {'target': [0.2, -0.04, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.3}
+t=27.3 put {'place': 'at', 'xy': [0.2, -0.04], 'seated': None}
+t=28.1 let_go {'gap_mm': 54.3, 'relaxed': False}
+t=30.8 step "move_pillar_1" done {'dt': 11.38, 'tcp': [-0.0402, 0.1152, 0.1451], 'track_mm': 1.3, 'gap_mm': 17.0}
+t=30.8 step "move_pillar_2" begins
+t=30.8 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -32.0, 'turn_deg': 0.0}
+t=34.8 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0348, 'width_from_gap_mm': 32.3, 'planned_width_mm': 28.3, 'track_err_mm': 0.6}
+t=37.4 check_holding {'ok': True, 'gap_mm': 34.8, 'gap_at_grasp_mm': 34.8, 'margin_mm': 10.6, 'track_mm': 1.4}
+t=39.5 lower {'target': [0.2, 0.04, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.3}
+t=39.5 put {'place': 'at', 'xy': [0.2, 0.04], 'seated': None}
+t=40.3 let_go {'gap_mm': 54.0, 'relaxed': False}
+t=43.0 step "move_pillar_2" done {'dt': 12.17, 'tcp': [-0.0399, 0.1153, 0.1451], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=43.0 step "place_plank" begins
+t=43.0 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1165, 0.1175], 'top': 0.015, 'length': 0.1313, 'width': 0.0281, 'n': 1756, 'inside_size': [0.118, 0.075]}, {'kind': 'block', 'center': [0.1951, -0.0403], 'top': 0.0383, 'length': 0.0352, 'width': 0.0289, 'n': 768}, {'kind': 'block', 'center': [0.1975, 0.0388], 'top': 0.0387, 'length': 0.0352, 'width': 0.0274, 'n': 739}], 'skipped_hanging': 0, 'robot_points_dropped': 15641}
+t=43.0 pick_for {'attempt': 0, 'kind': 'tray', 'ok': True, 'reason': None, 'az_deg': 45.2, 'turn_deg': -62.0}
+t=46.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0319, 'width_from_gap_mm': 29.9, 'planned_width_mm': 28.1, 'track_err_mm': None}
+t=49.8 check_holding {'ok': True, 'gap_mm': 31.0, 'gap_at_grasp_mm': 31.9, 'margin_mm': 6.9, 'track_mm': 1.7}
+t=53.8 lower {'target': [0.2, 0.0, 0.0396], 'drop_mm': 38.0, 'T': 3.8, 'seated': True, 'offset_mm': [0.0, -0.1], 'worst_mm': 0.9, 'searches': 0, 'track_mm': 0.2}
+t=53.8 put {'place': 'at', 'xy': [0.2, 0.0], 'seated': True}
+t=54.6 let_go {'gap_mm': 53.7, 'relaxed': False}
+t=57.3 step "place_plank" done {'dt': 14.36, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+Budget left: 2 tests, 5 submissions, 6 replies.

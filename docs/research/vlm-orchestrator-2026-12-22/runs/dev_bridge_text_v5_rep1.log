@@ -17,3 +17,11 @@
     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
   reply 5: TEST 2/3  tokens in 20765 out 4226
 [gemini/gemma-4-31b-it bridge text_v5 rep1] reply 6: calling the model
+  reply 6: TEST 0/3  tokens in 20956 out 6305
+[gemini/gemma-4-31b-it bridge text_v5 rep1] reply 7: calling the model
+  model call failed (attempt 1): 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\n* Quota exceeded for metric: generativelanguage.goo
+  reply 7: TEST 0/3  tokens in 20385 out 5313
+[gemini/gemma-4-31b-it bridge text_v5 rep1] reply 8: calling the model
