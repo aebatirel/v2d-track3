@@ -1,0 +1,22 @@
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 105.3,
+ "workers": 1,
+ "config": {
+  "task": "kit:lid",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/lid.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 91300
+ }
+}

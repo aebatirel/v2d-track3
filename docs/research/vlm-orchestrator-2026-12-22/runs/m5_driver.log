@@ -51,3 +51,5 @@
 2026-12-24T13:28:22Z dev corner text_v5 rep3: start
 2026-12-24T14:05:09Z dev bridge text_v4c rep2: done, 10 tests, 5 submits, best reply 15
 2026-12-24T14:05:09Z final bridge text_v4c rep2: start
+2026-12-24T14:10:42Z final bridge text_v4c rep2: 0/100 {'unreachable': 66, 'grasp_miss': 10, 'perception': 24}
+2026-12-24T14:10:42Z dev corner text_v4c rep2: start

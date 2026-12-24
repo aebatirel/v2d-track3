@@ -6187,3 +6187,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   lid, slot, pour 5/5. Paired comparison on fresh scenes next.
 - [M] Milestone 6, old robot on the fresh scenes so far: tower 20/20, drawer 18/20 (cabinet_moved 2, as many as the
   smooth robot), sorter 20/20, rack 20/20.
+
+## 2026-12-24 14:15 UTC — milestone 6 done: smooth motion holds on fresh scenes
+- [M] Fresh scenes (base+300..319), each robot once, code frozen: old 157/160 (drawer 18, mug 19), smooth 156/160 (drawer 18, mug
+  18). Median time per scene -31 %, total 3854 -> 2710 s; still -53 % median, 1255 -> 644 s total. H15, H16 (narrowly), H17 hold.
+- Only-smooth failure: mug 93304, refused before moving (place just out of reach with the grasp chosen). Not tuned for.
+- Peak acceleration not lower (sorter, lid higher). Computing from picture to next move 0.00-0.68 s CPU on three scenes, more than
+  the motion still queued on some: a real arm would sometimes pause.
+- Written up in results/README.md. Milestone 5: bridge text_v4c rep2 is being scored.

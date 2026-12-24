@@ -366,3 +366,41 @@ Command: `bash gates5.sh <suffix>` (kit tasks through `sim.run_trials` from the 
 
 All eight gates passed (>= 18/20); the library is frozen as v5 at the commit that adds this section. Only now are the
 sealed milestone-5 tasks (`sealed/m5_tasks/`, committed unread at 14316111) read, and their texts written.
+
+## Milestone 6: smooth motion (2026-12-24)
+
+**The same eight programs run about 30 % faster with the same reliability: 156/160 on fresh scenes, against 157/160 for
+the old stop-and-go robot.** `smooth6.py` replaces only the robot layer; library v5 and the programs are unchanged.
+
+Fresh scenes: seeds base+300 to +319, never used before, each robot run once, `smooth6.py` frozen first (2638adee; hashes in
+`results/m6/fresh1.sha256`, checked again after the run). Command: `bash results/m6/fresh.sh`, then
+`python3 m6_compare.py fresh1 fresh1`. This container, CPU only, $0, no model calls. All numbers [M], simulation.
+Success is old / smooth out of 20; the rest are medians over the fresh scenes, old → smooth. The changes in % are medians
+of the scene-by-scene ratios.
+
+| task | dev success | fresh success | time, s | change | still, s | change | stops | home | peak speed, rad/s | peak acc., rad/s² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tower | 20 / 20 | 20 / 20 | 24.6 → 15.0 | -39 % | 7.4 → 2.8 | -64 % | 20 → 8 | 3 → 2 | 3.5 → 3.5 | 37 → 38 |
+| drawer | 19 / 19 | 18 / 18 | 38.2 → 25.2 | -34 % | 12.9 → 5.4 | -58 % | 23 → 14 | 4 → 2 | 3.7 → 3.7 | 33 → 33 |
+| sorter | 20 / 20 | 20 / 20 | 28.2 → 17.2 | -38 % | 10.2 → 4.8 | -54 % | 23 → 11 | 3 → 2 | 3.9 → 3.9 | 43 → 53 |
+| rack | 20 / 20 | 20 / 20 | 21.9 → 17.3 | -21 % | 7.1 → 4.7 | -34 % | 13 → 9 | 2 → 2 | 5.0 → 4.0 | 505 → 202 |
+| mug | 20 / 20 | 19 / 18 | 13.9 → 10.6 | -23 % | 3.8 → 2.4 | -36 % | 8 → 6 | 2 → 2 | 3.0 → 3.0 | 44 → 48 |
+| lid | 20 / 20 | 20 / 20 | 25.8 → 17.0 | -34 % | 7.3 → 3.2 | -57 % | 19 → 8 | 3 → 2 | 3.1 → 3.0 | 113 → 184 |
+| slot | 20 / 20 | 20 / 20 | 20.1 → 16.2 | -19 % | 9.4 → 6.8 | -27 % | 14 → 11 | 2 → 2 | 2.7 → 3.0 | 34 → 31 |
+| pour | 20 / 20 | 20 / 20 | 20.5 → 16.5 | -20 % | 4.8 → 2.4 | -50 % | 13 → 9 | 2 → 2 | 6.5 → 3.9 | 652 → 226 |
+| **total** | **159 / 159** | **157 / 156** | | | | | | | | |
+
+- **H15 holds** (time −25 % or better; falsified above −10 %): median over the 160 scenes −31 %, total time 3854 → 2710 s
+  (−30 %). By task −19 to −39 %; rack, mug, slot and pour are each under 25 %.
+- **H16 holds, narrowly** (standing still −50 % or better; falsified above −25 %): median −53 %, but total 1255 → 644 s is
+  −49 %. Rack, mug and slot save only 27–36 %.
+- **H17 holds** (at most 5 lower, no task under 18/20): one lower in total, lowest task 18/20.
+- **Paired failures.** Three scenes fail on both robots (drawer 96305, 96309, mug 93314). One fails only on the smooth robot
+  (mug 93304): it refused before moving, because the grasp it chose put the tray just out of reach. The two robots' pictures differ
+  by 0.1° in the handle's direction there, and they chose different grasps. One scene is no evidence of a real difference.
+- **Not softer.** Peak joint speed is about the same. Peak acceleration falls on rack and pour, but rises on sorter and lid. The
+  gain is fewer stops and no waiting, not gentler motion.
+
+Limits: simulation only. The scenes are new, the tasks are the ones it was developed on. Computing costs no simulated time; measured on
+three scenes (`probes/m6_think_time.py`), it takes 0.00–0.68 s of CPU time from a picture to the next move, while 0–0.47 s of motion is
+still queued, so a real arm would sometimes pause for a few tenths of a second. Gemma's programs have not run on it yet.
