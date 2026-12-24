@@ -1,0 +1,42 @@
+seed 90300: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90301: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90302: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90303: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90304: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90305: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90306: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90307: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90308: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90309: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90310: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90311: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90312: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90313: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90314: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90315: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90316: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90317: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90318: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90319: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 94.7,
+ "workers": 1,
+ "config": {
+  "task": "kit:pour",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/pour.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 90300
+ }
+}

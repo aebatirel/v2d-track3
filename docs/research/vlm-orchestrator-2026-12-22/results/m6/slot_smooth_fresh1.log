@@ -1,0 +1,42 @@
+seed 92300: OK  seat_height_mm -0.0 cross_err_deg 1.2 b_tilt_deg 0.0 slot_err_mm 0.4
+seed 92301: OK  seat_height_mm -0.0 cross_err_deg 1.1 b_tilt_deg 0.0 slot_err_mm 0.7
+seed 92302: OK  seat_height_mm -0.0 cross_err_deg 0.1 b_tilt_deg 0.0 slot_err_mm 0.8
+seed 92303: OK  seat_height_mm -0.0 cross_err_deg 0.6 b_tilt_deg 0.0 slot_err_mm 1.0
+seed 92304: OK  seat_height_mm -0.0 cross_err_deg 0.3 b_tilt_deg 0.0 slot_err_mm 1.0
+seed 92305: OK  seat_height_mm -0.0 cross_err_deg 0.5 b_tilt_deg 0.0 slot_err_mm 1.0
+seed 92306: OK  seat_height_mm -0.0 cross_err_deg 1.6 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92307: OK  seat_height_mm -0.0 cross_err_deg 0.8 b_tilt_deg 0.0 slot_err_mm 0.2
+seed 92308: OK  seat_height_mm -0.0 cross_err_deg 1.0 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92309: OK  seat_height_mm -0.0 cross_err_deg 0.9 b_tilt_deg 0.0 slot_err_mm 0.7
+seed 92310: OK  seat_height_mm -0.0 cross_err_deg 0.6 b_tilt_deg 0.0 slot_err_mm 0.7
+seed 92311: OK  seat_height_mm -0.0 cross_err_deg 0.5 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92312: OK  seat_height_mm -0.0 cross_err_deg 0.6 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92313: OK  seat_height_mm -0.0 cross_err_deg 1.5 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92314: OK  seat_height_mm -0.0 cross_err_deg 1.0 b_tilt_deg 0.0 slot_err_mm 0.5
+seed 92315: OK  seat_height_mm -0.0 cross_err_deg 0.9 b_tilt_deg 0.0 slot_err_mm 0.9
+seed 92316: OK  seat_height_mm 0.0 cross_err_deg 0.6 b_tilt_deg 0.1 slot_err_mm 0.1
+seed 92317: OK  seat_height_mm -0.0 cross_err_deg 1.0 b_tilt_deg 0.0 slot_err_mm 0.6
+seed 92318: OK  seat_height_mm -0.0 cross_err_deg 1.0 b_tilt_deg 0.0 slot_err_mm 0.6
+seed 92319: OK  seat_height_mm -0.0 cross_err_deg 1.2 b_tilt_deg 0.0 slot_err_mm 0.6
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 72.0,
+ "workers": 1,
+ "config": {
+  "task": "kit:slot",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/slot.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 92300
+ }
+}

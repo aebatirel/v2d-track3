@@ -6167,3 +6167,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   hides part of the rack. Fix on its branch (`lib_changed/`, 6 lines). lib5 stays frozen for milestone 5.
 - Limits it states: the robot layer (~500 lines) was tuned on these eight tasks; no new task; ideal gravity
   compensation, no joint speed limits; simulation only. Its next step waits for the owner.
+
+## 2026-12-24 13:56 UTC — owner: smooth motion on the UR5e before the rack; milestone 6 numbers
+- Owner's answer to "fix the rack, or add the smooth motion first?": "Add smooth motion first". Passed on to the UR5e
+  session with the lessons from smooth6.py. Its plan also quotes the owner asking there for an unseen task; that test
+  needs its robot layer frozen, so I asked it to finish that first and to build the smooth layer in a new file.
+- [M] Development scenes complete, old 159/160, smooth 159/160. Median time per scene: tower -40 %, drawer -34, sorter
+  -37, rack -21, mug -22, lid -34, slot -20, pour -19. Standing still: -64, -59, -54, -37, -34, -57, -28, -51 %.
+- [M] Fresh scenes, smooth robot: tower 20, drawer 18 (cabinet_moved 2), sorter 20, rack 20, mug 18 (unreachable 1,
+  dropped 1), lid 20, slot 20, pour 20 of 20 = 156/160. The old robot on the same scenes is running.

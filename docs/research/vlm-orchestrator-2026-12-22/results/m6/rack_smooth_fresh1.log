@@ -1,0 +1,42 @@
+seed 94300: OK  slot 2 lean_deg 12.6 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 19.1
+seed 94301: OK  slot 2 lean_deg 14.3 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.76
+seed 94302: OK  slot 2 lean_deg 12.2 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 19.42
+seed 94303: OK  slot 0 lean_deg 14.6 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.56
+seed 94304: OK  slot 2 lean_deg 7.0 yaw_deg 0.3 bottom_mm 0.3 sim_time_s 19.2
+seed 94305: OK  slot 2 lean_deg 20.0 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 18.08
+seed 94306: OK  slot 2 lean_deg 8.2 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 17.88
+seed 94307: OK  slot 1 lean_deg 15.1 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.97
+seed 94308: OK  slot 2 lean_deg 3.8 yaw_deg 4.0 bottom_mm 0.1 sim_time_s 18.72
+seed 94309: OK  slot 2 lean_deg 8.9 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.16
+seed 94310: OK  slot 2 lean_deg 13.0 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 19.71
+seed 94311: OK  slot 2 lean_deg 16.7 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 19.8
+seed 94312: OK  slot 2 lean_deg 15.0 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 18.15
+seed 94313: OK  slot 0 lean_deg 16.2 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.47
+seed 94314: OK  slot 2 lean_deg 9.8 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 17.3
+seed 94315: OK  slot 1 lean_deg 16.4 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 17.74
+seed 94316: OK  slot 3 lean_deg 14.7 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 19.64
+seed 94317: OK  slot 0 lean_deg 15.5 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.48
+seed 94318: OK  slot 2 lean_deg 7.9 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 17.53
+seed 94319: OK  slot 1 lean_deg 17.5 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.1
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 117.7,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/rack.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 94300
+ }
+}

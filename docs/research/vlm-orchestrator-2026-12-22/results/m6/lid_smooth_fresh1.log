@@ -1,0 +1,42 @@
+seed 91300: OK  seat_offset_mm 2.2 seat_tilt_deg 0.0 aside_err_mm 1.4
+seed 91301: OK  seat_offset_mm 1.6 seat_tilt_deg 0.0 aside_err_mm 5.2
+seed 91302: OK  seat_offset_mm 0.4 seat_tilt_deg 0.0 aside_err_mm 1.6
+seed 91303: OK  seat_offset_mm 2.6 seat_tilt_deg 0.0 aside_err_mm 2.2
+seed 91304: OK  seat_offset_mm 2.9 seat_tilt_deg 0.0 aside_err_mm 2.2
+seed 91305: OK  seat_offset_mm 1.7 seat_tilt_deg 0.0 aside_err_mm 3.2
+seed 91306: OK  seat_offset_mm 1.1 seat_tilt_deg 0.0 aside_err_mm 1.5
+seed 91307: OK  seat_offset_mm 0.8 seat_tilt_deg 0.0 aside_err_mm 2.3
+seed 91308: OK  seat_offset_mm 2.1 seat_tilt_deg 0.0 aside_err_mm 1.1
+seed 91309: OK  seat_offset_mm 1.0 seat_tilt_deg 0.0 aside_err_mm 2.9
+seed 91310: OK  seat_offset_mm 0.9 seat_tilt_deg 0.0 aside_err_mm 1.8
+seed 91311: OK  seat_offset_mm 1.4 seat_tilt_deg 0.0 aside_err_mm 2.4
+seed 91312: OK  seat_offset_mm 1.7 seat_tilt_deg 0.0 aside_err_mm 3.1
+seed 91313: OK  seat_offset_mm 2.7 seat_tilt_deg 0.0 aside_err_mm 1.1
+seed 91314: OK  seat_offset_mm 2.7 seat_tilt_deg 0.0 aside_err_mm 3.1
+seed 91315: OK  seat_offset_mm 0.9 seat_tilt_deg 0.0 aside_err_mm 3.0
+seed 91316: OK  seat_offset_mm 2.7 seat_tilt_deg 0.0 aside_err_mm 1.7
+seed 91317: OK  seat_offset_mm 2.2 seat_tilt_deg 0.0 aside_err_mm 2.0
+seed 91318: OK  seat_offset_mm 1.1 seat_tilt_deg 0.0 aside_err_mm 1.0
+seed 91319: OK  seat_offset_mm 0.7 seat_tilt_deg 0.0 aside_err_mm 1.6
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 83.2,
+ "workers": 1,
+ "config": {
+  "task": "kit:lid",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/lid.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 91300
+ }
+}

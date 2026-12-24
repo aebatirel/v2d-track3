@@ -1,0 +1,25 @@
+{
+ "n": 20,
+ "successes": 18,
+ "success_rate": 0.9,
+ "wilson95": [
+  0.699,
+  0.9721
+ ],
+ "failures": {
+  "unreachable": 1,
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 68.7,
+ "workers": 1,
+ "config": {
+  "task": "kit:mug",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/mug.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 93300
+ }
+}

@@ -1,0 +1,45 @@
+seed 93300: OK  place_err_mm 2.1 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 11.68
+seed 93301: OK  place_err_mm 14.7 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 10.46
+seed 93302: OK  place_err_mm 6.7 handle_err_deg 1.5 tilt_deg 0.0 sim_time_s 11.68
+seed 93303: OK  place_err_mm 7.8 handle_err_deg 0.9 tilt_deg 0.0 sim_time_s 10.11
+seed 93304: unreachable  place_err_mm 223.4 handle_err_deg 149.4 tilt_deg 0.0 sim_time_s 0.38
+seed 93305: OK  place_err_mm 3.5 handle_err_deg 1.3 tilt_deg 0.0 sim_time_s 12.13
+seed 93306: OK  place_err_mm 9.9 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 10.72
+seed 93307: OK  place_err_mm 12.8 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 10.43
+seed 93308: OK  place_err_mm 15.6 handle_err_deg 0.3 tilt_deg 0.0 sim_time_s 11.32
+seed 93309: OK  place_err_mm 14.9 handle_err_deg 1.8 tilt_deg 0.0 sim_time_s 11.44
+seed 93310: OK  place_err_mm 8.0 handle_err_deg 1.3 tilt_deg 0.0 sim_time_s 11.34
+seed 93311: OK  place_err_mm 7.8 handle_err_deg 0.8 tilt_deg 0.0 sim_time_s 11.25
+seed 93312: OK  place_err_mm 8.0 handle_err_deg 1.8 tilt_deg 0.0 sim_time_s 10.22
+seed 93313: OK  place_err_mm 4.5 handle_err_deg 2.9 tilt_deg 0.0 sim_time_s 10.68
+seed 93314: dropped  place_err_mm 28.3 handle_err_deg 30.9 tilt_deg 163.7 sim_time_s 8.52
+seed 93315: OK  place_err_mm 14.3 handle_err_deg 2.4 tilt_deg 0.0 sim_time_s 11.94
+seed 93316: OK  place_err_mm 5.0 handle_err_deg 2.1 tilt_deg 0.0 sim_time_s 11.1
+seed 93317: OK  place_err_mm 21.3 handle_err_deg 2.2 tilt_deg 0.0 sim_time_s 10.52
+seed 93318: OK  place_err_mm 13.5 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 9.94
+seed 93319: OK  place_err_mm 7.3 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 13.62
+{
+ "n": 20,
+ "successes": 18,
+ "success_rate": 0.9,
+ "wilson95": [
+  0.699,
+  0.9721
+ ],
+ "failures": {
+  "unreachable": 1,
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 68.7,
+ "workers": 1,
+ "config": {
+  "task": "kit:mug",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/mug.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 93300
+ }
+}
