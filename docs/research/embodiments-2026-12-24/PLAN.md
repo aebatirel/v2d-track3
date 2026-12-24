@@ -50,3 +50,16 @@ tower 5, drawer 6, sorter 7.
 1. `CONTRACT.md`: the robot calls with units and guarantees. 2. `AUDIT.md`: SO-101 assumptions with file and line.
 3. `embodiments/`: harness with `--robot so101|ur5e`, the UR5e layer (its core plays timed joint or tool paths that may
 start and end moving, for library v6). 4. Calibrate, freeze, gate. 5. `results/README.md`.
+
+## Amendment 1 (2026-12-24, after gate 1, before any new task exists): unseen tasks
+Owner: "Try an unseen task". Gate 1 used the tasks the layer was tuned on. Two tasks rather than one, because one says
+little.
+- **H5.** A program written and gated on the SO-101 alone runs unchanged on the UR5e at >= 18/20, with stock lib5 and
+  the layer frozen as in gate 1 (`ur5e.py` sha 8c3151e448a6b041). Falsified per task by < 18/20.
+- **Who builds them:** a separate agent, on the SO-101 only (brief: `unseen_task_brief.md`). It is told not to read this folder or
+  `sealed/m5_tasks/`. I do not see tasks or programs until they are committed with an SO-101 gate of >= 18/20.
+- **Run:** once, 20 scenes per task that the builder never used (79500-79519 and 79600-79619), UR5e and SO-101 on the
+  same scenes. No layer, library or program change between the builder's commit and this run. Diagnosis comes after, and any fix
+  needs new scenes.
+- If the SO-101 itself scores < 18/20 on those scenes, the task is reported but does not count for or against H5.
+- **Prediction:** both pass if they grip parts by their sides; a thin-edge pinch would fail, as in rack.

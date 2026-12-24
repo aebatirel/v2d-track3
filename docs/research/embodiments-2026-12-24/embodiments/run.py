@@ -63,7 +63,7 @@ def one(seed):
                           wall_limit=300, diagnostics=False, api='v2')
         else:
             import harness4
-            r = harness4.run_trial(os.path.join(SEALED, CFG['task'] + '.py'), seed, CFG['program'],
+            r = harness4.run_trial(CFG['task'] if CFG['task'].endswith('.py') else os.path.join(SEALED, CFG['task'] + '.py'), seed, CFG['program'],
                                    time_limit=CFG['time_limit'], wall_limit=300)
     except Exception as e:                             # crashes are failures, never hidden
         r = dict(success=False, failure='crash', error=repr(e), traceback=traceback.format_exc()[-2500:], log={})
@@ -83,7 +83,10 @@ def main():
     ap.add_argument('--time_limit', type=float, default=60)
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
-    assert 70000 <= a.seed0 < 78000, 'seeds 70000-77999 only (PLAN.md)'
+    assert 70000 <= a.seed0 < 80000, 'seeds 70000-79999 only (PLAN.md)'
+    if a.task.endswith('.py'):                         # a task module by path (harness4.py's contract)
+        a.task = os.path.abspath(a.task)
+        assert a.program, 'a task given by path needs --program'
     prog = os.path.abspath(a.program or os.path.join(PARENT, 'programs5', a.task + '.py'))
     CFG.update(robot=a.robot, lib=a.lib, task=a.task, program=prog, time_limit=a.time_limit)
     os.makedirs(a.out, exist_ok=True)
