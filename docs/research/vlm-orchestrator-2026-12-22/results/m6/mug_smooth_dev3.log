@@ -1,0 +1,42 @@
+seed 93100: OK  place_err_mm 10.8 handle_err_deg 4.4 tilt_deg 0.0 sim_time_s 11.51
+seed 93101: OK  place_err_mm 5.9 handle_err_deg 0.2 tilt_deg 0.0 sim_time_s 13.4
+seed 93102: OK  place_err_mm 15.3 handle_err_deg 1.0 tilt_deg 0.0 sim_time_s 11.09
+seed 93103: OK  place_err_mm 13.9 handle_err_deg 0.0 tilt_deg 0.0 sim_time_s 11.0
+seed 93104: OK  place_err_mm 19.1 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 11.94
+seed 93105: OK  place_err_mm 6.8 handle_err_deg 2.2 tilt_deg 0.0 sim_time_s 11.88
+seed 93106: OK  place_err_mm 14.6 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 10.39
+seed 93107: OK  place_err_mm 7.4 handle_err_deg 0.0 tilt_deg 0.0 sim_time_s 12.54
+seed 93108: OK  place_err_mm 13.2 handle_err_deg 0.7 tilt_deg 0.0 sim_time_s 11.76
+seed 93109: OK  place_err_mm 14.5 handle_err_deg 0.9 tilt_deg 0.0 sim_time_s 10.12
+seed 93110: OK  place_err_mm 16.0 handle_err_deg 3.0 tilt_deg 0.0 sim_time_s 11.22
+seed 93111: OK  place_err_mm 11.3 handle_err_deg 0.6 tilt_deg 0.0 sim_time_s 10.99
+seed 93112: OK  place_err_mm 9.8 handle_err_deg 2.1 tilt_deg 0.0 sim_time_s 11.58
+seed 93113: OK  place_err_mm 9.0 handle_err_deg 3.3 tilt_deg 0.0 sim_time_s 10.54
+seed 93114: OK  place_err_mm 13.4 handle_err_deg 1.1 tilt_deg 0.0 sim_time_s 12.97
+seed 93115: OK  place_err_mm 11.8 handle_err_deg 2.1 tilt_deg 0.0 sim_time_s 10.64
+seed 93116: OK  place_err_mm 23.7 handle_err_deg 3.0 tilt_deg 0.0 sim_time_s 11.1
+seed 93117: OK  place_err_mm 9.0 handle_err_deg 0.5 tilt_deg 0.0 sim_time_s 11.64
+seed 93118: OK  place_err_mm 25.8 handle_err_deg 2.5 tilt_deg 0.0 sim_time_s 11.48
+seed 93119: OK  place_err_mm 9.8 handle_err_deg 0.0 tilt_deg 0.0 sim_time_s 11.07
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 96.8,
+ "workers": 1,
+ "config": {
+  "task": "kit:mug",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/mug.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 93100
+ }
+}

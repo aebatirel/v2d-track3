@@ -47,3 +47,5 @@
 2026-12-24T13:25:23Z final toybox text_v5 rep2: 0/100 {'dropped': 1, 'unreachable': 15, 'box_moved': 3, 'perception': 77, 'grasp_miss': 1, 'too_wide': 3}
 2026-12-24T13:25:23Z final toybox text_v4c rep2: start
 2026-12-24T13:25:23Z dev stove text_v4c rep2: start
+2026-12-24T13:28:22Z final toybox text_v4c rep2: 0/100 {'perception': 36, 'unreachable': 30, 'crash': 34}
+2026-12-24T13:28:22Z dev corner text_v5 rep3: start

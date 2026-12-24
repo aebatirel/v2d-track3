@@ -1,0 +1,42 @@
+seed 97100: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.97
+seed 97101: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.93
+seed 97102: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 19.57
+seed 97103: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 19.45
+seed 97104: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.33
+seed 97105: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.87
+seed 97106: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.96
+seed 97107: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.4 sim_time_s 19.0
+seed 97108: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 17.43
+seed 97109: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 17.96
+seed 97110: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 19.25
+seed 97111: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 17.18
+seed 97112: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 19.94
+seed 97113: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.98
+seed 97114: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.53
+seed 97115: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.97
+seed 97116: OK  n_in 2 cube_in True cyl_in True box_shift_mm 3.9 sim_time_s 18.17
+seed 97117: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 16.4
+seed 97118: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 18.76
+seed 97119: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 17.3
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 203.9,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/sorter.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 97100
+ }
+}

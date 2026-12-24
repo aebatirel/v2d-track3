@@ -6141,3 +6141,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Fix: a short sideways step after the jaw opens is finished, and settled, before the next move. 96106, 96107 and slot
   92103 (failed in every version until now) succeed; 96110 still fails, as on the old robot. Gate restarted as `dev3`:
   `nice -n 19 bash results/m6/dev_rest.sh` (smooth, 8 tasks; then the old robot's five remaining tasks).
+
+## 2026-12-24 13:28 UTC — milestone 5 finals: bridge v5 7, toybox v5 0, toybox v4c 0
+- [M] bridge text_v5 rep3 7/100 (perception 35, time_limit 31, unreachable 10, toppled 9, dropped 6, not_spanning 2).
+  toybox text_v5 rep2 0/100 (perception 77, unreachable 15). toybox text_v4c rep2 0/100 (perception 36, crash 34,
+  unreachable 30). No scene hit the wall limit.
+- Near tasks on v5 so far: toybox 0, 0; bridge 23, 7. With one counted session left in each cell, H11 (near mean >= 50)
+  can no longer hold: even two finals of 100 would give 38. Whether it counts as falsified (below 20) is still open.
+- [M] Milestone 6, smooth robot (dev3): tower 20/20, drawer 19/20 (cabinet_moved 1), sorter 20/20, rack 20/20,
+  mug 20/20. Running: lid, slot, pour; then the old robot's rack, mug, lid, slot, pour.
