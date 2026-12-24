@@ -3,3 +3,11 @@ seed 87102: perception  back_gap_mm 50.9 side_gap_mm 181.5 box_turn_deg 37.8 sma
 seed 87103: perception  back_gap_mm 109.3 side_gap_mm 7.0 box_turn_deg 7.5 small_on False small_off_mm 175.0 sim_time_s 11.3
 seed 87101: unreachable  back_gap_mm 113.9 side_gap_mm 321.6 box_turn_deg 43.3 small_on False small_off_mm 437.8 sim_time_s 11.3
 seed 87105: perception  back_gap_mm 65.8 side_gap_mm 63.1 box_turn_deg 35.6 small_on False small_off_mm 196.8 sim_time_s 11.3
+seed 87104: perception  back_gap_mm 35.2 side_gap_mm 60.3 box_turn_deg 17.4 small_on False small_off_mm 229.7 sim_time_s 11.3
+seed 87106: perception  back_gap_mm 23.5 side_gap_mm 70.8 box_turn_deg 12.7 small_on False small_off_mm 247.5 sim_time_s 11.3
+seed 87107: perception  back_gap_mm 64.8 side_gap_mm 88.0 box_turn_deg 34.6 small_on False small_off_mm 231.8 sim_time_s 11.3
+seed 87109: unreachable  back_gap_mm 89.4 side_gap_mm 252.3 box_turn_deg 43.3 small_on False small_off_mm 371.5 sim_time_s 11.3
+seed 87111: unreachable  back_gap_mm 59.1 side_gap_mm 246.1 box_turn_deg 18.8 small_on False small_off_mm 396.7 sim_time_s 11.3
+seed 87112: perception  back_gap_mm 45.1 side_gap_mm 40.9 box_turn_deg 21.6 small_on False small_off_mm 218.6 sim_time_s 11.3
+seed 87110: not_cornered  back_gap_mm 148.1 side_gap_mm 206.7 box_turn_deg 34.3 small_on True small_off_mm 5.9 sim_time_s 31.31
+seed 87108: not_pushed  back_gap_mm 71.3 side_gap_mm 61.9 box_turn_deg 18.2 small_on True small_off_mm 8.5 sim_time_s 23.0
