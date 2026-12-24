@@ -1,0 +1,25 @@
+seed 99002: OK  on_both True gap_mm 48.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 42.38
+seed 99000: OK  on_both True gap_mm 51.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 42.15
+seed 99001: OK  on_both True gap_mm 50.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 42.53
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 10.7,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/bridge/rep5/program_4.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99000
+ }
+}
