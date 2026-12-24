@@ -13,6 +13,7 @@ sys.argv = sys.argv[:1]
 import run_vlm as R                                   # noqa: E402
 
 OUT = os.environ.get('PLUMB_OUT', '/tmp/m5_plumb')
+os.makedirs(OUT, exist_ok=True)
 for task in sorted(R.M5_TASKS):
     for lib, cond in (('5', 'text_v5'), ('4', 'text_v4c')):
         prog = f'{HERE}/probes/m5_plumb_v{lib}.py'

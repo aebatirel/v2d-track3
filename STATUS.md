@@ -68,8 +68,10 @@
   - API_v5.md, runner conditions text_v5/text_v4c with the pre-run check, specs5/common5.md, drive_m5.py: done.
   - [M] Gates try2 (all on the same code): mug, lid, slot, pour, rack, tower, sorter 20/20; drawer 19/20.
     **Library v5 frozen** at the commit that adds "Gates for library v5" to results/README.md.
-  - Next: read the sealed M5 tasks, check labels and facts, copy texts to specs5/, plumbing check
-    (`probes/m5_plumb.py`), countTokens, then `drive_m5.py` (27 sessions + finals).
+  - Sealed M5 tasks read after the freeze: labels and facts checked, texts copied unchanged to specs5/;
+    plumbing check and countTokens done (work log).
+  - Running: `nohup python3 -u drive_m5.py > runs/m5_driver.log` (27 sessions, 4 at a time, finals after each;
+    resumable: on a restart run it again, unfinished sessions get ABORTED.md and a new rep).
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

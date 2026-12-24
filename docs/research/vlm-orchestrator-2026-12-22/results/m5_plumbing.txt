@@ -1,0 +1,272 @@
+== bridge / text_v5: static [], pre-run []
+   returncode 0; seed 99000: False not_placed 3.1 s; seed 99001: False not_placed 3.2 s; seed 99002: False not_placed 3.1 s
+   seed 99000 kinds ['block', 'block', 'block']
+   seed 99001 kinds ['block', 'block', 'block']
+   seed 99002 kinds ['block', 'block', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":-25.9,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1455, -0.0749], 'top': 0.0127, 'length': 0.134, 'width': 0.0303, 'n': 2640, 'shape': 'rect', 'face_deg': -20.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1276, -0.1693], 'top': 0.0433, 'length': 0.0298, 'width': 0.0298, 'n': 1090, 'shape': 'square', 'face_deg': -9.5, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1865, 0.0175], 'top': 0.0432, 'length': 0.0304, 'width': 0.0302, 'n': 951, 'shape': 'square', 'face_deg': -36.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15662}
+     | t=0.3 plumb {'kinds': ['block', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":130.6,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1257, -0.1309], 'top': 0.0141, 'length': 0.1239, 'width': 0.0251, 'n': 2332, 'shape': 'rect', 'face_deg': -38.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1953, -0.0883], 'top': 0.0373, 'length': 0.0293, 'width': 0.0286, 'n': 858, 'shape': 'square', 'face_deg': -17.5, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1051, 0.0681], 'top': 0.0374, 'length': 0.0313, 'width': 0.0292, 'n': 780, 'shape': 'square', 'face_deg': -9.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15685}
+     | t=0.3 plumb {'kinds': ['block', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":68.7,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.1181, -0.1452], 'top': 0.011, 'length': 0.1356, 'width': 0.0293, 'n': 2958, 'shape': 'rect', 'face_deg': -38.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1857, -0.1131], 'top': 0.0351, 'length': 0.0283, 'width': 0.0277, 'n': 805, 'shape': 'square', 'face_deg': 43.5, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'center': [0.1945, 0.0581], 'top': 0.0347, 'length': 0.0286, 'width': 0.0285, 'n': 721, 'shape': 'square', 'face_deg': -43.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15613}
+     | t=0.3 plumb {'kinds': ['block', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== bridge / text_v4c: static [], pre-run []
+   returncode 0; seed 99000: False not_placed 3.0 s; seed 99001: False not_placed 3.0 s; seed 99002: False not_placed 2.7 s
+   seed 99000 kinds ['tray', 'block', 'block']
+   seed 99001 kinds ['tray', 'block', 'block']
+   seed 99002 kinds ['tray', 'block', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":-25.9,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1451, -0.0755], 'top': 0.0159, 'length': 0.1294, 'width': 0.0275, 'n': 2640, 'inside_size': [0.122, 0.061]}, {'kind': 'block', 'center': [0.1292, -0.1729], 'top': 0.0457, 'length': 0.0368, 'width': 0.0305, 'n': 1090}, {'kind': 'block', 'center': [0.187, 0.0122], 'top': 0.046, 'length': 0.0383, 'width': 0.0297, 'n': 951}], 'skipped_hanging': 0, 'robot_points_dropped': 15662}
+     | t=0.3 plumb {'kinds': ['tray', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":130.6,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1258, -0.1313], 'top': 0.0171, 'length': 0.1195, 'width': 0.0232, 'n': 2332, 'inside_size': [0.097, 0.081]}, {'kind': 'block', 'center': [0.1953, -0.0935], 'top': 0.0399, 'length': 0.0315, 'width': 0.0272, 'n': 858}, {'kind': 'block', 'center': [0.1063, 0.0605], 'top': 0.0401, 'length': 0.0368, 'width': 0.029, 'n': 780}], 'skipped_hanging': 0, 'robot_points_dropped': 15685}
+     | t=0.3 plumb {'kinds': ['tray', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"on_both":false,"gap_mm":68.7,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1186, -0.1459], 'top': 0.014, 'length': 0.1302, 'width': 0.0267, 'n': 2958, 'inside_size': [0.107, 0.089]}, {'kind': 'block', 'center': [0.1861, -0.1163], 'top': 0.038, 'length': 0.0343, 'width': 0.0283, 'n': 805}, {'kind': 'block', 'center': [0.1946, 0.0532], 'top': 0.0376, 'length': 0.0356, 'width': 0.0285, 'n': 721}], 'skipped_hanging': 0, 'robot_points_dropped': 15613}
+     | t=0.3 plumb {'kinds': ['tray', 'block', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== corner / text_v5: static [], pre-run []
+   returncode 0; seed 87000: False not_pushed 2.0 s; seed 87001: False not_pushed 2.1 s; seed 87002: False not_pushed 2.2 s
+   seed 87000 kinds ['tray', 'tray', 'block']
+   seed 87001 kinds ['tray', 'tray', 'block']
+   seed 87002 kinds ['tray', 'tray', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":54.4,"side_gap_mm":79.1,"box_turn_deg":17.1,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":255.1,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0387, 'length': 0.1203, 'width': 0.1088, 'n': 11435, 'inside_size': [0.123, 0.123]}, {'id': 2, 'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0292, 'length': 0.1905, 'width': 0.0884, 'n': 2860, 'inside_size': [0.099, 0.19]}, {'id': 3, 'kind': 'block', 'center': [0.13, 0.1399], 'top': 0.0324, 'length': 0.0349, 'width': 0.0321, 'n': 738, 'shape': 'square', 'face_deg': -4.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15789}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":61.0,"side_gap_mm":43.3,"box_turn_deg":10.9,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":205.2,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1628, -0.0514], 'top': 0.0396, 'length': 0.1074, 'width': 0.099, 'n': 8390, 'inside_size': [0.107, 0.108]}, {'id': 2, 'kind': 'tray', 'center': [0.2178, -0.0202], 'top': 0.033, 'length': 0.1777, 'width': 0.0808, 'n': 2671, 'inside_size': [0.121, 0.144]}, {'id': 3, 'kind': 'block', 'center': [0.1389, 0.1531], 'top': 0.0338, 'length': 0.0359, 'width': 0.0347, 'n': 860, 'shape': 'square', 'face_deg': -22.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15437}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":55.8,"side_gap_mm":54.1,"box_turn_deg":6.7,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":240.4,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1588, 0.0623], 'top': 0.0368, 'length': 0.1171, 'width': 0.1075, 'n': 7785, 'inside_size': [0.115, 0.116]}, {'id': 2, 'kind': 'tray', 'center': [0.2103, 0.0163], 'top': 0.0293, 'length': 0.1906, 'width': 0.0886, 'n': 2456, 'inside_size': [0.132, 0.151]}, {'id': 3, 'kind': 'block', 'center': [0.1084, -0.1714], 'top': 0.035, 'length': 0.0355, 'width': 0.035, 'n': 1351, 'shape': 'square', 'face_deg': 6.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== corner / text_v4c: static [], pre-run []
+   returncode 0; seed 87000: False not_pushed 2.0 s; seed 87001: False not_pushed 2.0 s; seed 87002: False not_pushed 1.9 s
+   seed 87000 kinds ['tray', 'tray', 'block']
+   seed 87001 kinds ['tray', 'tray', 'block']
+   seed 87002 kinds ['tray', 'tray', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":54.4,"side_gap_mm":79.1,"box_turn_deg":17.1,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":255.1,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0387, 'length': 0.1203, 'width': 0.1088, 'n': 11435, 'inside_size': [0.123, 0.123]}, {'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0292, 'length': 0.1905, 'width': 0.0884, 'n': 2860, 'inside_size': [0.099, 0.19]}, {'kind': 'block', 'center': [0.1307, 0.1315], 'top': 0.0354, 'length': 0.0364, 'width': 0.0303, 'n': 738}], 'skipped_hanging': 0, 'robot_points_dropped': 15789}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":61.0,"side_gap_mm":43.3,"box_turn_deg":10.9,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":205.2,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1628, -0.0514], 'top': 0.0396, 'length': 0.1074, 'width': 0.099, 'n': 8390, 'inside_size': [0.107, 0.108]}, {'kind': 'tray', 'center': [0.2178, -0.0202], 'top': 0.033, 'length': 0.1777, 'width': 0.0808, 'n': 2671, 'inside_size': [0.121, 0.144]}, {'kind': 'block', 'center': [0.1396, 0.1453], 'top': 0.0367, 'length': 0.0438, 'width': 0.0338, 'n': 860}], 'skipped_hanging': 0, 'robot_points_dropped': 15437}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_pushed; scorer: {"sim_time_s":0.3,"back_gap_mm":55.8,"side_gap_mm":54.1,"box_turn_deg":6.7,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":240.4,"small_tilt_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1588, 0.0623], 'top': 0.0368, 'length': 0.1171, 'width': 0.1075, 'n': 7785, 'inside_size': [0.115, 0.116]}, {'kind': 'tray', 'center': [0.2103, 0.0163], 'top': 0.0293, 'length': 0.1906, 'width': 0.0886, 'n': 2456, 'inside_size': [0.132, 0.151]}, {'kind': 'block', 'center': [0.11, -0.1744], 'top': 0.0373, 'length': 0.0398, 'width': 0.0341, 'n': 1351}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+     | t=0.3 plumb {'kinds': ['tray', 'tray', 'block'], 'n': 3}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== stove / text_v5: static [], pre-run []
+   returncode 0; seed 86000: False not_placed 2.0 s; seed 86001: False not_placed 2.0 s; seed 86002: False not_placed 2.1 s
+   seed 86000 kinds ['tray', 'cup']
+   seed 86001 kinds ['tray', 'cup']
+   seed 86002 kinds ['tray', 'cup']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":159.9,"pot_tilt_deg":0.0,"pot_dz_mm":-15.2,"knob_deg":4.8,"target_deg":136.0,"start_deg":4.8,"knob_err_deg":131.2}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1756, 0.0002], 'top': 0.0185, 'length': 0.1745, 'width': 0.103, 'n': 10993, 'inside_size': [0.108, 0.17]}, {'id': 2, 'kind': 'cup', 'center': [0.1288, -0.1648], 'top': 0.0444, 'length': 0.0576, 'width': 0.0532, 'n': 1521, 'outer_r': 0.03, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15848}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":193.2,"pot_tilt_deg":0.0,"pot_dz_mm":-15.8,"knob_deg":-1.1,"target_deg":-124.5,"start_deg":-1.1,"knob_err_deg":123.4}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1757, 0.0239], 'top': 0.0194, 'length': 0.176, 'width': 0.1054, 'n': 10707, 'inside_size': [0.127, 0.173]}, {'id': 2, 'kind': 'cup', 'center': [0.0912, -0.1499], 'top': 0.0377, 'length': 0.0644, 'width': 0.0594, 'n': 1592, 'outer_r': 0.0333, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15724}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":219.0,"pot_tilt_deg":0.0,"pot_dz_mm":-15.7,"knob_deg":18.0,"target_deg":-54.9,"start_deg":18.0,"knob_err_deg":73.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.182, 0.0136], 'top': 0.0194, 'length': 0.1793, 'width': 0.1038, 'n': 10918, 'inside_size': [0.109, 0.175]}, {'id': 2, 'kind': 'cup', 'center': [0.1128, -0.1737], 'top': 0.0421, 'length': 0.0628, 'width': 0.0581, 'n': 1630, 'outer_r': 0.0325, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15629}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== stove / text_v4c: static [], pre-run []
+   returncode 0; seed 86000: False not_placed 2.1 s; seed 86001: False not_placed 2.1 s; seed 86002: False not_placed 2.2 s
+   seed 86000 kinds ['tray', 'cup']
+   seed 86001 kinds ['tray', 'cup']
+   seed 86002 kinds ['tray', 'cup']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":159.9,"pot_tilt_deg":0.0,"pot_dz_mm":-15.2,"knob_deg":4.8,"target_deg":136.0,"start_deg":4.8,"knob_err_deg":131.2}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'tray', 'center': [0.1756, 0.0002], 'top': 0.0185, 'length': 0.1745, 'width': 0.103, 'n': 10993, 'inside_size': [0.108, 0.17]}, {'kind': 'cup', 'center': [0.1288, -0.1648], 'top': 0.0444, 'length': 0.0576, 'width': 0.0532, 'n': 1521, 'outer_r': 0.03, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15848}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":193.2,"pot_tilt_deg":0.0,"pot_dz_mm":-15.8,"knob_deg":-1.1,"target_deg":-124.5,"start_deg":-1.1,"knob_err_deg":123.4}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'tray', 'center': [0.1757, 0.0239], 'top': 0.0194, 'length': 0.176, 'width': 0.1054, 'n': 10707, 'inside_size': [0.127, 0.173]}, {'kind': 'cup', 'center': [0.0912, -0.1499], 'top': 0.0377, 'length': 0.0644, 'width': 0.0594, 'n': 1592, 'outer_r': 0.0333, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15724}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"pot_off_mm":219.0,"pot_tilt_deg":0.0,"pot_dz_mm":-15.7,"knob_deg":18.0,"target_deg":-54.9,"start_deg":18.0,"knob_err_deg":73.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'tray', 'center': [0.182, 0.0136], 'top': 0.0194, 'length': 0.1793, 'width': 0.1038, 'n': 10918, 'inside_size': [0.109, 0.175]}, {'kind': 'cup', 'center': [0.1128, -0.1737], 'top': 0.0421, 'length': 0.0628, 'width': 0.0581, 'n': 1630, 'outer_r': 0.0325, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15629}
+     | t=0.3 plumb {'kinds': ['tray', 'cup'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== toybox / text_v5: static [], pre-run []
+   returncode 0; seed 98000: False not_placed 2.1 s; seed 98001: False not_placed 1.9 s; seed 98002: False not_placed 2.1 s
+   seed 98000 kinds ['lid', 'block']
+   seed 98001 kinds ['lid', 'block']
+   seed 98002 kinds ['lid', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.4,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.155, -0.0837], 'top': 0.065, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'id': 2, 'kind': 'block', 'center': [0.1472, 0.0859], 'top': 0.0224, 'length': 0.0248, 'width': 0.0237, 'n': 388, 'shape': 'square', 'face_deg': -14.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15547}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.3,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'id': 2, 'kind': 'block', 'center': [0.1287, 0.0568], 'top': 0.0233, 'length': 0.0252, 'width': 0.0242, 'n': 427, 'shape': 'square', 'face_deg': -24.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.9,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1633, -0.0917], 'top': 0.067, 'length': 0.0857, 'width': 0.0768, 'n': 5954, 'knob_r': 0.01, 'plate_top': 0.0504, 'plate_r': 0.0532}, {'id': 2, 'kind': 'block', 'center': [0.1673, 0.1268], 'top': 0.0229, 'length': 0.0274, 'width': 0.0249, 'n': 395, 'shape': 'square', 'face_deg': -12.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15597}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+== toybox / text_v4c: static [], pre-run []
+   returncode 0; seed 98000: False not_placed 2.0 s; seed 98001: False not_placed 2.0 s; seed 98002: False not_placed 1.9 s
+   seed 98000 kinds ['lid', 'block']
+   seed 98001 kinds ['lid', 'block']
+   seed 98002 kinds ['lid', 'block']
+   feedback (TEST):
+     | TEST on the 3 practice scenes: 0/3 succeeded.
+     | 
+     | Practice scene 1: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.4,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.155, -0.0837], 'top': 0.065, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'kind': 'block', 'center': [0.1472, 0.0807], 'top': 0.0259, 'length': 0.0263, 'width': 0.0222, 'n': 388}], 'skipped_hanging': 0, 'robot_points_dropped': 15547}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 2: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.3,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'kind': 'block', 'center': [0.1296, 0.0528], 'top': 0.0268, 'length': 0.0288, 'width': 0.0239, 'n': 427}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```
+     | 
+     | Practice scene 3: failure not_placed; scorer: {"sim_time_s":0.3,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.9,"box_shift_mm":0.0,"box_turn_deg":0.0}
+     | Trace of your run (4 logged events):
+     | ```
+     | t=0.3 step "look" begins
+     | t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1633, -0.0917], 'top': 0.067, 'length': 0.0857, 'width': 0.0768, 'n': 5954, 'knob_r': 0.01, 'plate_top': 0.0504, 'plate_r': 0.0532}, {'kind': 'block', 'center': [0.1674, 0.1212], 'top': 0.0262, 'length': 0.0263, 'width': 0.0222, 'n': 395}], 'skipped_hanging': 0, 'robot_points_dropped': 15597}
+     | t=0.3 plumb {'kinds': ['lid', 'block'], 'n': 2}
+     | t=0.3 step "look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+     | ```

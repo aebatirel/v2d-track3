@@ -6004,3 +6004,21 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   (96110 cabinet_moved: turned 6.2 deg; the knob grasps' push, a known limit). All >= 18/20.
 - Frozen: library v5 at the commit adding "Gates for library v5" to results/README.md. lib4 untouched (frozen at
   a72a16a8). Next: the sealed tasks are read now, not before.
+
+## 2026-12-24 — after the v5 freeze: sealed M5 tasks read, texts checked, plumbing, countTokens
+- `sha256sum -c MANIFEST.sha256` in `sealed/m5_tasks/`: 153 OK; the manifest's sha256 4a85d2b9... as recorded at
+  14316111. Read REPORT.md (the builder's), the four texts and modules.
+- Labels checked against PLAN.md: toybox and bridge near (every step a dev step kind), stove (rotary knob) and
+  corner (non-prehensile push into a corner) far. Texts checked against samplers and scorers: no factual error;
+  copied byte-identical to `specs5/` (README there). The tables omit `time_limit`, as all earlier texts do.
+- [M] Plumbing (`probes/m5_plumb.py`, output `results/m5_plumbing.txt`): each new task's 3 practice scenes through
+  `run_vlm.run_trials` with a look-only program on v5 and on v4: returncode 0, labels as expected (not_placed /
+  not_pushed), 1.9-3.2 s per scene, feedback text as a TEST sends it. What `see()` reads (recorded, not changed):
+  toybox `lid` + `block` (both libraries); bridge 3 `block`s on v5, `tray` + 2 `block`s on v4 (the plank); stove
+  `tray` (the stove slab with knob and burner merged into it) + `cup` (the pot); corner 2 `tray`s (fence, big box) +
+  `block`. The shown measurements include the scorer's documented scalars (e.g. stove `target_deg`), as in every
+  milestone, the same in both conditions.
+- [M] countTokens (`results/m5_counttokens.txt`): text_v5 first 12.9-13.3k, compact 15.1-15.6k; text_v4c first
+  10.1-10.6k, compact 12.4-12.9k.
+- Next: `nohup python3 -u drive_m5.py > runs/m5_driver.log` (27 sessions, 4 at a time, then finals; Gemini free
+  tier, $0).
