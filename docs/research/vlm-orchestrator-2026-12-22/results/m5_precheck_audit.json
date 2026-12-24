@@ -1,0 +1,1649 @@
+{
+ "summary": {
+  "programs": 234,
+  "flagged": 29,
+  "flagged_with_crash_text": 19,
+  "flagged_without_crash_text": 10,
+  "programs_with_crash_text": 42,
+  "crash_text_not_flagged": 23,
+  "note": "crash text = a NameError/TypeError/AttributeError in the feedback of that reply (some are partial crashes); every flag was read by hand: 29/29 are real defects (unknown keywords, robot methods that do not exist, a name never defined, missing required arguments); flags without crash text are on lines the TESTs did not reach. The 23 unflagged crashes are type-flow errors (a plan called as a function, an array where a number was expected, step.note() positional, a dict used as an object) that a name/signature check cannot see."
+ },
+ "rows": [
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_7.py",
+   "flagged": [
+    "line 95: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_8.py",
+   "flagged": [
+    "line 99: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/lid/rep1/program_9.py",
+   "flagged": [
+    "line 99: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/mug/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/pour/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_1.py",
+   "flagged": [
+    "line 79: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_2.py",
+   "flagged": [
+    "line 79: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text/gemini__gemma-4-31b-it/slot/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_1.py",
+   "flagged": [
+    "line 75: r.let_go is not part of the robot API",
+    "line 118: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_2.py",
+   "flagged": [
+    "line 55: topdown_R(...): too many positional arguments. The signature: topdown_R(closing_az)",
+    "line 100: topdown_R(...): too many positional arguments. The signature: topdown_R(closing_az)",
+    "line 66: r.let_go is not part of the robot API",
+    "line 111: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_3.py",
+   "flagged": [
+    "line 81: r.let_go is not part of the robot API",
+    "line 127: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_4.py",
+   "flagged": [
+    "line 73: r.let_go is not part of the robot API",
+    "line 121: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_5.py",
+   "flagged": [
+    "line 77: r.let_go is not part of the robot API",
+    "line 125: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_6.py",
+   "flagged": [
+    "line 73: r.let_go is not part of the robot API",
+    "line 129: r.let_go is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/drawer/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/pour/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/pour/rep2/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/pour/rep2/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_5.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/rack/rep2/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/slot/rep2/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_2.py",
+   "flagged": [
+    "line 47: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)",
+    "line 89: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_4.py",
+   "flagged": [
+    "line 111: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "NameError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_8.py",
+   "flagged": [
+    "line 113: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "NameError"
+   ]
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/sorter/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v32/gemini__gemma-4-31b-it/tower/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_10.py",
+   "flagged": [
+    "line 63: r.close is not part of the robot API",
+    "line 112: r.close is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/drawer/rep1/program_9.py",
+   "flagged": [
+    "line 61: r.close is not part of the robot API",
+    "line 116: r.close is not part of the robot API"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/rack/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_1.py",
+   "flagged": [
+    "line 71: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_2.py",
+   "flagged": [
+    "line 64: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_3.py",
+   "flagged": [
+    "line 56: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_6.py",
+   "flagged": [
+    "line 139: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "NameError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_1.py",
+   "flagged": [
+    "line 52: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)",
+    "line 89: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)",
+    "line 73: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_5.py",
+   "flagged": [
+    "line 59: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)",
+    "line 113: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)",
+    "line 70: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/sorter/rep2/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_7.py",
+   "flagged": [
+    "line 48: place_at(...): got an unexpected keyword argument 'clear_over'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/text_v4/gemini__gemma-4-31b-it/tower/rep2/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video/gemini__gemma-4-31b-it/mug/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/lid/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_1.py",
+   "flagged": [
+    "line 57: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)",
+    "line 63: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_2.py",
+   "flagged": [
+    "line 58: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)",
+    "line 64: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_3.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_4.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_5.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/pour/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_10.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_11.py",
+   "flagged": [],
+   "static_fail": true,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_12.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_13.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_14.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_15.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_2.py",
+   "flagged": [
+    "line 77: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_3.py",
+   "flagged": [
+    "line 82: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_4.py",
+   "flagged": [
+    "line 76: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_5.py",
+   "flagged": [
+    "line 84: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "static_fail": false,
+   "crash": [
+    "TypeError",
+    "TypeError",
+    "TypeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_6.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_7.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": [
+    "AttributeError",
+    "AttributeError",
+    "AttributeError"
+   ]
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_8.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_goal/gemini__gemma-4-31b-it/slot/rep1/program_9.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_sk/gemini__gemma-4-31b-it/mug/rep1/program_1.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  },
+  {
+   "path": "runs/video_sk/gemini__gemma-4-31b-it/mug/rep1/program_2.py",
+   "flagged": [],
+   "static_fail": false,
+   "crash": []
+  }
+ ]
+}

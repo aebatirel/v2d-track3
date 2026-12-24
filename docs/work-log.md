@@ -5887,3 +5887,21 @@ arm and a no-policy replay floor to stage B.
   (drawers and doors opened along an online-estimated direction). Free-tier Gemma limits not found in the docs;
   the run-time estimate uses M4's measured rate (about one request a minute).
 - Seeds checked unused: 98000-99299, 86000-87299.
+
+## 2026-12-24 — Milestone 5 started: builder launched, v5 interface layer, pre-run check
+- Owner: "Start milestone 5". Builder agent launched in the background with `m5_task_builder_brief.md` verbatim
+  (sha256 46fca736…); its tasks will be committed unread with their manifest before the v5 freeze.
+- `lib5/` copied from `lib4/` (lib4 checked unchanged against a72a16a8 with `git diff --quiet`). Interface layer,
+  applied by two scripted patches (10 + 16 edits): part ids by footprint overlap with earlier looks (5 mm cells,
+  overlap >= 0.4 of the larger footprint), `Part.__eq__`/`__hash__` by id, `Scene.find(exclude=, near=Part)`,
+  `Scene.get`; kinds checked; `Why(label, detail)`; `_num` range checks with hints; `place_in_gap` clearances
+  refused outside 0.25-2.5 / 0.05-1.0 diameters with the "did you multiply by the diameter?" hint (the M4 rack
+  program passed about 0.106 and 0.03).
+- `precheck.py`: pyflakes for undefined names (star imports spelled out from the library's `__all__`),
+  `inspect.signature().bind` for library calls and robot methods, `r.<name>` against the kit's `API_NAMES`.
+  Audit on all 234 programs of milestones 1-4 (`precheck.py --audit`, `results/m5_precheck_audit.json`): 29
+  flagged, 29 real defects by reading (no false positive found); of 42 replies whose feedback has a
+  NameError/TypeError/AttributeError, 19 flagged, 23 not (type-flow errors outside its scope). 10 flags are on lines
+  the TESTs never reached. Gate programs `programs4/*` and `programs5/*` pass.
+- Smoke test, kit runner, this container (4 CPUs), $0: `programs5/mug.py` 2/2 on 93100-93101 and `programs5/rack.py`
+  2/2 on 94100-94101 (scratch outputs, not kept: not gates).

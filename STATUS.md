@@ -43,7 +43,19 @@
   matched across looks, a reason on every refusal, a pre-run signature check in the runner for both conditions) +
   primitives from tower/drawer/sorter (openings in a surface, face-square grasps and yaw targets, side features,
   `slide`); gates on all eight dev tasks. Four new sealed tasks (2 near, 2 far); 27 Gemma sessions (4 tasks x {v5,
-  v4} x 3, rack on v5 x 3), about 7 h at $0. H11-H14. **Waiting for the owner's go-ahead** before any code.
+  v4} x 3, rack on v5 x 3), about 7 h at $0. H11-H14.
+- **Milestone 5 started** (owner: "Start milestone 5", 2026-12-24). Done so far:
+  - sealed-task builder agent launched with `m5_task_builder_brief.md` verbatim (works in `sealed/m5_tasks/`; its
+    output is committed unread, before the v5 freeze);
+  - `lib5/` = copy of `lib4/` (lib4 untouched, still equal to a72a16a8) + interface layer: parts keep an `id` across
+    looks (`==`, `exclude=`, `near=`, `Scene.get`), unknown kinds refused with the list, `Why` labels (a str with
+    `.detail`) from `pick_for`/`put`/`reorient`, unit and range checks with hints (place constructors, `pick_for`,
+    `put`, `check_in`, `place_in_gap` clearances in diameters, angles over a full turn flagged as degrees);
+  - `precheck.py` (pre-run check; not yet wired into run_vlm.py): on all 234 milestone 1-4 programs it flags 29,
+    every one a real defect (read by hand); 23 crashes it misses are type-flow errors
+    (`results/m5_precheck_audit.json`);
+  - smoke test: `programs5/mug.py` 2/2 (93100-93101), `programs5/rack.py` 2/2 (94100-94101), kit runner, $0.
+  - Next: primitives (openings, face-square grasps, protrusions, slide), programs5 for tower/drawer/sorter, gates.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds
