@@ -63,3 +63,18 @@ little.
   needs new scenes.
 - If the SO-101 itself scores < 18/20 on those scenes, the task is reported but does not count for or against H5.
 - **Prediction:** both pass if they grip parts by their sides; a thin-edge pinch would fail, as in rack.
+
+## Amendment 2 (2026-12-24, before any code): smooth motion on the UR5e
+Asked for by the parent session, which relays the owner as saying "Add smooth motion first" (before fixing rack). The unseen-task test
+(amendment 1) keeps `ur5e.py` frozen, so this goes into a subclass in a new file, `embodiments/ur5e_smooth.py`. The idea and
+much of the logic are the parent's `smooth6.py` (2638adee): queued moves that overlap, looks taken while folding
+away, short holds ended by the encoders. lib5 and the programs stay unchanged.
+
+Paired scenes, stop-and-go UR5e against smooth UR5e, the 7 portable tasks, 20 scenes each, seeds 7T600-7T619, run once
+after development on 7T080-7T099. Rack is run too (74600-74619, stock and changed library) and reported apart.
+- **H6.** Median time per scene falls by >= 25 % (falsified below 10 %).
+- **H7.** Time standing still falls by >= 50 % (falsified below 25 %).
+- **H8.** Success over the 7 tasks is at most 5 points lower in total and no task is under 18/20 (else falsified).
+Also reported: stops, peak commanded joint speed and acceleration, against the UR5e's own limits.
+Time, still and stop definitions as the parent's (`run_trials6.py`): from the program's start to its end; still = the
+pinch point slower than 1 cm/s for 0.12 s or more. Looking and planning cost no simulated time.
