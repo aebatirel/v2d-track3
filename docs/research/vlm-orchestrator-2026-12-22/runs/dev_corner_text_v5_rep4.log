@@ -1,1 +1,6 @@
 [gemini/gemma-4-31b-it corner text_v5 rep4] reply 1: calling the model
+  reply 1: TEST 0/3  tokens in 13112 out 5454
+[gemini/gemma-4-31b-it corner text_v5 rep4] reply 2: calling the model
+  reply 2: TEST 0/3  tokens in 16541 out 6965
+[gemini/gemma-4-31b-it corner text_v5 rep4] reply 3: calling the model
+  model call failed (attempt 1): None [Errno 104] Connection reset by peer
