@@ -10,3 +10,7 @@
 [gemini/gemma-4-31b-it corner text_v4c rep2] reply 5: calling the model
   reply 5: TEST 0/3  tokens in 12841 out 5408
 [gemini/gemma-4-31b-it corner text_v4c rep2] reply 6: calling the model
+  model call failed (attempt 1): 502 upstream request failed
+  model call refused (429, try 1, ~15620 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  reply 6: SUBMIT None/-  tokens in 14107 out 6568
+[gemini/gemma-4-31b-it corner text_v4c rep2] reply 7: calling the model

@@ -67,6 +67,33 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 15696,
+    "completion_tokens": 4874,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3638
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 138.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "crash"
+   ]
   }
  ],
  "started": "2026-12-24 14:30:51",
@@ -74,6 +101,6 @@
   "repo": "26c208de",
   "kit": "86b9dcc"
  },
- "tests": 2,
+ "tests": 3,
  "submits": 0
 }

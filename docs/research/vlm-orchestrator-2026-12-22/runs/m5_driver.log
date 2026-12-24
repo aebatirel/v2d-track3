@@ -61,3 +61,13 @@
 2026-12-24T14:30:51Z dev toybox text_v5 rep3: start
 2026-12-24T14:35:05Z dev rack text_v5 rep2: done, 1 tests, 1 submits, best reply 2
 2026-12-24T14:35:05Z final rack text_v5 rep2: start
+2026-12-24T14:39:29Z dev corner text_v5 rep3: done, 4 tests, 0 submits, best reply None
+2026-12-24T14:40:10Z final rack text_v5 rep2: 98/100 {'dropped': 2}
+2026-12-24T14:40:10Z dev toybox text_v4c rep3: start
+2026-12-24T14:40:10Z dev bridge text_v5 rep4: start
+2026-12-24T21:02:37Z start: repo 9be4e40e, 4 at a time, 9 cells x 3
+2026-12-24T21:02:37Z resume: toybox text_v5 rep3 was unfinished: ABORTED.md
+2026-12-24T21:02:37Z resume: toybox text_v4c rep3 was unfinished: ABORTED.md
+2026-12-24T21:02:37Z resume: bridge text_v5 rep4 was unfinished: ABORTED.md
+2026-12-24T21:02:37Z resume: corner text_v4c rep2 was unfinished: ABORTED.md
+2026-12-24T21:02:37Z dev corner text_v4c rep3: start
