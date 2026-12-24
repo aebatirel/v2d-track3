@@ -1,0 +1,105 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py:121: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79500: OK  attempts_pick 1 sim_time_s 30.69 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.8 small_off_mm 2.0 
+seed 79501: OK  attempts_pick 1 sim_time_s 29.78 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.0 small_off_mm 3.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79502: OK  attempts_pick 1 sim_time_s 28.9 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.6 small_off_mm 3.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79503: OK  attempts_pick 1 sim_time_s 30.94 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.7 small_off_mm 3.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79504: OK  attempts_pick 1 sim_time_s 29.78 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 3.1 small_off_mm 5.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79505: OK  attempts_pick 1 sim_time_s 30.99 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.1 small_off_mm 4.2 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79506: OK  attempts_pick 1 sim_time_s 30.48 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.8 small_off_mm 3.9 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79507: OK  attempts_pick 1 sim_time_s 29.33 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.7 small_off_mm 2.2 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79508: OK  attempts_pick 1 sim_time_s 31.27 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.1 small_off_mm 3.7 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79509: OK  attempts_pick 1 sim_time_s 29.26 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.7 small_off_mm 3.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79510: OK  attempts_pick 1 sim_time_s 30.57 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.8 small_off_mm 4.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79511: OK  attempts_pick 2 sim_time_s 36.84 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.0 small_off_mm 0.9 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79512: OK  attempts_pick 1 sim_time_s 30.31 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.7 small_off_mm 5.4 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79513: OK  attempts_pick 1 sim_time_s 29.77 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.8 small_off_mm 3.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79514: OK  attempts_pick 1 sim_time_s 30.65 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.5 small_off_mm 4.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79515: OK  attempts_pick 1 sim_time_s 31.15 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.3 small_off_mm 3.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79516: OK  attempts_pick 1 sim_time_s 30.21 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.9 small_off_mm 6.0 
+seed 79517: OK  attempts_pick 1 sim_time_s 29.83 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.9 small_off_mm 3.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79518: OK  attempts_pick 1 sim_time_s 29.88 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.8 small_off_mm 3.3 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79519: OK  attempts_pick 1 sim_time_s 31.02 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.2 small_off_mm 5.6 
+{"robot": "ur5e", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 30.48, "wall_s_total": 204.6, "seed0": 79500, "program": "../unseen-tasks-2026-12-24/ring_stacker_prog.py", "sha256_16": {"program": "ea9363558fb08d01", "lib5": "d64998767d8fd5b9", "layer": "8c3151e448a6b041", "pads": "menagerie"}}

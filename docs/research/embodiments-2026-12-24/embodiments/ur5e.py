@@ -20,14 +20,17 @@ import os
 import mujoco
 import numpy as np
 
-from actions.robot import GRASP_MARGIN, JAM_T, SQUEEZE, TRACK_MAX, Grasp, Robot
+from actions.robot import GRASP_MARGIN, JAM_T, TRACK_MAX, Grasp, Robot
 from sim.control import min_jerk, rot_err, topdown_R
 from sim.pick_place import CAM_NOMINAL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_XY = (-0.30, 0.0)             # the arm's base in the work frame
 PAD_HALF_H, PAD_HALF_W = 0.01875, 0.011   # 2F-85 pad boxes
-GAP_MAX = 0.085
+GAP_MAX, GAP_MIN = 0.085, 0.001
+SQUEEZE = 0.008                    # m: the fingers aim this far inside the width the camera saw (SO-101: 4 mm). The
+#                                    camera reads up to 3 mm too wide and this gripper's opening is exact, so with 4 mm
+#                                    good grips counted as misses (unseen task `bridge`, 3 of 20)
 PADS = os.environ.get('UR_PADS', 'menagerie')     # pad friction: 'kit' (1.0, as the SO-101 model) or 'menagerie' (0.6-0.7)
 KD_KP = 0.2                        # Menagerie's servo: kd / kp (s), both joint sizes
 CTRL_PER_RAD = 255 / 0.8
@@ -398,7 +401,7 @@ class UR5eRobot(Robot):
         self.move_joints(self._pack(a, 0.0), 1.6, jaw=self.jaw(gap_open))
         p0 = np.r_[mid[:2], z_pre]
         self.play_tool(lambda s: p0 + min_jerk(s) * (mid - p0), lambda s: R, 1.0, tool_fn=lambda s: tool(gap_open))
-        g1 = width - SQUEEZE
+        g1 = max(width - SQUEEZE, GAP_MIN)
         gfn = lambda s: gap_open + min_jerk(s / close_s) * (g1 - gap_open)
         self.play_tool(lambda s: mid, lambda s: R, close_s, jaw_fn=lambda s: self.jaw(gfn(s)),
                        tool_fn=lambda s: tool(max(gfn(s), self.gap())))
@@ -406,7 +409,7 @@ class UR5eRobot(Robot):
         self.play_tool(lambda s: mid, lambda s: R, 0.3, tool_fn=lambda s: tool(self.gap()))
         gap = self.gap()
         self._h = max(gap, 0.0) / 2                       # latched: the TCP is finger A's face on the part
-        thr = width - SQUEEZE + GRASP_MARGIN
+        thr = g1 + GRASP_MARGIN
         if check_before_lift and not gap > thr:
             return Grasp(False, False, gap, None, self.tcp(), R, width, gap_open)
         g_tcp = self.tcp()
@@ -553,6 +556,7 @@ def profile():
     return {
         'actions': dict(PAD_HALF_H=PAD_HALF_H, TCP_LOCAL=tcp_local, HOME=h),
         'actions.robot': dict(PAD_HALF_H=PAD_HALF_H, TCP_LOCAL=tcp_local, HOME=h),
+        'actions2.watch': dict(SQUEEZE=SQUEEZE),
         'actions2.skills': dict(PAD_HALF_H=PAD_HALF_H, TCP_LOCAL=tcp_local, _GAP=gaps, _CEN=gaps / 2, _WID=gaps),
         'lib5': dict(PAD_HALF_H=PAD_HALF_H, PAD_HALF_W=PAD_HALF_W, TCP_LOCAL=tcp_local, HOME=h, ARM_HOME=h[:5],
                      _ARM_KEYS=(np.zeros(0, np.int64), 0.004)),

@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 from scipy.spatial import cKDTree
 
-from actions.robot import GRASP_MARGIN, SQUEEZE, TRACK_MAX, Grasp, Robot
+from actions.robot import GRASP_MARGIN, TRACK_MAX, Grasp, Robot
 from sim.control import min_jerk, rot_err
 
 from . import ur5e as U
@@ -312,7 +312,7 @@ class SmoothUR5e(U.UR5eRobot):
         self.play_tool(lambda s: p0 + min_jerk(s) * (mid - p0), lambda s: R, 1.0, tool_fn=lambda s: tool(gap_open))
         self.flush()
         self._settle(0.2)
-        g1 = width - SQUEEZE
+        g1 = max(width - U.SQUEEZE, U.GAP_MIN)
         gfn = lambda s: gap_open + min_jerk(s / close_s) * (g1 - gap_open)
         now = lambda: self._arm.gap_of(self._arm.jaw_now())
         U.UR5eRobot.play_tool(self, lambda s: mid, lambda s: R, close_s, jaw_fn=lambda s: self.jaw(gfn(s)),
@@ -321,7 +321,7 @@ class SmoothUR5e(U.UR5eRobot):
         self._settle(0.2)
         gap = now()
         self._h = max(gap, 0.0) / 2
-        thr = width - SQUEEZE + GRASP_MARGIN
+        thr = g1 + GRASP_MARGIN
         if check_before_lift and not gap > thr:
             return Grasp(False, False, gap, None, self.tcp(), R, width, gap_open)
         g_tcp = self.tcp()

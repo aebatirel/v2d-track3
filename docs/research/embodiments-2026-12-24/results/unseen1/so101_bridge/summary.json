@@ -1,0 +1,22 @@
+{
+ "robot": "so101",
+ "lib": "stock",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py",
+ "n": 20,
+ "successes": 18,
+ "wilson95": [
+  0.699,
+  0.9721
+ ],
+ "failures": {
+  "off_line": 2
+ },
+ "sim_time_s_median": 28.39,
+ "wall_s_total": 151.2,
+ "seed0": 79600,
+ "program": "../unseen-tasks-2026-12-24/bridge_prog.py",
+ "sha256_16": {
+  "program": "88fc9abaf8c98756",
+  "lib5": "d64998767d8fd5b9"
+ }
+}

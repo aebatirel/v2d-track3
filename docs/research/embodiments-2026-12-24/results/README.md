@@ -70,3 +70,27 @@ robots on tower and drawer mean nothing at n = 20.
 2. Carry change 1 and the arm-body rules of CONTRACT.md into library v6; `play_tool` and `play_joints` already take
    timed paths that do not stop (join measured at 0.13-0.15 m/s on a 0.15 m/s path).
 3. A held-out task on the UR5e, which this gate did not cover.
+
+# Unseen tasks (amendment 1, 2026-12-24)
+
+**Half carried over: `ring_stacker` 20/20, `bridge` 16/20 (bar 18/20). H5 is falsified on `bridge`.**
+
+Two tasks and programs written by a separate agent on the SO-101 only and committed (52bcf2f) before any UR5e run; layer
+and lib5 as in gate 1; run once, on scenes the builder never used. `results/unseen1/`. [M]
+
+| task | seeds | UR5e | failures | SO-101, same scenes | failures |
+|---|---|---|---|---|---|
+| ring_stacker (two rings on a peg) | 79500-79519 | 20/20 [0.84, 1.00] | | 19/20 [0.76, 0.99] | grasp_miss 1 |
+| bridge (move a pillar, lay a plank on both) | 79600-79619 | **16/20** [0.58, 0.92] | grasp_miss 3, off_line 1 | 18/20 [0.70, 0.97] | off_line 2 |
+
+- My prediction (side grips carry over) was wrong for `bridge`.
+- **Why:** the three grasp misses were good grips judged as misses. The camera read the plank up to 3 mm too wide; the
+  layer's check, copied from the SO-101, calls a gap more than 2.5 mm under the seen width a miss. The SO-101's jaw
+  sensor over-reads by a few mm, which hides the camera's error. This is a fault of the robot layer, not of the
+  library or the program. The fourth failure (79614) also fails on the SO-101.
+- **Fixed afterwards** (`SQUEEZE` 8 mm for this gripper): the three scenes pass. That is a check on known scenes, not a
+  new result; a second run on fresh scenes (79620-79639) is still to be done.
+- Limits: the builder eased object sizes for the SO-101 and the library (its REPORT.md lists the changes), and read
+  parts of the library's source. One of the tasks happens to share the name `bridge` with a sealed milestone 5 task;
+  the builder was told not to read those and neither it nor I compared them.
+- With 20 scenes the difference 16 against 18 is not significant by itself; the diagnosed cause is what matters.

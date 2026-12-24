@@ -1,0 +1,21 @@
+seed 79600: OK  attempts_pick 1 sim_time_s 28.08 passage_mm 53.5 off_line_mm 3.4 cover_mm 3.4 plank_tilt_deg 0.0 
+seed 79601: OK  attempts_pick 1 sim_time_s 28.01 passage_mm 60.1 off_line_mm 9.1 cover_mm 1.4 plank_tilt_deg 0.0 
+seed 79602: OK  attempts_pick 1 sim_time_s 27.17 passage_mm 54.5 off_line_mm 0.8 cover_mm -0.9 plank_tilt_deg 0.0 
+seed 79603: OK  attempts_pick 1 sim_time_s 28.52 passage_mm 60.7 off_line_mm 2.2 cover_mm 5.5 plank_tilt_deg 0.0 
+seed 79604: OK  attempts_pick 1 sim_time_s 27.1 passage_mm 63.9 off_line_mm 2.6 cover_mm 4.6 plank_tilt_deg 0.0 
+seed 79605: OK  attempts_pick 1 sim_time_s 28.39 passage_mm 60.4 off_line_mm 7.3 cover_mm 4.6 plank_tilt_deg 0.1 
+seed 79606: OK  attempts_pick 1 sim_time_s 29.78 passage_mm 60.6 off_line_mm 0.7 cover_mm 7.5 plank_tilt_deg 0.0 
+seed 79607: OK  attempts_pick 1 sim_time_s 27.2 passage_mm 60.5 off_line_mm 5.9 cover_mm 7.8 plank_tilt_deg 0.0 
+seed 79608: OK  attempts_pick 1 sim_time_s 29.12 passage_mm 59.9 off_line_mm 2.2 cover_mm 4.6 plank_tilt_deg 0.0 
+seed 79609: OK  attempts_pick 1 sim_time_s 27.51 passage_mm 56.4 off_line_mm 2.2 cover_mm 4.4 plank_tilt_deg 0.0 
+seed 79610: OK  attempts_pick 1 sim_time_s 29.03 passage_mm 53.6 off_line_mm 2.0 cover_mm 1.2 plank_tilt_deg 0.0 
+seed 79611: OK  attempts_pick 1 sim_time_s 27.37 passage_mm 60.1 off_line_mm 6.1 cover_mm 4.9 plank_tilt_deg 0.0 
+seed 79612: OK  attempts_pick 1 sim_time_s 28.11 passage_mm 57.5 off_line_mm 3.5 cover_mm 5.2 plank_tilt_deg 0.0 
+seed 79613: OK  attempts_pick 1 sim_time_s 27.02 passage_mm 57.8 off_line_mm 6.7 cover_mm 6.0 plank_tilt_deg 0.0 
+seed 79614: off_line  attempts_pick 1 sim_time_s 30.13 passage_mm 54.7 off_line_mm 11.3 cover_mm 7.3 plank_tilt_deg 0.1 
+seed 79615: OK  attempts_pick 1 sim_time_s 28.11 passage_mm 56.3 off_line_mm 2.2 cover_mm 4.7 plank_tilt_deg 0.0 
+seed 79616: OK  attempts_pick 1 sim_time_s 30.7 passage_mm 51.1 off_line_mm 1.0 cover_mm 1.3 plank_tilt_deg 0.0 
+seed 79617: off_line  attempts_pick 1 sim_time_s 29.76 passage_mm 49.6 off_line_mm 10.8 cover_mm 7.8 plank_tilt_deg 0.1 
+seed 79618: OK  attempts_pick 1 sim_time_s 28.45 passage_mm 56.7 off_line_mm 5.4 cover_mm 2.6 plank_tilt_deg 0.0 
+seed 79619: OK  attempts_pick 1 sim_time_s 30.09 passage_mm 49.6 off_line_mm 7.3 cover_mm 7.1 plank_tilt_deg 0.0 
+{"robot": "so101", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py", "n": 20, "successes": 18, "wilson95": [0.699, 0.9721], "failures": {"off_line": 2}, "sim_time_s_median": 28.39, "wall_s_total": 151.2, "seed0": 79600, "program": "../unseen-tasks-2026-12-24/bridge_prog.py", "sha256_16": {"program": "88fc9abaf8c98756", "lib5": "d64998767d8fd5b9"}}

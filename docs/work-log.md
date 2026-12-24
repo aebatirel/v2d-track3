@@ -6136,3 +6136,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   scenes: tower and drawer 19/20, the rest 20/20 (rack with change 1 also 20/20). Identity with the parent's runners 40/40.
 - The four rack failures with change 1 (74500, 74501, 74503, 74516) traced after the gate: the plate turns in the jaws
   during the carry (arrives at 57-73 deg instead of 80-90). Not fixed; these seeds are now used up for tuning.
+- **Unseen tasks** (owner: "Try an unseen task"; PLAN amendment 1): built by a separate agent on the SO-101, committed
+  at 52bcf2f, run once with the gate-1 layer: ring_stacker UR5e 20/20 (SO-101 19/20), bridge UR5e **16/20** (SO-101
+  18/20). Three UR5e misses were good grips called misses (check copied from the SO-101). Fix after the run:
+  `SQUEEZE` 8 mm in `ur5e.py`; the three scenes then pass (known scenes, not a result).
+- **Smooth motion on the UR5e** (relayed by the parent session; PLAN amendment 2): `embodiments/ur5e_smooth.py`, a
+  subclass after the parent's `smooth6.py`. First version on development scenes 7T080-084: tower, lid, slot, pour 5/5 each.

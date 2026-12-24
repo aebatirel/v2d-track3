@@ -1,0 +1,105 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py:106: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79600: OK  attempts_pick 1 sim_time_s 28.09 passage_mm 53.6 off_line_mm 2.9 cover_mm 3.4 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79601: OK  attempts_pick 1 sim_time_s 28.06 passage_mm 57.0 off_line_mm 9.9 cover_mm 3.3 plank_tilt_deg 0.0 
+seed 79602: grasp_miss  attempts_pick 3 sim_time_s 38.64 passage_mm 22.0 off_line_mm 215.4 cover_mm -52.1 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79603: OK  attempts_pick 1 sim_time_s 28.55 passage_mm 59.1 off_line_mm 2.9 cover_mm 5.8 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79604: OK  attempts_pick 1 sim_time_s 27.06 passage_mm 63.5 off_line_mm 3.6 cover_mm 4.5 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79605: OK  attempts_pick 1 sim_time_s 28.39 passage_mm 57.7 off_line_mm 8.0 cover_mm 5.8 plank_tilt_deg 0.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79606: OK  attempts_pick 1 sim_time_s 29.77 passage_mm 60.6 off_line_mm 0.7 cover_mm 8.5 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79607: OK  attempts_pick 1 sim_time_s 27.24 passage_mm 62.6 off_line_mm 6.4 cover_mm 7.8 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79608: OK  attempts_pick 1 sim_time_s 29.04 passage_mm 57.6 off_line_mm 1.3 cover_mm 5.7 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79609: OK  attempts_pick 3 sim_time_s 44.09 passage_mm 55.0 off_line_mm 1.6 cover_mm 4.7 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79610: OK  attempts_pick 1 sim_time_s 29.01 passage_mm 53.7 off_line_mm 2.3 cover_mm 1.2 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79611: grasp_miss  attempts_pick 3 sim_time_s 39.15 passage_mm -3.8 off_line_mm 201.5 cover_mm 32.4 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79612: OK  attempts_pick 1 sim_time_s 28.13 passage_mm 57.9 off_line_mm 2.6 cover_mm 5.5 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79613: grasp_miss  attempts_pick 3 sim_time_s 38.98 passage_mm 12.6 off_line_mm 176.7 cover_mm -17.7 plank_tilt_deg 0.0 
+seed 79614: off_line  attempts_pick 1 sim_time_s 30.12 passage_mm 55.1 off_line_mm 10.3 cover_mm 6.8 plank_tilt_deg 0.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79615: OK  attempts_pick 1 sim_time_s 28.09 passage_mm 56.2 off_line_mm 1.3 cover_mm 5.5 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79616: OK  attempts_pick 1 sim_time_s 30.69 passage_mm 51.8 off_line_mm 1.7 cover_mm 0.5 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79617: OK  attempts_pick 1 sim_time_s 29.79 passage_mm 47.3 off_line_mm 9.7 cover_mm 8.4 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79618: OK  attempts_pick 1 sim_time_s 28.45 passage_mm 56.9 off_line_mm 4.7 cover_mm 3.2 plank_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 79619: OK  attempts_pick 1 sim_time_s 30.11 passage_mm 49.8 off_line_mm 2.2 cover_mm 7.1 plank_tilt_deg 0.0 
+{"robot": "ur5e", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py", "n": 20, "successes": 16, "wilson95": [0.584, 0.9193], "failures": {"grasp_miss": 3, "off_line": 1}, "sim_time_s_median": 29.04, "wall_s_total": 157.8, "seed0": 79600, "program": "../unseen-tasks-2026-12-24/bridge_prog.py", "sha256_16": {"program": "88fc9abaf8c98756", "lib5": "d64998767d8fd5b9", "layer": "8c3151e448a6b041", "pads": "menagerie"}}
