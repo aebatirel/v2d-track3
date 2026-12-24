@@ -6158,3 +6158,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   still -64 %, -59 %, -54 %. Old robot's other five tasks are running (`results/m6/dev_rest.sh`).
 - smooth6.py is frozen at this commit. Next, once: fresh scenes, both robots, `bash results/m6/fresh.sh`
   (-> `results/m6/*_fresh1`), compared with `python3 m6_compare.py fresh1 fresh1`. No tuning after it.
+
+## 2026-12-24 13:35 UTC — UR5e session: first result (read on its branch, 8cf4e2a5)
+- [M, its runs; totals checked here against its summary.json files] Simulated UR5e + Robotiq 2F-85, programs5/ and lib5
+  unchanged, 20 new scenes per task: mug, tower, lid, slot, pour, drawer, sorter 20/20 each; rack 4/20, 16/20 with one
+  library change. SO-101 on the same scenes 19-20/20 per task.
+- For library v6: `GapPlace.insert` (lib5:2029) takes its background picture with the arm over the scene; a bulky arm
+  hides part of the rack. Fix on its branch (`lib_changed/`, 6 lines). lib5 stays frozen for milestone 5.
+- Limits it states: the robot layer (~500 lines) was tuned on these eight tasks; no new task; ideal gravity
+  compensation, no joint speed limits; simulation only. Its next step waits for the owner.

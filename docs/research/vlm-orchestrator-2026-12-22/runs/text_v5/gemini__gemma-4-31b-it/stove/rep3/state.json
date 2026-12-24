@@ -62,6 +62,33 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 14871,
+    "completion_tokens": 3699,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2282
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 104.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception: burner not found",
+    "perception: burner not found",
+    "perception: burner not found"
+   ]
   }
  ],
  "started": "2026-12-24 13:21:03",
@@ -69,6 +96,6 @@
   "repo": "5ca410c1",
   "kit": "86b9dcc"
  },
- "tests": 1,
+ "tests": 2,
  "submits": 0
 }
