@@ -6047,3 +6047,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - **Correction:** "free tier, $0" in every milestone's notes was assumed, not checked. The key is on Paid Tier 2. The
   pricing page (read today) gives Gemma 4 "Free of charge" on the free tier and "Not available" on the paid tier, so
   there is no published paid price and billing is unconfirmed. Note added to PLAN.md, results/README.md, STATUS.md.
+- [M] Tokens on the key so far: milestones 1-4 2.81M in / 1.07M out over 234 saved replies; M5 0.88M / 0.23M over 52.
+  [E] If Gemma were billed like Gemini 3.8 Flash ($0.75 / $3.75 per 1M, an illustration, not a Gemma price):
+  milestones 1-4 about $6; all of M5 (at most 405 replies, about 6.8M in / 1.8M out) about $12. The run continues;
+  the owner is asked to check the billing page.
