@@ -6,3 +6,9 @@ seed 98104: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err
 seed 98105: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
 seed 98107: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
 seed 98106: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
+seed 98109: unreachable  toy_in False lid_dz_mm -35.9 lid_tilt_deg 0.0 lid_yaw_err_deg 10.5 box_shift_mm 0.0 sim_time_s 13.67
+seed 98112: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
+seed 98108: dropped  toy_in False lid_dz_mm -35.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.8 box_shift_mm 0.0 sim_time_s 21.46
+seed 98110: dropped  toy_in False lid_dz_mm -36.7 lid_tilt_deg 0.0 lid_yaw_err_deg 2.7 box_shift_mm 0.0 sim_time_s 21.19
+seed 98113: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
+seed 98114: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.3
