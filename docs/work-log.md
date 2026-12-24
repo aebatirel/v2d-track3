@@ -6248,3 +6248,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Hypotheses for library v6, not tested: (a) set-down spots measured from the part's outline and refused when occupied, with what is there; (b) see()
   splits touching parts or says that a part looks merged. Test: these six programs unchanged on v6, on new scenes of the same tasks (development by
   then, no longer held out).
+
+## 2026-12-24 22:55 UTC — milestone 5 check-in
+- [M] corner text_v4c rep3 final 1/100 (perception 77, not_cornered 12). 21 of 27 sessions counted. Running: bridge v4c rep3, stove v5 rep4,
+  stove v4c rep3, corner v5 rep4; still to start: corner v4c, rack v5, one each.
