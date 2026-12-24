@@ -373,6 +373,34 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 12446,
+    "completion_tokens": 4661,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3159
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 128.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "not_pushed": 1,
+    "perception": 14,
+    "not_cornered": 1,
+    "unreachable": 4
+   }
   }
  ],
  "started": "2026-12-24 21:02:42",
@@ -381,5 +409,24 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 0
+ "submits": 1,
+ "best_reply": 15,
+ "finished": "2026-12-24 22:28:49",
+ "tokens_in": 210674,
+ "tokens_out": 92742,
+ "model_wall_s": 2576.8,
+ "final": {
+  "success": 1,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "not_pushed": 3,
+   "grasp_miss": 1,
+   "unreachable": 5,
+   "perception": 77,
+   "not_cornered": 12,
+   "tipped": 1
+  }
+ }
 }

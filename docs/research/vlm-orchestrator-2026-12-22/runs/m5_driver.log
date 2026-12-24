@@ -86,3 +86,7 @@
 2026-12-24T22:23:16Z final toybox text_v5 rep4: start
 2026-12-24T22:27:14Z final toybox text_v5 rep4: 0/100 {'perception': 41, 'too_wide': 9, 'unreachable': 48, 'grasp_miss': 2}
 2026-12-24T22:27:14Z dev stove text_v4c rep3: start
+2026-12-24T22:28:49Z dev corner text_v4c rep3: done, 10 tests, 1 submits, best reply 15
+2026-12-24T22:28:49Z final corner text_v4c rep3: start
+2026-12-24T22:31:51Z final corner text_v4c rep3: 1/100 {'not_pushed': 3, 'grasp_miss': 1, 'unreachable': 5, 'perception': 77, 'not_cornered': 12, 'tipped': 1}
+2026-12-24T22:31:51Z dev corner text_v5 rep4: start
