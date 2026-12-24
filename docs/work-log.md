@@ -6054,3 +6054,23 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] 10:19 UTC, first final: bridge text_v4c rep1 **1/100** (Wilson 0.2-5.5; dropped 30, grasp_miss 26, perception
   25, time_limit 16, unreachable 1, not_spanning 1). toybox text_v4c rep1 done (best dev 0/20), final running. stove
   text_v5 rep1 started: the first session on the new queue code (e2093e0f).
+
+## 2026-12-24 10:28 UTC — M5: the refusals of long requests are a hard size limit, not only queueing (corrects 10:18)
+- [M] Finals so far: bridge text_v4c rep1 1/100; toybox text_v4c rep1 0/100 (unreachable 88, perception 12); toybox
+  text_v5 rep1 0/100 (crash 98, perception 2).
+- [M] bridge text_v5 rep1's request 11 (64,532 characters, 23,386 tokens) was still refused on its 10th try, and my
+  10:14:32 probe of it was refused with no accepted call in the 2 min before. Hypothesis: a request is admitted on
+  characters / 4 against 16,000 (a bucket of 16,000 on characters / 4 contradicts 0 of 56 accepted calls; on real
+  tokens it contradicts 41). Test (`probes/m5_quota_size.py`, `results/m5_quota_size.txt`): the same request cut to
+  63,800 characters (23,170 tokens) ACCEPTED, uncut REFUSED, each after a quiet minute. So no Gemma request above
+  ~64,000 characters can pass on this key. The 10:18 diagnosis (starvation) was wrong for this request; the queue
+  change stays, for the short refusals of requests that do fit.
+- Fix (`run_vlm.py`, `fit_messages`): a request above 63,000 characters is rebuilt with fewer trace lines in the
+  feedback (5 at a time, not below 5; then the middle of the feedback is cut, marked). Recorded per reply as
+  `request_shortened`. It applies to both conditions, but only text_v5 has come near (longest request: v5 64.5k, v4c
+  52.2k), so it can only cost v5 information. This is a deviation from the plan's protocol, to be reported.
+- [M] Regression (`probes/m5_replay_requests.py`, `results/m5_replay_requests.txt`): 61 of 62 saved requests rebuilt
+  the same; the other is request 11, 64,532 -> 61,461 characters.
+- Decision: the three running text_v5 sessions without the limit are stopped now and re-run as the next rep (bridge
+  rep1 at reply 11, stuck; stove rep1 after 2 replies; corner rep1 at its first reply). Reason: the runner version,
+  not their scores (bridge rep1's best TEST was 2/3). stove text_v4c rep1 continues.

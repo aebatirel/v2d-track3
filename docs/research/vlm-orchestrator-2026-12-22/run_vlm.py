@@ -177,7 +177,24 @@ TPM = 16000             # Gemma's input tokens per minute (the 429 message's quo
 CHARS_PER_TOKEN = 2.8   # measured on this experiment's requests: 2.8 (compact) to 3.3 (first)
 ADMIT_S = 12            # a refusal (429) comes back within about a second; no answer after this: admitted
 MAX_429 = 12
+MAX_REQUEST_CHARS = 63000   # the API admits a Gemma request on its characters / 4 against 16,000 per minute, so one
+                        # above ~64,000 characters is always refused (probes/m5_quota_size.py, 2026-12-24)
 RETRY_429_S = 30        # wait at least this long after a refusal, before the same request tries again
+
+
+def fit_messages(build, feedback, lines):
+    """The request, with its trace excerpts shortened (5 lines at a time) only when it would be above
+    MAX_REQUEST_CHARS. `feedback(n)` is the feedback text with n trace lines. If 5 lines are still too many, the
+    middle of the feedback is cut out and marked. Returns (messages, lines used, characters cut)."""
+    size = lambda ms: sum(len(m['content']) for m in ms)
+    for n in range(lines, 4, -5):
+        msgs = build(feedback(n))
+        if size(msgs) <= MAX_REQUEST_CHARS:
+            return msgs, n, 0
+    fb, mark = feedback(n), '\n[... part of the feedback was cut here: the request was too long ...]\n'
+    cut = min(len(fb), size(msgs) - MAX_REQUEST_CHARS + len(mark))
+    a = (len(fb) - cut) // 2
+    return build(fb[:a] + mark + fb[a + cut:]), n, cut
 
 
 def queued_post(model, body, tokens, gap=GEMINI_GAP_S):
@@ -367,7 +384,7 @@ def dev(a):
         open(w, 'w').write(WRAP.format(path=os.path.abspath(path)))
         return w
 
-    history, last_code, last_code_reply, fb = [], None, None, ''
+    history, last_code, last_code_reply, fb, fb_lines, lines = [], None, None, '', None, nl['test']
     sd = SEEDS[a.task]
     state = dict(model=a.model, task=a.task, cond=a.cond, rep=a.rep, protocol='v3 (v2b loop)',
                  seeds=dict(sd, n_practice=N_PRACTICE, n_dev=N_DEV), frames=frames and [f[1] for f in frames],
@@ -377,7 +394,12 @@ def dev(a):
     tests = submits = 0
     for k in range(1, MAX_REPLIES + 1):
         print(f'[{a.model} {a.task} {a.cond} rep{a.rep}] reply {k}: calling the model', flush=True)
-        msgs = compact_messages(first, history, last_code, last_code_reply, fb, k)
+        msgs, used, cut = fit_messages(lambda t: compact_messages(first, history, last_code, last_code_reply, t, k),
+                                       fb_lines or (lambda n: fb), lines)
+        shortened = dict(trace_lines=used, of=lines, cut_chars=cut) if used < lines or cut else None
+        if shortened:
+            print(f'  request {k} was above {MAX_REQUEST_CHARS} characters: trace lines {lines} -> {used}, cut {cut}',
+                  flush=True)
         json.dump(msgs, open(f'{out}/request_{k}.json', 'w'), indent=1)
         try:
             resp = call_model(a.model, msgs, frames, f'{out}/response_{k}.json')
@@ -393,7 +415,9 @@ def dev(a):
         asked = parse_action(text)
         rep = dict(reply=k, usage=usage, finish=finish, wall_s=resp['_wall_s'], provider=resp.get('provider'),
                    action_asked=asked)
-        note = ''
+        if shortened:
+            rep['request_shortened'] = shortened
+        note, fb_lines, lines = '', None, nl['test']
         if code is None and finish == 'length':
             fb = (f'Your reply was cut off at the output limit ({MAX_TOKENS} tokens; reasoning counts toward it) '
                   'before it contained a complete program. Reason more briefly and reply with the complete program '
@@ -436,7 +460,9 @@ def dev(a):
                            failures=[r['failure'] for r in res])
                 if hide:
                     rep['shown'] = [shown(r) for r in res]
-                fb = (feedback_test_v if hide else feedback_test)(res, nl['test'])
+                make = feedback_test_v if hide else feedback_test
+                fb_lines, lines = (lambda n, res=res, make=make: make(res, n)), nl['test']
+                fb = fb_lines(lines)
             else:
                 submits += 1
                 res, rc = run_trials(a.task, wrap(path) if hide else path, sd['dev'], N_DEV, f'{out}/dev_{k}')
@@ -447,9 +473,15 @@ def dev(a):
                 if hide:
                     rep['shown'] = {l: sum(shown(r) == l for r in res if not r['success'])
                                     for l in {shown(r) for r in res if not r['success']}}
-                fb = note + (feedback_submit_v if hide else feedback_submit)(res, nl['submit'])
+                make = feedback_submit_v if hide else feedback_submit
+                fb_lines = lambda n, res=res, make=make, note=note: note + make(res, n)        # noqa: E731
+                lines = nl['submit']
+                fb = fb_lines(lines)
                 note = ''
-        fb = note + fb + budget_line(tests, submits, k)
+        tail = budget_line(tests, submits, k)
+        if fb_lines:
+            fb_lines = lambda n, make=fb_lines, note=note, tail=tail: note + make(n) + tail     # noqa: E731
+        fb = note + fb + tail
         open(f'{out}/feedback_{k}.txt', 'w').write(fb)
         state['replies'].append(rep)
         hrep = dict(rep, violations=rep['precheck']) if rep.get('precheck') else rep    # 'pre-run check failed'
