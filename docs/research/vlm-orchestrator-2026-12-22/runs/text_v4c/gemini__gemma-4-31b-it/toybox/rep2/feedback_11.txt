@@ -1,0 +1,59 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 78, in run
+    toy1 = find_toy(sc1, exclude=[box1] if box1 else [])
+  File "program.py", line 25, in find_toy
+    candidates = [b for b in blocks if b not in exclude]
+                                       ^^^^^^^^^^^^^^^^
+  File "<string>", line 26, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":1,"sim_time_s":13.86,"toy_in":false,"lid_dz_mm":-14.9,"lid_tilt_deg":24.0,"lid_yaw_err_deg":12.2,"lid_off_mm":93.0,"box_shift_mm":15.2,"box_turn_deg":1.5}
+Trace of your run (18 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.3 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.0629, 'length': 0.0881, 'width': 0.079, 'n': 5474, 'knob_r': 0.0093, 'plate_top': 0.0448, 'plate_r': 0.0553}, {'kind': 'block', 'center': [0.1296, 0.0528], 'top': 0.0268, 'length': 0.0288, 'width': 0.0239, 'n': 427}], 'skipped_hanging': 0, 'robot_points_dropped': 15739}
+t=0.3 step "initial_look" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "remove_lid" begins
+t=0.3 place_aside {'ok': False, 'dist': 0.12}
+t=0.3 place_aside {'ok': False, 'dist': 0.15}
+t=0.3 place_aside {'ok': True, 'xy': [0.2097, 0.0535], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -13.2, 'turn_deg': 0.0}
+t=4.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0175, 'width_from_gap_mm': 18.3, 'planned_width_mm': 18.6, 'track_err_mm': None}
+t=6.1 check_holding {'ok': True, 'gap_mm': 17.5, 'gap_at_grasp_mm': 17.5, 'margin_mm': 2.9, 'track_mm': 2.6}
+t=6.7 move_warning {'what': 'move_object', 'worst_ik_mm': 5.3, 'target': [0.2097, 0.0535, 0.0705]}
+t=10.4 lower {'target': [0.2097, 0.0535, 0.002], 'drop_mm': 68.2, 'T': 3.41, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 4.8, 'searches': 0, 'track_mm': 19.1}
+t=10.4 put {'place': 'aside', 'xy': [0.2097, 0.0535], 'seated': None}
+t=11.2 let_go {'gap_mm': 45.9, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.56, 'tcp': [-0.0398, 0.1152, 0.1449], 'track_mm': 1.2, 'gap_mm': 17.0}
+t=13.9 step "put_block" begins
+t=13.9 see {'n': 1, 'parts': [{'kind': 'block', 'center': [0.1839, -0.0079], 'top': 0.0488, 'length': 0.1778, 'width': 0.0979, 'n': 6245}], 'skipped_hanging': 0, 'robot_points_dropped': 15826}
+t=13.9 step "put_block" FAILED: perception {'dt': 0.0, 'tcp': [-0.0398, 0.1152, 0.1449], 'track_mm': 1.2, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 78, in run
+    toy1 = find_toy(sc1, exclude=[box1] if box1 else [])
+  File "program.py", line 25, in find_toy
+    candidates = [b for b in blocks if b not in exclude]
+                                       ^^^^^^^^^^^^^^^^
+  File "<string>", line 26, in __eq__
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 0 tests, 5 submissions, 4 replies.

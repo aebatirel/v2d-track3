@@ -281,6 +281,33 @@
    ],
    "action": "TEST",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 12897,
+    "completion_tokens": 2969,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1219
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 85.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "perception",
+    "crash"
+   ]
   }
  ],
  "started": "2026-12-24 11:53:53",
@@ -288,6 +315,6 @@
   "repo": "a575d5d1",
   "kit": "86b9dcc"
  },
- "tests": 9,
+ "tests": 10,
  "submits": 0
 }

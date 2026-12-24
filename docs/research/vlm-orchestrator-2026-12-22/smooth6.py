@@ -8,6 +8,7 @@ do not change.
   still to go and done = distance the second has gone (TCP, plus turning * 5 cm, or the jaw gap if larger).
 - Calls that measure or touch (gap, tracking error, contact descents, closing or opening the jaw) run the queue out
   first: contacts happen exactly where the skills put them.
+- A straight move down may end in contact: it is never cut short, and nothing blends out of it.
 - hold(T <= SETTLE_MAX) means "wait until settled": it ends when the encoders say the joints are still.
 - home() is only queued. look() then runs it until the arm hides nothing of the work area, takes the picture there and
   removes the arm's own points at its measured pose; the next move blends in from that point.
@@ -22,9 +23,14 @@ from sim.control import min_jerk, rot_err
 BLEND_FREE = 0.015        # m: blend radius with an empty hand
 BLEND_HELD = 0.008        # m: with something in the jaws
 SETTLE_MAX = 0.5          # s: holds up to this long only wait for the arm to settle
+HOVER = 0.2               # s: a wait this short with a part in the air is passed through
 STILL = 0.03              # rad/s: joints slower than this (encoders) are still
 STILL_TICKS = 3
-LIFT_READ = 10            # ticks before the end of the grasp's lift at which the hand is checked
+READ = 10                 # ticks before the end of the grasp's lift at which the hand is checked
+DOWN = 0.002              # m: a straight move down by more than this may end in contact: never cut short
+DQ_MAX = 4.0              # rad/s: no command moves a joint faster (the kit's IK can jump: 0.74 rad in one tick)
+DQ_FREE = 3.0             # rad/s: a free joint move is not slower than this limit asks for...
+T_MIN = 0.4               # s: ...nor shorter than this
 VIEW6 = (-0.10, 0.40, -0.30, 0.30)      # work area that must be free to see (lib5 VIEW)
 SEE_LOSS = 0.004          # the arm may hide this fraction of the work area more than it does folded
 SKIN = 0.010              # m: camera points this close to the arm's surface are the arm
@@ -71,9 +77,9 @@ class SmoothRobot(Robot):
         super().__init__(*a, **kw)
         self._P = np.empty((0, 6))        # joint commands still to be sent
         self._going_home = False
-        self._holding = False
+        self._holding = self._down = False
         self._skin = self._see_home = None
-        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0)
+        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0)
 
     # ---------------------------------------------------------------- the queue
     def _end(self):
@@ -81,7 +87,7 @@ class SmoothRobot(Robot):
 
     def _run(self, n=None):
         """Send the first n queued commands (all)."""
-        n = len(self._P) if n is None else min(n, len(self._P))
+        n = len(self._P) if n is None else max(0, min(n, len(self._P)))
         for q in self._P[:n]:
             if self.time_limit is not None and self._arm.t > self.time_limit:
                 raise TimeoutError(f'simulated time limit {self.time_limit} s reached (t={self._arm.t:.1f} s)')
@@ -90,7 +96,7 @@ class SmoothRobot(Robot):
 
     def flush(self):
         self._run()
-        self._going_home = False
+        self._going_home = self._down = False
 
     def _dist(self, Q, ref):
         """Distance of each command in Q from the command ref: TCP (m) + turning * 5 cm, or the jaw gap if larger."""
@@ -102,20 +108,51 @@ class SmoothRobot(Robot):
             out[i] = np.linalg.norm(p - p0) + 0.05 * np.linalg.norm(rot_err(R, R0))
         return np.maximum(out, np.abs(np.interp(Q[:, 5], self._arm.jaw_q, self._arm.jaw_gap) - g0))
 
+    def _limited(self, S):
+        """S with every step a joint could not follow (an IK jump) spread over a minimum-jerk move of its own."""
+        dt, prev, out = self._arm.ctrl_dt, self._end(), []
+        for q in S:
+            d = np.abs(q[:5] - prev[:5]).max()
+            if d > DQ_MAX * dt:
+                n = int(np.ceil(1.875 * d / (DQ_MAX * dt)))
+                out += [prev + min_jerk(i / n) * (q - prev) for i in range(1, n)]
+                self.stats['jumps'] += 1
+            out.append(q)
+            prev = q
+        return np.array(out)
+
     def _add(self, S):
         """Queue the move S (n x 6 commands, starting from the queue's end), overlapping it with the queued one."""
+        S = self._limited(S)
+        a, b = self._arm.fk(self._end())[0], self._arm.fk(S[-1])[0]
+        down = b[2] < a[2] - DOWN and np.linalg.norm(b[:2] - a[:2]) < 0.5 * (a[2] - b[2])
+        if self._down and not down:
+            self.flush()                                     # leave a place only after having been there
         if len(self._P):
             end = self._end()
             M = min(len(self._P), len(S))
             r = BLEND_HELD if self._holding else BLEND_FREE
-            left, done = self._dist(self._P[-M:], end), self._dist(S[:M], end)
-            m = next((m for m in range(M, 0, -2) if np.minimum(left[M - m:], done[:m]).max() <= r), 0)
+            if self._going_home:                             # folding away has no goal of its own: turn in mid-air
+                m = self._turn(S, end, M)
+            else:
+                left, done = self._dist(self._P[-M:], end), self._dist(S[:M], end)
+                m = next((m for m in range(M, 0, -2) if np.minimum(left[M - m:], done[:m]).max() <= r), 0)
             self._run(len(self._P) - m)
             rest = np.vstack([self._P, np.tile(end, (len(S) - m, 1))])
             S = rest + (S - end)
             self.stats['blends'] += m > 0
             self.stats['overlap_s'] = round(self.stats['overlap_s'] + m * self._arm.ctrl_dt, 2)
-        self._P, self._going_home = S, False
+        self._P, self._going_home, self._down = S, False, down
+
+    def _turn(self, S, end, M):
+        """The longest overlap for which the hand, on the joined path, stays above the lower of its two ends."""
+        z_to = self._arm.fk(S[-1])[0][2]
+        for m in range(M, 0, -max(1, M // 8)):
+            rest = np.vstack([self._P[-m:], np.tile(end, (len(S) - m, 1))]) + (S - end)
+            z = np.array([self._arm.fk(q)[0][2] for q in rest[::4]])
+            if z.min() >= min(z[0], z_to) - 0.005:
+                return m
+        return 0
 
     # ---------------------------------------------------------------- state: planned, or measured after the queue is out
     @property
@@ -129,16 +166,37 @@ class SmoothRobot(Robot):
     def tcp(self):
         return self._arm.fk(self._end())[0]
 
+    def _ready(self):
+        """Before the encoders are read: a move that ends in contact runs out; folding away need not (nothing is
+        held or touched); any other move runs on to within a blend radius of its end."""
+        if self._down:
+            self.flush()
+        elif not self._going_home:
+            self._near_end()
+
+    def _near_end(self):
+        """Run a move on to where the next one may start to blend in."""
+        n = min(len(self._P), 80)
+        if n:
+            left = self._dist(self._P[-n:], self._end())
+            k = int(np.argmax(left <= (BLEND_HELD if self._holding else BLEND_FREE)))
+            self._run(len(self._P) - max(READ, n - k))
+
     def tcp_measured(self):
-        self.flush()
+        self._ready()
         return super().tcp_measured()
 
+    def tracking_error(self):
+        """Encoders against the command being sent now (not against the end of the queue)."""
+        self._ready()
+        return float(np.linalg.norm(Robot.tcp_measured(self) - self._arm.fk(self._arm.q_des)[0]))
+
     def gap(self):
-        self.flush()
+        self._ready()
         return super().gap()
 
     def servo_effort(self):
-        self.flush()
+        self._ready()
         return super().servo_effort()
 
     # ---------------------------------------------------------------- motion
@@ -150,6 +208,8 @@ class SmoothRobot(Robot):
         q0, q1 = self._end(), self._end()
         q1[:5] = np.asarray(q, float)[:5]
         q1[5] = q0[5] if jaw is None else jaw
+        if not self._holding:                                # the kit's times are fixed, whatever the distance
+            T = min(T, max(T_MIN, 1.875 * np.abs(q1 - q0).max() / DQ_FREE))
         s = np.array([min_jerk(i / self._n(T)) for i in range(1, self._n(T) + 1)])[:, None]
         S = q0 + s * (q1 - q0)
         if np.abs(q1[:5] - q0[:5]).max() < 1e-6:            # the jaw alone: where the skill put the hand, not before
@@ -179,6 +239,8 @@ class SmoothRobot(Robot):
 
     def hold(self, T, jaw=None):
         self._budget(T)
+        if self._holding and not self._down and T <= HOVER and jaw is None and len(self._P):
+            return self._near_end()                          # over the place: no need to stand still there
         self.flush()
         if T > SETTLE_MAX or jaw is not None:
             return self._arm.hold(T, jaw)
@@ -237,7 +299,7 @@ class SmoothRobot(Robot):
         if check_before_lift and not self.gap() > thr:
             return Grasp(False, False, self.gap(), None, g1, R, width, gap_open)
         self.move_line(g1 + [0, 0, lift], R, lift_s)
-        self._run(len(self._P) - LIFT_READ)
+        self._run(len(self._P) - READ)
         gap, track = Robot.gap(self), None
         if track_max is not None:
             track = float(np.linalg.norm(self._arm.fk(self._d.qpos[:6].copy())[0] - self._arm.fk(self._arm.q_des)[0]))
@@ -252,8 +314,10 @@ class SmoothRobot(Robot):
 
     def descend_compliant(self, *a, **kw):
         self.flush()
+        self.hold(SETTLE_MAX)                                # contact search starts from rest
         return super().descend_compliant(*a, **kw)
 
     def checkpoint(self, *a, **kw):
-        self.flush()
+        if not self._going_home:                             # a stage is done when its last move is
+            self.flush()
         return super().checkpoint(*a, **kw)

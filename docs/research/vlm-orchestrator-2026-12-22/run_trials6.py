@@ -2,6 +2,8 @@
 measured at every control tick up to the program's end: time, time standing still, stops, visits home, peak joint speed
 and acceleration of the commands. Same scenes, programs and scoring; other arguments as run_trials4.py."""
 import sys
+import time
+import traceback
 import numpy as np
 import run_trials4 as T4
 
@@ -18,7 +20,8 @@ def motion(Q, C, X, dt, home):
     runs = [(a, b) for a, b in zip(e[::2], e[1::2]) if (b - a) * dt >= STOP_S]
     at = np.r_[False, np.abs(Q[:, :5] - home[:5]).max(1) < 0.08, False]
     dq = np.diff(C[:, :5], axis=0) / dt
-    return dict(motion_s=round(len(X) * dt, 2), still_s=round(sum(b - a for a, b in runs) * dt, 2), stops=len(runs),
+    return dict(stop_list=[(round(a * dt, 2), round((b - a) * dt, 2)) for a, b in runs],
+                motion_s=round(len(X) * dt, 2), still_s=round(sum(b - a for a, b in runs) * dt, 2), stops=len(runs),
                 homes=int((np.diff(at.astype(int)) == 1).sum()), path_m=round(float(np.sum(v) * dt), 3),
                 peak_dq=round(float(np.abs(dq).max()), 2), peak_ddq=round(float(np.abs(np.diff(dq, axis=0)).max() / dt), 1))
 
@@ -54,7 +57,19 @@ def one(seed):
                     r._arm.hooks.remove(hook)
         return P
     harness4.Robot, harness4.load_program = robot, wrapped
-    out = ONE4(seed)
+    task, c = T4.CFG['task'], T4.CFG
+    if task.startswith('kit:') and task[4:] != 'rack':        # these are scored by the kit's own harness
+        import programs.harness as K
+        K.Robot, K.load_program = robot, wrapped
+        t = time.time()
+        try:
+            out = K.run_trial(task[4:], seed, program=c['program'], strict=True, time_limit=c['time_limit'],
+                              wall_limit=c['wall_limit'], diagnostics=False, api=c['api'])
+        except Exception as e:                                # report crashes as failures, never hide them
+            out = dict(success=False, failure='crash', error=repr(e), traceback=traceback.format_exc()[-2000:], log={})
+        out['seed'], out['wall_s'] = seed, round(time.time() - t, 1)
+    else:
+        out = ONE4(seed)
     if rec and made:
         Q, C = np.array([a for a, _ in rec]), np.array([b for _, b in rec])
         arm = made[0]._arm
