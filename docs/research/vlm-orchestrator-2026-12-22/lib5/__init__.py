@@ -260,7 +260,7 @@ BOX_BAND = 0.0025         # a block's top face: its points within this of the to
 TOP_BAND = 0.004          # the band for the top's height, and for openings (a hole's bevel counts as surface)
 BOX_Q = 1.0               # percentile trimmed off each side of the top face's extent (noise), corrected for
 ROUND_RATIO = 1.18        # a top face whose bounding area changes less than this with direction is round
-SQUARE_TOL = 0.10         # sides within this fraction (and 3 mm) of each other: a square top
+SQUARE_TOL = 0.15         # sides within this fraction (and 3 mm) of each other: a square top
 BOARD_TALL = 1.8          # v5: a board stands on its edge: its top at least this many times its width (a lying
                           # marker passed the kit's top-edge test in one of three drawer scenes)
 
@@ -542,10 +542,11 @@ VIA_CLEAR = 0.035                   # come in from above: the via point's TCP th
 VIA_MIN_Z = 0.088                   # ... and at least this high (the tower oracle's via height)
 
 
-def _via_above(r, plan, part):
-    """Before the grasp: if a part of the last look other than `part` stands taller than the pre-grasp height,
-    go first to above the pre-grasp at a safe height, so the swing from the folded arm does not sweep low over it
-    (a two-block stack knocked down in 2 of 20 tower trials)."""
+def _via_above(r, plan, part, own_top=False):
+    """Before the grasp: if a part of the last look other than `part` (or, own_top, `part` itself: a grasp on its
+    side) stands taller than the pre-grasp height, go first to above the pre-grasp at a safe height, so the swing
+    from the folded arm does not sweep low over it (a two-block stack knocked down in 2 of 20 tower trials; an
+    opened drawer pushed back in by the swing to its knob)."""
     if not plan.ok:
         return
     try:
@@ -553,6 +554,8 @@ def _via_above(r, plan, part):
     except TypeError:
         st = None
     tops = [] if st is None else [t for pid, xy, t in st.get('tops', []) if pid != part.id]
+    if own_top:
+        tops.append(float(part.box['top'] if part.box is not None else part.top))
     if not tops or max(tops) < plan.above[2] - 0.03:
         return
     z = max(VIA_MIN_Z, max(tops) + VIA_CLEAR, float(plan.above[2]))
@@ -619,6 +622,8 @@ class Place:
     loose: bool = False              # the tool may tilt up to 0.35 rad at this place (a spot on the table)
     compliant: bool = False          # v5: the last descent gives way sideways (an opening's bevel)
     pads_above: Optional[float] = None   # v5: pick_for grips this high on the part (pads above the part's bottom)
+    look: bool = False               # v5: over the place, look at the hanging part and correct its offset
+    open_to: Optional[float] = None  # v5: open the jaw this wide (m) to let go (default: the approach opening)
 
     def turn(self, part):
         return 0.0 if self.orient is None else turn_to(part, *self.orient)
@@ -664,9 +669,11 @@ def place_in(container, part, floor=None, gap=0.002, clear_over=0.02, orient=Non
                  orient, footprint, float(descent_speed), f'in {container.kind}')
 
 
-def place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02):
+def place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02, open_to=None):
     """A Place at a point on a surface of height z (default the table): the underside goes to z + gap.
-    hover: the carry's height for the underside (default z + 4 cm); clear: obstacles [(xy, radius, top)]."""
+    hover: the carry's height for the underside (default z + 4 cm); clear: obstacles [(xy, radius, top)].
+    v5: open_to: how wide the jaw opens to let go (m; default the approach opening, about the part's width + 2.6
+    cm): in a narrow place (between two walls) give the part's width + 0.006."""
     xy = _xy(xy, 'xy')
     z = _num(z, 'z', 0.0, 0.3, 'm', '0 (the table) to the top of what it goes on')
     gap = _num(gap, 'gap', 0.0, 0.03, 'm', '0.001-0.005')
@@ -677,8 +684,10 @@ def place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_sp
     for c_ in clear:
         if len(c_) != 3:
             raise ValueError(f'clear: a list of (xy, radius, top) obstacles, got {c_!r} in it')
+    if open_to is not None:
+        open_to = _num(open_to, 'open_to', 0.005, MAX_GRASP_WIDTH + 0.02, 'm', "the part's width + 0.004-0.01")
     return Place(np.asarray(xy, float)[:2], float(z) + gap, float(z) + 0.04 if hover is None else float(hover),
-                 list(clear), orient, True, float(descent_speed), 'at')
+                 list(clear), orient, True, float(descent_speed), 'at', open_to=open_to)
 
 
 def place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02):
@@ -921,6 +930,9 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     if not check_holding(r, held)['ok']:
         r.log('refusal', what='put', label='dropped', detail='the part was no longer in the jaw after the carry')
         return Why('dropped', 'the part was no longer in the jaw after the carry (it slipped while moving)')
+    if place.look:
+        _correct_held(r, held, xy, place)
+    z_in = float(r.tcp()[2])                          # the hand's height over the place, before the descent
     out = lower(r, held, np.r_[xy, place.z], speed=place.descent_speed, compliant=compliant or place.compliant,
                 search_axis=search_axis)
     r.log('put', place=place.name, xy=np.round(xy, 4), seated=out.get('seated'))
@@ -928,8 +940,9 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
         r.hold(wait)
     h = held.plan.info.get('height')
     tcp = r.tcp()
-    up_to = None if h is None else np.r_[tcp[:2], max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02)]
-    let_go(r, held, relax=relax, to=up_to)            # up above the part's top before folding away
+    # leave as high as the hand came in (clear of the place's walls and obstacles), and above the part's top
+    z_up = max(tcp[2] + 0.03, z_in) if h is None else max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02, z_in)
+    let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=place.open_to)
     _moved(r, held.plan.info.get('part'), xy)
     return None
 
@@ -2260,10 +2273,78 @@ def fits(part, opening, margin=0.001):
     return bool(w + margin < opening.width)
 
 
-def place_in_opening(holder, opening, part, depth=0.009, hover=0.008, descent_speed=0.02):
+HELD_LOOKS = 2                      # looks at the hanging part over an opening
+HELD_DONE = 0.0008                  # ... stop correcting when it is within this of the target (m)
+HELD_MAX = 0.008                    # ... a measured offset larger than this is not trusted
+
+
+def _outline_dist(Q, part, turn):
+    """Distance (m) of points Q (k x 2, relative to the part's centre) to the outline of its top face."""
+    b = part.box
+    if b is None or b['shape'] == 'round':
+        R = (float(b['size'][0]) if b is not None else 2 * float(part.radius)) / 2 + 0.0008
+        return np.abs(np.linalg.norm(Q, axis=1) - R)
+    a = float(b['yaw']) + float(turn)
+    u = np.array([np.cos(a), np.sin(a)])
+    v = np.array([-u[1], u[0]])
+    x, y = np.abs(Q @ u) - b['size'][0] / 2, np.abs(Q @ v) - b['size'][1] / 2
+    out = np.hypot(np.maximum(x, 0), np.maximum(y, 0))
+    return np.where((x < 0) & (y < 0), -np.maximum(x, y), out)
+
+
+def _held_xy(r, held, part, pads_above):
+    """Where the hanging part's middle is (xy), from one look: its side below the pads (no gripper there), fitted
+    with the outline of its top face (the camera sees the near sides only). None if too few points."""
+    now = held.where(r)
+    zb = float(now[2])
+    _, P = r.look(VIEW)
+    rad = 0.8 * float(np.hypot(part.length, part.width)) + 0.006
+    k = (np.linalg.norm(P[:, :2] - now[:2], axis=1) < rad) & (P[:, 2] > zb + 0.0015) & \
+        (P[:, 2] < zb + max(0.004, pads_above - 0.002))
+    Q = P[k, :2]
+    if len(Q) < 25:
+        return None, len(Q)
+    best = None
+    for step_ in (0.001, 0.00025):
+        c0 = now[:2] if best is None else best[1]
+        g = np.arange(-6, 6.01, 1.0) * step_ if best is None else np.arange(-4, 4.01, 1.0) * step_
+        for dx in g:
+            for dy in g:
+                c = c0 + [dx, dy]
+                cost = float(np.mean(np.minimum(_outline_dist(Q - c, part, held.turn), 0.004) ** 2))
+                if best is None or cost < best[0]:
+                    best = (cost, c)
+    return best[1], len(Q)
+
+
+def _correct_held(r, held, xy, place):
+    """Over the place: look at the hanging part and move it so its middle is over xy (up to HELD_LOOKS times)."""
+    part = held.plan.info.get('part')
+    if part is None:
+        return
+    pads = place.pads_above if place.pads_above is not None else 0.012
+    for i in range(HELD_LOOKS):
+        c, n = _held_xy(r, held, part, pads)
+        if c is None:
+            r.log('held_look', i=i, ok=False, points=n)
+            return
+        err = np.asarray(xy, float)[:2] - c
+        r.log('held_look', i=i, ok=True, points=n, err_mm=np.round(err * 1000, 1).tolist())
+        if np.linalg.norm(err) < HELD_DONE or np.linalg.norm(err) > HELD_MAX:
+            return
+        now = held.where(r)
+        off = np.r_[c - now[:2], 0.0]                 # where the part is, against where the grasp put it
+        held.ref_local = held.ref_local + held.R().T @ off    # later moves (lower) use the measured position
+        move_object(r, held, np.r_[xy[:2], now[2]], T=0.6)
+        r.hold(0.3)
+
+
+def place_in_opening(holder, opening, part, depth=0.009, hover=0.008, descent_speed=0.02, look=True):
     """A Place that puts `part` down into `opening` (from openings(holder)): carried over the holder, its bottom
     `hover` m above the holder's top, turned to line up with a square or rect hole, lowered until its bottom is
     `depth` m below the holder's top (giving way sideways at the hole's edge), then let go (it drops in).
+    look: over the opening, look at the hanging part (its side below the pads) and move it over the opening's
+    middle (twice at most) before the descent.
     pick_for(r, part, place) then grips the part high enough that the pads stay above the hole's rim.
     Raises ValueError if the part does not fit through the opening (see fits)."""
     _part(holder, 'holder')
@@ -2284,7 +2365,8 @@ def place_in_opening(holder, opening, part, depth=0.009, hover=0.008, descent_sp
     xy = np.asarray(opening.center, float)
     rad = float(np.hypot(holder.length, holder.width)) / 2 + 0.01
     pl = Place(xy, top - depth, top + hover, [(np.asarray(holder.center, float), rad, top)], orient, False,
-               descent_speed, f'in {opening.shape} opening', compliant=True, pads_above=depth + 0.006)
+               descent_speed, f'in {opening.shape} opening', compliant=True, pads_above=depth + 0.006,
+               look=bool(look))
     return pl
 
 
@@ -2355,8 +2437,17 @@ def protrusions(part, min_reach=0.006):
 
 
 SLIDE_STEP = 0.004                  # m per step of a slide
-SLIDE_LAG = 0.003                   # the hand this far behind the command: something resists (an end stop)
-SLIDE_GRIP = 0.6                    # grip a protrusion this far out along its reach (fraction)
+SLIDE_LAG = 0.003                   # the hand this far behind the command ...
+SLIDE_ADV = 0.4                     # ... and its last step advanced less than this part of the step: an end stop
+                                    # (breaking loose on the first step lags 2-4 mm but still advances 1-2.4 mm)
+PAD_HALF_W = 0.008                  # the fixed pad's half width across the closing direction (kit: sim/scene.py)
+SLIDE_FACE_GAP = 0.001              # grip a protrusion with the pad's back edge at least this far off the face ...
+SLIDE_OVERHANG = 0.004              # ... and its centre at most this far past the tip: centred between the two, an
+                                    # error of +-7 mm along an 18-22 mm knob is taken (a pad over the face lands
+                                    # on its top edge: an open drawer was pushed shut, 3 of 20)
+SLIDE_CLEAR = 0.012                 # after a slide: the pads rise this far above the part's top before folding home
+SLIDE_STEP_OFF = 0.010              # ... after stepping the fixed pad this far off the feature
+SLIDE_REFIND = 0.05                 # before the grasp, look for the feature this far along its axis from where given
 
 
 def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True, roi=VIEW):
@@ -2366,8 +2457,10 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     actually moved (a drawer runs on its own rail), and the slide stops early if the hand lags the command by more
     than stop_lag m (an end stop, or something blocking). look: see() again afterwards and measure how far the
     part's far side (away from the feature) moved (a drawer's cabinet should not move).
-    Returns (Rec(moved (m along the pull direction, + = out), stopped ('distance' | 'resistance'), direction (xy),
-    part_shift (m, or None), scene (the new look, or None)), None) or (None, Why label)."""
+    Returns (Rec(moved (m along the pull direction, + = out: where the feature is seen after letting go, or, if not
+    seen or look=False, how far the hand moved), hand_moved (m), stopped ('distance' | 'resistance'), direction (xy),
+    part_shift (m, or None), scene (the new look, or None), feature (the feature where it is now: moved by `moved`;
+    pass it to the next slide), part (the part in the new look, or None)), None) or (None, Why label)."""
     _part(part, 'part')
     if not isinstance(feature, dict) or 'normal' not in feature:
         raise TypeError('slide: feature must be one of protrusions(part)')
@@ -2376,7 +2469,19 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     stop_lag = _num(stop_lag, 'stop_lag', 0.0005, 0.02, 'm', '0.002-0.005')
     n = np.asarray(feature['normal'], float)
     t = np.array([-n[1], n[0]])
-    grip_xy = np.asarray(feature['base'], float) + n * SLIDE_GRIP * float(feature['reach'])
+    # look again first: the feature may have moved since it was seen (a drawer bumped while something was put in)
+    _, P0 = r.look(roi)
+    pre = _track_feature(P0, feature, n, search=SLIDE_REFIND)
+    if pre is not None:
+        feature = Rec(**{k: v for k, v in feature.items()})
+        off0 = n * pre.along + t * pre.side
+        for key in ('center', 'base'):
+            feature[key] = np.asarray(feature[key], float) + off0
+        feature['xyz'] = np.r_[feature['center'], float(feature['z'])]
+    r.log('slide_refind', seen=pre is not None, along_mm=None if pre is None else round(pre.along * 1000, 1),
+          side_mm=None if pre is None else round(pre.side * 1000, 1))
+    reach_ = float(feature['reach'])
+    grip_xy = np.asarray(feature['base'], float) + n * (PAD_HALF_W + SLIDE_FACE_GAP + reach_ + SLIDE_OVERHANG) / 2
     k = np.r_[grip_xy, float(feature['z'])]
     yaw = float(np.arctan2(t[1], t[0]))
     top = float(part.box['top'] if part.box is not None else part.top)
@@ -2384,8 +2489,10 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     far0 = _far_side(part, n)
 
     def find(attempt):
-        return plan_grasp(r, k[:2], w, top + 0.005, z=k[2], floor=k[2] - w / 2, ref=k, az=[yaw, yaw + np.pi],
+        plan = plan_grasp(r, k[:2], w, top + 0.005, z=k[2], floor=k[2] - w / 2, ref=k, az=[yaw, yaw + np.pi],
                           later=[pose(k + np.r_[n * distance, 0.0])], first_ok=False, flip=attempt % 2 == 1)
+        _via_above(r, plan, part, own_top=True)           # come in from above, not through the part
+        return plan
 
     held, why = pick(r, find, retries=2, tag='slide_grasp', lift=0.0, track_max=None)
     if held is None:
@@ -2398,7 +2505,7 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     cmd = p0.copy()
     m_prev = m0.copy()
     stopped, n_steps = 'distance', int(np.ceil(abs(distance) / SLIDE_STEP))
-    lag = 0.0
+    lag, lags, adv = 0.0, [], []
     for i in range(n_steps):
         stp = min(SLIDE_STEP, abs(distance) - i * SLIDE_STEP)
         cmd = cmd + np.r_[d * stp, 0.0]
@@ -2406,11 +2513,13 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
         m = r.tcp_measured()
         lag = float(np.linalg.norm((cmd - m)[:2]))
         dm = (m - m_prev)[:2]
+        lags.append(round(lag * 1000, 1))
+        adv.append(round(float(dm @ d) * 1000, 1))
         if i >= 1 and np.linalg.norm(dm) > 0.001 and dm @ d > 0:
             d_new = 0.7 * d + 0.3 * dm / np.linalg.norm(dm)        # the rail's direction, from the hand's motion
             d = d_new / np.linalg.norm(d_new)
         m_prev = m
-        if lag > stop_lag:
+        if i >= 1 and lag > stop_lag and adv[-1] < SLIDE_ADV * stp * 1000:   # lagging and no longer advancing
             stopped = 'resistance'
             back = np.r_[m[:2], cmd[2]]
             r.move_line(back, R, 0.3)                                # stop pushing: go to where the hand is
@@ -2418,17 +2527,64 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     r.hold(0.2)
     moved = float((r.tcp_measured() - m0)[:2] @ n)
     r.log('slide', distance_mm=round(distance * 1000, 1), moved_mm=round(moved * 1000, 1), stopped=stopped,
-          lag_mm=round(lag * 1000, 1), dir_change_deg=round(float(np.degrees(np.arccos(np.clip(abs(d @ n), -1, 1)))), 1))
-    let_go(r, held, open_to=held.plan.gap_open, up=max(0.03, top - r.tcp()[2] + 0.015))
-    shift, sc = None, None
+          lag_mm=round(lag * 1000, 1), lags=lags, adv=adv, dir_change_deg=round(float(np.degrees(np.arccos(np.clip(abs(d @ n), -1, 1)))), 1))
+    # step the fixed pad off the feature (only the moving jaw opens: rising with the fixed pad still on a knob
+    # shoved a closed cabinet 16-24 mm sideways), up until the pads are clear above the part's top (a drawer's
+    # panel stands as tall as its cabinet), then home
+    off_ = min(SLIDE_STEP_OFF, 0.5 * (held.plan.gap_open - w))
+    let_go(r, held, open_to=held.plan.gap_open, step_off=off_,
+           up=max(0.03, top + PAD_HALF_H + SLIDE_CLEAR - r.tcp()[2]))
+    off = np.r_[n * moved, 0.0][:2]
+    feat = Rec(**{k: v for k, v in feature.items()})
+    for key in ('center', 'base'):
+        feat[key] = np.asarray(feature[key], float) + off
+    feat['xyz'] = np.r_[feat['center'], float(feature['z'])]
+    shift, sc, p2, hand = None, None, None, moved
     if look:
         sc = see(r, roi=roi, show=False)
-        p2 = sc.get(part) or sc.find(part.kind, near=part.center, within=0.08)
+        p2 = sc.get(part) or sc.find(None, near=part.center, within=0.08)
         if p2 is not None:
             far1 = _far_side(p2, n)
             shift = None if far0 is None or far1 is None else round(float(far1 - far0), 4)
-        r.log('slide_look', part_found=p2 is not None, far_side_shift_mm=None if shift is None else round(shift * 1000, 1))
-    return Rec(moved=moved, stopped=stopped, direction=d, part_shift=shift, scene=sc), None
+        # letting go and leaving can move it again (a drawer by up to 1 cm): find the feature where it is now
+        seen = _track_feature(sc.P, feat, n)                  # round where the hand's motion put it
+        npts = None if seen is None else seen.points
+        if seen is not None:
+            moved = hand + seen.along
+            off = n * moved + np.array([-n[1], n[0]]) * seen.side
+            for key in ('center', 'base'):
+                feat[key] = np.asarray(feature[key], float) + off
+            feat['xyz'] = np.r_[feat['center'], float(feature['z'])]
+        r.log('slide_look', part_found=p2 is not None, far_side_shift_mm=None if shift is None else round(shift * 1000, 1),
+              feature_seen=seen is not None, points=npts, hand_mm=round(hand * 1000, 1), moved_mm=round(moved * 1000, 1),
+              feature_base=np.round(feat['base'], 4).tolist())
+    return Rec(moved=moved, stopped=stopped, direction=d, part_shift=shift, scene=sc, feature=feat, part=p2,
+               hand_moved=hand), None
+
+
+TRACK_HALF = 0.03                   # re-finding a feature: this far to either side of its predicted line (m)
+
+
+def _track_feature(P, feature, n, search=0.035):
+    """Find `feature` (a protrusion) again in the points P of a later look, near where it is predicted (it moved
+    with its part along n, e.g. a drawer's knob): within TRACK_HALF to either side of its line and `search` m along
+    n, at its own height, its tip is the front-most point (98th percentile along n); its side position is the middle
+    of the 2-98 % spread of its outer half. Returns Rec(along (m: the tip's shift along n), side (m), points) or None."""
+    base = np.asarray(feature['base'], float)
+    t = np.array([-n[1], n[0]])
+    reach, top, bot = float(feature['reach']), float(feature['top']), float(feature['bottom'])
+    rel = P[:, :2] - base
+    s_, l_ = rel @ n, rel @ t
+    k = (np.abs(l_) < TRACK_HALF) & (s_ > -search) & (s_ < reach + search) & (P[:, 2] > bot + 0.001) & \
+        (P[:, 2] < top + 0.002)
+    if k.sum() < 15:
+        return None
+    tip = float(np.percentile(s_[k], 98))
+    outer = k & (s_ > tip - 0.5 * reach)
+    if outer.sum() < 8:
+        return None
+    lo, hi = np.percentile(l_[outer], [2, 98])                  # its sides (a round knob shows one side more)
+    return Rec(along=tip - reach, side=float((lo + hi) / 2), points=int(outer.sum()))
 
 
 def _far_side(part, n):

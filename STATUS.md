@@ -55,7 +55,14 @@
     every one a real defect (read by hand); 23 crashes it misses are type-flow errors
     (`results/m5_precheck_audit.json`);
   - smoke test: `programs5/mug.py` 2/2 (93100-93101), `programs5/rack.py` 2/2 (94100-94101), kit runner, $0.
-  - Next: primitives (openings, face-square grasps, protrusions, slide), programs5 for tower/drawer/sorter, gates.
+  - sealed M5 tasks (toybox, bridge, stove, corner) committed unread at 14316111 (manifest 153 files, checked;
+    oracles 20/20 on each task's dev seeds per the builder's report, which I have not verified by reading).
+  - v5 primitives (box fit, openings, protrusions, slide, stack split, held-part look) and `programs5/` tower,
+    sorter, drawer. [M] On calibration seeds (not gates): tower 20/20 (95010-95029), sorter 20/20 (97010-97029),
+    drawer 20/20 (96010-96029); this container, $0. Drawer fixes, each from a measured cause (work log
+    2026-12-24): pull stop rule, knob re-found after release, approach from above, fixed pad stepped off before
+    rising, grip centred on the knob.
+  - Next: lib5/API_v5.md, then the gates on all 8 dev tasks (dev-gate seeds), then freeze.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

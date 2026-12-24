@@ -5925,3 +5925,40 @@ arm and a no-policy replay floor to stage B.
   - `pick_for` comes in from above when the last look has a taller part (the 2nd pick swept a stack down in 2/20).
 - `programs5/tower.py` on 95010-95029: 0/20 (stack merged) -> 18/20 (2 toppled) -> 20/20. Not a gate (gates run
   on 95100-95119 after all changes).
+
+## 2026-12-24 — v5 primitives, second part: sorter and drawer programs (work in progress; nothing frozen)
+Machine: this cloud container (4 CPUs), $0. Runner: `run_trials4.py --task ../../../sealed/m4_tasks/<task>.py
+--program programs5/<task>.py --n 20 --seed0 <s> --workers 4`; outputs in the session scratchpad (regenerable).
+Diagnostics (true poses, read after inference only) via `harness4.run_trial(..., diag_bodies=...)` and scratch probe
+programs; `probes/m5_sorter_align.py` kept.
+- Sealed M5 tasks committed unread (14316111); `sha256sum -c MANIFEST.sha256` OK, 153 files.
+- Sorter (97010-97029): 18/20 (2 stuck: the piece hung 4.5-6.5 mm off the hole's centre at the descent) ->
+  `place_in_opening(look=True)`: over the hole, look at the hanging part's side below the pads, fit its top-face
+  outline, move it over the centre, and correct the in-hand offset (`held.ref_local`) so `lower` uses it. Piece-to-hole
+  error at the descent: 0.5-6.5 mm -> 0.5-2.3 mm. Then 19/20 (97029: the cube read 35.2 x 32.0 mm, 'rect', so no
+  hole "fit"; depth smear along the slanted view) -> square tolerance 10 % -> 15 % (sorter box 1.85, cabinet 1.05):
+  20/20.
+- Drawer (96010-96029), 8 seeds then 20, each change after measuring its cause:
+  1. try1 3/8: 3 crashes (the opened cabinet read as 'rack', no box) and 2 marker targets on the cabinet top
+     (from a second look at the opened cabinet). -> `slide` returns where the feature is now; the program reuses it.
+  2. try2 2/8 not closed: the drawer moves 3-10 mm as the jaw opens and 3-8 mm more as the arm leaves (measured with
+     probes; smaller opening / relax / slower open do not stop it). -> `slide` re-finds the knob in its after-look
+     (tip = front-most point at the knob's height within 3 cm of its predicted line): error vs truth median +0.8 mm,
+     max 2.3 mm (37 measures).
+  3. The pull stopped on its first step on high-friction slides (lag 3.1-3.7 mm while breaking loose). Per-step
+     lag/advance logged: an end stop shows advance 0.3-1.1 mm and lag 4-12 mm; breaking loose still advances 0.9-2.4
+     mm. -> stop only when lag > 3 mm and the step advanced < 40 % (from step 2).
+  4. Push grasps closed on air: the swing from home to the knob swept through the opened drawer (pushed to 3.8 mm).
+     -> `slide` comes in from above (`_via_above(own_top=True)`). Pull+push without marker: 20/20 closed, 0/40 grasp
+     misses.
+  5. try3 11/20, 8 cabinet_moved (12-34 mm): the rise after letting go of the knob shoved the closed cabinet 16-24 mm
+     (only the moving jaw opens; the fixed pad stays on the knob). Step-off 3/6/10 mm tested: 10 mm -> <= 2.6 mm.
+     -> `slide` steps the fixed pad off by min(10 mm, half the spare opening). try4 18/20.
+  6. try4/try5 failures: the marker step or the descent pushed the open drawer in, so the close grasp missed. ->
+     `slide` looks again before its grasp (re-find within 5 cm); `put` leaves at least as high as it came in;
+     the program pulls 66 mm (4 mm short of the shortest end stop). The descent still pushed the drawer in on 3/20:
+     the 16 mm fixed pad landed on the panel's top edge (knob estimate 6-7 mm behind truth, mostly calibration).
+     -> grip centred between "pad edge 1 mm off the face" and "pad centre 4 mm past the tip" (+-7 mm margin).
+  try6: 20/20, cabinet shift 0.2-9.6 mm (limit 15), 0/40 knob grasp misses, sim time 38.0-38.6 s.
+- Tower and sorter re-run after these library changes: 20/20 and 20/20 (try7).
+- All 8 `programs5/` pass `precheck.py`; lib5 exports 97 names. Debug point dump removed from lib5.
