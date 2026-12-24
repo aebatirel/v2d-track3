@@ -1,5 +1,13 @@
 # Results
 
+**Correction, 2026-12-24 (cost and tier of every Gemini API run in milestones 1-5).** These documents call the runs
+"free tier, $0". That was an assumption, never checked. The full 429 message on 2026-12-24 names the quota
+`GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2` (16,000 input tokens per minute): the key belongs to
+a project on Paid Tier 2. Google's pricing page (read 2026-12-24) lists Gemma 4 as "Free of charge" on the free tier
+and "Not available" on the paid tier, so no paid price is published, and nothing we can read from here says whether
+these calls are billed. Read "$0" as "no published price; not confirmed on the bill". Only the project's billing
+page can settle it.
+
 ## Gate (library v3.0, before any model run)
 
 `gate_mug_dev/`: `programs3/mug.py` on the mug development seeds 93100-93119 (cloud CPU, 4 workers, $0).

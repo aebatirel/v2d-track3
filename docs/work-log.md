@@ -6029,3 +6029,21 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] 09:16: 4 replies per session in 21 min; v5 requests up to 20.5k input tokens (countTokens' compact estimate
   was 15.6k: the TEST feedback adds more than estimated), none refused.
 - `m5_summary.py`: per-session and per-cell finals, H11-H14, trap counts (run after the finals).
+
+## 2026-12-24 10:18 UTC — M5: 429 starvation of large requests fixed; the key is on a paid tier
+- [M] First finished session: bridge text_v4c rep1 (10 tests, 3 submits, best dev 0/20); final running.
+- [M] bridge text_v5 rep1, reply 11 (23,386 input tokens) was refused with 429 seven times in a row while smaller
+  requests of the other sessions passed. 25+ refusals over the first 4 sessions. The logs had cut the message before
+  the limit; one probe (same request, output capped at 16 tokens, not a session sample) gave it in full:
+  `GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2`, 16,000 input tokens per minute.
+- [M] The 52 successful calls so far fit an allowance refilling at 16k/min with a cap of at least ~24k (a 16k or 20k
+  cap contradicts 38 or 20 of them). A refused request went back into the queue, so requests of up to 16.5k took each
+  refill first. This hits text_v5 more (longer API text), so aborts would have been biased against v5.
+- Fix (`run_vlm.py`, `queued_post`): a refused request keeps its turn and waits the server's delay (at least 30 s);
+  a request larger than one gap's refill makes the next one wait longer. Timing only: requests, prompts, feedback and
+  budgets are unchanged. Test on a simulated quota (`probes/m5_test_queue.py`): 20/20 requests through in fair turns,
+  including five of 23.4k tokens. The three sessions already running keep the old queue code; new sessions use the
+  new one. Open: a request above the unknown cap could still never pass.
+- **Correction:** "free tier, $0" in every milestone's notes was assumed, not checked. The key is on Paid Tier 2. The
+  pricing page (read today) gives Gemma 4 "Free of charge" on the free tier and "Not available" on the paid tier, so
+  there is no published paid price and billing is unconfirmed. Note added to PLAN.md, results/README.md, STATUS.md.

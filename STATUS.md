@@ -72,6 +72,10 @@
     plumbing check and countTokens done (work log).
   - Running: `nohup python3 -u drive_m5.py > runs/m5_driver.log` (27 sessions, 4 at a time, finals after each;
     resumable: on a restart run it again, unfinished sessions get ABORTED.md and a new rep).
+  - **Cost claim corrected (2026-12-24):** the Gemini key is on Paid Tier 2, not the free tier as every milestone
+    says. Gemma 4 has no published paid price ("Not available"), so billing is unconfirmed: the owner should check
+    the project's billing page. Limit: 16k input tokens/min.
+  - Runner queue fixed 10:18 UTC: a refused (429) request keeps its turn (large v5 requests were starved).
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

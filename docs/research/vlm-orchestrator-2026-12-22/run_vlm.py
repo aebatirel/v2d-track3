@@ -26,9 +26,12 @@ milestone 4 ones; their texts are specs5/<task>.md; sk is empty.
 """
 import argparse
 import base64
+import concurrent.futures
+import fcntl
 import http.client
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -145,16 +148,15 @@ def _post(model, method, body, timeout=900):
 
 
 def call_model(model, messages, frames, log_path):
-    """One model call with retries. A 429 (the free tier's per-minute token quota) is retried up to 12 times, each
-    retry after a backoff and then a turn in the cross-run queue (wait_turn), so that the retries of parallel runs
-    do not race each other for the same minute's quota (milestone 4: four parallel runs of ~15k-token requests hit
-    429 five times in a row when retries bypassed the queue). Other errors: 6 attempts, as before."""
+    """One model call, sent in its turn in the cross-run queue (queued_post, which also retries HTTP 429). Other
+    errors: 6 attempts, each in a new turn, as before."""
     body = _body(messages, frames)
-    n429 = 0
-    for attempt in range(18):
+    tokens = sum(len(p.get('text', '')) for c in body['contents'] for p in c['parts']) / CHARS_PER_TOKEN
+    for attempt in range(6):
         t0 = time.time()
         try:
-            out = _from_gemini(_post(model, 'generateContent', body), model)
+            raw, t0 = queued_post(model, body, tokens)
+            out = _from_gemini(raw, model)
             if not model.split('/', 1)[1].startswith('gemma'):
                 out['usage'].update(cost=None, cost_note='not computed: check the provider bill')
             out['_wall_s'] = round(time.time() - t0, 1)
@@ -167,34 +169,59 @@ def call_model(model, messages, frames, log_path):
             print(f'  model call failed (attempt {attempt + 1}): {code} {detail}', flush=True)
             if code in (400, 401, 402, 403, 404):
                 raise SystemExit(f'model call refused: {code} {detail}')
-            if code == 429:
-                n429 += 1
-                if n429 > 12:
-                    raise SystemExit('model call failed: 429 13 times')
-                time.sleep(min(120, 15 * 2 ** min(n429 - 1, 3)))
-                wait_turn(model)
-                continue
-            if attempt - n429 >= 5:
-                break
-            time.sleep(min(300, 15 * 2 ** (attempt - n429)))
+            time.sleep(min(300, 15 * 2 ** attempt))
     raise SystemExit('model call failed 6 times')
 
 
-def wait_turn(model, gap=GEMINI_GAP_S):
-    """At least `gap` s between the starts of any two calls to this model from every run on this machine (the
-    free tier's input-token quota is per minute and per model, shared by runs going on at the same time)."""
-    import fcntl
+TPM = 16000             # Gemma's input tokens per minute (the 429 message's quotaValue, 2026-12-24)
+CHARS_PER_TOKEN = 2.8   # measured on this experiment's requests: 2.8 (compact) to 3.3 (first)
+ADMIT_S = 12            # a refusal (429) comes back within about a second; no answer after this: admitted
+MAX_429 = 12
+RETRY_429_S = 30        # wait at least this long after a refusal, before the same request tries again
+
+
+def queued_post(model, body, tokens, gap=GEMINI_GAP_S):
+    """Send one request in its turn; returns (the answer, its start time). The turn is a file lock shared by every
+    run on this machine, because the input-token quota is per minute and per model. Starts are at least `gap` s
+    apart, longer after a request bigger than the quota refills in `gap`.
+    A request refused with 429 KEEPS its turn: it waits the server's retry delay and tries again before any other
+    run may send. (Until 2026-12-24 a refused request went back into the queue; smaller requests of the other runs
+    then used up the quota first, and a 23k-token request was refused 7 times in a row.)"""
     os.makedirs(f'{HERE}/runs', exist_ok=True)
+    pool = concurrent.futures.ThreadPoolExecutor(1)
     with open(f'{HERE}/runs/.last_call_{slug(model)}', 'a+') as f:
+
+        def stamp(t):
+            f.seek(0)
+            f.truncate()
+            f.write(str(t))
+            f.flush()
+
         fcntl.flock(f, fcntl.LOCK_EX)
-        f.seek(0)
-        last = float(f.read().strip() or 0)
-        time.sleep(max(0.0, gap - (time.time() - last)))
-        f.seek(0)
-        f.truncate()
-        f.write(str(time.time()))
-        f.flush()
-        fcntl.flock(f, fcntl.LOCK_UN)
+        try:
+            f.seek(0)
+            time.sleep(max(0.0, float(f.read().strip() or 0) + gap - time.time()))
+            for n in range(1, MAX_429 + 2):
+                t = time.time()
+                fut = pool.submit(_post, model, 'generateContent', body)
+                stamp(t + max(0.0, tokens * 60 / TPM - gap))
+                concurrent.futures.wait([fut], timeout=ADMIT_S)
+                err = fut.exception() if fut.done() else None
+                if getattr(err, 'code', None) != 429:
+                    break
+                detail = err.read().decode()
+                lim = re.search(r'"quotaId": "([^"]+)"', detail)
+                sec = re.search(r'"retryDelay": "([0-9.]+)s"', detail)
+                wait = max(float(sec.group(1)) if sec else 0.0, RETRY_429_S) + 2
+                print(f'  model call refused (429, try {n}, ~{tokens:.0f} tokens): '
+                      f'{lim.group(1) if lim else detail[:300]}; keeps its turn, again in {wait:.0f} s', flush=True)
+                if n > MAX_429:
+                    raise SystemExit(f'model call failed: 429 {n} times')
+                time.sleep(wait)
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+    return fut.result(), t
+
 
 
 def run_trials(task, program, seed0, n, out):
@@ -352,7 +379,6 @@ def dev(a):
         print(f'[{a.model} {a.task} {a.cond} rep{a.rep}] reply {k}: calling the model', flush=True)
         msgs = compact_messages(first, history, last_code, last_code_reply, fb, k)
         json.dump(msgs, open(f'{out}/request_{k}.json', 'w'), indent=1)
-        wait_turn(a.model)
         try:
             resp = call_model(a.model, msgs, frames, f'{out}/response_{k}.json')
         except SystemExit as e:
