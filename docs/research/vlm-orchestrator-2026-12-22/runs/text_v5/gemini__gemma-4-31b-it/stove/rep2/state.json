@@ -89,6 +89,55 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 16154,
+    "completion_tokens": 6524,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4652
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 185.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 15777,
+    "completion_tokens": 7180,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5879
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 206.1,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 119: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 10:28:28",
@@ -96,6 +145,6 @@
   "repo": "04ec53ab",
   "kit": "86b9dcc"
  },
- "tests": 2,
+ "tests": 3,
  "submits": 0
 }
