@@ -94,3 +94,45 @@ and lib5 as in gate 1; run once, on scenes the builder never used. `results/unse
   parts of the library's source. One of the tasks happens to share the name `bridge` with a sealed milestone 5 task;
   the builder was told not to read those and neither it nor I compared them.
 - With 20 scenes the difference 16 against 18 is not significant by itself; the diagnosed cause is what matters.
+
+# Smooth motion on the UR5e (amendment 2, 2026-12-24)
+
+**On the seven portable tasks the smooth robot is as reliable and about a third faster: 140/140 before and after, 32 %
+less time per scene, 54 % less time standing still. H6, H7 and H8 hold.**
+
+`embodiments/ur5e_smooth.py`, after the parent's `smooth6.py`; programs and lib5 unchanged. Fresh scenes 7T600-7T619, each
+robot once, frozen at b191289. `bash embodiments/gate_smooth.sh 600 results/smooth1`, then `compare_smooth.py`. Both robots
+include the grasp-check fix made after the unseen tasks. Film (a development scene, 75080): `results/smooth1/ur5e_tower_before_after.mp4`.
+All [M], simulation, $0. Medians; peaks are the largest over the 20 scenes.
+
+| task | success before | after | time s before | after | change | still s before | after | stops before | after | peak rad/s before | after | peak rad/s2 before | after |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mug | 20/20 | 20/20 | 13.8 | 11.2 | -19 % | 4.1 | 2.5 | 9 | 5 | 4.8 | 2.8 | 19 | 19 |
+| tower | 20/20 | 20/20 | 24.8 | 15.1 | -39 % | 7.5 | 2.8 | 20 | 7 | 2.7 | 2.7 | 13 | 13 |
+| lid | 20/20 | 20/20 | 25.5 | 16.9 | -34 % | 7.7 | 3.3 | 18 | 8 | 1.5 | 1.6 | 5 | 8 |
+| slot | 20/20 | 20/20 | 20.2 | 16.3 | -18 % | 9.0 | 6.3 | 11 | 8 | 3.9 | 2.8 | 33 | 34 |
+| pour | 20/20 | 20/20 | 20.5 | 17.3 | -15 % | 4.8 | 3.0 | 12 | 10 | 3.7 | 2.8 | 203 | 168 |
+| drawer | 20/20 | 20/20 | 35.4 | 23.9 | -32 % | 11.1 | 5.0 | 23 | 12 | 5.1 | 3.2 | 24 | 24 |
+| sorter | 20/20 | 20/20 | 28.5 | 18.0 | -38 % | 10.5 | 4.6 | 22 | 11 | 2.0 | 2.0 | 15 | 15 |
+| rack | 3/20 | 5/20 | 23.3 | 20.0 | -18 % | 7.1 | 4.3 | 16 | 8 | 121.6 | 3.7 | 12164 | 267 |
+| rack_changedlib | 14/20 | 13/20 | 24.4 | 20.6 | -17 % | 7.8 | 5.3 | 16 | 10 | 81.7 | 3.7 | 8171 | 381 |
+Seven portable tasks, paired scenes: time -32.2 % (median), standing still -54.0 % (median), success 140 -> 140 of 140
+
+- **H6** (time at least 25 % lower): holds over the seven tasks together, -32 %. Not in each: mug -19, slot -18, pour
+  -15 %. Pour's time is mostly set by the pouring itself.
+- **H7** (standing still at least 50 % lower): holds, -54 %. **H8** (no worse): holds, 140 -> 140 (Wilson 0.97-1.00).
+- **Rack stays unsolved** and smooth motion does not help it: 3 -> 5/20 with the stock library, 14 -> 13/20 with change 1
+  (16/20 in gate 1; the difference is within the noise of 20 scenes).
+- Peak acceleration did not improve (pour about 170-200 rad/s2). Universal Robots' data sheet search gave no limit to
+  compare with.
+
+**Correction to gate 1: joint speed was not checked there, and the stop-and-go robot breaks the limit** (180 deg/s = 3.14
+rad/s; figure from a third-party copy of the data sheet). Here it does so in 12 of the 140 scenes of the seven tasks (up
+to 5.1 rad/s), and in 37 of 40 rack scenes, with jumps up to 122 rad/s that no arm can make. A real UR5e would slow down or stop there.
+The smooth robot exceeds it in 1 of 140 (drawer, 3.2 rad/s: two overlapping moves add up) and in 8 of 40 rack scenes (up to 3.7).
+
+Not measured: the computing time between a picture and the next move. The parent found up to 0.68 s of CPU on the SO-101
+against at most 0.47 s of motion still queued, so a real arm may pause there where the simulation does not.
+
+Next: (1) rack: where the joint jumps come from and whether they turn the plate [H]; the smooth robot limits them and is no
+better, so they are at most part of the cause. (2) `bridge` again on fresh scenes 79620-79639.

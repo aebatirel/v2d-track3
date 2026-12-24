@@ -1,0 +1,21 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "stock",
+ "task": "slot",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 16.67,
+ "wall_s_total": 167.2,
+ "seed0": 72600,
+ "program": "programs5/slot.py",
+ "sha256_16": {
+  "program": "58cb1d799e54b6e1",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "a2fc6aeb389b1583"
+ }
+}

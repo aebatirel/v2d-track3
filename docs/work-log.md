@@ -6142,3 +6142,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   `SQUEEZE` 8 mm in `ur5e.py`; the three scenes then pass (known scenes, not a result).
 - **Smooth motion on the UR5e** (relayed by the parent session; PLAN amendment 2): `embodiments/ur5e_smooth.py`, a
   subclass after the parent's `smooth6.py`. First version on development scenes 7T080-084: tower, lid, slot, pour 5/5 each.
+- **Smooth comparison** (seeds 7T600-7T619, frozen at b191289, `results/smooth1/`): 7 tasks 140/140 -> 140/140, time -32 %,
+  still -54 %; rack 3 -> 5/20 (stock), 14 -> 13/20 (change 1). Development before it: 104/105, the miss (slot 72098) is a
+  look that fails on every robot; then two fixes for joint speed (moves get time for their distance; slightly fast
+  paths are stretched) and 35/35. Found on the way: the stop-and-go robot breaks the joint speed limit (12/140; rack 37/40,
+  jumps up to 122 rad/s).

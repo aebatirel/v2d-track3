@@ -1,0 +1,25 @@
+{
+ "robot": "ur5e",
+ "lib": "stock",
+ "task": "rack",
+ "n": 20,
+ "successes": 3,
+ "wilson95": [
+  0.0524,
+  0.3604
+ ],
+ "failures": {
+  "not_in_slot": 8,
+  "dropped": 9
+ },
+ "sim_time_s_median": 24.45,
+ "wall_s_total": 255.2,
+ "seed0": 74600,
+ "program": "programs5/rack.py",
+ "sha256_16": {
+  "program": "a5b60843987a76e6",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "8a0be32ce6c40ebb",
+  "pads": "menagerie"
+ }
+}

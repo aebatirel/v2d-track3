@@ -132,3 +132,50 @@ cone: parent has 0 (default), child has 1, keeping parent value
 impratio: parent has 1 (default), child has 10, keeping parent value
 cone: parent has 0 (default), child has 1, keeping parent value
   return spec.compile()
+seed 75614: OK  attempts_pick 1 sim_time_s 15.01 levels 3 off_mid_mm 2.5 off_top_mm 2.0 max_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 75615: OK  attempts_pick 1 sim_time_s 14.35 levels 3 off_mid_mm 3.6 off_top_mm 3.5 max_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 75616: OK  attempts_pick 1 sim_time_s 15.8 levels 3 off_mid_mm 2.3 off_top_mm 2.5 max_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 75617: OK  attempts_pick 1 sim_time_s 15.42 levels 3 off_mid_mm 4.2 off_top_mm 3.9 max_tilt_deg 0.1 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 75618: OK  attempts_pick 1 sim_time_s 15.88 levels 3 off_mid_mm 2.4 off_top_mm 2.7 max_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/sealed/m4_tasks/tower.py:104: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 75619: OK  attempts_pick 1 sim_time_s 15.4 levels 3 off_mid_mm 2.7 off_top_mm 1.4 max_tilt_deg 0.0 
+{"robot": "ur5e_smooth", "lib": "stock", "task": "tower", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 15.4, "wall_s_total": 306.0, "seed0": 75600, "program": "programs5/tower.py", "sha256_16": {"program": "9da5e3ce79a75049", "lib5": "d64998767d8fd5b9", "layer": "a2fc6aeb389b1583"}}

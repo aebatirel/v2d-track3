@@ -8,9 +8,15 @@
 - Rack's causes: the library takes a background picture with the arm in the way (fixed in a copy, `lib_changed/`); the
   plate turns in the jaws while carried (open).
 - Lesson for library v6: hand poses carry over; what the rest of the arm hides or hits was not in the interface.
-- Not shown: new (held-out) tasks, a real UR5e, other robots. The layer was tuned on these eight tasks.
+- Not shown: a real UR5e, other robots.
 - Everything: `docs/research/embodiments-2026-12-24/` (PLAN, CONTRACT, AUDIT, `results/README.md`).
-- Next (owner's call): fix rack and gate it on 74520-74539; or a held-out task on the UR5e; or a Franka.
+- [M] **Unseen tasks** (built by a separate agent on the SO-101, run once): ring_stacker 20/20, **bridge 16/20** (SO-101
+  19/20 and 18/20). Bridge's extra misses were good grips called misses by my layer; fixed, not yet re-tested on fresh scenes.
+- [M] **Smooth motion** (`ur5e_smooth.py`, port of the parent's smooth6.py), 7 portable tasks, 20 fresh scenes each: success
+  140 -> 140 of 140, time per scene -32 %, standing still -54 %. Rack unsolved either way (13-14/20 with the library fix).
+- **Correction:** the stop-and-go UR5e exceeds the real arm's joint speed limit in 12 of 140 scenes, and in 37 of 40 rack
+  scenes; gate 1 had not checked this. The smooth robot: 1 of 140, 8 of 40.
+- Next: rack (why the plate turns, joint jumps), then bridge on 79620-79639.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

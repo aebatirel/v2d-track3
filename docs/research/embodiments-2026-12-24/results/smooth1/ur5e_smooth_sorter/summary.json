@@ -1,0 +1,21 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "stock",
+ "task": "sorter",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 18.35,
+ "wall_s_total": 309.4,
+ "seed0": 77600,
+ "program": "programs5/sorter.py",
+ "sha256_16": {
+  "program": "32da646fcd7ac343",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "a2fc6aeb389b1583"
+ }
+}
