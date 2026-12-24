@@ -1,0 +1,5 @@
+seed 99100: perception  on_both False gap_mm 42.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 89.9 sim_time_s 38.68
+seed 99103: perception  on_both False gap_mm -7.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 38.62
+seed 99101: perception  on_both False gap_mm -0.1 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 52.07
+seed 99102: grasp_miss  on_both False gap_mm 63.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.68
+seed 99104: perception  on_both False gap_mm -4.9 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 26.41

@@ -305,6 +305,35 @@
     "perception",
     "unreachable"
    ]
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 19330,
+    "completion_tokens": 4102,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2524
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 116.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 7,
+    "dropped": 1,
+    "box_moved": 1,
+    "unreachable": 10,
+    "too_wide": 1
+   }
   }
  ],
  "started": "2026-12-24 11:50:03",
@@ -313,5 +342,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 0
+ "submits": 1
 }

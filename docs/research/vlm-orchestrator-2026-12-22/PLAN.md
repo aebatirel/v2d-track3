@@ -368,3 +368,38 @@ New primitives (geometric, from tower, drawer and sorter, now dev tasks):
 4. Gates on all eight dev tasks; freeze v5 at the commit that adds the v5 gates to results/README.md.
 5. After the freeze: read the sealed tasks, check texts and labels, add seeds and conditions to the runner,
    plumbing check, countTokens; then the 27 sessions, their finals, and the report on H11-H14.
+
+## Milestone 6: smooth motion, library v6 (owner's request, 2026-12-24)
+
+Owner: "Why are you moving home between every stop, also we need a more continuous and smooth motion, let's have the
+library support that", inspiration: AsyncRUA (arXiv 2612.35234, project page `?task=bowl`). Other robots are a separate
+session (`claude/embodiments-ur5e`).
+
+**Measured on two filmed v5 runs.** Bridge seed 99200: 43.2 s, 29 stops, standing still 14.7 s (34 %), at home 4.5 s.
+Rack seed 94200: 22.5 s, 13 stops, still 9.0 s (40 %). (Stop: gripper body slower than 1 cm/s for 0.12 s or more.)
+
+**Why.** (1) `let_go` always folds the arm home: the only camera is fixed and the arm would hide parts, and the
+library removes the arm from the picture only in that pose. (2) Every kit move is a minimum-jerk move from rest to
+rest. (3) Fixed waits (0.2-0.4 s) after most steps.
+
+**What we take from AsyncRUA** (its code is MIT; nothing is copied): switch to the next target before the present one
+is reached, if the corner allows it; take the next picture while moving. Not needed: its speculative decoding, which
+hides a model's thinking time; our programs do not call a model while they run.
+
+**Design** (`smooth6.py`, a robot with the same calls; lib5, the kit and the programs unchanged):
+- Moves are queued. The next move's displacement is added to the end of the present one, so that they overlap (sum of
+  minimum-jerk moves: position, speed and acceleration stay continuous). The overlap is the longest one with
+  max over time of min(distance left on the first, distance done on the second) <= a blend radius.
+- Anything that measures or touches (gap, tracking error, compliant descent, grasp closing, jaw opening) first lets the
+  queue run out. Holds of up to 0.5 s become "until settled, by the encoders, at most that long".
+- `home` is only queued. `look` runs the queue until the arm hides nothing of the work area, takes the picture there
+  while moving, and removes the arm's points at its measured pose. The next move blends in from there.
+
+**Hypotheses.** Paired scenes, same programs (`programs5/`), old robot against new, 8 development tasks.
+- H15: median time per scene falls by >= 25 % (falsified below 10 %).
+- H16: time standing still falls by >= 50 % (falsified below 25 %).
+- H17: success is not worse: total over the 8 tasks at most 5 points lower, no task under 18/20 (falsified otherwise).
+Also reported: stops, visits home, peak joint speed and acceleration (a real SO-101 must be able to follow them).
+Development uses the gate seeds; the claim is then checked once on fresh seeds (each task's block + 300 to + 319).
+Limits known now: simulation only; looking and planning cost no simulated time, on a real arm they do.
+Cost: this container, no model calls, no rental.
