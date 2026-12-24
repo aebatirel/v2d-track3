@@ -19,3 +19,5 @@
   model call refused (429, try 1, ~18530 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
   reply 8: TEST 0/3  tokens in 16460 out 6213
 [gemini/gemma-4-31b-it stove text_v5 rep4] reply 9: calling the model
+  reply 9: SUBMIT None/-  tokens in 16743 out 4638
+[gemini/gemma-4-31b-it stove text_v5 rep4] reply 10: calling the model

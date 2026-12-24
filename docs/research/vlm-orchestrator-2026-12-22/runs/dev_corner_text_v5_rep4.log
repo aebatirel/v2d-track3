@@ -13,3 +13,10 @@
   model call refused (429, try 1, ~21272 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
   model call refused (429, try 2, ~21272 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 51 s
   model call refused (429, try 3, ~21272 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 60 s
+  reply 6: TEST 0/3  tokens in 21112 out 5184
+[gemini/gemma-4-31b-it corner text_v5 rep4] reply 7: calling the model
+  model call refused (429, try 1, ~20392 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  model call refused (429, try 2, ~20392 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 50 s
+  model call refused (429, try 3, ~20392 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 59 s
+  reply 7: TEST 0/3  tokens in 19685 out 6107
+[gemini/gemma-4-31b-it corner text_v5 rep4] reply 8: calling the model

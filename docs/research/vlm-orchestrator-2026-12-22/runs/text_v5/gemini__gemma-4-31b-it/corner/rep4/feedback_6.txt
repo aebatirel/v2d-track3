@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":16.0,"back_gap_mm":54.4,"side_gap_mm":79.1,"box_turn_deg":17.1,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":255.1,"small_tilt_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0387, 'length': 0.1203, 'width': 0.1088, 'n': 11435, 'inside_size': [0.123, 0.123]}, {'id': 2, 'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0292, 'length': 0.1905, 'width': 0.0884, 'n': 2860, 'inside_size': [0.099, 0.19]}, {'id': 3, 'kind': 'block', 'center': [0.13, 0.1399], 'top': 0.0324, 'length': 0.0349, 'width': 0.0321, 'n': 738, 'shape': 'square', 'face_deg': -4.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15789}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_big_box" begins
+t=5.1 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1346, -0.1154], 'top': 0.0386, 'length': 0.1305, 'width': 0.112, 'n': 11366, 'inside_size': [0.122, 0.124]}, {'id': 2, 'kind': 'tray', 'center': [0.2347, -0.0957], 'top': 0.0292, 'length': 0.1901, 'width': 0.0886, 'n': 2825, 'inside_size': [0.098, 0.189]}, {'id': 3, 'kind': 'block', 'center': [0.1299, 0.1399], 'top': 0.0322, 'length': 0.0349, 'width': 0.0323, 'n': 741, 'shape': 'square', 'face_deg': -1.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1344, -0.1155], 'top': 0.0382, 'length': 0.1287, 'width': 0.1112, 'n': 11378, 'inside_size': [0.122, 0.123]}, {'id': 2, 'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0288, 'length': 0.1902, 'width': 0.0883, 'n': 2817, 'inside_size': [0.099, 0.19]}, {'id': 3, 'kind': 'block', 'center': [0.1299, 0.1399], 'top': 0.032, 'length': 0.036, 'width': 0.0319, 'n': 746, 'shape': 'square', 'face_deg': -1.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=16.0 step "push_big_box" done {'dt': 15.7, 'tcp': [-0.0406, 0.1152, 0.1447], 'track_mm': 1.8, 'gap_mm': 16.7}
+t=16.0 step "place_small_box" begins
+t=16.0 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0386, 'length': 0.117, 'width': 0.1097, 'n': 11463, 'inside_size': [0.123, 0.123]}, {'id': 2, 'kind': 'tray', 'center': [0.2346, -0.0955], 'top': 0.0291, 'length': 0.1897, 'width': 0.0885, 'n': 2841, 'inside_size': [0.098, 0.189]}, {'id': 3, 'kind': 'block', 'center': [0.13, 0.1399], 'top': 0.032, 'length': 0.0347, 'width': 0.0324, 'n': 742, 'shape': 'square', 'face_deg': 0.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15796}
+t=16.0 step "place_small_box" FAILED: perception {'dt': 0.0, 'tcp': [-0.0406, 0.1152, 0.1447], 'track_mm': 1.8, 'gap_mm': 16.7}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":16.0,"back_gap_mm":0.0,"side_gap_mm":64.8,"box_turn_deg":0.1,"big_moved_mm":59.6,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":405.4,"small_tilt_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1628, -0.0514], 'top': 0.0396, 'length': 0.1074, 'width': 0.099, 'n': 8390, 'inside_size': [0.107, 0.108]}, {'id': 2, 'kind': 'tray', 'center': [0.2178, -0.0202], 'top': 0.033, 'length': 0.1777, 'width': 0.0808, 'n': 2671, 'inside_size': [0.121, 0.144]}, {'id': 3, 'kind': 'block', 'center': [0.1389, 0.1531], 'top': 0.0338, 'length': 0.0359, 'width': 0.0347, 'n': 860, 'shape': 'square', 'face_deg': -22.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15437}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_big_box" begins
+t=5.1 see {'n': 3, 'parts': [{'id': 4, 'kind': 'tray', 'center': [0.2155, -0.0798], 'top': 0.0389, 'length': 0.1834, 'width': 0.1044, 'n': 11250, 'inside_size': [0.106, 0.107]}, {'id': 5, 'kind': 'cup', 'center': [0.0998, -0.0415], 'top': 0.0999, 'length': 0.0653, 'width': 0.0296, 'n': 1368, 'outer_r': 0.0384, 'circ': 0.6, 'handle_deg': -46.7, 'handle_reach': 0.0081}, {'id': 3, 'kind': 'block', 'center': [0.1384, 0.1524], 'top': 0.0335, 'length': 0.0348, 'width': 0.0347, 'n': 843, 'shape': 'square', 'face_deg': -23.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.6 see {'n': 2, 'parts': [{'id': 4, 'kind': 'tray', 'center': [0.2154, -0.08], 'top': 0.039, 'length': 0.1839, 'width': 0.1045, 'n': 11234, 'inside_size': [0.106, 0.107]}, {'id': 6, 'kind': 'block', 'center': [0.1376, 0.235], 'top': 0.0977, 'length': 0.052, 'width': 0.052, 'n': 1778, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=16.0 step "push_big_box" done {'dt': 15.7, 'tcp': [-0.0395, 0.1153, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.7}
+t=16.0 step "place_small_box" begins
+t=16.0 see {'n': 2, 'parts': [{'id': 4, 'kind': 'tray', 'center': [0.2154, -0.08], 'top': 0.0389, 'length': 0.1834, 'width': 0.1045, 'n': 11240, 'inside_size': [0.105, 0.107]}, {'id': 7, 'kind': 'cup', 'center': [0.1332, 0.291], 'top': 0.0364, 'length': 0.0183, 'width': 0.0064, 'n': 122, 'outer_r': 0.0109, 'circ': 0.96}], 'skipped_hanging': 0, 'robot_points_dropped': 15450}
+t=16.0 step "place_small_box" FAILED: perception {'dt': 0.0, 'tcp': [-0.0395, 0.1153, 0.1448], 'track_mm': 1.1, 'gap_mm': 16.7}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":16.0,"back_gap_mm":36.7,"side_gap_mm":85.1,"box_turn_deg":17.9,"big_moved_mm":37.2,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":263.7,"small_tilt_deg":0.0}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.1588, 0.0623], 'top': 0.0368, 'length': 0.1171, 'width': 0.1075, 'n': 7785, 'inside_size': [0.115, 0.116]}, {'id': 2, 'kind': 'tray', 'center': [0.2103, 0.0163], 'top': 0.0293, 'length': 0.1906, 'width': 0.0886, 'n': 2456, 'inside_size': [0.132, 0.151]}, {'id': 3, 'kind': 'block', 'center': [0.1084, -0.1714], 'top': 0.035, 'length': 0.0355, 'width': 0.035, 'n': 1351, 'shape': 'square', 'face_deg': 6.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_big_box" begins
+t=5.1 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'center': [0.2011, 0.0716], 'top': 0.0362, 'length': 0.1912, 'width': 0.1159, 'n': 10106, 'inside_size': [0.115, 0.117]}, {'id': 4, 'kind': 'block', 'center': [0.0914, 0.0561], 'top': 0.0984, 'length': 0.0649, 'width': 0.0457, 'n': 1776, 'shape': 'rect', 'face_deg': -0.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'center': [0.1083, -0.1714], 'top': 0.0349, 'length': 0.0355, 'width': 0.035, 'n': 1353, 'shape': 'square', 'face_deg': 5.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1502, -0.0221], 'top': 0.097, 'length': 0.1748, 'width': 0.1137, 'n': 7593, 'knob_r': 0.0198, 'plate_top': 0.0803, 'plate_r': 0.0423}, {'id': 3, 'kind': 'block', 'center': [0.1083, -0.1714], 'top': 0.0348, 'length': 0.0355, 'width': 0.0352, 'n': 1350, 'shape': 'square', 'face_deg': 4.0, 'sym_deg': 90}, {'id': 5, 'kind': 'block', 'center': [0.1234, 0.0541], 'top': 0.0362, 'length': 0.0249, 'width': 0.0154, 'n': 158, 'shape': 'rect', 'face_deg': -62.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=16.0 step "push_big_box" done {'dt': 15.7, 'tcp': [-0.0401, 0.1148, 0.1456], 'track_mm': 1.1, 'gap_mm': 16.7}
+t=16.0 step "place_small_box" begins
+t=16.0 see {'n': 2, 'parts': [{'id': 6, 'kind': 'tray', 'center': [0.1937, 0.0766], 'top': 0.0368, 'length': 0.2006, 'width': 0.1169, 'n': 10126, 'inside_size': [0.122, 0.123]}, {'id': 3, 'kind': 'block', 'center': [0.1084, -0.1713], 'top': 0.0351, 'length': 0.0354, 'width': 0.0351, 'n': 1346, 'shape': 'square', 'face_deg': 4.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15795}
+t=16.0 step "place_small_box" FAILED: perception {'dt': 0.0, 'tcp': [-0.0401, 0.1148, 0.1456], 'track_mm': 1.1, 'gap_mm': 16.7}
+```
+Budget left: 5 tests, 5 submissions, 9 replies.
