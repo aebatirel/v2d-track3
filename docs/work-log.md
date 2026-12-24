@@ -6218,3 +6218,15 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   time -32 %, standing still -54 %, peak acceleration not lower; its old layer broke the 180 deg/s joint limit in 12 of 140 scenes and
   37 of 40 rack scenes, the smooth one in 1 and 8. Rack is next there.
 - Film of all eight tasks, old against smooth, sent to the owner (104 s, not in git).
+
+## 2026-12-24 21:44 UTC — UR5e: rack solved, all ten tasks pass (its branch, d5102dcd)
+- [M, its runs; totals checked here against its summary.json files] Smooth UR5e, 20 fresh scenes per task, programs unchanged: rack
+  19/20 with two library changes (stock lib5 1/20; stop-and-go UR5e 16/20 with the changes), bridge 20/20 after the grasp-check fix
+  (16/20 when it was unseen), lid 19/20, mug, tower, slot, pour, drawer, sorter, ring_stacker 20/20. SO-101 rack with both changes 20/20.
+- Its explanation: arm posture next to a singular pose (base moved 13 cm sideways, 8 cm forward), the hand not fitting over the far
+  gaps, the background picture; its earlier "plate turns in the jaws" was mostly a symptom.
+- For library v6 (after milestone 5): (1) `GapPlace.insert`, add the last look from home to the background; (2) `GapPlace.plan`, choose
+  the farthest gap where `hand_points` clears the rack; (3) turn to a corrected angle along the line, not in one tick (its count:
+  up to 77 rad/s commanded on the kit's SO-101 in 20 of 20 rack scenes; `smooth6.py` spreads such jumps already).
+- Limits it states: the base position is fitted to these tasks; one lid failure not diagnosed; simulation only.
+- Milestone 5 healthy: four sessions at reply 7-8 of 15, none finished since the restart.
