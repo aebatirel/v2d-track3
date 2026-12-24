@@ -1,0 +1,25 @@
+{
+ "n": 100,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.037
+ ],
+ "failures": {
+  "perception": 12,
+  "unreachable": 88
+ },
+ "other_failures": [],
+ "wall_s_total": 127.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep1/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98200
+ }
+}
