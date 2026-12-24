@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.4,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.155, -0.0838], 'top': 0.0649, 'length': 0.0793, 'width': 0.0735, 'n': 5342, 'knob_r': 0.0098, 'plate_top': 0.0487, 'plate_r': 0.0521}, {'kind': 'block', 'center': [0.1471, 0.0808], 'top': 0.0255, 'length': 0.0261, 'width': 0.0223, 'n': 381}], 'skipped_hanging': 0, 'robot_points_dropped': 15641}
+t=2.2 place_aside {'ok': False, 'dist': 0.2}
+t=2.2 place_aside {'ok': False, 'dist': 0.15}
+t=2.2 place_aside {'ok': False, 'dist': 0.1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -28.4, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":1.3,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1869, -0.0439], 'top': 0.063, 'length': 0.0882, 'width': 0.079, 'n': 5475, 'knob_r': 0.0093, 'plate_top': 0.0449, 'plate_r': 0.0553}, {'kind': 'block', 'center': [0.1296, 0.0528], 'top': 0.0269, 'length': 0.029, 'width': 0.024, 'n': 431}], 'skipped_hanging': 0, 'robot_points_dropped': 15839}
+t=2.2 place_aside {'ok': False, 'dist': 0.2}
+t=2.2 place_aside {'ok': False, 'dist': 0.15}
+t=2.2 place_aside {'ok': False, 'dist': 0.1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -13.2, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.9,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1633, -0.0917], 'top': 0.067, 'length': 0.0858, 'width': 0.0768, 'n': 5955, 'knob_r': 0.01, 'plate_top': 0.0505, 'plate_r': 0.0532}, {'kind': 'block', 'center': [0.1674, 0.1212], 'top': 0.0263, 'length': 0.0263, 'width': 0.0222, 'n': 395}], 'skipped_hanging': 0, 'robot_points_dropped': 15698}
+t=2.2 place_aside {'ok': False, 'dist': 0.2}
+t=2.2 place_aside {'ok': False, 'dist': 0.15}
+t=2.2 place_aside {'ok': False, 'dist': 0.1}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -29.3, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 5 submissions, 4 replies.

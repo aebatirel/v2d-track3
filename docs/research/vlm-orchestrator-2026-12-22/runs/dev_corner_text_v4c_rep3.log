@@ -19,3 +19,7 @@
   model call refused (429, try 1, ~17520 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
   reply 8: SUBMIT None/-  tokens in 17084 out 5476
 [gemini/gemma-4-31b-it corner text_v4c rep3] reply 9: calling the model
+  reply 9: SUBMIT None/-  tokens in 12582 out 4169
+[gemini/gemma-4-31b-it corner text_v4c rep3] reply 10: calling the model
+  reply 10: TEST 0/3  tokens in 12542 out 6945
+[gemini/gemma-4-31b-it corner text_v4c rep3] reply 11: calling the model
