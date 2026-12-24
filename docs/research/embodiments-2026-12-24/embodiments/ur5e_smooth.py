@@ -23,6 +23,7 @@ STILL, STILL_TICKS = 0.02, 3                                 # rad/s (arm joints
 READ = 10
 DOWN = 0.002
 DQ_MAX = np.pi                                               # rad/s: the UR5e's joint speed limit (data sheet)
+DQ_PATH, STRETCH_MAX = 2.8, 2.5                              # rad/s: paths planned faster are slowed; factor
 DQ_FREE, T_MIN = 1.6, 0.4                                    # rad/s: free moves; at 0.6 m that is the typical 1 m/s
 VIEW = (-0.10, 0.40, -0.30, 0.30)
 SKIN = 0.012                                                 # m: camera points this close to the arm are the arm
@@ -65,7 +66,7 @@ class SmoothUR5e(U.UR5eRobot):
         self._P = np.empty((0, 7))                           # commands still to be sent: 6 arm joints, jaw
         self._going_home = self._holding = self._down = self._up = self._opened = self._step_off = False
         self._skin = self._see_home = None
-        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, rechecks=0)
+        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, stretched=0, rechecks=0)
 
     # ---------------------------------------------------------------- the queue
     def _end(self):
@@ -101,6 +102,12 @@ class SmoothUR5e(U.UR5eRobot):
 
     def _limited(self, S):
         dt, prev, out = self._arm.ctrl_dt, self._end(), []
+        k = np.abs(np.diff(np.vstack([prev, S])[:, :6], axis=0)).max() / (DQ_PATH * dt)
+        if 1 < k <= STRETCH_MAX:                             # a path a little too fast: all of it slower, evenly
+            x, y = np.arange(len(S) + 1), np.vstack([prev, S])
+            S = np.array([np.interp(np.linspace(0, len(S), int(np.ceil(k * len(S))) + 1)[1:], x, y[:, j])
+                          for j in range(7)]).T
+            self.stats['stretched'] += 1
         for c in S:
             d = np.abs(c[:6] - prev[:6]).max()
             if d > DQ_MAX * dt:
@@ -218,6 +225,7 @@ class SmoothUR5e(U.UR5eRobot):
         c1 = np.r_[a1, e[6] if jaw is None else jaw]
         if not self._holding:
             T = min(T, max(T_MIN, 1.875 * np.abs(c1 - e).max() / DQ_FREE))
+        T = max(T, 1.875 * np.abs(c1[:6] - e[:6]).max() / DQ_PATH)       # the skills' times ignore the distance
         s = np.array([min_jerk(i / self._n(T)) for i in range(1, self._n(T) + 1)])[:, None]
         self._add(e + s * (c1 - e))
 
