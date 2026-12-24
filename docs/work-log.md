@@ -6022,3 +6022,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   10.1-10.6k, compact 12.4-12.9k.
 - Next: `nohup python3 -u drive_m5.py > runs/m5_driver.log` (27 sessions, 4 at a time, then finals; Gemini free
   tier, $0).
+
+## 2026-12-24 08:55 UTC — M5 sessions started
+- `nohup setsid python3 -u drive_m5.py > runs/m5_driver.log` at repo 32992622 (cloud container, Gemini free tier,
+  $0): 27 sessions, 4 at a time; first toybox and bridge on text_v5 / text_v4c, rep1.
+- [M] 09:16: 4 replies per session in 21 min; v5 requests up to 20.5k input tokens (countTokens' compact estimate
+  was 15.6k: the TEST feedback adds more than estimated), none refused.
+- `m5_summary.py`: per-session and per-cell finals, H11-H14, trap counts (run after the finals).
