@@ -6051,3 +6051,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   [E] If Gemma were billed like Gemini 3.8 Flash ($0.75 / $3.75 per 1M, an illustration, not a Gemma price):
   milestones 1-4 about $6; all of M5 (at most 405 replies, about 6.8M in / 1.8M out) about $12. The run continues;
   the owner is asked to check the billing page.
+- [M] 10:19 UTC, first final: bridge text_v4c rep1 **1/100** (Wilson 0.2-5.5; dropped 30, grasp_miss 26, perception
+  25, time_limit 16, unreachable 1, not_spanning 1). toybox text_v4c rep1 done (best dev 0/20), final running. stove
+  text_v5 rep1 started: the first session on the new queue code (e2093e0f).

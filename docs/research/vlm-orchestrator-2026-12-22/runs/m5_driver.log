@@ -5,3 +5,7 @@
 2026-12-24T08:55:12Z dev bridge text_v4c rep1: start
 2026-12-24T10:12:56Z dev bridge text_v4c rep1: done, 10 tests, 3 submits, best reply 15
 2026-12-24T10:12:56Z final bridge text_v4c rep1: start
+2026-12-24T10:19:26Z final bridge text_v4c rep1: 1/100 {'dropped': 30, 'grasp_miss': 26, 'not_spanning': 1, 'perception': 25, 'unreachable': 1, 'time_limit': 16}
+2026-12-24T10:19:26Z dev stove text_v5 rep1: start
+2026-12-24T10:19:26Z dev toybox text_v4c rep1: done, 10 tests, 4 submits, best reply 15
+2026-12-24T10:19:26Z final toybox text_v4c rep1: start

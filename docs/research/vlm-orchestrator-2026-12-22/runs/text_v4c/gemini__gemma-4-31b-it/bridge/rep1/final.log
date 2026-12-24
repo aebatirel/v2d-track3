@@ -89,3 +89,41 @@ seed 99287: grasp_miss  on_both False gap_mm 12.7 plank_tilt_deg 0.0 max_pillar_
 seed 99286: time_limit  on_both False gap_mm -33.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.34
 seed 99292: dropped  on_both False gap_mm 122.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 8.18
 seed 99290: grasp_miss  on_both False gap_mm -27.9 plank_tilt_deg 26.1 max_pillar_tilt_deg 90.0 sim_time_s 45.14
+seed 99289: perception  on_both False gap_mm -8.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 48.12
+seed 99291: perception  on_both False gap_mm 145.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 30.55
+seed 99293: grasp_miss  on_both False gap_mm 103.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.6
+seed 99295: perception  on_both False gap_mm 35.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 8.1
+seed 99294: grasp_miss  on_both False gap_mm -16.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 22.0
+seed 99296: dropped  on_both False gap_mm 36.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 13.8
+seed 99299: dropped  on_both False gap_mm 135.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 7.77
+seed 99297: dropped  on_both False gap_mm 75.1 plank_tilt_deg 20.5 max_pillar_tilt_deg 90.0 sim_time_s 23.31
+seed 99298: time_limit  on_both False gap_mm 25.3 plank_tilt_deg 0.2 max_pillar_tilt_deg 0.0 sim_time_s 59.22
+{
+ "n": 100,
+ "successes": 1,
+ "success_rate": 0.01,
+ "wilson95": [
+  0.0018,
+  0.0545
+ ],
+ "failures": {
+  "perception": 25,
+  "unreachable": 1,
+  "grasp_miss": 26,
+  "dropped": 30,
+  "not_spanning": 1,
+  "time_limit": 16
+ },
+ "other_failures": [],
+ "wall_s_total": 387.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep1/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99200
+ }
+}
