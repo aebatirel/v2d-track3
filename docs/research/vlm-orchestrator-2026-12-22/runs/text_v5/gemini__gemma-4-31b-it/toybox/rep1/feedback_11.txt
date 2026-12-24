@@ -1,0 +1,104 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 13 x crash, 5 x unreachable, 1 x too_wide, 1 x perception
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 85, in run
+    dest_block = place_in(box, toy_block, floor=0.004)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 669, in place_in
+    raise ValueError(f'place_in: a {container.kind} is not a container (tray or cup)')
+ValueError: place_in: a block is not a container (tray or cup)
+```
+
+Development scene 98101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":28.89,"toy_in":true,"lid_dz_mm":-36.4,"lid_tilt_deg":0.0,"lid_yaw_err_deg":40.7,"lid_off_mm":327.1,"box_shift_mm":208.9,"box_turn_deg":40.5}
+Trace of your run (28 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1886, 0.0094], 'top': 0.0632, 'length': 0.0902, 'width': 0.0795, 'n': 5020, 'knob_r': 0.0097, 'plate_top': 0.0479, 'plate_r': 0.054}, {'id': 2, 'kind': 'block', 'center': [0.0904, -0.0986], 'top': 0.0263, 'length': 0.0271, 'width': 0.0264, 'n': 645, 'shape': 'square', 'face_deg': 39.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15718}
+t=0.3 place_aside {'ok': True, 'xy': [0.1936, -0.0904], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 2.9, 'turn_deg': 0.0}
+t=4.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0181, 'width_from_gap_mm': 18.8, 'planned_width_mm': 19.5, 'track_err_mm': None}
+t=6.0 move_warning {'what': 'move_object', 'worst_ik_mm': 5.4, 'target': [0.1936, -0.0904, 0.0739]}
+... (3 events left out) ...
+t=10.4 put {'place': 'aside', 'xy': [0.1936, -0.0904], 'seated': None}
+t=11.2 let_go {'gap_mm': 44.5, 'relaxed': False}
+t=13.9 step "remove_lid" done {'dt': 13.61, 'tcp': [-0.0406, 0.1152, 0.1452], 'track_mm': 1.6, 'gap_mm': 17.0}
+t=13.9 step "place_block" begins
+t=13.9 see {'n': 2, 'parts': [{'id': 3, 'kind': 'tray', 'center': [0.1889, 0.0104], 'top': 0.0448, 'length': 0.1979, 'width': 0.0864, 'n': 8017, 'inside_size': [0.098, 0.099]}, {'id': 2, 'kind': 'block', 'center': [0.0904, -0.0986], 'top': 0.0262, 'length': 0.0271, 'width': 0.0261, 'n': 635, 'shape': 'square', 'face_deg': 38.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15767}
+t=15.3 via_above {'z_mm': 88.0, 'tallest_mm': 44.8}
+t=15.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 308.5, 'turn_deg': 0.0}
+t=19.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0266, 'width_from_gap_mm': 25.7, 'planned_width_mm': 26.1, 'track_err_mm': 0.6}
+t=22.3 check_holding {'ok': True, 'gap_mm': 26.6, 'gap_at_grasp_mm': 26.6, 'margin_mm': 4.5, 'track_mm': 1.8}
+t=25.4 lower {'target': [0.1889, 0.0104, 0.006], 'drop_mm': 58.8, 'T': 2.94, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.2}
+t=25.4 put {'place': 'in tray', 'xy': [0.1889, 0.0104], 'seated': None}
+t=26.2 let_go {'gap_mm': 45.4, 'relaxed': False}
+t=28.9 step "place_block" done {'dt': 14.98, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=28.9 step "replace_lid" begins
+t=28.9 see {'n': 2, 'parts': [{'id': 3, 'kind': 'lid', 'center': [0.2094, -0.107], 'top': 0.0277, 'length': 0.0819, 'width': 0.0763, 'n': 4911, 'knob_r': 0.0094, 'plate_top': 0.0118, 'plate_r': 0.0534}, {'id': 4, 'kind': 'block', 'center': [0.1899, 0.2195], 'top': 0.043, 'length': 0.0846, 'width': 0.0813, 'n': 3046, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15775}
+t=28.9 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -27.1, 'turn_deg': -51.0, 'detail': 'over the place (on block, at the carry height) is out of reach with this grasp: the hand would have to be at (0.188, 0.229, 0.076), 29.6 cm from the base and 7.6 cm high, and misses it by 7 mm / 14 deg'}
+t=28.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=28.9 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (on block, at the carry height) is out of reach with this grasp: the hand would have to be at (0.188, 0.229, 0.076), 29.6 cm from the base and 7.6 cm high, and misses it by 7 mm / 14 deg'}
+t=28.9 step "replace_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Development scene 98105: failure too_wide; scorer: {"attempts_pick":1,"sim_time_s":28.19,"toy_in":true,"lid_dz_mm":-79.0,"lid_tilt_deg":0.6,"lid_yaw_err_deg":16.3,"lid_off_mm":88.1,"box_shift_mm":147.4,"box_turn_deg":19.4}
+Trace of your run (27 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2014, -0.0001], 'top': 0.0621, 'length': 0.0813, 'width': 0.0746, 'n': 4857, 'knob_r': 0.0105, 'plate_top': 0.0459, 'plate_r': 0.0531}, {'id': 2, 'kind': 'block', 'center': [0.1212, -0.125], 'top': 0.0267, 'length': 0.0278, 'width': 0.0266, 'n': 683, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15622}
+t=0.3 place_aside {'ok': False, 'dist': 0.1}
+t=0.3 place_aside {'ok': True, 'xy': [0.2014, 0.0699], 'dist': 0.07}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -0.0, 'turn_deg': 0.0}
+t=4.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0196, 'width_from_gap_mm': 20.1, 'planned_width_mm': 21.1, 'track_err_mm': None}
+... (2 events left out) ...
+t=9.9 put {'place': 'aside', 'xy': [0.2014, 0.0699], 'seated': None}
+t=10.7 let_go {'gap_mm': 43.6, 'relaxed': False}
+t=13.4 step "remove_lid" done {'dt': 13.15, 'tcp': [-0.0399, 0.1155, 0.1452], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=13.4 step "place_block" begins
+t=13.4 see {'n': 2, 'parts': [{'id': 3, 'kind': 'tray', 'center': [0.2055, -0.0137], 'top': 0.0427, 'length': 0.1671, 'width': 0.0763, 'n': 5279, 'inside_size': [0.08, 0.082]}, {'id': 2, 'kind': 'block', 'center': [0.1213, -0.1249], 'top': 0.0265, 'length': 0.0271, 'width': 0.0267, 'n': 681, 'shape': 'square', 'face_deg': 11.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15679}
+t=14.8 via_above {'z_mm': 88.0, 'tallest_mm': 42.7}
+t=14.8 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 281.5, 'turn_deg': 0.0}
+t=19.0 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0277, 'width_from_gap_mm': 26.6, 'planned_width_mm': 26.7, 'track_err_mm': 0.8}
+t=21.7 check_holding {'ok': True, 'gap_mm': 27.8, 'gap_at_grasp_mm': 27.7, 'margin_mm': 5.1, 'track_mm': 1.8}
+t=24.7 lower {'target': [0.2055, -0.0137, 0.006], 'drop_mm': 56.7, 'T': 2.84, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.3}
+t=24.7 put {'place': 'in tray', 'xy': [0.2055, -0.0137], 'seated': None}
+t=25.5 let_go {'gap_mm': 44.4, 'relaxed': False}
+t=28.2 step "place_block" done {'dt': 14.74, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+t=28.2 step "replace_lid" begins
+t=28.2 see {'n': 4, 'parts': [{'id': 4, 'kind': 'block', 'center': [0.1663, 0.1327], 'top': 0.0864, 'length': 0.0507, 'width': 0.0416, 'n': 1634, 'on': 5, 'shape': 'rect', 'face_deg': -79.0, 'sym_deg': 180}, {'id': 5, 'kind': 'cup', 'center': [0.1575, 0.1388], 'top': 0.0778, 'length': 0.0866, 'width': 0.0385, 'n': 817, 'on': 6, 'outer_r': 0.044, 'circ': 0.77}, {'id': 6, 'kind': 'block', 'center': [0.2255, 0.0685], 'top': 0.0282, 'length': 0.0206, 'width': 0.0206, 'n': 267, 'on': 3, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 3, 'kind': 'block', 'center': [0.2065, 0.071], 'top': 0.0116, 'length': 0.1226, 'width': 0.0882, 'n': 3270, 'shape': 'rect', 'face_deg': -3.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15647}
+t=28.2 pick_for {'attempt': 0, 'kind': 'cup', 'ok': False, 'reason': 'too_wide', 'az_deg': 41.4, 'turn_deg': 59.6, 'detail': 'the jaws would close across 88 mm of this part; they open at most 80 mm. Is this the part you meant? (see() lists every part with its length and width)'}
+t=28.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=28.2 refusal {'what': 'pick_for', 'label': 'too_wide', 'detail': 'the jaws would close across 88 mm of this part; they open at most 80 mm. Is this the part you meant? (see() lists every part with its length and width)'}
+t=28.2 step "replace_lid" FAILED: too_wide {'dt': 0.0, 'tcp': [-0.04, 0.1154, 0.1453], 'track_mm': 1.0, 'gap_mm': 17.0}
+```
+
+Development scene 98118: failure perception; scorer: {"attempts_pick":1,"sim_time_s":28.22,"toy_in":false,"lid_dz_mm":-50.2,"lid_tilt_deg":33.7,"lid_yaw_err_deg":33.9,"lid_off_mm":37.0,"box_shift_mm":174.3,"box_turn_deg":17.9}
+Trace of your run (23 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=0.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1571, -0.0178], 'top': 0.0663, 'length': 0.0799, 'width': 0.0732, 'n': 4944, 'knob_r': 0.0103, 'plate_top': 0.0494, 'plate_r': 0.0521}, {'id': 2, 'kind': 'block', 'center': [0.113, -0.1521], 'top': 0.0243, 'length': 0.0244, 'width': 0.024, 'n': 555, 'shape': 'square', 'face_deg': 33.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15636}
+t=0.3 place_aside {'ok': True, 'xy': [0.1459, -0.1171], 'dist': 0.1}
+t=0.3 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -6.5, 'turn_deg': 0.0}
+t=4.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0194, 'width_from_gap_mm': 19.9, 'planned_width_mm': 20.5, 'track_err_mm': None}
+t=6.0 check_holding {'ok': True, 'gap_mm': 19.4, 'gap_at_grasp_mm': 19.4, 'margin_mm': 2.9, 'track_mm': 2.6}
+t=9.9 lower {'target': [0.1459, -0.1171, 0.002], 'drop_mm': 73.4, 'T': 3.67, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 15.3}
+t=9.9 put {'place': 'aside', 'xy': [0.1459, -0.1171], 'seated': None}
+t=10.7 let_go {'gap_mm': 46.2, 'relaxed': False}
+t=13.4 step "remove_lid" done {'dt': 13.12, 'tcp': [-0.0412, 0.115, 0.1453], 'track_mm': 2.1, 'gap_mm': 17.0}
+t=13.4 step "place_block" begins
+t=13.4 see {'n': 2, 'parts': [{'id': 3, 'kind': 'tray', 'center': [0.1078, -0.1543], 'top': 0.043, 'length': 0.0931, 'width': 0.0744, 'n': 4848, 'inside_size': [0.061, 0.047]}, {'id': 4, 'kind': 'block', 'center': [0.1548, -0.0181], 'top': 0.0448, 'length': 0.0793, 'width': 0.0776, 'n': 2912, 'shape': 'square', 'face_deg': -1.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15587}
+t=14.8 via_above {'z_mm': 88.0, 'tallest_mm': 43.0}
+t=14.8 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': -1.5, 'turn_deg': 0.0}
+t=18.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0762, 'width_from_gap_mm': 75.1, 'planned_width_mm': 77.6, 'track_err_mm': 5.8}
+t=21.7 check_holding {'ok': True, 'gap_mm': 76.0, 'gap_at_grasp_mm': 76.2, 'margin_mm': 2.4, 'track_mm': 1.9}
+t=24.7 lower {'target': [0.1078, -0.1543, 0.006], 'drop_mm': 57.0, 'T': 2.85, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 35.6}
+t=24.7 put {'place': 'in tray', 'xy': [0.1078, -0.1543], 'seated': None}
+t=25.5 let_go {'gap_mm': 95.1, 'relaxed': False}
+t=28.2 step "place_block" done {'dt': 14.8, 'tcp': [-0.0416, 0.1147, 0.1452], 'track_mm': 2.6, 'gap_mm': 16.9}
+t=28.2 step "replace_lid" begins
+t=28.2 see {'n': 1, 'parts': [{'id': 3, 'kind': 'block', 'center': [0.1307, -0.197], 'top': 0.0794, 'length': 0.0768, 'width': 0.0231, 'n': 9619, 'shape': 'rect', 'face_deg': 18.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15561}
+t=28.2 step "replace_lid" FAILED: perception {'dt': 0.0, 'tcp': [-0.0416, 0.1147, 0.1452], 'track_mm': 2.6, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 4 submissions, 4 replies.
