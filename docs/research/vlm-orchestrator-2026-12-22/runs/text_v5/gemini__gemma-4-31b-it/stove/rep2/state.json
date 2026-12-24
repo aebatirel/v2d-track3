@@ -263,6 +263,56 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 16400,
+    "completion_tokens": 9647,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7917
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 283.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 16518,
+    "completion_tokens": 6549,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4488
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 189.4,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+    "line 126: r.grab is not part of the robot API"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 10:28:28",
@@ -270,6 +320,6 @@
   "repo": "04ec53ab",
   "kit": "86b9dcc"
  },
- "tests": 6,
+ "tests": 7,
  "submits": 0
 }

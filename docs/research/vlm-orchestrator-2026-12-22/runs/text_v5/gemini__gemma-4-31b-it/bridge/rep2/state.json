@@ -403,5 +403,20 @@
  "finished": "2026-12-24 11:37:21",
  "tokens_in": 259850,
  "tokens_out": 57277,
- "model_wall_s": 1645.6
+ "model_wall_s": 1645.6,
+ "final": {
+  "success": 23,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_11.py",
+  "failures": {
+   "unreachable": 25,
+   "perception": 13,
+   "not_placed": 6,
+   "time_limit": 13,
+   "grasp_miss": 8,
+   "toppled": 11,
+   "not_spanning": 1
+  }
+ }
 }

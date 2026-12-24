@@ -361,6 +361,28 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 13152,
+    "completion_tokens": 4950,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3072
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 144.1,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 144: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 10:21:36",
@@ -369,5 +391,10 @@
   "kit": "86b9dcc"
  },
  "tests": 8,
- "submits": 0
+ "submits": 0,
+ "best_reply": null,
+ "finished": "2026-12-24 11:40:04",
+ "tokens_in": 192782,
+ "tokens_out": 88433,
+ "model_wall_s": 2525.9
 }

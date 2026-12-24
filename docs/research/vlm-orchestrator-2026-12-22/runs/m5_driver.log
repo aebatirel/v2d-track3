@@ -23,3 +23,7 @@
 2026-12-24T10:28:34Z dev corner text_v5 rep2: start
 2026-12-24T11:37:21Z dev bridge text_v5 rep2: done, 8 tests, 5 submits, best reply 11
 2026-12-24T11:37:21Z final bridge text_v5 rep2: start
+2026-12-24T11:40:05Z dev stove text_v4c rep1: done, 8 tests, 0 submits, best reply None
+2026-12-24T11:43:44Z final bridge text_v5 rep2: 23/100 {'unreachable': 25, 'perception': 13, 'not_placed': 6, 'time_limit': 13, 'grasp_miss': 8, 'toppled': 11, 'not_spanning': 1}
+2026-12-24T11:43:44Z dev corner text_v4c rep1: start
+2026-12-24T11:43:44Z dev rack text_v5 rep1: start
