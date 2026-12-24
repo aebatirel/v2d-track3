@@ -6252,3 +6252,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-24 22:55 UTC — milestone 5 check-in
 - [M] corner text_v4c rep3 final 1/100 (perception 77, not_cornered 12). 21 of 27 sessions counted. Running: bridge v4c rep3, stove v5 rep4,
   stove v4c rep3, corner v5 rep4; still to start: corner v4c, rack v5, one each.
+
+## 2026-12-24 23:42 UTC — milestone 5: 23 of 27 sessions counted; the verdicts no longer depend on the rest
+- [M] bridge text_v4c rep3 0/100 (unreachable 53, perception 30, grasp_miss 17; slowest scene 21 s); stove text_v5 rep4: no scored submission.
+  Running: stove v4c rep3, corner v5 rep4, corner v4c rep4, rack v5 rep3 (the last four).
+- H11 falsified (near mean on v5 8.3). H12 falsified (8.3 - 0.2 = 8.2). H13 (far mean on v5 < 20) holds: stove 0, 0, 0; corner 0, 0 and one
+  open, so at most 16.7. H14 (rack median >= 90) holds: 98, 98 and one open, so the median is at least 98.

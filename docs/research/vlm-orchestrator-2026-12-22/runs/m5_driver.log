@@ -90,3 +90,9 @@
 2026-12-24T22:28:49Z final corner text_v4c rep3: start
 2026-12-24T22:31:51Z final corner text_v4c rep3: 1/100 {'not_pushed': 3, 'grasp_miss': 1, 'unreachable': 5, 'perception': 77, 'not_cornered': 12, 'tipped': 1}
 2026-12-24T22:31:51Z dev corner text_v5 rep4: start
+2026-12-24T23:34:56Z dev bridge text_v4c rep3: done, 10 tests, 5 submits, best reply 15
+2026-12-24T23:34:56Z final bridge text_v4c rep3: start
+2026-12-24T23:36:58Z dev stove text_v5 rep4: done, 9 tests, 0 submits, best reply None
+2026-12-24T23:40:04Z final bridge text_v4c rep3: 0/100 {'unreachable': 53, 'grasp_miss': 17, 'perception': 30}
+2026-12-24T23:40:04Z dev corner text_v4c rep4: start
+2026-12-24T23:40:04Z dev rack text_v5 rep3: start
