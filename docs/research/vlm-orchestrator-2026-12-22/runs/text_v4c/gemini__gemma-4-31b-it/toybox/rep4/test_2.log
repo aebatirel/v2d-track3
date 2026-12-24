@@ -1,0 +1,27 @@
+seed 98002: perception  toy_in False lid_dz_mm -39.2 lid_tilt_deg 0.0 lid_yaw_err_deg 8.4 box_shift_mm 0.0 sim_time_s 14.19
+seed 98000: perception  toy_in False lid_dz_mm -37.6 lid_tilt_deg 0.0 lid_yaw_err_deg 9.4 box_shift_mm 0.0 sim_time_s 14.7
+seed 98001: perception  toy_in False lid_dz_mm -21.7 lid_tilt_deg 20.6 lid_yaw_err_deg 2.4 box_shift_mm 0.0 sim_time_s 28.21
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 9.8,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep4/program_2.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98000
+ }
+}

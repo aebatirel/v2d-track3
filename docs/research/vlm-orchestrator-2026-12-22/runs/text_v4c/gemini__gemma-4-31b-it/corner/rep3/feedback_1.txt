@@ -1,0 +1,7 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 79: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)
+- line 92: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)
+- line 90: r.close is not part of the robot API
+
+Send the complete corrected program.
+Budget left: 10 tests, 5 submissions, 14 replies.

@@ -1,0 +1,53 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    box_rim_height = lid.plate_top - 0.004
+                     ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 123, in __getattr__
+    raise AttributeError(f"a Part has no attribute '{k}'. Every Part has: {', '.join(PART_FIELDS)} "
+                         f"(None where it does not apply)")
+AttributeError: a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    box_rim_height = lid.plate_top - 0.004
+                     ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 123, in __getattr__
+    raise AttributeError(f"a Part has no attribute '{k}'. Every Part has: {', '.join(PART_FIELDS)} "
+                         f"(None where it does not apply)")
+AttributeError: a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError(\"a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 28, in run
+    box_rim_height = lid.plate_top - 0.004
+                     ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 123, in __getattr__
+    raise AttributeError(f"a Part has no attribute '{k}'. Every Part has: {', '.join(PART_FIELDS)} "
+                         f"(None where it does not apply)")
+AttributeError: a Part has no attribute 'plate_top'. Every Part has: kind, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, id, xyz (None where it does not apply)
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.
