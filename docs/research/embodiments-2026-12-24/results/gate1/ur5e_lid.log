@@ -1,0 +1,105 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/lid.py:94: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71500: OK  attempts_pick 1 seat_offset_mm 1.7 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.1 sim_time_s 25.5 aside_err_mm 0.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71501: OK  attempts_pick 1 seat_offset_mm 0.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.21 aside_err_mm 0.9 aside_on_table True 
+seed 71502: OK  attempts_pick 1 seat_offset_mm 2.2 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.36 aside_err_mm 1.1 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71503: OK  attempts_pick 1 seat_offset_mm 0.9 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.71 aside_err_mm 1.9 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71504: OK  attempts_pick 1 seat_offset_mm 1.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.61 aside_err_mm 4.9 aside_on_table True 
+seed 71505: OK  attempts_pick 1 seat_offset_mm 2.7 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.5 sim_time_s 25.31 aside_err_mm 7.2 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71506: OK  attempts_pick 1 seat_offset_mm 2.6 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.69 aside_err_mm 2.8 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71507: OK  attempts_pick 1 seat_offset_mm 2.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.58 aside_err_mm 2.5 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71508: OK  attempts_pick 1 seat_offset_mm 2.4 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 1.6 sim_time_s 25.43 aside_err_mm 6.0 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71509: OK  attempts_pick 1 seat_offset_mm 2.4 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.44 aside_err_mm 2.5 aside_on_table True 
+seed 71510: OK  attempts_pick 1 seat_offset_mm 0.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.97 aside_err_mm 0.2 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71511: OK  attempts_pick 1 seat_offset_mm 2.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.11 aside_err_mm 3.9 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71512: OK  attempts_pick 1 seat_offset_mm 1.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.52 aside_err_mm 1.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71513: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.21 aside_err_mm 0.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71514: OK  attempts_pick 1 seat_offset_mm 1.1 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.63 aside_err_mm 0.5 aside_on_table True 
+seed 71515: OK  attempts_pick 1 seat_offset_mm 2.0 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.64 aside_err_mm 0.7 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71516: OK  attempts_pick 1 seat_offset_mm 2.4 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.4 sim_time_s 25.66 aside_err_mm 0.8 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71517: OK  attempts_pick 1 seat_offset_mm 1.3 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 26.28 aside_err_mm 1.3 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71518: OK  attempts_pick 1 seat_offset_mm 1.9 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 26.4 aside_err_mm 0.5 aside_on_table True 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+seed 71519: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 25.29 aside_err_mm 3.1 aside_on_table True 
+{"robot": "ur5e", "lib": "stock", "task": "lid", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 25.58, "wall_s_total": 182.0, "seed0": 71500, "program": "programs5/lid.py", "sha256_16": {"program": "e12a36f620fd8a4b", "lib5": "d64998767d8fd5b9", "layer": "8c3151e448a6b041", "pads": "menagerie"}}

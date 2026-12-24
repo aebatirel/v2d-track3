@@ -1,0 +1,22 @@
+{
+ "robot": "ur5e",
+ "lib": "stock",
+ "task": "drawer",
+ "n": 20,
+ "successes": 20,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 35.54,
+ "wall_s_total": 234.4,
+ "seed0": 76500,
+ "program": "programs5/drawer.py",
+ "sha256_16": {
+  "program": "441fa593ccebdea1",
+  "lib5": "d64998767d8fd5b9",
+  "layer": "8c3151e448a6b041",
+  "pads": "menagerie"
+ }
+}

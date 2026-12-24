@@ -6105,3 +6105,29 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   software, ~0.4 s per new frame; ffmpeg encodes): rack rep1 seed 94200 (success), bridge rep2 seeds 99200 (success)
   and 99201 (toppled), text_v5. All three replays ended as scored. The clips are sent to the owner, not in git.
 - [M] A first attempt used the CPU for 4 m 40 s next to the live sessions: no wall-limit failure, slowest scene 11.6 s.
+
+## 2026-12-24 (embodiments session, branch `claude/embodiments-ur5e`): UR5e portability test, build and calibration
+- Owner: "in another sesh you can start working on other embodiements as well". Folder
+  `docs/research/embodiments-2026-12-24/` (PLAN.md fixed first, then code). This container, CPU, $0, no model calls.
+- Container set-up needed: `pip install mujoco robot_descriptions scipy opencv-python-headless trimesh`,
+  `apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri libgles2`. mujoco 4.2.0. Kit cloned at so101-viz
+  `claude/sharp-hawking-6an1uy` (branch guessed: it has every file the runner needs; the home-kit and export branches
+  differ from it only in an IK tolerance argument and tapered cups, both inactive here).
+- **Slip:** the first environment check was started on mug seeds 93100-93103, which are parent dev seeds and off limits. All
+  four crashed while building the scene or the renderer, before any program ran; nothing was learned from them. All
+  other runs use 7xxxx seeds, and `run.py` now refuses anything else.
+- UR5e layer (`embodiments/ur5e.py`), what each fix was worth on calibration seeds, with the measured cause:
+  1. first version: mug, tower, lid, slot, drawer, sorter worked at once (mug and tower 6/6, others 5/5); pour 0/5,
+     rack 0/5. Contacts: wrist 2 hit the table when the tool is pitched 90-100 deg.
+  2. other wrist solution (wrist above the pitched tool): pour 5/5. Its reach is shorter, so the base moved from
+     x = -0.40 (plan) to -0.30 m.
+  3. rack still 0/5: `GapPlace.insert` takes its background look with the arm over the scene; the bulky arm hides part
+     of the rack, which then passes for the held plate. Library change 1 (`lib_changed/`): 4/5, then 14/14.
+  4. slot 18/20: the arm hid the held board at the second look (`view` 0.0). Mirrored shoulder solution (forearm away
+     from the camera) -> view 1.0; that put the arm in the picture at home, so home moved (`home_scan.py`).
+  5. sorter 19/20, cube resting on the hole's rim: a pressed spiral search in `descend_compliant` (not inside
+     `insert`, where it tilted half-inserted boards).
+  6. rack fell to 15/20 with the new posture: plates slipped out. Hypothesis "pad friction too low" **falsified**
+     (friction 1.0: 8/20). Measured: pads overlapped the brim 1.0 mm (SO-101 2.7 mm), because the pads' height was
+     corrected for the planned and not the measured opening. Fixed: 19/20 (stock library on the same scenes 5/20).
+- Frozen for gate 1 at d29e127 (layer sha 8c3151e448a6b041).
