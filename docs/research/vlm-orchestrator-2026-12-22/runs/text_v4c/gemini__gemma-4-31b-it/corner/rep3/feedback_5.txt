@@ -1,0 +1,55 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure not_pushed; scorer: {"attempts_pick":1,"sim_time_s":18.2,"back_gap_mm":54.4,"side_gap_mm":79.1,"box_turn_deg":17.1,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":true,"small_off_mm":7.7,"small_tilt_deg":0.0}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0387, 'length': 0.1203, 'width': 0.1088, 'n': 11435, 'inside_size': [0.123, 0.123]}, {'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0292, 'length': 0.1905, 'width': 0.0884, 'n': 2860, 'inside_size': [0.099, 0.19]}, {'kind': 'block', 'center': [0.1307, 0.1315], 'top': 0.0354, 'length': 0.0364, 'width': 0.0303, 'n': 738}], 'skipped_hanging': 0, 'robot_points_dropped': 15789}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "calculate_target" begins
+t=0.3 step "calculate_target" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_box" begins
+t=6.1 step "push_box" done {'dt': 5.8, 'tcp': [-0.0416, 0.1149, 0.1447], 'track_mm': 2.7, 'gap_mm': 17.0}
+t=6.1 step "place_small_box" begins
+t=6.1 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1337, -0.1153], 'top': 0.0383, 'length': 0.121, 'width': 0.1089, 'n': 11446, 'inside_size': [0.123, 0.123]}, {'kind': 'tray', 'center': [0.2347, -0.0957], 'top': 0.0288, 'length': 0.19, 'width': 0.0885, 'n': 2810, 'inside_size': [0.098, 0.189]}, {'kind': 'block', 'center': [0.1306, 0.1308], 'top': 0.0353, 'length': 0.037, 'width': 0.0304, 'n': 741}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=6.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 45.1, 'turn_deg': 0.0}
+t=10.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0497, 'width_from_gap_mm': 44.4, 'planned_width_mm': 30.4, 'track_err_mm': 0.8}
+t=14.0 check_holding {'ok': True, 'gap_mm': 49.6, 'gap_at_grasp_mm': 49.7, 'margin_mm': 23.2, 'track_mm': 1.0}
+t=14.7 lower {'target': [0.1337, -0.1153, 0.0383], 'drop_mm': 10.0, 'T': 0.5, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 1.1}
+t=14.7 put {'place': 'on tray', 'xy': [0.1337, -0.1153], 'seated': None}
+t=15.5 let_go {'gap_mm': 56.4, 'relaxed': False}
+t=18.2 step "place_small_box" done {'dt': 12.1, 'tcp': [-0.0414, 0.1149, 0.1453], 'track_mm': 2.3, 'gap_mm': 17.0}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":6.1,"back_gap_mm":143.5,"side_gap_mm":-68.8,"box_turn_deg":26.8,"big_moved_mm":143.3,"big_tilt_deg":160.7,"small_on":false,"small_off_mm":76.9,"small_tilt_deg":0.1}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1628, -0.0514], 'top': 0.0396, 'length': 0.1074, 'width': 0.099, 'n': 8390, 'inside_size': [0.107, 0.108]}, {'kind': 'tray', 'center': [0.2178, -0.0202], 'top': 0.033, 'length': 0.1777, 'width': 0.0808, 'n': 2671, 'inside_size': [0.121, 0.144]}, {'kind': 'block', 'center': [0.1396, 0.1453], 'top': 0.0367, 'length': 0.0438, 'width': 0.0338, 'n': 860}], 'skipped_hanging': 0, 'robot_points_dropped': 15437}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "calculate_target" begins
+t=0.3 step "calculate_target" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_box" begins
+t=6.1 step "push_box" done {'dt': 5.8, 'tcp': [-0.0415, 0.1142, 0.1429], 'track_mm': 3.9, 'gap_mm': 17.0}
+t=6.1 step "place_small_box" begins
+t=6.1 see {'n': 1, 'parts': [{'kind': 'block', 'center': [0.1221, 0.0506], 'top': 0.0687, 'length': 0.2871, 'width': 0.129, 'n': 10431}], 'skipped_hanging': 0, 'robot_points_dropped': 15224}
+t=6.1 step "place_small_box" FAILED: perception {'dt': 0.0, 'tcp': [-0.0415, 0.1142, 0.1429], 'track_mm': 3.9, 'gap_mm': 17.0}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":6.1,"back_gap_mm":53.7,"side_gap_mm":193.9,"box_turn_deg":21.5,"big_moved_mm":123.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":363.3,"small_tilt_deg":0.0}
+Trace of your run (12 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1588, 0.0623], 'top': 0.0368, 'length': 0.1171, 'width': 0.1075, 'n': 7785, 'inside_size': [0.115, 0.116]}, {'kind': 'tray', 'center': [0.2103, 0.0163], 'top': 0.0293, 'length': 0.1906, 'width': 0.0886, 'n': 2456, 'inside_size': [0.132, 0.151]}, {'kind': 'block', 'center': [0.11, -0.1744], 'top': 0.0373, 'length': 0.0398, 'width': 0.0341, 'n': 1351}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "calculate_target" begins
+t=0.3 step "calculate_target" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "push_box" begins
+t=6.1 step "push_box" done {'dt': 5.8, 'tcp': [-0.0406, 0.1146, 0.1457], 'track_mm': 1.6, 'gap_mm': 17.0}
+t=6.1 step "place_small_box" begins
+t=6.1 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1873, 0.1814], 'top': 0.0375, 'length': 0.1285, 'width': 0.1127, 'n': 6602, 'inside_size': [0.13, 0.131]}, {'kind': 'tray', 'center': [0.2108, 0.0155], 'top': 0.0298, 'length': 0.1897, 'width': 0.0888, 'n': 2465, 'inside_size': [0.131, 0.149]}, {'kind': 'block', 'center': [0.1099, -0.1745], 'top': 0.0372, 'length': 0.0409, 'width': 0.0344, 'n': 1351}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=6.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -57.8, 'turn_deg': 0.0}
+t=6.1 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=6.1 step "place_small_box" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0406, 0.1146, 0.1457], 'track_mm': 1.6, 'gap_mm': 17.0}
+```
+Budget left: 6 tests, 5 submissions, 10 replies.

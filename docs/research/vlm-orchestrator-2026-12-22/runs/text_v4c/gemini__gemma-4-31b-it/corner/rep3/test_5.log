@@ -1,0 +1,29 @@
+seed 87002: unreachable  back_gap_mm 53.7 side_gap_mm 193.9 box_turn_deg 21.5 small_on False small_off_mm 363.3 sim_time_s 6.1
+seed 87001: perception  back_gap_mm 143.5 side_gap_mm -68.8 box_turn_deg 26.8 small_on False small_off_mm 76.9 sim_time_s 6.1
+seed 87000: not_pushed  back_gap_mm 54.4 side_gap_mm 79.1 box_turn_deg 17.1 small_on True small_off_mm 7.7 sim_time_s 18.2
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 1,
+  "unreachable": 1,
+  "not_pushed": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 6.5,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/corner/rep3/program_5.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 87000
+ }
+}
