@@ -361,6 +361,28 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 13770,
+    "completion_tokens": 6058,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4112
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 167.6,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 142: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 22:27:15",
@@ -369,5 +391,10 @@
   "kit": "86b9dcc"
  },
  "tests": 8,
- "submits": 0
+ "submits": 0,
+ "best_reply": null,
+ "finished": "2026-12-24 23:41:37",
+ "tokens_in": 193747,
+ "tokens_out": 86258,
+ "model_wall_s": 2399.0
 }
