@@ -1,0 +1,42 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x unreachable
+
+Development scene 99100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":-24.8,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1745, -0.0402], 'top': 0.0137, 'length': 0.1188, 'width': 0.0251, 'n': 1958, 'inside_size': [0.108, 0.065]}, {'kind': 'block', 'center': [0.0868, -0.1153], 'top': 0.0428, 'length': 0.0356, 'width': 0.0285, 'n': 947}, {'kind': 'block', 'center': [0.1737, 0.0819], 'top': 0.0425, 'length': 0.0297, 'width': 0.0248, 'n': 665}], 'skipped_hanging': 0, 'robot_points_dropped': 15323}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_0" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1747, -0.0403], 'top': 0.0136, 'length': 0.1188, 'width': 0.025, 'n': 1944, 'inside_size': [0.108, 0.064]}, {'kind': 'block', 'center': [0.0869, -0.1151], 'top': 0.0425, 'length': 0.0354, 'width': 0.0287, 'n': 939}, {'kind': 'block', 'center': [0.1737, 0.0818], 'top': 0.043, 'length': 0.0313, 'width': 0.0256, 'n': 661}], 'skipped_hanging': 0, 'robot_points_dropped': 15348}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -52.9, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_0" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 99101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":82.8,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1499, -0.0468], 'top': 0.0143, 'length': 0.1302, 'width': 0.0267, 'n': 2392, 'inside_size': [0.124, 0.058]}, {'kind': 'block', 'center': [0.1402, -0.1256], 'top': 0.0455, 'length': 0.0266, 'width': 0.0244, 'n': 822}, {'kind': 'block', 'center': [0.2003, 0.0394], 'top': 0.0453, 'length': 0.0345, 'width': 0.0268, 'n': 771}], 'skipped_hanging': 0, 'robot_points_dropped': 15751}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_0" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.15, -0.0467], 'top': 0.0146, 'length': 0.1302, 'width': 0.0267, 'n': 2390, 'inside_size': [0.124, 0.058]}, {'kind': 'block', 'center': [0.1401, -0.1259], 'top': 0.0454, 'length': 0.0269, 'width': 0.0245, 'n': 820}, {'kind': 'block', 'center': [0.2002, 0.0391], 'top': 0.0456, 'length': 0.0336, 'width': 0.0275, 'n': 767}], 'skipped_hanging': 0, 'robot_points_dropped': 15729}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 11.1, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_0" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Development scene 99102: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.3,"on_both":false,"gap_mm":0.4,"plank_tilt_deg":0.0,"max_pillar_tilt_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1837, -0.0084], 'top': 0.0139, 'length': 0.1344, 'width': 0.0268, 'n': 2227, 'inside_size': [0.129, 0.055]}, {'kind': 'block', 'center': [0.126, -0.1655], 'top': 0.0395, 'length': 0.0285, 'width': 0.0258, 'n': 895}, {'kind': 'block', 'center': [0.1528, 0.0632], 'top': 0.0395, 'length': 0.0374, 'width': 0.0295, 'n': 780}], 'skipped_hanging': 0, 'robot_points_dropped': 15534}
+t=0.3 step "perception" done {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+t=0.3 step "move_pillar_0" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1839, -0.009], 'top': 0.0141, 'length': 0.1346, 'width': 0.0271, 'n': 2262, 'inside_size': [0.129, 0.055]}, {'kind': 'block', 'center': [0.1259, -0.1654], 'top': 0.0392, 'length': 0.0284, 'width': 0.0257, 'n': 890}, {'kind': 'block', 'center': [0.1529, 0.0632], 'top': 0.0399, 'length': 0.0374, 'width': 0.0295, 'n': 784}], 'skipped_hanging': 0, 'robot_points_dropped': 15574}
+t=0.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 22.5, 'turn_deg': 0.0}
+t=0.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.3 step "move_pillar_0" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 4 submissions, 4 replies.

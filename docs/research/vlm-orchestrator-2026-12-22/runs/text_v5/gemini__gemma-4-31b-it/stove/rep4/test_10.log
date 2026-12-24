@@ -1,0 +1,27 @@
+seed 86000: perception  pot_off_mm 159.9 pot_tilt_deg 0.0 knob_deg 4.8 target_deg 136.0 knob_err_deg 131.2 sim_time_s 0.3
+seed 86001: perception  pot_off_mm 193.2 pot_tilt_deg 0.0 knob_deg -1.1 target_deg -124.5 knob_err_deg 123.4 sim_time_s 0.3
+seed 86002: perception  pot_off_mm 219.0 pot_tilt_deg 0.0 knob_deg 18.0 target_deg -54.9 knob_err_deg 73.0 sim_time_s 0.3
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 3.2,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/stove/rep4/program_10.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 86000
+ }
+}

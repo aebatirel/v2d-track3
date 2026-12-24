@@ -1,0 +1,46 @@
+seed 99101: perception  on_both False gap_mm 41.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 21.49
+seed 99103: grasp_miss  on_both False gap_mm 155.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 22.0
+seed 99102: perception  on_both False gap_mm -23.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 21.92
+seed 99100: unreachable  on_both False gap_mm 19.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 36.24
+seed 99105: perception  on_both False gap_mm -32.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 22.89
+seed 99104: unreachable  on_both False gap_mm 3.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 27.66
+seed 99106: unreachable  on_both False gap_mm 26.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.97
+seed 99107: unreachable  on_both False gap_mm 36.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 31.09
+seed 99109: unreachable  on_both False gap_mm 14.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 25.59
+seed 99111: perception  on_both False gap_mm 12.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 22.0
+seed 99108: unreachable  on_both False gap_mm -23.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 37.01
+seed 99110: unreachable  on_both False gap_mm 3.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 42.43
+seed 99113: perception  on_both False gap_mm 183.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 7.2
+seed 99112: unreachable  on_both False gap_mm -26.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 38.31
+seed 99114: unreachable  on_both False gap_mm -5.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 37.58
+seed 99115: grasp_miss  on_both False gap_mm 13.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 33.96
+seed 99116: unreachable  on_both False gap_mm -4.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 35.64
+seed 99117: perception  on_both False gap_mm 24.9 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 21.96
+seed 99118: unreachable  on_both False gap_mm 28.6 plank_tilt_deg 0.1 max_pillar_tilt_deg 0.1 sim_time_s 29.27
+seed 99119: unreachable  on_both False gap_mm 32.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 44.38
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 6,
+  "unreachable": 12,
+  "grasp_miss": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 85.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep3/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99100
+ }
+}

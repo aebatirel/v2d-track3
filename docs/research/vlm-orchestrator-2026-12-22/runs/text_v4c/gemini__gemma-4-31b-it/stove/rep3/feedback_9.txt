@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"IndexError('boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13085')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 36, in run
+    rgb_stove = rgb_all[mask_stove_area]
+                ~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13085
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"IndexError('boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13088')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 36, in run
+    rgb_stove = rgb_all[mask_stove_area]
+                ~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13088
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"IndexError('boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13209')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 36, in run
+    rgb_stove = rgb_all[mask_stove_area]
+                ~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 480 but size of corresponding boolean axis is 13209
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 6 replies.
