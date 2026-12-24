@@ -1922,6 +1922,7 @@ SEAT_ABOVE = 0.002                 # lowest point this far above the floor at th
 SEAT_ABOVE_SEEN = 0.004            # ... when the lowest point is measured
 STEP_OFF = 0.004                   # after opening: the inner pad this far down off the part
 BACK_OUT = 0.045                   # ... then this far back towards the base
+HAND_CLEAR = 0.002                 # embodiments change 2: m between the hand and the rack when letting go
 MAX_LEAN_FIX = 0.45                # rad: a larger measured lean is not trusted
 
 
@@ -1992,24 +1993,45 @@ class GapPlace:
         order = self._order()
 
         def check(plan):
-            for i in order:                                   # the farthest free gap the hand can reach
+            # embodiments change 2: the farthest free gap the hand can reach *and* where, letting go at the seat, it
+            # stays clear of the rack's walls and fins; if it is clear at none, the one with the most room
+            best = None
+            for i in order:
                 ok, q = True, plan.q_at
                 a_rel = float(wrap(plan.az - np.arctan2(plan.closed_at[1], plan.closed_at[0])))
                 for tcp, R in self._poses(i, plan.ref_local, a_rel, p):
                     ok_i, q = r.reach(tcp, R, q)
                     ok &= ok_i
                 if ok:
-                    return True, 0.0, dict(gap=i)
-            return False, 0.0, dict(gap=None)
+                    q = np.array(q, float)
+                    q[5] = r.jaw(plan.gap_open)
+                    room = self._room(r.hand_points(q))
+                    if room >= HAND_CLEAR:
+                        return True, 0.0, dict(gap=i, room_mm=round(room * 1000, 1))
+                    if best is None or room > best['room']:
+                        best = dict(gap=i, room=room, room_mm=round(room * 1000, 1))
+            return best is not None, 0.0, dict(gap=None) if best is None else best
 
         plan = _edge_plan(r, p, attempt, check=check)
         plan.info.update(part_P=np.vstack([p.P, np.c_[p.P[:, :2], np.zeros(len(p.P))]]), turn=0.0, height=p.top,
                          target=self.xy)
         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason, place=self.name,
-              gap=plan.info.get('gap'), az_deg=round(float(np.degrees(plan.az)), 1))
+              gap=plan.info.get('gap'), room_mm=plan.info.get('room_mm'), az_deg=round(float(np.degrees(plan.az)), 1))
         if plan.ok:
             self._transit(r, plan)
         return plan
+
+    def _room(self, H):
+        """How far the hand's points H stay above the rack under them (m; 1.0 if none is over it)."""
+        k = self.holder.rack
+        d = H[:, :2] - np.asarray(k['center'], float)
+        a, b = np.abs(d @ np.asarray(k['u'], float)), np.abs(d @ np.asarray(k['v'], float))
+        L, W = k['length'] / 2, k['width'] / 2
+        over = (a < L + 0.004) & (b < W + 0.004)
+        if not over.any():
+            return 1.0
+        wall = (a > L - 0.010) | (b > W - 0.010)
+        return float((H[over, 2] - np.where(wall[over], k['wall_top'], k['fin_top'])).min())
 
     def _transit(self, r, plan):
         """From home the pan swings across the rack's direction; swing first at a radius inside the rack's near

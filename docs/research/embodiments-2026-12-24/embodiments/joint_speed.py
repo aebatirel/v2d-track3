@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
 robot, task, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
-run.use_robot(robot)
+run.use_robot(robot, os.environ.get('LIB', 'stock'))
 import numpy as np
 from embodiments import ur5e as U
 rec = []

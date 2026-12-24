@@ -25,7 +25,7 @@ from sim.control import min_jerk, rot_err, topdown_R
 from sim.pick_place import CAM_NOMINAL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE_XY = (-0.30, 0.0)             # the arm's base in the work frame
+BASE_XY = tuple(float(v) for v in os.environ.get('UR_BASE', '-0.22,0.133').split(','))             # the arm's base in the work frame
 PAD_HALF_H, PAD_HALF_W = 0.01875, 0.011   # 2F-85 pad boxes
 GAP_MAX, GAP_MIN = 0.085, 0.001
 SQUEEZE = 0.008                    # m: the fingers aim this far inside the width the camera saw (SO-101: 4 mm). The
@@ -188,6 +188,14 @@ class Arm:
 
 # flange frame -> contract frame: x (closing) = flange x, z (away from the tips) = -flange z
 F2C = np.array([[1.0, 0, 0], [0, -1.0, 0], [0, 0, -1.0]])
+
+
+def _rotvec(v):
+    q, R = np.zeros(4), np.zeros(9)
+    n = np.linalg.norm(v)
+    mujoco.mju_axisAngle2Quat(q, v / max(n, 1e-12), n)
+    mujoco.mju_quat2Mat(R, q)
+    return R.reshape(3, 3)
 
 
 class UR5eRobot(Robot):
@@ -368,7 +376,14 @@ class UR5eRobot(Robot):
                 self._h += back                         # finger A is this much further out than latched
                 self._play -= back
                 p0 = self.tcp()
-        return self.follow(lambda u: p0 + min_jerk(u) * (p - p0), lambda u: R, T, jaw_fn, w_rot=w_rot)
+        # a new orientation is turned to along the line (the kit's robot asks for all of it in the first tick)
+        R0 = self._now_R()
+        v = rot_err(R, R0)
+        R_fn = (lambda u: R) if np.linalg.norm(v) < 1e-3 else (lambda u: _rotvec(min_jerk(u) * v) @ R0)
+        return self.follow(lambda u: p0 + min_jerk(u) * (p - p0), R_fn, T, jaw_fn, w_rot=w_rot)
+
+    def _now_R(self):
+        return self._fk(self._arm.a_des, (0.0, 0.0))[1]
 
     def home(self, T=1.5, settle=0.4):
         self.move_joints(self._pack(A_HOME, 0.0), T, jaw=self._arm.jaw_of(0.05))
@@ -497,7 +512,7 @@ def _configure():
             for w3, lift, elbow in [(w, *le) for w in (-1.57, 0, 1.57, 3.14) for le in ((-1.4, 1.9), (-1.8, -1.9))]:
                 a = k.ik(np.array([BASE_XY[0] + 0.6, BASE_XY[1], 0.25]), R, [pan, lift, elbow, -2.0, w2, w3], 300, 0.25)
                 p, Rx = k.flange(a)
-                if np.linalg.norm(p - [BASE_XY[0] + 0.6, 0, 0.25]) > 1e-3 or np.linalg.norm(rot_err(R, Rx)) > 0.01:
+                if np.linalg.norm(p - [BASE_XY[0] + 0.6, BASE_XY[1], 0.25]) > 1e-3 or np.linalg.norm(rot_err(R, Rx)) > 0.01:
                     continue
                 # wrist branch: wrist 1 farther out than the tool, so that it goes above, not below, a tool pitched
                 # to point outwards (the other branch put wrist 2 on the table in pour and rack: first calibration)
@@ -505,7 +520,7 @@ def _configure():
                         k.dk.xpos[k.mk.body('wrist_2_link').id][0] > p[0] - 0.02):
                     continue
                 # shoulder branch: the forearm (13 cm beside the shoulder-tool line) on the side away from the camera
-                if k.dk.xpos[k.mk.body('wrist_1_link').id][1] * ARM_SIDE < 0:
+                if (k.dk.xpos[k.mk.body('wrist_1_link').id][1] - BASE_XY[1]) * ARM_SIDE < 0:
                     continue
                 cost = np.abs(np.asarray(a)[[0, 5]]).sum() - 20 * k.dk.xpos[k.mk.body('forearm_link').id][2]
                 if best is None or cost < best[0]:

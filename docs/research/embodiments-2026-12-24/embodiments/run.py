@@ -22,16 +22,31 @@ SEALED = os.path.abspath(os.path.join(HERE, '../../../../sealed/m4_tasks'))
 sys.path[:0] = [KIT, PARENT, os.path.dirname(HERE)]
 KIT_TASKS = ('mug', 'lid', 'slot', 'pour', 'rack')
 CFG = {}
+NOSLIP = int(os.environ.get('NOSLIP', '0'))          # rack: solver iterations against numerical creep of pinched parts
+
+
+def _noslip():
+    if NOSLIP:                                         # rack only: the kit turns this solver step on there, with 5
+        import sim.rack as rack
+        build = rack.build
+
+        def build_noslip(s):
+            m = build(s)
+            m.opt.noslip_iterations = NOSLIP
+            return m
+        rack.build = build_noslip
 
 
 def use_robot(name, lib='stock'):
     if lib == 'changed':                               # lib_changed/lib5: the parent's lib5 with recorded changes
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed'))
     if name == 'so101':
+        _noslip()
         return                                         # the stock robot: the control
     import sim.scene
     mod = importlib.import_module(f'embodiments.{name}')
     sim.scene.base_spec = mod.base_spec                # before the task modules bind it
+    _noslip()
     import actions2.robot2 as r2
     import programs.harness as h1
     import harness4 as h4
@@ -115,7 +130,7 @@ def main():
         code['pads'] = os.environ.get('UR_PADS', 'menagerie')
     s = dict(robot=a.robot, lib=a.lib, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,
              sim_time_s_median=st[len(st) // 2] if st else None, wall_s_total=round(time.time() - t0, 1),
-             seed0=a.seed0, program=os.path.relpath(prog, PARENT), sha256_16=code)
+             seed0=a.seed0, program=os.path.relpath(prog, PARENT), sha256_16=code, noslip=NOSLIP or 'kit')
     json.dump(s, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1)
     print(json.dumps(s))
 

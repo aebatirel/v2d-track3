@@ -182,6 +182,9 @@ class SmoothUR5e(U.UR5eRobot):
         e = self._end()
         return self._fk(e[:6], self._tool(e[6]))[0]
 
+    def _now_R(self):
+        return self._fk(self._end()[:6], (0.0, 0.0))[1]
+
     def _near_end(self):
         n = min(len(self._P), 80)
         if n:
