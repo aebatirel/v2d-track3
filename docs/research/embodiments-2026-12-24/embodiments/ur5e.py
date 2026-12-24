@@ -25,7 +25,7 @@ from sim.control import min_jerk, rot_err, topdown_R
 from sim.pick_place import CAM_NOMINAL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE_XY = (-0.40, 0.0)             # the arm's base in the work frame
+BASE_XY = (-0.30, 0.0)             # the arm's base in the work frame
 PAD_HALF_H, PAD_HALF_W = 0.01875, 0.011   # 2F-85 pad boxes
 GAP_MAX = 0.085
 KD_KP = 0.2                        # Menagerie's servo: kd / kp (s), both joint sizes
@@ -475,6 +475,11 @@ def _configure():
                 p, Rx = k.flange(a)
                 if np.linalg.norm(p - [BASE_XY[0] + 0.6, 0, 0.25]) > 1e-3 or np.linalg.norm(rot_err(R, Rx)) > 0.01:
                     continue
+                # wrist branch: wrist 1 farther out than the tool, so that it goes above, not below, a tool pitched
+                # to point outwards (the other branch put wrist 2 on the table in pour and rack: first calibration)
+                if (k.dk.xpos[k.mk.body('wrist_2_link').id][0] < p[0] + 0.02) if WRIST_OUT else (
+                        k.dk.xpos[k.mk.body('wrist_2_link').id][0] > p[0] - 0.02):
+                    continue
                 elbow = k.dk.xpos[k.mk.body('forearm_link').id][2]
                 cost = np.abs(np.asarray(a)[[0, 5]]).sum() - 20 * elbow
                 if best is None or cost < best[0]:
@@ -489,6 +494,7 @@ def _configure():
     assert np.linalg.norm(p - ph) < 1e-3, ('home not reachable', p, ph)
 
 
+WRIST_OUT = True
 HOME_FLANGE = (-0.19, 0.24, 0.42)      # beside the camera's view, high enough to swing over the scene
 _configure()
 
