@@ -16,3 +16,27 @@ seed 97114: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 29.3
 seed 97115: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 29.5
 seed 97116: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.1 sim_time_s 29.76
 seed 97117: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 27.08
+seed 97118: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 28.68
+seed 97119: OK  n_in 2 cube_in True cyl_in True box_shift_mm 0.0 sim_time_s 27.8
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 283.4,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/sorter.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs5/sorter.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 97100
+ }
+}

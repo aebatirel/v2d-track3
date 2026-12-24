@@ -20,3 +20,4 @@ seed 99219: perception  on_both False gap_mm 100.3 plank_tilt_deg 90.0 max_pilla
 seed 99218: time_limit  on_both False gap_mm 8.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 59.27
 seed 99220: toppled  on_both False gap_mm 44.5 plank_tilt_deg 6.9 max_pillar_tilt_deg 90.0 sim_time_s 54.57
 seed 99221: OK  on_both True gap_mm 62.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 57.1
+seed 99223: OK  on_both True gap_mm 62.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 55.25
