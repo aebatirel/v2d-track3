@@ -8,8 +8,9 @@
 - Next: after milestone 5 ends, put `smooth6.py` into the model's runner and check it on programs Gemma wrote.
 - Other robots (UR5e first): separate session on branch `claude/embodiments-ur5e`.
   [M] First gate: 7 of 8 programs run unchanged at 20/20 on a simulated UR5e; rack 4/20 (16/20 with one library change).
-  [M] Unseen tasks: ring_stacker 20/20, bridge 16/20. Owner's order: smooth motion on the UR5e next, then rack.
-- Milestone 5 goes on unchanged on library v5 (see below).
+  [M] Unseen tasks: ring_stacker 20/20, bridge 16/20. Smooth motion on the UR5e: 140/140 before and after on 7 tasks, about 32 % less
+  time. Rack unsolved (13-14/20 with its library fix); it is next there.
+- Milestone 5 goes on unchanged on library v5 (see below): 17 of 27 sessions counted at 21:05 UTC, restarted after the container slept.
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.

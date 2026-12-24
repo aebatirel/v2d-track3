@@ -6200,3 +6200,21 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `probes/film7.py`: replays a scored fresh scene through `run_trials6.py` and draws old and smooth motion side by side. Scene per
   task: both robots succeed and the time ratio is closest to the task's median (tower 95304, drawer 96306, sorter 97306, lid 91309,
   rack 94307, pour 90306, mug 93311, slot 92305). [M] All 16 replays give the scored result and time. Film kept out of git.
+
+## 2026-12-24 14:33 UTC — milestone 5: two more finals
+- [M] bridge text_v4c rep2 0/100 (unreachable 66, perception 24, grasp_miss 10); stove text_v5 rep3 0/100 ("perception: burner not
+  found" in all 100 scenes). Running: corner text_v5 rep3, stove text_v4c rep2, corner text_v4c rep2, toybox text_v5 rep3.
+
+## 2026-12-24 21:05 UTC — container slept 14:41-21:02 UTC; milestone 5 restarted; UR5e smooth motion holds
+- The container was paused after I ended a turn with no tracked background command running; the scheduled check at 15:58 was only delivered
+  at 21:02. No machine was rented, so it cost time only. From now on a tracked watcher runs whenever milestone 5 does.
+- Restarted (9be4e40e): `nohup setsid python3 -u drive_m5.py >> runs/m5_driver.log 2>&1 < /dev/null &` and `save_m5_runs.sh`. Four
+  sessions were cut off, kept with ABORTED.md, not counted, and run again: toybox text_v5 rep3, toybox text_v4c rep3, bridge text_v5 rep4,
+  corner text_v4c rep2. bridge text_v5 has 2 aborted sessions now; the driver stops a cell at 3.
+- [M] New final before the pause: rack text_v5 rep2 98/100 (dropped 2). Counted sessions 17 of 27; toybox v5 0, 0; toybox v4c 0, 0; bridge
+  v5 23, 7; bridge v4c 1, 0; stove v5 0, 0; stove v4c 0, 0; corner v5 0, 0; corner v4c 0; rack v5 98, 98.
+- [M, UR5e session, 03ce9c4c; totals checked here against its summary.json files] Smooth motion on the UR5e, 7 tasks x 20 fresh scenes:
+  140/140 before and after. Rack 3 -> 5/20 with stock lib5, 14 -> 13/20 with its library fix. Reported by it, not recomputed here: median
+  time -32 %, standing still -54 %, peak acceleration not lower; its old layer broke the 180 deg/s joint limit in 12 of 140 scenes and
+  37 of 40 rack scenes, the smooth one in 1 and 8. Rack is next there.
+- Film of all eight tasks, old against smooth, sent to the owner (104 s, not in git).

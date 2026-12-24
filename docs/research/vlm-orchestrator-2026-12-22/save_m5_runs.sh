@@ -8,7 +8,7 @@ save() {
   [ "$(git branch --show-current)" = "$BR" ] || { echo "not on $BR: not saving"; return; }
   git add runs && ! git diff --cached --quiet -- runs && git commit -q -m "M5 runs: autosave $(date -u +%FT%H:%MZ)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01D9UJC7ccB1DkmttX22WvsP" -- runs
   git push -q origin "$BR" && echo "$(date -u +%T) saved $(git rev-parse --short HEAD)"
 }
