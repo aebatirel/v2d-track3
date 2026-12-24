@@ -41,3 +41,9 @@
 2026-12-24T13:03:55Z final bridge text_v5 rep3: start
 2026-12-24T13:13:10Z dev toybox text_v5 rep2: done, 10 tests, 4 submits, best reply 15
 2026-12-24T13:13:59Z dev toybox text_v4c rep2: done, 10 tests, 4 submits, best reply 15
+2026-12-24T13:21:03Z final bridge text_v5 rep3: 7/100 {'time_limit': 31, 'dropped': 6, 'not_spanning': 2, 'perception': 35, 'unreachable': 10, 'toppled': 9}
+2026-12-24T13:21:03Z final toybox text_v5 rep2: start
+2026-12-24T13:21:03Z dev stove text_v5 rep3: start
+2026-12-24T13:25:23Z final toybox text_v5 rep2: 0/100 {'dropped': 1, 'unreachable': 15, 'box_moved': 3, 'perception': 77, 'grasp_miss': 1, 'too_wide': 3}
+2026-12-24T13:25:23Z final toybox text_v4c rep2: start
+2026-12-24T13:25:23Z dev stove text_v4c rep2: start
