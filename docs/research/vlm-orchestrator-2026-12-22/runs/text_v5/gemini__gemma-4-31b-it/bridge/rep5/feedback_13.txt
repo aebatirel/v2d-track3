@@ -1,0 +1,19 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 91, in run
+    res1 = safe_place(p1.id, pos1, ('faces', 0), 'place_pillar_1')
+  File "program.py", line 64, in safe_place
+    p_now = sc.get(part_id)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 231, in get
+    _part(part, 'part')
+    ~~~~~^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 1404, in _part
+    raise TypeError(f'{name} must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), '
+                    f'got {what}')
+TypeError: part must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), got int
+```
+Budget left: 3 tests, 0 submissions, 2 replies.

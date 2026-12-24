@@ -1,0 +1,33 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x unreachable
+
+Development scene 98100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.8,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (5 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1745, -0.075], 'top': 0.0657, 'length': 0.0872, 'width': 0.0758, 'n': 5275, 'knob_r': 0.0111, 'plate_top': 0.0468, 'plate_r': 0.0514}, {'kind': 'block', 'center': [0.1528, 0.0807], 'top': 0.0259, 'length': 0.0277, 'width': 0.0221, 'n': 378}], 'skipped_hanging': 0, 'robot_points_dropped': 15889}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -23.2, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Development scene 98101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.2,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (5 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1886, 0.0094], 'top': 0.063, 'length': 0.0898, 'width': 0.0794, 'n': 5008, 'knob_r': 0.0097, 'plate_top': 0.0476, 'plate_r': 0.054}, {'kind': 'block', 'center': [0.0921, -0.1013], 'top': 0.0287, 'length': 0.027, 'width': 0.024, 'n': 643}], 'skipped_hanging': 0, 'robot_points_dropped': 15829}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 2.9, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+
+Development scene 98102: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":2.2,"toy_in":false,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"lid_yaw_err_deg":0.0,"lid_off_mm":0.1,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (5 logged events):
+```
+t=0.3 step "remove_lid" begins
+t=2.2 see {'n': 2, 'parts': [{'kind': 'lid', 'center': [0.1872, -0.058], 'top': 0.0668, 'length': 0.0957, 'width': 0.0823, 'n': 5597, 'knob_r': 0.0095, 'plate_top': 0.0504, 'plate_r': 0.0536}, {'kind': 'block', 'center': [0.1372, 0.0652], 'top': 0.0281, 'length': 0.0324, 'width': 0.0271, 'n': 523}], 'skipped_hanging': 0, 'robot_points_dropped': 15615}
+t=2.2 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -17.2, 'turn_deg': 0.0}
+t=2.2 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=2.2 step "remove_lid" FAILED: unreachable {'dt': 1.9, 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.4, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 3 submissions, 2 replies.

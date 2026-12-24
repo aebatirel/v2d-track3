@@ -1,0 +1,9 @@
+seed 99203: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99200: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99201: OK  on_both True gap_mm 55.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 42.45
+seed 99202: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99205: crash  on_both None gap_mm None plank_tilt_deg None max_pillar_tilt_deg None sim_time_s None
+seed 99204: grasp_miss  on_both False gap_mm 1.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 52.53
+seed 99206: grasp_miss  on_both False gap_mm 15.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 52.98
+seed 99207: grasp_miss  on_both False gap_mm 15.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 53.6
+seed 99208: toppled  on_both False gap_mm 3.8 plank_tilt_deg 26.6 max_pillar_tilt_deg 21.6 sim_time_s 42.36

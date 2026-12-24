@@ -26,3 +26,9 @@
   reply 10: SUBMIT 2/20  tokens in 21984 out 4020
 [gemini/gemma-4-31b-it bridge text_v5 rep5] reply 11: calling the model
   model call refused (429, try 1, ~21272 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 41 s
+  reply 11: SUBMIT 2/20  tokens in 20882 out 6012
+[gemini/gemma-4-31b-it bridge text_v5 rep5] reply 12: calling the model
+  reply 12: TEST 2/3  tokens in 21022 out 3792
+[gemini/gemma-4-31b-it bridge text_v5 rep5] reply 13: calling the model
+  reply 13: SUBMIT 0/20  tokens in 22223 out 3221
+done: 7 tests, 5 submissions, best reply 5

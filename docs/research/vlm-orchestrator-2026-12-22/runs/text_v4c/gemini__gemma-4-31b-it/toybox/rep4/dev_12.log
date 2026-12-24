@@ -1,0 +1,44 @@
+seed 98102: unreachable  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 2.2
+seed 98103: unreachable  toy_in False lid_dz_mm -37.6 lid_tilt_deg 0.0 lid_yaw_err_deg 1.7 box_shift_mm 0.0 sim_time_s 17.87
+seed 98101: unreachable  toy_in False lid_dz_mm -36.4 lid_tilt_deg 0.0 lid_yaw_err_deg 4.7 box_shift_mm 0.0 sim_time_s 20.25
+seed 98100: unreachable  toy_in False lid_dz_mm -35.1 lid_tilt_deg 0.0 lid_yaw_err_deg 7.2 box_shift_mm 2.6 sim_time_s 20.26
+seed 98104: unreachable  toy_in False lid_dz_mm -39.6 lid_tilt_deg 0.0 lid_yaw_err_deg 4.8 box_shift_mm 1.7 sim_time_s 19.22
+seed 98105: unreachable  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 2.2
+seed 98109: unreachable  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 2.2
+seed 98108: unreachable  toy_in False lid_dz_mm -35.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 0.0 sim_time_s 17.98
+seed 98107: unreachable  toy_in False lid_dz_mm -35.6 lid_tilt_deg 0.0 lid_yaw_err_deg 4.7 box_shift_mm 0.0 sim_time_s 19.38
+seed 98106: unreachable  toy_in False lid_dz_mm -39.2 lid_tilt_deg 0.0 lid_yaw_err_deg 5.1 box_shift_mm 0.0 sim_time_s 20.17
+seed 98110: unreachable  toy_in False lid_dz_mm -36.7 lid_tilt_deg 0.0 lid_yaw_err_deg 2.4 box_shift_mm 0.0 sim_time_s 17.26
+seed 98114: unreachable  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 2.2
+seed 98112: unreachable  toy_in False lid_dz_mm -34.1 lid_tilt_deg 0.0 lid_yaw_err_deg 4.5 box_shift_mm 0.0 sim_time_s 17.94
+seed 98111: unreachable  toy_in False lid_dz_mm -35.3 lid_tilt_deg 0.0 lid_yaw_err_deg 4.1 box_shift_mm 0.0 sim_time_s 20.07
+seed 98113: unreachable  toy_in False lid_dz_mm -37.0 lid_tilt_deg 0.0 lid_yaw_err_deg 3.2 box_shift_mm 0.0 sim_time_s 20.09
+seed 98115: unreachable  toy_in False lid_dz_mm -40.4 lid_tilt_deg 0.0 lid_yaw_err_deg 3.3 box_shift_mm 0.0 sim_time_s 20.11
+seed 98117: unreachable  toy_in False lid_dz_mm -33.3 lid_tilt_deg 0.0 lid_yaw_err_deg 4.3 box_shift_mm 0.0 sim_time_s 17.09
+seed 98116: unreachable  toy_in False lid_dz_mm -39.0 lid_tilt_deg 0.0 lid_yaw_err_deg 5.7 box_shift_mm 0.0 sim_time_s 19.13
+seed 98119: unreachable  toy_in False lid_dz_mm -35.2 lid_tilt_deg 0.0 lid_yaw_err_deg 3.5 box_shift_mm 0.0 sim_time_s 17.43
+seed 98118: unreachable  toy_in False lid_dz_mm -37.9 lid_tilt_deg 0.0 lid_yaw_err_deg 5.9 box_shift_mm 3.0 sim_time_s 19.09
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "unreachable": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 60.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep4/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98100
+ }
+}
