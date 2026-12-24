@@ -6087,3 +6087,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Decision: the protocol stays as planned (the prompt says the line goes after the block; same rule in milestone 4).
   Counted separately in `m5_summary.py`. It costs far-task sessions replies, so it can only push H13 toward "holds":
   to be said in the report. Next milestone: accept the line inside the block, or say so in the feedback.
+
+## 2026-12-24 ~11:55 UTC — M5 finals so far
+- [M] bridge text_v5 rep2 **23/100** (unreachable 25, perception 13, time_limit 13, toppled 11, grasp_miss 8,
+  not_placed 6, not_spanning 1; best dev 3/20 at reply 11), against text_v4c rep1 1/100. One session each.
+- [M] rack text_v5 rep1: TEST 3/3, then SUBMIT 20/20 at reply 2; final running. corner text_v5 rep2 and stove text_v4c
+  rep1 ended with 0 submissions scored (replies spent on pre-run catches, mostly the misplaced ACTION line): they
+  count as 0, as planned.
+- Owner asked about the architecture and other robots. Answer: programs and part finding should carry over (not
+  tested); the robot layer (~20 calls), grasping (one fixed, one moving finger) and tuning are SO-101 specific.
+  Proposed for milestone 6, awaiting the owner: the same programs, unchanged, on a simulated UR5e.

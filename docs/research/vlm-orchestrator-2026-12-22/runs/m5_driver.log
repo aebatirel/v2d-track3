@@ -27,3 +27,7 @@
 2026-12-24T11:43:44Z final bridge text_v5 rep2: 23/100 {'unreachable': 25, 'perception': 13, 'not_placed': 6, 'time_limit': 13, 'grasp_miss': 8, 'toppled': 11, 'not_spanning': 1}
 2026-12-24T11:43:44Z dev corner text_v4c rep1: start
 2026-12-24T11:43:44Z dev rack text_v5 rep1: start
+2026-12-24T11:50:03Z dev corner text_v5 rep2: done, 7 tests, 0 submits, best reply None
+2026-12-24T11:50:03Z dev toybox text_v5 rep2: start
+2026-12-24T11:50:53Z dev rack text_v5 rep1: done, 1 tests, 1 submits, best reply 2
+2026-12-24T11:50:53Z final rack text_v5 rep1: start
