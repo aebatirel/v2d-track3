@@ -256,6 +256,31 @@
     "unreachable",
     "grasp_miss"
    ]
+  },
+  {
+   "reply": 10,
+   "usage": {
+    "prompt_tokens": 17981,
+    "completion_tokens": 5703,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3802
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 161.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 91: place_in(...): got an unexpected keyword argument 'hover'. The signature: place_in(container, part, floor=None, gap=0.002, clear_over=0.02, orient=None, footprint=True, descent_speed=0.02)",
+    "line 133: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)",
+    "line 130: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)",
+    "line 140: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 11:53:53",
