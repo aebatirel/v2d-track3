@@ -375,6 +375,31 @@
    "failures": {
     "crash": 20
    }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 15537,
+    "completion_tokens": 4942,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3344
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 144.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception: burner not found": 20
+   }
   }
  ],
  "started": "2026-12-24 13:21:03",
@@ -383,5 +408,19 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 2,
+ "best_reply": 15,
+ "finished": "2026-12-24 14:28:22",
+ "tokens_in": 237382,
+ "tokens_out": 88507,
+ "model_wall_s": 2553.3,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "perception: burner not found": 100
+  }
+ }
 }

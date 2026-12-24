@@ -6,3 +6,39 @@ seed 86104: perception: burner not found  pot_off_mm 189.6 pot_tilt_deg 0.0 knob
 seed 86106: perception: burner not found  pot_off_mm 158.1 pot_tilt_deg 0.0 knob_deg -15.1 target_deg -89.5 knob_err_deg 74.4 sim_time_s 2.2
 seed 86105: perception: burner not found  pot_off_mm 157.6 pot_tilt_deg 0.0 knob_deg -0.7 target_deg -72.2 knob_err_deg 71.5 sim_time_s 2.2
 seed 86107: perception: burner not found  pot_off_mm 209.4 pot_tilt_deg 0.0 knob_deg 10.9 target_deg -119.6 knob_err_deg 130.5 sim_time_s 2.2
+seed 86108: perception: burner not found  pot_off_mm 207.6 pot_tilt_deg 0.0 knob_deg -18.6 target_deg 73.5 knob_err_deg 92.1 sim_time_s 2.2
+seed 86110: perception: burner not found  pot_off_mm 163.8 pot_tilt_deg 0.0 knob_deg 6.5 target_deg -89.9 knob_err_deg 96.4 sim_time_s 2.2
+seed 86109: perception: burner not found  pot_off_mm 159.1 pot_tilt_deg 0.0 knob_deg 14.3 target_deg -62.5 knob_err_deg 76.8 sim_time_s 2.2
+seed 86111: perception: burner not found  pot_off_mm 215.0 pot_tilt_deg 0.0 knob_deg 12.8 target_deg 90.0 knob_err_deg 77.2 sim_time_s 2.2
+seed 86114: perception: burner not found  pot_off_mm 189.4 pot_tilt_deg 0.0 knob_deg 3.9 target_deg 81.4 knob_err_deg 77.5 sim_time_s 2.2
+seed 86112: perception: burner not found  pot_off_mm 172.9 pot_tilt_deg 0.0 knob_deg -16.3 target_deg -125.3 knob_err_deg 109.0 sim_time_s 2.2
+seed 86113: perception: burner not found  pot_off_mm 163.0 pot_tilt_deg 0.0 knob_deg 1.7 target_deg 100.2 knob_err_deg 98.5 sim_time_s 2.2
+seed 86115: perception: burner not found  pot_off_mm 174.0 pot_tilt_deg 0.0 knob_deg 19.1 target_deg 103.7 knob_err_deg 84.6 sim_time_s 2.2
+seed 86117: perception: burner not found  pot_off_mm 168.5 pot_tilt_deg 0.0 knob_deg -19.6 target_deg -142.8 knob_err_deg 123.1 sim_time_s 2.2
+seed 86118: perception: burner not found  pot_off_mm 173.2 pot_tilt_deg 0.0 knob_deg -3.2 target_deg -131.4 knob_err_deg 128.1 sim_time_s 2.2
+seed 86116: perception: burner not found  pot_off_mm 210.4 pot_tilt_deg 0.0 knob_deg -5.4 target_deg 66.8 knob_err_deg 72.2 sim_time_s 2.2
+seed 86119: perception: burner not found  pot_off_mm 173.1 pot_tilt_deg 0.0 knob_deg -10.7 target_deg 74.7 knob_err_deg 85.4 sim_time_s 2.2
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {},
+ "other_failures": [
+  "perception: burner not found"
+ ],
+ "wall_s_total": 30.7,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5/gemini__gemma-4-31b-it/stove/rep3/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 86100
+ }
+}

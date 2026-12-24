@@ -1,0 +1,26 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.3,"back_gap_mm":54.4,"side_gap_mm":79.1,"box_turn_deg":17.1,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":255.1,"small_tilt_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1337, -0.1154], 'top': 0.0387, 'length': 0.1203, 'width': 0.1088, 'n': 11435, 'inside_size': [0.123, 0.123]}, {'kind': 'tray', 'center': [0.2342, -0.0954], 'top': 0.0292, 'length': 0.1905, 'width': 0.0884, 'n': 2860, 'inside_size': [0.099, 0.19]}, {'kind': 'block', 'center': [0.1307, 0.1315], 'top': 0.0354, 'length': 0.0364, 'width': 0.0303, 'n': 738}], 'skipped_hanging': 0, 'robot_points_dropped': 15789}
+t=0.3 step "perception" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.3,"back_gap_mm":61.0,"side_gap_mm":43.3,"box_turn_deg":10.9,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":205.2,"small_tilt_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1628, -0.0514], 'top': 0.0396, 'length': 0.1074, 'width': 0.099, 'n': 8390, 'inside_size': [0.107, 0.108]}, {'kind': 'tray', 'center': [0.2178, -0.0202], 'top': 0.033, 'length': 0.1777, 'width': 0.0808, 'n': 2671, 'inside_size': [0.121, 0.144]}, {'kind': 'block', 'center': [0.1396, 0.1453], 'top': 0.0367, 'length': 0.0438, 'width': 0.0338, 'n': 860}], 'skipped_hanging': 0, 'robot_points_dropped': 15437}
+t=0.3 step "perception" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.3,"back_gap_mm":55.8,"side_gap_mm":54.1,"box_turn_deg":6.7,"big_moved_mm":0.0,"big_tilt_deg":0.0,"small_on":false,"small_off_mm":240.4,"small_tilt_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.3 see {'n': 3, 'parts': [{'kind': 'tray', 'center': [0.1588, 0.0623], 'top': 0.0368, 'length': 0.1171, 'width': 0.1075, 'n': 7785, 'inside_size': [0.115, 0.116]}, {'kind': 'tray', 'center': [0.2103, 0.0163], 'top': 0.0293, 'length': 0.1906, 'width': 0.0886, 'n': 2456, 'inside_size': [0.132, 0.151]}, {'kind': 'block', 'center': [0.11, -0.1744], 'top': 0.0373, 'length': 0.0398, 'width': 0.0341, 'n': 1351}], 'skipped_hanging': 0, 'robot_points_dropped': 15752}
+t=0.3 step "perception" FAILED: perception {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1436], 'track_mm': 2.4, 'gap_mm': 16.9}
+```
+Budget left: 8 tests, 5 submissions, 10 replies.
