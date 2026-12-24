@@ -5962,3 +5962,38 @@ programs; `probes/m5_sorter_align.py` kept.
   try6: 20/20, cabinet shift 0.2-9.6 mm (limit 15), 0/40 knob grasp misses, sim time 38.0-38.6 s.
 - Tower and sorter re-run after these library changes: 20/20 and 20/20 (try7).
 - All 8 `programs5/` pass `precheck.py`; lib5 exports 97 names. Debug point dump removed from lib5.
+
+## 2026-12-24 — v5 gates, first try (kept): drawer 16/20 fails the gate; four library fixes
+Code: lib5 at dacce856 (sha256 e6b06722..., `results/gates_v5_try1_lib5.sha256`). Command: `bash gates5.sh _try1`
+(this container, 4 workers, $0); outputs `results/gate_<task>_dev_v5_try1/` + `.log`.
+- [M] mug 20/20, lid 20/20, slot 20/20, pour 20/20, rack 20/20, tower 20/20, **drawer 16/20** (cabinet_moved 3,
+  dropped 1), sorter 19/20 (perception 1). Drawer is below the gate (>= 18).
+- Diagnosis (truth read only by probes after inference; scratch probes `diag_cab*.py`, `yaw_err.py`):
+  1. cabinet_moved (96106, 96107, 96110; shift 12.9-19.6 mm, turn 5.6-9.1 deg, limits 15 mm / 5 deg): the
+     pull's direction update (0.3 x the hand's measured motion) turned the pull 7-10 deg off the rail. Hypothesis:
+     on this stiff, position-controlled arm the measured motion follows the command, not the rail (the update needs
+     compliance or force, as in Karayiannidis et al.). Test, 24 seeds (96030-96049 + the 4): gain 0.3 -> 0: mean
+     shift 6.0 -> 3.65 mm, max 19.6 -> 13.7, cabinet_moved 4 -> 1. Kept: `SLIDE_ADAPT = 0` (pull straight along the
+     knob's normal). The normal itself is good: yaw error vs truth median 0.57 deg, max 1.7 (24 seeds). The rest of
+     the shift comes from the knob grasps (2-4 mm each: the kit's centring close pushes a part by its detection
+     error) and drag; not changed.
+  2. dropped (96117): the program's `open_to` (seen marker width 18.6 mm + 6) equalled the jaws' grip (24.6 mm:
+     a lying cylinder is seen 4 mm narrower than it is), so the jaw never opened and the marker was carried home.
+     -> `put` opens at least 4 mm wider than the jaws hold the part at that moment (`OPEN_MIN_EXTRA`).
+  3. perception on 2 new calibration seeds (96041, 96044): a 90-91 mm marker read as a `tray` (v4 rule: low and
+     > 9 cm long). -> a tray must also be wider than 4 cm (`TRAY_MIN_W`; the mug baskets read 130-135 mm).
+  4. sorter perception (97107): the square hole read 'other' in the insert step's look (fill 0.77-0.84 over six
+     looks, at the 0.75 threshold), so the cube went down unturned and jammed; the box + jammed cube then read as a
+     `lid` and the box's id was lost. -> square/rect from fill > 0.65 (`OPEN_RECT_FILL`; round holes are told apart
+     by the corner ratio first: round 1.03-1.13, square 1.55-2.0).
+- [M] After the fixes, calibration seeds (not gates): drawer 40/40 (96010-96049; cabinet shift median 2.7 mm, max
+  11.8; turn max 4.8 deg), sorter 40/40 (97010-97049); 97107 1/1.
+- Also done meanwhile: `lib5/API_v5.md` covers v5 (ids, stacks, box, faces, Why, ranges, openings, protrusions,
+  slide, put's leave height and opening); `run_vlm.py` conditions text_v5 / text_v4c with the pre-run check
+  (tested: unknown keyword, missing argument, unknown robot method, a v5 name under lib4; history line "pre-run
+  check failed"), M5 seeds and sealed paths; `specs5/common5.md` (= common4.md with the library's name and its
+  one-sentence description); `drive_m5.py` (resumable driver, tested with a fake runner: abort marking, resume,
+  interrupted finals, stop after 4 aborts in a row). [M] countTokens on rack: text_v5 first 13.4k, compact 15.7k;
+  text_v4c 10.7k / 13.0k (M4 requests up to 19.0k succeeded). M4 runs at 4 sessions at a time had 0 wall_limit
+  failures in 2,319 scenes (median 6.3 s, max 106 s of the 180 s limit).
+- Next: every gate again on this code (`gates5.sh _try2`); freeze if all >= 18/20.

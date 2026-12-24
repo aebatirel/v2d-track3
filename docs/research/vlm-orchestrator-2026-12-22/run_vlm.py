@@ -17,6 +17,12 @@ text: scorer result fields and a trace of its own program's logged events (diagn
 Milestone 4: condition text_v4 (task text, library v4: lib4/API_v4.md, specs4/common4.md); the held-out tasks
 tower, drawer, sorter are task modules outside the kit (sealed/m4_tasks/<task>.py, run by run_trials4.py with
 harness4.py; their texts are specs4/<task>.md; sk is empty). text_v32 on them is the v3.2 control.
+
+Milestone 5 (PLAN.md): conditions text_v5 (library v5: lib5/API_v5.md, specs5/common5.md) and text_v4c (the v4
+control: text_v4 unchanged, library v4 frozen at a72a16a8). Both run the pre-run check (precheck.py) against their
+own library after the static check: a program that fails either is not run (it costs a reply, not a TEST or a
+SUBMIT). The held-out tasks toybox, bridge (near) and stove, corner (far) are sealed/m5_tasks/<task>.py, run as the
+milestone 4 ones; their texts are specs5/<task>.md; sk is empty.
 """
 import argparse
 import base64
@@ -33,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.environ.get('V2D_DEMO', '/home/user/aebatirel/so101-home/v2d_demo')
 sys.path[:0] = [f'{KIT}/llm_test', KIT]
 import check_program                                   # noqa: E402
+import precheck                                        # noqa: E402
 from run_llm import MAX_TOKENS, TIME_LIMIT, WALL_LIMIT, _from_gemini, _program_frames, extract_code, slug  # noqa: E402
 from run_llm2 import (GEMINI_GAP_S, MAX_REPLIES, MAX_SUBMITS, MAX_TESTS, N_DEV, N_FINAL, N_PRACTICE,  # noqa: E402
                       TRACE_LINES, budget_line, compact_messages, feedback_submit, feedback_test, history_line,
@@ -46,16 +53,31 @@ SEEDS = {'mug': dict(practice=93000, dev=93100, final=93200),      # PLAN.md; ne
          'rack': dict(practice=94000, dev=94100, final=94200),       # milestone 3, held out
          'tower': dict(practice=95000, dev=95100, final=95200),      # milestone 4, held out (sealed builder)
          'drawer': dict(practice=96000, dev=96100, final=96200),
-         'sorter': dict(practice=97000, dev=97100, final=97200)}
-SEALED = os.path.abspath(f'{HERE}/../../../sealed/m4_tasks')
-NEW_TASKS = {'tower', 'drawer', 'sorter'}         # task modules outside the kit: run_trials4.py, sk = {}
+         'sorter': dict(practice=97000, dev=97100, final=97200),
+         'toybox': dict(practice=98000, dev=98100, final=98200),     # milestone 5, held out: near 1
+         'bridge': dict(practice=99000, dev=99100, final=99200),     # near 2
+         'stove': dict(practice=86000, dev=86100, final=86200),      # far 1
+         'corner': dict(practice=87000, dev=87100, final=87200)}     # far 2
+SEALED4 = os.path.abspath(f'{HERE}/../../../sealed/m4_tasks')
+SEALED5 = os.path.abspath(f'{HERE}/../../../sealed/m5_tasks')
+M4_TASKS = {'tower', 'drawer', 'sorter'}
+M5_TASKS = {'toybox', 'bridge', 'stove', 'corner'}
+NEW_TASKS = M4_TASKS | M5_TASKS                   # task modules outside the kit: run_trials4.py, sk = {}
+SEALED_DIR = {**{t: SEALED4 for t in M4_TASKS}, **{t: SEALED5 for t in M5_TASKS}}
+SPEC_DIR = {**{t: 'specs4' for t in M4_TASKS}, **{t: 'specs5' for t in M5_TASKS}}     # else specs3
+COMMON_DIR = {'common.md': 'specs3', 'common_video_goal.md': 'specs3', 'common4.md': 'specs4', 'common5.md': 'specs5'}
 # condition: (task spec, sk mode, common part)
 CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
          'video': ('{task}_video_only.md', None, 'common.md'),
          'video_goal': ('{task}_video_goal.md', None, 'common_video_goal.md'),
          'text_v32': ('{task}.md', 'full', 'common.md'),    # milestone 3: as text, on library v3.2
-         'text_v4': ('{task}.md', 'full', 'common4.md')}    # milestone 4: as text, on library v4
-LIBS = {'text_v4': ('lib4', 'lib4/API_v4.md', 'API_v4.md')}   # (module, doc, its name); other conditions: v3
+         'text_v4': ('{task}.md', 'full', 'common4.md'),    # milestone 4: as text, on library v4
+         'text_v5': ('{task}.md', 'full', 'common5.md'),    # milestone 5: as text, on library v5
+         'text_v4c': ('{task}.md', 'full', 'common4.md')}   # milestone 5: the v4 control (text_v4 + pre-run check)
+LIBS = {'text_v4': ('lib4', 'lib4/API_v4.md', 'API_v4.md'),   # (module, doc, its name); other conditions: v3
+        'text_v5': ('lib5', 'lib5/API_v5.md', 'API_v5.md'),
+        'text_v4c': ('lib4', 'lib4/API_v4.md', 'API_v4.md')}
+PRECHECK = {'text_v5', 'text_v4c'}                # conditions that run the pre-run check against their library
 LIB_V3 = ('lib3', 'lib3/API_v3.md', 'API_v3.md')
 HIDE_JUDGE = {'video_goal'}
 FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
@@ -77,10 +99,10 @@ def check3(src):
 
 def prompt(task, cond):
     spec_file, sk_mode, common_file = CONDS[cond]
-    common = open(f'{HERE}/{"specs4" if common_file == "common4.md" else "specs3"}/{common_file}').read()
+    common = open(f'{HERE}/{COMMON_DIR[common_file]}/{common_file}').read()
     _, api_file, api_name = LIBS.get(cond, LIB_V3)
     api = open(f'{HERE}/{api_file}').read()
-    spec = open(f'{HERE}/{"specs4" if task in NEW_TASKS else "specs3"}/{spec_file.format(task=task)}').read()
+    spec = open(f'{HERE}/{SPEC_DIR.get(task, "specs3")}/{spec_file.format(task=task)}').read()
     user = f'{common}\n\n---\n\n# {api_name}\n\n{api}\n\n---\n\n{spec}\n\n---\n\n'
     if sk_mode:
         sk = {} if task in NEW_TASKS else json.load(open(f'{KIT}/skill_{task}.json'))['main']
@@ -177,7 +199,7 @@ def wait_turn(model, gap=GEMINI_GAP_S):
 
 def run_trials(task, program, seed0, n, out):
     if task in NEW_TASKS:                              # outside the kit: harness4 via run_trials4 (same robot API)
-        cmd = [PY, f'{HERE}/run_trials4.py', '--task', f'{SEALED}/{task}.py', '--program', os.path.abspath(program),
+        cmd = [PY, f'{HERE}/run_trials4.py', '--task', f'{SEALED_DIR[task]}/{task}.py', '--program', os.path.abspath(program),
                '--n', str(n), '--seed0', str(seed0), '--workers', str(min(4, n)), '--out', out, '--api', 'v2',
                '--time_limit', str(TIME_LIMIT), '--wall_limit', str(WALL_LIMIT)]
         env = dict(os.environ, MUJOCO_GL='egl', PYTHONDONTWRITEBYTECODE='1')
@@ -360,6 +382,13 @@ def dev(a):
             last_code, last_code_reply = code, k
             v = check3(code)
             rep['violations'] = v
+            pv = []
+            if not v and a.cond in PRECHECK:
+                try:
+                    pv = precheck.check(code, LIBS[a.cond][0])
+                except Exception as e:                  # the check must never be the failure
+                    rep['precheck_error'] = f'{type(e).__name__}: {e}'[:300]
+                rep['precheck'] = pv
             action = asked or 'SUBMIT'
             if action == 'TEST' and tests >= MAX_TESTS:
                 action, note = 'SUBMIT', 'No tests left, so this was run as a SUBMIT.\n'
@@ -368,6 +397,11 @@ def dev(a):
                 fb = ('Your program was not run: it failed the static check.\n' +
                       '\n'.join(f'- {x}' for x in v) + '\n\nSend the complete corrected program.')
                 rep.update(note='static check failed')
+            elif pv:
+                fb = ('Your program was not run: the pre-run check found calls that would fail (it reads the program '
+                      'without running it; this cost a reply, not a test or a submission).\n' +
+                      '\n'.join(f'- {x}' for x in pv) + '\n\nSend the complete corrected program.')
+                rep.update(note='pre-run check failed')
             elif action == 'TEST':
                 tests += 1
                 res, rc = run_trials(a.task, wrap(path) if hide else path, sd['practice'], N_PRACTICE,
@@ -392,7 +426,8 @@ def dev(a):
         fb = note + fb + budget_line(tests, submits, k)
         open(f'{out}/feedback_{k}.txt', 'w').write(fb)
         state['replies'].append(rep)
-        history.append(history_line(dict(rep, failures=rep['shown']) if 'shown' in rep else rep))
+        hrep = dict(rep, violations=rep['precheck']) if rep.get('precheck') else rep    # 'pre-run check failed'
+        history.append(history_line(dict(hrep, failures=rep['shown']) if 'shown' in rep else hrep))
         state.update(tests=tests, submits=submits)
         json.dump(state, open(f'{out}/state.json', 'w'), indent=1)
         print(f'  reply {k}: {rep.get("action")} {rep.get("success")}/{rep.get("n", "-")}  tokens in '

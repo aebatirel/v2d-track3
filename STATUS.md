@@ -62,7 +62,11 @@
     drawer 20/20 (96010-96029); this container, $0. Drawer fixes, each from a measured cause (work log
     2026-12-24): pull stop rule, knob re-found after release, approach from above, fixed pad stepped off before
     rising, grip centred on the knob.
-  - Next: lib5/API_v5.md, then the gates on all 8 dev tasks (dev-gate seeds), then freeze.
+  - Gates try1 (dacce856): 7 of 8 pass (mug, lid, slot, pour, rack, tower 20/20, sorter 19/20); drawer 16/20.
+    Four library fixes from measured causes (work log): no pull-direction update, put opens wider than it holds,
+    trays wider than 4 cm, square holes from fill > 0.65. Calibration after: drawer 40/40, sorter 40/40.
+  - API_v5.md, runner conditions text_v5/text_v4c with the pre-run check, specs5/common5.md, drive_m5.py: done.
+  - Next: gates try2 on all 8, then freeze; then read the sealed tasks, write specs5, plumbing check, runs.
 
 ### Earlier today (milestone 1 setup)
 - [M] Gate: library v3.0 (`lib3/`, frozen at 07b87f4b) + my 25-line `programs3/mug.py`: 20/20 on dev seeds

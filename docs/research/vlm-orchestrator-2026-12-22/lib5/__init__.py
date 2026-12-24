@@ -51,6 +51,7 @@ VIEW = (-0.10, 0.40, -0.30, 0.30)   # the table area the fixed camera sees (x0, 
 Z_CUT = 0.10                        # points above this are ignored by see(): the folded arm can sit above parts
 HANDLE_OUT = 0.006                  # a handle's points lie at least this far outside a cup's outer wall
 TRAY_MAX_TOP, TRAY_MIN_LEN = 0.045, 0.09
+TRAY_MIN_W = 0.04                   # v5: a tray (a container) is at least this wide (a lying pen 9 cm long is a block)
 STANDS = 0.03                       # a part reaches down to within this of the table; higher ones hang (the arm)
 LID_T = 0.004                       # default lid plate thickness (a lid's reference point is its underside)
 RIM_R = (0.012, 0.075)              # rim radii (wall middle) a cup, bowl or pot can have
@@ -440,7 +441,7 @@ def _classify(r, o, boards):
         base['center'] = np.asarray(dk['center'], float)
         base['top'] = float(dk['top'])
         return Part('disc', disc=dk, **base)
-    if base['top'] < TRAY_MAX_TOP and base['length'] > TRAY_MIN_LEN:
+    if base['top'] < TRAY_MAX_TOP and base['length'] > TRAY_MIN_LEN and base['width'] > TRAY_MIN_W:
         band = o['P'][o['P'][:, 2] > base['top'] - 0.006]
         lo, hi = np.percentile(band[:, :2], 2, axis=0), np.percentile(band[:, :2], 98, axis=0)
         base['center'] = (lo + hi) / 2
@@ -538,6 +539,7 @@ def _match_ids(r, parts):
         pass
 
 
+OPEN_MIN_EXTRA = 0.004              # put(): open at least this much wider than the jaws hold the part now
 VIA_CLEAR = 0.035                   # come in from above: the via point's TCP this far above the tallest part near
 VIA_MIN_Z = 0.088                   # ... and at least this high (the tower oracle's via height)
 
@@ -942,7 +944,8 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     tcp = r.tcp()
     # leave as high as the hand came in (clear of the place's walls and obstacles), and above the part's top
     z_up = max(tcp[2] + 0.03, z_in) if h is None else max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02, z_in)
-    let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=place.open_to)
+    open_to = None if place.open_to is None else max(place.open_to, r.gap() + OPEN_MIN_EXTRA)   # never less than it holds
+    let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=open_to)
     _moved(r, held.plan.info.get('part'), xy)
     return None
 
@@ -2159,6 +2162,8 @@ def place_in_gap(holder, part, index=None, enter_clear=0.53, hover_clear=0.114, 
 OPEN_CELL = 0.002                   # grid cell for a top face's holes (m)
 OPEN_GROW = 0.0016                  # a round hole's diameter from its cells' area misses about this much
 OPEN_ROUND_RATIO = 1.3              # calibration (sorter, 20 scenes): round holes 1.05-1.24, square 1.51-1.91
+OPEN_RECT_FILL = 0.65               # ... else square or rect if its cells fill this much of their rectangle (seen: square
+                                    # holes 0.74-0.99, the corners lost to depth smear; a triangle's would be 0.5)
 OPEN_SQUARE_TOL = 0.15              # a hole's sides within this fraction (and 4 mm): square (the near bevel is
                                     # seen less: holes look up to 4 mm longer towards the camera)
 
@@ -2232,7 +2237,7 @@ def openings(part, min_size=0.008):
         if ratio < OPEN_ROUND_RATIO and fill > 0.6:
             d = float(np.sqrt(4 * area / np.pi)) + OPEN_GROW
             shape, size, yaw, sym, width = 'round', (d, d), 0.0, 0, d
-        elif fill > 0.75:
+        elif fill > OPEN_RECT_FILL:
             square = la - lb < max(0.004, OPEN_SQUARE_TOL * lb)
             shape, sym = ('square', 90) if square else ('rect', 180)
             per = np.radians(sym)
@@ -2437,6 +2442,9 @@ def protrusions(part, min_reach=0.006):
 
 
 SLIDE_STEP = 0.004                  # m per step of a slide
+SLIDE_ADAPT = 0.0                   # slide: weight of the hand's measured motion in a pull direction update. Off:
+                                    # this arm is stiff (position-controlled), so its motion follows the command,
+                                    # not the rail; 0.3 turned pulls 7-10 deg off and dragged cabinets 13-20 mm
 SLIDE_LAG = 0.003                   # the hand this far behind the command ...
 SLIDE_ADV = 0.4                     # ... and its last step advanced less than this part of the step: an end stop
                                     # (breaking loose on the first step lags 2-4 mm but still advances 1-2.4 mm)
@@ -2515,8 +2523,8 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
         dm = (m - m_prev)[:2]
         lags.append(round(lag * 1000, 1))
         adv.append(round(float(dm @ d) * 1000, 1))
-        if i >= 1 and np.linalg.norm(dm) > 0.001 and dm @ d > 0:
-            d_new = 0.7 * d + 0.3 * dm / np.linalg.norm(dm)        # the rail's direction, from the hand's motion
+        if SLIDE_ADAPT > 0 and i >= 1 and np.linalg.norm(dm) > 0.001 and dm @ d > 0:
+            d_new = (1 - SLIDE_ADAPT) * d + SLIDE_ADAPT * dm / np.linalg.norm(dm)   # the rail's direction, from the hand's motion
             d = d_new / np.linalg.norm(d_new)
         m_prev = m
         if i >= 1 and lag > stop_lag and adv[-1] < SLIDE_ADV * stp * 1000:   # lagging and no longer advancing
