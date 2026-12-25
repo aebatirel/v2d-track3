@@ -382,6 +382,54 @@
     "dropped": 4,
     "crash": 16
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 18793,
+    "completion_tokens": 4505,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2767
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 132.4,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [
+    "line 60: plan_grasp(...): got an unexpected keyword argument 'close_s'. The signature: plan_grasp(r, center, width, top, z=None, floor=0.0, ref=None, az=None, later=(), check=None, clear=0.006, open_extra=0.02, flip=False, roll_ok=1.2, roll_weight=1.0, first_ok=True)",
+    "line 66: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 16289,
+    "completion_tokens": 3262,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1753
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 94.1,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 20
+   }
   }
  ],
  "started": "2026-12-25 12:27:24",
@@ -390,5 +438,19 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 2,
+ "best_reply": 15,
+ "finished": "2026-12-25 13:57:44",
+ "tokens_in": 273840,
+ "tokens_out": 93656,
+ "model_wall_s": 2629.1,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "unreachable": 100
+  }
+ }
 }

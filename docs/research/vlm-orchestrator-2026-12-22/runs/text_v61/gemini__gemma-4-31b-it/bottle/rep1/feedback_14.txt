@@ -1,0 +1,6 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 60: plan_grasp(...): got an unexpected keyword argument 'close_s'. The signature: plan_grasp(r, center, width, top, z=None, floor=0.0, ref=None, az=None, later=(), check=None, clear=0.006, open_extra=0.02, flip=False, roll_ok=1.2, roll_weight=1.0, first_ok=True)
+- line 66: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)
+
+Send the complete corrected program.
+Budget left: 0 tests, 4 submissions, 1 replies.

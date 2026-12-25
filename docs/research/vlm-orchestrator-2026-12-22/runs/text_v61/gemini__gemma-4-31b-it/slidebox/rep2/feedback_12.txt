@@ -1,0 +1,40 @@
+Your ACTION line stood inside the code block; it was read and taken out. Put it after the block.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x crash, 1 x perception
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    p_target, R_target = held_k.tcp_for(place_at(open_xy), turn=0)
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 239, in tcp_for
+    return point(p) - R @ self.ref_local, R
+           ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.11759576, -0.19825103]), z=0.002, hover=0.04, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None, container=None, base=None)
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    p_target, R_target = held_k.tcp_for(place_at(open_xy), turn=0)
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 239, in tcp_for
+    return point(p) - R @ self.ref_local, R
+           ~~~~~^^^
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.16656905, -0.12740371]), z=0.002, hover=0.04, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None, container=None, base=None)
+```
+
+Development scene 89106: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":147.8,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'rack', 'color': 'green', 'center': [0.1775, -0.0337], 'top': 0.0481, 'length': 0.1123, 'width': 0.0897, 'n': 6961, 'n_slots': 2, 'free': [0], 'pitch': 0.0359, 'row_deg': -92.0, 'wall_top': 0.0481, 'floor': 0.0434, 'fin_top': 0.0381}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0997, 0.1061], 'top': 0.0293, 'length': 0.038, 'width': 0.0357, 'n': 865, 'shape': 'square', 'face_deg': 32.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15602}
+t=0.4 step "initial_look" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

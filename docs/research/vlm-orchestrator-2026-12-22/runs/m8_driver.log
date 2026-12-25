@@ -35,3 +35,7 @@
 2026-12-25T12:44:36Z final jar text_v5r rep2: start
 2026-12-25T12:48:39Z final jar text_v5r rep2: 98/100 {'not_seated': 2}
 2026-12-25T12:48:39Z dev slidebox text_v5r rep2: start
+2026-12-25T13:57:44Z dev bottle text_v61 rep1: done, 10 tests, 2 submits, best reply 15
+2026-12-25T13:57:44Z final bottle text_v61 rep1: start
+2026-12-25T13:59:36Z final bottle text_v61 rep1: 0/100 {'unreachable': 100}
+2026-12-25T13:59:36Z dev chest text_v61 rep2: start

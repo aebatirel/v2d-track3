@@ -38,3 +38,7 @@
 [gemini/gemma-4-31b-it bottle text_v61 rep1] reply 13: calling the model
   reply 13: SUBMIT 0/20  tokens in 20508 out 8039
 [gemini/gemma-4-31b-it bottle text_v61 rep1] reply 14: calling the model
+  reply 14: SUBMIT None/-  tokens in 18793 out 4505
+[gemini/gemma-4-31b-it bottle text_v61 rep1] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 16289 out 3262
+done: 10 tests, 2 submissions, best reply 15
