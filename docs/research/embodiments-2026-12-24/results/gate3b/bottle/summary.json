@@ -1,0 +1,24 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "changed",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/bottle.py",
+ "n": 20,
+ "successes": 19,
+ "wilson95": [
+  0.7639,
+  0.9911
+ ],
+ "failures": {
+  "not_upright": 1
+ },
+ "sim_time_s_median": 16.32,
+ "wall_s_total": 245.4,
+ "seed0": 79840,
+ "program": "../unseen-tasks-2026-12-25-a/bottle_prog.py",
+ "sha256_16": {
+  "program": "3bfff8bfd9f696cd",
+  "lib5": "c37d1636834e01af",
+  "layer": "bec60a54af7de470"
+ },
+ "noslip": "kit"
+}

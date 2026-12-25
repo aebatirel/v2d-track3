@@ -222,3 +222,31 @@ diagnosed further.
 Limits: builders tuned sizes to the SO-101 and read parts of the library's source; two programs use the camera's nominal
 position, which the API text does not give; hob had one range and one tolerance eased before its gate (its REPORT.md).
 Six tasks are still few, and the base position has not been moved for them.
+
+# The bottle fixed (amendment 5, 2026-12-25)
+
+**Bottle now 19/20 and 20/20 on two sets of fresh scenes (was 15/20), program unchanged. H13 and H14 hold.** The unseen
+score stays 15/20: the fix was made from those failures.
+
+| run | bottle | driverstand | rack | SO-101 bottle | scenes over the joint limit |
+|---|---|---|---|---|---|
+| gate 3 (5b18af4), seeds 79800-, 79820-, 74640- | 20/20 [0.84, 1.00] | 18/20 [0.70, 0.97] | 19/20 [0.76, 0.99] | 20/20 [0.84, 1.00] | bottle 10, rack 3 |
+| **gate 3b** (c8e88b3), seeds 79840-, 79860-, 74680- | **19/20** [0.76, 0.99] | 19/20 [0.76, 0.99] | 19/20 [0.76, 0.99] | 20/20 [0.84, 1.00] | **none** (peak 3.0 rad/s) |
+
+All with the changed library, each scene run once. Gate 3 met the success bar but my own change broke the speed limit; that was fixed and
+the gate repeated on new scenes. Film (scene 79729, failed in the unseen run): `results/gate3b/ur5e_bottle_before_after.mp4`. [M], $0.
+
+Three changes:
+1. **Library change 3** (`look_held`): a round held part is placed by fitting a circle of the gripped width, known from the
+   measured opening, to whatever stretch of its side is seen. Sideways error 6-12 mm -> about 1 mm in the four failed scenes.
+   Parts that do not fit such a circle (the rack's plates: 16 of 16 looks) are handled as before.
+2. **Robot layer:** with the hand on its side, rise straight up before folding away. One development bottle had been set down
+   correctly and was then knocked over by the arm leaving. Tasks with an upright hand give identical records.
+3. **Robot layer, smooth:** overlapping moves stay under 3.0 rad/s *together*.
+
+Left over:
+- Bottle 79859: only 58-74 points of the bottle were seen, and the second look was still 6-7 mm off. The circle needs enough of the arc; a
+  look that sees this little should probably be refused [H].
+- Driverstand: 3 misses in 40, all `not_in_hole`, the screwdriver upside down in the two looked at. Those two fail the same way with the stock
+  library. Not diagnosed.
+- Bottle 79736 (slips while being lifted) was not looked into.

@@ -34,7 +34,7 @@ robot's real base may stand elsewhere (the UR5e's is at x = -0.30 m).
 |---|---|
 | `move_joints(q, T, jaw)`, `move_line(p, R, T, jaw_fn, w_rot)`, `follow(p_fn, R_fn, T, ...)`, `follow_points` | rest-to-rest or given timing; the last three return (ok, worst IK error) |
 | `play_joints(t, Q, jaw)`, `play_tool(p_fn, R_fn, T, jaw_fn)` | **new, for library v6:** timed paths that may start and end moving. The UR5e's other moves are built on the same 10 ms tick |
-| `hold(T)`, `home(T, settle)` | home = the arm out of the camera's view, hand high enough to swing over parts |
+| `hold(T)`, `home(T, settle)` | home = the arm out of the camera's view, hand high enough to swing over parts; leaves without touching what was just set down (hand on its side: up first) |
 
 ## Grasp and contact
 | call | guarantee |
