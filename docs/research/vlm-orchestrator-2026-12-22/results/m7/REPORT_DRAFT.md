@@ -56,3 +56,5 @@ v6 now lists the ways to hold a part, safest first, with a risk and a reason in 
   would not have. Two full gates were therefore stopped and restarted (`results/m7/aborted/`, `*_dev1`, `*_dev2`).
 - `push` is only good for low parts: a 6.2 cm cup was knocked over (0 of 3), so parts over 5.5 cm are refused. To a free point it lands within 6 mm in 10 of
   12 tries on a plate and a small block; one stopped 13 mm short, one overshot by 11 mm. The big box could not be pushed freely from where it stood (0 of 3).
+- `push` can sweep the part away on its way in: when the pose above the start point is out of reach, the hand goes there at working height. That is the one corner
+  miss on fresh scenes (87336). Known, not fixed: the library is frozen.

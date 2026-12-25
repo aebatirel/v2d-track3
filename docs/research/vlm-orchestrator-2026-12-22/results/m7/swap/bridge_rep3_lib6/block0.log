@@ -1,0 +1,8 @@
+seed 99400: OK  on_both True gap_mm 67.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 35.35
+seed 99401: OK  on_both True gap_mm 61.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 26.86
+seed 99402: OK  on_both True gap_mm 67.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 35.21
+seed 99403: OK  on_both True gap_mm 64.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 35.25
+seed 99404: grasp_miss  on_both False gap_mm 56.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 30.56
+seed 99405: toppled  on_both False gap_mm 62.3 plank_tilt_deg 7.4 max_pillar_tilt_deg 90.0 sim_time_s 38.77
+seed 99406: OK  on_both True gap_mm 61.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 37.51
+seed 99407: unreachable  on_both False gap_mm -34.4 plank_tilt_deg 90.0 max_pillar_tilt_deg 0.0 sim_time_s 26.16

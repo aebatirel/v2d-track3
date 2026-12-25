@@ -1,0 +1,28 @@
+{
+ "n": 25,
+ "successes": 12,
+ "success_rate": 0.48,
+ "wilson95": [
+  0.3003,
+  0.665
+ ],
+ "failures": {
+  "unreachable": 3,
+  "toppled": 2,
+  "dropped": 2
+ },
+ "other_failures": [
+  "occupied"
+ ],
+ "wall_s_total": 422.2,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/bridge_rep2_lib6/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99400
+ }
+}

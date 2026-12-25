@@ -6392,3 +6392,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Misses, not fixed (the library is frozen): corner 87336: the first push stopped 40 mm short and the box was then not recognised ("perception");
   pour 90328: the pour itself was refused as out of reach after the cup had been picked.
 - Started: `swap7.sh`, 4 lanes: Gemma's six toybox/bridge programs on lib5 and lib6, three rack programs on lib6; scenes +400..499.
+
+## 2026-12-25 09:05 UTC — M7: clip of the four tasks sent; the corner miss diagnosed (library stays frozen)
+- `probes/film8.py`: fresh scenes 98326, 99326, 86333, 87328 (median length of each task), replays identical to the scored runs. Clip sent to the owner, not
+  in git.
+- Corner 87336 (contact log, true poses, diagnosis only): in `_push_once` the pose above the start point was out of reach, and the fallback goes straight to
+  the start pose at working height; the hand swept the box ~4 cm aside before the push began (contact 14-21 N at t = 1.2-1.5 s). For the next version: try lower
+  heights above the start, or refuse; never swing in at working height.
+- Swap test so far [M]: bridge rep2 on v6 50/100 (24 of its 50 failures are v6's own "occupied" refusals, which end that program).

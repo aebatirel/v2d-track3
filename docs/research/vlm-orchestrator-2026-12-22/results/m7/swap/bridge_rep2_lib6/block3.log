@@ -1,0 +1,53 @@
+seed 99475: OK  on_both True gap_mm 51.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.82
+seed 99476: OK  on_both True gap_mm 52.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.47
+seed 99477: occupied  on_both False gap_mm 58.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.41
+seed 99478: occupied  on_both False gap_mm 114.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.41
+seed 99479: occupied  on_both False gap_mm 5.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 10.53
+seed 99480: unreachable  on_both False gap_mm 40.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.26
+seed 99481: toppled  on_both False gap_mm 25.8 plank_tilt_deg 7.2 max_pillar_tilt_deg 90.0 sim_time_s 31.11
+seed 99482: OK  on_both True gap_mm 49.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 28.99
+seed 99483: OK  on_both True gap_mm 57.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.69
+seed 99484: unreachable  on_both False gap_mm 9.7 plank_tilt_deg 90.0 max_pillar_tilt_deg 90.0 sim_time_s 24.27
+seed 99485: OK  on_both True gap_mm 54.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 28.63
+seed 99486: OK  on_both True gap_mm 53.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.67
+seed 99487: occupied  on_both False gap_mm 91.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.41
+seed 99488: OK  on_both True gap_mm 48.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 28.77
+seed 99489: OK  on_both True gap_mm 52.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.75
+seed 99490: occupied  on_both False gap_mm 108.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.41
+seed 99491: OK  on_both True gap_mm 53.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.98
+seed 99492: OK  on_both True gap_mm 53.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 30.54
+seed 99493: OK  on_both True gap_mm 57.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 31.49
+seed 99494: dropped  on_both False gap_mm -7.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 30.11
+seed 99495: toppled  on_both False gap_mm 67.0 plank_tilt_deg 7.1 max_pillar_tilt_deg 90.0 sim_time_s 29.84
+seed 99496: occupied  on_both False gap_mm 60.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 0.41
+seed 99497: OK  on_both True gap_mm 50.1 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.38
+seed 99498: OK  on_both True gap_mm 55.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 31.04
+seed 99499: unreachable  on_both False gap_mm 39.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.12
+{
+ "n": 25,
+ "successes": 13,
+ "success_rate": 0.52,
+ "wilson95": [
+  0.335,
+  0.6997
+ ],
+ "failures": {
+  "unreachable": 3,
+  "toppled": 2,
+  "dropped": 1
+ },
+ "other_failures": [
+  "occupied"
+ ],
+ "wall_s_total": 438.7,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/bridge_rep2_lib6/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 99475
+ }
+}

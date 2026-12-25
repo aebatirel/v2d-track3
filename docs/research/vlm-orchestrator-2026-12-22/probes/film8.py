@@ -53,7 +53,7 @@ put = lambda im, s, xy, size, col, w=1: cv2.putText(im, s, xy, cv2.FONT_HERSHEY_
 last = [(-1, None)] * len(S)
 for t in times:
     pic = np.full((HT, W, 3), 28, np.uint8)
-    put(pic, 'Library v6, programs written by hand  (simulation, 2x speed)', (12, 30), 0.75, (255, 255, 255), 2)
+    put(pic, 'Library v6, reference programs, not written by Gemma  (simulation, 2x speed)', (12, 30), 0.75, (255, 255, 255), 2)
     for i, (m, d, r, q, dt, T, ok) in enumerate(S):
         x, y = (i % 2) * 646, 44 + (i // 2) * CH
         n = min(int((min(t, T + 0.5) + 0.3) / dt), len(q) - 1)
