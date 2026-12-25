@@ -11,3 +11,10 @@
 [gemini/gemma-4-31b-it corner text_v4c rep4] reply 6: calling the model
   reply 6: SUBMIT None/-  tokens in 12436 out 5378
 [gemini/gemma-4-31b-it corner text_v4c rep4] reply 7: calling the model
+  reply 7: SUBMIT None/-  tokens in 12360 out 6449
+[gemini/gemma-4-31b-it corner text_v4c rep4] reply 8: calling the model
+  model call failed (attempt 1): None [Errno 104] Connection reset by peer
+  reply 8: SUBMIT None/-  tokens in 12418 out 6414
+[gemini/gemma-4-31b-it corner text_v4c rep4] reply 9: calling the model
+  reply 9: TEST 0/3  tokens in 12422 out 5727
+[gemini/gemma-4-31b-it corner text_v4c rep4] reply 10: calling the model
