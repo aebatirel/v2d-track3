@@ -1,0 +1,42 @@
+seed 88101: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.72
+seed 88100: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.36
+seed 88102: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.67
+seed 88103: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.3 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 27.03
+seed 88104: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.01
+seed 88105: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.52
+seed 88107: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.67
+seed 88106: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.54
+seed 88108: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 27.46
+seed 88110: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 27.43
+seed 88109: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.87
+seed 88111: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.08
+seed 88113: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.47
+seed 88114: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.86
+seed 88112: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 1.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 30.86
+seed 88115: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.59
+seed 88116: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.44
+seed 88119: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.77
+seed 88118: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.17
+seed 88117: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.9 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 26.29
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 53.8,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/jar.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 88100
+ }
+}

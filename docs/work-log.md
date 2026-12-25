@@ -6509,3 +6509,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - H24 (near mean on v6.1 >= 50, falsified < 20): 49.3, **neither holds nor falsified**; it is jar alone. H25 (v6.1 - v5r on near >= 20, falsified < 5): 0.2, **falsified**.
   H26 (far mean on v6.1 >= 20, falsified at 0): 0, **falsified**.
 - Next: my own programs on the four tasks (library frozen, builder's oracles still unopened).
+
+## 2026-12-25 19:00 UTC — M8: my own programs, first two (development scenes +100..119, simulation, this container, $0)
+- `programs8/` on the frozen v6.1, `bash gates_new8.sh <suffix> 100 <task> 20 4`, outputs `results/m8new/`. [M] jar 20/20 (first version). slidebox 2/3 practice, then 8, 16, 18, **20** of 20.
+- What slidebox needed, with true poses read in a separate diagnostic only: free space round the knob for the camera's offset (all position estimates share it: up to 7.6 mm);
+  the fixed finger off the knob before rising, else it drags the box; jaws across the box's width, each finger midway between block and wall; the knob searched where it was
+  left; a check before pulling that the knob can be grasped again there. No library helper does any of this: `slide` takes a knob on a side only.
+- Consequence so far: the zeros of slidebox come from the model's programs, not from something v6.1 cannot do.
