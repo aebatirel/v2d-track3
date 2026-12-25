@@ -95,6 +95,36 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 19892,
+    "completion_tokens": 7207,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5638
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 200.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "read_notes": [
+    "Your ACTION line stood inside the code block; it was read and taken out. Put it after the block."
+   ],
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
   }
  ],
  "started": "2026-12-25 12:42:13",
@@ -102,6 +132,6 @@
   "repo": "275d1d37",
   "kit": "86b9dcc"
  },
- "tests": 3,
+ "tests": 4,
  "submits": 0
 }
