@@ -1,0 +1,68 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"float() argument must be a string or a real number, not 'DummyPart'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 69, in run
+    dest_cube = place_aside(r, cube, avoid=[coaster], dist=0.1)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1650, in place_aside
+    hit = _reachable_spot(r, part, _spots(r, part, z, cands, avoid=_points_of(avoid)), z, hv, gap)
+                                                                   ~~~~~~~~~~^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1606, in _points_of
+    out.append(np.asarray(a.center if isinstance(a, Part) else a.xy if isinstance(a, Place) else _xy(a, 'avoid'),
+                                                                                                 ~~~^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2573, in _xy
+    a = np.asarray(x, float).ravel()
+        ~~~~~~~~~~^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'DummyPart'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"float() argument must be a string or a real number, not 'DummyPart'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 69, in run
+    dest_cube = place_aside(r, cube, avoid=[coaster], dist=0.1)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1650, in place_aside
+    hit = _reachable_spot(r, part, _spots(r, part, z, cands, avoid=_points_of(avoid)), z, hv, gap)
+                                                                   ~~~~~~~~~~^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1606, in _points_of
+    out.append(np.asarray(a.center if isinstance(a, Part) else a.xy if isinstance(a, Place) else _xy(a, 'avoid'),
+                                                                                                 ~~~^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2573, in _xy
+    a = np.asarray(x, float).ravel()
+        ~~~~~~~~~~^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'DummyPart'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"float() argument must be a string or a real number, not 'DummyPart'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 69, in run
+    dest_cube = place_aside(r, cube, avoid=[coaster], dist=0.1)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1650, in place_aside
+    hit = _reachable_spot(r, part, _spots(r, part, z, cands, avoid=_points_of(avoid)), z, hv, gap)
+                                                                   ~~~~~~~~~~^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 1606, in _points_of
+    out.append(np.asarray(a.center if isinstance(a, Part) else a.xy if isinstance(a, Place) else _xy(a, 'avoid'),
+                                                                                                 ~~~^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2573, in _xy
+    a = np.asarray(x, float).ravel()
+        ~~~~~~~~~~^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'DummyPart'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 5 submissions, 7 replies.
