@@ -1,0 +1,86 @@
+TEST on the 3 practice scenes: 3/3 succeeded.
+
+Practice scene 1: SUCCESS; scorer: {"attempts_pick":1,"sim_time_s":25.54,"poured_frac":1.0,"left_frac":0.0,"spilled_frac":0.0,"lid_off_mm":1.1,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (23 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1338, 0.0709], 'top': 0.0304, 'length': 0.0788, 'width': 0.0687, 'n': 2577, 'knob_r': 0.0098, 'plate_top': 0.0131, 'plate_r': 0.0427}, {'id': 2, 'kind': 'cup', 'center': [0.1998, -0.0387], 'top': 0.0472, 'length': 0.0776, 'width': 0.0703, 'n': 2396, 'outer_r': 0.0401, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'center': [0.0906, -0.1136], 'top': 0.0657, 'length': 0.0446, 'width': 0.0387, 'n': 2031, 'outer_r': 0.0233, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15571}
+t=0.6 step "perception" done {'dt': 0.03, 'cup': 3, 'jar': 2, 'lid': 1, 'tcp': [-0.0392, 0.1152, 0.1449], 'track_mm': 1.0, 'gap_mm': 16.9}
+t=0.6 step "pour" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'place': 'pour', 'peak_deg': 98.0, 'worst_ik_mm': 0.2}
+t=3.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0521, 'width_from_gap_mm': 46.5, 'planned_width_mm': 46.6, 'track_err_mm': 1.4}
+t=13.7 poured {'peak_deg': 98.0, 'T': 9.36, 'worst_ik_mm': 0.4}
+t=14.0 check_holding {'ok': True, 'gap_mm': 52.0, 'gap_at_grasp_mm': 52.1, 'margin_mm': 9.4, 'track_mm': 2.1}
+t=15.6 lower {'target': [0.0906, -0.1136, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 3.2}
+t=15.6 put {'place': 'at', 'xy': [0.0906, -0.1136], 'seated': None}
+t=16.2 let_go {'gap_mm': 72.3, 'relaxed': False}
+t=18.2 step "pour" done {'dt': 17.61, 'tcp': [0.0729, -0.1279, 0.0967], 'track_mm': 2.8, 'gap_mm': 72.5}
+t=18.2 step "place_lid" begins
+t=18.2 look_moving {'left_s': 0.54, 'arm_points_dropped': 24849}
+t=18.2 see {'n': 3, 'parts': [{'id': 2, 'kind': 'cup', 'center': [0.1996, -0.0386], 'top': 0.0469, 'length': 0.0774, 'width': 0.0694, 'n': 2739, 'outer_r': 0.04, 'circ': 1.0}, {'id': 1, 'kind': 'lid', 'center': [0.1336, 0.0706], 'top': 0.0308, 'length': 0.0782, 'width': 0.0685, 'n': 2569, 'knob_r': 0.0098, 'plate_top': 0.013, 'plate_r': 0.0428}, {'id': 3, 'kind': 'cup', 'center': [0.0907, -0.1126], 'top': 0.066, 'length': 0.0447, 'width': 0.0391, 'n': 1860, 'outer_r': 0.0233, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=18.6 via_above {'z_mm': 101.0, 'tallest_mm': 66.0}
+t=18.6 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 27.9, 'turn_deg': 0.0}
+t=20.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.018, 'width_from_gap_mm': 18.7, 'planned_width_mm': 19.6, 'track_err_mm': None}
+t=22.2 check_holding {'ok': True, 'gap_mm': 18.0, 'gap_at_grasp_mm': 18.0, 'margin_mm': 2.4, 'track_mm': 1.3}
+t=23.2 lower {'target': [0.1996, -0.0386, 0.0469], 'drop_mm': 18.0, 'T': 0.9, 'seated': True, 'offset_mm': [0.0, 0.0], 'worst_mm': 1.2, 'searches': 0, 'track_mm': 0.6}
+t=23.2 put {'place': 'on cup', 'xy': [0.1996, -0.0386], 'seated': True}
+t=23.7 let_go {'gap_mm': 45.2, 'relaxed': False}
+t=25.5 step "place_lid" done {'dt': 7.3, 'tcp': [0.1949, -0.0435, 0.101], 'track_mm': 2.6, 'gap_mm': 45.4}
+```
+
+Practice scene 2: SUCCESS; scorer: {"attempts_pick":1,"sim_time_s":25.02,"poured_frac":1.0,"left_frac":0.0,"spilled_frac":0.0,"lid_off_mm":2.7,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (23 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1172, -0.1312], 'top': 0.0303, 'length': 0.0741, 'width': 0.0652, 'n': 3753, 'knob_r': 0.0102, 'plate_top': 0.0123, 'plate_r': 0.0404}, {'id': 2, 'kind': 'cup', 'center': [0.2053, -0.0457], 'top': 0.0465, 'length': 0.0736, 'width': 0.0666, 'n': 2187, 'outer_r': 0.0381, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'center': [0.1328, 0.0558], 'top': 0.0653, 'length': 0.0476, 'width': 0.0401, 'n': 1811, 'outer_r': 0.0246, 'circ': 0.99}], 'skipped_hanging': 0, 'robot_points_dropped': 15771}
+t=0.6 step "perception" done {'dt': 0.03, 'cup': 3, 'jar': 2, 'lid': 1, 'tcp': [-0.0392, 0.1152, 0.1449], 'track_mm': 1.0, 'gap_mm': 16.9}
+t=0.6 step "pour" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'place': 'pour', 'peak_deg': 98.0, 'worst_ik_mm': 0.2}
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0536, 'width_from_gap_mm': 47.7, 'planned_width_mm': 49.3, 'track_err_mm': 2.8}
+t=12.4 poured {'peak_deg': 98.0, 'T': 8.62, 'worst_ik_mm': 0.2}
+t=13.2 check_holding {'ok': True, 'gap_mm': 53.8, 'gap_at_grasp_mm': 53.6, 'margin_mm': 8.6, 'track_mm': 0.3}
+t=14.8 lower {'target': [0.1328, 0.0558, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 4.6}
+t=14.8 put {'place': 'at', 'xy': [0.1328, 0.0558], 'seated': None}
+t=15.6 let_go {'gap_mm': 75.0, 'relaxed': False}
+t=17.2 step "pour" done {'dt': 16.58, 'tcp': [0.1418, 0.0342, 0.096], 'track_mm': 2.5, 'gap_mm': 75.2}
+t=17.2 step "place_lid" begins
+t=17.2 look_moving {'left_s': 0.48, 'arm_points_dropped': 25595}
+t=17.2 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1172, -0.1315], 'top': 0.0306, 'length': 0.0737, 'width': 0.0655, 'n': 3761, 'knob_r': 0.0103, 'plate_top': 0.0126, 'plate_r': 0.0403}, {'id': 2, 'kind': 'cup', 'center': [0.2054, -0.0457], 'top': 0.0469, 'length': 0.0735, 'width': 0.0657, 'n': 2578, 'outer_r': 0.038, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'center': [0.131, 0.0526], 'top': 0.0656, 'length': 0.0472, 'width': 0.0402, 'n': 1827, 'outer_r': 0.0244, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=18.1 via_above {'z_mm': 100.6, 'tallest_mm': 65.6}
+t=18.1 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -48.3, 'turn_deg': 0.0}
+t=19.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0197, 'width_from_gap_mm': 20.2, 'planned_width_mm': 20.7, 'track_err_mm': None}
+t=21.7 check_holding {'ok': True, 'gap_mm': 19.7, 'gap_at_grasp_mm': 19.7, 'margin_mm': 3.1, 'track_mm': 1.2}
+t=22.6 lower {'target': [0.2054, -0.0457, 0.0469], 'drop_mm': 18.0, 'T': 0.9, 'seated': True, 'offset_mm': [0.0, 0.0], 'worst_mm': 1.2, 'searches': 0, 'track_mm': 0.7}
+t=22.6 put {'place': 'on cup', 'xy': [0.2054, -0.0457], 'seated': True}
+t=23.2 let_go {'gap_mm': 46.3, 'relaxed': False}
+t=25.0 step "place_lid" done {'dt': 7.81, 'tcp': [0.2044, -0.0394, 0.1001], 'track_mm': 2.3, 'gap_mm': 46.5}
+```
+
+Practice scene 3: SUCCESS; scorer: {"attempts_pick":1,"sim_time_s":24.09,"poured_frac":1.0,"left_frac":0.0,"spilled_frac":0.0,"lid_off_mm":1.1,"lid_dz_mm":-0.0,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (23 logged events):
+```
+t=0.6 step "perception" begins
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1014, -0.1109], 'top': 0.0327, 'length': 0.0715, 'width': 0.0634, 'n': 3334, 'knob_r': 0.0111, 'plate_top': 0.0128, 'plate_r': 0.0391}, {'id': 2, 'kind': 'cup', 'center': [0.2052, -0.0095], 'top': 0.0428, 'length': 0.0714, 'width': 0.0641, 'n': 1950, 'outer_r': 0.0369, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'center': [0.1424, 0.0923], 'top': 0.0642, 'length': 0.0448, 'width': 0.038, 'n': 1602, 'outer_r': 0.0233, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15532}
+t=0.6 step "perception" done {'dt': 0.03, 'cup': 3, 'jar': 2, 'lid': 1, 'tcp': [-0.0392, 0.1152, 0.1449], 'track_mm': 1.0, 'gap_mm': 16.9}
+t=0.6 step "pour" begins
+t=0.6 pick_for {'attempt': 0, 'kind': 'cup', 'ok': True, 'reason': None, 'place': 'pour', 'peak_deg': 96.0, 'worst_ik_mm': 0.2}
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0504, 'width_from_gap_mm': 45.0, 'planned_width_mm': 46.5, 'track_err_mm': 1.4}
+t=12.1 poured {'peak_deg': 96.0, 'T': 8.32, 'worst_ik_mm': 0.2}
+t=12.5 check_holding {'ok': True, 'gap_mm': 50.3, 'gap_at_grasp_mm': 50.4, 'margin_mm': 7.8, 'track_mm': 2.3}
+t=14.0 lower {'target': [0.1424, 0.0923, 0.002], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 3.2}
+t=14.0 put {'place': 'at', 'xy': [0.1424, 0.0923], 'seated': None}
+t=14.6 let_go {'gap_mm': 72.2, 'relaxed': False}
+t=16.1 step "pour" done {'dt': 15.52, 'tcp': [0.1543, 0.074, 0.0918], 'track_mm': 2.6, 'gap_mm': 72.4}
+t=16.1 step "place_lid" begins
+t=16.1 look_moving {'left_s': 0.47, 'arm_points_dropped': 24014}
+t=16.1 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1015, -0.1113], 'top': 0.0324, 'length': 0.0713, 'width': 0.0635, 'n': 3329, 'knob_r': 0.0111, 'plate_top': 0.0125, 'plate_r': 0.0392}, {'id': 2, 'kind': 'cup', 'center': [0.2053, -0.0097], 'top': 0.0426, 'length': 0.071, 'width': 0.0631, 'n': 2388, 'outer_r': 0.0372, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'center': [0.1396, 0.0936], 'top': 0.0644, 'length': 0.0453, 'width': 0.0382, 'n': 1593, 'outer_r': 0.0232, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=17.1 via_above {'z_mm': 99.4, 'tallest_mm': 64.4}
+t=17.1 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -47.6, 'turn_deg': 0.0}
+t=18.8 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0211, 'width_from_gap_mm': 21.4, 'planned_width_mm': 22.1, 'track_err_mm': None}
+t=20.9 check_holding {'ok': True, 'gap_mm': 21.1, 'gap_at_grasp_mm': 21.1, 'margin_mm': 2.9, 'track_mm': 1.1}
+t=21.8 lower {'target': [0.2053, -0.0097, 0.0426], 'drop_mm': 18.0, 'T': 0.9, 'seated': True, 'offset_mm': [0.0, 0.0], 'worst_mm': 1.3, 'searches': 0, 'track_mm': 0.8}
+t=21.8 put {'place': 'on cup', 'xy': [0.2053, -0.0097], 'seated': True}
+t=22.3 let_go {'gap_mm': 47.8, 'relaxed': False}
+t=24.1 step "place_lid" done {'dt': 7.94, 'tcp': [0.2012, -0.0018, 0.1002], 'track_mm': 2.6, 'gap_mm': 48.0}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.
