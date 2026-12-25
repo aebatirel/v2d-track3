@@ -93,6 +93,9 @@ s = s[:a] + '''`place_aside(r, part, dist=None, z=0.0, avoid=(), ...)` → Place
 rep('''- **Labels:** `'perception'` (not found again), `'unreachable'` (no grasp reaches all the place's poses;''',
     '''- **Labels:** `'occupied'` (the place is taken: `.detail` names what stands there and the nearest free spot),
   `'perception'` (not found again), `'unreachable'` (no grasp reaches all the place's poses;''')
+rep('''- `pads_above`: the pads' lower edge''', '''- A `tight_place` event in the trace: less than 8 mm are free between the place and a neighbour, so the hand or the part may
+  push or topple it. Leave 2 cm or more where the task allows it.
+- `pads_above`: the pads' lower edge''')
 rep('''`put(r, held, place, wait=0.3''', '''`grips(part)` → list of `Rec`, the safest first
 - **Does:** the ways to hold this part from above: `at` (what `pick_for`'s `at=` takes; None: not possible), `ok`, `deep` (m of
   the pads' height on the part), `lever` (m from the grip to the part's middle), `risk` (0 safe .. 1 likely to slip or swing),

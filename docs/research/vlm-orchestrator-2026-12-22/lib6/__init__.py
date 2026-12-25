@@ -741,6 +741,7 @@ def _surface(o, rgb):
     return slab, out
 
 
+EDGE_STRIP = 0.004        # m: a patch whose middle is this near to the top's edge can be mixed pixels
 WALL_T = 0.022            # m: a fence's wall is at most this thick, ...
 WALL_L = 0.045            # ... at least this long, ...
 WALL_SHARE = 0.88         # ... and this share of the blob's top lies on its two or three walls
@@ -807,12 +808,24 @@ def _walls(o):
     return parts
 
 
-def _is_lid(top_, o):
-    """One raised thing in the middle of the top, alone: a lid with its knob, or a box with another on it."""
+def _is_lid(top_, o, r=None):
+    """One raised thing in the middle of the top, alone: a lid with its knob, or a box with another on it. A strip of
+    another colour along the edge does not count (mixed pixels), nor does any colour on a part seen as a lid before."""
     slab, on_it = top_
     up = [q for q in on_it if not isinstance(q, Part) or q.kind == 'knob']
-    if len(on_it) != 1 or not up:
+    if len(up) != 1:
         return False
+    st = None if r is None else _state(r)
+    cells = _cells(o['P'])
+    was = any(k.get('part') is not None and k['part'].kind == 'lid' and len(k['cells'] & cells) > 0.6 * max(len(k['cells']), len(cells))
+              for k in ({} if st is None or float(r.t) < st['t'] else st.get('known', {})).values())
+    u, v = np.asarray(slab.box['u'], float), np.asarray(slab.box['v'], float)
+    for q in on_it:
+        if q is up[0] or was:
+            continue
+        d = np.asarray(q.center, float)[:2] - slab.center
+        if min(slab.length / 2 - abs(d @ u), slab.width / 2 - abs(d @ v)) > EDGE_STRIP:
+            return False
     c = up[0].center if isinstance(up[0], Part) else up[0][1]['center']
     return bool(np.linalg.norm(np.asarray(c) - slab.center) < 0.15 * min(slab.length, slab.width))
 
@@ -927,6 +940,9 @@ def _columns(P, dz=0.005):
     return np.vstack(out)
 
 
+SAME_SIZE = 1.12          # a blob at most this much longer and wider than a part known there is that part
+
+
 def _split_known(r, o, log=None):
     """A blob that holds parts told apart in an earlier look (or put down since): one blob for each of them, and one
     for what is left over. Parts that stood on or in one another then stay together."""
@@ -953,6 +969,10 @@ def _split_known(r, o, log=None):
         else:
             groups.append(dict(ids=[pid], cells=set(k['cells']), P=[k['P']]))
     P = o['P']
+    if len(groups) == 1:                                 # as big as the one thing known here: it has moved a little
+        was = _blob(np.vstack(groups[0]['P']))
+        if o['length'] < SAME_SIZE * was['length'] and o['width'] < SAME_SIZE * was['width']:
+            return [o]
     D = np.stack([_Tree(_columns(np.vstack(g['P']))).query(P)[0] for g in groups], axis=1)
     own = np.argmin(D, axis=1)
     far = D.min(axis=1) > SPLIT_NEAR
@@ -1111,7 +1131,7 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
             parts.append(_replace(o['same'], n=int(o['n'])))
             continue
         top_ = _surface(o, rgb)                          # v6: a flat top with things on it
-        if top_ is None or _is_lid(top_, o) or not top_[1]:
+        if top_ is None or _is_lid(top_, o, r) or not top_[1]:
             ws = _walls(o)                               # v6: a fence: its straight pieces, one part each
             parts += _classify_all(r, o, boards) if ws is None else ws
             continue
@@ -1598,6 +1618,9 @@ def _occupied(r, part, place):
     turn, xy = place.turn(part), place.target(part)
     room, who = _spot_room(r, part, xy, turn, place.z)
     if room > -OCCUPIED:
+        if room < TIGHT and who is not None:
+            r.log('tight_place', xy=np.round(xy, 3), room_mm=round(max(0.0, room) * 1000, 1), beside=_label(who),
+                  note='the hand or the part may push or topple it')
         return None
     free = _reachable_spot(r, part, _spots(r, part, 0.0, [(float(np.linalg.norm(np.asarray(x) - xy)), np.asarray(x))
                                                        for x in _grid_near(xy)], turn), 0.0, 0.04)
@@ -1609,6 +1632,7 @@ def _occupied(r, part, place):
 
 
 OCCUPIED = 0.004          # m: an overlap up to this is the camera's error
+TIGHT = 0.008             # m: less room than this beside a neighbour is worth a warning in the log
 
 
 def _grid_near(xy, n=8, step=0.01):

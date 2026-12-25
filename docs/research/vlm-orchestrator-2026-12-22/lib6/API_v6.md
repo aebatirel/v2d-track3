@@ -230,6 +230,8 @@ part's width + 0.006. `put` opens at least 4 mm wider than the jaws hold the par
   `'perception'` (not found again), `'unreachable'` (no grasp reaches all the place's poses;
   `.detail` names the pose, where it is and how far the arm misses it), `'too_wide'` (wider than the jaw opens),
   `'grasp_miss'`.
+- A `tight_place` event in the trace: less than 8 mm are free between the place and a neighbour, so the hand or the part may
+  push or topple it. Leave 2 cm or more where the task allows it.
 - `pads_above`: the pads' lower edge this far (m) above the part's bottom (default: the place's `pads_above`, else
   the usual mid-height grasp), e.g. to keep the pads above a hole's rim while the part goes in.
 - `at='edge'` (a `disc` only, else `ValueError`): an edge pinch across its brim, as a person picks up a plate: the

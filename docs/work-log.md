@@ -6365,3 +6365,17 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   crooked block turned and overshot; `left` said 11 mm), one 13 mm short and refused. `turn(angle=)` 8/8 within 2.3 deg.
 - `API_v6.md` checked by script: every call and keyword in it exists; its example and the 12 programs pass the pre-run check.
 - Running: `bash gates7.sh dev2 100` in 4 lanes on lib6 md5 f2f939d0.
+
+## 2026-12-25 08:35 UTC — M7: gate dev2 207/208, one more perception fix, gate dev3 started on the freeze candidate (simulation)
+
+- `bash gates7.sh dev2 100` (library at 0cd19343, this container, 4 lanes; stopped by hand before lid and most of sorter): 207 of 208 scenes. toybox
+  19/20, sorter 8/8, all others 20/20. Miss: toybox 98115 (perception).
+- Cause of 98115, two weaknesses together: (1) the box had been nudged ~6 mm, and the blob was cut along its remembered outline into a "tray" and a
+  "cup"; (2) a 7 x 2.6 mm strip of another colour at the lid's edge (mixed pixels) made the lid a "flat top with a knob and a mark". Fixes: a blob
+  that still has the size of the one part known there is that part moved; strips along the edge don't count, and a part seen as a lid before stays
+  one. Test beyond the failed scene (`lidtest.py`, boxes nudged 3 x 6 mm, lid beside them): old 1 wrong of 15 looks, new 0 of 30.
+  A size limit for marks was rejected: true marks are seen as narrow as 2.2 mm.
+- Plumbing check of Gemma's v5 programs on lib6 (2 dev scenes each, not used for tuning): they run. 4 of 5 "occupied" refusals on bridge are right (the
+  spot was taken); in the fifth the program had put a pillar 3 mm from the other and toppled it. New: a `tight_place` event in the trace when less than
+  8 mm are free beside a neighbour (it names that pillar in this scene).
+- Running: `bash gates7.sh dev3 100` in 4 lanes on lib6 md5 65115a50 (freeze candidate).
