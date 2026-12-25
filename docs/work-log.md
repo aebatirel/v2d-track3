@@ -6448,3 +6448,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   8-14 mm measured but not trusted (3), box moved (1). Fixed in 845d47ab and replayed: 98133, 98134, 98105 and 98125 now end with the lid on; 39 of 39 dev racks still seen.
 - [M] Gate dev1: every finished task 20/20, but the library changed while it ran: **mixed versions, does not count**. Gate dev2 (`gates8.sh dev2 100`, all 12 tasks) and the
   lid count (`v61b`) run on 845d47ab (md5 of `lib61/__init__.py` 8243954a).
+
+## 2026-12-25 10:26 UTC — notes from the UR5e session; the smooth robot exceeds its own speed limit where moves overlap
+- Their report (not checked here): `look_held` fitted with a circle of the gripped width fixes their bottle (20/20, 19/20 fresh). Change 3 in their `lib_changed/lib5`. Kept for
+  the version after v6.1: on this arm the error was at most 2.9 mm, and v6.1 is in its gate.
+- [M] Their hint checked on this arm (dev1 and lid-count runs): commanded joint speed peaks at 4.34 rad/s, above `smooth6.py`'s own limit of 4.0 (`DQ_MAX`), because the limit is
+  applied to each move and not to the sum of two that overlap. Acceleration spikes up to 396 rad/s2 for single ticks. Not changed now: both milestone-8 conditions run on this robot and
+  milestones 6-7 were measured on it. **To fix before any run on a real arm.**
