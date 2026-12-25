@@ -6311,3 +6311,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   4. The "look at the hanging part" routine was up to 7 mm off for a lid. New: from the plate's edges on the camera's side.
 - New in v6: memory of outlines (touching parts told apart), colours, open boxes as trays with straight sides, `place_beside`, `place_across`,
   free spots measured from the part's outline, taken spots refused by name.
+
+## 2026-12-25 09:35 UTC — library v6: things on a flat top, `turn`; stove solved on development scenes
+- Container CPU, smooth robot, development scenes 86100..86119, my program `programs6/stove.py` [M]: 18/20 -> 18/20 -> **20/20** (median 17 s). v5 could not
+  see the knob, the mark or the burner at all.
+- Causes of the misses on the way: the pointer read backwards when the bar lines up with the camera (2 of 40 looks; now a likelihood
+  count per end of the bar, kept over the looks: 0 wrong of 80), and the red mark merged into the knob beside it.
+- Not checked on fresh scenes yet; that is the one check after the freeze.

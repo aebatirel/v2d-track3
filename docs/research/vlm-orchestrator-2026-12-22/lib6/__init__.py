@@ -631,6 +631,8 @@ SURF_CELL = 0.002
 RAISED = 0.0045           # m above the top: a raised thing (averaged over 3 x 3 cells); lower ones are flat patches
 MARK_MIN = 12             # cells (of 4 mm2 / 1): the smallest patch or raised thing
 KNOB_R, KNOB_RISE = 0.024, 0.028    # m: a knob is at most this big
+NOSE_UP, NOSE_DOWN = 2.2, 1.0   # evidence (log-likelihood) per raised / flat point just beyond the rim: nose, no nose
+NOSE_SURE, NOSE_MAX = 3.0, 15.0 # the least evidence to name the end the nose is at; the most one look or memory counts
 
 
 def _near_components(m, gap=2):
@@ -688,7 +690,7 @@ def _surface(o, rgb):
     chroma = np.linalg.norm(RGB / np.maximum(RGB.sum(axis=2, keepdims=True), 30.0) - base / max(base.sum(), 30.0), axis=2)
     other = ((bright < 0.45) | (chroma > 0.10)) & (cnt > 0)
     up = (Z - h0 > RAISED) & (cnt > 0)
-    vivid = up & (chroma > 0.25)                 # a coloured spot against a knob: a patch, unless it is the thing itself
+    vivid = up & (chroma > 0.10)                 # a coloured spot against a knob: a patch, unless it is the thing itself
     big = [c for c in _near_components(up) if len(c) >= MARK_MIN]
     out, taken = [], np.zeros(n, bool)
     slab = Part('block', center=np.asarray(bx['center'], float), top=h0, length=float(bx['size'][0]),
@@ -709,12 +711,12 @@ def _surface(o, rgb):
         q = _knob(P[k], P[inside], h0)
         out.append(q if q is not None else ('blob', _blob(P[k])))
     for c, _ in _grid_components(other & ~taken):
-        if len(c) < 5:
+        if len(c) < 4:
             continue
         m = np.zeros(n, bool)
         m[c[:, 0], c[:, 1]] = True
         near = _dilate(taken)
-        if (m & near).sum() > 0.5 * m.sum():             # the shadow or the foot of a raised thing
+        if (m & near).sum() > 0.5 * m.sum() and np.nanmedian(chroma[m]) < 0.10:   # the shadow or foot of a raised thing
             continue
         k = inside & m[ia, ib]
         if k.sum() < 8:
@@ -746,6 +748,43 @@ def _dilate(m):
     return ndimage.binary_dilation(m, np.ones((3, 3)), iterations=2)
 
 
+def _foot_radius(S, c, u, h0):
+    """The radius at which a knob's foot ends: the first ring round c with mostly flat points (away from the bar's
+    ends, where the nose is)."""
+    D = S[:, :2] - c
+    d = np.linalg.norm(D, axis=1)
+    k = np.abs(D @ u) < 0.87 * np.maximum(d, 1e-9)
+    up_ = S[:, 2] > h0 + 0.0032
+    for r_ in np.arange(0.006, KNOB_R + 0.006, 0.0005):
+        m = k & (d >= r_) & (d < r_ + 0.002)
+        if m.sum() >= 6 and up_[m].mean() < 0.5:
+            return float(r_ + 0.001)
+    return None
+
+
+def _point_knobs(r, parts):
+    """Which way each knob points: the nose seen now, and what earlier looks (and the hand's own turns) say. A knob does
+    not turn by itself."""
+    st = _state(r) or {}
+    mem = st.setdefault('noses', {})
+    for p in parts:
+        if p.kind != 'knob' or p.pointer is None:
+            continue
+        a, lead, ups = float(p.grip['az']), p.pointer['lead'], p.pointer['up']
+        total = lead
+        if p.id in mem:
+            az0, w = mem[p.id]
+            total += w * float(np.cos(a - az0))              # for this end if it faces where the nose was
+        total = float(np.clip(total, -NOSE_MAX, NOSE_MAX))
+        if abs(total) < NOSE_SURE:
+            p.pointer = None
+            continue
+        i = 0 if total > 0 else 1
+        az = a if i == 0 else float(wrap(a + np.pi))
+        p.pointer = dict(az=az, seen=bool(ups[i] >= 3), reach=0.005)
+        mem[p.id] = (az, abs(total))
+
+
 def _knob(K, S, h0):
     """A small raised grip on a top of height h0 (a stove's or a radio's knob): its middle (of the grip bar's top), the
     bar's direction, the foot's height and radius, and the nose that shows where it points. None: something else."""
@@ -764,8 +803,9 @@ def _knob(K, S, h0):
         la, lb, u, v = lb, la, v, -u
     d = np.linalg.norm(K[:, :2] - c, axis=1)
     low = K[(K[:, 2] < top - 0.006)]
-    side = np.abs((K[:, :2] - c) @ u) < 0.4 * np.abs((K[:, :2] - c) @ v)          # square to the bar: no nose there
-    R = float(np.percentile(d[side], 97)) if side.sum() > 20 else float(np.percentile(d, 90))
+    R = _foot_radius(S, c, u, h0)
+    if R is None:
+        R = float(np.percentile(d, 90))
     if R > KNOB_R or len(low) < 12:                       # as wide on top as below: a block, not a knob
         return None
     foot = float(np.median(low[:, 2]))
@@ -773,18 +813,14 @@ def _knob(K, S, h0):
     ptr = None
     if bar:
         x, y = (S[:, :2] - c) @ u, np.abs((S[:, :2] - c) @ v)
-        got = []
-        for sg in (1, -1):
-            z = S[(sg * x > R + 0.0012) & (sg * x < R + 0.0055) & (y < 0.0028), 2]
-            got.append((int((z > h0 + 0.0032).sum()), int((np.abs(z - h0) <= 0.0032).sum())))
-        (n1, f1), (n2, f2) = got
-        sg, seen = 0, True
-        if max(n1, n2) >= 4 and max(n1, n2) > 2 * min(n1, n2):
-            sg = 1 if n1 > n2 else -1
-        elif min(f1, f2) <= 2 < max(f1, f2):              # one end lies in the open and is bare, the other is hidden
-            sg, seen = (1 if f1 < f2 else -1), False
-        if sg:
-            ptr = dict(az=float(np.arctan2(*(sg * u)[::-1])), seen=seen, reach=0.005)
+        ev, ups = [], []
+        for sg in (1, -1):                                # is there a nose beyond the rim at this end of the bar?
+            z = S[(sg * x > R + 0.001) & (sg * x < R + 0.0055) & (y < 0.0028), 2]
+            up_, down = int((z > h0 + 0.0032).sum()), int((np.abs(z - h0) <= 0.0032).sum())
+            ev.append(up_ * NOSE_UP - down * NOSE_DOWN)
+            ups.append(up_)
+        lead = float(np.clip(ev[0] - ev[1], -NOSE_MAX, NOSE_MAX))
+        ptr = dict(lead=lead, up=ups, reach=0.005)
     return Part('knob', center=c, top=top, length=2 * R, width=2 * R, axis=u, n=int(len(K)), P=K, pointer=ptr,
                 grip=dict(az=float(np.arctan2(u[1], u[0])), length=float(la), thickness=float(max(lb, 0.004)), top=top,
                           base=foot, bar=bool(bar)))
@@ -980,6 +1016,12 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     rgb, P = r.look(roi)
     P, n_robot = drop_robot(r, P)
     P_all = P
+    if _hidden(r, P_all):                                # v6: the arm still covers something seen before
+        r.hold(0.6)
+        rgb, P = r.look(roi)
+        P, n_robot = drop_robot(r, P)
+        P_all = P
+        r.log('look_again', still_hidden=_hidden(r, P_all, forget=True))
     P = P[P[:, 2] < z_cut]
     boards = find_boards(P) or []
     objs = objects(P)
@@ -999,6 +1041,7 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
             parts += qs
     _paint([p for p in parts if p.rgb is None], rgb)
     _match_ids(r, parts)
+    _point_knobs(r, parts)
     try:
         _BACKGROUND[r] = P_all              # the scene with the arm out of the view (for look_held)
     except TypeError:
@@ -1015,6 +1058,25 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     sc = Scene(parts, P, rgb)
     sc.P_all = P_all
     return sc
+
+
+HIDDEN_R = 0.006          # m round a small part's middle ...
+HIDDEN_N = 6              # ... fewer points than this there: something stands before it
+
+
+def _hidden(r, P, forget=False):
+    """How many small parts of earlier looks (a mark, a knob) have no points where they lay. forget: those that stay
+    hidden with the arm away (behind another part) are not waited for again."""
+    st = _state(r)
+    if st is None:                                       # the first look
+        return 0
+    who = st.get('who', {})
+    skip = st.setdefault('behind', set())
+    out = [pid for pid, (_, xy) in who.items() if pid not in skip
+           and (np.linalg.norm(P[:, :2] - xy, axis=1) < HIDDEN_R).sum() < HIDDEN_N]
+    if forget:
+        skip.update(out)
+    return len(out)
 
 
 _BACKGROUND = _weakref.WeakKeyDictionary()   # robot -> points of the last see()
@@ -3481,6 +3543,11 @@ def turn(r, knob, to=None, angle=None, pointing=None, tries=2):
             r.log('refusal', what='turn', label=str(why), detail=why.detail)
             return None, why
         total += done
+        mem = (_state(r) or {}).get('noses', {})
+        if k.id in mem:                                   # the nose went along with the hand (if it did not slip)
+            mem[k.id] = (float(wrap(mem[k.id][0] + done)), 0.6 * mem[k.id][1])
+        elif now is not None:
+            mem[k.id] = (float(wrap(now + done)), NOSE_SURE)
         sc = see(r, show=False)
         k2 = sc.find('knob', near=k.center, within=0.02)
         if k2 is None:
