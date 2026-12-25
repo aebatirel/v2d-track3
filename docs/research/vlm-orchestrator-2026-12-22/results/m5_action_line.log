@@ -28,3 +28,35 @@
 {'program': 'stove_text_v4c_rep3_13', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
 {'program': 'stove_text_v4c_rep3_15', 'success': 0, 'n': 3, 'failures': {'dropped': 1, 'off_burner': 2}}
 {'program': 'corner_text_v5_rep2_03', 'success': 0, 'n': 3, 'failures': {'unreachable': 1, 'not_pushed': 1}}
+{'program': 'corner_text_v5_rep2_04', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_05', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_06', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_07', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_08', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_11', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep2_12', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_02', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v5_rep3_03', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_04', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_05', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_06', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_07', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_08', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_09', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep3_12', 'success': 0, 'n': 3, 'failures': {'not_pushed': 3}}
+{'program': 'corner_text_v5_rep3_13', 'success': 0, 'n': 3, 'failures': {'not_pushed': 2, 'not_cornered': 1}}
+{'program': 'corner_text_v5_rep3_14', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep4_03', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep4_08', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep4_09', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep4_10', 'success': 0, 'n': 3, 'failures': {'not_pushed': 1, 'not_cornered': 2}}
+{'program': 'corner_text_v5_rep4_11', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v5_rep4_12', 'success': 0, 'n': 3, 'failures': {'perception': 3}}
+{'program': 'corner_text_v4c_rep1_04', 'success': 0, 'n': 3, 'failures': {'not_pushed': 1, 'not_cornered': 2}}
+{'program': 'corner_text_v4c_rep1_05', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v4c_rep1_06', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v4c_rep1_10', 'success': 0, 'n': 3, 'failures': {'not_pushed': 1, 'not_cornered': 2}}
+{'program': 'corner_text_v4c_rep1_11', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v4c_rep1_12', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v4c_rep1_13', 'success': 0, 'n': 3, 'failures': {'crash': 3}}
+{'program': 'corner_text_v4c_rep3_08', 'success': 0, 'n': 3, 'failures': {'not_cornered': 3}}
