@@ -292,6 +292,70 @@
     "grasp_miss",
     "unreachable"
    ]
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 20995,
+    "completion_tokens": 5352,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3823
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 148.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 15,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "grasp_miss",
+    "grasp_miss",
+    "unreachable"
+   ]
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 20949,
+    "completion_tokens": 7639,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5909
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 213.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 15,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
   }
  ],
  "started": "2026-12-25 12:27:24",
@@ -299,6 +363,6 @@
   "repo": "53ebf72f",
   "kit": "86b9dcc"
  },
- "tests": 8,
+ "tests": 10,
  "submits": 0
 }

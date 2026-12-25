@@ -1,0 +1,28 @@
+seed 85002: unreachable  bottle_tilt_deg 90.1 bottle_off_mm 181.3 bottle_z_mm 21.8 cube_off_mm 118.4 sim_time_s 10.57
+seed 85000: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 247.7 bottle_z_mm 6.5 cube_off_mm 3.5 sim_time_s 13.82
+seed 85001: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 82.0 bottle_z_mm 6.6 cube_off_mm 2.6 sim_time_s 13.19
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "unreachable": 1,
+  "grasp_miss": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 4.7,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5r/gemini__gemma-4-31b-it/bottle/rep1/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 85000
+ }
+}
