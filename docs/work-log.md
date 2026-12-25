@@ -6510,24 +6510,35 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   H26 (far mean on v6.1 >= 20, falsified at 0): 0, **falsified**.
 - Next: my own programs on the four tasks (library frozen, builder's oracles still unopened).
 
-## 2026-12-25 19:00 UTC — M8: my own programs, first two (development scenes +100..119, simulation, this container, $0)
+## 2026-12-25 18:32 UTC — M8: my own programs, first two (development scenes +100..119, simulation, this container, $0)
 - `programs8/` on the frozen v6.1, `bash gates_new8.sh <suffix> 100 <task> 20 4`, outputs `results/m8new/`. [M] jar 20/20 (first version). slidebox 2/3 practice, then 8, 16, 18, **20** of 20.
 - What slidebox needed, with true poses read in a separate diagnostic only: free space round the knob for the camera's offset (all position estimates share it: up to 7.6 mm);
   the fixed finger off the knob before rising, else it drags the box; jaws across the box's width, each finger midway between block and wall; the knob searched where it was
   left; a check before pulling that the knob can be grasped again there. No library helper does any of this: `slide` takes a knob on a side only.
 - Consequence so far: the zeros of slidebox come from the model's programs, not from something v6.1 cannot do.
 
-## 2026-12-25 20:05 UTC — M8: my chest program, 19 of 20 development scenes (simulation, this container, $0)
+## 2026-12-25 18:42 UTC — M8: my chest program, 19 of 20 development scenes (simulation, this container, $0)
 - `programs8/chest.py` on the frozen v6.1; steps t3-t10 in `results/m8new/`: 3, 8, 5, (crash: my note's name clashed), 7, 12, 12, **19** of 20.
 - How it works: the hand grips the ball knob and follows its arc with `r.follow` and `tilt_pose` to 70 deg; the cube goes in with `plan_grasp`/`carry`/`lower`; the lid is pressed shut
   from above with closed fingers beside the ball. (Opening past upright and gripping the ball again gave 8 and 5 of 20.)
 - Faults of v6.1 found on the way, to fix in the next version: (1) `put` lifts over a tall thing near its path even when that height is out of reach (109 mm asked, hand 36 mm off,
-  only a `move_warning`); (2) moves from the folded pose to a grasp do not avoid tall things (an upright lid was hit in 7 of 20 scenes); (3) a straight `move_line` from the
+  only a `move_warning`); (2) moves from the folded pose to a grasp do not avoid tall things (an upright lid was hit in 6 of 20 scenes); (3) a straight `move_line` from the
   folded pose can pass the arm's own base and lose the IK (hand 280-300 mm off) without a refusal; (4) `s.note(track_mm=...)` crashes the program, because the log uses that name.
 
-## 2026-12-25 — M8: my bottle program, 20 of 20 development scenes; finals started (simulation, this container, $0)
+## 2026-12-25 18:47 UTC — M8: my bottle program, 20 of 20 development scenes; finals started (simulation, this container, $0)
 - `programs8/bottle.py` on the frozen v6.1, steps t1-t4 in `results/m8new/`: 0, 9, 9, **20** of 20. The grasp across the body is searched so that the bottle, neck away from the
   base, can be turned up by 84-87 deg on the way (`tilt_pose` + `r.follow`) and set down with the hand level; foot 0.5-6.6 mm from the coaster's centre.
 - Causes of the zeros: t1 the turn started at 12.5 cm, where the hand cannot point down (upright only up to ~9 cm); t2/t3 the cube was carried at 5 cm over the coaster, 2.7 mm out of
   reach. My first guess for t2 (no free spot for the cube) was wrong: t3 changed only that and gave the same 9.
 - The four programs are committed before their one run on the final scenes (+300..399, the scenes Gemma's programs were scored on); nothing is changed after it.
+- Correction: the headings of the two entries before this one first said 19:00 and 20:05 UTC. Those were guesses; the times now shown are the commit times.
+
+## 2026-12-25 19:11 UTC — M8 done: my four programs on the final scenes, report written (simulation, this container, $0)
+- `bash gates_new8.sh final 300 "jar slidebox chest bottle" 100 4` at fd476008, once, on the scenes Gemma's programs were scored on; outputs `results/m8new/*_final/`. [M] jar **98**, slidebox **83**,
+  chest **96**, bottle **96** of 100. All hashes of `results/m8/freeze.sha256` unchanged. The builder's oracles are still unopened.
+- slidebox fell from 20/20 on development scenes to 83: 16 of 17 failures come while closing the lid (6 the knob cannot be gripped again, 10 the box shifts, turns or stays 9 mm open). Not repaired.
+- Counted from the raw files: 270 replies on the three unsolved tasks, 27 refused before running, 243 run on 1,800 scenes with 0 successes; 56 of the 243 hit a program error. No program uses
+  `r.follow` or `tilt_pose`, on which my chest and bottle programs rest; 5 use `plan_grasp`.
+- Reading: the zeros are not a limit of what v6.1 can do. The model combines helpers; it does not build a motion that no helper covers. H24 undecided (49.3), H25 and H26 falsified, H27 holds.
+- Report: `results/README.md`, "Milestone 8". Clip of the four programs: `probes/film9.py`, sent to the owner, not in git.
+- Next, only with the owner's go-ahead: see STATUS.md.

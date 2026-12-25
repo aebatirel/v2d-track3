@@ -1,4 +1,4 @@
-"""Tables of milestone 8. python3 m8_report.py gates <suffix ...>   |   python3 m8_report.py sessions   (H24-H26)"""
+"""Tables of milestone 8. python3 m8_report.py gates <suffix ...>   |   python3 m8_report.py sessions   (H24-H26)   |   mine [suffix]   (my programs)"""
 import collections
 import glob
 import json
@@ -76,5 +76,14 @@ def sessions():
     print(f"tokens: {tok['in'] / 1e6:.2f} M in, {tok['out'] / 1e6:.2f} M out")
 
 
+def mine(suffix='final'):
+    print('| task | scenes | success (95 %) | median time of the successes, s | failures (scene) |\n|---|---|---|---|---|')
+    for t in ('jar', 'slidebox', 'chest', 'bottle'):
+        R = rows(f'results/m8new/{t}_{suffix}/trials.jsonl')
+        ok = [r for r in R.values() if r['success']]
+        bad = ', '.join(f"{r['failure']} ({k})" for k, r in sorted(R.items()) if not r['success']) or '-'
+        print(f"| {t} | {min(R)}-{max(R)} | {len(ok)}/{len(R)} ({wilson(len(ok), len(R))}) | {np.median([r['motion']['motion_s'] for r in ok]):.1f} | {bad} |")
+
+
 if __name__ == '__main__':
-    {'gates': lambda: gates(sys.argv[2:]), 'sessions': sessions}[sys.argv[1]]()
+    {'mine': lambda: mine(*sys.argv[2:]), 'gates': lambda: gates(sys.argv[2:]), 'sessions': sessions}[sys.argv[1]]()

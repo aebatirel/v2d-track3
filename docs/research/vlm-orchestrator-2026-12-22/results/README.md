@@ -602,3 +602,106 @@ four failed scenes of a bottle task). v6 has the same code, and its limit of 30 
 ### Limits
 Simulation only. v6 was developed on these four tasks and its author wrote the programs, so 79/80 is an upper bound for a model, not a prediction. Looking and
 computing cost no simulated time. The next test, Gemma with v6 on new sealed tasks, is proposed in PLAN.md ("Milestone 8") and has not started.
+
+## Milestone 8: four new tasks nobody had tuned for (2026-12-25)
+
+**Gemma 4 31B solves one of the four new tasks (jar: 98-99 of 100) and gets 0 on the other three, with library v6.1 as with v5. The library can do all four: my own
+programs on the same frozen v6.1 score 98, 83, 96 and 96 on the same scenes.** Better helpers did not make the model go further on tasks that need a step no helper covers.
+
+Everything here is simulation, in this container (CPU, nothing rented). [M] = measured. Plan and hypotheses: PLAN.md, "Milestone 8", fixed before the code. Library `lib61/`
+frozen at 210d75ea; all 28 hashes in `results/m8/freeze.sha256` unchanged after the last run. The tasks were built by a separate agent that never saw the library, and opened only after the freeze.
+
+### Final scores, 100 scenes each [M]
+| task | Gemma, v6.1 (3 sessions) | Gemma, v5r (3 sessions) | my program, v6.1 |
+|---|---|---|---|
+| jar (near 1): pour beads into a jar, put the lid on | 99, 98, 99 | 98, 98, 99 | 98 (93-99) |
+| slidebox (near 2): slide a lid open, take the block out, close it | 0, 0, 0 | 0, 0, 0 | 83 (74-89) |
+| chest (far 1): open a hinged lid, cube in, shut it | 0, 0, 0 | 0, 0, 0 | 96 (90-98) |
+| bottle (far 2): cube off the coaster, stand the bottle on it | 0, 0, 0 | 0, 0, 0 | 96 (90-98) |
+
+`text_v5r` = library v5 with the same robot, the same reading of replies and the same common text, so only the library and its document differ. In brackets: 95 % interval.
+**My programs are not a fair rival to Gemma.** I wrote the library, I could test as often as I liked, and I read true positions in separate diagnostics. They show what the library
+allows, nothing about how hard the tasks are for a model. They use only camera and sensors, but also arguments that the document hides (below).
+
+### Against the hypotheses
+| | asked | measured | verdict |
+|---|---|---|---|
+| H24 near tasks, v6.1 | mean >= 50; falsified < 20 | 49.3 | **neither**; it is the jar alone (98.7 and 0) |
+| H25 v6.1 against v5r, near | >= 20 points; falsified < 5 | 0.2 | **falsified** |
+| H26 far tasks, v6.1 | mean >= 20; falsified at 0 | 0 | **falsified** |
+| H27 toybox lid lost | <= 2 of 40 scenes, each program | 0 and 0 (v6: 11 and 12) | **holds** (development scenes) |
+
+### Every session
+Driver `drive_m8.py`, 10:59 to 18:20 UTC, repo 368c828b, no aborts. 4.95M tokens in, 1.51M out; **the price is unconfirmed**. `?` = that SUBMIT was refused before it ran.
+
+| task | condition | session | replies | tests | dev scores of the SUBMITs | final /100 (95 %) | failures in the final | tokens in + out, k |
+|---|---|---|---|---|---|---|---|---|
+| jar (near 1) | text_v61 | rep1 | 2 | 1 | 20 | 99 (95-100) | 1 not_seated | 34 + 5 |
+| jar (near 1) | text_v61 | rep2 | 2 | 1 | 20 | 98 (93-99) | 2 not_seated | 34 + 5 |
+| jar (near 1) | text_v61 | rep3 | 3 | 2 | 20 | 99 (95-100) | 1 not_seated | 50 + 9 |
+| jar (near 1) | text_v5r | rep1 | 2 | 1 | 20 | 98 (93-99) | 2 not_seated | 33 + 6 |
+| jar (near 1) | text_v5r | rep2 | 2 | 1 | 20 | 98 (93-99) | 2 not_seated | 33 + 5 |
+| jar (near 1) | text_v5r | rep3 | 2 | 1 | 20 | 99 (95-100) | 1 not_seated | 32 + 7 |
+| slidebox (near 2) | text_v61 | rep1 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 38 perception, 33 unreachable, 29 grasp_miss | 269 + 75 |
+| slidebox (near 2) | text_v61 | rep2 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 100 crash | 274 + 75 |
+| slidebox (near 2) | text_v61 | rep3 | 15 | 10 | 0, 0, 0, 0 | 0 (0-4) | 100 unreachable | 275 + 70 |
+| slidebox (near 2) | text_v5r | rep1 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 99 perception, 1 grasp_miss | 264 + 84 |
+| slidebox (near 2) | text_v5r | rep2 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 100 crash | 239 + 91 |
+| slidebox (near 2) | text_v5r | rep3 | 15 | 10 | ?, 0, 0 | 0 (0-4) | 100 crash | 239 + 77 |
+| chest (far 1) | text_v61 | rep1 | 15 | 10 | 0, 0, 0 | 0 (0-4) | 99 unreachable, 1 grasp_miss | 261 + 72 |
+| chest (far 1) | text_v61 | rep2 | 15 | 10 | 0, 0 | 0 (0-4) | 99 unreachable, 1 grasp_miss | 257 + 74 |
+| chest (far 1) | text_v61 | rep3 | 15 | 10 | 0, ?, 0, 0 | 0 (0-4) | 95 occupied, 4 unreachable, 1 grasp_miss | 276 + 86 |
+| chest (far 1) | text_v5r | rep1 | 15 | 10 | 0, 0, 0, ? | 0 (0-4) | 100 unreachable | 244 + 77 |
+| chest (far 1) | text_v5r | rep2 | 15 | 10 | 0, 0, 0, ?, 0 | 0 (0-4) | 100 perception | 239 + 82 |
+| chest (far 1) | text_v5r | rep3 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 100 unreachable | 256 + 72 |
+| bottle (far 2) | text_v61 | rep1 | 15 | 10 | 0, ?, 0 | 0 (0-4) | 100 unreachable | 274 + 94 |
+| bottle (far 2) | text_v61 | rep2 | 15 | 10 | 0, ?, 0, 0 | 0 (0-4) | 86 perception, 14 grasp_miss | 290 + 94 |
+| bottle (far 2) | text_v61 | rep3 | 15 | 10 | 0, 0, 0, 0 | 0 (0-4) | 84 crash, 14 grasp_miss, 2 perception | 279 + 95 |
+| bottle (far 2) | text_v5r | rep1 | 15 | 10 | 0, 0 | 0 (0-4) | 76 unreachable, 14 grasp_miss, 10 perception | 261 + 84 |
+| bottle (far 2) | text_v5r | rep2 | 15 | 10 | 0, 0, ? | 0 (0-4) | 83 perception, 15 grasp_miss, 1 unreachable, 1 crash | 261 + 84 |
+| bottle (far 2) | text_v5r | rep3 | 15 | 10 | 0, 0, 0, 0 | 0 (0-4) | 83 unreachable, 14 grasp_miss, 2 perception, 1 too_wide | 272 + 92 |
+
+All six jar sessions fail on the same two scenes, 88339 and 88380 (or on 88339 only), and so does my program.
+
+### Why Gemma stays at 0 [M]
+- **No program succeeded even once.** Of the 270 replies for the three unsolved tasks, 27 were refused before running (18 wrong calls, 9 forbidden names such as `locals`) and 243 ran:
+  0 successes in 1,800 practice and development scenes.
+- **It calls helpers and does not build motions.** All 270 programs use `pick_for` and `put`. None uses `r.follow` or `tilt_pose`, the two calls on which my chest and bottle programs
+  rest; 5 use `plan_grasp`. Both calls are in the document, as names in a list, without an example.
+- **It asks a helper for what that helper cannot do.** slidebox: `slide` (33 of 90 programs) takes a knob on a side, this one is on top. chest: `reorient` refuses the lid's swing
+  (in the session I traced, after about 16 deg). bottle: `reorient` refuses the 90 deg turn at the place where Gemma asks for it; my program does the turn on the way there.
+- **Program errors:** 56 of the 243 programs that ran (23 %) hit one in at least one scene, 28 on each library. Frequent: a `Place` or an (x, y) where an (x, y, z) is wanted, and
+  `Scene.all(exclude=...)`, which does not exist. The check before the run misses these.
+- The pattern over all milestones so far: the tasks the model solves are those where helpers cover every step. That is my reading, not a test.
+
+### My programs (`programs8/`)
+Development on scenes +100..119, any number of runs; then committed (fd476008) and run once on the final scenes, `bash gates_new8.sh final 300 "jar slidebox chest bottle" 100 4`.
+
+| task | development runs, successes of 20 | final /100 | median time, s | failures in the final |
+|---|---|---|---|---|
+| jar | 20 | 98 | 25.4 | 2 not_seated |
+| slidebox | 8, 16, 18, 20 | 83 | 23.3 | 8 box_moved, 6 unreachable, 2 not_closed, 1 dropped |
+| chest | 3, 8, 5, 0 (my own bug), 7, 12, 12, 19 | 96 | 24.8 | 2 not_closed, 2 dropped |
+| bottle | 0, 9, 9, 20 | 96 | 20.3 | 4 unreachable (the cube, before it is moved) |
+
+- **slidebox was tuned to its 20 development scenes**: 20/20 there, 83/100 on new ones. 16 of the 17 failures come while closing the lid, with the block already on its pedestal: 6 times the
+  knob cannot be gripped again, 10 times the push shifts the box by 5-10 mm or turns it, or leaves the lid 9 mm open. Not repaired: the finals are used up.
+
+### What the four programs say about library v6.1
+| finding | for the next version |
+|---|---|
+| no helper moves a part along an arc or a line it is bound to (hinge, track); `slide` covers a drawer only | one general step: hold a part, follow its path, with grasp and tilt searched together |
+| `reorient` turns where it is asked and refuses if that spot is out of reach | search the way: turn where the arm can, then go there |
+| `put` lifts over a tall thing near its path even when that height is out of reach (109 mm asked, hand 36 mm off, only a warning) | lower, go round, or refuse |
+| going from the folded pose to a grasp does not avoid tall things: an open lid was hit in 6 of 20 scenes | plan round what stands there |
+| `r.move_line` from the folded pose can lose its way (hand about 28 cm off) without a refusal | refuse |
+| `plan_grasp` hides `check`, `clear`, `open_extra` and `first_ok` behind "..." in the document; my programs needed them | document them, with an example |
+| `s.note(track_mm=...)` crashes, since the log uses that name | rename or refuse clearly |
+| a coaster with a cube on it is seen as a `lid` with a knob | tell a knob from a loose block, or say that it may be either |
+
+### Mistakes of mine in this milestone
+- Two headings in the work log had guessed times (19:00 and 20:05 UTC instead of 18:32 and 18:42); corrected there.
+- On the bottle I first blamed missing free space for 11 refusals and changed that; the result did not move (9 of 20 twice). The log showed the real cause, a carry height out of reach.
+
+### Limits
+Simulation only, one model, three sessions per cell, one text prompt without pictures of the scene. The four tasks are development tasks from now on.

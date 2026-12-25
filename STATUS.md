@@ -1,13 +1,15 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-25 09:58 UTC: milestone 8 running (owner's go-ahead)
-- Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 8". Library v6.1 (`lib61/`) is **frozen**
-  (`results/m8/freeze.sha256`; 240/240 on development scenes, 238/240 on fresh scenes). The four sealed tasks (jar, slidebox near; chest, bottle far) are
-  reviewed and wired. **Running: 24 Gemma sessions** (`drive_m8.py`, log `runs/m8_driver.log`, resumable: start it again the same way; `python3 m8_report.py sessions`).
-  18:25 UTC, **all 24 scored** [M]: jar 99, 98, 99 (v6.1) and 98, 98, 99 (v5r); slidebox, chest and bottle 0 in every session on both; no aborts.
-  H24 undecided (49.3), H25 and H26 falsified. Now: my own programs on the four tasks with the frozen v6.1.
-  Afterwards: my own programs on the four tasks, then H24-H27 in `results/README.md`. No rental.
+## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 proposed, waits for the owner's go-ahead
+- [M] Simulation, final scenes (100 each), four new sealed tasks. **Gemma 4 31B** (24 sessions, 3 per cell, no aborts): jar 99, 98, 99 with library v6.1 and 98, 98, 99 with v5;
+  **slidebox, chest and bottle 0 in all 18 sessions.** H24 undecided (49.3), H25 (v6.1 better than v5) and H26 (far tasks) falsified, H27 holds.
+- [M] **My own programs on the same frozen v6.1 and the same scenes: jar 98, slidebox 83, chest 96, bottle 96.** So the library can do them; an upper bound (its author, true-pose diagnostics), not a rival.
+- Reading: the model combines helpers and does not build a motion that no helper covers (0 of 270 programs use `r.follow` or `tilt_pose`).
+- Report: `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, "Milestone 8", with the faults of v6.1. 4.95M tokens in, 1.51M out, price unconfirmed. Nothing is running, nothing is rented.
+- **Proposed milestone 9** [hypotheses, not started]: a short literature review first, then library v7 with one general step "hold a part and follow its path" (hinge, track, standing up; grasp and
+  tilt searched together), worked examples of it in the document, and a pre-run check for the frequent wrong calls. Test on slidebox, chest, bottle: examples alone against examples + the
+  new step, 3 sessions each = 18 sessions, about 6-7M tokens (estimate from this milestone), price unconfirmed. Falsified if the three tasks stay at 0. Then new sealed tasks.
 
 ## 2026-12-25 09:55 UTC: milestone 7 done; milestone 8 waits for the owner's go-ahead
 - [M] Simulation, library v6 (`docs/research/vlm-orchestrator-2026-12-22/lib6/`, frozen at 9560596d), smooth robot. My own programs on fresh scenes: 238/240; the four
