@@ -1,0 +1,43 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 17 x perception, 3 x grasp_miss
+
+Development scene 85100: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":13.47,"bottle_tilt_deg":90.0,"bottle_off_mm":104.1,"bottle_z_mm":4.8,"cube_off_mm":2.6,"bottle_moved_mm":0.0}
+Trace of your run (18 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2492, -0.0677], 'top': 0.0337, 'length': 0.0578, 'width': 0.0528, 'n': 2030, 'knob_r': 0.0136, 'plate_top': 0.0099, 'plate_r': 0.0331}, {'id': 2, 'kind': 'block', 'center': [0.1954, 0.0347], 'top': 0.0276, 'length': 0.0708, 'width': 0.0228, 'n': 1357, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15866}
+t=0.4 place_aside {'ok': True, 'xy': [0.1746, 0.0625], 'dist': 0.15}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -15.2, 'turn_deg': 0.0}
+t=3.0 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0234, 'width_from_gap_mm': None, 'planned_width_mm': 27.2, 'track_err_mm': None}
+t=3.0 pick_back_off {'attempt': 0, 'closed': False}
+t=5.1 look_moving {'left_s': 0.6, 'arm_points_dropped': 24401}
+t=5.1 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2477, -0.0672], 'top': 0.0335, 'length': 0.0577, 'width': 0.0526, 'n': 2002, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0325}, {'id': 2, 'kind': 'block', 'center': [0.1954, 0.035], 'top': 0.0271, 'length': 0.071, 'width': 0.0227, 'n': 1352, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.1 pick_for {'attempt': 1, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 254.8, 'turn_deg': 0.0}
+t=7.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0229, 'width_from_gap_mm': None, 'planned_width_mm': 26.5, 'track_err_mm': None}
+t=7.2 pick_back_off {'attempt': 1, 'closed': False}
+t=9.3 look_moving {'left_s': 0.54, 'arm_points_dropped': 23918}
+t=9.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2485, -0.0647], 'top': 0.0333, 'length': 0.0579, 'width': 0.0523, 'n': 1993, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0334}, {'id': 2, 'kind': 'block', 'center': [0.1947, 0.0349], 'top': 0.027, 'length': 0.0708, 'width': 0.0227, 'n': 1364, 'shape': 'rect', 'face_deg': -0.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.3 pick_for {'attempt': 2, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -14.6, 'turn_deg': 0.0}
+t=11.4 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.023, 'width_from_gap_mm': None, 'planned_width_mm': 26.6, 'track_err_mm': None}
+t=11.4 pick_back_off {'attempt': 2, 'closed': False}
+t=13.5 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=13.5 step "clear_cube" FAILED: grasp_miss {'dt': 13.17, 'tcp': [0.2351, -0.0613, 0.0467], 'track_mm': 0.8, 'gap_mm': 52.4}
+```
+
+Development scene 85101: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":204.5,"bottle_z_mm":5.6,"cube_off_mm":2.6,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2184, -0.1325], 'top': 0.0317, 'length': 0.0576, 'width': 0.0514, 'n': 2244, 'knob_r': 0.0123, 'plate_top': 0.0093, 'plate_r': 0.0336}, {'id': 2, 'kind': 'block', 'center': [0.1488, 0.0912], 'top': 0.0273, 'length': 0.0796, 'width': 0.0217, 'n': 754, 'on': 3, 'shape': 'rect', 'face_deg': -36.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'center': [0.1387, 0.096], 'top': 0.0202, 'length': 0.1015, 'width': 0.0282, 'n': 554, 'shape': 'rect', 'face_deg': -31.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15520}
+t=0.4 step "clear_cube" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Development scene 85102: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":160.3,"bottle_z_mm":5.9,"cube_off_mm":3.7,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2486, 0.0014], 'top': 0.0349, 'length': 0.0573, 'width': 0.0475, 'n': 1682, 'knob_r': 0.0136, 'plate_top': 0.0102, 'plate_r': 0.0348}, {'id': 2, 'kind': 'block', 'center': [0.1528, 0.1128], 'top': 0.0306, 'length': 0.0801, 'width': 0.0231, 'n': 840, 'on': 3, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'center': [0.1607, 0.1174], 'top': 0.0222, 'length': 0.0997, 'width': 0.0328, 'n': 592, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15480}
+t=0.4 step "clear_cube" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 3 submissions, 2 replies.
