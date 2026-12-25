@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":247.7,"bottle_z_mm":6.5,"cube_off_mm":1.0,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2061, -0.1478], 'top': 0.0301, 'length': 0.0584, 'width': 0.0517, 'n': 2371, 'knob_r': 0.0122, 'plate_top': 0.0087, 'plate_r': 0.0326}, {'id': 2, 'kind': 'block', 'center': [0.1413, 0.0537], 'top': 0.0289, 'length': 0.0758, 'width': 0.0228, 'n': 878, 'on': 3, 'shape': 'rect', 'face_deg': -86.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'center': [0.1427, 0.0432], 'top': 0.0212, 'length': 0.0964, 'width': 0.0298, 'n': 495, 'shape': 'rect', 'face_deg': -84.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15826}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":8.77,"bottle_tilt_deg":90.0,"bottle_off_mm":196.1,"bottle_z_mm":6.7,"cube_off_mm":0.8,"bottle_moved_mm":148.5}
+Trace of your run (18 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2407, -0.0678], 'top': 0.0311, 'length': 0.0562, 'width': 0.0512, 'n': 1801, 'knob_r': 0.0128, 'plate_top': 0.0084, 'plate_r': 0.0317}, {'id': 2, 'kind': 'block', 'center': [0.1943, -0.0018], 'top': 0.0281, 'length': 0.0809, 'width': 0.0228, 'n': 1627, 'shape': 'rect', 'face_deg': 49.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15588}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_cube" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1957, 0.1482], 'dist': 0.15}
+t=1.6 via_above {'z_mm': 88.0, 'tallest_mm': 31.1}
+t=1.6 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 319.5, 'turn_deg': 0.0}
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0286, 'width_from_gap_mm': 27.3, 'planned_width_mm': 22.8, 'track_err_mm': 1.7}
+t=5.3 check_holding {'ok': True, 'gap_mm': 28.6, 'gap_at_grasp_mm': 28.6, 'margin_mm': 9.8, 'track_mm': 0.9}
+t=6.3 lower {'target': [0.1957, 0.1482, 0.002], 'drop_mm': 28.0, 'T': 1.4, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.0}
+t=6.3 put {'place': 'aside', 'xy': [0.1957, 0.1482], 'seated': None}
+t=6.9 let_go {'gap_mm': 48.4, 'relaxed': False}
+t=8.8 step "clear_cube" done {'dt': 8.39, 'tcp': [0.1855, 0.1571, 0.0541], 'track_mm': 1.8, 'gap_mm': 48.6}
+t=8.8 step "pick_bottle" begins
+t=8.8 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -15.7, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.182, 0.002, 0.123), 18.2 cm from the base and 12.3 cm high, and misses it by 27 mm / 11 deg'}
+t=8.8 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=8.8 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.182, 0.002, 0.123), 18.2 cm from the base and 12.3 cm high, and misses it by 27 mm / 11 deg'}
+t=8.8 step "pick_bottle" FAILED: unreachable {'dt': 0.0, 'tcp': [0.1855, 0.1571, 0.0541], 'track_mm': 1.8, 'gap_mm': 48.6}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":182.2,"bottle_z_mm":6.5,"cube_off_mm":1.7,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.0986, -0.1184], 'top': 0.0293, 'length': 0.0744, 'width': 0.0228, 'n': 1273, 'on': 2, 'shape': 'rect', 'face_deg': 53.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1048, -0.1097], 'top': 0.0224, 'length': 0.0972, 'width': 0.0304, 'n': 703, 'shape': 'rect', 'face_deg': 53.5, 'sym_deg': 180}, {'id': 3, 'kind': 'lid', 'center': [0.2354, -0.0625], 'top': 0.0347, 'length': 0.055, 'width': 0.0502, 'n': 1761, 'knob_r': 0.0141, 'plate_top': 0.0093, 'plate_r': 0.0319}], 'skipped_hanging': 0, 'robot_points_dropped': 15690}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 1 tests, 5 submissions, 5 replies.
