@@ -1,0 +1,39 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x unreachable, 1 x perception
+
+Development scene 89100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":131.8,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (9 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1455, -0.0916], 'top': 0.047, 'length': 0.1096, 'width': 0.089, 'n': 8131, 'shape': 'rect', 'face_deg': 75.5, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1376, -0.1208], 'top': 0.0661, 'length': 0.018, 'width': 0.018, 'n': 251, 'on': 1, 'grip_deg': 120.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.1457, 0.0455], 'top': 0.0224, 'length': 0.0373, 'width': 0.036, 'n': 820, 'shape': 'square', 'face_deg': 25.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15647}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -41.3, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.110, -0.194, 0.139), 22.3 cm from the base and 13.9 cm high, and misses it by 59 mm / 31 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.110, -0.194, 0.139), 22.3 cm from the base and 13.9 cm high, and misses it by 59 mm / 31 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Development scene 89106: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":147.8,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'rack', 'color': 'green', 'center': [0.1775, -0.0337], 'top': 0.0481, 'length': 0.1123, 'width': 0.0897, 'n': 6961, 'n_slots': 2, 'free': [0], 'pitch': 0.0359, 'row_deg': -92.0, 'wall_top': 0.0481, 'floor': 0.0434, 'fin_top': 0.0381}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0997, 0.1061], 'top': 0.0293, 'length': 0.038, 'width': 0.0357, 'n': 865, 'shape': 'square', 'face_deg': 32.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15602}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Development scene 89101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":111.6,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (9 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.1672, -0.016], 'top': 0.0516, 'length': 0.1124, 'width': 0.0939, 'n': 7579, 'shape': 'rect', 'face_deg': 89.5, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1673, -0.0474], 'top': 0.072, 'length': 0.021, 'width': 0.021, 'n': 321, 'on': 1, 'grip_deg': 119.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.146, 0.1072], 'top': 0.0252, 'length': 0.0404, 'width': 0.0373, 'n': 840, 'shape': 'square', 'face_deg': 7.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15712}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -15.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.156, -0.127, 0.148), 20.1 cm from the base and 14.8 cm high, and misses it by 71 mm / 33 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.156, -0.127, 0.148), 20.1 cm from the base and 14.8 cm high, and misses it by 71 mm / 33 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 1 submissions, 0 replies.
