@@ -88,3 +88,16 @@ hand clears the rack). Grasp check `SQUEEZE` 8 mm (since the unseen tasks). Beca
 - **H11.** `bridge` >= 18/20 with the corrected grasp check, stock lib5. `ring_stacker` is run too.
 - Run once, smooth UR5e: seeds 7T620-7T639; bridge 79620-79639; ring_stacker 79520-79539. Also rack 74620-74639 with the
   stock library, with the stop-and-go UR5e, and with the SO-101 (changed library). The kit's own solver setting everywhere.
+
+## Amendment 4 (2026-12-25, before any of these tasks exists): four more unseen tasks
+Owner: "More unseen tasks". Same rules as amendment 1, now for the robot frozen in gate 2.
+- Two separate builders, two tasks each, on the SO-101 only, committed before any UR5e run (`unseen_task_brief_2.md`).
+  One task of each pair must need more than gripping a part by its sides and setting it down.
+- Robot: smooth UR5e (`ur5e.py` 9e11acf6bef99c6e, `ur5e_smooth.py` 0f5eaeea17ab054f), stock lib5, programs unchanged.
+- Run once, 20 scenes per task the builders never use, SO-101 (the kit's robot) on the same scenes: builder A 79700-79719 and
+  79720-79739, builder B 79740-79759 and 79760-79779.
+- **H12.** At least 3 of the 4 tasks reach >= 18/20 on the UR5e. Each task is also reported pass or fail by itself. A task on which the SO-101
+  itself is under 18/20 is reported but not counted.
+- **Prediction:** plain side grips pass; the risk is in what the bigger hand touches or hides, as in every UR5e failure
+  so far.
+- The first run is the unseen score, whatever is fixed later.
