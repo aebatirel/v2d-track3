@@ -1,0 +1,306 @@
+[
+{
+"seed": 94500,
+"success": true,
+"failure": null,
+"friction": 0.66,
+"mass_g": 17,
+"looks": [
+[
+1309,
+0.3
+],
+[
+1299,
+0.1
+]
+],
+"shift_mm": 0.3,
+"turn_deg": 0.5
+},
+{
+"seed": 94501,
+"success": true,
+"failure": null,
+"friction": 0.56,
+"mass_g": 35,
+"looks": [
+[
+676,
+-2.6
+],
+[
+825,
+0.4
+]
+],
+"shift_mm": 0.4,
+"turn_deg": 0.6
+},
+{
+"seed": 94502,
+"success": true,
+"failure": null,
+"friction": 0.72,
+"mass_g": 19,
+"looks": [
+[
+802,
+-1.9
+],
+[
+927,
+-0.2
+]
+],
+"shift_mm": 0.4,
+"turn_deg": 0.2
+},
+{
+"seed": 94503,
+"success": true,
+"failure": null,
+"friction": 0.74,
+"mass_g": 27,
+"looks": [
+[
+1377,
+-0.8
+],
+[
+1424,
+-0.1
+]
+],
+"shift_mm": 0.9,
+"turn_deg": 0.8
+},
+{
+"seed": 94504,
+"success": true,
+"failure": null,
+"friction": 0.47,
+"mass_g": 21,
+"looks": [
+[
+960,
+3.1
+],
+[
+867,
+1.0
+]
+],
+"shift_mm": 0.8,
+"turn_deg": 1.2
+},
+{
+"seed": 94505,
+"success": true,
+"failure": null,
+"friction": 0.79,
+"mass_g": 25,
+"looks": [
+[
+1122,
+-0.5
+],
+[
+1182,
+-0.2
+]
+],
+"shift_mm": 0.8,
+"turn_deg": 1.0
+},
+{
+"seed": 94506,
+"success": true,
+"failure": null,
+"friction": 0.74,
+"mass_g": 24,
+"looks": [
+[
+1227,
+-2.3
+],
+[
+1323,
+0.3
+]
+],
+"shift_mm": 0.7,
+"turn_deg": 0.8
+},
+{
+"seed": 94507,
+"success": true,
+"failure": null,
+"friction": 0.52,
+"mass_g": 28,
+"looks": [
+[
+1317,
+0.1
+],
+[
+1288,
+0.5
+]
+],
+"shift_mm": 0.5,
+"turn_deg": 0.7
+},
+{
+"seed": 94508,
+"success": true,
+"failure": null,
+"friction": 0.5,
+"mass_g": 24,
+"looks": [
+[
+1156,
+-0.3
+],
+[
+1156,
+0.4
+]
+],
+"shift_mm": 0.7,
+"turn_deg": 0.7
+},
+{
+"seed": 94509,
+"success": true,
+"failure": null,
+"friction": 0.75,
+"mass_g": 35,
+"looks": [
+[
+1602,
+-0.9
+],
+[
+1604,
+-0.5
+]
+],
+"shift_mm": 0.6,
+"turn_deg": 0.8
+},
+{
+"seed": 94510,
+"success": true,
+"failure": null,
+"friction": 0.66,
+"mass_g": 22,
+"looks": [
+[
+911,
+-1.0
+],
+[
+947,
+0.4
+]
+],
+"shift_mm": 1.4,
+"turn_deg": 1.5
+},
+{
+"seed": 94511,
+"success": true,
+"failure": null,
+"friction": 0.57,
+"mass_g": 27,
+"looks": [
+[
+1437,
+1.4
+],
+[
+1389,
+1.1
+]
+],
+"shift_mm": 0.5,
+"turn_deg": 0.7
+},
+{
+"seed": 94512,
+"success": true,
+"failure": null,
+"friction": 0.59,
+"mass_g": 24,
+"looks": [
+[
+597,
+-2.0
+],
+[
+743,
+1.1
+]
+],
+"shift_mm": 0.4,
+"turn_deg": 0.6
+},
+{
+"seed": 94513,
+"success": true,
+"failure": null,
+"friction": 0.48,
+"mass_g": 26,
+"looks": [
+[
+1840,
+0.3
+],
+[
+1793,
+0.2
+]
+],
+"shift_mm": 0.3,
+"turn_deg": 0.4
+},
+{
+"seed": 94514,
+"success": true,
+"failure": null,
+"friction": 0.74,
+"mass_g": 21,
+"looks": [
+[
+1128,
+0.0
+],
+[
+1148,
+0.0
+]
+],
+"shift_mm": 0.7,
+"turn_deg": 1.0
+},
+{
+"seed": 94515,
+"success": true,
+"failure": null,
+"friction": 0.76,
+"mass_g": 21,
+"looks": [
+[
+2069,
+2.9
+],
+[
+1870,
+0.0
+]
+],
+"shift_mm": 1.5,
+"turn_deg": 1.7
+}
+]

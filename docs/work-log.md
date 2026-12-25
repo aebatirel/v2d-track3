@@ -6280,3 +6280,17 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-25 01:00 UTC — milestone 7 started (owner's go-ahead)
 - PLAN.md "Milestone 7" fixed before code: runner fix, library v6, own programs for the four milestone-5 tasks, swap test of Gemma's old programs.
 - Added on the owner's request: hold the plate under the rim instead of pinching it from above; grips scored against slipping and swinging.
+
+## 2026-12-25 02:10 UTC — plate held under the rim: works as a hook, but no gain in the simulator (H22 falsified there)
+- Geometry [M]: at 10-15 cm from the base the hand cannot get under the rim (0 of 100 scenes). `probes/m7_under_rim.py` said 95 of 100 after moving the
+  plate outwards: **withdrawn**, it understated the finger's height at the rim by 2-4 mm; the first simulated trial showed the finger on top of the plate.
+- Simulated [M] (`probes/m7_rim_proto.py`, seed 94500, the lowest kind of plate): pushing the plate 10 cm outwards between the open fingers works;
+  hooking 3 mm of fingertip under the brim and lifting tips the plate to 23.8 deg. Clamping fails: the simulated jaws close to 3.2 mm at the tip,
+  the brim is 2.5 mm thick. The arm could reach a slot in 87 of 100 scenes (`probes/m7_rim_place.py`), and there the hand points down, so
+  the plate would hang by friction alone.
+- Present grip [M] (`probes/m7_slip.py`, seeds 94500..94515, smooth robot): sampled plates 16/16, largest shift in the jaws 1.5 mm, 1.7 deg;
+  slippery and heavy plates (friction 0.25-0.40, 60-120 g; `tasks7/rack_stress.py`) 16/16, 2.0 mm, 2.1 deg. Upright, the plate's weight rests on the
+  lower finger.
+- The 6 rack failures of milestone 5 are two scenes (94231, 94243), three times each. The plate was still held at the release (gap unchanged):
+  `look_held` misread the hanging plate (198 points, lean -71 deg; -17 then -22 deg) and the hand was tilted wrongly by up to 39 deg. To fix in v6.
+- Not modelled: a plate cracking or bending under the squeeze, wear, a real jaw that closes fully. Needs evidence from the real arm.

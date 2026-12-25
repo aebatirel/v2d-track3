@@ -1,4 +1,6 @@
-"""Milestone 7, plate held under the rim: does a finger fit under the brim, and does the 5-joint arm get there?
+"""WITHDRAWN RESULT: h_need comes out 2-4 mm too low (found when the first simulated trial put the finger on top of the plate); see
+results/README.md, milestone 7. Kept as run.
+Milestone 7, plate held under the rim: does a finger fit under the brim, and does the 5-joint arm get there?
 Model only (the arm's own meshes, no simulation of contact). For a near-side rim point at distance r from the base axis and a hand
 pitched beta below level, jaws closing in the vertical plane, one finger E under the brim: put the hand as low as the table allows
 (lowest point CLEAR above it) and read the height the brim's underside must have for that finger to pass (h_need).
