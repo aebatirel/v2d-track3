@@ -89,6 +89,63 @@
     "unreachable",
     "unreachable"
    ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 16628,
+    "completion_tokens": 8817,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7379
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 255.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "unreachable",
+    "unreachable",
+    "unreachable"
+   ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 17010,
+    "completion_tokens": 4904,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3386
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 140.8,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "read_notes": [
+    "Your ACTION line stood inside the code block; it was read and taken out. Put it after the block."
+   ],
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "unreachable",
+    "unreachable",
+    "unreachable"
+   ]
   }
  ],
  "started": "2026-12-25 11:14:04",
@@ -96,6 +153,6 @@
   "repo": "24a74b23",
   "kit": "86b9dcc"
  },
- "tests": 2,
+ "tests": 4,
  "submits": 0
 }

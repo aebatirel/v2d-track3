@@ -1,0 +1,63 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure occupied; scorer: {"attempts_pick":1,"sim_time_s":7.31,"block_in":false,"lid_deg":2.0}
+Trace of your run (17 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628, 'shape': 'rect', 'face_deg': 69.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "perception" done {'dt': 0.08, 'u_depth': [0.9336, -0.3584], 'hinge_xy': [0.1578, -0.0449], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (17 mm across), 17 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 339.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 16.6, 'track_err_mm': None}
+t=4.4 check_holding {'ok': True, 'gap_mm': 15.1, 'gap_at_grasp_mm': 15.7, 'margin_mm': 2.4, 'track_mm': 26.6}
+t=5.1 lower {'target': [0.1578, -0.0449, 0.062], 'drop_mm': 18.0, 'T': 0.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 30.5}
+t=5.1 put {'place': 'at', 'xy': [0.1578, -0.0449], 'seated': None}
+t=5.6 let_go {'gap_mm': 42.3, 'relaxed': False}
+t=7.3 step "open_lid" done {'dt': 6.93, 'tcp': [0.1225, -0.0314, 0.0814], 'track_mm': 34.6, 'gap_mm': 42.5}
+t=7.3 step "place_cube" begins
+t=7.3 look_moving {'left_s': 0.56, 'arm_points_dropped': 26490}
+t=7.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1308, -0.0344], 'top': 0.0626, 'length': 0.0926, 'width': 0.0589, 'n': 4744, 'knob_r': 0.0082, 'plate_top': 0.044, 'plate_r': 0.0627, 'shape': 'rect', 'face_deg': 69.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1053, -0.1533], 'top': 0.0206, 'length': 0.0221, 'width': 0.0209, 'n': 421, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.3 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.130, -0.034) at height 0.006 is taken: the brown lid (id 1) at (0.131, -0.034), 9.3 x 5.9 cm, top at 6.3 cm, reaches 9 mm into it; the nearest free spot is (0.100, -0.114). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=7.3 step "place_cube" FAILED: occupied {'dt': -0.0, 'tcp': [0.0499, 0.1246, 0.1637], 'track_mm': 14.3, 'gap_mm': 26.7}
+```
+
+Practice scene 2: failure dropped; scorer: {"attempts_pick":1,"sim_time_s":4.21,"block_in":false,"lid_deg":20.5}
+Trace of your run (11 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'blue', 'center': [0.1234, -0.04], 'top': 0.0461, 'length': 0.092, 'width': 0.0629, 'n': 4895, 'knob_r': 0.0075, 'plate_top': 0.0415, 'plate_r': 0.0659, 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.1098], 'top': 0.0232, 'length': 0.0273, 'width': 0.0246, 'n': 391, 'shape': 'square', 'face_deg': 22.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15606}
+t=0.4 step "perception" done {'dt': 0.08, 'u_depth': [0.9304, -0.3665], 'hinge_xy': [0.1527, -0.0515], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (15 mm across), 14 mm deep, over its middle: it hangs level (risk 0.1 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 338.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 15.0, 'track_err_mm': None}
+t=3.7 move_warning {'what': 'move_object', 'worst_ik_mm': 5.2, 'target': [0.1235, -0.04, 0.08]}
+t=4.2 check_holding {'ok': False, 'gap_mm': 11.0, 'gap_at_grasp_mm': 15.7, 'margin_mm': -0.0, 'track_mm': 1.6}
+t=4.2 refusal {'what': 'put', 'label': 'dropped', 'detail': 'the part was no longer in the jaw after the carry'}
+t=4.2 step "open_lid" FAILED: dropped {'dt': 3.83, 'tcp': [0.1461, -0.0489, 0.1039], 'track_mm': 0.6, 'gap_mm': 11.0}
+```
+
+Practice scene 3: failure occupied; scorer: {"attempts_pick":1,"sim_time_s":7.56,"block_in":false,"lid_deg":60.3}
+Trace of your run (18 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1277, -0.0469], 'top': 0.056, 'length': 0.0931, 'width': 0.0594, 'n': 4933, 'knob_r': 0.0073, 'plate_top': 0.0449, 'plate_r': 0.0636, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1176, 0.0571], 'top': 0.024, 'length': 0.0264, 'width': 0.0237, 'n': 412, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15605}
+t=0.4 step "perception" done {'dt': 0.08, 'u_depth': [0.9272, -0.3746], 'hinge_xy': [0.1553, -0.0581], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (15 mm across), 15 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 338.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 14.7, 'track_err_mm': None}
+t=4.2 check_holding {'ok': True, 'gap_mm': 16.2, 'gap_at_grasp_mm': 16.0, 'margin_mm': 5.5, 'track_mm': 1.4}
+t=4.8 lower {'target': [0.1553, -0.0581, 0.062], 'drop_mm': 18.0, 'T': 0.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 23.2}
+t=4.8 put {'place': 'at', 'xy': [0.1553, -0.0581], 'seated': None}
+t=5.6 let_go {'gap_mm': 40.3, 'relaxed': False}
+t=7.6 step "open_lid" done {'dt': 7.18, 'tcp': [0.1582, -0.059, 0.1133], 'track_mm': 0.8, 'gap_mm': 40.5}
+t=7.6 step "place_cube" begins
+t=7.6 look_moving {'left_s': 0.53, 'arm_points_dropped': 24803}
+t=7.6 rest_is_a_part {'beside': 'the block (id 0) at (0.177, -0.065)', 'found': ['the tray (id 0) at (0.127, -0.052)']}
+t=7.6 see {'n': 4, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.1599, -0.0586], 'top': 0.0958, 'length': 0.097, 'width': 0.027, 'n': 2713, 'on': 3, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'brown', 'center': [0.1767, -0.065], 'top': 0.0497, 'length': 0.098, 'width': 0.0054, 'n': 984, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 4, 'kind': 'tray', 'color': 'brown', 'center': [0.1274, -0.0523], 'top': 0.0419, 'length': 0.0971, 'width': 0.0446, 'n': 1146, 'inside_size': [0.041, 0.098]}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1175, 0.0568], 'top': 0.0233, 'length': 0.0269, 'width': 0.0241, 'n': 405, 'shape': 'square', 'face_deg': 22.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.6 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.128, -0.047) at height 0.006 is taken: the brown tray (id 4) at (0.127, -0.052), 9.7 x 4.5 cm, top at 4.2 cm, reaches 9 mm into it; the nearest free spot is (0.168, 0.033). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=7.6 step "place_cube" FAILED: occupied {'dt': -0.0, 'tcp': [0.0312, 0.1241, 0.1459], 'track_mm': 7.3, 'gap_mm': 24.4}
+```
+Budget left: 5 tests, 5 submissions, 9 replies.

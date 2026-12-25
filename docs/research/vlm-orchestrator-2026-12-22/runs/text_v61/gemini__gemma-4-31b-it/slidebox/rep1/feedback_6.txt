@@ -1,0 +1,51 @@
+Your ACTION line stood inside the code block; it was read and taken out. Put it after the block.
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError('slide: feature must be one of protrusions(part)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    res, why = slide(r, lid, feature, distance=0.09)
+               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 3719, in slide
+    raise TypeError('slide: feature must be one of protrusions(part)')
+TypeError: slide: feature must be one of protrusions(part)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError('slide: feature must be one of protrusions(part)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    res, why = slide(r, lid, feature, distance=0.09)
+               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 3719, in slide
+    raise TypeError('slide: feature must be one of protrusions(part)')
+TypeError: slide: feature must be one of protrusions(part)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError('slide: feature must be one of protrusions(part)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 63, in run
+    res, why = slide(r, lid, feature, distance=0.09)
+               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 3719, in slide
+    raise TypeError('slide: feature must be one of protrusions(part)')
+TypeError: slide: feature must be one of protrusions(part)
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 4 tests, 5 submissions, 9 replies.

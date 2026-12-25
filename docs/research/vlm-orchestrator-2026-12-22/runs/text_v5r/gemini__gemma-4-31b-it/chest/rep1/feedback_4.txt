@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.53,"block_in":false,"lid_deg":-1.1}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception_initial" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628}, {'id': 2, 'kind': 'block', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "perception_initial" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -14.8, 'turn_deg': 0.0}
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0161, 'width_from_gap_mm': 16.7, 'planned_width_mm': 16.6, 'track_err_mm': None}
+t=3.5 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 63.8, 'worst_rot_deg': 85.0, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 64 mm / 85 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.5 reorient_failed_trying_smaller {}
+t=3.5 reorient {'ok': False, 'angle_deg': 45.0, 'worst_ik_mm': 33.8, 'worst_rot_deg': 26.0, 'why': "the arm cannot follow the turn of 45 deg here: it misses the path by 34 mm / 26 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.5 step "open_lid" FAILED: unreachable {'dt': 3.15, 'tcp': [0.1163, -0.0307, 0.0782], 'track_mm': 6.2, 'gap_mm': 16.2}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.25,"block_in":false,"lid_deg":15.8}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception_initial" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1234, -0.04], 'top': 0.0461, 'length': 0.092, 'width': 0.0629, 'n': 4895, 'knob_r': 0.0075, 'plate_top': 0.0415, 'plate_r': 0.0659}, {'id': 2, 'kind': 'block', 'center': [0.1427, 0.1098], 'top': 0.0232, 'length': 0.0273, 'width': 0.0246, 'n': 391, 'shape': 'square', 'face_deg': 22.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15606}
+t=0.4 step "perception_initial" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -17.9, 'turn_deg': 0.0}
+t=3.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 15.0, 'track_err_mm': None}
+t=3.2 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 54.8, 'worst_rot_deg': 85.0, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 55 mm / 85 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.2 reorient_failed_trying_smaller {}
+t=3.2 reorient {'ok': False, 'angle_deg': 45.0, 'worst_ik_mm': 31.9, 'worst_rot_deg': 27.0, 'why': "the arm cannot follow the turn of 45 deg here: it misses the path by 32 mm / 27 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.2 step "open_lid" FAILED: unreachable {'dt': 2.87, 'tcp': [0.1187, -0.0386, 0.0757], 'track_mm': 2.6, 'gap_mm': 15.6}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.32,"block_in":false,"lid_deg":17.1}
+Trace of your run (10 logged events):
+```
+t=0.3 step "perception_initial" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1277, -0.0469], 'top': 0.056, 'length': 0.0931, 'width': 0.0594, 'n': 4933, 'knob_r': 0.0073, 'plate_top': 0.0449, 'plate_r': 0.0636}, {'id': 2, 'kind': 'block', 'center': [0.1176, 0.0571], 'top': 0.024, 'length': 0.0264, 'width': 0.0237, 'n': 412, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15605}
+t=0.4 step "perception_initial" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -20.2, 'turn_deg': 0.0}
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 14.7, 'track_err_mm': None}
+t=3.3 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 61.5, 'worst_rot_deg': 84.8, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 61 mm / 85 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.3 reorient_failed_trying_smaller {}
+t=3.3 reorient {'ok': False, 'angle_deg': 45.0, 'worst_ik_mm': 29.4, 'worst_rot_deg': 22.9, 'why': "the arm cannot follow the turn of 45 deg here: it misses the path by 29 mm / 23 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.3 step "open_lid" FAILED: unreachable {'dt': 2.94, 'tcp': [0.1223, -0.0451, 0.0785], 'track_mm': 1.9, 'gap_mm': 16.0}
+```
+Budget left: 7 tests, 5 submissions, 11 replies.
