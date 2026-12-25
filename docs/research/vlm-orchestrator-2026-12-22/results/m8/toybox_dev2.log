@@ -9,3 +9,5 @@ seed 98107: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.2 
 seed 98108: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.4 box_shift_mm 4.1 sim_time_s 28.14
 seed 98109: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 4.4 sim_time_s 27.84
 seed 98110: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.6 box_shift_mm 4.1 sim_time_s 27.75
+seed 98111: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.2 box_shift_mm 3.1 sim_time_s 28.41
+seed 98112: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.4 box_shift_mm 1.6 sim_time_s 28.38
