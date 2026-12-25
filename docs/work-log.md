@@ -6461,3 +6461,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   success, no forbidden file read. `sealed/m8_tasks/`: manifest verified, **not opened by me**; it stays closed until v6.1 is frozen.
 - The builder called the scene sampler over the old final seeds of three tasks (nothing simulated or viewed). Finals moved to +300..399 for all four (PLAN.md, `run_vlm.py`).
 - [M] Gate dev1 on v6.1 ended 240/240, but on mixed versions: does not count. Gate dev2 on 845d47ab is running.
+
+## 2026-12-25 10:50 UTC — M8 step 0 done: library v6.1 frozen (simulation, this container, $0)
+- [M] Gate `gates8.sh dev2 100`, 4 lanes, one version (md5 of `lib61/__init__.py` 8243954a): **240/240** on development scenes +100..119. Output `results/m8/*_dev2`.
+- [M] H27 holds: `lost8.sh lib61 v61b rep2|rep4`: lid lost in 0 and 0 of 40 scenes (v6: 11 and 12); success of Gemma's unchanged programs 39/40 and 39/40 (v6: 25 and 0).
+  These are development scenes the fixes were made on. Nudge test (`probes/lidtest8.py 98100 98110`): 0 wrong of 30 looks.
+- **Frozen**: hashes of library, document, control library, robot, runner, driver and my programs in `results/m8/freeze.sha256` (28 files). Next, once: fresh scenes +340..359.

@@ -2,8 +2,9 @@
 
 
 ## 2026-12-25 09:58 UTC: milestone 8 running (owner's go-ahead)
-- Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 8". Now: library v6.1 (`lib61/`) on development scenes, and a separate agent building four sealed
-  tasks in `sealed/m8_tasks/` (**do not open that folder** before v6.1 is frozen). Then 24 Gemma sessions. No rental.
+- Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 8". Library v6.1 (`lib61/`) is **frozen**
+  (`results/m8/freeze.sha256`; 240/240 on development scenes), fresh check running (`gates8.sh fresh 340`). Four sealed tasks are built (`sealed/m8_tasks/`).
+  Next: check their texts against the code, write `m8_tasks.json` and `specs8/`, then `drive_m8.py` (24 Gemma sessions). No rental.
 
 ## 2026-12-25 09:55 UTC: milestone 7 done; milestone 8 waits for the owner's go-ahead
 - [M] Simulation, library v6 (`docs/research/vlm-orchestrator-2026-12-22/lib6/`, frozen at 9560596d), smooth robot. My own programs on fresh scenes: 238/240; the four

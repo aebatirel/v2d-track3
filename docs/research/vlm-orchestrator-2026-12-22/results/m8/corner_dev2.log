@@ -17,3 +17,26 @@ seed 87115: OK  back_gap_mm 1.5 side_gap_mm 0.7 box_turn_deg 0.4 small_on True s
 seed 87116: OK  back_gap_mm 0.9 side_gap_mm 0.4 box_turn_deg 0.3 small_on True small_off_mm 2.0 sim_time_s 21.69
 seed 87117: OK  back_gap_mm 0.3 side_gap_mm 1.2 box_turn_deg 0.1 small_on True small_off_mm 1.1 sim_time_s 21.01
 seed 87118: OK  back_gap_mm 2.3 side_gap_mm 2.2 box_turn_deg 1.1 small_on True small_off_mm 1.7 sim_time_s 20.92
+seed 87119: OK  back_gap_mm 0.1 side_gap_mm 0.0 box_turn_deg 0.1 small_on True small_off_mm 1.2 sim_time_s 21.78
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 127.7,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/corner.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs61/corner.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 87100
+ }
+}
