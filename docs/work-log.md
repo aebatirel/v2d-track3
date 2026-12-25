@@ -6379,3 +6379,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   spot was taken); in the fifth the program had put a pillar 3 mm from the other and toppled it. New: a `tight_place` event in the trace when less than
   8 mm are free beside a neighbour (it names that pillar in this scene).
 - Running: `bash gates7.sh dev3 100` in 4 lanes on lib6 md5 65115a50 (freeze candidate).
+
+## 2026-12-25 08:45 UTC — M7: gate dev3 240/240, library v6 FROZEN
+- [M] `bash gates7.sh dev3 100` (12 programs x 20 development scenes, smooth robot, simulation, this container, code 3d9432cb): 240/240.
+  Output `results/m7/*_dev3`. Hashes of library, document, robot, runner and programs: `results/m7/freeze.sha256`.
+- Next, once: `bash gates7.sh fresh 320` in 4 lanes (scenes +320..339, never used), then `swap7.sh` (+400..499).
