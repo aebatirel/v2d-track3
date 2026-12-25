@@ -1,0 +1,42 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x unreachable
+
+Development scene 84100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"block_in":false,"lid_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1277, -0.0413], 'top': 0.0576, 'length': 0.0835, 'width': 0.0596, 'n': 4282, 'knob_r': 0.0075, 'plate_top': 0.0423, 'plate_r': 0.0613}, {'id': 2, 'kind': 'block', 'center': [0.1426, 0.0603], 'top': 0.0195, 'length': 0.0227, 'width': 0.0202, 'n': 299, 'shape': 'square', 'face_deg': 28.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15494}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -17.9, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.121, -0.039, 0.134), 12.7 cm from the base and 13.4 cm high, and misses it by 41 mm / 16 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.121, -0.039, 0.134), 12.7 cm from the base and 13.4 cm high, and misses it by 41 mm / 16 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Development scene 84101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"block_in":false,"lid_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1253, -0.0117], 'top': 0.0466, 'length': 0.0914, 'width': 0.0591, 'n': 4244, 'knob_r': 0.0074, 'plate_top': 0.0416, 'plate_r': 0.0632}, {'id': 2, 'kind': 'block', 'center': [0.1014, 0.0866], 'top': 0.023, 'length': 0.0264, 'width': 0.0248, 'n': 429, 'shape': 'square', 'face_deg': -15.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15891}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -5.3, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.118, -0.011, 0.132), 11.8 cm from the base and 13.2 cm high, and misses it by 40 mm / 16 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.118, -0.011, 0.132), 11.8 cm from the base and 13.2 cm high, and misses it by 40 mm / 16 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Development scene 84102: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"block_in":false,"lid_deg":-0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1279, -0.0638], 'top': 0.06, 'length': 0.0883, 'width': 0.0614, 'n': 5035, 'knob_r': 0.0079, 'plate_top': 0.0441, 'plate_r': 0.0635}, {'id': 2, 'kind': 'block', 'center': [0.0762, -0.1756], 'top': 0.0215, 'length': 0.023, 'width': 0.0223, 'n': 521, 'shape': 'square', 'face_deg': -11.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15418}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -26.5, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.121, -0.060, 0.137), 13.5 cm from the base and 13.7 cm high, and misses it by 43 mm / 17 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.121, -0.060, 0.137), 13.5 cm from the base and 13.7 cm high, and misses it by 43 mm / 17 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 2 submissions, 2 replies.

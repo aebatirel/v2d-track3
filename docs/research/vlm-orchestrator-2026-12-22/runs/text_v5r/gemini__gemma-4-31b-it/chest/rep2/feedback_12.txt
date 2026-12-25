@@ -1,0 +1,43 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x crash, 1 x unreachable
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    place_for_pick = place_at(lid.knob.center, z=lid.knob.top, hover=0.06)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 684, in place_at
+    hover = _num(hover, 'hover', z, 0.35, 'm', f'{z + 0.02:.2f}-{z + 0.08:.2f}', hint='hover is a height (m above '
+                 'the table) for the part\'s underside during the carry, at least z')
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 1390, in _num
+    raise ValueError(msg)
+ValueError: hover=0.06 is outside its range: it is in m, usually 0.08-0.14, and must be within 0.0609875 to 0.35. hover is a height (m above the table) for the part's underside during the carry, at least z
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 58, in run
+    place_for_pick = place_at(lid.knob.center, z=lid.knob.top, hover=0.06)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 684, in place_at
+    hover = _num(hover, 'hover', z, 0.35, 'm', f'{z + 0.02:.2f}-{z + 0.08:.2f}', hint='hover is a height (m above '
+                 'the table) for the part\'s underside during the carry, at least z')
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 1390, in _num
+    raise ValueError(msg)
+ValueError: hover=0.06 is outside its range: it is in m, usually 0.08-0.14, and must be within 0.0635938 to 0.35. hover is a height (m above the table) for the part's underside during the carry, at least z
+```
+
+Development scene 84101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.15,"block_in":false,"lid_deg":16.2}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1253, -0.0117], 'top': 0.0466, 'length': 0.0914, 'width': 0.0591, 'n': 4244, 'knob_r': 0.0074, 'plate_top': 0.0416, 'plate_r': 0.0632}, {'id': 2, 'kind': 'block', 'center': [0.1014, 0.0866], 'top': 0.023, 'length': 0.0264, 'width': 0.0248, 'n': 429, 'shape': 'square', 'face_deg': -15.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15891}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -5.3, 'turn_deg': 0.0}
+t=3.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0153, 'width_from_gap_mm': 15.8, 'planned_width_mm': 14.8, 'track_err_mm': None}
+t=3.1 reorient {'ok': False, 'angle_deg': -70.0, 'worst_ik_mm': 130.8, 'worst_rot_deg': 92.2, 'why': "the arm cannot follow the turn of -70 deg here: it misses the path by 131 mm / 92 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.1 step "open_lid" FAILED: unreachable {'dt': 2.77, 'tcp': [0.1258, -0.0119, 0.0753], 'track_mm': 8.0, 'gap_mm': 15.3}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.

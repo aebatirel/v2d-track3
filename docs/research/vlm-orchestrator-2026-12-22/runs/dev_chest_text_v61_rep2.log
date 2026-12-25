@@ -31,3 +31,7 @@
 [gemini/gemma-4-31b-it chest text_v61 rep2] reply 13: calling the model
   reply 13: TEST 0/3  tokens in 16609 out 3731
 [gemini/gemma-4-31b-it chest text_v61 rep2] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 18613 out 6718
+[gemini/gemma-4-31b-it chest text_v61 rep2] reply 15: calling the model
+  reply 15: SUBMIT 0/20  tokens in 18909 out 5883
+done: 10 tests, 2 submissions, best reply 15
