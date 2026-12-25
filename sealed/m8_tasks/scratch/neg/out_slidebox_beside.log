@@ -1,0 +1,29 @@
+seed 89101: dropped  lid_open_mm -0.1 block_where table block_off_mm 50.0 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 30.68
+seed 89100: dropped  lid_open_mm -0.1 block_where table block_off_mm 49.2 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 30.93
+seed 89103: dropped  lid_open_mm 0.2 block_where table block_off_mm 50.6 block_tilt_deg 0.0 box_shift_mm 0.9 sim_time_s 31.88
+seed 89102: dropped  lid_open_mm -0.0 block_where table block_off_mm 51.5 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 31.41
+seed 89104: dropped  lid_open_mm -0.2 block_where table block_off_mm 49.2 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 30.82
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "dropped": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 4.2,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/slidebox_beside.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 89100
+ }
+}

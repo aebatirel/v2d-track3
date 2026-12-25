@@ -1,0 +1,29 @@
+seed 88100: knocked_jar  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 lid_off_mm 171.0 lid_dz_mm -35.3 lid_tilt_deg 0.0 jar_shift_mm 59.0 sim_time_s 5.4
+seed 88101: knocked_jar  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 lid_off_mm 144.7 lid_dz_mm -32.0 lid_tilt_deg 0.0 jar_shift_mm 59.0 sim_time_s 5.4
+seed 88102: knocked_jar  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 lid_off_mm 163.1 lid_dz_mm -32.8 lid_tilt_deg 0.0 jar_shift_mm 59.1 sim_time_s 5.4
+seed 88103: knocked_jar  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 lid_off_mm 194.3 lid_dz_mm -36.5 lid_tilt_deg 0.0 jar_shift_mm 58.6 sim_time_s 5.4
+seed 88104: knocked_jar  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 lid_off_mm 167.4 lid_dz_mm -33.3 lid_tilt_deg 0.0 jar_shift_mm 58.7 sim_time_s 5.4
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "knocked_jar": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 5.1,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/jar_push.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 88100
+ }
+}

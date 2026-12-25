@@ -1,0 +1,29 @@
+seed 84100: not_placed  block_in False lid_deg 0.0 sim_time_s 0.3
+seed 84101: not_placed  block_in False lid_deg 0.0 sim_time_s 0.3
+seed 84102: not_placed  block_in False lid_deg -0.0 sim_time_s 0.3
+seed 84103: not_placed  block_in False lid_deg 0.0 sim_time_s 0.3
+seed 84104: not_placed  block_in False lid_deg 0.0 sim_time_s 0.3
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "not_placed": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 1.4,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/noop.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 84100
+ }
+}

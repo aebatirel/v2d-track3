@@ -68,7 +68,7 @@ M4_TASKS = {'tower', 'drawer', 'sorter'}
 M5_TASKS = {'toybox', 'bridge', 'stove', 'corner'}
 SEALED8 = os.path.abspath(f'{HERE}/../../../sealed/m8_tasks')      # milestone 8; m8_tasks.json: {name: seed block}, written after the freeze
 M8_TASKS = json.load(open(f'{HERE}/m8_tasks.json')) if os.path.exists(f'{HERE}/m8_tasks.json') else {}
-SEEDS.update({t: dict(practice=b, dev=b + 100, final=b + 200) for t, b in M8_TASKS.items()})
+SEEDS.update({t: dict(practice=b, dev=b + 100, final=b + 300) for t, b in M8_TASKS.items()})     # finals +300: PLAN.md, milestone 8
 NEW_TASKS = M4_TASKS | M5_TASKS | set(M8_TASKS)                   # task modules outside the kit: run_trials4.py, sk = {}
 SEALED_DIR = {**{t: SEALED4 for t in M4_TASKS}, **{t: SEALED5 for t in M5_TASKS}, **{t: SEALED8 for t in M8_TASKS}}
 SPEC_DIR = {**{t: 'specs4' for t in M4_TASKS}, **{t: 'specs5' for t in M5_TASKS}, **{t: 'specs8' for t in M8_TASKS}}     # else specs3

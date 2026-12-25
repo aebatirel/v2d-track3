@@ -1,0 +1,30 @@
+seed 85100: upside_down  bottle_tilt_deg 180.0 bottle_off_mm 1.1 bottle_z_mm 88.1 cube_off_mm 138.2 sim_time_s 24.94
+seed 85101: upside_down  bottle_tilt_deg 180.0 bottle_off_mm 1.3 bottle_z_mm 98.6 cube_off_mm 130.1 sim_time_s 25.87
+seed 85103: upside_down  bottle_tilt_deg 180.0 bottle_off_mm 0.8 bottle_z_mm 93.6 cube_off_mm 140.2 sim_time_s 27.79
+seed 85102: fallen  bottle_tilt_deg 89.6 bottle_off_mm 113.2 bottle_z_mm 5.9 cube_off_mm 133.0 sim_time_s 29.43
+seed 85104: upside_down  bottle_tilt_deg 172.4 bottle_off_mm 12.6 bottle_z_mm 96.5 cube_off_mm 136.6 sim_time_s 26.19
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "fallen": 1,
+  "upside_down": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 6.9,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/bottle_flip.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 85100
+ }
+}

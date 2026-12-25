@@ -1,0 +1,22 @@
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 4.8,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_chest.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 84000
+ }
+}

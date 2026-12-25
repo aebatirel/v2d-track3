@@ -1,0 +1,25 @@
+seed 85000: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.2 bottle_z_mm -0.0 cube_off_mm 135.8 sim_time_s 26.5
+seed 85001: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.5 bottle_z_mm -0.0 cube_off_mm 129.2 sim_time_s 26.53
+seed 85002: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.2 bottle_z_mm -0.0 cube_off_mm 125.0 sim_time_s 27.56
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 5.2,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_bottle.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 85000
+ }
+}

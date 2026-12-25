@@ -6455,3 +6455,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] Their hint checked on this arm (dev1 and lid-count runs): commanded joint speed peaks at 4.34 rad/s, above `smooth6.py`'s own limit of 4.0 (`DQ_MAX`), because the limit is
   applied to each move and not to the sum of two that overlap. Acceleration spikes up to 396 rad/s2 for single ticks. Not changed now: both milestone-8 conditions run on this robot and
   milestones 6-7 were measured on it. **To fix before any run on a real arm.**
+
+## 2026-12-25 10:34 UTC — M8: the four sealed tasks are built and committed unread
+- Separate agent, brief `m8_task_builder_brief.md`. Its report: oracles 20/20 on each task's dev seeds (true poses, feasibility only), 0 of 130 wrong-program trials scored as a
+  success, no forbidden file read. `sealed/m8_tasks/`: manifest verified, **not opened by me**; it stays closed until v6.1 is frozen.
+- The builder called the scene sampler over the old final seeds of three tasks (nothing simulated or viewed). Finals moved to +300..399 for all four (PLAN.md, `run_vlm.py`).
+- [M] Gate dev1 on v6.1 ended 240/240, but on mixed versions: does not count. Gate dev2 on 845d47ab is running.

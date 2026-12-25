@@ -1,0 +1,24 @@
+{
+ "n": 20,
+ "successes": 18,
+ "success_rate": 0.9,
+ "wilson95": [
+  0.699,
+  0.9721
+ ],
+ "failures": {
+  "not_poured": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 105.5,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_jar.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 88100
+ }
+}

@@ -1,0 +1,42 @@
+seed 84100: OK  block_in True lid_deg -0.3 sim_time_s 27.11
+seed 84101: OK  block_in True lid_deg -0.3 sim_time_s 27.15
+seed 84102: OK  block_in True lid_deg -0.3 sim_time_s 27.32
+seed 84103: OK  block_in True lid_deg -0.3 sim_time_s 27.12
+seed 84104: OK  block_in True lid_deg -0.3 sim_time_s 27.74
+seed 84105: OK  block_in True lid_deg -0.3 sim_time_s 27.66
+seed 84106: OK  block_in True lid_deg -0.3 sim_time_s 27.65
+seed 84107: OK  block_in True lid_deg -0.3 sim_time_s 27.05
+seed 84109: OK  block_in True lid_deg -0.3 sim_time_s 27.56
+seed 84108: OK  block_in True lid_deg -0.3 sim_time_s 28.12
+seed 84111: OK  block_in True lid_deg -0.3 sim_time_s 27.19
+seed 84110: OK  block_in True lid_deg -0.3 sim_time_s 27.32
+seed 84112: OK  block_in True lid_deg -0.3 sim_time_s 27.58
+seed 84113: OK  block_in True lid_deg -0.3 sim_time_s 27.01
+seed 84114: OK  block_in True lid_deg -0.3 sim_time_s 27.19
+seed 84115: OK  block_in True lid_deg -0.3 sim_time_s 27.31
+seed 84116: OK  block_in True lid_deg -0.3 sim_time_s 27.41
+seed 84117: OK  block_in True lid_deg -0.3 sim_time_s 27.35
+seed 84118: OK  block_in True lid_deg -0.3 sim_time_s 27.62
+seed 84119: OK  block_in True lid_deg -0.3 sim_time_s 27.69
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 20.8,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_chest.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 84100
+ }
+}

@@ -482,6 +482,8 @@ Two near, two far, built by a separate agent with a fresh context from `m8_task_
 do). Change from the proposal: the builder works **while** I fix v6.1, as in milestone 5, not after the freeze. It never sees the library, I do not open
 its folder, and it is committed unread with a hash manifest; after the freeze I check texts and labels against the code before any model run.
 Seeds (practice / dev / final; 3, 20, 100 scenes): near 1 88000/88100/88200, near 2 89000/89100/89200, far 1 84000/84100/84200, far 2 85000/85100/85200.
+**Changed 2026-12-25, before the freeze and before any model run:** the finals use +300..399 for all four tasks instead of +200..299. The builder had called the scene sampler (no
+simulation, nothing viewed, output only "no failures") over the old final seeds of three tasks while checking it. New seeds cost nothing.
 
 ### Sessions
 Gemma 4 31B, task text only, protocol v3 (10 TESTs, 5 SUBMITs, at most 15 replies, best SUBMIT once on 100 final scenes). `text_v61`: library v6.1, smooth robot, tolerant

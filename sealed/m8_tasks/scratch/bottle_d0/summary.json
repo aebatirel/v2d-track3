@@ -1,0 +1,26 @@
+{
+ "n": 20,
+ "successes": 11,
+ "success_rate": 0.55,
+ "wilson95": [
+  0.3421,
+  0.7418
+ ],
+ "failures": {
+  "unreachable": 7,
+  "fallen": 1,
+  "off_coaster": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 29.4,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_bottle.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 85100
+ }
+}

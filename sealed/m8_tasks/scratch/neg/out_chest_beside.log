@@ -1,0 +1,29 @@
+seed 84101: dropped  block_in False lid_deg 0.0 sim_time_s 11.66
+seed 84100: dropped  block_in False lid_deg 0.0 sim_time_s 12.03
+seed 84102: dropped  block_in False lid_deg -0.0 sim_time_s 11.63
+seed 84103: dropped  block_in False lid_deg 0.0 sim_time_s 12.08
+seed 84104: dropped  block_in False lid_deg 0.0 sim_time_s 12.22
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "dropped": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 2.1,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/chest_beside.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 84100
+ }
+}

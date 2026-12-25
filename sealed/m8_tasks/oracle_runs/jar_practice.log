@@ -1,0 +1,25 @@
+seed 88000: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 1.1 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 33.27
+seed 88001: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.9 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 32.99
+seed 88002: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 33.04
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 16.6,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_jar.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 88000
+ }
+}

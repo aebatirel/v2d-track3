@@ -1,0 +1,29 @@
+seed 85101: fallen  bottle_tilt_deg 90.0 bottle_off_mm 121.2 bottle_z_mm 5.6 cube_off_mm 130.1 sim_time_s 26.63
+seed 85100: fallen  bottle_tilt_deg 100.8 bottle_off_mm 15.7 bottle_z_mm 17.7 cube_off_mm 138.2 sim_time_s 28.07
+seed 85102: fallen  bottle_tilt_deg 90.0 bottle_off_mm 125.3 bottle_z_mm 5.9 cube_off_mm 133.0 sim_time_s 26.16
+seed 85103: fallen  bottle_tilt_deg 90.0 bottle_off_mm 87.0 bottle_z_mm 5.0 cube_off_mm 140.2 sim_time_s 24.98
+seed 85104: fallen  bottle_tilt_deg 90.0 bottle_off_mm 130.6 bottle_z_mm 4.8 cube_off_mm 136.6 sim_time_s 29.15
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "fallen": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 7.0,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/bottle_half_pitch.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 85100
+ }
+}

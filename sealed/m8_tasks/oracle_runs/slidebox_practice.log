@@ -1,0 +1,25 @@
+seed 89000: OK  lid_open_mm -0.2 block_where pedestal block_off_mm 1.2 block_tilt_deg 0.0 box_shift_mm 1.2 sim_time_s 31.1
+seed 89001: OK  lid_open_mm -0.3 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 31.23
+seed 89002: OK  lid_open_mm -0.2 block_where pedestal block_off_mm 1.2 block_tilt_deg 0.0 box_shift_mm 1.9 sim_time_s 30.64
+{
+ "n": 3,
+ "successes": 3,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.4385,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 3.3,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/oracle_slidebox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 89000
+ }
+}

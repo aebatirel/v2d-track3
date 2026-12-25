@@ -1,0 +1,25 @@
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "lid_off": 1,
+  "not_seated": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 46.0,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/jar_lid_offset.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 88100
+ }
+}

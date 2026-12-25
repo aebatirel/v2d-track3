@@ -1,0 +1,29 @@
+seed 89101: box_moved  lid_open_mm 79.1 block_where box block_off_mm 143.8 block_tilt_deg 0.0 box_shift_mm 33.5 sim_time_s 11.78
+seed 89100: box_moved  lid_open_mm 83.4 block_where box block_off_mm 173.8 block_tilt_deg 0.0 box_shift_mm 45.3 sim_time_s 11.75
+seed 89102: box_moved  lid_open_mm 81.4 block_where box block_off_mm 156.1 block_tilt_deg 0.0 box_shift_mm 33.6 sim_time_s 11.79
+seed 89103: box_moved  lid_open_mm 74.9 block_where box block_off_mm 204.9 block_tilt_deg 0.0 box_shift_mm 33.2 sim_time_s 11.78
+seed 89104: box_moved  lid_open_mm 76.0 block_where box block_off_mm 141.3 block_tilt_deg 0.0 box_shift_mm 29.0 sim_time_s 11.68
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "box_moved": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 3.1,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/slidebox_yank.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 89100
+ }
+}

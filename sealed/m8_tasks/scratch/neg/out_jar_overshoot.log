@@ -1,0 +1,29 @@
+seed 88100: spilled  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 lid_off_mm 0.6 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 36.08
+seed 88101: spilled  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 lid_off_mm 1.0 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 35.5
+seed 88102: spilled  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 lid_off_mm 0.5 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 35.99
+seed 88103: spilled  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 lid_off_mm 1.4 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 36.36
+seed 88104: spilled  poured_frac 0.0 spilled_frac 1.0 left_frac 0.0 lid_off_mm 0.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 36.04
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "spilled": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 17.6,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/jar_overshoot.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 88100
+ }
+}

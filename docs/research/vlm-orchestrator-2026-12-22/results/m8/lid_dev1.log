@@ -16,3 +16,27 @@ seed 91114: OK  seat_offset_mm 2.7 seat_tilt_deg 0.0 aside_err_mm 2.8
 seed 91115: OK  seat_offset_mm 2.5 seat_tilt_deg 0.0 aside_err_mm 3.8
 seed 91116: OK  seat_offset_mm 1.9 seat_tilt_deg 0.0 aside_err_mm 2.2
 seed 91117: OK  seat_offset_mm 2.6 seat_tilt_deg 0.0 aside_err_mm 3.0
+seed 91118: OK  seat_offset_mm 1.0 seat_tilt_deg 0.0 aside_err_mm 3.3
+seed 91119: OK  seat_offset_mm 1.0 seat_tilt_deg 0.0 aside_err_mm 5.9
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 177.8,
+ "workers": 1,
+ "config": {
+  "task": "kit:lid",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs61/lid.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 91100
+ }
+}

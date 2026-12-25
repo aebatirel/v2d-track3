@@ -1,0 +1,29 @@
+seed 84101: not_closed  block_in True lid_deg 23.2 sim_time_s 27.15
+seed 84100: not_closed  block_in True lid_deg 24.0 sim_time_s 27.11
+seed 84102: not_closed  block_in True lid_deg 24.7 sim_time_s 27.32
+seed 84103: not_closed  block_in True lid_deg 24.0 sim_time_s 27.12
+seed 84104: not_closed  block_in True lid_deg 23.9 sim_time_s 27.74
+{
+ "n": 5,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.4345
+ ],
+ "failures": {
+  "not_closed": 5
+ },
+ "other_failures": [],
+ "wall_s_total": 5.9,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/sealed/m8_tasks/scratch/neg/chest_half_shut.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": true,
+  "seed0": 84100
+ }
+}
