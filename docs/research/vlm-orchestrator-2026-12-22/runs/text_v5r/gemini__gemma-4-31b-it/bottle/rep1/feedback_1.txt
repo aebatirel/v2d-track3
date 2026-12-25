@@ -1,0 +1,26 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":247.7,"bottle_z_mm":6.5,"cube_off_mm":1.0,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2061, -0.1478], 'top': 0.0301, 'length': 0.0584, 'width': 0.0517, 'n': 2371, 'knob_r': 0.0122, 'plate_top': 0.0087, 'plate_r': 0.0326}, {'id': 2, 'kind': 'block', 'center': [0.1413, 0.0537], 'top': 0.0289, 'length': 0.0758, 'width': 0.0228, 'n': 878, 'on': 3, 'shape': 'rect', 'face_deg': -86.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'center': [0.1427, 0.0432], 'top': 0.0212, 'length': 0.0964, 'width': 0.0298, 'n': 495, 'shape': 'rect', 'face_deg': -84.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15826}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":82.0,"bottle_z_mm":6.6,"cube_off_mm":0.8,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.2407, -0.0678], 'top': 0.0311, 'length': 0.0562, 'width': 0.0512, 'n': 1801, 'knob_r': 0.0128, 'plate_top': 0.0084, 'plate_r': 0.0317}, {'id': 2, 'kind': 'block', 'center': [0.1943, -0.0018], 'top': 0.0281, 'length': 0.0809, 'width': 0.0228, 'n': 1627, 'shape': 'rect', 'face_deg': 49.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15588}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.38,"bottle_tilt_deg":90.0,"bottle_off_mm":182.2,"bottle_z_mm":6.5,"cube_off_mm":1.7,"bottle_moved_mm":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.0986, -0.1184], 'top': 0.0293, 'length': 0.0744, 'width': 0.0228, 'n': 1273, 'on': 2, 'shape': 'rect', 'face_deg': 53.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1048, -0.1097], 'top': 0.0224, 'length': 0.0972, 'width': 0.0304, 'n': 703, 'shape': 'rect', 'face_deg': 53.5, 'sym_deg': 180}, {'id': 3, 'kind': 'lid', 'center': [0.2354, -0.0625], 'top': 0.0347, 'length': 0.055, 'width': 0.0502, 'n': 1761, 'knob_r': 0.0141, 'plate_top': 0.0093, 'plate_r': 0.0319}], 'skipped_hanging': 0, 'robot_points_dropped': 15690}
+t=0.4 step "perception" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

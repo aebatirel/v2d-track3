@@ -6478,3 +6478,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] `gates8.sh fresh 340`, 4 lanes, once, all hashes of `results/m8/freeze.sha256` unchanged afterwards: **238/240**, every task >= 19/20 (needed 18). Failures: toybox 98352
   and pour 90342, both `unreachable`. Same total as v6 on its fresh scenes. Output `results/m8/*_fresh`.
 - Started: `nohup setsid python3 -u drive_m8.py >> runs/m8_driver.log` (4 at a time, resumable) with `save_m8_runs.sh`. Tokens expected 7-8M, price unconfirmed.
+
+## 2026-12-25 12:40 UTC — M8: first 6 of 24 Gemma sessions scored (simulation, this container; tokens so far 1.11M in, 0.32M out, price unconfirmed)
+- Same run as the 10:59 entry (`drive_m8.py`, repo 368c828b, no aborts, frozen hashes unchanged). [M] Finals on 100 scenes each, one session per cell:
+  jar v6.1 **99**, v5r **98** (2 replies each); slidebox **0** and **0**; chest **0** and **0** (15 replies each).
+- Slidebox (near): the lid came open more than 70 mm only in single scenes; most runs miss the knob, cannot reach it, or do not find it again after a miss.
+- Chest (far): Gemma does grip the lid by its knob and lifts it to about 16 deg, then `reorient` refuses the turn ("reaches 80 of 90 deg ... raise `to` or turn less"),
+  in all 20 development scenes of the last SUBMIT on v6.1.
+- Too early for H24-H26 (1 of 3 sessions per cell, bottle unscored). So far v6.1 and v5r do not differ: jar is easy on both, the other two fail on both.
+  Whether the library can do slidebox and chest at all is not known until my own programs, after the 24 sessions.

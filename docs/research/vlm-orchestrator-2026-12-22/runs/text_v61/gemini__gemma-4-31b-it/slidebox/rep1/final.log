@@ -80,3 +80,47 @@ seed 89379: grasp_miss  lid_open_mm -0.9 block_where box block_off_mm 124.3 bloc
 seed 89381: unreachable  lid_open_mm -0.0 block_where box block_off_mm 148.3 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
 seed 89378: grasp_miss  lid_open_mm -0.4 block_where box block_off_mm 133.5 block_tilt_deg 0.0 box_shift_mm 3.4 sim_time_s 17.93
 seed 89380: perception  lid_open_mm 51.1 block_where box block_off_mm 126.4 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 5.73
+seed 89384: unreachable  lid_open_mm -0.0 block_where box block_off_mm 185.8 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89383: perception  lid_open_mm 41.5 block_where box block_off_mm 221.5 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 6.2
+seed 89386: unreachable  lid_open_mm -0.0 block_where box block_off_mm 167.7 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89382: perception  lid_open_mm 23.0 block_where box block_off_mm 180.1 block_tilt_deg 0.0 box_shift_mm 50.0 sim_time_s 11.38
+seed 89385: perception  lid_open_mm 43.1 block_where box block_off_mm 214.3 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 6.41
+seed 89387: unreachable  lid_open_mm -0.0 block_where box block_off_mm 218.6 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89390: unreachable  lid_open_mm -0.0 block_where box block_off_mm 183.1 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89391: unreachable  lid_open_mm -0.0 block_where box block_off_mm 122.7 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89388: grasp_miss  lid_open_mm -0.8 block_where box block_off_mm 108.4 block_tilt_deg 0.0 box_shift_mm 3.5 sim_time_s 17.15
+seed 89389: grasp_miss  lid_open_mm -0.9 block_where box block_off_mm 135.6 block_tilt_deg 0.0 box_shift_mm 3.9 sim_time_s 16.56
+seed 89392: perception  lid_open_mm 41.6 block_where box block_off_mm 138.6 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 5.67
+seed 89394: unreachable  lid_open_mm -0.0 block_where box block_off_mm 116.1 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89395: unreachable  lid_open_mm -0.0 block_where box block_off_mm 159.2 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89393: perception  lid_open_mm 29.6 block_where box block_off_mm 120.8 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 5.48
+seed 89399: unreachable  lid_open_mm -0.0 block_where box block_off_mm 126.9 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89396: perception  lid_open_mm 32.3 block_where box block_off_mm 214.5 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 6.06
+seed 89398: perception  lid_open_mm 38.4 block_where box block_off_mm 160.3 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 5.76
+seed 89397: perception  lid_open_mm 43.2 block_where box block_off_mm 111.0 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 5.89
+{
+ "n": 100,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.037
+ ],
+ "failures": {
+  "perception": 38,
+  "unreachable": 33,
+  "grasp_miss": 29
+ },
+ "other_failures": [],
+ "wall_s_total": 209.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/slidebox/rep1/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89300
+ }
+}
