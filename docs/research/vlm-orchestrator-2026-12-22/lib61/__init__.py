@@ -36,7 +36,11 @@ is taken is refused by name; the hand's fingers keep clear of the neighbours at 
 have a colour; an open box is a 'tray' with straight sides, a square lid has faces; things on a flat top are parts
 (`on`); `turn` (a knob) and `push` (a part too wide to grasp); the hanging part's look and the rack's gaps corrected.
 
-Everything from actions2 (and v1) stays available. See API_v6.md.
+v6.1 (milestone 8): a part that did not land where it was meant to (it slid, it leans on another) is looked for and found; points that
+belong to no part become a part or are logged; a carry that is out of reach at the height asked for goes lower; `push` always
+comes down from above; `scene.get` and `exclude=` take a part's id too.
+
+Everything from actions2 (and v1) stays available. See API_v61.md.
 
     from lib61 import *
 """
@@ -233,11 +237,14 @@ class Scene:
         """The largest part of that kind (any kind if None), or the nearest one to `near` (xy, or a Part) within
         `within` m. None if there is none. exclude: parts (of this look or an earlier one: a part keeps its id while
         it stays where it was) not to return."""
-        if isinstance(exclude, Part):
+        if isinstance(exclude, (Part, int, np.integer)):
             exclude = [exclude]
         ex = set()
         for e in exclude:
             if e is None:                     # v6: a part that was not found: nothing to exclude
+                continue
+            if isinstance(e, (int, np.integer)):          # v6.1: an id
+                ex.add(int(e))
                 continue
             if not isinstance(e, Part):
                 raise TypeError(f'exclude: a list of Parts, got a {type(e).__name__} in it')
@@ -252,9 +259,9 @@ class Scene:
         return c[0] if c else None
 
     def get(self, part):
-        """The same thing as `part` (a Part from an earlier look) in this look, or None (moved, or not seen)."""
-        _part(part, 'part')
-        return next((p for p in self.parts if p.id == part.id), None)
+        """The same thing as `part` (a Part from an earlier look, or its id) in this look, or None (moved, or not seen)."""
+        pid = part if isinstance(part, (int, np.integer)) and not isinstance(part, bool) else _part(part, 'part').id
+        return next((p for p in self.parts if p.id == pid), None)
 
 
 def _handle(o, rim):
@@ -2557,6 +2564,7 @@ def _xy(x, name='xy'):
 def _part(p, name='part'):
     if not isinstance(p, Part):
         what = 'a list' if isinstance(p, (list, tuple)) else type(p).__name__
+        what += ' (for the part with that id: scene.get(id))' if isinstance(p, (int, np.integer)) else ''
         raise TypeError(f'{name} must be a Part (from see(r): scene.find(kind) or one of scene.all(kind)), '
                         f'got {what}')
     return p
@@ -3039,6 +3047,7 @@ def _fit_front(Q, c, u, v, tcp_z):
         fit = np.polyfit(zs[ok], fs[ok], 1)
     bottom = z < z_low + 0.008
     return Rec(slope=float(fit[0]), front=float(fit[1]), z_low=z_low, across=float(np.median(qv[bottom])),
+               seen_width=float(np.ptp(np.percentile(qv, [1, 99]))),
                lean=float(np.arctan(fit[0])), n=int(len(Q)), Q=Q)
 
 
@@ -3047,7 +3056,8 @@ def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VI
     scene.P_all: the background) within `box` (along `axis`, across it; m) of `near` (xy), below the jaws and above
     z_min. Its face nearest the base along `axis` (a unit xy vector) is fitted as a line front + slope * z.
     Returns Rec(z_low (its lowest point), lean (rad: the face's tilt from vertical, > 0 leaning away along axis),
-    front (along axis from near, at z = 0), slope, across (its bottom's centre across axis from near), n) or None
+    front (along axis from near, at z = 0), slope, across (its bottom's centre across axis from near), seen_width (v6.1: across
+    axis; less than the part's width: something covers one side, and `across` is off by up to half of what is missing), n) or None
     if fewer than 40 points are seen. Logs 'look_held'."""
     c = _xy(near, 'near')
     u = _xy(axis, 'axis')

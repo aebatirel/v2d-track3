@@ -1,4 +1,4 @@
-# Action library v6: reference for writing SO-101 task programs
+# Action library v6.1: reference for writing SO-101 task programs
 
 A task program is one Python module with a function `run(r, sk, **options)`. It receives:
 
@@ -11,49 +11,36 @@ It returns `None` when it has done the task, or a short failure label (`'percept
 sensors.
 
 ```python
-from lib6 import *        # everything below (and the lower-level v2 names at the end)
+from lib61 import *        # everything below (and the lower-level v2 names at the end)
 ```
 
 ## The idea
 
-The library does the geometry; the program makes the task's decisions. It has two layers:
+The library does the geometry; the program makes the task's decisions. Two layers:
 
-- **task-level helpers** that do a whole placing or pouring (`place_in`, `place_on`, `place_in_slot`, `pour_plan`,
-  `place_in_gap`, ...), and
-- **generic primitives** they are built from, for tasks the helpers do not cover: seeing without the robot,
-  geometric queries (`outline_circle`, the `disc` and `rack` records), an edge pinch (`at='edge'`), turning the held
-  part about a horizontal axis (`reorient`), looking at the part in the jaws (`look_held`), lowering a part with
-  compliance (`lower`, `r.insert`). A program can combine them freely.
-
-What it can do beyond placing (each described below):
-- **push** a part over the table (`push`: flush against one or two walls, to a point, by a distance), for parts wider than
-  the jaws; **turn** a knob (`turn`: until its pointer faces a mark, or by an angle); **slide** a part by a knob on its side
-  (`slide`: a drawer);
-- lay things out: `place_beside` (a set gap between two parts), `place_across` (a plank over two supports), `place_aside`
-  (a free spot: the library checks the part's outline against everything it has seen);
-- put a piece through a **hole** it fits (`openings`, `fits`, `place_in_opening`), a board into a board's slot
-  (`place_in_slot`), a plate into a rack (`place_in_gap`), pour (`pour_plan`);
-- say how a part can be held and how safe that is (`grips`).
+- **task-level helpers** that do a whole action: place (`place_in`, `place_on`, `place_at`, `place_aside`: a free spot, `place_beside`: a
+  set gap between two parts, `place_across`: a plank over two supports), put a piece through a hole it fits (`openings`, `fits`,
+  `place_in_opening`), a board into a board's slot (`place_in_slot`), a plate into a rack (`place_in_gap`), pour (`pour_plan`), **push** a
+  part over the table (`push`), **turn** a knob (`turn`), **slide** a part by a knob on its side (`slide`: a drawer), say how a part can be
+  held (`grips`);
+- **generic primitives** for what no helper does (a part turned on its edge, tipped, levered): `outline_circle`, the parts' records, an edge
+  pinch (`at='edge'`), `reorient` (turn the held part about a horizontal axis), `look_held`, `lower`, `r.insert`, `let_go`,
+  `r.move_line`. Combine them freely.
 
 What it keeps track of:
-- a part's **identity** from look to look (`part.id`, `==`, `scene.get(part)`), also after `put` or `push` moved it; parts that
-  touch are told apart by the outlines seen before;
+- a part's **identity** from look to look (`part.id`, `==`, `scene.get(part)`), also after `put` or `push` moved it; parts that touch are told
+  apart by the outlines seen before, and a part that slid or fell off its place is found where it lies (event `landed_off`);
 - what stands **on** what (`part.on`): a block on a block, a knob and a coloured mark on a flat top;
-- the neighbours: `pick_for` keeps the fingers off them, `put` carries over them and refuses a taken place (`'occupied'`);
-- failure labels are **`Why`** strings with a `.detail` (what failed, where, by how much, what to change), and number
-  arguments are **range-checked** (a value in cm where metres are wanted, or in degrees where radians are, raises
-  `ValueError` saying so).
+- the neighbours: `pick_for` keeps the fingers off them, `put` carries over them and refuses a taken place (`'occupied'`).
 
 The steps of a program:
 
 1. **See:** `sc = see(r)` gives typed parts. Choose them by kind and relation (`sc.find('cup')`, the tray, the one
    nearest to something, its colour: `sc.find('mark', color='red')`).
-2. **Say where a part goes:** a `Place` (`place_in(container, part, ...)`, `place_on(base, part, ...)`,
-   `place_aside(r, part)`, `place_beside(r, base, part, gap=...)`, `place_across(a, b, plank)`, `place_at(xy, ...)`,
-   `place_in_slot(board, part, ...)`), with an orientation
-   goal if the task has one (`orient=('handle', 0.0)`: the handle ends pointing at +x; `orient=('axis', az)`: the
-   part's long axis ends along az). Or an action that is not a placing: `push(...)`, `turn(...)`, `slide(...)`
-   (each does the whole action and looks again), `pour_plan(source, target, ...)`.
+2. **Say where a part goes:** a `Place` (`place_in(container, part, ...)`, `place_on(base, part, ...)`, `place_aside(r, part)`, ...), with an
+   orientation goal if the task has one (`orient=('handle', 0.0)`: the handle ends pointing at +x; `orient=('axis', az)`: the part's long
+   axis ends along az). Or an action that is not a placing: `push(...)`, `turn(...)`, `slide(...)` (each does the whole action and looks
+   again), `pour_plan(source, target, ...)`.
 3. **Pick for that place:** `held, why = pick_for(r, part, place)`. The library searches the grasp (side, azimuth,
    height) so that every pose of the place is reachable with it, keeps the jaws clear of handles, and retries from
    the other side after looking again. If `held` is None, `why` is the label (`why.detail` says why).
@@ -61,15 +48,8 @@ The steps of a program:
    go, fold the arm away.
 5. **Check:** `check_in(r, kind, place)` looks again.
 
-For a step no helper does (a part turned on its edge, tipped, levered), use the primitives: e.g. `pick_for` to a
-`place_at`, then `reorient`, `look_held`, `lower` / `r.insert`, `let_go`.
-
-A request that cannot work (an orientation goal the part has no feature for, pouring from something that is not a
-cup, a board with no slot seen, a list where one part is needed, a vector where an angle is needed) raises
-`ValueError` or `TypeError` with a message that says what to use instead: read it in the traceback.
-
-Every function below lists what it **needs**, what it **does**, when it **ends**, how it is **checked** and its
-**failure labels**.
+A request that cannot work (an orientation goal the part has no feature for, a list where one part is needed, a value in cm or degrees)
+raises `ValueError` or `TypeError` with a message that says what to use instead: read it in the traceback.
 
 ## Conventions
 
@@ -79,11 +59,8 @@ Every function below lists what it **needs**, what it **does**, when it **ends**
 - The SO-101 grasps from above. Top-down poses near the table are reachable roughly 12-25 cm from the base axis.
 - The camera's calibration is off by a few mm and the depth is noisy: positions are typically 2-6 mm off.
 - Time limits: 60 s of simulated time per scene (`TimeoutError` past it), 180 s of computing time.
-- Failure labels from the library are `Why` objects: a `str` (`why == 'unreachable'`, `return why`) with
-  `why.detail`, a sentence saying what failed (e.g. which pose of the place the arm misses, where, and by how much)
-  and what to change. `Why(label, detail)` makes one.
-- Number arguments are checked against their range: out of range raises `ValueError` with the unit and a usual
-  value (e.g. `hover=4` where metres are wanted: "did you give cm?"; an angle over a full turn: "degrees?").
+- Failure labels from the library are `Why` objects: a `str` (`why == 'unreachable'`, `return why`) with `why.detail`, a sentence saying what
+  failed, where, by how much, and what to change.
 
 ## Seeing
 
@@ -99,7 +76,7 @@ Every function below lists what it **needs**, what it **does**, when it **ends**
 | `rack` | a base (footprint at least 8 cm on its short side, walls above 4 cm) with a row of at least 3 evenly spaced thin walls across it: a dish rack, a slotted holder | `rack`: see below |
 | `cup` | a round rim (radius 1.2-7.5 cm; at least 60 % of the top band's points within 4 mm of one circle) with a hollow inside: a cup, mug, bowl, pot without its lid | `rim`: `center`, `radius` (wall middle), `outer`, `height`; `handle`: `az` (its direction from the cup's centre), `reach` (beyond the outer wall), or None |
 | `lid` | a knob at least 8 mm above a plate more than twice its radius | `knob`: `center`, `radius`, `top`, `base_top` (the plate's top), `base_radius` |
-| `disc` | flat and round: top below 3 cm, 6-17 cm across, at least 70 % of its outline on one circle: a plate, a saucer, a coaster | `disc`: `center`, `radius` (outline), `inner_radius` (where its points stop inside: a well's floor can be below the camera's 6 mm cut), `brim` (`radius - inner_radius`), `top` (the brim's height), `profile` (rows `(r, z)`: median height by radius, 1 mm rings), `fit` |
+| `disc` | flat and round: top below 3 cm, 6-17 cm across, at least 70 % of its outline on one circle: a plate, a saucer, a coaster | `disc`: `center`, `radius` (outline), `inner_radius` (where its points stop inside), `brim` (`radius - inner_radius`), `top` (the brim's height), `profile` (rows `(r, z)`), `fit` |
 | `tray` | low (top < 4.5 cm), long (> 9 cm) and wider than 4 cm, with no round rim and no knob: a basket, a box | `inside`: `center` (xy, middle of the walls' top band), `size` (xy extent) |
 | `block` | anything else, also a wide flat slab or a big closed box | `box` (if its top face has straight sides or is round; see below) |
 | `wall` | one straight thin wall of a low fence of two or three (an L, a U): each wall is a part of its own | `box` |
@@ -108,22 +85,20 @@ Every function below lists what it **needs**, what it **does**, when it **ends**
 
 - **Every `Part` has every one of these attributes** (None where it does not apply): `kind`, `center` (xy; a cup's
   rim centre, a lid's knob centre, a tray's inside middle), `top` (a cup's rim height), `length`, `width`, `axis`
-  (xy unit vector of the long side), `az` (its azimuth, rad, in (-pi/2, pi/2]), `normal` (xy unit vector across
+  (xy unit vector of the long side), `az` (its azimuth, rad), `normal` (xy unit vector across
   the long side; a board's face normal), `radius` (cup: outer; lid: plate; else half the width), `n` (points), `P`
   (its points), `rim`, `handle`, `knob`, `board`, `inside`, `disc`, `rack` (the records in the table), `slot`
   (board: xy of the slot seen in its top edge), `gap` (board: width of that gap, m). The records read both ways:
-  `cup.rim['outer']` and `cup.rim.outer`. The `see` event in the trace prints the same names. A `Part` is one part:
-  `scene.all(kind)` is a list, `scene.find(kind)` one part or None. Also: `xyz` (`np.r_[center, top]`), `id`,
+  `cup.rim['outer']` and `cup.rim.outer`. Also: `xyz` (`np.r_[center, top]`), `id`,
   `on`, `box` (below), `color` (one of `COLORS`: black, grey, white, red, orange, yellow, green, blue, purple, pink, brown,
   beige: the name nearest to its median colour, and light or shadow can shift it by one name), `rgb`.
-- **Identity (`id`):** the same thing keeps its `id` in every later look while it stays where it was, and after
-  `put` set it down elsewhere (the highest part at the place gets it). `a == b` compares ids, also across looks;
-  `scene.get(part)` is the same thing in this look (or None: moved by something else, or not seen).
+- **Identity (`id`):** the same thing keeps its `id` in every later look, also where `put` set it down. `a == b` compares ids, also
+  across looks; `scene.get(part)` (or `scene.get(part.id)`) is the same thing in this look, or None: moved by something else, or not
+  seen. After a lid is lifted, the thing under it is a new part.
 - **Stacks:** a part standing on another is split from it: both are parts (the lower one a `block`), and the upper
   part's `on` is the lower part (None for parts on the table). A knob or a mark on a flat top is a part too (`on`: the
   slab). A place on a mark is a place on the slab there: `place_on(mark, part)`.
-- **Touching parts** are seen as one only if they touched from the start. Parts seen apart once stay apart.
-- **Hidden parts:** if the arm hides a part seen before, `see` waits and looks again.
+- **Touching parts** are seen as one only if they touched from the start.
 - An open box (four walls) is a `tray` whose `box` has its sides; `inside['floor']` is the floor's height seen in it.
 - **The `box` record** (blocks): the top face fitted with a rectangle (or a circle): `center` (xy), `top`, `size`
   (`(length, width)` of the top face, length >= width), `shape` (`'square'`, `'rect'` or `'round'`), `yaw` (rad: the
@@ -134,20 +109,15 @@ Every function below lists what it **needs**, what it **does**, when it **ends**
   `v` (across it); `length` (along `u`), `width`; `wall_top` (the outer walls' top; also the part's `top`), `floor`,
   `fin_top` (the inner walls' top, estimated 1 cm below `wall_top`), `pitch` (wall spacing), `fins` (xy of each
   inner wall), `slots` (xy of the middle of each gap, index 0 nearest the base along `u`), `occupied` (per gap: a
-  part already stands in it), `free` (indices of the free gaps, farthest from the base first), `standing` (parts
-  standing in it: `fin`, their position along `u` from `center` at the walls' top, and `lean_deg`), `top` (its
-  highest points, with what stands in it).
-- **Ends:** at once. **Check:** a `see` event in the log lists every part with its measurements.
+  part already stands in it), `free` (indices of the free gaps, farthest from the base first), `top` (its highest points, with what
+  stands in it).
+- The `see` event in the trace lists every part with its measurements.
 - `Scene`: `.parts` (largest first), `.all(kind=None, color=None)`, `.find(kind=None, near=None, within=None, exclude=(),
-  color=None)` (the
-  largest of that kind, or the nearest to `near` (xy or a Part) within `within` m; `exclude`: a Part or a list of
-  Parts, also from an earlier look; None if none), `.get(part)`, `.P`, `.rgb`. A kind not in `KINDS` raises
-  `ValueError` (parts are named by shape only: a cube, a cabinet and a marker are all `block`s).
+  color=None)` (one part, the largest of that kind, or the nearest to `near` (xy or a Part) within `within` m; `exclude`: a Part or a list
+  of Parts, also from an earlier look; None if none), `.get(part)`, `.P`, `.rgb`. Parts are named by shape only: a cube, a cabinet and a
+  marker are all `block`s.
 - Parts taller than `z_cut` are cut at that height (the folded arm can sit above them). `roi`: (x0, x1, y0, y1).
 - `sc.P_all`: every point of the look with the robot's dropped (no height cut): the background for `look_held`.
-
-`drop_robot(r, P)` → `(P without the robot's own points, how many were dropped)`. Only with the arm folded at
-home (else P unchanged): the arm's points could join a part's and move its centre.
 
 `outline_circle(part_or_points, c0=None)` → `Rec(center, radius, fit)` or None: the circle through the outermost
 point of each angular sector around the centre (xy); `fit` is the share of those outline points within 5 mm of the
@@ -164,7 +134,8 @@ the part has no such feature (`'faces'` on a round top needs no turn: `orient=No
 
 ## Places
 
-`Place`: `xy`, `z` (the reference point's height when set down), `hover` (its height for the carry across),
+`Place`: `xy`, `z` (the reference point's height when set down), `hover` (its height for the carry across; out of the arm's reach, `pick_for`
+lowers it as far as needed, to no less than 5 mm above what it passes over: event `carry_lower`),
 `clear` (`[(xy, radius, top)]` obstacles the carry passes over), `orient` (`(feature, az)` or None), `footprint`,
 `descent_speed`, `name`; `compliant` (the descent gives way sideways), `pads_above` (`pick_for` grips this
 high on the part), `look` (`put` looks at the hanging part over the place and centres it), `open_to` (how wide the
@@ -221,8 +192,7 @@ part's width + 0.006. `put` opens at least 4 mm wider than the jaws hold the par
     arm's base;
   - every pose of the place (with its orientation goal) is checked for reachability with that grasp; the grasp
     with the least wrist roll wins.
-  Then grasps (centring close, small lift). If the last look saw a part (other than this one) standing taller than
-  the grasp's approach, the arm first goes above the grasp at a safe height, so it does not sweep low over it.
+  Then grasps (centring close, small lift).
 - **Ends:** held, or after `retries` misses. **Check:** the jaw encoder (it stopped on the part) and the tracking
   error. On a miss it puts the part back down, opens, folds away, looks again (the part of the same kind nearest to
   where it was) and tries from the other side.
@@ -253,9 +223,8 @@ part's width + 0.006. `put` opens at least 4 mm wider than the jaws hold the par
   the pads' height on the part), `lever` (m from the grip to the part's middle), `risk` (0 safe .. 1 likely to slip or swing),
   `why` (one sentence). `pick_for(at='auto')` takes the first possible one, and the `grip` event in the trace says how the part
   is held and why. From the shape only: weight, friction, cracks and bending are not seen.
-- What makes a hold safe: deep pads on two flat or round sides, over the part's middle. Held off its middle, a part swings about
-  the grip; held by the fingertips it can slide out downwards. A plate can only be pinched at its brim (no finger fits under
-  the brim of a plate on the table), so stand it up while lifting: then the brim lies on the lower finger.
+- Safe: deep pads on two flat or round sides, over the part's middle. Held off its middle, a part swings about the grip; held by the
+  fingertips it can slide out. A plate can only be pinched at its brim: stand it up while lifting, then the brim lies on the lower finger.
 
 `put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)` → `None` or `Why('dropped')`
 - **Needs:** a part held by `pick_for` for this place.
@@ -275,12 +244,10 @@ part's width + 0.006. `put` opens at least 4 mm wider than the jaws hold the par
 `place_in_slot(board, part, thickness=None, align=None, profile=None, T=None, verify=True)` → `SlotPlace`
 - **Needs:** `board`: a `board` part whose slot is seen in its top edge (`board.slot` not None, else `ValueError`);
   `part`: a board standing on the table whose slot opens at its bottom edge.
-- **Does:** with `pick_for(r, part, sp)`: grips the part near its top edge, off centre (fingers clear of `board`),
-  jaws across its faces, every pose of the insertion reachable. With `put(r, held, sp)`: lifts it straight up,
-  carries it above the slot turned across `board` (90 degrees), holds it `align` above its seat, looks again and
-  corrects the offset, goes down (`profile` = (s, h_over_h0), its shape; `T` its duration, s) giving way sideways
-  and searching along `board`'s axis if held up, until its bottom edge reaches the table; releases; with `verify`,
-  checks the crossing with the camera and straightens it if it turned.
+- **Does:** with `pick_for(r, part, sp)`: grips the part near its top edge, off centre, jaws across its faces. With `put(r, held, sp)`:
+  carries it above the slot turned across `board` (90 degrees), looks again and corrects the offset, goes down (`profile` = (s, h_over_h0),
+  its shape; `T` its duration, s) giving way sideways and searching along `board`'s axis if held up, until its bottom edge reaches the
+  table; releases; with `verify`, checks the crossing with the camera and straightens it if it turned.
 - `thickness`: the boards' thickness (give the task's value). `align`: default the board's height.
 - **Ends:** with the arm folded. **Check:** `aligned`, `put` (`held_up`, `searches`), `crossing` events.
   **Label** (from `put`): `'dropped'`. The camera check after the release is logged (`crossing`), not judged.
@@ -326,8 +293,6 @@ tilt0=None)` → `None`, `'unreachable'` or `'dropped'`
 - **Check:** the whole motion is solved before it starts: `'unreachable'` if any pose is off by more than 4 mm or
   3.4 degrees, or the turn cannot finish above `keep_above` (nothing has moved then). `'dropped'` if the jaw lost
   the part. Logs `reorient` (angle, end, time, tracking).
-- The part's shape in the hand is known from its points as seen before the grasp, shifted by where the jaws
-  actually closed.
 
 ## Looking at the held part
 
@@ -339,10 +304,10 @@ tilt0=None)` → `None`, `'unreachable'` or `'dropped'`
   unit xy vector) as a line `front + slope * z`.
 - **Returns:** `Rec(z_low` (its lowest point's height), `lean` (rad: that face's tilt from vertical, > 0 leaning
   away along `axis`), `front` (along `axis` from `near`, at z = 0), `slope`, `across` (the middle of its bottom
-  across `axis`, from `near`), `n` (points), `Q` (the points)`)`, or None if fewer than 40 points or too few heights
-  are seen. Logs `look_held`.
-- Use it to correct a lean or an offset (`reorient` by `-lean`, a `r.move_line` by the offset) before a tight
-  descent.
+  across `axis`, from `near`), `seen_width` (across `axis`; less than the part's width: the hand covers one side, and `across` is off by up
+  to half of what is missing), `n` (points), `Q` (the points)`)`, or None if fewer than 40 points or too few heights are seen (it needs a part
+  that hangs at least 4 cm below the TCP). Logs `look_held`.
+- Use it to correct a lean (`reorient` by `-lean`) or an offset (`r.move_line`) before a tight descent.
 
 ## A thin part into a gap between walls
 
@@ -350,15 +315,11 @@ tilt0=None)` → `None`, `'unreachable'` or `'dropped'`
 look=True)` → `GapPlace`
 - **Needs:** `holder`: a `rack` part with a free gap (else `ValueError`); `part`: a `disc` lying flat on the table
   (a board goes into a board's slot with `place_in_slot`).
-- **Does:** with `pick_for(r, part, gp)`: an edge pinch (`at='edge'`) at the side for which the standing poses over
-  the gap are reachable, trying the free gaps farthest first (the hand then never reaches over a part already
-  standing there), and swings out from home inside the holder's near edge. With `put(r, held, gp)`: takes a
-  background look, stands the part up on its edge while lifting it (`reorient` about the grip to pi/2, its lowest
-  point kept 1.5 cm off the table), carries it on an arc over the holder (its bottom `enter_clear` part diameters
-  above the walls), goes down above the gap (bottom `hover_clear` diameters above the inner walls), looks at the
-  hanging part twice (`look_held`) and corrects its lean and its offset along and across the row, goes down into the
-  gap at `descent_speed` giving way sideways and searching along the row if held up, waits `wait`, stops pushing,
-  opens, steps the inner pad off the part, backs out towards the base, rises and folds the arm away.
+- **Does:** with `pick_for(r, part, gp)`: an edge pinch (`at='edge'`) from which a free gap is reachable, trying the farthest first. With
+  `put(r, held, gp)`: stands the part up on its edge while lifting it (`reorient` to pi/2), carries it over the holder (its bottom
+  `enter_clear` part diameters above the walls), stops above the gap (`hover_clear` diameters above the inner walls), looks at the hanging
+  part twice (`look_held`) and corrects its lean and offset, goes down into the gap at `descent_speed` giving way sideways and searching
+  along the row if held up, waits `wait`, lets go and backs out towards the base.
 - `index`: a gap of your choice (`holder.rack.slots[index]`, 0 nearest the base; `ValueError` if occupied).
   Defaults: `descent_speed` 0.067 / `TIME_SCALE` m/s, `wait` 0.55 * `TIME_SCALE` s, the clearances from people
   putting dishes in a rack. Give the task's video numbers when it has them.
@@ -371,7 +332,7 @@ look=True)` → `GapPlace`
 - **Needs:** a part standing on the table, at most 5.5 cm tall (a taller one would be knocked over: pick it up), the arm folded.
   Give one goal: `against`: a wall (a `wall`, or a heavy block that stays put) or a list of two walls; or `to`: an xy point
   for the part's middle; or `distance` (m) with `az` (rad, the direction).
-- **Does:** comes down behind the part, pushes with both fingers spread on the middle of the face behind (a round part lies in
+- **Does:** comes down from above behind the part, pushes with both fingers spread on the middle of the face behind (a round part lies in
   their fork) at 3 cm/s, steps back, folds away, **looks again**, and pushes again until it is there. `against` lines a crooked
   square part up with the walls: first the wall straight ahead, then along it to the other.
 - **Returns:** `Rec(part` (as seen now: use this one afterwards), `gaps` (m, one per wall; about 2 mm accurate), `left` (m, to the
@@ -432,21 +393,16 @@ up), through a round hole by its diagonal.
 
 `slide(r, part, feature, distance, speed=0.03, stop_lag=0.003, look=True, roi=VIEW)` → `(Rec, None)` or `(None, Why)`
 - **Needs:** `feature` from `protrusions(part)` (or the `feature` a previous `slide` returned), the arm folded.
-- **Does:** looks again and finds the feature near where it was given (it may have moved since); comes in from
-  above; grasps it with the jaws closing along the face (pads centred on it, clear of the face); moves it
-  `distance` m along its normal (> 0 pulls it out, < 0 pushes it in) at `speed`, in 4 mm steps, straight along
-  that normal; stops early at resistance (the hand lags more than `stop_lag` and stops
-  advancing: an end stop, or something blocking); steps the fixed pad off, rises clear above the part's top and
-  folds the arm away. With `look`, looks again and finds the feature where it ended up (letting go can move a
-  drawer by up to a centimetre).
+- **Does:** looks again and finds the feature near where it was given; grasps it from above, jaws closing along the face; moves it
+  `distance` m along its normal (> 0 pulls it out, < 0 pushes it in) at `speed`; stops early at resistance (an end stop, or something
+  blocking); lets go, rises and folds the arm away. With `look`, looks again and finds the feature where it ended up.
 - **Returns:** `Rec(moved` (m along the normal, + = out: where the feature is seen afterwards; without `look`, how
   far the hand moved), `hand_moved`, `stopped` (`'distance'` or `'resistance'`), `direction` (xy), `feature` (where
   it is now: pass it to the next `slide`), `part` (the part in the new look, or None), `part_shift` (how far the
   part's far side moved, m), `scene` (the new look)`)`.
 - **Labels:** `'grasp_miss'`, `'unreachable'` (from the grasp of the feature). **Check:** `slide_refind`, `slide`
   (`moved_mm`, `stopped`, per-step lag), `slide_look` events.
-- To push it fully back in, give a distance a little beyond how far it is out (`-(out.moved + 0.01)`): it stops at
-  the end stop.
+- To push it fully back in: `-(out.moved + 0.01)`: it stops at the end stop.
 
 ## Watching what happens
 
@@ -472,7 +428,7 @@ Use these only when the parts above cannot say what the task needs.
 - Grasping: `plan_grasp(r, center, width, top, z=None, floor=0.0, ref=None, az=None, later=(), ...)`, `pose(p,
   turn=0, loose=False, tol=0.003)`, `pick(r, find, retries=2, ...)`, `grab(r, plan)`, `grasp_z(top, floor)`,
   `azimuths(xy, ...)`.
-- Seeing: `drop_robot(r, P)`, `outline_circle(...)` (above); `point(x, name)` (checks an xyz argument).
+- Seeing: `drop_robot(r, P)` → `(P without the folded arm's own points, how many)`.
 - Moving a held part: `carry(r, held, p, turn=None, height=None, clear=(), margin=0.01)`, `move_object(r, held, p,
   turn=None, T=None, speed=0.08)`, `follow_object(r, held, s, X, T, turn=None)`, `keep_above(X, regions)`,
   `video_path(...)`, `tilt_pose(at, theta, local, side)`, `lower(r, held, p, turn=None, speed=0.02, profile=None,
@@ -493,7 +449,7 @@ Return only `None` or a string label from `run`.
 ## Example (a part into a tray)
 
 ```python
-from lib6 import *
+from lib61 import *
 
 
 def run(r, sk):

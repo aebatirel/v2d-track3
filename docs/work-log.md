@@ -6430,3 +6430,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Change from the proposal: the builder works while v6.1 is made, as in milestone 5, not after its freeze. It cannot see the library; I do not open its folder.
 - Brief for the builder: `m8_task_builder_brief.md` (committed before the agent starts). Seeds: 88000, 89000, 84000, 85000 blocks.
 - Cost: about 7-8M Gemma tokens (estimate), price unconfirmed, known to the owner. No rental.
+
+## 2026-12-25 10:11 UTC — M8 step 0: library v6.1 written, runner ready
+- [M] Baseline on v6 (`lost8.sh lib6 v6 rep2|rep4`, toybox +100..139, this container, simulation): lid lost in 11 and 12 of 40 scenes; success 25/40 and 0/40.
+- `lib61/` against v6: a part that landed off its place is searched for (its known surface fitted to the picture, up to 3.5 cm; event `landed_off`) and keeps what it is;
+  points outside a part's outline that reach the table become a part (`rest_is_a_part`) or are logged (`unexplained_points`); `push` always comes down from above;
+  a carry out of reach goes lower by itself (`carry_lower`, at least 5 mm above what it passes); `sc.get` and `exclude=` take ids; `look_held` returns `seen_width`.
+- [M] `look_held` on this arm (rack, 6 dev scenes, 12 looks, `probes/heldrack8.py`): `across` off by at most 2.9 mm; the library acts only above 3 mm. The 6-12 mm of the
+  UR5e session did not show here; it only measures parts that hang more than 3 cm below the TCP.
+- Not fixed, on purpose: the dish rack missed in 2 of 100 scenes. Plates standing in it hide its walls (`94419`, `94422`); a fix would touch only racks.
+- Document `lib61/API_v61.md`: 38,137 characters (v6 41,340; limit 38,220), every call checked to exist (`probes/apicheck8.py`).
+- Runner: conditions `text_v61` and `text_v5r`, offline loop with a stand-in model passed for both (`probes/fake_runner8.py`). Driver `drive_m8.py`.

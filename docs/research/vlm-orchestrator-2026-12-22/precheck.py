@@ -239,7 +239,7 @@ def _audit(root):
     rows = []
     for p in sorted(glob.glob(os.path.join(root, 'runs', '*', '*', '*', 'rep*', 'program_*.py'))):
         cond = p.split(os.sep)[-5]
-        lib = {'text_v4': 'lib4', 'text_v5': 'lib5', 'text_v4c': 'lib4', 'text_v6': 'lib6'}.get(cond, 'lib3')
+        lib = {'text_v4': 'lib4', 'text_v5': 'lib5', 'text_v4c': 'lib4', 'text_v6': 'lib6', 'text_v61': 'lib61', 'text_v5r': 'lib5'}.get(cond, 'lib3')
         src = open(p).read()
         if f'from {lib} import' not in src:
             continue

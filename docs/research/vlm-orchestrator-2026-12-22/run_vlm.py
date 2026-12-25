@@ -66,11 +66,14 @@ SEALED4 = os.path.abspath(f'{HERE}/../../../sealed/m4_tasks')
 SEALED5 = os.path.abspath(f'{HERE}/../../../sealed/m5_tasks')
 M4_TASKS = {'tower', 'drawer', 'sorter'}
 M5_TASKS = {'toybox', 'bridge', 'stove', 'corner'}
-NEW_TASKS = M4_TASKS | M5_TASKS                   # task modules outside the kit: run_trials4.py, sk = {}
-SEALED_DIR = {**{t: SEALED4 for t in M4_TASKS}, **{t: SEALED5 for t in M5_TASKS}}
-SPEC_DIR = {**{t: 'specs4' for t in M4_TASKS}, **{t: 'specs5' for t in M5_TASKS}}     # else specs3
+SEALED8 = os.path.abspath(f'{HERE}/../../../sealed/m8_tasks')      # milestone 8; m8_tasks.json: {name: seed block}, written after the freeze
+M8_TASKS = json.load(open(f'{HERE}/m8_tasks.json')) if os.path.exists(f'{HERE}/m8_tasks.json') else {}
+SEEDS.update({t: dict(practice=b, dev=b + 100, final=b + 200) for t, b in M8_TASKS.items()})
+NEW_TASKS = M4_TASKS | M5_TASKS | set(M8_TASKS)                   # task modules outside the kit: run_trials4.py, sk = {}
+SEALED_DIR = {**{t: SEALED4 for t in M4_TASKS}, **{t: SEALED5 for t in M5_TASKS}, **{t: SEALED8 for t in M8_TASKS}}
+SPEC_DIR = {**{t: 'specs4' for t in M4_TASKS}, **{t: 'specs5' for t in M5_TASKS}, **{t: 'specs8' for t in M8_TASKS}}     # else specs3
 COMMON_DIR = {'common.md': 'specs3', 'common_video_goal.md': 'specs3', 'common4.md': 'specs4', 'common5.md': 'specs5',
-              'common6.md': 'specs6'}
+              'common6.md': 'specs6', 'common61.md': 'specs61', 'common5r.md': 'specs61'}
 # condition: (task spec, sk mode, common part)
 CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
          'video': ('{task}_video_only.md', None, 'common.md'),
@@ -79,14 +82,18 @@ CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.
          'text_v4': ('{task}.md', 'full', 'common4.md'),    # milestone 4: as text, on library v4
          'text_v5': ('{task}.md', 'full', 'common5.md'),    # milestone 5: as text, on library v5
          'text_v4c': ('{task}.md', 'full', 'common4.md'),   # milestone 5: the v4 control (text_v4 + pre-run check)
-         'text_v6': ('{task}.md', 'full', 'common6.md')}    # milestone 7: library v6, smooth robot, reply7's reading
+         'text_v6': ('{task}.md', 'full', 'common6.md'),    # milestone 7: library v6, smooth robot, reply7's reading
+         'text_v61': ('{task}.md', 'full', 'common61.md'),  # milestone 8: library v6.1, else as text_v6
+         'text_v5r': ('{task}.md', 'full', 'common5r.md')}  # milestone 8, the control: library v5, else as text_v61
 LIBS = {'text_v4': ('lib4', 'lib4/API_v4.md', 'API_v4.md'),   # (module, doc, its name); other conditions: v3
         'text_v5': ('lib5', 'lib5/API_v5.md', 'API_v5.md'),
         'text_v4c': ('lib4', 'lib4/API_v4.md', 'API_v4.md'),
-        'text_v6': ('lib6', 'lib6/API_v6.md', 'API_v6.md')}
-PRECHECK = {'text_v5', 'text_v4c', 'text_v6'}     # conditions that run the pre-run check against their library
-SMOOTH = {'text_v6'}                              # conditions on the smooth robot (run_trials6.py, every task through harness4)
-READ7 = {'text_v6'}                               # conditions whose replies reply7 reads: a misplaced ACTION line costs nothing
+        'text_v6': ('lib6', 'lib6/API_v6.md', 'API_v6.md'),
+        'text_v61': ('lib61', 'lib61/API_v61.md', 'API_v61.md'),
+        'text_v5r': ('lib5', 'lib5/API_v5.md', 'API_v5.md')}
+PRECHECK = {'text_v5', 'text_v4c', 'text_v6', 'text_v61', 'text_v5r'}     # conditions that run the pre-run check against their library
+SMOOTH = {'text_v6', 'text_v61', 'text_v5r'}                              # conditions on the smooth robot (run_trials6.py, every task through harness4)
+READ7 = {'text_v6', 'text_v61', 'text_v5r'}                               # conditions whose replies reply7 reads: a misplaced ACTION line costs nothing
 LIB_V3 = ('lib3', 'lib3/API_v3.md', 'API_v3.md')
 HIDE_JUDGE = {'video_goal'}
 FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
