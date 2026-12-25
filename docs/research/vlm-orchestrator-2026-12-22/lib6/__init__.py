@@ -3601,6 +3601,16 @@ def gap_to(part, wall):
     return float(max(0.0, b - np.asarray(part.center, float)[:2] @ n - part.length / 2)), n
 
 
+def _flush_travel(part, wall):
+    """How far (m) the middle of the face behind has to go until the part, lined up with the wall, touches it."""
+    n, b = _towards(part, wall)
+    if part.box is None or part.box['shape'] == 'round':
+        return gap_to(part, wall)[0]
+    m, nv, _ = max(_faces(part), key=lambda f: float(f[1] @ -n))
+    size = 2 * abs(float((m - np.asarray(part.box['center'], float)) @ nv))
+    return max(0.004, float(b - m @ n - size))
+
+
 def _towards(part, wall):
     """(n, b): the wall's side that faces the part is the line x @ n = b; n points from the part to the wall."""
     if wall.box is None:
@@ -3693,34 +3703,32 @@ def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
     if part.kind in ('board', 'rack', 'mark', 'knob', 'wall'):
         raise ValueError(f'push: a {part.kind} cannot be pushed')
     k, n, why, sc = part, 0, None, None
-    last = None
+    last, stuck = {}, set()
     for _ in range(int(_num(tries, 'tries', 1, 10, 'times', '4-6'))):
         todo = []
         if goal is None:
-            gaps = [gap_to(k, w) for w in walls]
-            todo = sorted([(g, d) for g, d in gaps if g > PUSH_FLUSH], key=lambda x: -x[0])
+            todo = [(*gap_to(k, w), _flush_travel(k, w), i) for i, w in enumerate(walls) if i not in stuck]
+            todo = sorted([x for x in todo if x[0] > PUSH_FLUSH], key=lambda x: -x[0])
             # first the wall straight ahead (away from the base): it lines the part up, then along it
-            todo.sort(key=lambda x: not bool(x[1] @ (k.center / np.linalg.norm(k.center)) > 0.7))
+            # (a wall that is all but reached comes last)
+            todo.sort(key=lambda x: (x[0] <= 2 * PUSH_FLUSH, not bool(x[1] @ (k.center / np.linalg.norm(k.center)) > 0.7)))
             more = PUSH_MORE
         else:
             d = goal - np.asarray(k.center, float)[:2]
             g = float(np.linalg.norm(d))
-            todo = [(g, d / max(g, 1e-9))] if g > PUSH_NEAR else []
+            todo = [(g, d / max(g, 1e-9), g, 0)] if g > PUSH_NEAR and 0 not in stuck else []
             more = 0.0
         if not todo:
             break
-        if last is not None and n >= 2 and last - sum(x[0] for x in todo) < 0.001:
-            why = Why('stuck', f'after {n} pushes the part does not move on: {sum(x[0] for x in todo) * 1000:.0f} mm are left')
-            break
-        last = sum(x[0] for x in todo)
-        for g, d in todo:
-            why = _push_way(r, k, d, g, walls) or _push_once(r, k, d, g + more)
+        for g, d, far, i in todo:
+            why = _push_way(r, k, d, far, walls) or _push_once(r, k, d, far + more)
             if why is None:
                 break
         if why is not None:
             break
         n += 1
-        shift = np.asarray(k.center, float)[:2] + d * g
+        g0, i0 = g, i
+        shift = np.asarray(k.center, float)[:2] + d * far
         _moved(r, k, shift)                                   # where it is now is only roughly known
         r.home()
         sc = see(r, show=False)
@@ -3731,6 +3739,10 @@ def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
         k2 = next((p for p in other if p.id == part.id), None) or min(
             other, key=lambda p: float(np.linalg.norm(np.asarray(p.center, float)[:2] - shift)))
         k = _same_part(r, sc, k, k2)
+        g1 = gap_to(k, walls[i0])[0] if goal is None else float(np.linalg.norm(goal - np.asarray(k.center, float)[:2]))
+        last[i0] = last.get(i0, 0) + 1 if g0 - g1 < 0.0015 else 0
+        if last[i0] >= (1 if g1 <= 2 * PUSH_FLUSH else 2):     # it does not move on that way
+            stuck.add(i0)
     if goal is None:
         gaps = [gap_to(k, w)[0] for w in walls]
         left = max(gaps)
@@ -3781,6 +3793,8 @@ def _push_once(r, k, d, dist):
         fv = fv if fv @ along > 0 else -fv
         sg = -1.0 if np.linalg.norm(m + fv * 0.01) > np.linalg.norm(m) else 1.0      # towards the base first
         spots = [m + fv * s_ * e * sg for s_ in shifts for e in ((1, -1) if s_ else (1,))]
+        t_ = np.linspace(-1, 1, 41)[:, None]
+        rim_ = np.vstack([f[0] + t_ * f[2] * np.array([-f[1][1], f[1][0]]) for f in _faces(k)])
     else:
         R_ = (k.rim['outer'] if k.rim is not None else k.length / 2)
         gap = float(np.clip(1.5 * R_, 0.015, 0.046))
@@ -3798,19 +3812,23 @@ def _push_once(r, k, d, dist):
             R = topdown_R(az_)
             c = np.array([np.cos(az_), np.sin(az_)])
             mid = float(np.interp(gap, *PUSH_MIDS))
-            start = np.r_[spot - d * back - c * mid, z]
+            lead = 0.0
+            if square:                                    # a crooked part's near corner stands out towards the hand
+                near = np.abs((rim_ - spot) @ along) < mid + 0.012
+                lead = max(0.0, float(np.max((spot - rim_[near]) @ d))) if near.any() else 0.0
+            start = np.r_[spot - d * (back + lead) - c * mid, z]
             hit = any(_finger_hit_closed(r, start + np.r_[c * g_, 0.0], d, k) for g_ in ((0.0,) if gap == 0.0 else (0.0, gap)))
             ok, q = r.reach(start, R)
             if ok and not hit:
-                ok, _ = r.reach(start + np.r_[d * (PUSH_BEFORE + dist), 0.0], R, q)
+                ok, _ = r.reach(start + np.r_[d * (PUSH_BEFORE + lead + dist), 0.0], R, q)
             if ok and not hit and (best is None or abs(q[4]) < abs(best[2][4])):
-                best = (az_, start, q, R)
+                best = (az_, start, q, R, PUSH_BEFORE + lead)
         if best is not None:
             break
     if best is None:
         return Why('unreachable', 'push: the hand cannot stand behind the part and follow the push there')
-    az_, start, q, R = best
-    end = start + np.r_[d * (PUSH_BEFORE + dist), 0.0]
+    az_, start, q, R, free = best
+    end = start + np.r_[d * (free + dist), 0.0]
     up_ = np.r_[0.0, 0.0, safe - z]
     ok, q_up = r.reach(start + up_, R, q)
     jaw = r.jaw(gap)
@@ -3818,7 +3836,7 @@ def _push_once(r, k, d, dist):
     _stop(r)                                             # first over the spot, then down: the hand swings in over the part
     r.move_line(start, R, 0.7)
     _stop(r)                                             # straight down, then straight on: no rounded corner here
-    out = r.move_line(end, R, max(0.6, (PUSH_BEFORE + dist) / PUSH_SPEED))
+    out = r.move_line(end, R, max(0.6, (free + dist) / PUSH_SPEED))
     _stop(r)
     at = r.tcp_measured()                                # where a stopped part has held the hand, not where it was sent
     short = float((end - at)[:2] @ d)
@@ -3827,7 +3845,7 @@ def _push_once(r, k, d, dist):
     _stop(r)                                             # clear of the part before going up
     r.move_line(away + up_, R, 0.5, w_rot=0.08)
     r.log('push', dist_mm=round(dist * 1000, 1), az_deg=round(float(np.degrees(np.arctan2(d[1], d[0]))), 1),
-          at=np.round(start[:2] + d * back, 4).tolist(), off_middle_mm=round(float(np.linalg.norm(spot - spots[0])) * 1000, 1),
+          at=np.round(start[:2] + d * (free + PUSH_FRONT), 4).tolist(), free_mm=round(free * 1000, 1), off_middle_mm=round(float(np.linalg.norm(spot - spots[0])) * 1000, 1),
           worst_ik_mm=round(out[1] * 1000, 1), stopped_short_mm=round(short * 1000, 1))
     return None
 

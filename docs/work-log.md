@@ -6326,3 +6326,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   fingertips dragged on the table, stuck, then jumped at 200 mm/s; the step back was measured from the planned end, so a jammed box was lifted.
 - A void measurement: my first push log ran backwards in time. The probe called `tcp_measured()` from the control hook, which makes the smooth
   robot finish its motion. Replaced by reading the pad's pose from the simulator state; nothing was concluded from the void log.
+
+## 2026-12-25 11:40 UTC — all four milestone-5 tasks solved by my programs on library v6 (development scenes)
+- Container CPU, smooth robot, `run_trials6.py --robot smooth`, 20 development scenes each (+100..+119) [M]: toybox 20/20, bridge 20/20, stove 20/20,
+  corner **20/20** (median 21 s, true gaps at most 2.7 mm, 2 pushes in 17 of 20). Toybox and bridge were run before the last library edits and
+  have to be repeated in the full regression. Fresh scenes come once, after the freeze (H18).
+- Last two causes in the corner: a crooked box's near corner stood under one finger's landing spot, and the push was planned 3 cm too far
+  (from the far corner instead of from the box lined up); then `push` polished 4.7 mm at one wall and never started on the other.
+- Left before the freeze: look_held fix for the slotted plate, grips scored and explained, API_v6.md, runner condition `text_v6`, regressions.
