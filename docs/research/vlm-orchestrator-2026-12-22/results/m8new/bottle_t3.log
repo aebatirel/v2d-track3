@@ -1,0 +1,44 @@
+seed 85103: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 150.9 bottle_z_mm 5.0 cube_off_mm 3.6 sim_time_s 0.38
+seed 85101: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 204.5 bottle_z_mm 5.6 cube_off_mm 2.6 sim_time_s 0.38
+seed 85100: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 104.1 bottle_z_mm 4.8 cube_off_mm 1.4 sim_time_s 0.38
+seed 85102: OK  bottle_tilt_deg 0.0 bottle_off_mm 6.6 bottle_z_mm -0.0 cube_off_mm 86.7 sim_time_s 20.8
+seed 85105: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 153.8 bottle_z_mm 3.4 cube_off_mm 0.1 sim_time_s 0.38
+seed 85106: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 88.8 bottle_z_mm 6.5 cube_off_mm 2.9 sim_time_s 0.38
+seed 85104: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.0 bottle_z_mm -0.0 cube_off_mm 76.3 sim_time_s 22.1
+seed 85107: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 104.0 bottle_z_mm 6.7 cube_off_mm 3.5 sim_time_s 0.38
+seed 85108: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.6 bottle_z_mm -0.0 cube_off_mm 87.1 sim_time_s 20.98
+seed 85109: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.2 bottle_z_mm -0.0 cube_off_mm 77.0 sim_time_s 22.04
+seed 85110: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.5 bottle_z_mm -0.0 cube_off_mm 78.7 sim_time_s 20.56
+seed 85112: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 177.5 bottle_z_mm 6.0 cube_off_mm 0.6 sim_time_s 0.38
+seed 85111: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.0 bottle_z_mm -0.0 cube_off_mm 82.1 sim_time_s 21.51
+seed 85115: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 71.5 bottle_z_mm 3.5 cube_off_mm 3.1 sim_time_s 0.38
+seed 85116: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 151.4 bottle_z_mm 7.0 cube_off_mm 1.9 sim_time_s 0.38
+seed 85113: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.6 bottle_z_mm -0.0 cube_off_mm 88.1 sim_time_s 21.76
+seed 85114: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.6 bottle_z_mm -0.0 cube_off_mm 82.1 sim_time_s 20.35
+seed 85117: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 158.0 bottle_z_mm 7.6 cube_off_mm 1.7 sim_time_s 0.38
+seed 85119: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 198.5 bottle_z_mm 4.5 cube_off_mm 1.9 sim_time_s 0.38
+seed 85118: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.7 bottle_z_mm -0.0 cube_off_mm 80.5 sim_time_s 21.62
+{
+ "n": 20,
+ "successes": 9,
+ "success_rate": 0.45,
+ "wilson95": [
+  0.2582,
+  0.6579
+ ],
+ "failures": {
+  "unreachable": 11
+ },
+ "other_failures": [],
+ "wall_s_total": 26.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/bottle.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 85100
+ }
+}

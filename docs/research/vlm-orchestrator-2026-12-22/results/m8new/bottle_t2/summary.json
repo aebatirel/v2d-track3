@@ -1,0 +1,24 @@
+{
+ "n": 20,
+ "successes": 9,
+ "success_rate": 0.45,
+ "wilson95": [
+  0.2582,
+  0.6579
+ ],
+ "failures": {
+  "unreachable": 11
+ },
+ "other_failures": [],
+ "wall_s_total": 25.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/bottle.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 85100
+ }
+}

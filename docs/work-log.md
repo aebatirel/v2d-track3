@@ -6524,3 +6524,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Faults of v6.1 found on the way, to fix in the next version: (1) `put` lifts over a tall thing near its path even when that height is out of reach (109 mm asked, hand 36 mm off,
   only a `move_warning`); (2) moves from the folded pose to a grasp do not avoid tall things (an upright lid was hit in 7 of 20 scenes); (3) a straight `move_line` from the
   folded pose can pass the arm's own base and lose the IK (hand 280-300 mm off) without a refusal; (4) `s.note(track_mm=...)` crashes the program, because the log uses that name.
+
+## 2026-12-25 — M8: my bottle program, 20 of 20 development scenes; finals started (simulation, this container, $0)
+- `programs8/bottle.py` on the frozen v6.1, steps t1-t4 in `results/m8new/`: 0, 9, 9, **20** of 20. The grasp across the body is searched so that the bottle, neck away from the
+  base, can be turned up by 84-87 deg on the way (`tilt_pose` + `r.follow`) and set down with the hand level; foot 0.5-6.6 mm from the coaster's centre.
+- Causes of the zeros: t1 the turn started at 12.5 cm, where the hand cannot point down (upright only up to ~9 cm); t2/t3 the cube was carried at 5 cm over the coaster, 2.7 mm out of
+  reach. My first guess for t2 (no free spot for the cube) was wrong: t3 changed only that and gave the same 9.
+- The four programs are committed before their one run on the final scenes (+300..399, the scenes Gemma's programs were scored on); nothing is changed after it.
