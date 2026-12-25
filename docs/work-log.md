@@ -6410,3 +6410,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   lid should have landed, and in the next look finds the box in it (`_open_box`) and drops the remaining points, the lid, without a word.
 - For the next version, before any new sealed tasks: (1) no swing-in at working height in `push`; (2) a part that lands elsewhere is found again, and leftover points
   are never dropped silently; (3) refusals at the carry height say to lower `clear_over` / `hover`.
+
+## 2026-12-25 09:55 UTC — M7 done: swap test complete (H19, H20 hold), report written
+- [M] `swap7.sh`, 4 lanes, this container, simulation, code 9560596d (library) / 288c5866 (script), output `results/m7/swap/`; scenes +400..499, 1500 runs:
+  v5 -> v6: bridge 21->50, 6->63, 17->40; toybox 0->0, 0->61, 0->0. Mean 7.3 -> 35.7 (H19 holds). Rack on v6 98, 98, 98 (H20 holds).
+  173 paired scenes only on v6, 3 only on v5; 0 of the 99 "occupied" refusals had succeeded on v5.
+- Rack misses 94419, 94422 (rack not recognised): v5 sees the same there, an old gap.
+- Report: `results/README.md`, "Milestone 7". Known faults of v6 listed there. No model calls, $0, nothing rented, nothing running.
+- Waiting for the owner: milestone 8 (PLAN.md), about 7-8M Gemma tokens at an unconfirmed price; and evidence from the real arm on plates sliding or snapping.

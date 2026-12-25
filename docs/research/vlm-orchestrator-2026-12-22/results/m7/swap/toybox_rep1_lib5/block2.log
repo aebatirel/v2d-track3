@@ -1,0 +1,49 @@
+seed 98450: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98451: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98452: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98453: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98454: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98455: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98456: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98457: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98458: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98459: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98460: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98461: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98462: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98463: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98464: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98465: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98466: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98467: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98468: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98469: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98470: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98471: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98472: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98473: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+seed 98474: crash  toy_in None lid_dz_mm None lid_tilt_deg None lid_yaw_err_deg None box_shift_mm None sim_time_s None
+{
+ "n": 25,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1332
+ ],
+ "failures": {
+  "crash": 25
+ },
+ "other_failures": [],
+ "wall_s_total": 91.6,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/toybox_rep1_lib5/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98450
+ }
+}

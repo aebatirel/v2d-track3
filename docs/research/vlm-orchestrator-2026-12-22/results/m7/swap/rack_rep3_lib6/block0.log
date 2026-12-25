@@ -1,0 +1,49 @@
+seed 94400: OK  slot 1 lean_deg 13.5 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.1
+seed 94401: OK  slot 1 lean_deg 15.0 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.66
+seed 94402: OK  slot 3 lean_deg 11.0 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 20.16
+seed 94403: OK  slot 2 lean_deg 8.1 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 19.72
+seed 94404: OK  slot 2 lean_deg 18.3 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 19.11
+seed 94405: OK  slot 0 lean_deg 9.6 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.99
+seed 94406: OK  slot 2 lean_deg 14.5 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 19.76
+seed 94407: OK  slot 1 lean_deg 14.4 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.71
+seed 94408: OK  slot 3 lean_deg 17.9 yaw_deg 0.0 bottom_mm 0.8 sim_time_s 18.39
+seed 94409: OK  slot 2 lean_deg 12.6 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 17.8
+seed 94410: OK  slot 1 lean_deg 14.2 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.57
+seed 94411: OK  slot 2 lean_deg 12.5 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 19.51
+seed 94412: OK  slot 0 lean_deg 9.3 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.91
+seed 94413: OK  slot 2 lean_deg 9.7 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 18.83
+seed 94414: OK  slot 2 lean_deg 11.8 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.79
+seed 94415: OK  slot 0 lean_deg 12.9 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.77
+seed 94416: OK  slot 1 lean_deg 13.4 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 17.93
+seed 94417: OK  slot 2 lean_deg 10.0 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 19.82
+seed 94418: OK  slot 2 lean_deg 13.5 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 20.15
+seed 94419: perception  slot None lean_deg 90.0 yaw_deg 90.0 bottom_mm 8.1 sim_time_s 0.83
+seed 94420: OK  slot 3 lean_deg 17.9 yaw_deg 0.0 bottom_mm 0.8 sim_time_s 19.37
+seed 94421: OK  slot 0 lean_deg 16.1 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.7
+seed 94422: perception  slot None lean_deg 90.0 yaw_deg 90.0 bottom_mm 7.2 sim_time_s 0.83
+seed 94423: OK  slot 3 lean_deg 15.1 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 20.55
+seed 94424: OK  slot 0 lean_deg 10.1 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 17.75
+{
+ "n": 25,
+ "successes": 23,
+ "success_rate": 0.92,
+ "wilson95": [
+  0.7503,
+  0.9778
+ ],
+ "failures": {
+  "perception": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 315.6,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/rack_rep3_lib6/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 94400
+ }
+}

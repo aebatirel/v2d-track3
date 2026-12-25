@@ -1,0 +1,52 @@
+seed 98400: perception  toy_in False lid_dz_mm -38.0 lid_tilt_deg 0.0 lid_yaw_err_deg 8.0 box_shift_mm 0.0 sim_time_s 18.17
+seed 98401: unreachable  toy_in True lid_dz_mm -33.7 lid_tilt_deg 0.0 lid_yaw_err_deg 42.9 box_shift_mm 261.2 sim_time_s 20.63
+seed 98402: perception  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 98403: perception  toy_in True lid_dz_mm -39.8 lid_tilt_deg 0.0 lid_yaw_err_deg 38.0 box_shift_mm 230.3 sim_time_s 21.06
+seed 98404: unreachable  toy_in True lid_dz_mm -33.1 lid_tilt_deg 0.0 lid_yaw_err_deg 13.8 box_shift_mm 280.3 sim_time_s 19.84
+seed 98405: unreachable  toy_in True lid_dz_mm -36.0 lid_tilt_deg 0.0 lid_yaw_err_deg 30.0 box_shift_mm 310.9 sim_time_s 20.5
+seed 98406: not_placed  toy_in False lid_dz_mm -17.4 lid_tilt_deg 0.3 lid_yaw_err_deg 13.5 box_shift_mm 0.0 sim_time_s 30.52
+seed 98407: perception  toy_in True lid_dz_mm -38.3 lid_tilt_deg 0.0 lid_yaw_err_deg 43.2 box_shift_mm 276.9 sim_time_s 21.27
+seed 98408: unreachable  toy_in True lid_dz_mm -37.3 lid_tilt_deg 0.0 lid_yaw_err_deg 23.7 box_shift_mm 141.1 sim_time_s 20.34
+seed 98409: unreachable  toy_in False lid_dz_mm -21.1 lid_tilt_deg 37.0 lid_yaw_err_deg 3.7 box_shift_mm 34.5 sim_time_s 10.77
+seed 98410: dropped  toy_in False lid_dz_mm -38.1 lid_tilt_deg 0.0 lid_yaw_err_deg 32.2 box_shift_mm 52.7 sim_time_s 22.38
+seed 98411: unreachable  toy_in True lid_dz_mm -39.0 lid_tilt_deg 0.0 lid_yaw_err_deg 2.6 box_shift_mm 249.7 sim_time_s 21.4
+seed 98412: perception  toy_in False lid_dz_mm -34.6 lid_tilt_deg 0.0 lid_yaw_err_deg 1.8 box_shift_mm 40.4 sim_time_s 17.77
+seed 98413: perception  toy_in True lid_dz_mm -37.3 lid_tilt_deg 0.0 lid_yaw_err_deg 16.0 box_shift_mm 254.8 sim_time_s 22.07
+seed 98414: perception  toy_in False lid_dz_mm -39.8 lid_tilt_deg 0.0 lid_yaw_err_deg 20.3 box_shift_mm 12.6 sim_time_s 20.04
+seed 98415: unreachable  toy_in True lid_dz_mm -36.6 lid_tilt_deg 0.0 lid_yaw_err_deg 37.9 box_shift_mm 125.9 sim_time_s 20.84
+seed 98416: unreachable  toy_in False lid_dz_mm -33.2 lid_tilt_deg 0.0 lid_yaw_err_deg 1.2 box_shift_mm 0.0 sim_time_s 17.68
+seed 98417: unreachable  toy_in True lid_dz_mm -39.5 lid_tilt_deg 0.0 lid_yaw_err_deg 6.7 box_shift_mm 314.2 sim_time_s 21.38
+seed 98418: unreachable  toy_in True lid_dz_mm -34.3 lid_tilt_deg 0.0 lid_yaw_err_deg 16.7 box_shift_mm 255.8 sim_time_s 21.04
+seed 98419: unreachable  toy_in True lid_dz_mm -73.2 lid_tilt_deg 0.0 lid_yaw_err_deg 25.8 box_shift_mm 261.8 sim_time_s 20.82
+seed 98420: perception  toy_in False lid_dz_mm -63.5 lid_tilt_deg 12.4 lid_yaw_err_deg 0.3 box_shift_mm 133.5 sim_time_s 19.07
+seed 98421: unreachable  toy_in True lid_dz_mm -34.2 lid_tilt_deg 0.0 lid_yaw_err_deg 25.4 box_shift_mm 293.8 sim_time_s 21.11
+seed 98422: unreachable  toy_in True lid_dz_mm -39.3 lid_tilt_deg 0.0 lid_yaw_err_deg 20.0 box_shift_mm 212.0 sim_time_s 21.44
+seed 98423: perception  toy_in False lid_dz_mm -11.4 lid_tilt_deg 50.9 lid_yaw_err_deg 9.4 box_shift_mm 11.1 sim_time_s 17.83
+seed 98424: unreachable  toy_in False lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+{
+ "n": 25,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1332
+ ],
+ "failures": {
+  "perception": 9,
+  "unreachable": 14,
+  "not_placed": 1,
+  "dropped": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 172.4,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/toybox_rep4_lib5/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98400
+ }
+}

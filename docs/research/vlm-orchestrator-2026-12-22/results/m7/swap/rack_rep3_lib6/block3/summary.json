@@ -1,0 +1,22 @@
+{
+ "n": 25,
+ "successes": 25,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8668,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 343.2,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/rack_rep3_lib6/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 94475
+ }
+}

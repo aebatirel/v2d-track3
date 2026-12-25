@@ -493,3 +493,110 @@ of the scene-by-scene ratios.
 Limits: simulation only. The scenes are new, the tasks are the ones it was developed on. Computing costs no simulated time; measured on
 three scenes (`probes/m6_think_time.py`), it takes 0.00–0.68 s of CPU time from a picture to the next move, while 0–0.47 s of motion is
 still queued, so a real arm would sometimes pause for a few tenths of a second. Gemma's programs have not run on it yet.
+
+## Milestone 7: library v6 and a fairer runner (2026-12-25)
+
+**Library v6 solves all four tasks that Gemma's milestone-5 programs mostly failed: my own programs get 79 of 80 fresh scenes. And the fixes help Gemma without
+a single new line from it: its six old programs average 35.7 of 100 on v6 against 7.3 on v5, on the same scenes.** The eight older tasks are as good as before (159 of 160).
+The idea of holding a plate under its rim does not work in the simulator.
+
+Everything here is simulation, in this container (CPU, $0, no model calls, nothing rented). [M] = measured. Plan and hypotheses: PLAN.md, "Milestone 7", fixed
+before the code. Library `lib6/` frozen at 9560596d (md5 of `__init__.py`: 65115a50), robot `smooth6.py` (milestone 6), programs `programs6/`.
+toybox, bridge, stove and corner were held out in milestone 5 and are development tasks now: v6 was built on them, so these numbers say what the
+library can do, not what a model will do with it on a new task.
+
+### My own programs on v6
+Commands: `bash gates7.sh dev3 100` (development scenes +100..119) and, once after the freeze, `bash gates7.sh fresh 320` (scenes +320..339, never used).
+Median simulated time of the successful scenes.
+
+| task | development: success | time, s | failures | **fresh: success** | time, s | failures (scene) |
+|---|---|---|---|---|---|---|
+| toybox | 20/20 | 28.3 | - | 20/20 | 27.9 | - |
+| bridge | 20/20 | 18.9 | - | 20/20 | 19.0 | - |
+| stove | 20/20 | 16.8 | - | 20/20 | 15.5 | - |
+| corner | 20/20 | 21.3 | - | 19/20 | 21.8 | perception (87336) |
+| tower | 20/20 | 15.6 | - | 20/20 | 16.1 | - |
+| drawer | 20/20 | 26.1 | - | 20/20 | 26.3 | - |
+| sorter | 20/20 | 18.8 | - | 20/20 | 18.7 | - |
+| rack | 20/20 | 18.1 | - | 20/20 | 18.1 | - |
+| mug | 20/20 | 11.5 | - | 20/20 | 11.2 | - |
+| lid | 20/20 | 17.5 | - | 20/20 | 17.3 | - |
+| slot | 20/20 | 16.3 | - | 20/20 | 16.4 | - |
+| pour | 20/20 | 17.2 | - | 19/20 | 16.9 | unreachable (90328) |
+| **total** | **240/240** | | | **238/240** | | |
+
+- **H18 holds** (>= 18/20 on fresh scenes on each of the four tasks): 20, 20, 20, 19.
+- **H20 holds.** The eight older programs: 159/160 on fresh scenes, none under 19/20 (asked: >= 18 each). Gemma's three rack programs on v6: 98, 98, 98 (asked: median >= 95).
+- The two fresh misses: corner 87336 (the hand swept the box aside on its way in, see below) and pour 90328 (the pour was refused as out of reach after the cup
+  had been picked up).
+
+### Gemma's old programs, unchanged, on both libraries
+`swap7.sh`: the programs Gemma 4 31B submitted in milestone 5, only `lib5` replaced by `lib6` in the import; the same 100 new scenes (+400..499), the
+same smooth robot, the time limits of the model runs.
+
+| program | v5 | v6 (95 % interval) | difference | only v6 / only v5 | failures on v5 | failures on v6 |
+|---|---|---|---|---|---|---|
+| bridge_rep2 | 21/100 | 50/100 (40-60) | 29 | 30 / 1 | 19 unreachable, 18 grasp_miss, 17 perception, 13 toppled, 4 not_spanning, 3 dropped, 3 not_placed, 1 gap_too_small, 1 crash | 24 occupied, 10 unreachable, 9 toppled, 3 dropped, 3 grasp_miss, 1 not_spanning |
+| bridge_rep3 | 6/100 | 63/100 (53-72) | 57 | 57 / 0 | 40 perception, 22 grasp_miss, 10 unreachable, 8 toppled, 7 dropped, 7 not_placed | 19 occupied, 10 toppled, 4 grasp_miss, 1 unreachable, 1 perception, 1 not_spanning, 1 too_wide |
+| bridge_rep5 | 17/100 | 40/100 (31-50) | 23 | 25 / 2 | 37 perception, 23 crash, 17 grasp_miss, 4 toppled, 2 not_spanning | 48 occupied, 8 toppled, 2 grasp_miss, 1 not_spanning, 1 perception |
+| rack_rep1 | not run | 98/100 (93-99) | - | - | - | 2 perception |
+| rack_rep2 | not run | 98/100 (93-99) | - | - | - | 2 perception |
+| rack_rep3 | not run | 98/100 (93-99) | - | - | - | 2 perception |
+| toybox_rep1 | 0/100 | 0/100 (0-4) | 0 | 0 / 0 | 99 crash, 1 perception | 99 crash, 1 perception |
+| toybox_rep2 | 0/100 | 61/100 (51-70) | 61 | 61 / 0 | 63 perception, 30 unreachable, 5 box_moved, 2 too_wide | 25 perception, 8 occupied, 2 not_covered, 1 unreachable, 1 grasp_miss, 1 box_moved, 1 too_wide |
+| toybox_rep4 | 0/100 | 0/100 (0-4) | 0 | 0 / 0 | 51 perception, 42 unreachable, 5 too_wide, 1 not_placed, 1 dropped | 78 unreachable, 22 perception |
+
+- **H19 holds** (asked: >= 10 points): mean of the six toybox and bridge programs 7.3 -> 35.7, +28.4 points. Of 600 paired scenes 173 succeed only on v6 and 3 only on
+  v5. Of the 99 scenes that v6 refused as "occupied", none had succeeded on v5.
+- **The gain is uneven.** Four programs gain 23 to 61 points; two stay at 0. toybox rep1 passes a number where a part is wanted (99 crashes). toybox rep4 asks to carry
+  the lid 4 cm above the box, higher than the arm reaches there (78 refusals).
+- **What still fails on v6 is partly the library.** In about 21 scenes toybox rep2 and rep4 lose the lid: the program forgets the lid's 7 mm skirt when it puts the lid aside, the
+  lid slides up against the box, and v6 then cuts the joined shape wrongly and drops the lid's points without a word. Traced against the true poses in one scene
+  (`probes/lidgone7.py`, 98406); the others were only seen to end the same way, with the box alone in the last picture.
+- Both rack misses (94419, 94422; the rack is not recognised) are the same on v5: an old gap, not a new fault.
+- These programs were written against v5's document and never saw v6's refusals. What Gemma does with v6's messages is not tested here.
+
+### The runner reads misplaced ACTION lines (H21)
+**H21 holds.** Of 448 stored replies of milestones 1-5, 86 had been refused over a misplaced ACTION line; all 86 are read now and the other 362 keep their
+verdict (`python3 reply7.py --audit`). New condition `text_v6`: library v6, smooth robot, this reading, no ACTION line = TEST. Older conditions keep
+their code path. The whole loop was run offline with a stand-in for the model (`probes/fake_runner7.py`).
+
+### Holding the plate under its rim (H22, the owner's idea)
+**H22 is falsified in the simulator.** A finger needs about 16 mm of free height; 9-15 mm are free under the brim. At 10-15 cm from the base the hand
+gets under it in 0 of 100 scenes. Pushing the plate 10 cm outwards first, a fingertip does hook the brim and lifts it, but the simulated jaws stop 3.2 mm
+apart and the brim is 2.5 mm thick, so nothing is clamped.
+The present grip pinches the brim across and stands the plate up while lifting; the weight then rests on the lower finger: 16/16 sampled plates and
+16/16 slippery heavy ones (friction 0.25-0.40, 60-120 g), largest shift in the jaws 2.0 mm. The 6 lost plates of milestone 5 had not slipped: the
+library misread the picture of the hanging plate and tilted the hand wrongly. v6 looks again after an impossible reading: no plate dropped in 300 runs
+(three programs, the same 100 new scenes).
+**What the simulator cannot show:** a plate cracking or bending, worn pads, a real jaw that closes fully. A video of a real plate sliding or snapping decides
+whether the rim grip is worth building for the real arm.
+**Withdrawn:** `under_rim.json` said a finger fits in 95 of 100 scenes after dragging. It understated the finger's height at the rim by 2-4 mm.
+v6 now lists the ways to hold a part, safest first, with a risk and a reason in words (`grips`), and the trace says which was used.
+
+### What was wrong in the library (found while solving the four tasks)
+| fault, also in v5 | v6 |
+|---|---|
+| parts that touch are seen as one | the outline of every part seen or put down is remembered; a part that only moved is not cut |
+| a carried part goes straight through a standing neighbour | every known part on the way counts as an obstacle |
+| a taken place is accepted | refused, naming the part and the nearest free spot; under 8 mm of room gives a warning in the trace |
+| a thin plank reads as a missed grasp and is put down again | squeezed and tested deeper |
+| the jaw opens to full width inside a small box and lifts it | it opens as far as there is room |
+| a hanging lid or plate is measured up to 7 mm or 70 deg off | measured from its edges; an impossible reading triggers another look |
+| knob, burner, mark, fence walls have no name; no turning, no pushing | kinds `knob`, `mark`, `wall`, colours, `turn` (8 of 8 within 2.3 deg), `push` |
+
+### Mistakes of mine in this milestone
+- A fix for the dish rack broke the stove (6 of 11 scenes, 20 of 20 before): with a pot on it, it was taken for a rack. The full gate caught it, a smoke test
+  would not have. Two full gates were therefore stopped and restarted (`results/m7/aborted/`, `*_dev1`, `*_dev2`).
+- `push` is only good for low parts: a 6.2 cm cup was knocked over (0 of 3), so parts over 5.5 cm are refused. To a free point it lands within 6 mm in 10 of
+  12 tries on a plate and a small block; one stopped 13 mm short, one overshot by 11 mm. The big box could not be pushed freely from where it stood (0 of 3).
+- `push` can sweep the part away on its way in: when the pose above the start point is out of reach, the hand goes there at working height. That is the one corner
+  miss on fresh scenes (87336). Known, not fixed: the library is frozen.
+
+### Known faults of the frozen v6 (to fix before the next sealed tasks)
+1. A part that lands off its place and touches another can be lost (above). 2. `push` can come in at working height when the pose above is out of reach. 3. A refusal at
+the carry height does not say "carry it lower". 4. The dish rack is not recognised in about 2 of 100 scenes.
+
+### Limits
+Simulation only. v6 was developed on these four tasks and its author wrote the programs, so 79/80 is an upper bound for a model, not a prediction. Looking and
+computing cost no simulated time. The next test, Gemma with v6 on new sealed tasks, is proposed in PLAN.md ("Milestone 8") and has not started.
