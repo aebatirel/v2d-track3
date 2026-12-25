@@ -293,6 +293,72 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 12538,
+    "completion_tokens": 5181,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3128
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 143.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 100: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 12782,
+    "completion_tokens": 4762,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3117
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 132.5,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 141: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 12363,
+    "completion_tokens": 7564,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5324
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 210.0,
+   "provider": "google-gemini-api",
+   "action_asked": null,
+   "violations": [],
+   "precheck": [
+    "line 181: name 'TEST' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-24 23:40:05",
@@ -301,5 +367,10 @@
   "kit": "86b9dcc"
  },
  "tests": 3,
- "submits": 0
+ "submits": 0,
+ "best_reply": null,
+ "finished": "2026-12-25 00:30:55",
+ "tokens_in": 187523,
+ "tokens_out": 91526,
+ "model_wall_s": 2543.8
 }

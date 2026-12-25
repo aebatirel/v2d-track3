@@ -1,17 +1,27 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-25 00:40 UTC: milestone 5 done (27 of 27 sessions); next: milestone 7 proposed, waits for the owner
+- [M] Gemma 4 31B, finals of 100 scenes, 3 sessions per cell: rack v5 98, 98, 98; bridge v5 23, 7, 20 (v4: 1, 0, 0); toybox 0 on both libraries;
+  stove 0 on both; corner v5 0, 0, 0 (v4: 0, 1, 0). H11, H12 falsified; H13 (weakly), H14 hold. Report:
+  `docs/research/vlm-orchestrator-2026-12-22/results/README.md` ("Milestone 5").
+- Causes found: parts put down touching are seen as one (138 of 199 "perception" failures); `place_aside`'s clear_r is measured from the centre;
+  `place_at` does not check the spot; stove parts invisible to `see`; my runner refused 75 of 358 replies over a misplaced ACTION line without
+  saying so (none of the 75 would have worked: 0 of 225 practice scenes).
+- API cost unconfirmed (key on a paid tier, no published paid price for Gemma 4). Nothing is running and nothing is rented.
+- Proposed milestone 7: fix the runner; library v6 (free space from the outline, occupied spots refused, merged parts flagged, surface features,
+  turning and pushing, the UR5e session's two GapPlace changes, smooth motion); my own v6 programs for the four tasks; the old Gemma programs
+  unchanged on v6; then new held-out tasks.
 ## 2026-12-24 14:15 UTC: milestone 6, smooth motion: done; other robots in progress
 - [M] Fresh scenes, 8 tasks x 20, simulation: smooth robot 156/160, old robot 157/160; median time per scene -31 %, standing still
   -53 % (total -49 %). H15-H17 hold. Peak acceleration is not lower. Report: `docs/research/vlm-orchestrator-2026-12-22/results/README.md`
   ("Milestone 6"); code `smooth6.py` (frozen at 2638adee), `run_trials6.py`, `m6_compare.py`.
-- Next: after milestone 5 ends, put `smooth6.py` into the model's runner and check it on programs Gemma wrote.
+- Not yet in the model's runner; part of the proposed milestone 7.
 - Other robots (UR5e first): separate session on branch `claude/embodiments-ur5e`.
   [M] First gate: 7 of 8 programs run unchanged at 20/20 on a simulated UR5e; rack 4/20 (16/20 with one library change).
   [M] Unseen tasks: ring_stacker 20/20, bridge 16/20. Smooth motion on the UR5e: 140/140 before and after on 7 tasks, about 32 % less
   time. [M] Gate 2 (d5102dcd): all ten tasks pass on the smooth UR5e at
   19-20/20, rack included with two library changes; those go into library v6 after milestone 5 (work log 21:44).
-- Milestone 5 goes on unchanged on library v5 (see below): 17 of 27 sessions counted at 21:05 UTC, restarted after the container slept.
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
   (v2: 0/100; v2 reference 99). Each solved in 2 replies with its first program. H1-H3 hold.

@@ -6269,3 +6269,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   scenes -> `results/m5_action_line/`.
 - [M] stove, first look of all 100 final scenes (v5 rep3): the parts are always one cup (the pot) and one "tray" (the whole stove). The
   burner, the knob and the mark are not parts for the library.
+
+## 2026-12-25 00:40 UTC — milestone 5 done and reported
+- [M] Last session corner text_v4c rep4: no scored submission. All 27 counted. H11 falsified (8.3), H12 falsified (8.2), H13 holds (0, weak
+  evidence), H14 holds (98). Report in results/README.md "Milestone 5", numbers in `results/m5_summary.json`.
+- [M] ACTION-line fault: 75 of 358 replies. The 75 programs with the line removed: 0 successes in 225 practice scenes (`results/m5_action_line/`).
+- Correction: the counts of 22:35 and 00:25 (136 of 197; 64 of 343) are 138 of 199 and 75 of 358 with all sessions in.
+- Milestone 7 (library v6) proposed to the owner; not started.

@@ -1,0 +1,1950 @@
+{
+ "cells": {
+  "toybox/text_v5": {
+   "task": "toybox",
+   "cond": "text_v5",
+   "sessions": [
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/toybox/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 5,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "perception": 2,
+       "crash": 98
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 16,
+      "v5 type check": 20
+     },
+     "refusals": {
+      "pick_for:unreachable": 28,
+      "pick_for:too_wide": 12,
+      "put:dropped": 4,
+      "pick_for:perception": 2,
+      "pick_for:grasp_miss": 4
+     },
+     "tokens_in": 283422,
+     "tokens_out": 72309,
+     "model_min": 34.1,
+     "started": "2026-12-24 08:54:57",
+     "finished": "2026-12-24 10:24:08",
+     "code_version": {
+      "repo": "32992622",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_in",
+      "place_aside"
+     ],
+     "lines": 136
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/toybox/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 4,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "dropped": 1,
+       "unreachable": 15,
+       "box_moved": 3,
+       "perception": 77,
+       "grasp_miss": 1,
+       "too_wide": 3
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 1,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 42: name 'place_aside' is not defined (not in the program, not in the library); did you mean place_aside?"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 19,
+      "TypeError": 4,
+      "v5 type check": 1
+     },
+     "refusals": {
+      "pick_for:unreachable": 19,
+      "put:dropped": 4,
+      "pick_for:too_wide": 2,
+      "pick_for:grasp_miss": 2
+     },
+     "tokens_in": 266042,
+     "tokens_out": 62506,
+     "model_min": 30.1,
+     "started": "2026-12-24 11:50:03",
+     "finished": "2026-12-24 13:13:08",
+     "code_version": {
+      "repo": "427cf606",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_in",
+      "place_aside"
+     ],
+     "lines": 152
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/toybox/rep3",
+     "counted": false,
+     "stopped": null,
+     "replies": 3,
+     "tests": 3,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 1
+     },
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": "2026-12-24 14:30:51",
+     "finished": null,
+     "code_version": {
+      "repo": "26c208de",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/toybox/rep4",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 4,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "perception": 41,
+       "too_wide": 9,
+       "unreachable": 48,
+       "grasp_miss": 2
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 87: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02, open_to=None)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 18,
+      "AttributeError": 3
+     },
+     "refusals": {
+      "pick_for:unreachable": 34,
+      "pick_for:too_wide": 3,
+      "put:dropped": 1
+     },
+     "tokens_in": 256301,
+     "tokens_out": 72676,
+     "model_min": 34.0,
+     "started": "2026-12-24 21:02:43",
+     "finished": "2026-12-24 22:23:16",
+     "code_version": {
+      "repo": "8f046a1a",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_in",
+      "place_aside"
+     ],
+     "lines": 155
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    0,
+    0
+   ],
+   "mean": 0.0,
+   "median": 0,
+   "spread": [
+    0,
+    0
+   ],
+   "selected": {
+    "dir": "runs/text_v5/gemini__gemma-4-31b-it/toybox/rep4",
+    "best_dev": 0,
+    "final": 0
+   }
+  },
+  "toybox/text_v4c": {
+   "task": "toybox",
+   "cond": "text_v4c",
+   "sessions": [
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 4,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "unreachable": 88,
+       "perception": 12
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 132: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 20,
+      "v5 type check": 1
+     },
+     "refusals": {},
+     "tokens_in": 229862,
+     "tokens_out": 60007,
+     "model_min": 28.5,
+     "started": "2026-12-24 08:55:02",
+     "finished": "2026-12-24 10:19:26",
+     "code_version": {
+      "repo": "32992622",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_in",
+      "place_aside"
+     ],
+     "lines": 140
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 4,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "perception": 36,
+       "unreachable": 30,
+       "crash": 34
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 91: place_in(...): got an unexpected keyword argument 'hover'. The signature: place_in(container, part, floor=None, gap=0.002, clear_over=0.02, orient=None, footprint=True, descent_speed=0.02)",
+      "line 133: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)",
+      "line 130: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)",
+      "line 140: place_on(...): got an unexpected keyword argument 'hover'. The signature: place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, descent_speed=0.02)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 12
+     },
+     "refusals": {},
+     "tokens_in": 228908,
+     "tokens_out": 65363,
+     "model_min": 31.1,
+     "started": "2026-12-24 11:53:53",
+     "finished": "2026-12-24 13:13:58",
+     "code_version": {
+      "repo": "a575d5d1",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_in",
+      "place_aside"
+     ],
+     "lines": 166
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep3",
+     "counted": false,
+     "stopped": null,
+     "replies": 0,
+     "tests": null,
+     "submits": null,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": null,
+     "finished": null,
+     "code_version": null,
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep4",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 3,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "unreachable": 82,
+       "perception": 18
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 2,
+     "precheck_items": [
+      "line 54: name 'numpy' is not defined (not in the program, not in the library)",
+      "line 100: place_at(...): got an unexpected keyword argument 'depth'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 2
+     },
+     "refusals": {},
+     "tokens_in": 215289,
+     "tokens_out": 69491,
+     "model_min": 32.4,
+     "started": "2026-12-24 21:02:48",
+     "finished": "2026-12-24 22:18:54",
+     "code_version": {
+      "repo": "8f046a1a",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "place_aside"
+     ],
+     "lines": 122
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    0,
+    0
+   ],
+   "mean": 0.0,
+   "median": 0,
+   "spread": [
+    0,
+    0
+   ],
+   "selected": {
+    "dir": "runs/text_v4c/gemini__gemma-4-31b-it/toybox/rep4",
+    "best_dev": 0,
+    "final": 0
+   }
+  },
+  "bridge/text_v5": {
+   "task": "bridge",
+   "cond": "text_v5",
+   "sessions": [
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep1",
+     "counted": false,
+     "stopped": null,
+     "replies": 10,
+     "tests": 10,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {
+      "pick_for:grasp_miss": 1
+     },
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": "2026-12-24 08:55:07",
+     "finished": null,
+     "code_version": {
+      "repo": "32992622",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 13,
+     "tests": 8,
+     "submits": 5,
+     "best": 11,
+     "dev": [
+      3,
+      2,
+      3,
+      0,
+      0
+     ],
+     "best_dev": 3,
+     "final": {
+      "success": 23,
+      "n": 100,
+      "wilson": [
+       15.8,
+       32.2
+      ],
+      "failures": {
+       "unreachable": 25,
+       "perception": 13,
+       "not_placed": 6,
+       "time_limit": 13,
+       "grasp_miss": 8,
+       "toppled": 11,
+       "not_spanning": 1
+      }
+     },
+     "final_score": 23,
+     "static_fails": 0,
+     "shortened": 3,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 1,
+      "v5 type check": 3
+     },
+     "refusals": {
+      "pick_for:unreachable": 100,
+      "pick_for:too_wide": 3,
+      "pick_for:grasp_miss": 13,
+      "pick_for:perception": 10,
+      "put:dropped": 3
+     },
+     "tokens_in": 259850,
+     "tokens_out": 57277,
+     "model_min": 27.4,
+     "started": "2026-12-24 10:28:22",
+     "finished": "2026-12-24 11:37:21",
+     "code_version": {
+      "repo": "04ec53ab",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 130
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 11,
+     "tests": 6,
+     "submits": 5,
+     "best": 11,
+     "dev": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "best_dev": 1,
+     "final": {
+      "success": 7,
+      "n": 100,
+      "wilson": [
+       3.4,
+       13.7
+      ],
+      "failures": {
+       "time_limit": 31,
+       "dropped": 6,
+       "not_spanning": 2,
+       "perception": 35,
+       "unreachable": 10,
+       "toppled": 9
+      }
+     },
+     "final_score": 7,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {
+      "v5 type check": 1,
+      "TypeError": 1
+     },
+     "refusals": {
+      "pick_for:grasp_miss": 26,
+      "pick_for:perception": 2,
+      "pick_for:unreachable": 5
+     },
+     "tokens_in": 217495,
+     "tokens_out": 50534,
+     "model_min": 24.3,
+     "started": "2026-12-24 11:58:48",
+     "finished": "2026-12-24 13:03:55",
+     "code_version": {
+      "repo": "da61ab73",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 144
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep4",
+     "counted": false,
+     "stopped": null,
+     "replies": 1,
+     "tests": 1,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": "2026-12-24 14:40:11",
+     "finished": null,
+     "code_version": {
+      "repo": "9be4e40e",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep5",
+     "counted": true,
+     "stopped": null,
+     "replies": 13,
+     "tests": 7,
+     "submits": 5,
+     "best": 5,
+     "dev": [
+      3,
+      2,
+      2,
+      2,
+      0
+     ],
+     "best_dev": 3,
+     "final": {
+      "success": 20,
+      "n": 100,
+      "wilson": [
+       13.3,
+       28.9
+      ],
+      "failures": {
+       "grasp_miss": 11,
+       "unreachable": 1,
+       "not_placed": 1,
+       "crash": 30,
+       "too_wide": 1,
+       "perception": 31,
+       "toppled": 5
+      }
+     },
+     "final_score": 20,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 130: put(...): got an unexpected keyword argument 'open_to'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "TypeError": 20,
+      "v5 type check": 20
+     },
+     "refusals": {
+      "put:dropped": 1,
+      "pick_for:grasp_miss": 13,
+      "pick_for:unreachable": 13,
+      "pick_for:perception": 10,
+      "pick_for:too_wide": 1
+     },
+     "tokens_in": 263002,
+     "tokens_out": 55336,
+     "model_min": 25.8,
+     "started": "2026-12-24 21:02:53",
+     "finished": "2026-12-24 22:12:30",
+     "code_version": {
+      "repo": "8f046a1a",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 113
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    23,
+    7,
+    20
+   ],
+   "mean": 16.7,
+   "median": 20,
+   "spread": [
+    7,
+    23
+   ],
+   "selected": {
+    "dir": "runs/text_v5/gemini__gemma-4-31b-it/bridge/rep5",
+    "best_dev": 3,
+    "final": 20
+   }
+  },
+  "bridge/text_v4c": {
+   "task": "bridge",
+   "cond": "text_v4c",
+   "sessions": [
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 3,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 1,
+      "n": 100,
+      "wilson": [
+       0.2,
+       5.4
+      ],
+      "failures": {
+       "dropped": 30,
+       "grasp_miss": 26,
+       "not_spanning": 1,
+       "perception": 25,
+       "unreachable": 1,
+       "time_limit": 16
+      }
+     },
+     "final_score": 1,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 2,
+     "precheck_items": [
+      "line 114: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)",
+      "line 77: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)",
+      "line 103: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+     ],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 223594,
+     "tokens_out": 64782,
+     "model_min": 30.6,
+     "started": "2026-12-24 08:55:12",
+     "finished": "2026-12-24 10:12:56",
+     "code_version": {
+      "repo": "32992622",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 137
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 5,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "unreachable": 66,
+       "grasp_miss": 10,
+       "perception": 24
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 236976,
+     "tokens_out": 71078,
+     "model_min": 34.3,
+     "started": "2026-12-24 13:03:57",
+     "finished": "2026-12-24 14:05:09",
+     "code_version": {
+      "repo": "9481e09f",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 103
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 5,
+     "best": 15,
+     "dev": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "unreachable": 53,
+       "grasp_miss": 17,
+       "perception": 30
+      }
+     },
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 247707,
+     "tokens_out": 70186,
+     "model_min": 34.5,
+     "started": "2026-12-24 22:18:48",
+     "finished": "2026-12-24 23:34:56",
+     "code_version": {
+      "repo": "c1c2942d",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at"
+     ],
+     "lines": 116
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    1,
+    0,
+    0
+   ],
+   "mean": 0.3,
+   "median": 0,
+   "spread": [
+    0,
+    1
+   ],
+   "selected": {
+    "dir": "runs/text_v4c/gemini__gemma-4-31b-it/bridge/rep3",
+    "best_dev": 0,
+    "final": 0
+   }
+  },
+  "stove/text_v5": {
+   "task": "stove",
+   "cond": "text_v5",
+   "sessions": [
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/stove/rep1",
+     "counted": false,
+     "stopped": null,
+     "replies": 2,
+     "tests": 1,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 1,
+     "precheck_items": [
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": "2026-12-24 10:19:27",
+     "finished": null,
+     "code_version": {
+      "repo": "f775c12f",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/stove/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 8,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 7,
+     "precheck_items": [
+      "line 101: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)",
+      "line 119: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 126: r.grab is not part of the robot API",
+      "line 163: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 148: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "IndexError": 3
+     },
+     "refusals": {},
+     "tokens_in": 235305,
+     "tokens_out": 94499,
+     "model_min": 45.3,
+     "started": "2026-12-24 10:28:28",
+     "finished": "2026-12-24 11:58:47",
+     "code_version": {
+      "repo": "04ec53ab",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/stove/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 2,
+     "best": 15,
+     "dev": [
+      0,
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 0,
+      "n": 100,
+      "wilson": [
+       0.0,
+       3.7
+      ],
+      "failures": {
+       "perception: burner not found": 100
+      }
+     },
+     "final_score": 0,
+     "static_fails": 1,
+     "shortened": 0,
+     "precheck_fails": 2,
+     "precheck_items": [
+      "line 120: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 117: r.close is not part of the robot API"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "IndexError": 20,
+      "TypeError": 3,
+      "ValueError": 3
+     },
+     "refusals": {},
+     "tokens_in": 237382,
+     "tokens_out": 88507,
+     "model_min": 42.6,
+     "started": "2026-12-24 13:21:03",
+     "finished": "2026-12-24 14:28:22",
+     "code_version": {
+      "repo": "5ca410c1",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_at",
+      "place_on",
+      "protrusions",
+      "r.move_line"
+     ],
+     "lines": 145
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/stove/rep4",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 9,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 6,
+     "precheck_items": [
+      "line 110: r.grab is not part of the robot API",
+      "line 159: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 177: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 164: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 165: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 148: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "TypeError": 3
+     },
+     "refusals": {},
+     "tokens_in": 237248,
+     "tokens_out": 85654,
+     "model_min": 39.6,
+     "started": "2026-12-24 22:21:02",
+     "finished": "2026-12-24 23:36:58",
+     "code_version": {
+      "repo": "c1c2942d",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    0,
+    0
+   ],
+   "mean": 0.0,
+   "median": 0,
+   "spread": [
+    0,
+    0
+   ],
+   "selected": {
+    "dir": "runs/text_v5/gemini__gemma-4-31b-it/stove/rep3",
+    "best_dev": 0,
+    "final": 0
+   }
+  },
+  "stove/text_v4c": {
+   "task": "stove",
+   "cond": "text_v4c",
+   "sessions": [
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/stove/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 8,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 1,
+     "shortened": 0,
+     "precheck_fails": 6,
+     "precheck_items": [
+      "line 129: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)",
+      "line 109: r.close is not part of the robot API",
+      "line 142: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 148: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 150: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 169: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 144: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "IndexError": 9,
+      "AttributeError": 3,
+      "v5 type check": 3
+     },
+     "refusals": {},
+     "tokens_in": 192782,
+     "tokens_out": 88433,
+     "model_min": 42.1,
+     "started": "2026-12-24 10:21:36",
+     "finished": "2026-12-24 11:40:04",
+     "code_version": {
+      "repo": "17fc8c07",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/stove/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 8,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 1,
+     "shortened": 0,
+     "precheck_fails": 6,
+     "precheck_items": [
+      "line 101: r.close is not part of the robot API",
+      "line 141: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 151: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 160: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 158: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 145: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 9,
+      "IndexError": 3
+     },
+     "refusals": {},
+     "tokens_in": 194676,
+     "tokens_out": 82683,
+     "model_min": 39.8,
+     "started": "2026-12-24 13:25:24",
+     "finished": "2026-12-24 14:26:25",
+     "code_version": {
+      "repo": "5ca410c1",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/stove/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 8,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 7,
+     "precheck_items": [
+      "line 134: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 141: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 130: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 139: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 150: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 156: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 142: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 3,
+      "IndexError": 9
+     },
+     "refusals": {},
+     "tokens_in": 193747,
+     "tokens_out": 86258,
+     "model_min": 40.0,
+     "started": "2026-12-24 22:27:15",
+     "finished": "2026-12-24 23:41:37",
+     "code_version": {
+      "repo": "6b76141c",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    0,
+    0
+   ],
+   "mean": 0.0,
+   "median": 0,
+   "spread": [
+    0,
+    0
+   ],
+   "selected": {
+    "dir": "runs/text_v4c/gemini__gemma-4-31b-it/stove/rep3",
+    "best_dev": null,
+    "final": 0
+   }
+  },
+  "corner/text_v5": {
+   "task": "corner",
+   "cond": "text_v5",
+   "sessions": [
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/corner/rep1",
+     "counted": false,
+     "stopped": null,
+     "replies": 0,
+     "tests": null,
+     "submits": null,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": null,
+     "finished": null,
+     "code_version": null,
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/corner/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 7,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 8,
+     "precheck_items": [
+      "line 148: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 157: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 159: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 125: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 137: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 148: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 147: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "TypeError": 3
+     },
+     "refusals": {},
+     "tokens_in": 233875,
+     "tokens_out": 88467,
+     "model_min": 42.8,
+     "started": "2026-12-24 10:28:34",
+     "finished": "2026-12-24 11:50:03",
+     "code_version": {
+      "repo": "04ec53ab",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/corner/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 4,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 11,
+     "precheck_items": [
+      "line 139: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 106: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 107: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 178: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 138: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 123: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 147: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 163: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 137: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 128: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 147: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 229103,
+     "tokens_out": 99855,
+     "model_min": 48.5,
+     "started": "2026-12-24 13:28:22",
+     "finished": "2026-12-24 14:39:28",
+     "code_version": {
+      "repo": "cb2c6841",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/corner/rep4",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 9,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 1,
+     "shortened": 0,
+     "precheck_fails": 5,
+     "precheck_items": [
+      "line 134: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 123: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 127: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 151: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 127: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 3
+     },
+     "refusals": {},
+     "tokens_in": 249704,
+     "tokens_out": 88000,
+     "model_min": 40.7,
+     "started": "2026-12-24 22:31:52",
+     "finished": "2026-12-24 23:55:49",
+     "code_version": {
+      "repo": "b7c0ce9d",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    0,
+    0
+   ],
+   "mean": 0.0,
+   "median": 0,
+   "spread": [
+    0,
+    0
+   ],
+   "selected": {
+    "dir": "runs/text_v5/gemini__gemma-4-31b-it/corner/rep4",
+    "best_dev": null,
+    "final": 0
+   }
+  },
+  "corner/text_v4c": {
+   "task": "corner",
+   "cond": "text_v4c",
+   "sessions": [
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/corner/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 7,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 1,
+     "shortened": 0,
+     "precheck_fails": 7,
+     "precheck_items": [
+      "line 150: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 129: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 140: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 150: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 137: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 152: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 140: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 9
+     },
+     "refusals": {},
+     "tokens_in": 190568,
+     "tokens_out": 90127,
+     "model_min": 43.0,
+     "started": "2026-12-24 11:43:44",
+     "finished": "2026-12-24 13:03:54",
+     "code_version": {
+      "repo": "e8ea7b99",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/corner/rep2",
+     "counted": false,
+     "stopped": null,
+     "replies": 6,
+     "tests": 2,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": null,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 4,
+     "precheck_items": [
+      "line 122: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 75: r.close is not part of the robot API",
+      "line 137: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 160: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 172: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": null,
+     "tokens_out": null,
+     "model_min": null,
+     "started": "2026-12-24 14:10:43",
+     "finished": null,
+     "code_version": {
+      "repo": "cb0cf281",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/corner/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 10,
+     "submits": 1,
+     "best": 15,
+     "dev": [
+      0
+     ],
+     "best_dev": 0,
+     "final": {
+      "success": 1,
+      "n": 100,
+      "wilson": [
+       0.2,
+       5.4
+      ],
+      "failures": {
+       "not_pushed": 3,
+       "grasp_miss": 1,
+       "unreachable": 5,
+       "perception": 77,
+       "not_cornered": 12,
+       "tipped": 1
+      }
+     },
+     "final_score": 1,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 4,
+     "precheck_items": [
+      "line 79: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)",
+      "line 92: r.open(...): missing a required argument: 'gap'. The signature: r.open(gap, T=0.3)",
+      "line 90: r.close is not part of the robot API",
+      "line 151: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 156: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 145: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 3
+     },
+     "refusals": {},
+     "tokens_in": 210674,
+     "tokens_out": 92742,
+     "model_min": 42.9,
+     "started": "2026-12-24 21:02:42",
+     "finished": "2026-12-24 22:28:49",
+     "code_version": {
+      "repo": "8f046a1a",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_on",
+      "r.move_line"
+     ],
+     "lines": 131
+    },
+    {
+     "dir": "runs/text_v4c/gemini__gemma-4-31b-it/corner/rep4",
+     "counted": true,
+     "stopped": null,
+     "replies": 15,
+     "tests": 3,
+     "submits": 0,
+     "best": null,
+     "dev": [],
+     "best_dev": null,
+     "final": null,
+     "final_score": 0,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 12,
+     "precheck_items": [
+      "line 151: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 86: r.close is not part of the robot API",
+      "line 143: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 123: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 146: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 140: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 141: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 144: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 153: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 157: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 100: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)",
+      "line 141: name 'TEST' is not defined (not in the program, not in the library)",
+      "line 181: name 'TEST' is not defined (not in the program, not in the library)"
+     ],
+     "no_code": 0,
+     "crashes": {
+      "ValueError": 3
+     },
+     "refusals": {},
+     "tokens_in": 187523,
+     "tokens_out": 91526,
+     "model_min": 42.4,
+     "started": "2026-12-24 23:40:05",
+     "finished": "2026-12-25 00:30:55",
+     "code_version": {
+      "repo": "00bf0990",
+      "kit": "86b9dcc"
+     },
+     "uses": [],
+     "lines": null
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    0,
+    1,
+    0
+   ],
+   "mean": 0.3,
+   "median": 0,
+   "spread": [
+    0,
+    1
+   ],
+   "selected": {
+    "dir": "runs/text_v4c/gemini__gemma-4-31b-it/corner/rep3",
+    "best_dev": 0,
+    "final": 1
+   }
+  },
+  "rack/text_v5": {
+   "task": "rack",
+   "cond": "text_v5",
+   "sessions": [
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/rack/rep1",
+     "counted": true,
+     "stopped": null,
+     "replies": 2,
+     "tests": 1,
+     "submits": 1,
+     "best": 2,
+     "dev": [
+      20
+     ],
+     "best_dev": 20,
+     "final": {
+      "success": 98,
+      "n": 100,
+      "wilson": [
+       93.0,
+       99.4
+      ],
+      "failures": {
+       "dropped": 2
+      }
+     },
+     "final_score": 98,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 31602,
+     "tokens_out": 4897,
+     "model_min": 2.4,
+     "started": "2026-12-24 11:43:44",
+     "finished": "2026-12-24 11:50:53",
+     "code_version": {
+      "repo": "e8ea7b99",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_in_gap"
+     ],
+     "lines": 68
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/rack/rep2",
+     "counted": true,
+     "stopped": null,
+     "replies": 2,
+     "tests": 1,
+     "submits": 1,
+     "best": 2,
+     "dev": [
+      20
+     ],
+     "best_dev": 20,
+     "final": {
+      "success": 98,
+      "n": 100,
+      "wilson": [
+       93.0,
+       99.4
+      ],
+      "failures": {
+       "dropped": 2
+      }
+     },
+     "final_score": 98,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 32433,
+     "tokens_out": 6097,
+     "model_min": 3.0,
+     "started": "2026-12-24 14:26:26",
+     "finished": "2026-12-24 14:35:04",
+     "code_version": {
+      "repo": "b2f6055a",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_in_gap",
+      "check_in"
+     ],
+     "lines": 83
+    },
+    {
+     "dir": "runs/text_v5/gemini__gemma-4-31b-it/rack/rep3",
+     "counted": true,
+     "stopped": null,
+     "replies": 2,
+     "tests": 1,
+     "submits": 1,
+     "best": 2,
+     "dev": [
+      20
+     ],
+     "best_dev": 20,
+     "final": {
+      "success": 98,
+      "n": 100,
+      "wilson": [
+       93.0,
+       99.4
+      ],
+      "failures": {
+       "dropped": 2
+      }
+     },
+     "final_score": 98,
+     "static_fails": 0,
+     "shortened": 0,
+     "precheck_fails": 0,
+     "precheck_items": [],
+     "no_code": 0,
+     "crashes": {},
+     "refusals": {},
+     "tokens_in": 32015,
+     "tokens_out": 6847,
+     "model_min": 3.1,
+     "started": "2026-12-24 23:40:05",
+     "finished": "2026-12-24 23:49:07",
+     "code_version": {
+      "repo": "00bf0990",
+      "kit": "86b9dcc"
+     },
+     "uses": [
+      "see",
+      "pick_for",
+      "put",
+      "place_in_gap",
+      "check_in"
+     ],
+     "lines": 64
+    }
+   ],
+   "counted": 3,
+   "finals": [
+    98,
+    98,
+    98
+   ],
+   "mean": 98.0,
+   "median": 98,
+   "spread": [
+    98,
+    98
+   ],
+   "selected": {
+    "dir": "runs/text_v5/gemini__gemma-4-31b-it/rack/rep3",
+    "best_dev": 20,
+    "final": 98
+   }
+  }
+ },
+ "hypotheses": {
+  "H11": {
+   "near_v5": 8.3,
+   "holds": false,
+   "falsified": true
+  },
+  "H12": {
+   "diff": 8.2,
+   "holds": false,
+   "falsified": true
+  },
+  "H13": {
+   "far_v5": 0.0,
+   "holds": true,
+   "falsified": false
+  },
+  "H14": {
+   "rack_v5_median": 98,
+   "holds": true,
+   "falsified": false
+  }
+ },
+ "traps": {
+  "text_v5": {
+   "sessions": 15,
+   "replies": 178,
+   "precheck_fails": 42,
+   "precheck_kinds": {
+    "undefined name": 1,
+    "unknown keyword": 2,
+    "arguments": 1,
+    "ACTION line inside the code block": 36,
+    "robot API": 3
+   },
+   "shortened_requests": 4,
+   "static_fails": 2,
+   "crashed_trials": {
+    "ValueError": 60,
+    "v5 type check": 45,
+    "TypeError": 34,
+    "AttributeError": 3,
+    "IndexError": 23
+   },
+   "refusals": {
+    "pick_for:unreachable": 199,
+    "pick_for:too_wide": 21,
+    "put:dropped": 13,
+    "pick_for:perception": 24,
+    "pick_for:grasp_miss": 58
+   },
+   "tokens_in": 3064779,
+   "tokens_out": 933461,
+   "model_min": 443.7
+  },
+  "text_v4c": {
+   "sessions": 12,
+   "replies": 180,
+   "precheck_fails": 48,
+   "precheck_kinds": {
+    "unknown keyword": 9,
+    "undefined name": 1,
+    "arguments": 4,
+    "robot API": 4,
+    "ACTION line inside the code block": 38
+   },
+   "shortened_requests": 0,
+   "static_fails": 3,
+   "crashed_trials": {
+    "ValueError": 61,
+    "v5 type check": 4,
+    "IndexError": 21,
+    "AttributeError": 3
+   },
+   "refusals": {},
+   "tokens_in": 2552306,
+   "tokens_out": 932676,
+   "model_min": 441.6
+  }
+ }
+}

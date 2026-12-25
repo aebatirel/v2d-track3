@@ -101,3 +101,14 @@
 2026-12-24T23:49:08Z final rack text_v5 rep3: start
 2026-12-24T23:55:03Z final rack text_v5 rep3: 98/100 {'dropped': 2}
 2026-12-24T23:55:49Z dev corner text_v5 rep4: done, 9 tests, 0 submits, best reply None
+2026-12-25T00:30:56Z dev corner text_v4c rep4: done, 3 tests, 0 submits, best reply None
+2026-12-25T00:30:56Z cell toybox text_v5: 3 counted, 1 aborted
+2026-12-25T00:30:56Z cell toybox text_v4c: 3 counted, 1 aborted
+2026-12-25T00:30:56Z cell bridge text_v5: 3 counted, 2 aborted
+2026-12-25T00:30:56Z cell bridge text_v4c: 3 counted, 0 aborted
+2026-12-25T00:30:56Z cell stove text_v5: 3 counted, 1 aborted
+2026-12-25T00:30:56Z cell stove text_v4c: 3 counted, 0 aborted
+2026-12-25T00:30:56Z cell corner text_v5: 3 counted, 1 aborted
+2026-12-25T00:30:56Z cell corner text_v4c: 3 counted, 1 aborted
+2026-12-25T00:30:56Z cell rack text_v5: 3 counted, 0 aborted
+2026-12-25T00:30:56Z all done

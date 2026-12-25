@@ -367,6 +367,95 @@ Command: `bash gates5.sh <suffix>` (kit tasks through `sim.run_trials` from the 
 All eight gates passed (>= 18/20); the library is frozen as v5 at the commit that adds this section. Only now are the
 sealed milestone-5 tasks (`sealed/m5_tasks/`, committed unread at 14316111) read, and their texts written.
 
+## Milestone 5: library v5 on two near and two far held-out tasks (2026-12-24)
+
+**Gemma 4 31B solves the task the library was grown on (rack, 98/100 in all three sessions) and mostly fails on new ones: bridge 23, 7 and
+20, toybox 0, 0, 0, stove and corner 0.** H11 and H12 are falsified; H13 and H14 hold, H13 on weak evidence (see "A fault in the runner").
+
+Plan and hypotheses: PLAN.md "Milestone 5". Library v5 frozen at 4da2544f; held-out tasks committed unread at 14316111 before the freeze.
+Task text only, protocol v3, 3 counted sessions per cell, best SUBMIT once on 100 final scenes. A session with no scored submission counts 0.
+Command: `python3 -u drive_m5.py` (log `runs/m5_driver.log`), 2026-12-24 08:55 to 2026-12-25 00:31 UTC, this container (4 CPUs).
+Summary: `python3 m5_summary.py > results/m5_summary.json`. All numbers [M].
+
+| task, library | finals /100 | mean | selected final (best dev score) |
+|---|---|---|---|
+| toybox v5 | 0, 0, 0 | 0.0 | 0 |
+| toybox v4c | 0, 0, 0 | 0.0 | 0 |
+| bridge v5 | 23, 7, 20 | 16.7 | 20 |
+| bridge v4c | 1, 0, 0 | 0.3 | 0 |
+| stove v5 | 0, 0, 0 | 0.0 | 0 |
+| stove v4c | 0, 0, 0 | 0.0 | 0 |
+| corner v5 | 0, 0, 0 | 0.0 | 0 |
+| corner v4c | 0, 1, 0 | 0.3 | 1 |
+| rack v5 | 98, 98, 98 | 98.0 | 98 |
+
+### Against the hypotheses
+- **H11 falsified** (near mean on v5 >= 50; falsified below 20): **8.3**.
+- **H12 falsified** (v5 minus v4 on near >= 30; falsified below 10): **8.2**. All of it is bridge (16.7 against 0.3).
+- **H13 holds** (far mean on v5 < 20): **0**. Of the six far sessions on v5 only one got a program scored, so this says little by itself.
+- **H14 holds** (rack median on v5 >= 90): **98**. Each session solved it with its first submission, in 2 replies. Milestone 4 on v4: 69. Rack is a
+  development task of v5, not a held-out one.
+
+### Every counted session
+
+| session | final (Wilson 95 %) | main failures | dev SUBMITs /20 | replies (tests, submits) | replies lost to the ACTION line | tokens in / out |
+|---|---|---|---|---|---|---|
+| toybox v5 rep1 | **0/100** (0.0-3.7) | 98 crash, 2 perception | 0, 0, 0, 0, 0 | 15 (10, 5) | 0 | 283k / 72k |
+| toybox v5 rep2 | **0/100** (0.0-3.7) | 77 perception, 15 unreachable, 3 box_moved, 3 too_wide ... | 0, 0, 0, 0 | 15 (10, 4) | 0 | 266k / 63k |
+| toybox v5 rep4 | **0/100** (0.0-3.7) | 48 unreachable, 41 perception, 9 too_wide, 2 grasp_miss | 0, 0, 0, 0 | 15 (10, 4) | 0 | 256k / 73k |
+| toybox v4c rep1 | **0/100** (0.0-3.7) | 88 unreachable, 12 perception | 0, 0, 0, 0 | 15 (10, 4) | 0 | 230k / 60k |
+| toybox v4c rep2 | **0/100** (0.0-3.7) | 36 perception, 34 crash, 30 unreachable | 0, 0, 0, 0 | 15 (10, 4) | 0 | 229k / 65k |
+| toybox v4c rep4 | **0/100** (0.0-3.7) | 82 unreachable, 18 perception | 0, 0, 0 | 15 (10, 3) | 0 | 215k / 69k |
+| bridge v5 rep2 | **23/100** (15.8-32.2) | 25 unreachable, 13 perception, 13 time_limit, 11 toppled ... | 3, 2, 3, 0, 0 | 13 (8, 5) | 0 | 260k / 57k |
+| bridge v5 rep3 | **7/100** (3.4-13.7) | 35 perception, 31 time_limit, 10 unreachable, 9 toppled ... | 1, 1, 0, 0, 1 | 11 (6, 5) | 0 | 217k / 51k |
+| bridge v5 rep5 | **20/100** (13.3-28.9) | 31 perception, 30 crash, 11 grasp_miss, 5 toppled ... | 3, 2, 2, 2, 0 | 13 (7, 5) | 0 | 263k / 55k |
+| bridge v4c rep1 | **1/100** (0.2-5.4) | 30 dropped, 26 grasp_miss, 25 perception, 16 time_limit ... | 0, 0, 0 | 15 (10, 3) | 0 | 224k / 65k |
+| bridge v4c rep2 | **0/100** (0.0-3.7) | 66 unreachable, 24 perception, 10 grasp_miss | 0, 0, 0, 0, 0 | 15 (10, 5) | 0 | 237k / 71k |
+| bridge v4c rep3 | **0/100** (0.0-3.7) | 53 unreachable, 30 perception, 17 grasp_miss | 0, 0, 0, 0, 0 | 15 (10, 5) | 0 | 248k / 70k |
+| stove v5 rep2 | 0 (nothing scored) | - | - | 15 (8, 0) | 6 | 235k / 94k |
+| stove v5 rep3 | **0/100** (0.0-3.7) | 100 perception: burner not found | 0, 0 | 15 (10, 2) | 1 | 237k / 89k |
+| stove v5 rep4 | 0 (nothing scored) | - | - | 15 (9, 0) | 5 | 237k / 86k |
+| stove v4c rep1 | 0 (nothing scored) | - | - | 15 (8, 0) | 5 | 193k / 88k |
+| stove v4c rep2 | 0 (nothing scored) | - | - | 15 (8, 0) | 5 | 195k / 83k |
+| stove v4c rep3 | 0 (nothing scored) | - | - | 15 (8, 0) | 7 | 194k / 86k |
+| corner v5 rep2 | 0 (nothing scored) | - | - | 15 (7, 0) | 8 | 234k / 88k |
+| corner v5 rep3 | 0 (nothing scored) | - | - | 15 (4, 0) | 11 | 229k / 100k |
+| corner v5 rep4 | 0 (nothing scored) | - | - | 15 (9, 0) | 6 | 250k / 88k |
+| corner v4c rep1 | 0 (nothing scored) | - | - | 15 (7, 0) | 7 | 191k / 90k |
+| corner v4c rep3 | **1/100** (0.2-5.4) | 77 perception, 12 not_cornered, 5 unreachable, 3 not_pushed ... | 0 | 15 (10, 1) | 3 | 211k / 93k |
+| corner v4c rep4 | 0 (nothing scored) | - | - | 15 (3, 0) | 11 | 188k / 92k |
+| rack v5 rep1 | **98/100** (93.0-99.4) | 2 dropped | 20 | 2 (1, 1) | 0 | 32k / 5k |
+| rack v5 rep2 | **98/100** (93.0-99.4) | 2 dropped | 20 | 2 (1, 1) | 0 | 32k / 6k |
+| rack v5 rep3 | **98/100** (93.0-99.4) | 2 dropped | 20 | 2 (1, 1) | 0 | 32k / 7k |
+
+Totals of the counted sessions: 358 replies, 5.62M tokens in, 1.87M out, 885 model-minutes. The key is on a paid tier and there is no published paid
+price for Gemma 4, so **the cost is unconfirmed**.
+
+### A fault in the runner: the ACTION line
+- Gemma often puts `ACTION: TEST` or `ACTION: SUBMIT` inside the code block. The runner then refuses the program with "name 'TEST' is not defined",
+  which does not say what to change, and the model repeats it. **75 of 358 replies** were lost, all in stove and corner (up to 11 of 15 in one session).
+- Checked afterwards, not a score: those 75 programs with the line removed, on the 3 practice scenes (`python3 probes/m5_action_line.py`,
+  `results/m5_action_line/`): **0 successes in 225 scenes** (131 perception, 54 crash, 17 not_cornered, 13 not_pushed). So they would not have scored,
+  but the model lost the feedback it could have learnt from. H13 is not a clean test of the library's limits.
+
+### Why the programs fail (diagnosis on finished finals, `probes/m5_perception.py`)
+- **Parts put down touching each other are seen as one.** 199 of the finals' failures on toybox and bridge with v5 are the programs' own `perception`
+  label. In 138 of them the last look shows fewer parts than there are. In the samples read, a part had been put against or on another: box and lid
+  become a "rack", pillar and plank a "lid". Two features of v5 invite it:
+  1. `place_aside(..., clear_r=0.02)`: the distance is measured from the spot's centre, and the lid reaches about 6 cm. All three scored toybox programs passed
+     0.02 as if it were a margin. The set-down spot was within 8.2 cm of the block, where the two may touch, in 40 of 100 scenes in both rep2 and rep4.
+  2. `place_at` does not check whether something stands there: the bridge programs set pillars down at fixed coordinates, also on the plank.
+- **stove:** in rep3 the first look of all 100 scenes returned one cup (the pot) and one tray (the whole stove). Burner, knob and mark are not parts for the library.
+- **toybox v5 rep1:** one program error (an id where a Part is expected) crashed 98 of 100 scenes.
+- **Reach:** `unreachable` is 88, 30 and 82 of 100 on toybox v4, 48 on toybox v5 rep4, 66 and 53 on bridge v4. Not analysed yet.
+
+### Deviations and limits
+- Four requests were shortened to stay under the API's 64,000-character limit (`run_vlm.py`, 04ec53ab).
+- Seven sessions were cut off and run again (3 at 10:28 for a runner fix, 4 when the container slept 14:41-21:02 UTC); all kept with `ABORTED.md`, not counted.
+- My milestone-6 gates and film ran next door until 14:32 UTC and slowed scoring: the slowest scene took 178 s of the 180 s wall limit. None reached it.
+- Whether v5 can do toybox and bridge at all is not shown: the builder's oracles (20/20 each) do not use it, and I have no v5 program for them. So
+  these numbers do not separate "the library cannot" from "the model did not".
+
 ## Milestone 6: smooth motion (2026-12-24)
 
 **The same eight programs run about 30 % faster with the same reliability: 156/160 on fresh scenes, against 157/160 for
