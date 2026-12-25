@@ -99,3 +99,5 @@
 2026-12-24T23:41:38Z dev stove text_v4c rep3: done, 8 tests, 0 submits, best reply None
 2026-12-24T23:49:08Z dev rack text_v5 rep3: done, 1 tests, 1 submits, best reply 2
 2026-12-24T23:49:08Z final rack text_v5 rep3: start
+2026-12-24T23:55:03Z final rack text_v5 rep3: 98/100 {'dropped': 2}
+2026-12-24T23:55:49Z dev corner text_v5 rep4: done, 9 tests, 0 submits, best reply None
