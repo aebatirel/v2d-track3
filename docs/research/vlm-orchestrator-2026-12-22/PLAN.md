@@ -466,7 +466,7 @@ Question: milestone 5's near tasks scored 0 (toybox) and 17 (bridge) of 100 and 
 tasks, so they can no longer answer whether the model gets further on a task nobody tuned for. That needs four new tasks.
 
 - **Step 0, no model calls:** fix the library faults the swap test showed (a part that lands off its place is lost; `push` can swing in at working height; refusals at
-  the carry height don't say to carry lower), on development scenes, then the full gate and a new freeze as v6.1.
+  the carry height don't say to carry lower) and `look_held`'s error when the hand covers one side of the part (reported by the UR5e session, untested on v6), on development scenes, then the full gate and a new freeze as v6.1.
 - **Tasks:** two near, two far, built sealed by a separate agent from a brief like `m5_task_builder_brief.md`: it adds the four milestone-5 tasks to the
   list of known ones and says nothing about the library. The folder is committed unread; v6.1 is frozen before the agent starts.
 - **Sessions:** Gemma 4 31B, task text only, protocol v3. `text_v6` (library v6.1, smooth robot, tolerant reading) and the control `text_v5r`: library v5

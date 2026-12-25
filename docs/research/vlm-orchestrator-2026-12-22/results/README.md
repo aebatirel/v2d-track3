@@ -596,6 +596,8 @@ v6 now lists the ways to hold a part, safest first, with a risk and a reason in 
 ### Known faults of the frozen v6 (to fix before the next sealed tasks)
 1. A part that lands off its place and touches another can be lost (above). 2. `push` can come in at working height when the pose above is out of reach. 3. A refusal at
 the carry height does not say "carry it lower". 4. The dish rack is not recognised in about 2 of 100 scenes.
+5. `look_held` gives the middle of the points it sees as the part's middle; where the hand covers one side, that is off. Reported by the UR5e session (library v5, 6-12 mm in
+four failed scenes of a bottle task). v6 has the same code, and its limit of 30 mm does not catch it; not measured on v6 yet.
 
 ### Limits
 Simulation only. v6 was developed on these four tasks and its author wrote the programs, so 79/80 is an upper bound for a model, not a prediction. Looking and

@@ -6418,3 +6418,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Rack misses 94419, 94422 (rack not recognised): v5 sees the same there, an old gap.
 - Report: `results/README.md`, "Milestone 7". Known faults of v6 listed there. No model calls, $0, nothing rented, nothing running.
 - Waiting for the owner: milestone 8 (PLAN.md), about 7-8M Gemma tokens at an unconfirmed price; and evidence from the real arm on plates sliding or snapping.
+
+## 2026-12-25 09:55 UTC — report from the UR5e session: `look_held` is off when the hand covers one side of the part
+- Their numbers, not checked here (branch `claude/embodiments-ur5e`, library v5, smooth UR5e, simulation, four more unseen tasks, one run each): hob 20/20, toolcaddy 20/20,
+  driverstand 19/20, bottle 15/20 (SO-101 on the same scenes 20, 19, 19, 20). Four bottle failures come from `look_held`'s `across`, 6-12 mm off.
+- Checked here: lib6 has the same `look_held` code. Added to v6's known faults and to milestone 8's step 0. Nothing changed in the frozen library.
+- Their tasks and programs (`docs/research/unseen-tasks-2026-12-25-a`, `-b` on their branch) were **not opened**, so they can still serve as held-out tasks here.
