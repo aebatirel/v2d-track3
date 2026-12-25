@@ -1,0 +1,50 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    lid_depth = lid.box.width
+                ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 83, in __getattr__
+    raise AttributeError(f"this record has no field '{k}'; its fields are: {', '.join(sorted(self))}") from None
+AttributeError: this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    lid_depth = lid.box.width
+                ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 83, in __getattr__
+    raise AttributeError(f"this record has no field '{k}'; its fields are: {', '.join(sorted(self))}") from None
+AttributeError: this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError(\"this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 43, in run
+    lid_depth = lid.box.width
+                ^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 83, in __getattr__
+    raise AttributeError(f"this record has no field '{k}'; its fields are: {', '.join(sorted(self))}") from None
+AttributeError: this record has no field 'width'; its fields are: center, corners, n_top, shape, size, sym_deg, top, u, v, yaw
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 1 tests, 5 submissions, 3 replies.
