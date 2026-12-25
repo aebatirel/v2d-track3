@@ -1,0 +1,28 @@
+{
+ "n": 20,
+ "successes": 8,
+ "success_rate": 0.4,
+ "wilson95": [
+  0.2188,
+  0.6134
+ ],
+ "failures": {
+  "perception": 1,
+  "unreachable": 1,
+  "grasp_miss": 7,
+  "box_moved": 2,
+  "not_closed": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 39.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/slidebox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}

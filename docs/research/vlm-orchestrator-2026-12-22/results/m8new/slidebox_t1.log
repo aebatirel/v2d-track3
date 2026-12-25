@@ -1,0 +1,27 @@
+seed 89002: grasp_miss  lid_open_mm 75.5 block_where box block_off_mm 142.0 block_tilt_deg 90.0 box_shift_mm 4.7 sim_time_s 16.37
+seed 89000: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 0.7 block_tilt_deg 0.0 box_shift_mm 5.9 sim_time_s 21.04
+seed 89001: OK  lid_open_mm -1.0 block_where pedestal block_off_mm 3.1 block_tilt_deg 0.0 box_shift_mm 4.2 sim_time_s 22.34
+{
+ "n": 3,
+ "successes": 2,
+ "success_rate": 0.6667,
+ "wilson95": [
+  0.2077,
+  0.9385
+ ],
+ "failures": {
+  "grasp_miss": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 8.2,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/slidebox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 89000
+ }
+}
