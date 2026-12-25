@@ -6487,3 +6487,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   in all 20 development scenes of the last SUBMIT on v6.1.
 - Too early for H24-H26 (1 of 3 sessions per cell, bottle unscored). So far v6.1 and v5r do not differ: jar is easy on both, the other two fail on both.
   Whether the library can do slidebox and chest at all is not known until my own programs, after the 24 sessions.
+
+## 2026-12-25 14:45 UTC — M8: 12 of 24 Gemma sessions scored (tokens so far 2.22M in, 0.67M out, price unconfirmed)
+- Same run (`drive_m8.py`, repo 368c828b, no aborts, frozen hashes unchanged). [M] Finals of 100 scenes: jar v6.1 99, 98 and v5r 98, 98; slidebox 0, 0 and 0, 0;
+  chest 0 and 0; bottle 0 and 0 (v6.1 and v5r). Every slidebox, chest and bottle SUBMIT so far scored 0 of 20.
+- Checked because slidebox rep2 ended with 100 of 100 crashes in both conditions: the crashes are errors in Gemma's programs, not in library or runner, so the scores stand.
+  v6.1: `pick(r, part)`, where the low-level `pick(r, find, ...)` wants a search function; v5r: `protrusions(part)` on a part seen as a lid without a straight-sided top
+  (the call says so; that the box is seen this way may be a limit of the library's perception, not checked further).
+- 29 of the 137 replies on the unsolved tasks so far (running sessions included) hit a program error in at least one scene. Frequent: a `Place` or an (x, y) given where an
+  (x, y, z) is wanted; `Scene.all(exclude=...)`, which does not exist; a field asked of a tuple. The pre-run check does not catch these.
+  **Idea for the version after v6.1** [hypothesis]: catch them before the run; falsified if replies lost to such errors do not drop in a repeat. Nothing changed now.
+- Bottle v6.1: `reorient` refuses the 90 deg turn ("the arm cannot follow the turn here", 91-116 mm off); bottle v5r: the grasp closes on nothing or slips.
