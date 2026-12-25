@@ -1,0 +1,21 @@
+seed 79800: OK  attempts_pick 1 sim_time_s 19.01 tilt_deg 0.0 off_mm 2.7 play_mm 5.1 bottom_mm -0.1 coaster_shift_mm 0.6 
+seed 79801: OK  attempts_pick 1 sim_time_s 20.84 tilt_deg 0.0 off_mm 3.5 play_mm 6.5 bottom_mm -0.1 coaster_shift_mm 0.0 
+seed 79802: OK  attempts_pick 1 sim_time_s 19.29 tilt_deg 0.0 off_mm 2.5 play_mm 5.7 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79803: OK  attempts_pick 1 sim_time_s 18.42 tilt_deg 0.0 off_mm 1.6 play_mm 7.0 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79804: OK  attempts_pick 1 sim_time_s 18.87 tilt_deg 0.1 off_mm 2.7 play_mm 6.5 bottom_mm -0.1 coaster_shift_mm 0.0 
+seed 79805: OK  attempts_pick 1 sim_time_s 18.87 tilt_deg 0.0 off_mm 0.3 play_mm 5.2 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79806: OK  attempts_pick 1 sim_time_s 18.77 tilt_deg 0.0 off_mm 1.5 play_mm 5.2 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79807: OK  attempts_pick 1 sim_time_s 18.31 tilt_deg 0.0 off_mm 2.0 play_mm 6.3 bottom_mm -0.1 coaster_shift_mm 0.1 
+seed 79808: OK  attempts_pick 1 sim_time_s 21.03 tilt_deg 0.0 off_mm 0.7 play_mm 5.4 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79809: OK  attempts_pick 1 sim_time_s 18.73 tilt_deg 0.0 off_mm 1.8 play_mm 5.7 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79810: OK  attempts_pick 1 sim_time_s 18.54 tilt_deg 0.0 off_mm 1.5 play_mm 6.4 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79811: OK  attempts_pick 1 sim_time_s 19.47 tilt_deg 0.0 off_mm 1.7 play_mm 6.6 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79812: OK  attempts_pick 1 sim_time_s 19.96 tilt_deg 0.0 off_mm 2.1 play_mm 6.8 bottom_mm -0.1 coaster_shift_mm 0.0 
+seed 79813: OK  attempts_pick 1 sim_time_s 18.54 tilt_deg 0.0 off_mm 2.1 play_mm 5.6 bottom_mm -0.0 coaster_shift_mm 0.4 
+seed 79814: OK  attempts_pick 1 sim_time_s 19.25 tilt_deg 0.0 off_mm 1.8 play_mm 5.2 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79815: OK  attempts_pick 1 sim_time_s 18.57 tilt_deg 0.0 off_mm 1.4 play_mm 5.1 bottom_mm -0.1 coaster_shift_mm 0.0 
+seed 79816: OK  attempts_pick 1 sim_time_s 17.96 tilt_deg 0.1 off_mm 2.2 play_mm 5.2 bottom_mm -0.1 coaster_shift_mm 0.0 
+seed 79817: OK  attempts_pick 1 sim_time_s 17.82 tilt_deg 0.0 off_mm 1.0 play_mm 6.3 bottom_mm -0.0 coaster_shift_mm 0.4 
+seed 79818: OK  attempts_pick 1 sim_time_s 18.13 tilt_deg 0.0 off_mm 4.1 play_mm 5.5 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79819: OK  attempts_pick 1 sim_time_s 19.24 tilt_deg 0.0 off_mm 1.1 play_mm 5.9 bottom_mm -0.0 coaster_shift_mm 0.0 
+{"robot": "so101", "lib": "changed", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/bottle.py", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 18.87, "wall_s_total": 251.9, "seed0": 79800, "program": "../unseen-tasks-2026-12-25-a/bottle_prog.py", "sha256_16": {"program": "3bfff8bfd9f696cd", "lib5": "c37d1636834e01af"}, "noslip": "kit"}

@@ -114,3 +114,7 @@ do not fit such a circle it answers as before.
 - Found during development, before the run: one bottle (78309) stood correctly and was then knocked over by the arm folding away with
   the hand on its side. The UR5e layer now rises straight up first in that pose (`_rise`). So the robot is no longer the one of
   gate 2; upright-hand tasks give identical records (12 of 12 scenes compared).
+- Gate 3 (frozen at 5b18af4): bottle 20/20, driverstand 18/20, rack 19/20, SO-101 bottle 20/20, but 10 bottle and 3 rack scenes went over the
+  joint speed limit (3.5 rad/s): the new rise and the swing home overlap and add up. Overlaps are now shortened to stay under
+  3.0 rad/s together. H13 and H14 are tested once more on new scenes: bottle 79840-, driverstand 79860-, rack 74680-, with the
+  added condition that no scene exceeds 3.14 rad/s. Both runs are reported.

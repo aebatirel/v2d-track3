@@ -24,6 +24,7 @@ READ = 10
 DOWN = 0.002
 DQ_MAX = np.pi                                               # rad/s: the UR5e's joint speed limit (data sheet)
 DQ_PATH, STRETCH_MAX = 2.8, 2.5                              # rad/s: paths planned faster are slowed; factor
+DQ_SUM = 3.0                                                 # rad/s: overlapping moves together
 DQ_FREE, T_MIN = 1.6, 0.4                                    # rad/s: free moves; at 0.6 m that is the typical 1 m/s
 VIEW = (-0.10, 0.40, -0.30, 0.30)
 SKIN = 0.012                                                 # m: camera points this close to the arm are the arm
@@ -139,6 +140,12 @@ class SmoothUR5e(U.UR5eRobot):
             M = min(len(self._P), len(S))
             r = BLEND_NEAR if down or up or self._up else BLEND_HELD if self._holding else BLEND_FREE
             m = self._turn(S, end, M) if self._going_home and not down else self._corner(S, end, M, r)
+            while m > 0:                                     # two overlapping moves add up: not past the joint limit
+                X = np.vstack([self._P[-m - 1:], np.tile(end, (len(S) - m, 1))])
+                X[-len(S):] += S - end
+                if np.abs(np.diff(X[:, :6], axis=0)).max() / self._arm.ctrl_dt <= DQ_SUM:
+                    break
+                m = int(0.75 * m)
             self._run(len(self._P) - m)
             S = np.vstack([self._P, np.tile(end, (len(S) - m, 1))]) + (S - end)
             self.stats['blends'] += int(m > 0)
