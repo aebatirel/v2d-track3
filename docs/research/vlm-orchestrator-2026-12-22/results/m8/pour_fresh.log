@@ -1,0 +1,44 @@
+seed 90340: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90341: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90342: unreachable  poured_frac 0.0 spilled_frac 0.0 left_frac 1.0 peak_tilt_deg None
+seed 90343: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90344: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90345: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90346: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90347: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90348: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90349: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90350: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90351: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90352: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90353: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90354: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90355: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90356: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90357: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90358: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+seed 90359: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 peak_tilt_deg None
+{
+ "n": 20,
+ "successes": 19,
+ "success_rate": 0.95,
+ "wilson95": [
+  0.7639,
+  0.9911
+ ],
+ "failures": {
+  "unreachable": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 106.1,
+ "workers": 1,
+ "config": {
+  "task": "kit:pour",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs61/pour.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 90340
+ }
+}

@@ -6473,3 +6473,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   nothing changed, byte-identical copies in `specs8/`; seed blocks in `m8_tasks.json`. I have not opened the builder's oracles and will not before the 24 sessions are over.
 - `probes/fake_runner8.py <cond> <task> programs8_check/look_*.py` (stand-in model, no API call, a program that only looks): text_v61 on all four, text_v5r on slidebox and
   bottle pass. Prompts 45,856-46,851 characters (v6.1) and 42,274-43,269 (v5r). The probe now clears only its own task's folder (parallel runs had deleted each other's files).
+
+## 2026-12-25 10:59 UTC — M8: frozen v6.1 on fresh scenes 238/240; the 24 Gemma sessions start
+- [M] `gates8.sh fresh 340`, 4 lanes, once, all hashes of `results/m8/freeze.sha256` unchanged afterwards: **238/240**, every task >= 19/20 (needed 18). Failures: toybox 98352
+  and pour 90342, both `unreachable`. Same total as v6 on its fresh scenes. Output `results/m8/*_fresh`.
+- Started: `nohup setsid python3 -u drive_m8.py >> runs/m8_driver.log` (4 at a time, resumable) with `save_m8_runs.sh`. Tokens expected 7-8M, price unconfirmed.

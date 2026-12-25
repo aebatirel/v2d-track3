@@ -1,0 +1,42 @@
+seed 94340: OK  slot 2 lean_deg 13.7 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 17.9
+seed 94341: OK  slot 1 lean_deg 17.9 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 17.27
+seed 94342: OK  slot 3 lean_deg 9.8 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 18.21
+seed 94343: OK  slot 1 lean_deg 17.9 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.72
+seed 94344: OK  slot 2 lean_deg 17.4 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 17.43
+seed 94345: OK  slot 2 lean_deg 15.2 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.81
+seed 94346: OK  slot 2 lean_deg 12.0 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.12
+seed 94347: OK  slot 0 lean_deg 17.8 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 16.9
+seed 94348: OK  slot 0 lean_deg 8.1 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 17.58
+seed 94349: OK  slot 1 lean_deg 17.6 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.51
+seed 94350: OK  slot 2 lean_deg 11.1 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 19.03
+seed 94351: OK  slot 1 lean_deg 11.0 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.45
+seed 94352: OK  slot 2 lean_deg 16.1 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.0
+seed 94353: OK  slot 2 lean_deg 10.7 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 17.86
+seed 94354: OK  slot 2 lean_deg 10.9 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.8
+seed 94355: OK  slot 0 lean_deg 16.0 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 18.17
+seed 94356: OK  slot 1 lean_deg 15.0 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.46
+seed 94357: OK  slot 0 lean_deg 15.6 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.8
+seed 94358: OK  slot 2 lean_deg 10.7 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 18.49
+seed 94359: OK  slot 2 lean_deg 16.6 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 18.43
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 155.0,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs61/rack.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 94340
+ }
+}
