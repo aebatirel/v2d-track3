@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"'Part' object is not callable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    held_lid = pick(r, lid)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+TypeError: 'Part' object is not callable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"'Part' object is not callable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    held_lid = pick(r, lid)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+TypeError: 'Part' object is not callable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"'Part' object is not callable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    held_lid = pick(r, lid)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+TypeError: 'Part' object is not callable
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 2 tests, 5 submissions, 7 replies.
