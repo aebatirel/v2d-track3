@@ -320,6 +320,33 @@
     "grasp_miss",
     "unreachable"
    ]
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 19855,
+    "completion_tokens": 4800,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3289
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 133.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "grasp_miss",
+    "grasp_miss",
+    "crash"
+   ]
   }
  ],
  "started": "2026-12-25 12:30:54",
@@ -327,6 +354,6 @@
   "repo": "024cb21a",
   "kit": "86b9dcc"
  },
- "tests": 9,
+ "tests": 10,
  "submits": 0
 }

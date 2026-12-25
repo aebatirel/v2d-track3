@@ -1,0 +1,70 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 16 x crash, 4 x dropped
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 102, in run
+    res = reorient(r, held_bottle, math.pi/2, pivot='grip', to=to_xyz)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2948, in reorient
+    p1 = p0 if to is None else point(to, 'to')
+                               ~~~~~^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: to must be a 3-D point (x, y, z); got 2 numbers [0.2483, -0.0665]: add a height (e.g. np.r_[xy, z])
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 102, in run
+    res = reorient(r, held_bottle, math.pi/2, pivot='grip', to=to_xyz)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2948, in reorient
+    p1 = p0 if to is None else point(to, 'to')
+                               ~~~~~^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: to must be a 3-D point (x, y, z); got 2 numbers [0.216, -0.1308]: add a height (e.g. np.r_[xy, z])
+```
+
+Development scene 85105: failure dropped; scorer: {"sim_time_s":4.52,"bottle_tilt_deg":90.0,"bottle_off_mm":153.8,"bottle_z_mm":3.4,"cube_off_mm":40.9,"bottle_moved_mm":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.1429, -0.0772], 'top': 0.0244, 'length': 0.0794, 'width': 0.0215, 'n': 1611, 'shape': 'rect', 'face_deg': -5.5, 'sym_deg': 180}, {'id': 2, 'kind': 'lid', 'color': 'grey', 'center': [0.252, -0.0341], 'top': 0.0334, 'length': 0.0529, 'width': 0.0485, 'n': 1558, 'knob_r': 0.0128, 'plate_top': 0.0099, 'plate_r': 0.0299, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 15483}
+t=0.4 cube_merged_as_knob {}
+t=3.7 grab {'held': True, 'closed': True, 'gap': 0.0297, 'width_from_gap_mm': 28.2, 'planned_width_mm': 22.0, 'track_err_mm': 4.7}
+t=3.7 place_aside {'ok': True, 'xy': [0.2237, -0.0058], 'dist': 0.04, 'room_mm': 45.2}
+t=4.5 check_holding {'ok': False, 'gap_mm': 22.7, 'gap_at_grasp_mm': 29.7, 'margin_mm': 4.7, 'track_mm': 19.4}
+t=4.5 refusal {'what': 'put', 'label': 'dropped', 'detail': 'the part was no longer in the jaw after the carry'}
+t=4.5 step "clear_cube" FAILED: dropped {'dt': 4.22, 'tcp': [0.2008, -0.001, 0.0332], 'track_mm': 16.0, 'gap_mm': 22.6}
+```
+
+Development scene 85107: failure dropped; scorer: {"sim_time_s":4.54,"bottle_tilt_deg":90.0,"bottle_off_mm":104.0,"bottle_z_mm":6.7,"cube_off_mm":37.5,"bottle_moved_mm":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2591, -0.0261], 'top': 0.0322, 'length': 0.055, 'width': 0.0497, 'n': 1502, 'knob_r': 0.0131, 'plate_top': 0.0083, 'plate_r': 0.0335, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'green', 'center': [0.1545, 0.0727], 'top': 0.028, 'length': 0.0742, 'width': 0.0226, 'n': 803, 'on': 3, 'shape': 'rect', 'face_deg': -47.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.147, 0.0807], 'top': 0.0207, 'length': 0.0986, 'width': 0.029, 'n': 530, 'shape': 'rect', 'face_deg': -46.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15614}
+t=0.4 cube_merged_as_knob {}
+t=3.7 grab {'held': True, 'closed': True, 'gap': 0.0303, 'width_from_gap_mm': 28.7, 'planned_width_mm': 22.0, 'track_err_mm': 4.0}
+t=3.7 place_aside {'ok': True, 'xy': [0.2308, 0.0022], 'dist': 0.04, 'room_mm': 32.2}
+t=4.5 check_holding {'ok': False, 'gap_mm': 23.3, 'gap_at_grasp_mm': 30.3, 'margin_mm': 5.3, 'track_mm': 18.7}
+t=4.5 refusal {'what': 'put', 'label': 'dropped', 'detail': 'the part was no longer in the jaw after the carry'}
+t=4.5 step "clear_cube" FAILED: dropped {'dt': 4.24, 'tcp': [0.2077, 0.0062, 0.0312], 'track_mm': 16.2, 'gap_mm': 23.3}
+```
+
+Development scene 85112: failure dropped; scorer: {"sim_time_s":4.52,"bottle_tilt_deg":90.0,"bottle_off_mm":177.5,"bottle_z_mm":6.0,"cube_off_mm":40.3,"bottle_moved_mm":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'blue', 'center': [0.1492, -0.1113], 'top': 0.0272, 'length': 0.0756, 'width': 0.0221, 'n': 1251, 'on': 2, 'shape': 'rect', 'face_deg': -72.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1523, -0.1209], 'top': 0.02, 'length': 0.0963, 'width': 0.0283, 'n': 563, 'shape': 'rect', 'face_deg': -72.0, 'sym_deg': 180}, {'id': 3, 'kind': 'lid', 'color': 'grey', 'center': [0.2516, 0.0584], 'top': 0.0304, 'length': 0.0525, 'width': 0.0436, 'n': 1154, 'knob_r': 0.0128, 'plate_top': 0.0087, 'plate_r': 0.0299, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 15713}
+t=0.4 cube_merged_as_knob {}
+t=3.7 grab {'held': True, 'closed': True, 'gap': 0.0299, 'width_from_gap_mm': 28.4, 'planned_width_mm': 22.0, 'track_err_mm': 3.0}
+t=3.7 place_aside {'ok': True, 'xy': [0.217, 0.0784], 'dist': 0.04, 'room_mm': 135.1}
+t=4.5 check_holding {'ok': False, 'gap_mm': 21.1, 'gap_at_grasp_mm': 29.9, 'margin_mm': 3.1, 'track_mm': 19.2}
+t=4.5 refusal {'what': 'put', 'label': 'dropped', 'detail': 'the part was no longer in the jaw after the carry'}
+t=4.5 step "clear_cube" FAILED: dropped {'dt': 4.22, 'tcp': [0.1949, 0.0757, 0.0324], 'track_mm': 15.1, 'gap_mm': 21.1}
+```
+Budget left: 0 tests, 4 submissions, 2 replies.
