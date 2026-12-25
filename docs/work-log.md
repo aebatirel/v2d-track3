@@ -6152,3 +6152,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   Solver creep shown by 5/20/100 noslip iterations (73 / 0.2 / 0.3 deg). One batch of 20 runs crashed from an import order
   mistake of mine in `run.py` (fixed; no result used). **Gate 2** (6600bd4, seeds 7T620-, 79620-, 79520-): rack 19/20, bridge
   20/20, lid 19/20, all others 20/20; rack stock lib5 1/20, stop-and-go 16/20, SO-101 20/20. Details results/README.md.
+
+## 2026-12-25 (embodiments session): four more unseen tasks on the UR5e
+- Owner: "More unseen tasks". PLAN amendment 4 first (332561c). Container had restarted; two gate-2 scenes re-run identically.
+- Builders A (hob, bottle; gates 20/20, 20/20) and B (toolcaddy, driverstand; 20/20, 19/20), committed at df33110 and b3db6fc,
+  then one run (`embodiments/unseen2.sh`, seeds 79700-79779, robot as in gate 2): UR5e hob 20/20, bottle 15/20, toolcaddy 20/20,
+  driverstand 19/20; SO-101 20, 20, 19, 19. Bottle traced (`bottle_trace.py`): the held look is biased by the hand's cover.

@@ -20,7 +20,11 @@
   1/20 with stock lib5), bridge 20/20, the other eight tasks 19-20/20; no scene over the joint speed limit. SO-101 rack with
   the changes 20/20. Causes: base position next to a wrist singularity, and a gap chosen where the hand does not fit.
 - For library v6: take both changes of `lib_changed/`; turn to a new orientation along the move, not in one tick.
-- Next (owner's call): another robot (Franka), more unseen tasks, or a computing-time check for a real arm.
+- [M] **Four more unseen tasks** (2026-12-25, two separate builders, one run, nothing changed for them): hob 20/20, toolcaddy
+  20/20, driverstand 19/20, **bottle 15/20** (SO-101: 20, 19, 19, 20). All six unseen tasks so far, first runs: 4 of 6 pass.
+  Bottle: the hand hides one side of the held bottle, `look_held` reads it 6-12 mm off, the correction spoils the placement.
+- For library v6 also: `look_held` must allow for what the hand covers.
+- Next (owner's call): fix `look_held` and re-test bottle on fresh scenes, then another robot (Franka).
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

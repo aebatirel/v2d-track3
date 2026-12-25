@@ -186,3 +186,39 @@ Tried and falsified on the way: steep plate wall as the cause; more pad friction
 - `bridge` was an unseen task in its first run (16/20, the score that counts as unseen). 20/20 is after a fix made from it.
 - Time is not compared with the earlier runs scene by scene; the paired numbers above were with the old base.
 - One lid failure (71625, the lid 6.5 mm off its seat) is not diagnosed. Still simulation only.
+
+# Four more unseen tasks (amendment 4, 2026-12-25)
+
+**Three of four carry over at first try: hob 20/20, toolcaddy 20/20, driverstand 19/20; bottle 15/20 does not. H12 (at
+least 3 of 4) holds.** Over all six unseen tasks, first runs: 4 of 6 pass, 110/120 scenes on the UR5e against 115/120 on
+the SO-101.
+
+Two separate agents built two tasks each on the SO-101 only; committed (df33110, b3db6fc) before the UR5e ran them. Smooth UR5e
+exactly as in gate 2, stock lib5, programs unchanged, one run. `embodiments/unseen2.sh`, `results/unseen2/`. [M], $0.
+
+| task | what it needs | seeds | UR5e | failures | time s | SO-101 (kit's robot) | failures | time s |
+|---|---|---|---|---|---|---|---|---|
+| hob | turn a knob in place; pan on the burner, handle direction | 79700- | 20/20 [0.84, 1.00] | | 22.4 | 20/20 [0.84, 1.00] | | 29.2 |
+| toolcaddy | tin past a handle bar; carry the box by its bar | 79740- | 20/20 [0.84, 1.00] | | 20.2 | 19/20 [0.76, 0.99] | grasp_miss 1 | 31.1 |
+| driverstand | stand a lying screwdriver up, shaft into a hole | 79760- | 19/20 [0.76, 0.99] | not_in_hole 1 | 15.6 | 19/20 [0.76, 0.99] | knocked 1 | 19.0 |
+| **bottle** | stand a lying bottle up in a coaster (5-7 mm of play) | 79720- | **15/20** [0.53, 0.89] | not_upright 4, dropped 1 | 16.2 | 20/20 [0.84, 1.00] | | 19.2 |
+
+Times are not a like-for-like comparison: the UR5e moves smoothly, the SO-101 here stops and goes. No UR5e scene exceeded the
+joint speed limit (peak 2.8 rad/s). Film of the first scored scene of the three passing tasks: `results/unseen2/ur5e_unseen_tasks.mp4`.
+
+**Why bottle fails.** Over the coaster the program looks at the held bottle (`look_held`) and corrects its place. `across` is
+the middle of the points *seen*; the UR5e's hand hides one side of the bottle, so the middle lies too far to the other
+side. In the four `not_upright` scenes the bottle was read 6-12 mm off to that side of where it was (2-5 mm in four
+scenes that passed); the "correction" put it on the coaster's rim, and it fell when let go. In 79729 it was 4 mm off,
+read as 15 mm, and moved to 12 mm off. The stop-and-go UR5e fails the same four scenes, so it is not the smooth motion.
+The fifth (79736) lost the bottle while lifting: it swung in the grip; the stop-and-go UR5e passes that scene. Not
+diagnosed further.
+- As predicted, the failure is about what the bigger hand hides. It is the library's third assumption of this kind after the rack's
+  background picture and the sorter's held look: **a view of the held part is trusted although the hand covers part of it.**
+- Fix to try [H]: `look_held` knows the hand's shape (`hand_points`) and can tell which side is covered; use the visible edge plus
+  the part's known radius instead of the middle, or report that the side is not measurable. Falsified if bottle stays
+  under 18/20 on fresh scenes. Not done here: the 15/20 stands as the unseen score.
+
+Limits: builders tuned sizes to the SO-101 and read parts of the library's source; two programs use the camera's nominal
+position, which the API text does not give; hob had one range and one tolerance eased before its gate (its REPORT.md).
+Six tasks are still few, and the base position has not been moved for them.

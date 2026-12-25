@@ -1,0 +1,21 @@
+seed 79740: OK  attempts_pick 1 sim_time_s 30.87 tin_in True on_shelf True overhang_mm -9.3 level_mm 0.0 turned_deg 0.3 caddy_tilt_deg 0.0 
+seed 79741: OK  attempts_pick 1 sim_time_s 32.68 tin_in True on_shelf True overhang_mm -11.6 level_mm 0.0 turned_deg -0.4 caddy_tilt_deg 0.0 
+seed 79742: OK  attempts_pick 1 sim_time_s 30.22 tin_in True on_shelf True overhang_mm -6.5 level_mm 0.0 turned_deg -0.8 caddy_tilt_deg 0.0 
+seed 79743: OK  attempts_pick 1 sim_time_s 32.89 tin_in True on_shelf True overhang_mm -11.8 level_mm 0.0 turned_deg 0.1 caddy_tilt_deg 0.0 
+seed 79744: OK  attempts_pick 1 sim_time_s 31.39 tin_in True on_shelf True overhang_mm -10.0 level_mm 0.0 turned_deg 0.5 caddy_tilt_deg 0.0 
+seed 79745: OK  attempts_pick 1 sim_time_s 31.38 tin_in True on_shelf True overhang_mm -13.7 level_mm 0.0 turned_deg 1.2 caddy_tilt_deg 0.0 
+seed 79746: OK  attempts_pick 1 sim_time_s 32.07 tin_in True on_shelf True overhang_mm -9.8 level_mm 0.0 turned_deg -1.0 caddy_tilt_deg 0.0 
+seed 79747: OK  attempts_pick 1 sim_time_s 31.85 tin_in True on_shelf True overhang_mm -10.7 level_mm 0.0 turned_deg 0.6 caddy_tilt_deg 0.0 
+seed 79748: OK  attempts_pick 1 sim_time_s 32.7 tin_in True on_shelf True overhang_mm -12.8 level_mm 0.0 turned_deg -0.9 caddy_tilt_deg 0.0 
+seed 79749: OK  attempts_pick 1 sim_time_s 30.26 tin_in True on_shelf True overhang_mm -10.6 level_mm 0.0 turned_deg -0.5 caddy_tilt_deg 0.0 
+seed 79750: OK  attempts_pick 1 sim_time_s 30.53 tin_in True on_shelf True overhang_mm -14.1 level_mm 0.0 turned_deg 0.1 caddy_tilt_deg 0.0 
+seed 79751: OK  attempts_pick 1 sim_time_s 32.84 tin_in True on_shelf True overhang_mm -12.0 level_mm 0.0 turned_deg -0.2 caddy_tilt_deg 0.0 
+seed 79752: grasp_miss  attempts_pick 3 sim_time_s 24.6 tin_in False on_shelf False overhang_mm 200.5 level_mm 14.4 turned_deg 40.9 caddy_tilt_deg 0.0 
+seed 79753: OK  attempts_pick 1 sim_time_s 32.45 tin_in True on_shelf True overhang_mm -9.5 level_mm 0.0 turned_deg -0.8 caddy_tilt_deg 0.0 
+seed 79754: OK  attempts_pick 1 sim_time_s 31.35 tin_in True on_shelf True overhang_mm -12.6 level_mm 0.0 turned_deg 1.2 caddy_tilt_deg 0.0 
+seed 79755: OK  attempts_pick 1 sim_time_s 29.35 tin_in True on_shelf True overhang_mm -10.7 level_mm 0.0 turned_deg -0.3 caddy_tilt_deg 0.0 
+seed 79756: OK  attempts_pick 1 sim_time_s 31.14 tin_in True on_shelf True overhang_mm -12.1 level_mm 0.0 turned_deg 0.5 caddy_tilt_deg 0.0 
+seed 79757: OK  attempts_pick 1 sim_time_s 31.88 tin_in True on_shelf True overhang_mm -12.6 level_mm 0.0 turned_deg 0.5 caddy_tilt_deg 0.0 
+seed 79758: OK  attempts_pick 1 sim_time_s 29.56 tin_in True on_shelf True overhang_mm -7.5 level_mm 0.0 turned_deg 0.4 caddy_tilt_deg 0.0 
+seed 79759: OK  attempts_pick 1 sim_time_s 32.45 tin_in True on_shelf True overhang_mm -12.5 level_mm 0.0 turned_deg -0.8 caddy_tilt_deg 0.0 
+{"robot": "so101", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/toolcaddy.py", "n": 20, "successes": 19, "wilson95": [0.7639, 0.9911], "failures": {"grasp_miss": 1}, "sim_time_s_median": 31.39, "wall_s_total": 150.2, "seed0": 79740, "program": "../unseen-tasks-2026-12-25-b/toolcaddy_prog.py", "sha256_16": {"program": "8379c038a8566b5d", "lib5": "d64998767d8fd5b9"}, "noslip": "kit"}

@@ -1,0 +1,21 @@
+seed 79760: OK  attempts_pick 1 sim_time_s 18.79 in_hole True depth_mm 40.1 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79761: OK  attempts_pick 1 sim_time_s 19.32 in_hole True depth_mm 38.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79762: OK  attempts_pick 1 sim_time_s 20.97 in_hole True depth_mm 41.9 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79763: OK  attempts_pick 1 sim_time_s 19.17 in_hole True depth_mm 36.9 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79764: OK  attempts_pick 1 sim_time_s 19.35 in_hole True depth_mm 37.8 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79765: OK  attempts_pick 1 sim_time_s 20.47 in_hole True depth_mm 39.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79766: OK  attempts_pick 1 sim_time_s 18.69 in_hole True depth_mm 36.8 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79767: OK  attempts_pick 1 sim_time_s 19.36 in_hole True depth_mm 40.4 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79768: OK  attempts_pick 1 sim_time_s 18.21 in_hole True depth_mm 36.9 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79769: OK  attempts_pick 1 sim_time_s 18.09 in_hole True depth_mm 37.6 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79770: OK  attempts_pick 1 sim_time_s 17.85 in_hole True depth_mm 37.4 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79771: OK  attempts_pick 1 sim_time_s 17.67 in_hole True depth_mm 39.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79772: OK  attempts_pick 1 sim_time_s 19.81 in_hole True depth_mm 40.2 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79773: OK  attempts_pick 1 sim_time_s 19.05 in_hole True depth_mm 39.4 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79774: OK  attempts_pick 1 sim_time_s 19.0 in_hole True depth_mm 37.7 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79775: OK  attempts_pick 1 sim_time_s 19.25 in_hole True depth_mm 40.1 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79776: OK  attempts_pick 1 sim_time_s 20.44 in_hole True depth_mm 37.4 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79777: OK  attempts_pick 1 sim_time_s 20.7 in_hole True depth_mm 39.6 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79778: knocked  attempts_pick 1 sim_time_s 19.63 in_hole False depth_mm 33.9 lean_deg 90.0 stand_shift_mm 45.5 stand_tilt_deg 90.0 
+seed 79779: OK  attempts_pick 1 sim_time_s 19.7 in_hole True depth_mm 42.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+{"robot": "so101", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py", "n": 20, "successes": 19, "wilson95": [0.7639, 0.9911], "failures": {"knocked": 1}, "sim_time_s_median": 19.32, "wall_s_total": 265.0, "seed0": 79760, "program": "../unseen-tasks-2026-12-25-b/driverstand_prog.py", "sha256_16": {"program": "f041f2dcd26e51ea", "lib5": "d64998767d8fd5b9"}, "noslip": "kit"}
