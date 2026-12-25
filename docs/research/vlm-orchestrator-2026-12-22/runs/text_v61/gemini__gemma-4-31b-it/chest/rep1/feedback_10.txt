@@ -1,0 +1,59 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('pivot must be a 3-D point (x, y, z); got 2 numbers [0.1602, -0.0458]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    res = reorient(r, held_lid, angle=np.pi/2, pivot=hinge_xy, keep_above=0.02)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2946, in reorient
+    local = R0.T @ (point(pivot, 'pivot') - tcp0)
+                    ~~~~~^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: pivot must be a 3-D point (x, y, z); got 2 numbers [0.1602, -0.0458]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('pivot must be a 3-D point (x, y, z); got 2 numbers [0.1552, -0.0525]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    res = reorient(r, held_lid, angle=np.pi/2, pivot=hinge_xy, keep_above=0.02)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2946, in reorient
+    local = R0.T @ (point(pivot, 'pivot') - tcp0)
+                    ~~~~~^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: pivot must be a 3-D point (x, y, z); got 2 numbers [0.1552, -0.0525]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('pivot must be a 3-D point (x, y, z); got 2 numbers [0.1577, -0.059]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    res = reorient(r, held_lid, angle=np.pi/2, pivot=hinge_xy, keep_above=0.02)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2946, in reorient
+    local = R0.T @ (point(pivot, 'pivot') - tcp0)
+                    ~~~~~^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: pivot must be a 3-D point (x, y, z); got 2 numbers [0.1577, -0.059]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 2 tests, 5 submissions, 5 replies.
