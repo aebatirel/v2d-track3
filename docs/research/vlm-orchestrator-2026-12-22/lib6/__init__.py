@@ -44,7 +44,7 @@ import json as _json
 import os as _os
 import weakref as _weakref
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace as _replace
 from typing import Optional
 
 import numpy as np
@@ -85,14 +85,15 @@ def _rec(d):
 
 PART_FIELDS = ('kind', 'color', 'center', 'top', 'length', 'width', 'axis', 'az', 'normal', 'radius', 'n', 'P', 'rim', 'handle',
                'knob', 'board', 'inside', 'disc', 'rack', 'slot', 'gap', 'box', 'on', 'pointer', 'grip', 'id', 'xyz')
-KINDS = ('board', 'rack', 'cup', 'lid', 'disc', 'tray', 'block', 'knob', 'mark')
+KINDS = ('board', 'rack', 'cup', 'lid', 'disc', 'tray', 'block', 'knob', 'mark', 'wall')
 
 
 @dataclass(eq=False)
 class Part:
     """One thing on the table, as the camera sees it. Lengths in m, angles in rad, xy in the robot's frame."""
     kind: str                       # 'board' | 'rack' | 'cup' | 'lid' | 'disc' | 'tray' | 'block'; v6, on a flat top:
-                                    # 'knob' (a small raised grip) | 'mark' (a flat patch of another colour)
+                                    # 'knob' (a small raised grip) | 'mark' (a flat patch of another colour);
+                                    # 'wall' (one straight piece of a fence of several)
     center: np.ndarray              # xy: cup = rim centre, lid = knob centre, tray = middle of its inside
     top: float                      # height of its top (cup: rim height)
     length: float                   # spread along `axis` (2nd-98th percentile)
@@ -733,6 +734,72 @@ def _surface(o, rgb):
     return slab, out
 
 
+WALL_T = 0.022            # m: a fence's wall is at most this thick, ...
+WALL_L = 0.045            # ... at least this long, ...
+WALL_SHARE = 0.88         # ... and this share of the blob's top lies on its two or three walls
+
+
+def _walls(o):
+    """A low fence of 2-3 straight thin walls that meet at corners (an L, a U, a T): one Part of kind 'wall' for each,
+    or None. (Four walls that close are an open box.)"""
+    band, zt = _top_band(o['P'], TOP_BAND)
+    if len(band) < 120 or o['length'] < WALL_L or o['width'] < WALL_L or o['top'] > 0.10:
+        return None
+    Q, rest, out = band[:, :2], np.ones(len(band), bool), []
+    for _ in range(4):
+        X = Q[rest]
+        if len(X) < max(30, 0.05 * len(band)):
+            break
+        best = None
+        for th in np.radians(np.arange(0, 180, 1.0)):
+            b = X @ np.array([-np.sin(th), np.cos(th)])
+            h, e = np.histogram(b, bins=np.arange(b.min() - 0.002, b.max() + 0.0141, 0.002))
+            w = np.convolve(h, np.ones(6), 'valid') if len(h) >= 6 else np.array([h.sum()])   # a strip 12 mm wide
+            i = int(np.argmax(w))
+            if best is None or w[i] > best[0]:
+                best = (int(w[i]), th, e[i] + 0.006)
+        _, th, b0 = best
+        u, v = np.array([np.cos(th), np.sin(th)]), np.array([-np.sin(th), np.cos(th)])
+        on = np.abs(X @ v - b0) < 0.009
+        b0 = float(np.median(X[on] @ v))
+        on = np.abs(X @ v - b0) < 0.009
+        a = np.sort(X[on] @ u)
+        k = np.r_[0, np.flatnonzero(np.diff(a) > 0.012) + 1, len(a)]             # the longest unbroken run
+        i = int(np.argmax(np.diff(k)))
+        a0, a1 = a[k[i]], a[k[i + 1] - 1]
+        if a1 - a0 < WALL_L:
+            return None
+        pick_ = np.flatnonzero(rest)[on & (X @ u >= a0) & (X @ u <= a1)]
+        out.append((th, b0, float(a0), float(a1), pick_))
+        rest[pick_] = False
+    if not 2 <= len(out) <= 3 or rest.sum() > (1 - WALL_SHARE) * len(band):
+        return None
+    parts, P = [], o['P']
+    lines = [(np.array([np.cos(t), np.sin(t)]), np.array([-np.sin(t), np.cos(t)]), b, a0, a1) for t, b, a0, a1, _ in out]
+    D = []
+    for u, v, b, a0, a1 in lines:                            # every point goes to the wall it is nearest
+        x, y = P[:, :2] @ u, np.abs(P[:, :2] @ v - b)
+        D.append(np.hypot(np.maximum(0, np.maximum(a0 - x, x - a1)), y))
+    own = np.argmin(D, axis=0)
+    for i, (u, v, b, a0, a1) in enumerate(lines):
+        Q_ = P[own == i]
+        T = Q_[Q_[:, 2] > zt - TOP_BAND]
+        if len(T) < 25:
+            return None
+        lo, hi = np.percentile(T[:, :2] @ v, [2, 98])
+        t_ = float(hi - lo)
+        if t_ > WALL_T:
+            return None
+        c = u * (a0 + a1) / 2 + v * (lo + hi) / 2
+        size = np.array([a1 - a0, t_])
+        corners = np.array([c + su * u * size[0] / 2 + sv * v * t_ / 2 for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        bx = dict(center=c, yaw=float(wrap(2 * np.arctan2(u[1], u[0])) / 2), size=size, sym_deg=180, shape='rect',
+                  top=float(zt), u=u, v=v, corners=corners, n_top=int(len(T)))
+        parts.append(Part('wall', center=c, top=float(zt), length=float(size[0]), width=t_, axis=u, n=int(len(Q_)), P=Q_,
+                          box=bx))
+    return parts
+
+
 def _is_lid(top_, o):
     """One raised thing in the middle of the top, alone: a lid with its knob, or a box with another on it."""
     slab, on_it = top_
@@ -894,7 +961,11 @@ def _split_known(r, o, log=None):
         k = own == i
         if k.sum() < 40:
             return [o]
-        out.append(_blob(P[k]))
+        b = _blob(P[k])
+        w = known[groups[i]['ids'][0]].get('part') if len(groups[i]['ids']) == 1 else None
+        if w is not None and w.kind == 'wall':               # a wall does not move: the part as it was first seen
+            b['same'] = w
+        out.append(b)
     r.log('split_known', known=[g['ids'] for g in groups], others=len(out) - len(groups), points=[b['n'] for b in out])
     return sorted(out, key=lambda b: -b['n'])
 
@@ -1029,9 +1100,13 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     standing = [b for o in standing for b in _split_known(r, o)]        # v6: parts that touch, told apart by memory
     parts = []
     for o in standing:
+        if o.get('same') is not None:
+            parts.append(_replace(o['same'], n=int(o['n'])))
+            continue
         top_ = _surface(o, rgb)                          # v6: a flat top with things on it
         if top_ is None or _is_lid(top_, o) or not top_[1]:
-            parts += _classify_all(r, o, boards)
+            ws = _walls(o)                               # v6: a fence: its straight pieces, one part each
+            parts += _classify_all(r, o, boards) if ws is None else ws
             continue
         slab, on_it = top_
         parts.append(slab)
@@ -1141,7 +1216,7 @@ def _match_ids(r, parts):
     st['tops'] = [(p.id, np.asarray(p.center, float)[:2].copy(), float(p.top)) for p in parts]
     known = st.setdefault('known', {})     # v6: the outline of every part told apart so far, where it is now
     for p, cs in zip(parts, cells):
-        known[p.id] = dict(P=p.P, cells=cs)
+        known[p.id] = dict(P=p.P, cells=cs, part=p)
     st['now'] = {p.id: (p, p.P) for p in parts}
     for p in parts:
         who[p.id] = (p.kind, np.asarray(p.center, float)[:2].copy())
@@ -3494,6 +3569,267 @@ def _far_side(part, n):
     return None if len(P) < 20 else float(np.percentile(P[:, :2] @ n, 3))
 
 
+# ---------------------------------------------------------------------- v6: pushing
+PUSH_FRONT = 0.008        # m: the closed pads' side faces are this far from the TCP along the gripper's y axis
+PUSH_MID = 0.0049         # m: the closed pads' middle is this far from the TCP along the closing axis
+PUSH_Z = 0.0205           # m: TCP height while pushing (the fingertips 4 mm over the table)
+PUSH_BEFORE = 0.015       # m: a push starts this far before the part
+PUSH_MORE = 0.002         # m: ... and ends this much further than asked when a wall stops the part
+PUSH_SPEED = 0.03         # m/s
+PUSH_FLUSH = 0.004        # m: gaps up to this are closed (the camera's error is of this size)
+PUSH_NEAR = 0.006         # m: a free push is done this near to its goal
+PUSH_SHIFT = (0.0, 0.01, 0.02, 0.03, 0.04)     # m along the face, when its middle is out of the hand's reach
+
+
+def _faces(part):
+    """The four side faces of a square-cornered part: [(middle xy, outward normal, half length)]."""
+    b = part.box
+    c, u, v = np.asarray(b['center'], float), np.asarray(b['u'], float), np.asarray(b['v'], float)
+    L, W = np.asarray(b['size'], float) / 2
+    return [(c + u * L, u, W), (c - u * L, -u, W), (c + v * W, v, L), (c - v * W, -v, L)]
+
+
+def gap_to(part, wall):
+    """The gap (m) between a part and a wall's near side: the larger of the part's two corners nearest the wall (0: flush);
+    and the direction (unit xy) from the part to the wall."""
+    n, b = _towards(part, wall)
+    if part.box is not None and part.box['shape'] != 'round':
+        x = np.sort(b - np.asarray(part.box['corners'], float) @ n)
+        return float(max(0.0, x[1])), n
+    return float(max(0.0, b - np.asarray(part.center, float)[:2] @ n - part.length / 2)), n
+
+
+def _towards(part, wall):
+    """(n, b): the wall's side that faces the part is the line x @ n = b; n points from the part to the wall."""
+    if wall.box is None:
+        raise ValueError('a straight wall or block is needed (its .box is None)')
+    c = np.asarray(part.center, float)[:2]
+    d = [(float((c - m) @ n), n, m) for m, n, h in _faces(wall)]
+    if wall.length > 2 * wall.width:                          # a long thin one: one of its two long sides
+        d = [x for x in d if abs(x[1] @ np.asarray(wall.box['v'], float)) > 0.7]
+    _, n, m = max(d, key=lambda x: x[0])
+    return -n, float(m @ -n)
+
+
+def _same_part(r, sc, k, seen):
+    """`seen` (a look after a push) is the part k, whose size is known: its pose from the sides that lie free (a side
+    against a wall is hidden among the wall's points). Puts it into the scene and the memory under k's id."""
+    if k.box is not None and k.box['shape'] != 'round' and k.kind != 'cup':
+        band, _ = _top_band(seen.P)
+        th, _, _ = _rect_fit(band[:, :2])
+        th0 = float(np.arctan2(k.box['u'][1], k.box['u'][0]))
+        turn_ = float((th - th0 + np.pi / 4) % (np.pi / 2) - np.pi / 4)
+        Rz = rot([0, 0, 1], turn_)[:2, :2]
+        u, v = Rz @ np.asarray(k.box['u'], float), Rz @ np.asarray(k.box['v'], float)
+        near = [P[:, :2] for q, P in _now(r, seen) if q.id != k.id]
+        near = np.vstack(near) if near else np.zeros((0, 2))
+        mid = np.median(band[:, :2], axis=0)
+        c = np.zeros(2)
+        for e, size in ((u, float(k.box['size'][0])), (v, float(k.box['size'][1]))):
+            x = band[:, :2] @ e
+            lo, hi = np.percentile(x, [BOX_Q, 100 - BOX_Q])
+            cut = size - (hi - lo) / (1 - 2 * BOX_Q / 100)
+            if cut > 0.0015 and len(near):
+                ends = [float(np.min(np.linalg.norm(near - (mid + e * (t - mid @ e)), axis=1))) for t in (lo, hi)]
+                m = hi - size * (0.5 - BOX_Q / 100) if ends[0] < ends[1] else lo + size * (0.5 - BOX_Q / 100)
+            else:
+                m = (lo + hi) / 2
+            c = c + e * m
+    else:
+        c, turn_ = np.asarray(seen.center, float)[:2], 0.0
+    c0 = np.asarray(k.center, float)[:2]
+    Rz = rot([0, 0, 1], turn_)
+    P = (k.P - np.r_[c0, 0.0]) @ Rz.T + np.r_[c, 0.0]
+    bx = k.box
+    if bx is not None:
+        bx = dict(bx, center=c + Rz[:2, :2] @ (np.asarray(bx['center'], float) - c0), u=Rz[:2, :2] @ np.asarray(bx['u'], float),
+                  v=Rz[:2, :2] @ np.asarray(bx['v'], float), corners=(np.asarray(bx['corners'], float) - c0) @ Rz[:2, :2].T + c,
+                  yaw=float(wrap(bx['yaw'] + turn_)))
+    new = _replace(k, center=c, axis=Rz[:2, :2] @ np.asarray(k.axis, float), P=P, box=bx, n=seen.n)
+    if k.rim is not None and seen.rim is not None:
+        new.rim, new.handle = seen.rim, seen.handle
+    sc.parts[:] = [new if p is seen else p for p in sc.parts]
+    st = _state(r)
+    if st is not None:
+        for key in ('known', 'now', 'who'):
+            st.setdefault(key, {}).pop(seen.id, None)
+        st['known'][k.id] = dict(P=P, cells=_cells(P), part=new)
+        st['now'][k.id] = (new, P)
+        st['who'][k.id] = (k.kind, c.copy())
+        st['prev'] = [x for x in st['prev'] if x[0] not in (seen.id, k.id)] + [(k.id, _cells(P))]
+    return new
+
+
+def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
+    """Push a part over the table with the closed fingers, look after each push and push again until it is there.
+    against: a wall (kind 'wall', or a block that stays put), or a list of two: until the part is flush with it / with
+    both (this lines a square part up with them); or to: an xy point (or a Place) for the part's middle; or distance (m)
+    with az (rad, the direction).
+    For parts too wide to grasp, or to line something up. A square part is pushed on the middle of the face nearest to
+    square to the push, a round one lies in the open fork of the two fingers.
+    Returns (Rec(part (as seen now), gaps (list, m, one per wall), left (m, to the goal), pushes, scene), None) or
+    (None, Why): 'unreachable' (no way to stand behind the part), 'stuck' (it did not get there), 'perception',
+    'occupied' (something else is in the way)."""
+    _part(part)
+    if sum(x is not None for x in (against, to, distance)) != 1:
+        raise ValueError('push: give one of against= (a wall or a list of walls), to= (xy) or distance= (m, with az=)')
+    walls = [] if against is None else (list(against) if isinstance(against, (list, tuple)) else [against])
+    for w in walls:
+        _part(w, 'against')
+    if len(walls) > 2:
+        raise ValueError('push: at most two walls')
+    c0 = np.asarray(part.center, float)[:2]
+    if to is not None:
+        goal = to.target(part) if isinstance(to, Place) else _xy(to, 'to')
+    elif distance is not None:
+        if az is None:
+            raise ValueError('push: distance= needs az= (the direction, rad)')
+        a = _angle(az, 'az')
+        goal = c0 + _num(distance, 'distance', 0.002, 0.25, 'm', '0.01-0.1') * np.array([np.cos(a), np.sin(a)])
+    else:
+        goal = None
+    if part.kind in ('board', 'rack', 'mark', 'knob', 'wall'):
+        raise ValueError(f'push: a {part.kind} cannot be pushed')
+    k, n, why, sc = part, 0, None, None
+    last = None
+    for _ in range(int(_num(tries, 'tries', 1, 10, 'times', '4-6'))):
+        todo = []
+        if goal is None:
+            gaps = [gap_to(k, w) for w in walls]
+            todo = sorted([(g, d) for g, d in gaps if g > PUSH_FLUSH], key=lambda x: -x[0])
+            # first the wall straight ahead (away from the base): it lines the part up, then along it
+            todo.sort(key=lambda x: not bool(x[1] @ (k.center / np.linalg.norm(k.center)) > 0.7))
+            more = PUSH_MORE
+        else:
+            d = goal - np.asarray(k.center, float)[:2]
+            g = float(np.linalg.norm(d))
+            todo = [(g, d / max(g, 1e-9))] if g > PUSH_NEAR else []
+            more = 0.0
+        if not todo:
+            break
+        if last is not None and n >= 2 and last - sum(x[0] for x in todo) < 0.001:
+            why = Why('stuck', f'after {n} pushes the part does not move on: {sum(x[0] for x in todo) * 1000:.0f} mm are left')
+            break
+        last = sum(x[0] for x in todo)
+        for g, d in todo:
+            why = _push_way(r, k, d, g, walls) or _push_once(r, k, d, g + more)
+            if why is None:
+                break
+        if why is not None:
+            break
+        n += 1
+        shift = np.asarray(k.center, float)[:2] + d * g
+        _moved(r, k, shift)                                   # where it is now is only roughly known
+        r.home()
+        sc = see(r, show=False)
+        other = [p for p in sc.parts if p.id not in [w.id for w in walls] and p.kind != 'wall'
+                 and np.linalg.norm(np.asarray(p.center, float)[:2] - shift) < 0.06 and p.length > 0.5 * k.length]
+        if not other:
+            return None, Why('perception', 'push: the part was not found again after the push')
+        k2 = next((p for p in other if p.id == part.id), None) or min(
+            other, key=lambda p: float(np.linalg.norm(np.asarray(p.center, float)[:2] - shift)))
+        k = _same_part(r, sc, k, k2)
+    if goal is None:
+        gaps = [gap_to(k, w)[0] for w in walls]
+        left = max(gaps)
+        ok = left <= 2 * PUSH_FLUSH
+    else:
+        gaps, left = [], float(np.linalg.norm(goal - np.asarray(k.center, float)[:2]))
+        ok = left <= 2 * PUSH_NEAR
+    r.log('push_done', pushes=n, gaps_mm=np.round(np.array(gaps) * 1000, 1).tolist(), left_mm=round(left * 1000, 1), ok=ok,
+          why=None if why is None else str(why))
+    if not ok:
+        why = why or Why('stuck', f'after {n} pushes {left * 1000:.0f} mm are left')
+        r.log('refusal', what='push', label=str(why), detail=why.detail)
+        return None, why
+    if sc is None:
+        sc = see(r, show=False)
+    return Rec(part=k, gaps=gaps, left=left, pushes=n, scene=sc), None
+
+
+def _push_way(r, k, d, g, walls):
+    """None, or the refusal: something else lies in the way of the part."""
+    if g < 0.006:
+        return None
+    others = [(q, P) for q, P in _now(r, k) if q.id not in [w.id for w in walls] and (k.on is None or q.id != k.on.id)
+              and not (q.on is not None and q.on.id == k.id)]
+    foot = _foot(k)
+    for u in np.arange(0.01, g + 0.004, 0.01):
+        room, who = _spot_room(r, k, np.asarray(k.center, float)[:2] + d * min(u, g), 0.0, 0.0, foot=foot, others=others)
+        if room < -0.006:
+            return Why('occupied', f'{_label(who)} lies in the way of the push, {min(u, g) * 100:.0f} cm on: move it away first')
+    return None
+
+
+def _push_once(r, k, d, dist):
+    """One straight push of `k` by dist along d (unit xy): the closed pads against the face behind, or for a round part
+    the open fork round it. None or a Why."""
+    d = np.asarray(d, float)
+    a = float(np.arctan2(d[1], d[0])) + np.pi / 2                       # the closing axis square to the push
+    along = np.array([-d[1], d[0]])
+    square = k.box is not None and k.box['shape'] != 'round' and k.kind != 'cup'
+    c0 = np.asarray(k.center, float)[:2]
+    if square:
+        m, nv, half = max(_faces(k), key=lambda f: float(f[1] @ -d))
+        gap, back = 0.0, PUSH_FRONT + PUSH_BEFORE
+        shifts = [s_ for s_ in PUSH_SHIFT if s_ <= half - 0.012] or [0.0]
+        fv = np.array([-nv[1], nv[0]])
+        fv = fv if fv @ along > 0 else -fv
+        sg = -1.0 if np.linalg.norm(m + fv * 0.01) > np.linalg.norm(m) else 1.0      # towards the base first
+        spots = [m + fv * s_ * e * sg for s_ in shifts for e in ((1, -1) if s_ else (1,))]
+    else:
+        R_ = (k.rim['outer'] if k.rim is not None else k.length / 2)
+        gap = float(np.clip(1.5 * R_, 0.015, 0.046))
+        inner = max(0.0, gap / 2)
+        reach_ = float(np.sqrt(max(R_ ** 2 - inner ** 2, 0.0)))           # the fork's tines touch the round here
+        back = PUSH_FRONT + PUSH_BEFORE
+        spots = [c0 - d * reach_]
+    z = max(PUSH_Z, min(PUSH_Z, k.top - 0.004)) if k.on is None else float(_foot(k)[1]) + PUSH_Z
+    safe = max([k.top] + [q.top for q, P in _now(r, k)
+                          if len(P) and np.min(np.linalg.norm(P[:, :2] - (c0 - d * (k.length / 2 + 0.02)), axis=1)) < 0.10]) + 0.03
+    best = None
+    for spot in spots:
+        for az_ in (a, a + np.pi):
+            R = topdown_R(az_)
+            c = np.array([np.cos(az_), np.sin(az_)])
+            mid = PUSH_MID if square else gap / 2
+            start = np.r_[spot - d * back - c * mid, z]
+            hit = _finger_hit_closed(r, start, d, k)
+            ok, q = r.reach(start, R)
+            if ok and not hit:
+                ok, _ = r.reach(start + np.r_[d * (PUSH_BEFORE + dist), 0.0], R, q)
+            if ok and not hit and (best is None or abs(q[4]) < abs(best[2][4])):
+                best = (az_, start, q, R)
+        if best is not None:
+            break
+    if best is None:
+        return Why('unreachable', 'push: the hand cannot stand behind the part and follow the push there')
+    az_, start, q, R = best
+    end = start + np.r_[d * (PUSH_BEFORE + dist), 0.0]
+    up_ = np.r_[0.0, 0.0, safe - z]
+    ok, q_up = r.reach(start + up_, R, q)
+    jaw = r.jaw(gap)
+    r.move_joints(q_up if ok else q, 1.2, jaw=jaw)
+    r.move_line(start, R, 0.7)
+    out = r.move_line(end, R, max(0.6, (PUSH_BEFORE + dist) / PUSH_SPEED))
+    r.hold(0.2)
+    r.move_line(r.tcp() - np.r_[d * 0.012, 0.0], R, 0.4)
+    r.move_line(r.tcp() + up_, R, 0.5, w_rot=0.08)
+    r.log('push', dist_mm=round(dist * 1000, 1), az_deg=round(float(np.degrees(np.arctan2(d[1], d[0]))), 1),
+          at=np.round(start[:2] + d * back, 4).tolist(), off_middle_mm=round(float(np.linalg.norm(spot - spots[0])) * 1000, 1),
+          worst_ik_mm=round(out[1] * 1000, 1))
+    return None
+
+
+def _finger_hit_closed(r, tcp, d, k):
+    """True if the closed fingers, coming down at tcp, would land on another part."""
+    for q, P in _now(r, k):
+        X = P[P[:, 2] > 0.008][:, :2] - np.asarray(tcp, float)[:2]
+        if len(X) and (np.linalg.norm(X, axis=1) < 0.013).sum() >= 6:
+            return True
+    return False
+
+
 # ---------------------------------------------------------------------- v6: turning a knob
 TURN_STEP = 0.45          # rad per step of a turn; after each, the hand follows the knob's real axis (encoders)
 TURN_SPEED = 1.1          # rad/s
@@ -3625,7 +3961,7 @@ def _turn_once(r, k, delta, first=True):
 
 
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
-                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
+                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'push', 'gap_to', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
                            'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']
