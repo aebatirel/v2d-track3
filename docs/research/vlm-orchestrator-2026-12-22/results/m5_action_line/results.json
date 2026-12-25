@@ -1,0 +1,242 @@
+[
+ {
+  "program": "stove_text_v5_rep2_05",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep2_08",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep2_09",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep2_12",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep2_13",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep2_15",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep3_02",
+  "success": 0,
+  "n": 3,
+  "failures": {}
+ },
+ {
+  "program": "stove_text_v5_rep4_03",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep4_05",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep4_09",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep4_12",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v5_rep4_13",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep1_07",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep1_09",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep1_11",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep1_14",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep1_15",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep2_03",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep2_08",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep2_10",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep2_14",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep2_15",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_03",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_04",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_05",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_07",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_11",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "crash": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_13",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "perception": 3
+  }
+ },
+ {
+  "program": "stove_text_v4c_rep3_15",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "dropped": 1,
+   "off_burner": 2
+  }
+ },
+ {
+  "program": "corner_text_v5_rep2_03",
+  "success": 0,
+  "n": 3,
+  "failures": {
+   "unreachable": 1,
+   "not_pushed": 1
+  }
+ }
+]

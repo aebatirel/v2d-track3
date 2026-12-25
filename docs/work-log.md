@@ -6258,3 +6258,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   Running: stove v4c rep3, corner v5 rep4, corner v4c rep4, rack v5 rep3 (the last four).
 - H11 falsified (near mean on v5 8.3). H12 falsified (8.3 - 0.2 = 8.2). H13 (far mean on v5 < 20) holds: stove 0, 0, 0; corner 0, 0 and one
   open, so at most 16.7. H14 (rack median >= 90) holds: 98, 98 and one open, so the median is at least 98.
+
+## 2026-12-25 00:25 UTC — milestone 5: 26 of 27 sessions counted; a fault in my runner found
+- [M] rack text_v5 rep3 98/100 (dropped 2; three sessions, 98 each); stove text_v4c rep3 and corner text_v5 rep4: no scored submission.
+  Running: corner text_v4c rep4 (the last).
+- [M] 64 of 343 replies of the counted sessions were lost to an `ACTION: TEST` or `ACTION: SUBMIT` line placed inside the code block: the runner
+  refuses the program and says only "name 'TEST' is not defined". All 64 are in stove and corner (1 to 11 of 15 replies per session), none in
+  toybox, bridge or rack. So the zeros of the far cells, and H13, are partly the runner's doing.
+- Diagnosis running (not a score): `python3 probes/m5_action_line.py` runs those programs with the line removed on the 3 practice
+  scenes -> `results/m5_action_line/`.
+- [M] stove, first look of all 100 final scenes (v5 rep3): the parts are always one cup (the pot) and one "tray" (the whole stove). The
+  burner, the knob and the mark are not parts for the library.
