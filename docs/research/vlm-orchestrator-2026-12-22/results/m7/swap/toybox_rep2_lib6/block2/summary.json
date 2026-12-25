@@ -1,0 +1,28 @@
+{
+ "n": 25,
+ "successes": 15,
+ "success_rate": 0.6,
+ "wilson95": [
+  0.4074,
+  0.766
+ ],
+ "failures": {
+  "perception": 5,
+  "box_moved": 1,
+  "not_covered": 1
+ },
+ "other_failures": [
+  "occupied"
+ ],
+ "wall_s_total": 239.3,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m7/swap/toybox_rep2_lib6/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98450
+ }
+}

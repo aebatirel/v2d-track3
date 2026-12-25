@@ -465,9 +465,11 @@ CPU only in this container; no model calls, nothing rented. H23 would use about 
 Question: milestone 5's near tasks scored 0 (toybox) and 17 (bridge) of 100 and the far ones 0. Milestone 7 fixed the library and the runner on those
 tasks, so they can no longer answer whether the model gets further on a task nobody tuned for. That needs four new tasks.
 
+- **Step 0, no model calls:** fix the library faults the swap test showed (a part that lands off its place is lost; `push` can swing in at working height; refusals at
+  the carry height don't say to carry lower), on development scenes, then the full gate and a new freeze as v6.1.
 - **Tasks:** two near, two far, built sealed by a separate agent from a brief like `m5_task_builder_brief.md`: it adds the four milestone-5 tasks to the
-  list of known ones and says nothing about the library. The folder is committed unread; v6 is frozen before the agent starts.
-- **Sessions:** Gemma 4 31B, task text only, protocol v3. `text_v6` (library v6, smooth robot, tolerant reading) and the control `text_v5r`: library v5
+  list of known ones and says nothing about the library. The folder is committed unread; v6.1 is frozen before the agent starts.
+- **Sessions:** Gemma 4 31B, task text only, protocol v3. `text_v6` (library v6.1, smooth robot, tolerant reading) and the control `text_v5r`: library v5
   with the same robot and the same reading, so that the difference is the library alone. 4 tasks x 2 conditions x 3 sessions = 24.
 - **H24 (near):** v6 mean of the two near tasks >= 50 of 100; falsified below 20 (milestone 5 on v5: 8).
 - **H25 (the library matters):** v6 minus v5r on the near tasks >= 20 points; falsified below 5.

@@ -6400,3 +6400,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   the start pose at working height; the hand swept the box ~4 cm aside before the push began (contact 14-21 N at t = 1.2-1.5 s). For the next version: try lower
   heights above the start, or refuse; never swing in at working height.
 - Swap test so far [M]: bridge rep2 on v6 50/100 (24 of its 50 failures are v6's own "occupied" refusals, which end that program).
+
+## 2026-12-25 09:24 UTC — M7: swap test, v6 half done; why some of Gemma's old programs still fail (diagnosis, library frozen)
+- [M] On v6, scenes +400..499: bridge 50, 63, 40; toybox 0, 61, 0 of 100. v5 on the same scenes is still running.
+- toybox rep1 0: Gemma's own bug (a number passed where a part is wanted), 99 crashes. toybox rep4 0: it asks to carry the lid 4 cm over the box, out of the
+  arm's reach there (78 refusals, correct, but the text does not say "carry it lower").
+- toybox rep2 and rep4 lose the lid in ~21 of the same scenes: **partly a library fault** (replay 98406, `probes/lidgone7.py`). The program ignores the lid's 7 mm
+  skirt when it puts the lid aside, the lid hits the table early and slides 27 mm, up against the box. v6 then cuts the merged blob along the outline where the
+  lid should have landed, and in the next look finds the box in it (`_open_box`) and drops the remaining points, the lid, without a word.
+- For the next version, before any new sealed tasks: (1) no swing-in at working height in `push`; (2) a part that lands elsewhere is found again, and leftover points
+  are never dropped silently; (3) refusals at the carry height say to lower `clear_over` / `hover`.

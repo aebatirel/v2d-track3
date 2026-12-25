@@ -1,0 +1,6 @@
+seed 99400: grasp_miss  on_both False gap_mm -3.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 43.41
+seed 99401: grasp_miss  on_both False gap_mm 39.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 90.0 sim_time_s 37.93
+seed 99402: grasp_miss  on_both False gap_mm -22.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 43.39
+seed 99403: perception  on_both False gap_mm 3.1 plank_tilt_deg 0.1 max_pillar_tilt_deg 68.1 sim_time_s 33.84
+seed 99404: perception  on_both False gap_mm 18.2 plank_tilt_deg 14.7 max_pillar_tilt_deg 90.0 sim_time_s 18.19
+seed 99405: unreachable  on_both False gap_mm -13.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 29.26
