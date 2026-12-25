@@ -6384,3 +6384,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] `bash gates7.sh dev3 100` (12 programs x 20 development scenes, smooth robot, simulation, this container, code 3d9432cb): 240/240.
   Output `results/m7/*_dev3`. Hashes of library, document, robot, runner and programs: `results/m7/freeze.sha256`.
 - Next, once: `bash gates7.sh fresh 320` in 4 lanes (scenes +320..339, never used), then `swap7.sh` (+400..499).
+
+## 2026-12-25 08:56 UTC — M7: fresh check 238/240 (H18 holds; the reference-program half of H20 holds)
+- [M] `bash gates7.sh fresh 320`, once, scenes +320..339 (never used before), library frozen at 9560596d, simulation, this container:
+  toybox 20, bridge 20, stove 20, corner 19, tower 20, drawer 20, sorter 20, rack 20, mug 20, lid 20, slot 20, pour 19 (of 20 each).
+  `sha256sum -c results/m7/freeze.sha256`: nothing changed during the run. Output `results/m7/*_fresh`.
+- Misses, not fixed (the library is frozen): corner 87336: the first push stopped 40 mm short and the box was then not recognised ("perception");
+  pour 90328: the pour itself was refused as out of reach after the cup had been picked.
+- Started: `swap7.sh`, 4 lanes: Gemma's six toybox/bridge programs on lib5 and lib6, three rack programs on lib6; scenes +400..499.

@@ -1,0 +1,42 @@
+seed 96320: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.4 cabinet_shift_mm 5.6 sim_time_s 27.35
+seed 96321: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.3 cabinet_shift_mm 2.9 sim_time_s 25.75
+seed 96322: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 0.0 sim_time_s 26.23
+seed 96323: OK  drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.8 cabinet_shift_mm 2.6 sim_time_s 25.82
+seed 96324: OK  drawer_open_mm -0.3 marker_in True marker_yaw_deg 1.8 cabinet_shift_mm 3.3 sim_time_s 25.93
+seed 96325: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.7 cabinet_shift_mm 5.6 sim_time_s 25.98
+seed 96326: OK  drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 7.5 sim_time_s 26.59
+seed 96327: OK  drawer_open_mm -0.2 marker_in True marker_yaw_deg 3.3 cabinet_shift_mm 9.4 sim_time_s 26.73
+seed 96328: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.4 cabinet_shift_mm 6.1 sim_time_s 25.65
+seed 96329: OK  drawer_open_mm -0.2 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 0.6 sim_time_s 25.79
+seed 96330: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.1 cabinet_shift_mm 4.9 sim_time_s 26.89
+seed 96331: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.0 cabinet_shift_mm 5.4 sim_time_s 26.5
+seed 96332: OK  drawer_open_mm -0.9 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 7.1 sim_time_s 26.39
+seed 96333: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 7.7 sim_time_s 26.79
+seed 96334: OK  drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 5.3 sim_time_s 26.87
+seed 96335: OK  drawer_open_mm -0.5 marker_in True marker_yaw_deg 1.4 cabinet_shift_mm 1.2 sim_time_s 26.93
+seed 96336: OK  drawer_open_mm -0.2 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 2.0 sim_time_s 25.83
+seed 96337: OK  drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.0 cabinet_shift_mm 0.4 sim_time_s 25.56
+seed 96338: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 8.0 cabinet_shift_mm 5.9 sim_time_s 26.39
+seed 96339: OK  drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.9 cabinet_shift_mm 0.2 sim_time_s 25.65
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 325.3,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/drawer.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs6/drawer.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 96320
+ }
+}

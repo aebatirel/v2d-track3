@@ -1,14 +1,14 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-25 11:45 UTC: milestone 7 in progress, library v6 solves all four milestone-5 tasks on development scenes
-- [M] My own programs (`docs/research/vlm-orchestrator-2026-12-22/programs6/`) on `lib6/`, smooth robot, simulation, 20 development scenes each:
-  toybox 20/20, bridge 20/20, stove 20/20, corner 20/20. Gemma's programs on v5 had 0-23 of 100 there. Not yet checked on fresh scenes.
-- New in v6: `turn`, `push`, `place_beside`, `place_across`, parts on a flat top (knob, mark), fence walls, colours, memory of outlines, neighbours.
-- H21 (the runner reads all formerly refused replies) holds. H22 (plate held under the rim) is falsified in the simulator; it can't show slipping
-  on a cracked or bent plate, so real-arm evidence is wanted.
-- Next, in this order: look_held fix, grip explanation, `API_v6.md`, runner condition `text_v6`, full regressions, freeze, one fresh check (+320..339),
-  swap test with Gemma's old programs (+400..499), report. No Gemma calls before the owner's go-ahead.
+## 2026-12-25 08:56 UTC: milestone 7, library v6 frozen; fresh check 238/240; swap test running
+- [M] My own programs (`docs/research/vlm-orchestrator-2026-12-22/programs6/`) on `lib6/` (frozen at 9560596d), smooth robot, simulation: development
+  scenes 240/240, fresh scenes 238/240. The four milestone-5 tasks on fresh scenes: toybox 20, bridge 20, stove 20, corner 19 of 20 (H18 holds).
+  v6 was built on these tasks: this says what the library can do, not what a model will do on a new task.
+- H21 (the runner reads all formerly refused replies) holds. H22 (plate held under the rim) is falsified in the simulator; real-arm evidence is wanted.
+- Running: swap test, `swap7.sh`, output `results/m7/swap/` (about 3 h; finished blocks are skipped on a restart). Then: report in `results/README.md`
+  (draft: `results/m7/REPORT_DRAFT.md`), a clip (`probes/film8.py`), and the owner's decision on milestone 8 (PLAN.md; about 7-8M Gemma tokens).
+- The runner has the condition `text_v6` (library v6, smooth robot, tolerant reading). No Gemma calls before the owner's go-ahead.
 
 ## 2026-12-25 00:40 UTC: milestone 5 done (27 of 27 sessions); milestone 7 (library v6) in progress since 01:00 UTC, PLAN.md "Milestone 7"
 - [M] Gemma 4 31B, finals of 100 scenes, 3 sessions per cell: rack v5 98, 98, 98; bridge v5 23, 7, 20 (v4: 1, 0, 0); toybox 0 on both libraries;

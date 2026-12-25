@@ -1,0 +1,42 @@
+seed 99320: OK  on_both True gap_mm 54.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.96
+seed 99321: OK  on_both True gap_mm 52.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 18.12
+seed 99322: OK  on_both True gap_mm 65.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.27
+seed 99323: OK  on_both True gap_mm 51.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.89
+seed 99324: OK  on_both True gap_mm 53.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.0
+seed 99325: OK  on_both True gap_mm 52.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.44
+seed 99326: OK  on_both True gap_mm 52.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 18.96
+seed 99327: OK  on_both True gap_mm 52.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.48
+seed 99328: OK  on_both True gap_mm 53.8 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.52
+seed 99329: OK  on_both True gap_mm 55.5 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 18.95
+seed 99330: OK  on_both True gap_mm 54.9 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.39
+seed 99331: OK  on_both True gap_mm 57.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 18.29
+seed 99332: OK  on_both True gap_mm 55.4 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.39
+seed 99333: OK  on_both True gap_mm 55.2 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.83
+seed 99334: OK  on_both True gap_mm 52.3 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 16.56
+seed 99335: OK  on_both True gap_mm 54.7 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 18.03
+seed 99336: OK  on_both True gap_mm 53.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.88
+seed 99337: OK  on_both True gap_mm 55.6 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 20.03
+seed 99338: OK  on_both True gap_mm 51.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 19.84
+seed 99339: OK  on_both True gap_mm 54.0 plank_tilt_deg 0.0 max_pillar_tilt_deg 0.0 sim_time_s 17.86
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 113.5,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/bridge.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs6/bridge.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 99320
+ }
+}

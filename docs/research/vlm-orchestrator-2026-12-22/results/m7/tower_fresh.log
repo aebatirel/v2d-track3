@@ -1,0 +1,42 @@
+seed 95320: OK  levels 3 off_mid_mm 1.8 off_top_mm 1.1 max_tilt_deg 0.0 sim_time_s 15.59
+seed 95321: OK  levels 3 off_mid_mm 1.0 off_top_mm 1.2 max_tilt_deg 0.0 sim_time_s 17.22
+seed 95322: OK  levels 3 off_mid_mm 4.2 off_top_mm 3.9 max_tilt_deg 0.1 sim_time_s 16.16
+seed 95323: OK  levels 3 off_mid_mm 2.6 off_top_mm 3.5 max_tilt_deg 0.0 sim_time_s 15.5
+seed 95324: OK  levels 3 off_mid_mm 2.4 off_top_mm 2.5 max_tilt_deg 0.0 sim_time_s 16.19
+seed 95325: OK  levels 3 off_mid_mm 0.8 off_top_mm 1.9 max_tilt_deg 0.0 sim_time_s 16.4
+seed 95326: OK  levels 3 off_mid_mm 9.0 off_top_mm 7.8 max_tilt_deg 0.1 sim_time_s 15.81
+seed 95327: OK  levels 3 off_mid_mm 3.4 off_top_mm 4.1 max_tilt_deg 0.0 sim_time_s 16.4
+seed 95328: OK  levels 3 off_mid_mm 3.7 off_top_mm 4.4 max_tilt_deg 0.0 sim_time_s 16.33
+seed 95329: OK  levels 3 off_mid_mm 3.7 off_top_mm 3.1 max_tilt_deg 0.1 sim_time_s 14.85
+seed 95330: OK  levels 3 off_mid_mm 0.2 off_top_mm 0.9 max_tilt_deg 0.0 sim_time_s 15.31
+seed 95331: OK  levels 3 off_mid_mm 0.9 off_top_mm 0.6 max_tilt_deg 0.0 sim_time_s 16.08
+seed 95332: OK  levels 3 off_mid_mm 3.0 off_top_mm 1.1 max_tilt_deg 0.0 sim_time_s 15.94
+seed 95333: OK  levels 3 off_mid_mm 1.3 off_top_mm 1.2 max_tilt_deg 0.0 sim_time_s 16.67
+seed 95334: OK  levels 3 off_mid_mm 3.2 off_top_mm 2.9 max_tilt_deg 0.0 sim_time_s 15.87
+seed 95335: OK  levels 3 off_mid_mm 0.9 off_top_mm 4.5 max_tilt_deg 0.1 sim_time_s 16.56
+seed 95336: OK  levels 3 off_mid_mm 4.9 off_top_mm 3.2 max_tilt_deg 0.0 sim_time_s 16.27
+seed 95337: OK  levels 3 off_mid_mm 2.6 off_top_mm 1.1 max_tilt_deg 0.0 sim_time_s 15.45
+seed 95338: OK  levels 3 off_mid_mm 6.9 off_top_mm 0.8 max_tilt_deg 0.1 sim_time_s 16.35
+seed 95339: OK  levels 3 off_mid_mm 3.4 off_top_mm 2.1 max_tilt_deg 0.0 sim_time_s 16.06
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 127.8,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m4_tasks/tower.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs6/tower.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 95320
+ }
+}
