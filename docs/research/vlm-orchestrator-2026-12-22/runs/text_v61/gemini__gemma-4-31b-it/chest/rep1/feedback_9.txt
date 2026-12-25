@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"Scene.all() got an unexpected keyword argument 'exclude'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 23, in run
+    blocks = sc.all(kind='block', exclude=[lid])
+TypeError: Scene.all() got an unexpected keyword argument 'exclude'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"Scene.all() got an unexpected keyword argument 'exclude'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 23, in run
+    blocks = sc.all(kind='block', exclude=[lid])
+TypeError: Scene.all() got an unexpected keyword argument 'exclude'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"Scene.all() got an unexpected keyword argument 'exclude'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 23, in run
+    blocks = sc.all(kind='block', exclude=[lid])
+TypeError: Scene.all() got an unexpected keyword argument 'exclude'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 5 submissions, 6 replies.

@@ -257,6 +257,59 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 10,
+   "usage": {
+    "prompt_tokens": 22385,
+    "completion_tokens": 6286,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4989
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 179.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "crash",
+    "crash",
+    "crash"
+   ]
+  },
+  {
+   "reply": 11,
+   "usage": {
+    "prompt_tokens": 16422,
+    "completion_tokens": 4557,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3202
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 130.4,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 1,
+    "crash": 19
+   }
   }
  ],
  "started": "2026-12-25 10:59:58",
@@ -264,6 +317,6 @@
   "repo": "7a1fd3ca",
   "kit": "86b9dcc"
  },
- "tests": 9,
- "submits": 0
+ "tests": 10,
+ "submits": 1
 }

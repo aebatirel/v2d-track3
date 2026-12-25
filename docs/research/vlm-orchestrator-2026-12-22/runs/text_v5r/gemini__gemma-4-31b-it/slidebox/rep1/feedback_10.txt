@@ -1,0 +1,89 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('p has NaN or inf: [nan, nan, 0.10785091015559756]')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 50, in run
+    held, why = pick_for(r, lid, dest_open)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 861, in find
+    later = place.poses(p)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 645, in poses
+    return [pose(np.r_[xy, self.hover], t, loose=self.loose, tol=0.006 if self.loose else 0.003),
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 98, in pose
+    return dict(p=point(p), turn=float(turn), loose=bool(loose), tol=float(tol))
+                  ~~~~~^^^
+  File "actions2/robot2.py", line 66, in point
+    raise ValueError(f'{name} has NaN or inf: {a.tolist()}')
+ValueError: p has NaN or inf: [nan, nan, 0.10785091015559756]
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('p has NaN or inf: [nan, nan, 0.10369336831924528]')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 50, in run
+    held, why = pick_for(r, lid, dest_open)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 861, in find
+    later = place.poses(p)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 645, in poses
+    return [pose(np.r_[xy, self.hover], t, loose=self.loose, tol=0.006 if self.loose else 0.003),
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 98, in pose
+    return dict(p=point(p), turn=float(turn), loose=bool(loose), tol=float(tol))
+                  ~~~~~^^^
+  File "actions2/robot2.py", line 66, in point
+    raise ValueError(f'{name} has NaN or inf: {a.tolist()}')
+ValueError: p has NaN or inf: [nan, nan, 0.10369336831924528]
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('p has NaN or inf: [nan, nan, 0.1049353271600254]')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 50, in run
+    held, why = pick_for(r, lid, dest_open)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 893, in pick_for
+    held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 861, in find
+    later = place.poses(p)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 645, in poses
+    return [pose(np.r_[xy, self.hover], t, loose=self.loose, tol=0.006 if self.loose else 0.003),
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 98, in pose
+    return dict(p=point(p), turn=float(turn), loose=bool(loose), tol=float(tol))
+                  ~~~~~^^^
+  File "actions2/robot2.py", line 66, in point
+    raise ValueError(f'{name} has NaN or inf: {a.tolist()}')
+ValueError: p has NaN or inf: [nan, nan, 0.1049353271600254]
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 0 tests, 5 submissions, 5 replies.
