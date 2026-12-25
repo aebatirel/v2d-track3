@@ -1,0 +1,27 @@
+seed 89002: unreachable  lid_open_mm -0.0 block_where box block_off_mm 111.2 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89000: unreachable  lid_open_mm -0.0 block_where box block_off_mm 150.7 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+seed 89001: unreachable  lid_open_mm -0.0 block_where box block_off_mm 160.5 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.38
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "unreachable": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 2.5,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5r/gemini__gemma-4-31b-it/slidebox/rep3/program_8.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89000
+ }
+}

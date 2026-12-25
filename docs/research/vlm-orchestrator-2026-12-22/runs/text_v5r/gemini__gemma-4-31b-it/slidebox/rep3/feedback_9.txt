@@ -1,0 +1,51 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":150.7,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.156, 0.0436], 'top': 0.0646, 'length': 0.1074, 'width': 0.0791, 'n': 6401, 'knob_r': 0.01, 'plate_top': 0.0489, 'plate_r': 0.0876}, {'id': 2, 'kind': 'block', 'center': [0.1164, -0.1403], 'top': 0.0296, 'length': 0.0383, 'width': 0.0375, 'n': 1312, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15578}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 15.6, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.138, 0.083, 0.108), 16.1 cm from the base and 10.8 cm high, and misses it by 5 mm / 2 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.138, 0.083, 0.108), 16.1 cm from the base and 10.8 cm high, and misses it by 5 mm / 2 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError(\"p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.18736902, -0.03615999]), z=0.05557118189287032, hover=0.07357118189287032, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None)\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    move_object(r, held_lid, open_place, T=2.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 304, in move_object
+    p1 = point(p)
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([ 0.18736902, -0.03615999]), z=0.05557118189287032, hover=0.07357118189287032, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError(\"p must be a 3-D point (x, y, z) in metres; got Place(xy=array([0.14926206, 0.03757876]), z=0.06160428274710466, hover=0.07960428274710465, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None)\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 59, in run
+    move_object(r, held_lid, open_place, T=2.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "actions2/skills.py", line 304, in move_object
+    p1 = point(p)
+  File "actions2/robot2.py", line 59, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z) in metres; got {p!r}') from None
+ValueError: p must be a 3-D point (x, y, z) in metres; got Place(xy=array([0.14926206, 0.03757876]), z=0.06160428274710466, hover=0.07960428274710465, clear=[], orient=None, footprint=True, descent_speed=0.02, name='at', loose=False, compliant=False, pads_above=None, look=False, open_to=None)
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 3 tests, 5 submissions, 6 replies.
