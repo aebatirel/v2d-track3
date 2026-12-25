@@ -1,0 +1,44 @@
+seed 86100: perception  pot_off_mm 2.3 pot_tilt_deg 0.0 knob_deg -8.7 target_deg -133.7 knob_err_deg 125.1 sim_time_s 9.25
+seed 86101: perception  pot_off_mm 2.9 pot_tilt_deg 0.0 knob_deg -12.2 target_deg -126.6 knob_err_deg 114.5 sim_time_s 9.88
+seed 86102: OK  pot_off_mm 4.1 pot_tilt_deg 0.0 knob_deg -72.9 target_deg -74.1 knob_err_deg 1.2 sim_time_s 15.11
+seed 86103: perception  pot_off_mm 2.6 pot_tilt_deg 0.0 knob_deg 14.0 target_deg -81.4 knob_err_deg 95.5 sim_time_s 9.98
+seed 86104: perception  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg 11.6 target_deg -60.5 knob_err_deg 72.1 sim_time_s 9.21
+seed 86105: OK  pot_off_mm 4.7 pot_tilt_deg 0.0 knob_deg -71.9 target_deg -72.2 knob_err_deg 0.3 sim_time_s 19.97
+seed 86106: OK  pot_off_mm 2.3 pot_tilt_deg 0.0 knob_deg -89.3 target_deg -89.5 knob_err_deg 0.1 sim_time_s 19.19
+seed 86107: OK  pot_off_mm 2.8 pot_tilt_deg 0.0 knob_deg -117.4 target_deg -119.6 knob_err_deg 2.2 sim_time_s 17.55
+seed 86108: perception  pot_off_mm 2.0 pot_tilt_deg 0.0 knob_deg -18.6 target_deg 73.5 knob_err_deg 92.1 sim_time_s 10.18
+seed 86109: OK  pot_off_mm 7.8 pot_tilt_deg 0.0 knob_deg -62.2 target_deg -62.5 knob_err_deg 0.3 sim_time_s 14.42
+seed 86110: OK  pot_off_mm 3.5 pot_tilt_deg 0.0 knob_deg -92.1 target_deg -89.9 knob_err_deg 2.2 sim_time_s 14.82
+seed 86111: OK  pot_off_mm 2.5 pot_tilt_deg 0.0 knob_deg 91.4 target_deg 90.0 knob_err_deg 1.4 sim_time_s 17.05
+seed 86112: OK  pot_off_mm 2.3 pot_tilt_deg 0.0 knob_deg -124.8 target_deg -125.3 knob_err_deg 0.6 sim_time_s 15.61
+seed 86113: OK  pot_off_mm 2.8 pot_tilt_deg 0.0 knob_deg 99.0 target_deg 100.2 knob_err_deg 1.2 sim_time_s 15.15
+seed 86114: OK  pot_off_mm 0.7 pot_tilt_deg 0.0 knob_deg 80.8 target_deg 81.4 knob_err_deg 0.6 sim_time_s 16.48
+seed 86115: OK  pot_off_mm 2.3 pot_tilt_deg 0.0 knob_deg 104.4 target_deg 103.7 knob_err_deg 0.7 sim_time_s 14.81
+seed 86116: perception  pot_off_mm 4.6 pot_tilt_deg 0.0 knob_deg -5.4 target_deg 66.8 knob_err_deg 72.2 sim_time_s 10.14
+seed 86117: OK  pot_off_mm 3.8 pot_tilt_deg 0.0 knob_deg -133.6 target_deg -142.8 knob_err_deg 9.1 sim_time_s 19.55
+seed 86118: OK  pot_off_mm 1.5 pot_tilt_deg 0.0 knob_deg -130.1 target_deg -131.4 knob_err_deg 1.3 sim_time_s 15.86
+seed 86119: OK  pot_off_mm 4.2 pot_tilt_deg 0.0 knob_deg 70.1 target_deg 74.7 knob_err_deg 4.6 sim_time_s 15.4
+{
+ "n": 20,
+ "successes": 14,
+ "success_rate": 0.7,
+ "wilson95": [
+  0.481,
+  0.8545
+ ],
+ "failures": {
+  "perception": 6
+ },
+ "other_failures": [],
+ "wall_s_total": 277.7,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs6/stove.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 86100
+ }
+}

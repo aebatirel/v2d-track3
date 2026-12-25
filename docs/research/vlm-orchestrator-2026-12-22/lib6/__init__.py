@@ -2640,6 +2640,8 @@ def _rack(o, min_pitch=0.02):
         if (edge & (Q[:, 2] < 0.075)).sum() < 20:
             continue
         z_wall = float(np.percentile(Q[edge & (Q[:, 2] < 0.075), 2], 95))
+        if z_wall <= RACK_TOP:                            # v6: the walls themselves, not what stands on a flat top (a pot)
+            continue
         inner = (np.abs(qv) < Lv / 2 - 0.012) & (np.abs(qu) < Lu / 2 - 0.010)
         if inner.sum() < 30:
             continue
@@ -3696,6 +3698,7 @@ PUSH_MIDS = ((0.0, 0.012, 0.020, 0.035, 0.046), (0.0049, 0.0075, 0.0108, 0.020, 
 PUSH_BEFORE = 0.015       # m: a push starts this far before the part
 PUSH_MORE = 0.002         # m: ... and ends this much further than asked when a wall stops the part
 PUSH_SPEED = 0.03         # m/s
+PUSH_TALL = 0.055         # m: taller parts meet the hand above the fingers first
 PUSH_FLUSH = 0.004        # m: gaps up to this are closed (the camera's error is of this size)
 PUSH_NEAR = 0.006         # m: a free push is done this near to its goal
 PUSH_SHIFT = (0.0, 0.01, 0.02, 0.03, 0.04)     # m along the face, when its middle is out of the hand's reach
@@ -3820,6 +3823,9 @@ def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
         goal = None
     if part.kind in ('board', 'rack', 'mark', 'knob', 'wall'):
         raise ValueError(f'push: a {part.kind} cannot be pushed')
+    if part.top > PUSH_TALL:
+        raise ValueError(f'push: this {part.kind} is {part.top * 100:.1f} cm tall: over {PUSH_TALL * 100:.1f} cm the hand would hit '
+                         f'its top before the fingers touch it, and knock it over. Pick it up instead (pick_for, put)')
     k, n, why, sc = part, 0, None, None
     last, stuck = {}, set()
     for _ in range(int(_num(tries, 'tries', 1, 10, 'times', '4-6'))):
@@ -3872,6 +3878,8 @@ def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
           why=None if why is None else str(why))
     if not ok:
         why = why or Why('stuck', f'after {n} pushes {left * 1000:.0f} mm are left')
+        if n and why == 'unreachable':
+            why = Why(str(why), f'{why.detail}; after {n} pushes {left * 1000:.0f} mm are left')
         r.log('refusal', what='push', label=str(why), detail=why.detail)
         return None, why
     if sc is None:
@@ -3924,7 +3932,7 @@ def _push_once(r, k, d, dist):
     z = base + TIP + float(np.clip((k.top - base) / 3, *PUSH_TIP))
     safe = max([k.top] + [q.top for q, P in _now(r, k)
                           if len(P) and np.min(np.linalg.norm(P[:, :2] - (c0 - d * (k.length / 2 + 0.02)), axis=1)) < 0.10]) + 0.045
-    best = None
+    best, fails = None, []
     for spot in spots:
         for az_ in (a, a + np.pi):
             R = topdown_R(az_)
@@ -3937,14 +3945,19 @@ def _push_once(r, k, d, dist):
             start = np.r_[spot - d * (back + lead) - c * mid, z]
             hit = any(_finger_hit_closed(r, start + np.r_[c * g_, 0.0], d, k) for g_ in ((0.0,) if gap == 0.0 else (0.0, gap)))
             ok, q = r.reach(start, R)
+            fails.append((0, start, 'something stands where a finger comes down') if hit else (1, start, 'the arm does not reach there'))
             if ok and not hit:
-                ok, _ = r.reach(start + np.r_[d * (PUSH_BEFORE + lead + dist), 0.0], R, q)
+                stop = start + np.r_[d * (PUSH_BEFORE + lead + dist), 0.0]
+                ok, _ = r.reach(stop, R, q)
+                fails[-1] = (2, stop, 'the arm does not reach the end of the push there')
             if ok and not hit and (best is None or abs(q[4]) < abs(best[2][4])):
                 best = (az_, start, q, R, PUSH_BEFORE + lead)
         if best is not None:
             break
     if best is None:
-        return Why('unreachable', 'push: the hand cannot stand behind the part and follow the push there')
+        _, at, what = max(fails, key=lambda x: x[0])
+        return Why('unreachable', f'push: no way to push {dist * 100:.0f} cm in direction {np.degrees(np.arctan2(d[1], d[0])):.0f} deg: '
+                   f'at ({at[0]:.3f}, {at[1]:.3f}), {np.hypot(*at[:2]) * 100:.0f} cm from the base, {what}')
     az_, start, q, R, free = best
     end = start + np.r_[d * (free + dist), 0.0]
     up_ = np.r_[0.0, 0.0, safe - z]

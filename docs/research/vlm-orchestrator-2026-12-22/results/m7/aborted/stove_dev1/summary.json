@@ -1,0 +1,24 @@
+{
+ "n": 20,
+ "successes": 14,
+ "success_rate": 0.7,
+ "wilson95": [
+  0.481,
+  0.8545
+ ],
+ "failures": {
+  "perception": 6
+ },
+ "other_failures": [],
+ "wall_s_total": 277.7,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs6/stove.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 86100
+ }
+}

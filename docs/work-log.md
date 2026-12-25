@@ -6351,3 +6351,17 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   ('unreachable'). So a push of a part over 5.5 cm tall will be refused with the reason, and the box case needs a look.
 - Running: `bash gates7.sh dev1 100` (12 programs, 20 dev scenes each, 4 lanes, this container), output `results/m7/*_dev1`; so far
   tower 20/20, rack 20/20.
+
+## 2026-12-25 08:24 UTC — M7: a regression caught by the full gate; library fixed, gate restarted (simulation)
+
+- Gate dev1 (`bash gates7.sh dev1 100`, library at bce9a522): tower, rack, drawer, sorter, bridge 20/20 each; **stove 6/11** when
+  stopped (it had been 20/20 before the rack/surface edits). Stopped by hand; unfinished tasks moved to `results/m7/aborted/`.
+- Cause (replayed 86100): with the pot on it the stove passed the rack test: "walls" 16 mm high over a floor at 11 mm, because only the
+  highest point (the pot) was compared with the 4 cm limit. In 20 rack scenes the walls are 59-72 mm high. My first guess (the rack
+  test fires on any pot-on-stove) was wrong in a probe with the pot placed by hand; the replay of the real program showed it.
+  Fix: the walls themselves must be over 4 cm (what the documentation already said). The five failed scenes replayed: 5/5 ok.
+- `push`: parts over 5.5 cm are refused with the reason (a 6.2 cm cup was knocked over, 0/3); 'unreachable' now says which condition fails
+  (no room for a finger, or no reach, and where). Dev probes: plate 7/7 within 6 mm; tower block 3 of 5 within 5 mm, one accepted at 11.5 mm (a
+  crooked block turned and overshot; `left` said 11 mm), one 13 mm short and refused. `turn(angle=)` 8/8 within 2.3 deg.
+- `API_v6.md` checked by script: every call and keyword in it exists; its example and the 12 programs pass the pre-run check.
+- Running: `bash gates7.sh dev2 100` in 4 lanes on lib6 md5 f2f939d0.

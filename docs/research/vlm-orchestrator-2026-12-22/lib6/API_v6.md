@@ -374,9 +374,10 @@ look=True)` → `GapPlace`
   square part up with the walls: first the wall straight ahead, then along it to the other.
 - **Returns:** `Rec(part` (as seen now: use this one afterwards), `gaps` (m, one per wall; about 2 mm accurate), `left` (m, to the
   goal), `pushes`, `scene` (the last look)`)`.
-- Accuracy: flush against walls within about 3 mm; to a free point within about 1 cm.
-- **Labels:** `'unreachable'` (the hand cannot stand behind the part: pushes away from the base go best, a push towards the base
-  is not possible), `'stuck'` (it did not get there), `'occupied'` (another part lies in the way), `'perception'`.
+- Accuracy: flush against walls within about 3 mm (accepted up to 8 mm); to a free point usually within 6 mm (accepted up to
+  12 mm: a small crooked block can turn and overshoot). Read `left`. For an exact place, pick the part up instead.
+- **Labels:** `'unreachable'` (no room for the fingers behind the part, or the arm does not reach there: `.detail`
+  says which; a push towards the base is rarely possible), `'stuck'` (it did not get there), `'occupied'` (another part lies in the way), `'perception'`.
 
 `gap_to(part, wall)` → `(gap, direction)`: the gap (m) between the part and the wall's near side, at the part's farther corner, and
 the unit xy direction from the part to the wall.

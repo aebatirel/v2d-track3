@@ -62,7 +62,7 @@ def do_push(task, body, kind, seed):
     p1, _, tilt = pose(m, d, body)
     err = np.linalg.norm((p1[:2] - p0[:2]) - (goal - seen0)) * 1000        # the camera's constant offset taken out
     return dict(far_mm=round(float(np.linalg.norm(goal - seen0)) * 1000), err_mm=round(float(err), 1), tilt=round(tilt, 1),
-                pushes=sum(e['ev'] == 'push' for e in ev), why=None if why is None else f'{why}: {getattr(why, "detail", "")}'[:120],
+                pushes=sum(e['ev'] == 'push' for e in ev), why=None if why is None else f'{why}: {getattr(why, "detail", "")}'[:260],
                 t=round(r.t, 1))
 
 
@@ -80,7 +80,7 @@ def do_turn(seed):
     got = float(np.unwrap([0, pose(m, d, 'knob')[1] - a0])[1])
     got = min((got + 2 * np.pi * j for j in (-1, 0, 1)), key=lambda x: abs(x - a))
     return dict(ask_deg=round(np.degrees(a)), err_deg=round(float(np.degrees(got - a)), 1), t=round(r.t, 1),
-                why=None if why is None else f'{why}: {getattr(why, "detail", "")}'[:120])
+                why=None if why is None else f'{why}: {getattr(why, "detail", "")}'[:260])
 
 
 if __name__ == '__main__':
