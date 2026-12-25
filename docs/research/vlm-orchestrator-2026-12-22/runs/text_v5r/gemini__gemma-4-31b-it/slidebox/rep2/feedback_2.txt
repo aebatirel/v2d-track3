@@ -1,0 +1,47 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('protrusions: this lid has no straight-sided top face seen (part.box is None)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    prots = protrusions(lid)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 2393, in protrusions
+    raise ValueError(f'protrusions: this {part.kind} has no straight-sided top face seen (part.box is None)')
+ValueError: protrusions: this lid has no straight-sided top face seen (part.box is None)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('protrusions: this lid has no straight-sided top face seen (part.box is None)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    prots = protrusions(lid)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 2393, in protrusions
+    raise ValueError(f'protrusions: this {part.kind} has no straight-sided top face seen (part.box is None)')
+ValueError: protrusions: this lid has no straight-sided top face seen (part.box is None)
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('protrusions: this lid has no straight-sided top face seen (part.box is None)')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 42, in run
+    prots = protrusions(lid)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 2393, in protrusions
+    raise ValueError(f'protrusions: this {part.kind} has no straight-sided top face seen (part.box is None)')
+ValueError: protrusions: this lid has no straight-sided top face seen (part.box is None)
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

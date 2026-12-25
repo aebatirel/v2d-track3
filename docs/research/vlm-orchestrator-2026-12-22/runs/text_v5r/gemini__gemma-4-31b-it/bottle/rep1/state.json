@@ -95,6 +95,54 @@
     "grasp_miss",
     "unreachable"
    ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 19572,
+    "completion_tokens": 5409,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3936
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 151.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "grasp_miss",
+    "grasp_miss",
+    "crash"
+   ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 18880,
+    "completion_tokens": 5484,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3895
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 158.4,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 75: name locals is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-25 12:30:54",
@@ -102,6 +150,6 @@
   "repo": "024cb21a",
   "kit": "86b9dcc"
  },
- "tests": 3,
+ "tests": 4,
  "submits": 0
 }
