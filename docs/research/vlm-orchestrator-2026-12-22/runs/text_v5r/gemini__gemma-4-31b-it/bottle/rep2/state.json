@@ -377,6 +377,31 @@
     "grasp_miss": 1,
     "perception": 19
    }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 19158,
+    "completion_tokens": 5078,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3474
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 155.3,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [
+    "line 115: name 'coaster_center' is not defined (not in the program, not in the library)",
+    "line 120: name 'coaster_center' is not defined (not in the program, not in the library)",
+    "line 130: name 'coaster_center' is not defined (not in the program, not in the library)",
+    "line 141: name 'coaster_center' is not defined (not in the program, not in the library)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-25 14:23:54",
@@ -385,5 +410,22 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 2
+ "submits": 2,
+ "best_reply": 14,
+ "finished": "2026-12-25 15:54:55",
+ "tokens_in": 260678,
+ "tokens_out": 83722,
+ "model_wall_s": 2390.3,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_14.py",
+  "failures": {
+   "grasp_miss": 15,
+   "perception": 83,
+   "unreachable": 1,
+   "crash": 1
+  }
+ }
 }

@@ -1,0 +1,76 @@
+{
+ "model": "gemini/gemma-4-31b-it",
+ "task": "slidebox",
+ "cond": "text_v5r",
+ "rep": 3,
+ "protocol": "v3 (v2b loop)",
+ "seeds": {
+  "practice": 89000,
+  "dev": 89100,
+  "final": 89300,
+  "n_practice": 3,
+  "n_dev": 20
+ },
+ "frames": null,
+ "library": "lib5",
+ "robot": "smooth",
+ "replies": [
+  {
+   "reply": 1,
+   "usage": {
+    "prompt_tokens": 13207,
+    "completion_tokens": 6492,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4891
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 184.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 16195,
+    "completion_tokens": 5117,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3859
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 146.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 56: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)",
+    "line 105: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  }
+ ],
+ "started": "2026-12-25 15:46:45",
+ "code_version": {
+  "repo": "181e29fb",
+  "kit": "86b9dcc"
+ },
+ "tests": 1,
+ "submits": 0
+}

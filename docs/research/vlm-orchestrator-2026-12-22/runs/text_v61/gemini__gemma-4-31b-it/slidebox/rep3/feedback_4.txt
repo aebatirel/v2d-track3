@@ -1,0 +1,60 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"attempts_pick":2,"sim_time_s":5.6,"lid_open_mm":38.7,"block_where":"box","block_off_mm":150.7,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.1}
+Trace of your run (14 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'red', 'center': [0.1621, 0.0139], 'top': 0.0487, 'length': 0.1113, 'width': 0.0875, 'n': 6401, 'shape': 'rect', 'face_deg': -78.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1562, 0.0445], 'top': 0.0712, 'length': 0.022, 'width': 0.022, 'n': 299, 'on': 1, 'grip_deg': 93.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1164, -0.1403], 'top': 0.0296, 'length': 0.0383, 'width': 0.0375, 'n': 1312, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15578}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': True, 'reason': None, 'az_deg': 15.9, 'turn_deg': 0.0, 'hit_mm': 7.2, 'open_mm': None}
+t=3.4 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.023, 'width_from_gap_mm': 22.9, 'planned_width_mm': 22.0, 'track_err_mm': 24.6}
+t=3.4 pick_back_off {'attempt': 0, 'closed': True}
+t=5.6 look_moving {'left_s': 0.45, 'arm_points_dropped': 24665}
+t=5.6 split_known {'known': [[1, 2]], 'others': 1, 'points': [1265, 5622]}
+t=5.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'red', 'center': [0.1615, 0.0171], 'top': 0.0492, 'length': 0.1149, 'width': 0.088, 'n': 5622, 'shape': 'rect', 'face_deg': -78.5, 'sym_deg': 180}, {'id': 4, 'kind': 'lid', 'color': 'red', 'center': [0.1485, 0.0818], 'top': 0.0704, 'length': 0.0746, 'width': 0.0402, 'n': 1265, 'knob_r': 0.0099, 'plate_top': 0.0498, 'plate_r': 0.0419, 'shape': 'rect', 'face_deg': 11.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1167, -0.1405], 'top': 0.0298, 'length': 0.0381, 'width': 0.0376, 'n': 1314, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=5.6 pick {'attempt': 1, 'failure': 'perception', 'reason': None}
+t=5.6 refusal {'what': 'pick_for', 'label': 'perception', 'detail': 'looked again after a miss and found no knob within 4 cm of where it was (it may have been pushed: see() again and pick the part from the new look)'}
+t=5.6 step "open_lid" FAILED: perception {'dt': 5.22, 'tcp': [0.0394, 0.1349, 0.1225], 'track_mm': 6.8, 'gap_mm': 31.2}
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":2,"sim_time_s":6.45,"lid_open_mm":44.4,"block_where":"box","block_off_mm":160.8,"block_tilt_deg":0.0,"box_shift_mm":0.1,"box_turn_deg":0.9}
+Trace of your run (15 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'green', 'center': [0.1336, -0.0965], 'top': 0.0491, 'length': 0.112, 'width': 0.0904, 'n': 8585, 'shape': 'rect', 'face_deg': 42.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1571, -0.0748], 'top': 0.0679, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 101.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1173, 0.0561], 'top': 0.0248, 'length': 0.0383, 'width': 0.036, 'n': 822, 'shape': 'square', 'face_deg': 13.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15553}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 carry_lower {'place': 'at', 'by_mm': 6, 'note': 'the height asked for is out of reach there'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': True, 'reason': None, 'az_deg': -25.5, 'turn_deg': 0.0, 'hit_mm': 7.2, 'open_mm': None}
+t=3.9 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0198, 'width_from_gap_mm': 20.3, 'planned_width_mm': 20.0, 'track_err_mm': 26.5}
+t=3.9 pick_back_off {'attempt': 0, 'closed': True}
+t=6.4 look_moving {'left_s': 0.5, 'arm_points_dropped': 22927}
+t=6.4 split_known {'known': [[1, 2]], 'others': 1, 'points': [2023, 7318]}
+t=6.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'green', 'center': [0.136, -0.0942], 'top': 0.0484, 'length': 0.1155, 'width': 0.0909, 'n': 7318, 'shape': 'rect', 'face_deg': 43.5, 'sym_deg': 180}, {'id': 4, 'kind': 'lid', 'color': 'green', 'center': [0.1887, -0.0444], 'top': 0.0657, 'length': 0.0775, 'width': 0.0382, 'n': 2023, 'knob_r': 0.0089, 'plate_top': 0.0487, 'plate_r': 0.0423, 'shape': 'rect', 'face_deg': -47.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1173, 0.0562], 'top': 0.0241, 'length': 0.0385, 'width': 0.0361, 'n': 815, 'shape': 'square', 'face_deg': 14.5, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=6.4 pick {'attempt': 1, 'failure': 'perception', 'reason': None}
+t=6.4 refusal {'what': 'pick_for', 'label': 'perception', 'detail': 'looked again after a miss and found no knob within 4 cm of where it was (it may have been pushed: see() again and pick the part from the new look)'}
+t=6.4 step "open_lid" FAILED: perception {'dt': 6.07, 'tcp': [0.0216, 0.1297, 0.1368], 'track_mm': 4.3, 'gap_mm': 24.4}
+```
+
+Practice scene 3: failure perception; scorer: {"attempts_pick":2,"sim_time_s":5.91,"lid_open_mm":78.5,"block_where":"box","block_off_mm":111.3,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.3}
+Trace of your run (14 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1571, -0.0368], 'top': 0.0479, 'length': 0.1073, 'width': 0.0883, 'n': 6891, 'shape': 'rect', 'face_deg': -83.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1539, -0.0079], 'top': 0.0686, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 86.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1239, -0.1517], 'top': 0.0256, 'length': 0.0378, 'width': 0.0369, 'n': 1265, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15589}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': True, 'reason': None, 'az_deg': -2.9, 'turn_deg': 0.0, 'hit_mm': 7.3, 'open_mm': None}
+t=3.6 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.019, 'width_from_gap_mm': 19.5, 'planned_width_mm': 20.0, 'track_err_mm': 25.4}
+t=3.6 pick_back_off {'attempt': 0, 'closed': True}
+t=5.9 look_moving {'left_s': 0.5, 'arm_points_dropped': 24063}
+t=5.9 split_known {'known': [[1, 2]], 'others': 1, 'points': [2856, 4371]}
+t=5.9 see {'n': 4, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1569, -0.0338], 'top': 0.0474, 'length': 0.113, 'width': 0.0893, 'n': 4371, 'shape': 'rect', 'face_deg': -84.0, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'grey', 'center': [0.1463, 0.0579], 'top': 0.0474, 'length': 0.0789, 'width': 0.0737, 'n': 2856, 'shape': 'square', 'face_deg': 7.0, 'sym_deg': 90}, {'id': 5, 'kind': 'knob', 'color': 'grey', 'center': [0.1448, 0.07], 'top': 0.0683, 'length': 0.02, 'width': 0.02, 'n': 247, 'on': 4, 'grip_deg': 124.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1238, -0.1517], 'top': 0.0252, 'length': 0.0381, 'width': 0.0372, 'n': 1267, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=5.9 pick {'attempt': 1, 'failure': 'perception', 'reason': None}
+t=5.9 refusal {'what': 'pick_for', 'label': 'perception', 'detail': 'looked again after a miss and found no knob within 4 cm of where it was (it may have been pushed: see() again and pick the part from the new look)'}
+t=5.9 step "open_lid" FAILED: perception {'dt': 5.53, 'tcp': [0.0369, 0.1317, 0.1251], 'track_mm': 8.2, 'gap_mm': 28.0}
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

@@ -1,0 +1,45 @@
+seed 85101: perception  bottle_tilt_deg 90.0 bottle_off_mm 204.5 bottle_z_mm 5.6 cube_off_mm 52.3 sim_time_s 8.32
+seed 85102: perception  bottle_tilt_deg 90.0 bottle_off_mm 160.3 bottle_z_mm 5.9 cube_off_mm 47.9 sim_time_s 7.98
+seed 85103: perception  bottle_tilt_deg 90.0 bottle_off_mm 150.9 bottle_z_mm 5.0 cube_off_mm 52.8 sim_time_s 8.14
+seed 85100: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 104.1 bottle_z_mm 4.8 cube_off_mm 2.6 sim_time_s 13.47
+seed 85105: perception  bottle_tilt_deg 90.0 bottle_off_mm 153.8 bottle_z_mm 3.4 cube_off_mm 44.2 sim_time_s 8.03
+seed 85104: perception  bottle_tilt_deg 90.0 bottle_off_mm 187.2 bottle_z_mm 4.8 cube_off_mm 42.5 sim_time_s 8.27
+seed 85106: perception  bottle_tilt_deg 90.0 bottle_off_mm 88.8 bottle_z_mm 6.5 cube_off_mm 42.2 sim_time_s 7.99
+seed 85107: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 104.0 bottle_z_mm 6.7 cube_off_mm 3.4 sim_time_s 13.42
+seed 85109: perception  bottle_tilt_deg 90.0 bottle_off_mm 115.6 bottle_z_mm 5.2 cube_off_mm 53.2 sim_time_s 8.31
+seed 85108: perception  bottle_tilt_deg 90.0 bottle_off_mm 118.1 bottle_z_mm 4.9 cube_off_mm 49.4 sim_time_s 7.88
+seed 85110: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 116.1 bottle_z_mm 4.3 cube_off_mm 8.1 sim_time_s 12.6
+seed 85111: perception  bottle_tilt_deg 90.0 bottle_off_mm 199.5 bottle_z_mm 7.5 cube_off_mm 38.6 sim_time_s 8.07
+seed 85113: perception  bottle_tilt_deg 90.0 bottle_off_mm 186.8 bottle_z_mm 6.8 cube_off_mm 54.5 sim_time_s 7.95
+seed 85114: perception  bottle_tilt_deg 90.0 bottle_off_mm 209.3 bottle_z_mm 4.3 cube_off_mm 56.7 sim_time_s 7.78
+seed 85112: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 177.5 bottle_z_mm 6.0 cube_off_mm 5.6 sim_time_s 13.32
+seed 85115: perception  bottle_tilt_deg 90.0 bottle_off_mm 71.5 bottle_z_mm 3.5 cube_off_mm 60.4 sim_time_s 8.95
+seed 85116: perception  bottle_tilt_deg 90.0 bottle_off_mm 151.4 bottle_z_mm 7.0 cube_off_mm 41.4 sim_time_s 8.73
+seed 85117: perception  bottle_tilt_deg 90.0 bottle_off_mm 158.0 bottle_z_mm 7.6 cube_off_mm 40.8 sim_time_s 8.31
+seed 85118: perception  bottle_tilt_deg 90.0 bottle_off_mm 184.6 bottle_z_mm 6.8 cube_off_mm 53.2 sim_time_s 7.8
+seed 85119: perception  bottle_tilt_deg 90.0 bottle_off_mm 198.5 bottle_z_mm 4.5 cube_off_mm 37.1 sim_time_s 8.08
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 16,
+  "grasp_miss": 4
+ },
+ "other_failures": [],
+ "wall_s_total": 23.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/bottle/rep2/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 85100
+ }
+}

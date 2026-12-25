@@ -1,0 +1,67 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 16 x perception, 4 x grasp_miss
+
+Development scene 85100: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":13.47,"bottle_tilt_deg":90.0,"bottle_off_mm":104.1,"bottle_z_mm":4.8,"cube_off_mm":2.6,"bottle_moved_mm":0.0}
+Trace of your run (19 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2492, -0.0677], 'top': 0.0337, 'length': 0.0578, 'width': 0.0528, 'n': 2030, 'knob_r': 0.0136, 'plate_top': 0.0099, 'plate_r': 0.0331, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1954, 0.0347], 'top': 0.0276, 'length': 0.0708, 'width': 0.0228, 'n': 1357, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15866}
+t=0.4 place_aside {'ok': True, 'xy': [0.2145, -0.0877], 'dist': 0.04, 'room_mm': 65.9}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (27 mm across), 21 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -15.2, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.0 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0234, 'width_from_gap_mm': None, 'planned_width_mm': 27.2, 'track_err_mm': None}
+t=3.0 pick_back_off {'attempt': 0, 'closed': False}
+t=5.1 look_moving {'left_s': 0.6, 'arm_points_dropped': 24401}
+t=5.1 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2477, -0.0672], 'top': 0.0335, 'length': 0.0577, 'width': 0.0526, 'n': 2002, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0325, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1954, 0.035], 'top': 0.0271, 'length': 0.071, 'width': 0.0227, 'n': 1352, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.1 pick_for {'attempt': 1, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 254.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=7.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0229, 'width_from_gap_mm': None, 'planned_width_mm': 26.5, 'track_err_mm': None}
+t=7.2 pick_back_off {'attempt': 1, 'closed': False}
+t=9.3 look_moving {'left_s': 0.54, 'arm_points_dropped': 23918}
+t=9.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2485, -0.0647], 'top': 0.0333, 'length': 0.0579, 'width': 0.0523, 'n': 1993, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0334, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1947, 0.0349], 'top': 0.027, 'length': 0.0708, 'width': 0.0227, 'n': 1364, 'shape': 'rect', 'face_deg': -0.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.3 pick_for {'attempt': 2, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -14.6, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=11.4 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.023, 'width_from_gap_mm': None, 'planned_width_mm': 26.6, 'track_err_mm': None}
+t=11.4 pick_back_off {'attempt': 2, 'closed': False}
+t=13.5 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=13.5 step "clear_cube" FAILED: grasp_miss {'dt': 13.17, 'tcp': [0.2351, -0.0613, 0.0467], 'track_mm': 0.8, 'gap_mm': 52.4}
+```
+
+Development scene 85101: failure perception; scorer: {"attempts_pick":1,"sim_time_s":8.32,"bottle_tilt_deg":90.0,"bottle_off_mm":204.5,"bottle_z_mm":5.6,"cube_off_mm":52.3,"bottle_moved_mm":0.0}
+Trace of your run (15 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'white', 'center': [0.2184, -0.1325], 'top': 0.0317, 'length': 0.0576, 'width': 0.0514, 'n': 2244, 'knob_r': 0.0123, 'plate_top': 0.0093, 'plate_r': 0.0336, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1488, 0.0912], 'top': 0.0273, 'length': 0.0796, 'width': 0.0217, 'n': 754, 'on': 3, 'shape': 'rect', 'face_deg': -36.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'pink', 'center': [0.1387, 0.096], 'top': 0.0202, 'length': 0.1015, 'width': 0.0282, 'n': 554, 'shape': 'rect', 'face_deg': -31.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15520}
+t=0.4 place_aside {'ok': True, 'xy': [0.208, -0.0938], 'dist': 0.04, 'room_mm': 122.3}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (25 mm across), 20 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -31.2, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0259, 'width_from_gap_mm': 25.2, 'planned_width_mm': 24.6, 'track_err_mm': None}
+t=4.4 check_holding {'ok': True, 'gap_mm': 25.9, 'gap_at_grasp_mm': 25.9, 'margin_mm': 5.3, 'track_mm': 2.9}
+t=5.8 lower {'target': [0.208, -0.0938, 0.002], 'drop_mm': 33.3, 'T': 1.67, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 2.5}
+t=5.8 put {'place': 'aside', 'xy': [0.208, -0.0938], 'seated': None}
+t=6.4 let_go {'gap_mm': 50.3, 'relaxed': False}
+t=8.3 step "clear_cube" done {'dt': 8.02, 'tcp': [0.1973, -0.0875, 0.0562], 'track_mm': 1.2, 'gap_mm': 50.5}
+t=8.3 step "stand_bottle" begins
+t=8.3 look_moving {'left_s': 0.57, 'arm_points_dropped': 25538}
+t=8.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.2201, -0.0789], 'top': 0.0224, 'length': 0.088, 'width': 0.0501, 'n': 2537, 'knob_r': 0.0123, 'plate_top': 0.0088, 'plate_r': 0.0808, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.148, 0.0911], 'top': 0.0272, 'length': 0.0792, 'width': 0.0223, 'n': 881, 'on': 3, 'shape': 'rect', 'face_deg': -35.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'red', 'center': [0.1378, 0.0948], 'top': 0.0183, 'length': 0.1009, 'width': 0.0289, 'n': 423, 'shape': 'rect', 'face_deg': -30.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=8.3 step "stand_bottle" FAILED: perception {'dt': -0.0, 'tcp': [0.0473, 0.1319, 0.1512], 'track_mm': 5.2, 'gap_mm': 28.6}
+```
+
+Development scene 85102: failure perception; scorer: {"attempts_pick":1,"sim_time_s":7.98,"bottle_tilt_deg":90.0,"bottle_off_mm":160.3,"bottle_z_mm":5.9,"cube_off_mm":47.9,"bottle_moved_mm":0.0}
+Trace of your run (15 logged events):
+```
+t=0.3 step "clear_cube" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.2486, 0.0014], 'top': 0.0349, 'length': 0.0573, 'width': 0.0475, 'n': 1682, 'knob_r': 0.0136, 'plate_top': 0.0102, 'plate_r': 0.0348, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1528, 0.1128], 'top': 0.0306, 'length': 0.0801, 'width': 0.0231, 'n': 840, 'on': 3, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'white', 'center': [0.1607, 0.1174], 'top': 0.0222, 'length': 0.0997, 'width': 0.0328, 'n': 592, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15480}
+t=0.4 place_aside {'ok': True, 'xy': [0.2203, -0.0269], 'dist': 0.04, 'room_mm': 107.6}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (27 mm across), 22 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 0.3, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.03, 'width_from_gap_mm': 28.4, 'planned_width_mm': 27.3, 'track_err_mm': None}
+t=4.2 check_holding {'ok': True, 'gap_mm': 30.0, 'gap_at_grasp_mm': 30.0, 'margin_mm': 6.8, 'track_mm': 2.9}
+t=5.7 lower {'target': [0.2203, -0.0269, 0.002], 'drop_mm': 34.2, 'T': 1.71, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 3.2}
+t=5.7 put {'place': 'aside', 'xy': [0.2203, -0.0269], 'seated': None}
+t=6.2 let_go {'gap_mm': 53.0, 'relaxed': False}
+t=8.0 step "clear_cube" done {'dt': 7.68, 'tcp': [0.2239, -0.0205, 0.0662], 'track_mm': 20.9, 'gap_mm': 53.1}
+t=8.0 step "stand_bottle" begins
+t=8.0 look_moving {'left_s': 0.54, 'arm_points_dropped': 26080}
+t=8.0 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.2346, -0.0479], 'top': 0.0247, 'length': 0.0877, 'width': 0.0496, 'n': 2061, 'knob_r': 0.014, 'plate_top': 0.01, 'plate_r': 0.0764, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1527, 0.1127], 'top': 0.0304, 'length': 0.0802, 'width': 0.0237, 'n': 899, 'on': 3, 'shape': 'rect', 'face_deg': 32.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'beige', 'center': [0.162, 0.1151], 'top': 0.0203, 'length': 0.0996, 'width': 0.0272, 'n': 524, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 1}
+t=8.0 step "stand_bottle" FAILED: perception {'dt': -0.0, 'tcp': [0.0538, 0.1343, 0.1482], 'track_mm': 5.9, 'gap_mm': 32.1}
+```
+Budget left: 0 tests, 2 submissions, 0 replies.

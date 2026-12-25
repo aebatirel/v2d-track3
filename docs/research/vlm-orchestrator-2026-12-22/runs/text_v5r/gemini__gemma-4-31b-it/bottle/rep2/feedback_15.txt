@@ -1,0 +1,8 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 115: name 'coaster_center' is not defined (not in the program, not in the library)
+- line 120: name 'coaster_center' is not defined (not in the program, not in the library)
+- line 130: name 'coaster_center' is not defined (not in the program, not in the library)
+- line 141: name 'coaster_center' is not defined (not in the program, not in the library)
+
+Send the complete corrected program.
+Budget left: 0 tests, 3 submissions, 0 replies.
