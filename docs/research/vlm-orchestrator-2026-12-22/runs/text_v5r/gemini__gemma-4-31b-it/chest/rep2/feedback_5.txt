@@ -1,0 +1,53 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"block_in":false,"lid_deg":-0.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628}, {'id': 2, 'kind': 'block', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -14.8, 'turn_deg': 0.0, 'detail': 'a pose of the place is out of reach with every grasp tried'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'a pose of the place is out of reach with every grasp tried'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('pivot must be a 3-D point (x, y, z); got 2 numbers [0.1729, -0.056]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    why = reorient(r, held_lid, angle=np.radians(60), pivot=p_hinge)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 1765, in reorient
+    local = R0.T @ (point(pivot, 'pivot') - tcp0)
+                    ~~~~~^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: pivot must be a 3-D point (x, y, z); got 2 numbers [0.1729, -0.056]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('pivot must be a 3-D point (x, y, z); got 2 numbers [0.1765, -0.0649]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 61, in run
+    why = reorient(r, held_lid, angle=np.radians(60), pivot=p_hinge)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib5/__init__.py", line 1765, in reorient
+    local = R0.T @ (point(pivot, 'pivot') - tcp0)
+                    ~~~~~^^^^^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: pivot must be a 3-D point (x, y, z); got 2 numbers [0.1765, -0.0649]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 10 replies.
