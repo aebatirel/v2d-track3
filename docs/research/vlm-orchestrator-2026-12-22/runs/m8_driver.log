@@ -89,3 +89,18 @@
 2026-12-25T17:31:21Z dev chest text_v5r rep3: done, 10 tests, 5 submits, best reply 15
 2026-12-25T17:31:21Z final chest text_v5r rep3: start
 2026-12-25T17:32:30Z final chest text_v5r rep3: 0/100 {'unreachable': 100}
+2026-12-25T18:16:20Z dev bottle text_v61 rep3: done, 10 tests, 4 submits, best reply 15
+2026-12-25T18:16:20Z final bottle text_v61 rep3: start
+2026-12-25T18:18:44Z dev bottle text_v5r rep3: done, 10 tests, 4 submits, best reply 15
+2026-12-25T18:18:49Z final bottle text_v61 rep3: 0/100 {'crash': 84, 'perception': 2, 'grasp_miss': 14}
+2026-12-25T18:18:49Z final bottle text_v5r rep3: start
+2026-12-25T18:20:38Z final bottle text_v5r rep3: 0/100 {'perception': 2, 'too_wide': 1, 'grasp_miss': 14, 'unreachable': 83}
+2026-12-25T18:20:38Z cell jar text_v61: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell jar text_v5r: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell slidebox text_v61: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell slidebox text_v5r: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell chest text_v61: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell chest text_v5r: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell bottle text_v61: 3 counted, 0 aborted
+2026-12-25T18:20:38Z cell bottle text_v5r: 3 counted, 0 aborted
+2026-12-25T18:20:38Z all done

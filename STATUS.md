@@ -5,7 +5,8 @@
 - Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 8". Library v6.1 (`lib61/`) is **frozen**
   (`results/m8/freeze.sha256`; 240/240 on development scenes, 238/240 on fresh scenes). The four sealed tasks (jar, slidebox near; chest, bottle far) are
   reviewed and wired. **Running: 24 Gemma sessions** (`drive_m8.py`, log `runs/m8_driver.log`, resumable: start it again the same way; `python3 m8_report.py sessions`).
-  16:35 UTC, 18 of 24 scored [M]: jar 99, 98, 99 (v6.1) and 98, 98, 99 (v5r); slidebox, chest and bottle 0 in every session on both; no aborts.
+  18:25 UTC, **all 24 scored** [M]: jar 99, 98, 99 (v6.1) and 98, 98, 99 (v5r); slidebox, chest and bottle 0 in every session on both; no aborts.
+  H24 undecided (49.3), H25 and H26 falsified. Now: my own programs on the four tasks with the frozen v6.1.
   Afterwards: my own programs on the four tasks, then H24-H27 in `results/README.md`. No rental.
 
 ## 2026-12-25 09:55 UTC: milestone 7 done; milestone 8 waits for the owner's go-ahead

@@ -1,0 +1,45 @@
+seed 85102: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85103: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85101: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85100: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 104.1 bottle_z_mm 4.8 cube_off_mm 2.6 sim_time_s 13.47
+seed 85105: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85104: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85106: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85107: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 104.0 bottle_z_mm 6.7 cube_off_mm 3.4 sim_time_s 13.42
+seed 85108: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85109: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85110: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 116.1 bottle_z_mm 4.3 cube_off_mm 8.1 sim_time_s 12.6
+seed 85111: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85113: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85114: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85112: grasp_miss  bottle_tilt_deg 90.0 bottle_off_mm 177.5 bottle_z_mm 6.0 cube_off_mm 5.6 sim_time_s 13.32
+seed 85115: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85116: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85117: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85118: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+seed 85119: crash  bottle_tilt_deg None bottle_off_mm None bottle_z_mm None cube_off_mm None sim_time_s None
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "grasp_miss": 4,
+  "crash": 16
+ },
+ "other_failures": [],
+ "wall_s_total": 29.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/bottle/rep3/program_14.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 85100
+ }
+}

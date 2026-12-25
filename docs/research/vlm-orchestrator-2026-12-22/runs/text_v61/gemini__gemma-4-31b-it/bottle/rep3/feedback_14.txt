@@ -1,0 +1,110 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 16 x crash, 4 x grasp_miss
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 142, in run
+    why = reorient(r, held_bottle, pitch_angle, pivot='grip', to=coaster.center)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2948, in reorient
+    p1 = p0 if to is None else point(to, 'to')
+                               ~~~~~^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: to must be a 3-D point (x, y, z); got 2 numbers [0.216, -0.1308]: add a height (e.g. np.r_[xy, z])
+```
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 142, in run
+    why = reorient(r, held_bottle, pitch_angle, pivot='grip', to=coaster.center)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib61/__init__.py", line 2948, in reorient
+    p1 = p0 if to is None else point(to, 'to')
+                               ~~~~~^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: to must be a 3-D point (x, y, z); got 2 numbers [0.2475, -0.0019]: add a height (e.g. np.r_[xy, z])
+```
+
+Development scene 85100: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":13.47,"bottle_tilt_deg":90.0,"bottle_off_mm":104.1,"bottle_z_mm":4.8,"cube_off_mm":2.6,"bottle_moved_mm":0.0}
+Trace of your run (21 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2492, -0.0677], 'top': 0.0337, 'length': 0.0578, 'width': 0.0528, 'n': 2030, 'knob_r': 0.0136, 'plate_top': 0.0099, 'plate_r': 0.0331, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1954, 0.0347], 'top': 0.0276, 'length': 0.0708, 'width': 0.0228, 'n': 1357, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15866}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_coaster" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1193, -0.1427], 'dist': 0.15, 'room_mm': 87.4}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (27 mm across), 21 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -15.2, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.0 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0234, 'width_from_gap_mm': None, 'planned_width_mm': 27.2, 'track_err_mm': None}
+t=3.0 pick_back_off {'attempt': 0, 'closed': False}
+t=5.1 look_moving {'left_s': 0.6, 'arm_points_dropped': 24401}
+t=5.1 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2477, -0.0672], 'top': 0.0335, 'length': 0.0577, 'width': 0.0526, 'n': 2002, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0325, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1954, 0.035], 'top': 0.0271, 'length': 0.071, 'width': 0.0227, 'n': 1352, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.1 pick_for {'attempt': 1, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 254.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=7.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0229, 'width_from_gap_mm': None, 'planned_width_mm': 26.5, 'track_err_mm': None}
+t=7.2 pick_back_off {'attempt': 1, 'closed': False}
+t=9.3 look_moving {'left_s': 0.54, 'arm_points_dropped': 23918}
+t=9.3 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2485, -0.0647], 'top': 0.0333, 'length': 0.0579, 'width': 0.0523, 'n': 1993, 'knob_r': 0.0133, 'plate_top': 0.0096, 'plate_r': 0.0334, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1947, 0.0349], 'top': 0.027, 'length': 0.0708, 'width': 0.0227, 'n': 1364, 'shape': 'rect', 'face_deg': -0.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.3 pick_for {'attempt': 2, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -14.6, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=11.4 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.023, 'width_from_gap_mm': None, 'planned_width_mm': 26.6, 'track_err_mm': None}
+t=11.4 pick_back_off {'attempt': 2, 'closed': False}
+t=13.5 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=13.5 step "clear_coaster" FAILED: grasp_miss {'dt': 13.09, 'tcp': [0.2351, -0.0613, 0.0467], 'track_mm': 0.8, 'gap_mm': 52.4}
+```
+
+Development scene 85107: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":13.42,"bottle_tilt_deg":90.0,"bottle_off_mm":104.0,"bottle_z_mm":6.7,"cube_off_mm":3.4,"bottle_moved_mm":0.0}
+Trace of your run (21 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2591, -0.0261], 'top': 0.0322, 'length': 0.055, 'width': 0.0497, 'n': 1502, 'knob_r': 0.0131, 'plate_top': 0.0083, 'plate_r': 0.0335, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'green', 'center': [0.1545, 0.0727], 'top': 0.028, 'length': 0.0742, 'width': 0.0226, 'n': 803, 'on': 3, 'shape': 'rect', 'face_deg': -47.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.147, 0.0807], 'top': 0.0207, 'length': 0.0986, 'width': 0.029, 'n': 530, 'shape': 'rect', 'face_deg': -46.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15614}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_coaster" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1292, -0.1011], 'dist': 0.15, 'room_mm': 88.5}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (26 mm across), 21 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -5.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.0 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.023, 'width_from_gap_mm': None, 'planned_width_mm': 26.2, 'track_err_mm': None}
+t=3.0 pick_back_off {'attempt': 0, 'closed': False}
+t=5.1 look_moving {'left_s': 0.62, 'arm_points_dropped': 23591}
+t=5.1 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2587, -0.0263], 'top': 0.0321, 'length': 0.0544, 'width': 0.0499, 'n': 1484, 'knob_r': 0.0133, 'plate_top': 0.0084, 'plate_r': 0.0336, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'green', 'center': [0.1545, 0.0726], 'top': 0.0281, 'length': 0.0744, 'width': 0.0228, 'n': 806, 'on': 3, 'shape': 'rect', 'face_deg': -46.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1467, 0.081], 'top': 0.0209, 'length': 0.1003, 'width': 0.0298, 'n': 528, 'shape': 'rect', 'face_deg': -46.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.1 pick_for {'attempt': 1, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -5.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=7.2 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0231, 'width_from_gap_mm': None, 'planned_width_mm': 26.7, 'track_err_mm': None}
+t=7.2 pick_back_off {'attempt': 1, 'closed': False}
+t=9.3 look_moving {'left_s': 0.62, 'arm_points_dropped': 23671}
+t=9.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2581, -0.0264], 'top': 0.0321, 'length': 0.055, 'width': 0.0494, 'n': 1480, 'knob_r': 0.0133, 'plate_top': 0.0084, 'plate_r': 0.0334, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'green', 'center': [0.1543, 0.0729], 'top': 0.0281, 'length': 0.0748, 'width': 0.0229, 'n': 783, 'on': 3, 'shape': 'rect', 'face_deg': -45.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1467, 0.0809], 'top': 0.0213, 'length': 0.0987, 'width': 0.0291, 'n': 546, 'shape': 'rect', 'face_deg': -46.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=9.3 pick_for {'attempt': 2, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -5.8, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=11.3 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.023, 'width_from_gap_mm': None, 'planned_width_mm': 26.6, 'track_err_mm': None}
+t=11.3 pick_back_off {'attempt': 2, 'closed': False}
+t=13.4 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=13.4 step "clear_coaster" FAILED: grasp_miss {'dt': 13.04, 'tcp': [0.2445, -0.0251, 0.0459], 'track_mm': 1.1, 'gap_mm': 52.5}
+```
+
+Development scene 85110: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":12.6,"bottle_tilt_deg":90.0,"bottle_off_mm":116.1,"bottle_z_mm":4.3,"cube_off_mm":8.1,"bottle_moved_mm":0.0}
+Trace of your run (21 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'color': 'blue', 'center': [0.1694, -0.0054], 'top': 0.0245, 'length': 0.0734, 'width': 0.0211, 'n': 1278, 'shape': 'rect', 'face_deg': -53.0, 'sym_deg': 180}, {'id': 2, 'kind': 'lid', 'color': 'red', 'center': [0.2357, 0.073], 'top': 0.0312, 'length': 0.0529, 'width': 0.0444, 'n': 1174, 'knob_r': 0.0127, 'plate_top': 0.0089, 'plate_r': 0.0303, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 15683}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_coaster" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1058, 0.148], 'dist': 0.15, 'room_mm': 81.8}
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (25 mm across), 20 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 17.2, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=2.9 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0216, 'width_from_gap_mm': None, 'planned_width_mm': 25.4, 'track_err_mm': None}
+t=2.9 pick_back_off {'attempt': 0, 'closed': False}
+t=4.9 look_moving {'left_s': 0.68, 'arm_points_dropped': 21571}
+t=4.9 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'color': 'blue', 'center': [0.1689, -0.0052], 'top': 0.0247, 'length': 0.0729, 'width': 0.0206, 'n': 1280, 'shape': 'rect', 'face_deg': -53.0, 'sym_deg': 180}, {'id': 2, 'kind': 'lid', 'color': 'red', 'center': [0.2324, 0.0723], 'top': 0.0317, 'length': 0.0528, 'width': 0.0454, 'n': 1181, 'knob_r': 0.0123, 'plate_top': 0.0091, 'plate_r': 0.0317, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=4.9 pick_for {'attempt': 1, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 287.3, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=6.7 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0213, 'width_from_gap_mm': None, 'planned_width_mm': 24.7, 'track_err_mm': None}
+t=6.7 pick_back_off {'attempt': 1, 'closed': False}
+t=8.7 look_moving {'left_s': 0.6, 'arm_points_dropped': 22846}
+t=8.7 see {'n': 2, 'parts': [{'id': 1, 'kind': 'block', 'color': 'blue', 'center': [0.1672, -0.0031], 'top': 0.0244, 'length': 0.0791, 'width': 0.0215, 'n': 1289, 'shape': 'rect', 'face_deg': -51.5, 'sym_deg': 180}, {'id': 2, 'kind': 'lid', 'color': 'red', 'center': [0.2304, 0.0769], 'top': 0.0316, 'length': 0.0527, 'width': 0.0429, 'n': 1216, 'knob_r': 0.0126, 'plate_top': 0.0093, 'plate_r': 0.0348, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=8.7 pick_for {'attempt': 2, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 18.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=10.6 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0214, 'width_from_gap_mm': None, 'planned_width_mm': 25.1, 'track_err_mm': None}
+t=10.6 pick_back_off {'attempt': 2, 'closed': False}
+t=12.6 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=12.6 step "clear_coaster" FAILED: grasp_miss {'dt': 12.22, 'tcp': [0.2178, 0.0728, 0.0441], 'track_mm': 0.6, 'gap_mm': 51.0}
+```
+Budget left: 0 tests, 2 submissions, 1 replies.

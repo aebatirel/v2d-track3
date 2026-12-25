@@ -6502,3 +6502,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-25 16:35 UTC — M8: 18 of 24 Gemma sessions scored (tokens so far 3.35M in, 1.02M out, price unconfirmed)
 - Same run, no aborts, frozen hashes unchanged. [M] jar complete: v6.1 99, 98, 99 (mean 98.7), v5r 98, 98, 99 (98.3). slidebox, chest and bottle: two sessions each per
   condition, all 0/100. Running: slidebox rep3 and chest rep3 in both conditions; then bottle rep3 in both.
+
+## 2026-12-25 18:25 UTC — M8: all 24 Gemma sessions scored, no aborts (simulation, this container; 4.95M tokens in, 1.51M out, price unconfirmed)
+- `drive_m8.py` from 10:59:43 to 18:20:38 UTC at repo 368c828b; hashes of `results/m8/freeze.sha256` unchanged at the end. Outputs `runs/text_v61|text_v5r/.../<task>/rep1-3/`.
+- [M] Finals (100 scenes each): jar v6.1 99, 98, 99 (mean 98.7), v5r 98, 98, 99 (98.3); slidebox, chest, bottle: 0 in all 18 sessions.
+- H24 (near mean on v6.1 >= 50, falsified < 20): 49.3, **neither holds nor falsified**; it is jar alone. H25 (v6.1 - v5r on near >= 20, falsified < 5): 0.2, **falsified**.
+  H26 (far mean on v6.1 >= 20, falsified at 0): 0, **falsified**.
+- Next: my own programs on the four tasks (library frozen, builder's oracles still unopened).
