@@ -1,0 +1,44 @@
+seed 85103: unreachable  bottle_tilt_deg 89.9 bottle_off_mm 134.1 bottle_z_mm 20.1 cube_off_mm 3.6 sim_time_s 10.78
+seed 85100: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 134.5 bottle_z_mm 4.8 cube_off_mm 1.4 sim_time_s 7.36
+seed 85101: unreachable  bottle_tilt_deg 90.1 bottle_off_mm 130.1 bottle_z_mm 20.7 cube_off_mm 2.6 sim_time_s 11.52
+seed 85102: unreachable  bottle_tilt_deg 91.4 bottle_off_mm 107.0 bottle_z_mm 17.5 cube_off_mm 3.7 sim_time_s 16.62
+seed 85104: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 145.5 bottle_z_mm 19.7 cube_off_mm 2.3 sim_time_s 9.81
+seed 85105: unreachable  bottle_tilt_deg 89.9 bottle_off_mm 187.6 bottle_z_mm 18.4 cube_off_mm 0.1 sim_time_s 10.74
+seed 85106: unreachable  bottle_tilt_deg 90.2 bottle_off_mm 153.1 bottle_z_mm 21.9 cube_off_mm 2.9 sim_time_s 12.35
+seed 85107: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 76.9 bottle_z_mm 6.7 cube_off_mm 3.5 sim_time_s 8.67
+seed 85108: unreachable  bottle_tilt_deg 89.0 bottle_off_mm 83.7 bottle_z_mm 13.9 cube_off_mm 1.8 sim_time_s 12.14
+seed 85109: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 66.8 bottle_z_mm 20.4 cube_off_mm 2.0 sim_time_s 11.96
+seed 85110: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 151.6 bottle_z_mm 19.5 cube_off_mm 0.9 sim_time_s 10.38
+seed 85111: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 157.7 bottle_z_mm 22.5 cube_off_mm 2.5 sim_time_s 11.91
+seed 85112: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 230.2 bottle_z_mm 6.0 cube_off_mm 0.6 sim_time_s 9.21
+seed 85114: unreachable  bottle_tilt_deg 89.3 bottle_off_mm 240.3 bottle_z_mm 15.4 cube_off_mm 0.4 sim_time_s 9.72
+seed 85113: unreachable  bottle_tilt_deg 89.4 bottle_off_mm 239.2 bottle_z_mm 20.0 cube_off_mm 1.5 sim_time_s 12.74
+seed 85115: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 94.0 bottle_z_mm 3.5 cube_off_mm 3.1 sim_time_s 7.29
+seed 85116: unreachable  bottle_tilt_deg 91.9 bottle_off_mm 132.3 bottle_z_mm 18.5 cube_off_mm 1.9 sim_time_s 11.23
+seed 85117: unreachable  bottle_tilt_deg 90.2 bottle_off_mm 177.0 bottle_z_mm 23.4 cube_off_mm 1.7 sim_time_s 10.73
+seed 85118: unreachable  bottle_tilt_deg 89.9 bottle_off_mm 122.4 bottle_z_mm 21.9 cube_off_mm 2.0 sim_time_s 12.46
+seed 85119: unreachable  bottle_tilt_deg 90.0 bottle_off_mm 162.0 bottle_z_mm 19.4 cube_off_mm 1.9 sim_time_s 9.21
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "unreachable": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 46.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/bottle/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 85100
+ }
+}

@@ -55,3 +55,11 @@
 2026-12-25T15:18:46Z final chest text_v61 rep2: start
 2026-12-25T15:20:21Z final chest text_v61 rep2: 0/100 {'grasp_miss': 1, 'unreachable': 99}
 2026-12-25T15:20:21Z dev jar text_v61 rep3: start
+2026-12-25T15:31:57Z dev chest text_v5r rep2: done, 10 tests, 4 submits, best reply 15
+2026-12-25T15:31:57Z final chest text_v5r rep2: start
+2026-12-25T15:32:55Z final chest text_v5r rep2: 0/100 {'perception': 100}
+2026-12-25T15:32:55Z dev jar text_v5r rep3: start
+2026-12-25T15:34:45Z dev jar text_v61 rep3: done, 2 tests, 1 submits, best reply 3
+2026-12-25T15:34:45Z final jar text_v61 rep3: start
+2026-12-25T15:38:21Z final jar text_v61 rep3: 99/100 {'not_seated': 1}
+2026-12-25T15:38:21Z dev slidebox text_v61 rep3: start

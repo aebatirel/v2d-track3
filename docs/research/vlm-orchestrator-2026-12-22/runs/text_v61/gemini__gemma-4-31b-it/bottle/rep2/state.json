@@ -331,6 +331,63 @@
     "fallen",
     "perception"
    ]
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 21555,
+    "completion_tokens": 6743,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5267
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 195.3,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "request_shortened": {
+    "trace_lines": 20,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 20
+   }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 21533,
+    "completion_tokens": 5352,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3817
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 153.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 20,
+    "of": 25,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [
+    "line 99: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-25 14:21:49",
@@ -339,5 +396,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 0
+ "submits": 1
 }

@@ -1,0 +1,91 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x unreachable
+
+Development scene 85100: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":7.36,"bottle_tilt_deg":90.0,"bottle_off_mm":134.5,"bottle_z_mm":4.8,"cube_off_mm":1.4,"bottle_moved_mm":40.4}
+Trace of your run (22 logged events):
+```
+t=0.3 step "look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2492, -0.0677], 'top': 0.0337, 'length': 0.0578, 'width': 0.0528, 'n': 2030, 'knob_r': 0.0136, 'plate_top': 0.0099, 'plate_r': 0.0331, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1954, 0.0347], 'top': 0.0276, 'length': 0.0708, 'width': 0.0228, 'n': 1357, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15866}
+t=0.4 step "look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_cube" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1608, 0.0547], 'dist': 0.04, 'room_mm': 89.1}
+t=0.4 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 25 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=1.5 via_above {'z_mm': 88.0, 'tallest_mm': 33.7}
+t=1.5 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 89.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0277, 'width_from_gap_mm': 26.6, 'planned_width_mm': 22.8, 'track_err_mm': 1.5}
+t=4.1 check_holding {'ok': True, 'gap_mm': 27.7, 'gap_at_grasp_mm': 27.7, 'margin_mm': 8.9, 'track_mm': 2.9}
+t=5.3 lower {'target': [0.1608, 0.0547, 0.002], 'drop_mm': 28.0, 'T': 1.4, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.0}
+t=5.3 put {'place': 'aside', 'xy': [0.1608, 0.0547], 'seated': None}
+t=5.8 let_go {'gap_mm': 48.5, 'relaxed': False}
+t=7.4 step "clear_cube" done {'dt': 6.98, 'tcp': [0.1605, 0.0415, 0.0587], 'track_mm': 1.5, 'gap_mm': 48.7}
+t=7.4 step "stand_bottle" begins
+t=7.4 look_moving {'left_s': 0.44, 'arm_points_dropped': 24906}
+t=7.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.2493, -0.0676], 'top': 0.0338, 'length': 0.0575, 'width': 0.0527, 'n': 2022, 'knob_r': 0.0134, 'plate_top': 0.0099, 'plate_r': 0.033, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'brown', 'center': [0.1611, 0.0564], 'top': 0.0278, 'length': 0.0701, 'width': 0.0219, 'n': 855, 'on': 3, 'shape': 'rect', 'face_deg': -1.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'brown', 'center': [0.1513, 0.0551], 'top': 0.0195, 'length': 0.0869, 'width': 0.0294, 'n': 454, 'shape': 'rect', 'face_deg': 2.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=7.4 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 17 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=7.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 72.5, 'turn_deg': -17.7, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (on lid, at the carry height) is out of reach with this grasp: the hand would have to be at (0.241, -0.080, 0.063), 25.4 cm from the base and 6.3 cm high, and misses it by 5 mm / 2 deg'}
+t=7.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=7.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (on lid, at the carry height) is out of reach with this grasp: the hand would have to be at (0.241, -0.080, 0.063), 25.4 cm from the base and 6.3 cm high, and misses it by 5 mm / 2 deg'}
+t=7.4 step "stand_bottle" FAILED: unreachable {'dt': -0.0, 'tcp': [0.0384, 0.1326, 0.1304], 'track_mm': 6.0, 'gap_mm': 31.2}
+```
+
+Development scene 85101: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":11.52,"bottle_tilt_deg":90.1,"bottle_off_mm":130.1,"bottle_z_mm":20.7,"cube_off_mm":2.6,"bottle_moved_mm":75.4}
+Trace of your run (25 logged events):
+```
+t=0.3 step "look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'white', 'center': [0.2184, -0.1325], 'top': 0.0317, 'length': 0.0576, 'width': 0.0514, 'n': 2244, 'knob_r': 0.0123, 'plate_top': 0.0093, 'plate_r': 0.0336, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1488, 0.0912], 'top': 0.0273, 'length': 0.0796, 'width': 0.0217, 'n': 754, 'on': 3, 'shape': 'rect', 'face_deg': -36.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'pink', 'center': [0.1387, 0.096], 'top': 0.0202, 'length': 0.1015, 'width': 0.0282, 'n': 554, 'shape': 'rect', 'face_deg': -31.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15520}
+t=0.4 step "look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_cube" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1695, 0.0139], 'dist': 0.08, 'room_mm': 26.2}
+t=0.4 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 24 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=1.3 via_above {'z_mm': 88.0, 'tallest_mm': 31.7}
+t=1.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 54.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.1 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0277, 'width_from_gap_mm': 26.6, 'planned_width_mm': 21.7, 'track_err_mm': 1.4}
+t=4.3 check_holding {'ok': True, 'gap_mm': 27.7, 'gap_at_grasp_mm': 27.7, 'margin_mm': 10.0, 'track_mm': 0.4}
+t=5.7 lower {'target': [0.1695, 0.0139, 0.002], 'drop_mm': 28.0, 'T': 1.4, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 0.0}
+t=5.7 put {'place': 'aside', 'xy': [0.1695, 0.0139], 'seated': None}
+t=6.3 let_go {'gap_mm': 47.3, 'relaxed': False}
+t=7.9 step "clear_cube" done {'dt': 7.55, 'tcp': [0.1618, 0.0033, 0.056], 'track_mm': 1.5, 'gap_mm': 47.5}
+t=7.9 step "stand_bottle" begins
+t=7.9 look_moving {'left_s': 0.51, 'arm_points_dropped': 25354}
+t=8.6 look_again {'still_hidden': 1}
+t=8.6 split_known {'known': [[2]], 'others': 1, 'points': [133, 1340]}
+t=8.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'white', 'center': [0.2181, -0.1326], 'top': 0.0311, 'length': 0.0579, 'width': 0.0514, 'n': 2182, 'knob_r': 0.0122, 'plate_top': 0.0087, 'plate_r': 0.0335, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1702, 0.0169], 'top': 0.0275, 'length': 0.0786, 'width': 0.0226, 'n': 1340, 'shape': 'rect', 'face_deg': -35.5, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'red', 'center': [0.1483, 0.0397], 'top': 0.0204, 'length': 0.0616, 'width': 0.0163, 'n': 133, 'shape': 'rect', 'face_deg': -24.0, 'sym_deg': 180}], 'skipped_hanging': -1, 'robot_points_dropped': 15578}
+t=8.6 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 24 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=9.7 via_above {'z_mm': 88.0, 'tallest_mm': 31.1}
+t=9.7 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 54.5, 'turn_deg': 4.2, 'hit_mm': 0.0, 'open_mm': None}
+t=11.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0277, 'width_from_gap_mm': 26.6, 'planned_width_mm': 22.6, 'track_err_mm': 1.4}
+t=11.5 reorient {'ok': False, 'angle_deg': -90.0, 'worst_ik_mm': 107.3, 'worst_rot_deg': 86.9, 'why': "the arm cannot follow the turn of -90 deg here: it misses the path by 107 mm / 87 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=11.5 step "stand_bottle" FAILED: unreachable {'dt': 3.59, 'tcp': [0.164, 0.008, 0.0352], 'track_mm': 1.0, 'gap_mm': 27.7}
+```
+
+Development scene 85102: failure unreachable; scorer: {"attempts_pick":2,"sim_time_s":16.62,"bottle_tilt_deg":91.4,"bottle_off_mm":107.0,"bottle_z_mm":17.5,"cube_off_mm":3.7,"bottle_moved_mm":59.9}
+Trace of your run (31 logged events):
+```
+t=0.3 step "look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.2486, 0.0014], 'top': 0.0349, 'length': 0.0573, 'width': 0.0475, 'n': 1682, 'knob_r': 0.0136, 'plate_top': 0.0102, 'plate_r': 0.0348, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1528, 0.1128], 'top': 0.0306, 'length': 0.0801, 'width': 0.0231, 'n': 840, 'on': 3, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'white', 'center': [0.1607, 0.1174], 'top': 0.0222, 'length': 0.0997, 'width': 0.0328, 'n': 592, 'shape': 'rect', 'face_deg': 31.5, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15480}
+t=0.4 step "look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "clear_cube" begins
+t=0.4 place_aside {'ok': True, 'xy': [0.1504, 0.0788], 'dist': 0.04, 'room_mm': 72.9}
+t=0.4 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 19 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+... (6 events left out) ...
+t=6.3 let_go {'gap_mm': 58.5, 'relaxed': False}
+t=7.8 step "clear_cube" done {'dt': 7.43, 'tcp': [0.1576, 0.0666, 0.0519], 'track_mm': 1.3, 'gap_mm': 58.7}
+t=7.8 step "stand_bottle" begins
+t=7.8 look_moving {'left_s': 0.48, 'arm_points_dropped': 24402}
+t=8.4 look_again {'still_hidden': 1}
+t=8.4 landed_off {'part': 3, 'off_mm': [2.7, -6.2, -1.5], 'turned_deg': -0.9, 'fit_mm': 1.53}
+t=8.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.2489, 0.0015], 'top': 0.0348, 'length': 0.0571, 'width': 0.047, 'n': 1684, 'knob_r': 0.014, 'plate_top': 0.0099, 'plate_r': 0.035, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 3, 'kind': 'block', 'color': 'white', 'center': [0.1448, 0.068], 'top': 0.0298, 'length': 0.0798, 'width': 0.0253, 'n': 1513, 'shape': 'rect', 'face_deg': 31.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 15577}
+t=8.4 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 27 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=9.4 via_above {'z_mm': 88.0, 'tallest_mm': 34.8}
+t=9.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 301.0, 'turn_deg': -30.6, 'hit_mm': 0.0, 'open_mm': None}
+t=11.7 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.034, 'width_from_gap_mm': 31.7, 'planned_width_mm': 25.3, 'track_err_mm': 11.7}
+t=11.7 pick_back_off {'attempt': 0, 'closed': True}
+t=13.8 look_moving {'left_s': 0.38, 'arm_points_dropped': 22231}
+t=13.8 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'grey', 'center': [0.249, 0.0014], 'top': 0.0349, 'length': 0.0572, 'width': 0.0469, 'n': 1706, 'knob_r': 0.0142, 'plate_top': 0.0103, 'plate_r': 0.0352, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 3, 'kind': 'block', 'color': 'white', 'center': [0.1586, 0.0594], 'top': 0.0304, 'length': 0.0801, 'width': 0.0235, 'n': 1008, 'on': 4, 'shape': 'rect', 'face_deg': 43.5, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'beige', 'center': [0.1674, 0.0628], 'top': 0.0206, 'length': 0.1011, 'width': 0.0309, 'n': 512, 'shape': 'rect', 'face_deg': 40.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 1}
+t=14.3 via_above {'z_mm': 88.0, 'tallest_mm': 34.9}
+t=14.3 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 313.5, 'turn_deg': -43.1, 'hit_mm': 0.0, 'open_mm': None}
+t=16.6 pick {'attempt': 1, 'held': True, 'closed': True, 'gap': 0.0318, 'width_from_gap_mm': 29.9, 'planned_width_mm': 23.5, 'track_err_mm': 5.5}
+t=16.6 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 130.6, 'worst_rot_deg': 9.2, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 131 mm / 9 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=16.6 step "stand_bottle" FAILED: unreachable {'dt': 8.81, 'tcp': [0.1461, 0.0667, 0.0313], 'track_mm': 5.5, 'gap_mm': 31.8}
+```
+Budget left: 0 tests, 4 submissions, 3 replies.
