@@ -68,6 +68,55 @@
     "unreachable",
     "unreachable"
    ]
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 18028,
+    "completion_tokens": 7248,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5654
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 213.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 40: name getattr is not allowed",
+    "line 114: name getattr is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 15773,
+    "completion_tokens": 5740,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4268
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 159.1,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "unreachable",
+    "unreachable",
+    "unreachable"
+   ]
   }
  ],
  "started": "2026-12-25 15:56:30",
@@ -75,6 +124,6 @@
   "repo": "8e1cb6bf",
   "kit": "86b9dcc"
  },
- "tests": 2,
+ "tests": 3,
  "submits": 0
 }
