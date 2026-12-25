@@ -1,0 +1,75 @@
+{
+ "model": "gemini/gemma-4-31b-it",
+ "task": "bottle",
+ "cond": "text_v5r",
+ "rep": 3,
+ "protocol": "v3 (v2b loop)",
+ "seeds": {
+  "practice": 85000,
+  "dev": 85100,
+  "final": 85300,
+  "n_practice": 3,
+  "n_dev": 20
+ },
+ "frames": null,
+ "library": "lib5",
+ "robot": "smooth",
+ "replies": [
+  {
+   "reply": 1,
+   "usage": {
+    "prompt_tokens": 12925,
+    "completion_tokens": 6742,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5574
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 187.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 89: r.move_line(...): missing a required argument: 'T'. The signature: r.move_line(p, R, T, jaw_fn=None, w_rot=0.25)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 14269,
+    "completion_tokens": 8192,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6803
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 228.2,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  }
+ ],
+ "started": "2026-12-25 17:17:46",
+ "code_version": {
+  "repo": "37d80b99",
+  "kit": "86b9dcc"
+ },
+ "tests": 1,
+ "submits": 0
+}

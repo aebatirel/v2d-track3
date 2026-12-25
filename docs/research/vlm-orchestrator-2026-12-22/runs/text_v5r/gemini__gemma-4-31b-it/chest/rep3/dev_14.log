@@ -1,0 +1,46 @@
+seed 84100: perception  block_in False lid_deg 17.2 sim_time_s 8.3
+seed 84101: perception  block_in False lid_deg 8.6 sim_time_s 8.18
+seed 84102: perception  block_in False lid_deg 25.0 sim_time_s 8.79
+seed 84103: perception  block_in False lid_deg 9.9 sim_time_s 8.69
+seed 84104: perception  block_in False lid_deg 12.0 sim_time_s 8.43
+seed 84107: unreachable  block_in False lid_deg 65.4 sim_time_s 16.55
+seed 84106: unreachable  block_in False lid_deg 59.0 sim_time_s 16.69
+seed 84105: grasp_miss  block_in False lid_deg 84.5 sim_time_s 25.99
+seed 84108: unreachable  block_in True lid_deg 110.8 sim_time_s 17.39
+seed 84110: perception  block_in False lid_deg 10.1 sim_time_s 8.07
+seed 84109: perception  block_in False lid_deg 44.0 sim_time_s 15.72
+seed 84111: unreachable  block_in True lid_deg 110.7 sim_time_s 15.73
+seed 84112: perception  block_in False lid_deg 8.4 sim_time_s 8.19
+seed 84114: perception  block_in False lid_deg 15.7 sim_time_s 8.54
+seed 84115: perception  block_in False lid_deg 2.9 sim_time_s 8.42
+seed 84113: unreachable  block_in True lid_deg 88.2 sim_time_s 21.95
+seed 84116: perception  block_in False lid_deg 13.5 sim_time_s 8.43
+seed 84117: perception  block_in False lid_deg 4.1 sim_time_s 8.34
+seed 84118: perception  block_in False lid_deg 8.0 sim_time_s 8.01
+seed 84119: unreachable  block_in False lid_deg 72.7 sim_time_s 16.46
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 13,
+  "unreachable": 6,
+  "grasp_miss": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 35.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5r/gemini__gemma-4-31b-it/chest/rep3/program_14.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}

@@ -360,6 +360,59 @@
    ],
    "action": "SUBMIT",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 15968,
+    "completion_tokens": 7606,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6133
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 209.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "grasp_miss": 1,
+    "occupied": 17,
+    "unreachable": 2
+   }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 21337,
+    "completion_tokens": 5188,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3754
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 142.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "occupied": 18,
+    "unreachable": 2
+   }
   }
  ],
  "started": "2026-12-25 15:56:30",
@@ -368,5 +421,21 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 3,
+ "best_reply": 15,
+ "finished": "2026-12-25 17:27:53",
+ "tokens_in": 275936,
+ "tokens_out": 85526,
+ "model_wall_s": 2407.9,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "grasp_miss": 1,
+   "occupied": 95,
+   "unreachable": 4
+  }
+ }
 }

@@ -83,3 +83,8 @@
 2026-12-25T17:16:34Z final slidebox text_v5r rep3: start
 2026-12-25T17:17:46Z final slidebox text_v5r rep3: 0/100 {'crash': 100}
 2026-12-25T17:17:46Z dev bottle text_v5r rep3: start
+2026-12-25T17:27:53Z dev chest text_v61 rep3: done, 10 tests, 3 submits, best reply 15
+2026-12-25T17:27:53Z final chest text_v61 rep3: start
+2026-12-25T17:30:26Z final chest text_v61 rep3: 0/100 {'grasp_miss': 1, 'occupied': 95, 'unreachable': 4}
+2026-12-25T17:31:21Z dev chest text_v5r rep3: done, 10 tests, 5 submits, best reply 15
+2026-12-25T17:31:21Z final chest text_v5r rep3: start

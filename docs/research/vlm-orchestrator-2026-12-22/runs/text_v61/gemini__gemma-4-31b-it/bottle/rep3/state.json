@@ -68,6 +68,55 @@
     "crash",
     "crash"
    ]
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 15958,
+    "completion_tokens": 7686,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6175
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 214.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "unreachable",
+    "unreachable",
+    "unreachable"
+   ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 18590,
+    "completion_tokens": 6451,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4860
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 177.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 117: r.lift(...): missing a required argument: 'R'. The signature: r.lift(dz, R, T, w_rot=0.25)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-25 17:02:50",
@@ -75,6 +124,6 @@
   "repo": "66bce4a0",
   "kit": "86b9dcc"
  },
- "tests": 2,
+ "tests": 3,
  "submits": 0
 }
