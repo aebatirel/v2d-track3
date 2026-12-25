@@ -11,3 +11,10 @@
 2026-12-25T11:09:56Z final jar text_v5r rep1: start
 2026-12-25T11:14:03Z final jar text_v5r rep1: 98/100 {'not_seated': 2}
 2026-12-25T11:14:03Z dev chest text_v5r rep1: start
+2026-12-25T12:24:12Z dev slidebox text_v5r rep1: done, 10 tests, 5 submits, best reply 15
+2026-12-25T12:24:12Z final slidebox text_v5r rep1: start
+2026-12-25T12:26:07Z dev slidebox text_v61 rep1: done, 10 tests, 5 submits, best reply 15
+2026-12-25T12:27:23Z final slidebox text_v5r rep1: 0/100 {'perception': 99, 'grasp_miss': 1}
+2026-12-25T12:27:23Z final slidebox text_v61 rep1: start
+2026-12-25T12:27:23Z dev bottle text_v61 rep1: start
+2026-12-25T12:29:39Z dev chest text_v61 rep1: done, 10 tests, 3 submits, best reply 15
