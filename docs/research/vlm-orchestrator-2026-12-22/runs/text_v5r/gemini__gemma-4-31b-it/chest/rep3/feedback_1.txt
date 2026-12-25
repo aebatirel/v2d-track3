@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 29, in run
+    p_open = p0 + 0.06 * radial(p0[:2]) + np.array([0, 0, 0.10])
+             ~~~^~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 29, in run
+    p_open = p0 + 0.06 * radial(p0[:2]) + np.array([0, 0, 0.10])
+             ~~~^~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 29, in run
+    p_open = p0 + 0.06 * radial(p0[:2]) + np.array([0, 0, 0.10])
+             ~~~^~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 9 tests, 5 submissions, 14 replies.

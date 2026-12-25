@@ -122,6 +122,59 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 5,
+   "usage": {
+    "prompt_tokens": 19864,
+    "completion_tokens": 3759,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2424
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 108.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  },
+  {
+   "reply": 6,
+   "usage": {
+    "prompt_tokens": 20080,
+    "completion_tokens": 4539,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3157
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 128.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "read_notes": [
+    "Your ACTION line stood inside the code block; it was read and taken out. Put it after the block."
+   ],
+   "violations": [],
+   "precheck": [
+    "line 83: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)",
+    "line 129: put(...): got an unexpected keyword argument 'descent_speed'. The signature: put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-25 15:38:21",
@@ -129,6 +182,6 @@
   "repo": "c52d71dd",
   "kit": "86b9dcc"
  },
- "tests": 4,
+ "tests": 5,
  "submits": 0
 }
