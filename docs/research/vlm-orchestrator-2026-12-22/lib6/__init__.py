@@ -84,14 +84,15 @@ def _rec(d):
 
 
 PART_FIELDS = ('kind', 'color', 'center', 'top', 'length', 'width', 'axis', 'az', 'normal', 'radius', 'n', 'P', 'rim', 'handle',
-               'knob', 'board', 'inside', 'disc', 'rack', 'slot', 'gap', 'box', 'on', 'pointer', 'id', 'xyz')
-KINDS = ('board', 'rack', 'cup', 'lid', 'disc', 'tray', 'block')
+               'knob', 'board', 'inside', 'disc', 'rack', 'slot', 'gap', 'box', 'on', 'pointer', 'grip', 'id', 'xyz')
+KINDS = ('board', 'rack', 'cup', 'lid', 'disc', 'tray', 'block', 'knob', 'mark')
 
 
 @dataclass(eq=False)
 class Part:
     """One thing on the table, as the camera sees it. Lengths in m, angles in rad, xy in the robot's frame."""
-    kind: str                       # 'board' | 'rack' | 'cup' | 'lid' | 'disc' | 'tray' | 'block'
+    kind: str                       # 'board' | 'rack' | 'cup' | 'lid' | 'disc' | 'tray' | 'block'; v6, on a flat top:
+                                    # 'knob' (a small raised grip) | 'mark' (a flat patch of another colour)
     center: np.ndarray              # xy: cup = rim centre, lid = knob centre, tray = middle of its inside
     top: float                      # height of its top (cup: rim height)
     length: float                   # spread along `axis` (2nd-98th percentile)
@@ -111,10 +112,12 @@ class Part:
     on: Optional[object] = None     # v5: the Part this one stands on (a stack seen as one blob, split by see())
     color: Optional[str] = None     # v6: its colour's name (COLORS), of its top as the camera sees it
     rgb: Optional[tuple] = None     # v6: ... and its red, green, blue (0-255)
-    pointer: Optional[dict] = None  # v6: a round knob's nose: az (direction from its middle), reach
+    pointer: Optional[dict] = None  # v6: a knob's nose: az (direction from its middle), seen (False: hidden behind
+                                    # the grip, so on the far side)
+    grip: Optional[dict] = None     # v6: a knob's grip bar: az (of the bar), length, thickness, top, base (its foot)
 
     def __post_init__(self):
-        for k in ('rim', 'handle', 'knob', 'board', 'inside', 'disc', 'rack', 'box', 'pointer'):
+        for k in ('rim', 'handle', 'knob', 'board', 'inside', 'disc', 'rack', 'box', 'pointer', 'grip'):
             setattr(self, k, _rec(getattr(self, k)))
 
     def __eq__(self, other):                  # v5: the same thing (by id), also across looks
@@ -201,6 +204,10 @@ class Part:
                      row_deg=round(float(np.degrees(np.arctan2(k['u'][1], k['u'][0]))), 1),
                      wall_top=round(float(k['wall_top']), 4), floor=round(float(k['floor']), 4),
                      fin_top=round(float(k['fin_top']), 4))
+        if self.pointer is not None:
+            s['pointer_deg'] = round(float(np.degrees(self.pointer['az'])), 1)
+        if self.grip is not None:
+            s['grip_deg'] = round(float(np.degrees(self.grip['az'])), 1)
         if self.box is not None:
             s.update(shape=self.box['shape'], face_deg=round(float(np.degrees(self.box['yaw'])), 1),
                      sym_deg=int(self.box['sym_deg']))
@@ -425,6 +432,22 @@ def _as_block(o):
     return Part('block', box=bx, **base)
 
 
+def _solid(o):
+    """Its top face is closed: most of the area between its sides is at the top's height."""
+    band, zt = _top_band(o['P'], TOP_BAND)
+    if len(band) < 60:
+        return False
+    th, (a0, a1, b0, b1), _ = _rect_fit(band[:, :2])
+    u = np.array([np.cos(th), np.sin(th)])
+    a, b = band[:, :2] @ u, band[:, :2] @ np.array([-u[1], u[0]])
+    m = RING_IN
+    if a1 - a0 < 3 * m or b1 - b0 < 3 * m:
+        return False
+    k = (a > a0 + m) & (a < a1 - m) & (b > b0 + m) & (b < b1 - m)
+    cells = set(zip((a[k] / RING_CELL).astype(int).tolist(), (b[k] / RING_CELL).astype(int).tolist()))
+    return len(cells) > 0.6 * (a1 - a0 - 2 * m) * (b1 - b0 - 2 * m) / RING_CELL ** 2
+
+
 def _classify(r, o, boards):
     base = dict(center=np.asarray(o['center'], float), top=float(o['top']), length=float(o['length']),
                 width=float(o['width']), axis=np.asarray(o['axis'], float), n=int(o['n']), P=o['P'])
@@ -469,6 +492,8 @@ def _classify(r, o, boards):
         base['top'] = float(dk['top'])
         return Part('disc', disc=dk, **base)
     if base['top'] < TRAY_MAX_TOP and base['length'] > TRAY_MIN_LEN and base['width'] > TRAY_MIN_W:
+        if _solid(o):
+            return _as_block(o)                           # v6: closed on top: a box, not a container
         band = o['P'][o['P'][:, 2] > base['top'] - 0.006]
         lo, hi = np.percentile(band[:, :2], 2, axis=0), np.percentile(band[:, :2], 98, axis=0)
         base['center'] = (lo + hi) / 2
@@ -597,6 +622,172 @@ def _plate_box(P, k):
     """The outline of a lid's plate (a square lid has faces, a round one none)."""
     band = P[np.abs(P[:, 2] - float(k['base_top'])) < BOX_BAND]
     return None if len(band) < 40 else _box(P, band=band, zt=float(k['base_top']))
+
+
+# ---------------------------------------------------------------------- v6: things on a flat top
+SURF_MIN, SURF_TOP = 0.07, 0.07     # m: a flat top at least this wide both ways, at most this high, is searched
+SURF_SHARE = 0.55         # ... if at least this share of its outline is at one height
+SURF_CELL = 0.002
+RAISED = 0.0045           # m above the top: a raised thing (averaged over 3 x 3 cells); lower ones are flat patches
+MARK_MIN = 12             # cells (of 4 mm2 / 1): the smallest patch or raised thing
+KNOB_R, KNOB_RISE = 0.024, 0.028    # m: a knob is at most this big
+
+
+def _near_components(m, gap=2):
+    """Connected cells of m, pieces up to 2 * gap cells apart taken together (a grip hides part of its own foot)."""
+    from scipy import ndimage
+    lab, n = ndimage.label(ndimage.binary_dilation(m, np.ones((3, 3)), iterations=gap), np.ones((3, 3)))
+    return [np.argwhere(m & (lab == i)) for i in range(1, n + 1)]
+
+
+def _smooth(A, W):
+    """3 x 3 mean of A with weights W."""
+    from scipy import ndimage
+    k = np.ones((3, 3))
+    n = ndimage.convolve(W, k, mode='constant')
+    return np.where(n > 0, ndimage.convolve(A * W, k, mode='constant') / np.maximum(n, 1e-9), np.nan)
+
+
+def _surface(o, rgb):
+    """A flat top with things on it: (the slab's Part, [Parts on it]), or None. Raised things and patches of another
+    colour, each with on = the slab."""
+    P = o['P']
+    if o['length'] < SURF_MIN or o['width'] < SURF_MIN or len(P) < 800:
+        return None
+    h, e = np.histogram(P[:, 2], bins=np.arange(0.006, 0.2, 0.001))
+    h = np.convolve(h, np.ones(3), 'same')
+    h0 = float(e[int(np.argmax(h))] + 0.0005)
+    for _ in range(3):
+        h0 = float(np.median(P[np.abs(P[:, 2] - h0) < 0.003, 2]))
+    if h0 > SURF_TOP:
+        return None
+    face = P[np.abs(P[:, 2] - h0) < BOX_BAND]
+    bx = _box(P, band=face, zt=h0)
+    if bx is None or bx['shape'] == 'round' or min(bx['size']) < SURF_MIN:
+        return None
+    a, b = (P[:, :2] - bx['center']) @ bx['u'], (P[:, :2] - bx['center']) @ bx['v']
+    L, W = np.asarray(bx['size'], float) / 2
+    inside = (np.abs(a) < L - 0.003) & (np.abs(b) < W - 0.003) & (P[:, 2] > h0 - 0.006)
+    n = (int(2 * L / SURF_CELL) + 1, int(2 * W / SURF_CELL) + 1)
+    ia = np.clip(((a + L) / SURF_CELL).astype(int), 0, n[0] - 1)
+    ib = np.clip(((b + W) / SURF_CELL).astype(int), 0, n[1] - 1)
+    cnt = np.zeros(n)
+    np.add.at(cnt, (ia[inside], ib[inside]), 1)
+    if (cnt > 0).mean() < SURF_SHARE:
+        return None
+    def grid(v):
+        G = np.zeros(n)
+        np.add.at(G, (ia[inside], ib[inside]), v[inside])
+        return G / np.maximum(cnt, 1)
+    Z = _smooth(grid(P[:, 2]), cnt)
+    C = _rgb_at(P, rgb)
+    RGB = np.stack([_smooth(grid(C[:, k]), cnt) for k in range(3)], axis=2)
+    flat = inside & (np.abs(P[:, 2] - h0) < BOX_BAND)
+    base = np.median(C[flat], axis=0)
+    bright = RGB.sum(axis=2) / max(1.0, base.sum())
+    chroma = np.linalg.norm(RGB / np.maximum(RGB.sum(axis=2, keepdims=True), 30.0) - base / max(base.sum(), 30.0), axis=2)
+    other = ((bright < 0.45) | (chroma > 0.10)) & (cnt > 0)
+    up = (Z - h0 > RAISED) & (cnt > 0)
+    vivid = up & (chroma > 0.25)                 # a coloured spot against a knob: a patch, unless it is the thing itself
+    big = [c for c in _near_components(up) if len(c) >= MARK_MIN]
+    out, taken = [], np.zeros(n, bool)
+    slab = Part('block', center=np.asarray(bx['center'], float), top=h0, length=float(bx['size'][0]),
+                width=float(bx['size'][1]), axis=np.asarray(bx['u'], float), n=int(len(P)), P=P, box=bx)
+    slab.rgb, slab.color = tuple(int(x) for x in base), color_name(base)
+    raised = []
+    for c in big:
+        m = np.zeros(n, bool)
+        m[c[:, 0], c[:, 1]] = True
+        if (m & vivid).sum() < 0.4 * m.sum():
+            m &= ~vivid
+        taken |= m
+        raised.append(m)
+    for m in raised:
+        k = inside & m[ia, ib] & (P[:, 2] > h0 + 0.002)
+        if k.sum() < 25:
+            continue
+        q = _knob(P[k], P[inside], h0)
+        out.append(q if q is not None else ('blob', _blob(P[k])))
+    for c, _ in _grid_components(other & ~taken):
+        if len(c) < 5:
+            continue
+        m = np.zeros(n, bool)
+        m[c[:, 0], c[:, 1]] = True
+        near = _dilate(taken)
+        if (m & near).sum() > 0.5 * m.sum():             # the shadow or the foot of a raised thing
+            continue
+        k = inside & m[ia, ib]
+        if k.sum() < 8:
+            continue
+        Q = P[k]
+        b_ = _blob(Q)
+        lo, hi = np.percentile(Q[:, :2], 1, axis=0), np.percentile(Q[:, :2], 99, axis=0)
+        A = len(c) * SURF_CELL ** 2
+        d = float(2 * np.sqrt(A / np.pi))
+        round_ = b_['length'] < 1.3 * max(b_['width'], 1e-6)
+        out.append(Part('mark', center=(Q[:, :2].mean(axis=0) if round_ else (lo + hi) / 2), top=float(np.median(Q[:, 2])),
+                        length=d if round_ else b_['length'], width=d if round_ else b_['width'], axis=b_['axis'],
+                        n=int(k.sum()), P=Q))
+    return slab, out
+
+
+def _is_lid(top_, o):
+    """One raised thing in the middle of the top, alone: a lid with its knob, or a box with another on it."""
+    slab, on_it = top_
+    up = [q for q in on_it if not isinstance(q, Part) or q.kind == 'knob']
+    if len(on_it) != 1 or not up:
+        return False
+    c = up[0].center if isinstance(up[0], Part) else up[0][1]['center']
+    return bool(np.linalg.norm(np.asarray(c) - slab.center) < 0.15 * min(slab.length, slab.width))
+
+
+def _dilate(m):
+    from scipy import ndimage
+    return ndimage.binary_dilation(m, np.ones((3, 3)), iterations=2)
+
+
+def _knob(K, S, h0):
+    """A small raised grip on a top of height h0 (a stove's or a radio's knob): its middle (of the grip bar's top), the
+    bar's direction, the foot's height and radius, and the nose that shows where it points. None: something else."""
+    top = float(np.percentile(K[:, 2], 97))
+    if top - h0 > KNOB_RISE or top - h0 < 0.006:
+        return None
+    T = K[K[:, 2] > top - 0.004]
+    if len(T) < 12:
+        return None
+    th, (a0, a1, b0, b1), _ = _rect_fit(T[:, :2], step_deg=1.0, q=2.0)
+    u = np.array([np.cos(th), np.sin(th)])
+    v = np.array([-u[1], u[0]])
+    c = u * (a0 + a1) / 2 + v * (b0 + b1) / 2
+    la, lb = (a1 - a0), (b1 - b0)
+    if lb > la:
+        la, lb, u, v = lb, la, v, -u
+    d = np.linalg.norm(K[:, :2] - c, axis=1)
+    low = K[(K[:, 2] < top - 0.006)]
+    side = np.abs((K[:, :2] - c) @ u) < 0.4 * np.abs((K[:, :2] - c) @ v)          # square to the bar: no nose there
+    R = float(np.percentile(d[side], 97)) if side.sum() > 20 else float(np.percentile(d, 90))
+    if R > KNOB_R or len(low) < 12:                       # as wide on top as below: a block, not a knob
+        return None
+    foot = float(np.median(low[:, 2]))
+    bar = la > 1.6 * lb
+    ptr = None
+    if bar:
+        x, y = (S[:, :2] - c) @ u, np.abs((S[:, :2] - c) @ v)
+        got = []
+        for sg in (1, -1):
+            z = S[(sg * x > R + 0.0012) & (sg * x < R + 0.0055) & (y < 0.0028), 2]
+            got.append((int((z > h0 + 0.0032).sum()), int((np.abs(z - h0) <= 0.0032).sum())))
+        (n1, f1), (n2, f2) = got
+        sg, seen = 0, True
+        if max(n1, n2) >= 4 and max(n1, n2) > 2 * min(n1, n2):
+            sg = 1 if n1 > n2 else -1
+        elif min(f1, f2) <= 2 < max(f1, f2):              # one end lies in the open and is bare, the other is hidden
+            sg, seen = (1 if f1 < f2 else -1), False
+        if sg:
+            ptr = dict(az=float(np.arctan2(*(sg * u)[::-1])), seen=seen, reach=0.005)
+    return Part('knob', center=c, top=top, length=2 * R, width=2 * R, axis=u, n=int(len(K)), P=K, pointer=ptr,
+                grip=dict(az=float(np.arctan2(u[1], u[0])), length=float(la), thickness=float(max(lb, 0.004)), top=top,
+                          base=foot, bar=bool(bar)))
 
 
 # ---------------------------------------------------------------------- v6: memory of outlines, neighbours
@@ -794,8 +985,19 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     objs = objects(P)
     standing = [o for o in objs if np.percentile(o['P'][:, 2], 2) < STANDS]
     standing = [b for o in standing for b in _split_known(r, o)]        # v6: parts that touch, told apart by memory
-    parts = [q for o in standing for q in _classify_all(r, o, boards)]
-    _paint(parts, rgb)
+    parts = []
+    for o in standing:
+        top_ = _surface(o, rgb)                          # v6: a flat top with things on it
+        if top_ is None or _is_lid(top_, o) or not top_[1]:
+            parts += _classify_all(r, o, boards)
+            continue
+        slab, on_it = top_
+        parts.append(slab)
+        for q in on_it:
+            qs = [q] if isinstance(q, Part) else _classify_all(r, q[1], boards)
+            qs[-1].on = slab
+            parts += qs
+    _paint([p for p in parts if p.rgb is None], rgb)
     _match_ids(r, parts)
     try:
         _BACKGROUND[r] = P_all              # the scene with the arm out of the view (for look_held)
@@ -858,6 +1060,16 @@ def _match_ids(r, parts):
             parts[i].id = pid
             used_i.add(i)
             used_id.add(pid)
+    who = st.setdefault('who', {})          # v6: small parts (a mark, a knob) by their kind and place
+    for i, p in enumerate(parts):
+        if i in used_i or p.length > 0.045:
+            continue
+        near = [(float(np.linalg.norm(np.asarray(p.center, float)[:2] - xy)), pid) for pid, (kind, xy) in who.items()
+                if kind == p.kind and pid not in used_id]
+        if near and min(near)[0] < 0.010:
+            p.id = min(near)[1]
+            used_i.add(i)
+            used_id.add(p.id)
     for i, p in enumerate(parts):
         if i not in used_i:
             p.id = st['next']
@@ -869,6 +1081,8 @@ def _match_ids(r, parts):
     for p, cs in zip(parts, cells):
         known[p.id] = dict(P=p.P, cells=cs)
     st['now'] = {p.id: (p, p.P) for p in parts}
+    for p in parts:
+        who[p.id] = (p.kind, np.asarray(p.center, float)[:2].copy())
     st['t'] = t
     try:
         _SEEN[r] = st
@@ -913,6 +1127,7 @@ def _moved(r, part, xy, turn=0.0, ref=None, z=0.0):
     st['moved'] = (part.id, np.asarray(xy, float)[:2])
     st.setdefault('now', {}).pop(part.id, None)
     st.setdefault('known', {}).pop(part.id, None)
+    st.setdefault('who', {}).pop(part.id, None)
     if ref is None:
         return
     P = (part.P - np.asarray(ref, float)) @ rot([0, 0, 1], turn).T + np.r_[np.asarray(xy, float)[:2], z]
@@ -973,6 +1188,7 @@ class Place:
     look: bool = False               # v5: over the place, look at the hanging part and correct its offset
     open_to: Optional[float] = None  # v5: open the jaw this wide (m) to let go (default: the approach opening)
     container: Optional[object] = None   # v6: the Part whose walls stand round the place
+    base: Optional[object] = None    # v6: the Part it goes on top of
 
     def turn(self, part):
         return 0.0 if self.orient is None else turn_to(part, *self.orient)
@@ -1069,7 +1285,7 @@ def place_on(base, part, depth=0.0, gap=0.0, clear_over=0.01, orient=None, desce
     square = fits and part.box is not None and part.box['shape'] != 'round'
     return Place(xy, z, float(base.top) + float(depth) + float(clear_over),
                  [(xy, float(base.radius) + 0.01, float(base.top) + float(depth))], orient, True, float(descent_speed),
-                 f'on {base.kind}', compliant=square, look=square)
+                 f'on {base.kind}', compliant=square, look=square, base=base)
 
 
 SPOT_ROOM = 0.025         # m: a free spot keeps the part this far from its neighbours (room for a finger) ...
@@ -1404,6 +1620,8 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         square = az_ is not None and p.box is not None and p.box['shape'] in ('square', 'rect')
         here = _now(r, p)                     # v6: the neighbours of the part, and those of its place
         there = here if place.loose or place.name in ('at', 'aside', 'beside') else []
+        if place.base is not None:            # ... what else stands on or by the base
+            there = [(q, P) for q, P in here if q.id != place.base.id and (place.base.on is None or q.id != place.base.on.id)]
         if place.container is not None:       # ... its walls: the jaw opens between them
             there = [(place.container, _state(r)['now'].get(place.container.id, (0, place.container.P))[1])]
         if place.orient is None and p.handle is None and place.name != 'at' and at != 'edge':
@@ -3214,8 +3432,133 @@ def _far_side(part, n):
     return None if len(P) < 20 else float(np.percentile(P[:, :2] @ n, 3))
 
 
+# ---------------------------------------------------------------------- v6: turning a knob
+TURN_STEP = 0.45          # rad per step of a turn; after each, the hand follows the knob's real axis (encoders)
+TURN_SPEED = 1.1          # rad/s
+TURN_DONE = 0.06          # rad: near enough
+TURN_FAR = 2.0            # rad: more than this in one grip is tried only if the wrist reaches it, else in two grips
+
+
+def turn(r, knob, to=None, angle=None, pointing=None, tries=2):
+    """Grasp a knob (a part of kind 'knob' from see()) across its grip bar, turn it, let go and look again; what is
+    missing is turned after (up to `tries` times).
+    to: a Part or an xy point the knob's pointer shall face at the end (the smaller way round); or angle: turn by this
+    much (rad, + is counter-clockwise from above; + or - picks the way round when an end stop forbids one of them).
+    pointing: where the pointer is now (rad, roughly), only needed when see() could not tell (knob.pointer is None).
+    Returns (Rec(turned (rad), error (rad: what is left to `to` or to the angle; None if not seen), knob (as seen now),
+    scene), None) or (None, Why label): 'unreachable', 'grasp_miss', 'perception', 'stuck' (it did not turn: an end stop)."""
+    _part(knob, 'knob')
+    if knob.kind != 'knob' or knob.grip is None:
+        raise ValueError(f"turn: a part of kind 'knob' (see().all('knob')), got a {knob.kind}")
+    if (to is None) == (angle is None):
+        raise ValueError('turn: give either to= (a Part or xy the pointer shall face) or angle= (rad)')
+    goal_xy = None if to is None else np.asarray(to.center if isinstance(to, Part) else _xy(to, 'to'), float)[:2]
+    left = None if angle is None else _angle(angle, 'angle')
+    if pointing is not None:
+        pointing = _angle(pointing, 'pointing')
+
+    def nose(k, near=None):
+        """The pointer's direction: seen, or the end of the bar nearest to `near`."""
+        if k.pointer is not None and (near is None or k.pointer['seen']):
+            return float(k.pointer['az'])
+        if near is None:
+            return None
+        a = float(k.grip['az'])
+        return a if abs(wrap(a - near)) <= np.pi / 2 else float(wrap(a + np.pi))
+
+    def goal(k, now):
+        return float(np.arctan2(*(goal_xy - k.center)[::-1]))
+    now = nose(knob, pointing if knob.pointer is None else None)
+    if left is None:
+        if now is None:
+            return None, Why('perception', 'turn: the knob\'s pointer is not seen (knob.pointer is None): give pointing= '
+                             '(where it points now, roughly, in rad) or angle=')
+        left = float(wrap(goal(knob, now) - now))
+    total, k, sc, err = 0.0, knob, None, None
+    for t_ in range(1 + int(_num(tries, 'tries', 0, 5, 'times', '1-3'))):
+        done, why = _turn_once(r, k, left, first=t_ == 0)
+        if why is not None:
+            r.log('refusal', what='turn', label=str(why), detail=why.detail)
+            return None, why
+        total += done
+        sc = see(r, show=False)
+        k2 = sc.find('knob', near=k.center, within=0.02)
+        if k2 is None:
+            r.log('turn', turned_deg=round(float(np.degrees(total)), 1), seen=False)
+            return Rec(turned=total, error=None, knob=None, scene=sc), None
+        guess = None if now is None else float(wrap(now + done))
+        a0 = nose(k2, guess) if guess is not None else None
+        if goal_xy is not None:
+            err = float(wrap(goal(k2, a0) - a0))
+        else:
+            seen = done if guess is None else float(done + wrap(a0 - guess))
+            err = left - seen
+        r.log('turn', turned_deg=round(float(np.degrees(total)), 1), seen=True, left_deg=round(float(np.degrees(err)), 1))
+        k, now = k2, a0
+        if abs(err) < TURN_DONE:
+            break
+        left = err
+    if err is not None and abs(err) > 0.5 and abs(total) < 0.1:
+        return None, Why('stuck', 'the knob did not turn: an end stop, or the grip slipped')
+    return Rec(turned=total, error=err, knob=k, scene=sc), None
+
+
+def _turn_once(r, k, delta, first=True):
+    """One grip: turn by delta (or as far as the wrist goes). (turned by the hand, None) or (None, Why)."""
+    g = k.grip
+    ref = np.r_[np.asarray(k.center, float), float(g['base'])]
+    top = float(g['top'])
+    st = {}
+    here = [(q, P) for q, P in _now(r, k) if q is not k.on and (k.on is None or q.id != k.on.id)]
+
+    def find(attempt):
+        best = None
+        for share in (1.0, 0.6, 0.35):
+            d = delta * share
+            az = [g['az'] + np.pi / 2, g['az'] - np.pi / 2]
+            for a in az if attempt % 2 == 0 else az[::-1]:
+                p = plan_grasp(r, ref[:2], float(g['thickness']), top, floor=float(g['base']), ref=ref, az=[a],
+                               later=[pose(ref, turn=d * u) for u in (0.5, 1.0)], first_ok=False, open_extra=0.012,
+                               check=_neighbour_cost(0.0, _as_pose(ref), here, []))
+                if best is None or p.cost < best[0].cost:
+                    best = (p, d)
+            if best[0].ok:
+                break
+        p, d = best
+        if p.ok:
+            p.width = max(0.002, p.width - TIP_DEEPER)
+            st['delta'] = d
+            _via_above(r, p, k, own_top=True)
+        r.log('turn_grasp', attempt=attempt, ok=p.ok, reason=p.reason, turn_deg=round(float(np.degrees(d)), 1),
+              az_deg=round(float(np.degrees(p.az)), 1))
+        return p
+
+    held, why = pick(r, find, retries=2, tag='knob', lift=0.0, track_max=None, in_hand='planned')
+    if held is None:
+        return None, Why(why, 'turn: ' + ('the hand cannot reach the knob, or not turn that far there'
+                                          if why == 'unreachable' else 'the jaws did not close on the grip bar'))
+    d = st['delta']
+    n = max(1, int(np.ceil(abs(d) / TURN_STEP)))
+    c = ref.copy()
+    for i in range(n + 1):
+        t_ = d * i / n
+        if i:
+            held.turn = t_
+            p_, R_ = held.tcp_for(c, t_)
+            r.follow(lambda u, a=d * (i - 1) / n, b=t_: held.tcp_for(c, a + u * (b - a))[0],
+                     lambda u, a=d * (i - 1) / n, b=t_: held.R(a + u * (b - a)), abs(d) / n / TURN_SPEED, w_rot=0.25)
+        # where the knob really is, across the bar: the hand is pushed there (it gives way a little)
+        x = held.R()[:2, 0]
+        off = float((r.tcp_measured() - r.tcp())[:2] @ x)
+        c[:2] += x * float(np.clip(off, -0.004, 0.004))
+    r.hold(0.2)
+    r.log('turn_axis', shift_mm=np.round((c - ref)[:2] * 1000, 1).tolist())
+    let_go(r, held, open_to=float(g['thickness']) + 0.022, up=max(0.03, top - float(g['base']) + 0.02))
+    return d, None
+
+
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
-                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
+                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
                            'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']
