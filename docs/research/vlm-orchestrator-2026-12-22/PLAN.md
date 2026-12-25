@@ -403,3 +403,60 @@ Also reported: stops, visits home, peak joint speed and acceleration (a real SO-
 Development uses the gate seeds; the claim is then checked once on fresh seeds (each task's block + 300 to + 319).
 Limits known now: simulation only; looking and planning cost no simulated time, on a real arm they do.
 Cost: this container, no model calls, no rental.
+
+## Milestone 7: library v6 and a fairer runner (owner's go-ahead 2026-12-25; fixed before any milestone-7 code or run)
+Question: how much of milestone 5's failures on new tasks is the library and the runner, and how much is the model?
+The four milestone-5 tasks (toybox, bridge, stove, corner) stop being held out: from here they are development tasks. Library v5, the runs and
+the final scenes (+200..299) stay as they are.
+
+### What the evidence says (milestone 5, results/README.md)
+| measured | change |
+|---|---|
+| 75 of 358 replies refused over a misplaced ACTION line, with "name 'TEST' is not defined" | the runner reads the line wherever it stands; every refusal says what to change |
+| 138 of 199 "perception" failures: parts put down touching are seen as one | the library remembers the outline of every part it has seen or put down and splits a merged blob by it; what it cannot split it reports |
+| `place_aside(clear_r=0.02)` measured from the spot's centre while the part reaches 6 cm | free space is measured from the outline of the part in the hand, against every part of the last look, with no argument needed |
+| `place_at` onto an occupied spot is carried out | refused before the grasp, naming the part in the way and the nearest free spot |
+| the stove is one "tray"; burner, knob and mark cannot be named | parts on a surface: height and colour steps on a part's top become parts of their own (`on` = the surface), each part has a colour |
+| no way to turn a knob or push | `turn` (grasp a knob, turn it to an angle or until its pointer faces a part) and `push` (closed jaw, to a distance or against walls) |
+| the UR5e session's three rack changes (its lib_changed/) | taken over: background of the last look from home, the farthest gap where the hand clears the rack, corrected angle reached along the line |
+| smooth motion never ran under the model's runner | smooth6.py becomes the runner's robot (option), checked on Gemma's programs |
+
+### Plate into the rack: hold it under the rim (owner's request, 2026-12-25)
+The present grip pinches the brim from above (jaws closing across the brim); the 6 failures of 300 rack finals were all drops. Proposed: one
+finger under the brim, the other on top, so weight rests on a finger and not on friction. Unknown: whether the finger fits under the brim
+(9.5-15.5 mm above the table) and whether the 5-joint arm, whose gripper always points along the vertical plane through its base, gets there.
+Order: (a) geometry probe on 100 sampled scenes, model only; (b) if there is a way, also by first dragging the plate outwards, write it as a
+second grip of `place_in_gap`; (c) both grips on the same 100 scenes, as sampled and under stress (friction 0.25-0.40, 60-120 g), measuring slip in
+the jaws, swing, drops and success; (d) `pick_for` scores every candidate grip by its margin against slipping and swinging, takes the safest by
+default and logs the reason in words the model reads.
+
+### Hypotheses
+- **H18, the library can:** my own programs on v6 with the smooth robot reach >= 18/20 on fresh scenes on each of the four tasks. Falsified for a
+  task below 15/20.
+- **H19, the fixes alone help:** the six toybox and bridge programs Gemma submitted on v5, unchanged, on 100 new scenes each: mean on v6 minus
+  mean on v5 (same scenes, same robot) >= 10 points. Falsified below 3.
+- **H20, nothing breaks:** Gemma's three rack programs on v6 with the smooth robot: median >= 95 of 100 (falsified below 90); my eight reference
+  programs: each >= 18/20 (falsified below 17).
+- **H21, the runner:** all 75 refused replies pass the new check up to their own errors, and no reply accepted before gets another verdict. Falsified by
+  one counter-example.
+- **H22, under the rim:** reachable with >= 1 mm to spare in >= 80 % of the sampled scenes (falsified below 50 %, dragging included); and under stress it
+  succeeds >= 10 points more often than the pinch (falsified at <= 0).
+- **H23, the model with v6 on new held-out tasks:** planned separately; needs new sealed tasks and Gemma calls, so the owner's go-ahead.
+
+### Scenes
+Seed blocks as before (toybox 98000, bridge 99000, stove 86000, corner 87000, others in STATUS). Development +100..139; fresh check, once after the freeze,
++320..339; swap test (H19, H20 rack) +400..499; plate grips: development 94500..94539, comparison 94600..94699. Never used here: +200..299.
+
+### Review (2026-12-25; search results and abstracts read, not the full papers)
+- Touching parts: UOIS-Net (arXiv 2007.08073) separates unseen objects in one RGB-D picture with a trained network; DSR-Net (arXiv 2011.01968) keeps
+  objects in memory across actions. Here the library knows what it put where, so memory needs no network. **Hypothesis**; falsified if own programs
+  still lose parts after placing them touching.
+- Pushing: survey arXiv 1905.05138 (Mason; Lynch and Mason: a push with two or more contacts keeps the part fixed to the pusher). The closed pads
+  give a 2.8 cm wide flat contact; against a wall the box lines itself up. Corrections come from looking again after each push.
+- Feedback to a model that writes robot code: RoboCritics (arXiv 2603.06842) and RoboInspector (arXiv 2508.21378) report better programs when
+  checks say what is wrong in structured form. Supports refusals that name the part in the way and a free spot.
+- Plates: commercial washware grippers hold the rim from both faces (EP3970592B1). No open-source under-the-rim skill for a small 5-joint arm found.
+- Grip quality: gravity torque grows with distance from the centre of mass; friction and torsion limits of a soft finger bound it. The score uses that.
+
+### Cost
+CPU only in this container; no model calls, nothing rented. H23 would use about as many tokens as milestone 5 (7.5M; price unconfirmed).

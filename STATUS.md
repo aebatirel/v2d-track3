@@ -1,7 +1,7 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-25 00:40 UTC: milestone 5 done (27 of 27 sessions); next: milestone 7 proposed, waits for the owner
+## 2026-12-25 00:40 UTC: milestone 5 done (27 of 27 sessions); milestone 7 (library v6) in progress since 01:00 UTC, PLAN.md "Milestone 7"
 - [M] Gemma 4 31B, finals of 100 scenes, 3 sessions per cell: rack v5 98, 98, 98; bridge v5 23, 7, 20 (v4: 1, 0, 0); toybox 0 on both libraries;
   stove 0 on both; corner v5 0, 0, 0 (v4: 0, 1, 0). H11, H12 falsified; H13 (weakly), H14 hold. Report:
   `docs/research/vlm-orchestrator-2026-12-22/results/README.md` ("Milestone 5").

@@ -6276,3 +6276,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] ACTION-line fault: 75 of 358 replies. The 75 programs with the line removed: 0 successes in 225 practice scenes (`results/m5_action_line/`).
 - Correction: the counts of 22:35 and 00:25 (136 of 197; 64 of 343) are 138 of 199 and 75 of 358 with all sessions in.
 - Milestone 7 (library v6) proposed to the owner; not started.
+
+## 2026-12-25 01:00 UTC — milestone 7 started (owner's go-ahead)
+- PLAN.md "Milestone 7" fixed before code: runner fix, library v6, own programs for the four milestone-5 tasks, swap test of Gemma's old programs.
+- Added on the owner's request: hold the plate under the rim instead of pinching it from above; grips scored against slipping and swinging.
