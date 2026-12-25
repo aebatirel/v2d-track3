@@ -6441,3 +6441,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Not fixed, on purpose: the dish rack missed in 2 of 100 scenes. Plates standing in it hide its walls (`94419`, `94422`); a fix would touch only racks.
 - Document `lib61/API_v61.md`: 38,137 characters (v6 41,340; limit 38,220), every call checked to exist (`probes/apicheck8.py`).
 - Runner: conditions `text_v61` and `text_v5r`, offline loop with a stand-in model passed for both (`probes/fake_runner8.py`). Driver `drive_m8.py`.
+
+## 2026-12-25 10:25 UTC — M8 step 0: first gate on v6.1, three more fixes, second gate started
+- [M] Lid count, first v6.1 version (7385cd68; `lost8.sh lib61 v61`): lid lost 0 and 0 of 40 (v6: 11 and 12), success 36/40 and 36/40 (v6: 25 and 0).
+- The 8 failures: an open box standing diagonally with the toy in it read as a dish rack (4), a lid that slid 43 mm (searched only to 35 mm) and lid offsets of
+  8-14 mm measured but not trusted (3), box moved (1). Fixed in 845d47ab and replayed: 98133, 98134, 98105 and 98125 now end with the lid on; 39 of 39 dev racks still seen.
+- [M] Gate dev1: every finished task 20/20, but the library changed while it ran: **mixed versions, does not count**. Gate dev2 (`gates8.sh dev2 100`, all 12 tasks) and the
+  lid count (`v61b`) run on 845d47ab (md5 of `lib61/__init__.py` 8243954a).
