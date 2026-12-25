@@ -1,0 +1,42 @@
+seed 78900: OK  tin_in True on_shelf True overhang_mm -7.6 offset_mm [1.5, -5.8] turned_deg -0.4 caddy_tilt_deg 0.0 sim_time_s 32.67
+seed 78901: OK  tin_in True on_shelf True overhang_mm -11.1 offset_mm [-3.7, -1.8] turned_deg -0.4 caddy_tilt_deg 0.0 sim_time_s 31.6
+seed 78902: OK  tin_in True on_shelf True overhang_mm -11.1 offset_mm [0.4, 2.4] turned_deg 0.4 caddy_tilt_deg 0.0 sim_time_s 31.85
+seed 78903: OK  tin_in True on_shelf True overhang_mm -9.7 offset_mm [3.2, -1.1] turned_deg -0.8 caddy_tilt_deg 0.0 sim_time_s 30.41
+seed 78905: OK  tin_in True on_shelf True overhang_mm -10.8 offset_mm [-3.1, 1.5] turned_deg 0.8 caddy_tilt_deg 0.0 sim_time_s 30.36
+seed 78904: OK  tin_in True on_shelf True overhang_mm -11.1 offset_mm [4.7, -5.0] turned_deg 0.6 caddy_tilt_deg 0.0 sim_time_s 30.26
+seed 78906: OK  tin_in True on_shelf True overhang_mm -9.4 offset_mm [3.6, 2.3] turned_deg 0.5 caddy_tilt_deg 0.0 sim_time_s 31.8
+seed 78907: OK  tin_in True on_shelf True overhang_mm -14.5 offset_mm [0.5, 2.2] turned_deg 0.7 caddy_tilt_deg 0.0 sim_time_s 31.0
+seed 78908: OK  tin_in True on_shelf True overhang_mm -13.0 offset_mm [0.3, 0.8] turned_deg 0.8 caddy_tilt_deg 0.0 sim_time_s 31.88
+seed 78909: OK  tin_in True on_shelf True overhang_mm -9.9 offset_mm [-2.8, 1.7] turned_deg -1.3 caddy_tilt_deg 0.0 sim_time_s 30.58
+seed 78910: OK  tin_in True on_shelf True overhang_mm -9.6 offset_mm [3.0, 0.7] turned_deg 1.4 caddy_tilt_deg 0.0 sim_time_s 32.86
+seed 78911: OK  tin_in True on_shelf True overhang_mm -9.1 offset_mm [3.4, 4.1] turned_deg -0.0 caddy_tilt_deg 0.0 sim_time_s 30.65
+seed 78913: OK  tin_in True on_shelf True overhang_mm -10.8 offset_mm [-2.4, -0.5] turned_deg 0.4 caddy_tilt_deg 0.0 sim_time_s 32.08
+seed 78912: OK  tin_in True on_shelf True overhang_mm -9.8 offset_mm [-5.4, 1.3] turned_deg 1.4 caddy_tilt_deg 0.0 sim_time_s 33.2
+seed 78914: OK  tin_in True on_shelf True overhang_mm -12.7 offset_mm [0.2, -0.3] turned_deg 0.8 caddy_tilt_deg 0.0 sim_time_s 29.7
+seed 78915: OK  tin_in True on_shelf True overhang_mm -10.8 offset_mm [2.6, 2.8] turned_deg 0.4 caddy_tilt_deg 0.0 sim_time_s 31.19
+seed 78916: OK  tin_in True on_shelf True overhang_mm -12.9 offset_mm [1.4, 0.6] turned_deg -1.0 caddy_tilt_deg 0.0 sim_time_s 30.64
+seed 78917: OK  tin_in True on_shelf True overhang_mm -6.0 offset_mm [5.0, -5.9] turned_deg -2.3 caddy_tilt_deg 0.0 sim_time_s 31.01
+seed 78918: OK  tin_in True on_shelf True overhang_mm -11.1 offset_mm [-1.4, 4.6] turned_deg 0.8 caddy_tilt_deg 0.0 sim_time_s 32.49
+seed 78919: OK  tin_in True on_shelf True overhang_mm -10.0 offset_mm [2.6, 0.7] turned_deg -1.4 caddy_tilt_deg 0.0 sim_time_s 31.7
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 31.8,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/toolcaddy.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/toolcaddy_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78900
+ }
+}

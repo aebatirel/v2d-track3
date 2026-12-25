@@ -1,0 +1,21 @@
+seed 79700: OK  attempts_pick 1 sim_time_s 28.36 pan_off_mm 1.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 89.2 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79701: OK  attempts_pick 1 sim_time_s 29.26 pan_off_mm 0.7 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 89.1 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79702: OK  attempts_pick 1 sim_time_s 27.45 pan_off_mm 1.2 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 90.4 hob_shift_mm 0.3 hob_turn_deg 0.2 
+seed 79703: OK  attempts_pick 1 sim_time_s 27.85 pan_off_mm 0.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.1 knob_deg 90.5 hob_shift_mm 0.0 hob_turn_deg 0.1 
+seed 79704: OK  attempts_pick 1 sim_time_s 28.29 pan_off_mm 1.1 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.8 knob_deg 89.7 hob_shift_mm 0.0 hob_turn_deg 0.1 
+seed 79705: OK  attempts_pick 1 sim_time_s 28.07 pan_off_mm 0.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.8 knob_deg 90.1 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79706: OK  attempts_pick 1 sim_time_s 29.82 pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.4 knob_deg 88.8 hob_shift_mm 0.1 hob_turn_deg 0.0 
+seed 79707: OK  attempts_pick 1 sim_time_s 31.68 pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.4 knob_deg 89.8 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 79708: OK  attempts_pick 1 sim_time_s 30.67 pan_off_mm 1.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 89.4 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79709: OK  attempts_pick 1 sim_time_s 41.99 pan_off_mm 1.9 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.8 knob_deg 90.8 hob_shift_mm 1.3 hob_turn_deg 0.8 
+seed 79710: OK  attempts_pick 1 sim_time_s 28.9 pan_off_mm 0.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.1 knob_deg 88.9 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79711: OK  attempts_pick 1 sim_time_s 29.77 pan_off_mm 1.0 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.9 knob_deg 89.3 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 79712: OK  attempts_pick 1 sim_time_s 30.25 pan_off_mm 1.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.1 knob_deg 89.7 hob_shift_mm 0.1 hob_turn_deg 0.0 
+seed 79713: OK  attempts_pick 1 sim_time_s 29.79 pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 88.6 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79714: OK  attempts_pick 1 sim_time_s 29.0 pan_off_mm 1.1 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 90.5 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79715: OK  attempts_pick 1 sim_time_s 30.74 pan_off_mm 1.2 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.4 knob_deg 88.5 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 79716: OK  attempts_pick 1 sim_time_s 29.69 pan_off_mm 1.7 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.6 knob_deg 89.0 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 79717: OK  attempts_pick 1 sim_time_s 28.64 pan_off_mm 0.9 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.7 knob_deg 89.0 hob_shift_mm 0.1 hob_turn_deg 0.0 
+seed 79718: OK  attempts_pick 1 sim_time_s 29.86 pan_off_mm 0.1 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.0 knob_deg 89.9 hob_shift_mm 0.3 hob_turn_deg 0.1 
+seed 79719: OK  attempts_pick 1 sim_time_s 28.72 pan_off_mm 0.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 89.0 hob_shift_mm 0.1 hob_turn_deg 0.1 
+{"robot": "so101", "lib": "stock", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/hob.py", "n": 20, "successes": 20, "wilson95": [0.8389, 1.0], "failures": {}, "sim_time_s_median": 29.69, "wall_s_total": 273.2, "seed0": 79700, "program": "../unseen-tasks-2026-12-25-a/hob_prog.py", "sha256_16": {"program": "00e531c1564685e0", "lib5": "d64998767d8fd5b9"}, "noslip": "kit"}
