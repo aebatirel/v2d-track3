@@ -77,5 +77,14 @@
  "finished": "2026-12-25 11:05:51",
  "tokens_in": 34437,
  "tokens_out": 5413,
- "model_wall_s": 157.8
+ "model_wall_s": 157.8,
+ "final": {
+  "success": 99,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_2.py",
+  "failures": {
+   "not_seated": 1
+  }
+ }
 }

@@ -1,0 +1,8 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 59: r.let_go is not part of the robot API
+- line 63: r.let_go is not part of the robot API
+- line 108: r.let_go is not part of the robot API
+- line 112: r.let_go is not part of the robot API
+
+Send the complete corrected program.
+Budget left: 10 tests, 5 submissions, 14 replies.

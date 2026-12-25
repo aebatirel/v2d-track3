@@ -94,3 +94,31 @@ seed 88394: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.3 li
 seed 88393: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 1.0 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.96
 seed 88392: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.03
 seed 88395: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.2 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 23.97
+seed 88396: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.9 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.21
+seed 88397: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.86
+seed 88398: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 2.7 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 24.56
+seed 88399: OK  poured_frac 1.0 spilled_frac 0.0 left_frac 0.0 lid_off_mm 0.8 lid_dz_mm -0.0 lid_tilt_deg 0.0 jar_shift_mm 0.0 sim_time_s 25.13
+{
+ "n": 100,
+ "successes": 99,
+ "success_rate": 0.99,
+ "wilson95": [
+  0.9455,
+  0.9982
+ ],
+ "failures": {
+  "not_seated": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 243.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/jar.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/jar/rep1/program_2.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 88300
+ }
+}

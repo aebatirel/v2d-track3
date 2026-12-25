@@ -1,0 +1,78 @@
+{
+ "model": "gemini/gemma-4-31b-it",
+ "task": "chest",
+ "cond": "text_v61",
+ "rep": 1,
+ "protocol": "v3 (v2b loop)",
+ "seeds": {
+  "practice": 84000,
+  "dev": 84100,
+  "final": 84300,
+  "n_practice": 3,
+  "n_dev": 20
+ },
+ "frames": null,
+ "library": "lib61",
+ "robot": "smooth",
+ "replies": [
+  {
+   "reply": 1,
+   "usage": {
+    "prompt_tokens": 14021,
+    "completion_tokens": 6062,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4740
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 171.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 59: r.let_go is not part of the robot API",
+    "line 63: r.let_go is not part of the robot API",
+    "line 108: r.let_go is not part of the robot API",
+    "line 112: r.let_go is not part of the robot API"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 15545,
+    "completion_tokens": 4131,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2867
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 120.4,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  }
+ ],
+ "started": "2026-12-25 11:09:56",
+ "code_version": {
+  "repo": "24a74b23",
+  "kit": "86b9dcc"
+ },
+ "tests": 1,
+ "submits": 0
+}
