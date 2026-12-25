@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0,'/home/user/v2d-track3/docs/research/embodiments-2026-12-24/embodiments')
 import run
-robot=sys.argv[1]; run.use_robot(robot)
+robot=sys.argv[1]; run.use_robot(robot, os.environ.get('LIB','stock'))
 import numpy as np, harness4
 U='/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/'
 for seed in map(int,sys.argv[2:]):

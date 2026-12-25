@@ -1889,6 +1889,41 @@ def _fit_front(Q, c, u, v, tcp_z):
                lean=float(np.arctan(fit[0])), n=int(len(Q)), Q=Q)
 
 
+ROUND_BAND = 0.016                 # embodiments change 3: the lowest part of the held part (m) used for its circle
+ROUND_TOL = 0.0025                 # ... its points lie within this of the circle
+ROUND_MIN = 30                     # ... at least this many
+ROUND_SHARE = 0.85                 # ... and this share of them
+
+
+def _round_centre(Q, c, u, v, radius, slope):
+    """Embodiments change 3: the centre (along u, across) of a round part of known radius standing at Q, from whatever stretch of its
+    near side is seen (the hand may cover the rest), at the height returned; None if Q does not look like that."""
+    z0 = float(np.percentile(Q[:, 2], 1))
+    B = Q[Q[:, 2] < z0 + ROUND_BAND]
+    if len(B) < ROUND_MIN:
+        return None
+    zm = float(np.mean(B[:, 2]))
+    X = np.c_[(B[:, :2] - c) @ u - slope * (B[:, 2] - zm), (B[:, :2] - c) @ v]
+    if np.ptp(np.percentile(X[:, 1], [3, 97])) > 2 * radius + 0.004:
+        return None                                              # wider than the grip: not the round part gripped
+    start, best = np.array([np.percentile(X[:, 0], 5) + radius, np.median(X[:, 1])]), None
+    for half, step in ((0.016, 0.002), (0.002, 0.0005)):
+        o = start if best is None else best[1]
+        g = np.arange(-half, half + 1e-9, step)
+        for da in g:
+            for db in g:
+                m = o + [da, db]
+                d = np.linalg.norm(X - m, axis=1) - radius
+                back = X[:, 0] > m[0] + 0.3 * radius             # the camera sees the near side only
+                cost = float(np.mean(np.minimum(np.abs(d) + 0.004 * back, 0.004) ** 2))
+                if best is None or cost < best[0]:
+                    best = cost, m
+    m = best[1]
+    if np.mean(np.abs(np.linalg.norm(X - m, axis=1) - radius) < ROUND_TOL) < ROUND_SHARE:
+        return None
+    return float(m[0]), float(m[1]), zm
+
+
 def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VIEW):
     """Look at the part hanging in the jaws: the points new since `before` (an earlier look's points, e.g.
     scene.P_all: the background) within `box` (along `axis`, across it; m) of `near` (xy), below the jaws and above
@@ -1907,9 +1942,18 @@ def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VI
     Q = Q[(np.abs(qu) < box[0]) & (np.abs(qv) < box[1])]
     Q = _new_points(Q, np.asarray(before, float)) if len(Q) else Q
     m = _fit_front(Q, c, u, v, tcp[2]) if len(Q) >= 40 else None
+    # embodiments change 3: `across` is the middle of the points seen, which is off when the hand covers one side.
+    # A round part is placed by a circle of the gripped width instead
+    seen = None if m is None else m.across
+    if m is not None and held is not None:
+        rad = width_from_gap(held.grasp.gap) / 2
+        o = _round_centre(m.Q, c, u, v, rad, m.slope)
+        if o is not None:
+            m.update(across=o[1], front=o[0] - rad - m.slope * o[2], round=True)
     r.log('look_held', found=m is not None, n=int(len(Q)),
           **({} if m is None else dict(lean_deg=round(float(np.degrees(m.lean)), 1),
-                                        z_low_mm=round(m.z_low * 1000, 1), across_mm=round(m.across * 1000, 1))))
+                                        z_low_mm=round(m.z_low * 1000, 1), across_mm=round(m.across * 1000, 1), across_seen_mm=round(seen * 1000, 1),
+                                        round=bool(m.get('round', False)))))
     return m
 
 

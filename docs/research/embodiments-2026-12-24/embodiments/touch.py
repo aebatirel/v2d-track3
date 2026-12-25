@@ -6,7 +6,28 @@ import run
 robot, task, prog, seed, body, t0, t1 = sys.argv[1:8]
 run.use_robot(robot, os.environ.get('LIB', 'stock'))
 import numpy as np, harness4
-last = [None]
+last, made = [None], []
+Base, load = harness4.Robot, harness4.load_program
+
+
+def _robot(*a, **kw):
+    made.append(Base(*a, **kw))
+    return made[-1]
+
+
+def _load(path):                                      # as the scored runs: the queue is run out at the program's end
+    p = load(path)
+
+    class P:
+        @staticmethod
+        def run(rp, sk, **kw):
+            x = p.run(rp, sk, **kw)
+            getattr(made[0], 'flush', lambda: None)()
+            return x
+    return P
+
+
+harness4.Robot, harness4.load_program = _robot, _load
 
 
 class Rec:

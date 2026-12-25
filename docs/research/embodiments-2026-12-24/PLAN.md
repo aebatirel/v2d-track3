@@ -101,3 +101,16 @@ Owner: "More unseen tasks". Same rules as amendment 1, now for the robot frozen 
 - **Prediction:** plain side grips pass; the risk is in what the bigger hand touches or hides, as in every UR5e failure
   so far.
 - The first run is the unseen score, whatever is fixed later.
+
+## Amendment 5 (2026-12-25, before the fix is written): the held look when the hand covers part of the part
+Owner: "Fix the bottle". Library change 3 (`lib_changed/`): `look_held` places a round held part by fitting a circle of the
+gripped width (from the measured opening) to the points seen low on it, instead of taking the middle of those points. If they
+do not fit such a circle it answers as before.
+- Development: the bottle builder's development seeds 78280-78359 and the spent scenes 79720-79739.
+- **H13.** Bottle on the smooth UR5e with the changed library, program unchanged: >= 18/20 on fresh scenes 79800-79819.
+- **H14.** Nothing else that uses it gets worse, same library: UR5e driverstand 79820-79839 and rack 74640-74659 >= 18/20;
+  SO-101 bottle 79800-79819 >= 18/20.
+- Run once. The unseen score of bottle stays 15/20.
+- Found during development, before the run: one bottle (78309) stood correctly and was then knocked over by the arm folding away with
+  the hand on its side. The UR5e layer now rises straight up first in that pose (`_rise`). So the robot is no longer the one of
+  gate 2; upright-hand tasks give identical records (12 of 12 scenes compared).

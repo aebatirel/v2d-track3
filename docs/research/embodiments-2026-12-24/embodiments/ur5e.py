@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_XY = tuple(float(v) for v in os.environ.get('UR_BASE', '-0.22,0.133').split(','))             # the arm's base in the work frame
 PAD_HALF_H, PAD_HALF_W = 0.01875, 0.011   # 2F-85 pad boxes
 GAP_MAX, GAP_MIN = 0.085, 0.001
+RISE_Z = 0.26                      # m: TCP height at which a hand on its side may turn and swing home
 SQUEEZE = 0.008                    # m: the fingers aim this far inside the width the camera saw (SO-101: 4 mm). The
 #                                    camera reads up to 3 mm too wide and this gripper's opening is exact, so with 4 mm
 #                                    good grips counted as misses (unseen task `bridge`, 3 of 20)
@@ -385,7 +386,20 @@ class UR5eRobot(Robot):
     def _now_R(self):
         return self._fk(self._arm.a_des, (0.0, 0.0))[1]
 
+    def _rise(self):
+        """Before folding away with the hand on its side: straight up, as it is, until it is above the parts. The swing
+        home turns the hand, and from here the fingers would sweep through what was just set down (unseen task `bottle`)."""
+        R, p = self._now_R(), self.tcp()
+        if R[2, 2] > 0.8 or p[2] > RISE_Z:
+            return
+        to = np.r_[p[:2], RISE_Z]
+        for z in np.linspace(p[2], RISE_Z, 6)[1:]:
+            if self._ik(np.r_[p[:2], z], R, self._arm.a_des, self._tool(self._arm.jaw_des), 150)[1] > 0.004:
+                return                                    # out of reach that way: fold away directly
+        self.move_line(to, R, max(0.6, (RISE_Z - p[2]) / 0.25))
+
     def home(self, T=1.5, settle=0.4):
+        self._rise()
         self.move_joints(self._pack(A_HOME, 0.0), T, jaw=self._arm.jaw_of(0.05))
         self._h, self._play = None, 0.0
         self.hold(settle)

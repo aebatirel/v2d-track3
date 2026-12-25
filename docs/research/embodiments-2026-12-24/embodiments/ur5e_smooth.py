@@ -281,6 +281,7 @@ class SmoothUR5e(U.UR5eRobot):
 
     def home(self, T=1.5, settle=0.4):
         self._holding = False
+        self._rise()
         self.move_joints(self._pack(U.A_HOME, 0.0), T, jaw=self._arm.jaw_of(0.05))
         self._h, self._play, self._going_home = None, 0.0, True
 
