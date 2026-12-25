@@ -1,0 +1,25 @@
+{
+ "n": 20,
+ "successes": 5,
+ "success_rate": 0.25,
+ "wilson95": [
+  0.1119,
+  0.4687
+ ],
+ "failures": {
+  "dropped": 2,
+  "not_closed": 13
+ },
+ "other_failures": [],
+ "wall_s_total": 40.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/chest.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}

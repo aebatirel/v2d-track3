@@ -1,0 +1,45 @@
+seed 84100: not_closed  block_in True lid_deg 30.3 sim_time_s 27.5
+seed 84101: not_closed  block_in True lid_deg 38.6 sim_time_s 26.78
+seed 84102: not_closed  block_in True lid_deg 110.9 sim_time_s 37.89
+seed 84103: dropped  block_in False lid_deg 1.4 sim_time_s 37.3
+seed 84104: not_closed  block_in True lid_deg 110.9 sim_time_s 30.96
+seed 84106: not_closed  block_in True lid_deg 110.8 sim_time_s 28.01
+seed 84105: dropped  block_in False lid_deg 25.9 sim_time_s 39.52
+seed 84107: not_closed  block_in True lid_deg 110.7 sim_time_s 29.81
+seed 84108: not_closed  block_in True lid_deg 110.8 sim_time_s 31.14
+seed 84109: OK  block_in True lid_deg -0.6 sim_time_s 27.24
+seed 84110: not_closed  block_in True lid_deg 110.9 sim_time_s 28.24
+seed 84111: not_closed  block_in True lid_deg 16.8 sim_time_s 27.03
+seed 84112: not_closed  block_in True lid_deg 110.8 sim_time_s 33.43
+seed 84114: not_closed  block_in True lid_deg 110.9 sim_time_s 31.33
+seed 84115: OK  block_in True lid_deg -0.6 sim_time_s 27.94
+seed 84113: OK  block_in True lid_deg -0.8 sim_time_s 37.19
+seed 84116: OK  block_in True lid_deg -0.9 sim_time_s 28.96
+seed 84117: OK  block_in True lid_deg -0.7 sim_time_s 27.71
+seed 84118: not_closed  block_in True lid_deg 16.1 sim_time_s 27.97
+seed 84119: not_closed  block_in True lid_deg 110.9 sim_time_s 28.89
+{
+ "n": 20,
+ "successes": 5,
+ "success_rate": 0.25,
+ "wilson95": [
+  0.1119,
+  0.4687
+ ],
+ "failures": {
+  "dropped": 2,
+  "not_closed": 13
+ },
+ "other_failures": [],
+ "wall_s_total": 40.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs8/chest.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}
