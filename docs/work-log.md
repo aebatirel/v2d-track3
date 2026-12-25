@@ -6467,3 +6467,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] H27 holds: `lost8.sh lib61 v61b rep2|rep4`: lid lost in 0 and 0 of 40 scenes (v6: 11 and 12); success of Gemma's unchanged programs 39/40 and 39/40 (v6: 25 and 0).
   These are development scenes the fixes were made on. Nudge test (`probes/lidtest8.py 98100 98110`): 0 wrong of 30 looks.
 - **Frozen**: hashes of library, document, control library, robot, runner, driver and my programs in `results/m8/freeze.sha256` (28 files). Next, once: fresh scenes +340..359.
+
+## 2026-12-25 10:53 UTC — M8: sealed tasks opened after the freeze, reviewed and wired; offline loop passes
+- Opened after 210d75ea (freeze). Four tasks: `jar` and `slidebox` (near), `chest` and `bottle` (far). Texts checked line by line against samplers and scorers: no factual error,
+  nothing changed, byte-identical copies in `specs8/`; seed blocks in `m8_tasks.json`. I have not opened the builder's oracles and will not before the 24 sessions are over.
+- `probes/fake_runner8.py <cond> <task> programs8_check/look_*.py` (stand-in model, no API call, a program that only looks): text_v61 on all four, text_v5r on slidebox and
+  bottle pass. Prompts 45,856-46,851 characters (v6.1) and 42,274-43,269 (v5r). The probe now clears only its own task's folder (parallel runs had deleted each other's files).

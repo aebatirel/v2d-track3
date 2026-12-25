@@ -1,0 +1,20 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.38,"block_in":false,"lid_deg":0.0}
+Trace of your run (1 logged events):
+```
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1277, -0.0413], 'top': 0.0576, 'length': 0.0835, 'width': 0.0596, 'n': 4282, 'knob_r': 0.0075, 'plate_top': 0.0423, 'plate_r': 0.0613, 'shape': 'rect', 'face_deg': 75.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1426, 0.0603], 'top': 0.0195, 'length': 0.0227, 'width': 0.0202, 'n': 299, 'shape': 'square', 'face_deg': 28.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15494}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.38,"block_in":false,"lid_deg":0.0}
+Trace of your run (1 logged events):
+```
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1253, -0.0117], 'top': 0.0466, 'length': 0.0914, 'width': 0.0591, 'n': 4244, 'knob_r': 0.0074, 'plate_top': 0.0416, 'plate_r': 0.0632, 'shape': 'rect', 'face_deg': 81.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1014, 0.0866], 'top': 0.023, 'length': 0.0264, 'width': 0.0248, 'n': 429, 'shape': 'square', 'face_deg': -15.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15891}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.38,"block_in":false,"lid_deg":-0.0}
+Trace of your run (1 logged events):
+```
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'pink', 'center': [0.1279, -0.0638], 'top': 0.06, 'length': 0.0883, 'width': 0.0614, 'n': 5035, 'knob_r': 0.0079, 'plate_top': 0.0441, 'plate_r': 0.0635, 'shape': 'rect', 'face_deg': 55.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0762, -0.1756], 'top': 0.0215, 'length': 0.023, 'width': 0.0223, 'n': 521, 'shape': 'square', 'face_deg': -11.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15418}
+```
+Budget left: 8 tests, 5 submissions, 12 replies.

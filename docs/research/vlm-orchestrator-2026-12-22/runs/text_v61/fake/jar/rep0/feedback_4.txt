@@ -1,0 +1,21 @@
+SUBMIT on the 3 development scenes: 0/3 succeeded.
+Failures: 3 x perception
+
+Development scene 88103: failure perception; scorer: {"sim_time_s":0.63,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"lid_off_mm":149.4,"lid_dz_mm":-36.5,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (1 logged events):
+```
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'red', 'center': [0.1351, 0.0624], 'top': 0.0303, 'length': 0.0753, 'width': 0.0658, 'n': 2451, 'knob_r': 0.0095, 'plate_top': 0.0122, 'plate_r': 0.0408, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'cup', 'color': 'grey', 'center': [0.1951, -0.0741], 'top': 0.0467, 'length': 0.0738, 'width': 0.0674, 'n': 2187, 'outer_r': 0.0383, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'color': 'red', 'center': [0.0815, -0.1334], 'top': 0.0617, 'length': 0.0458, 'width': 0.04, 'n': 2174, 'outer_r': 0.0241, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15841}
+```
+
+Development scene 88104: failure perception; scorer: {"sim_time_s":0.63,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"lid_off_mm":122.8,"lid_dz_mm":-33.2,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (1 logged events):
+```
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1186, 0.0969], 'top': 0.0322, 'length': 0.0726, 'width': 0.0669, 'n': 2212, 'knob_r': 0.0114, 'plate_top': 0.0126, 'plate_r': 0.0408, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'cup', 'color': 'white', 'center': [0.2057, 0.011], 'top': 0.0434, 'length': 0.0734, 'width': 0.0661, 'n': 2045, 'outer_r': 0.038, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'color': 'red', 'center': [0.13, -0.1041], 'top': 0.0708, 'length': 0.0415, 'width': 0.0362, 'n': 1869, 'outer_r': 0.0217, 'circ': 1.0}], 'skipped_hanging': 0, 'robot_points_dropped': 15615}
+```
+
+Development scene 88105: failure perception; scorer: {"sim_time_s":0.63,"poured_frac":0.0,"left_frac":1.0,"spilled_frac":0.0,"lid_off_mm":129.9,"lid_dz_mm":-35.0,"lid_tilt_deg":0.0,"jar_shift_mm":0.0,"jar_tilt_deg":0.0,"cup_tilt_deg":0.0}
+Trace of your run (1 logged events):
+```
+t=0.6 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'white', 'center': [0.1151, -0.1417], 'top': 0.0287, 'length': 0.0761, 'width': 0.0677, 'n': 4118, 'knob_r': 0.0102, 'plate_top': 0.0125, 'plate_r': 0.0418, 'shape': 'round', 'face_deg': 0.0, 'sym_deg': 0}, {'id': 2, 'kind': 'cup', 'color': 'white', 'center': [0.1854, -0.0325], 'top': 0.0453, 'length': 0.0766, 'width': 0.0695, 'n': 2262, 'outer_r': 0.0397, 'circ': 1.0}, {'id': 3, 'kind': 'cup', 'color': 'grey', 'center': [0.137, 0.0724], 'top': 0.0635, 'length': 0.05, 'width': 0.0425, 'n': 1881, 'outer_r': 0.0258, 'circ': 0.99}], 'skipped_hanging': 0, 'robot_points_dropped': 15731}
+```
+Budget left: 8 tests, 4 submissions, 11 replies.

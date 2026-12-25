@@ -15,7 +15,7 @@ def fake(model,msgs,frames,log):
 V.call_model=fake; V.HERE_RUNS=None
 b=V.SEEDS[TASK]['dev']; V.SEEDS[TASK]=dict(practice=b,dev=b+3,final=None); V.N_DEV=3; V.MAX_REPLIES=4
 out=f'{H}/runs/{COND}/fake'
-import shutil; shutil.rmtree(out,ignore_errors=True)
+import shutil; shutil.rmtree(f'{out}/{TASK}',ignore_errors=True)          # only this task's folder: several tasks may run at once
 V.dev(argparse.Namespace(model='fake',task=TASK,cond=COND,rep=0))
 for k in range(1,5):
     p=f'{out}/{TASK}/rep0/feedback_{k}.txt'

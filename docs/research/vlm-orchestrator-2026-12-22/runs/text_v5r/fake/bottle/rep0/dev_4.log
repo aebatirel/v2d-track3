@@ -1,0 +1,27 @@
+seed 85104: perception  bottle_tilt_deg 90.0 bottle_off_mm 187.2 bottle_z_mm 4.8 cube_off_mm 2.3 sim_time_s 0.38
+seed 85105: perception  bottle_tilt_deg 90.0 bottle_off_mm 153.8 bottle_z_mm 3.4 cube_off_mm 0.1 sim_time_s 0.38
+seed 85103: perception  bottle_tilt_deg 90.0 bottle_off_mm 150.9 bottle_z_mm 5.0 cube_off_mm 3.6 sim_time_s 0.38
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 7.5,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5r/fake/bottle/rep0/program_4.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 85103
+ }
+}
