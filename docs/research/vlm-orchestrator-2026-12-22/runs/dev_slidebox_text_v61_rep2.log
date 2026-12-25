@@ -34,3 +34,6 @@
 [gemini/gemma-4-31b-it slidebox text_v61 rep2] reply 14: calling the model
   reply 14: SUBMIT 0/20  tokens in 16413 out 5885
 [gemini/gemma-4-31b-it slidebox text_v61 rep2] reply 15: calling the model
+  model call failed (attempt 1): 502 upstream request failed
+  reply 15: SUBMIT 0/20  tokens in 18134 out 5446
+done: 10 tests, 5 submissions, best reply 15

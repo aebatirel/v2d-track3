@@ -37,6 +37,77 @@
    ],
    "action": "TEST",
    "note": "pre-run check failed"
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 15213,
+    "completion_tokens": 4534,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3472
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 126.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 59: let_go(...): missing a required argument: 'held'. The signature: let_go(r, held, relax=False, open_to=None, open_s=0.3, step_off=0.0, up=0.03, to=None, T_up=0.8, w_rot=0.08, home=True, home_s=1.5, settle=0.4)",
+    "line 98: let_go(...): missing a required argument: 'held'. The signature: let_go(r, held, relax=False, open_to=None, open_s=0.3, step_off=0.0, up=0.03, to=None, T_up=0.8, w_rot=0.08, home=True, home_s=1.5, settle=0.4)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 15424,
+    "completion_tokens": 3125,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1848
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 87.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "perception",
+    "perception"
+   ]
+  },
+  {
+   "reply": 4,
+   "usage": {
+    "prompt_tokens": 16689,
+    "completion_tokens": 4402,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3134
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 128.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 44: name getattr is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-25 13:59:36",
@@ -44,6 +115,6 @@
   "repo": "3ce548bf",
   "kit": "86b9dcc"
  },
- "tests": 0,
+ "tests": 1,
  "submits": 0
 }

@@ -1,0 +1,21 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 19 x crash, 1 x perception
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 49, in run
+    held_knob = pick(r, knob, retries=2)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+TypeError: 'Part' object is not callable
+```
+
+Development scene 89106: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":147.8,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'rack', 'color': 'green', 'center': [0.1775, -0.0337], 'top': 0.0481, 'length': 0.1123, 'width': 0.0897, 'n': 6961, 'n_slots': 2, 'free': [0], 'pitch': 0.0359, 'row_deg': -92.0, 'wall_top': 0.0481, 'floor': 0.0434, 'fin_top': 0.0381}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0997, 0.1061], 'top': 0.0293, 'length': 0.038, 'width': 0.0357, 'n': 865, 'shape': 'square', 'face_deg': 32.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15602}
+t=0.4 step "initial_look" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 0 tests, 0 submissions, 0 replies.

@@ -1,0 +1,6 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 59: let_go(...): missing a required argument: 'held'. The signature: let_go(r, held, relax=False, open_to=None, open_s=0.3, step_off=0.0, up=0.03, to=None, T_up=0.8, w_rot=0.08, home=True, home_s=1.5, settle=0.4)
+- line 98: let_go(...): missing a required argument: 'held'. The signature: let_go(r, held, relax=False, open_to=None, open_s=0.3, step_off=0.0, up=0.03, to=None, T_up=0.8, w_rot=0.08, home=True, home_s=1.5, settle=0.4)
+
+Send the complete corrected program.
+Budget left: 10 tests, 5 submissions, 13 replies.
