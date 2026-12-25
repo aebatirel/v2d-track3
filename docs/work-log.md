@@ -6516,3 +6516,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   the fixed finger off the knob before rising, else it drags the box; jaws across the box's width, each finger midway between block and wall; the knob searched where it was
   left; a check before pulling that the knob can be grasped again there. No library helper does any of this: `slide` takes a knob on a side only.
 - Consequence so far: the zeros of slidebox come from the model's programs, not from something v6.1 cannot do.
+
+## 2026-12-25 20:05 UTC — M8: my chest program, 19 of 20 development scenes (simulation, this container, $0)
+- `programs8/chest.py` on the frozen v6.1; steps t3-t10 in `results/m8new/`: 3, 8, 5, (crash: my note's name clashed), 7, 12, 12, **19** of 20.
+- How it works: the hand grips the ball knob and follows its arc with `r.follow` and `tilt_pose` to 70 deg; the cube goes in with `plan_grasp`/`carry`/`lower`; the lid is pressed shut
+  from above with closed fingers beside the ball. (Opening past upright and gripping the ball again gave 8 and 5 of 20.)
+- Faults of v6.1 found on the way, to fix in the next version: (1) `put` lifts over a tall thing near its path even when that height is out of reach (109 mm asked, hand 36 mm off,
+  only a `move_warning`); (2) moves from the folded pose to a grasp do not avoid tall things (an upright lid was hit in 7 of 20 scenes); (3) a straight `move_line` from the
+  folded pose can pass the arm's own base and lose the IK (hand 280-300 mm off) without a refusal; (4) `s.note(track_mm=...)` crashes the program, because the log uses that name.

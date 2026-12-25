@@ -113,10 +113,16 @@ def run(r, sk):
                 for g in (along, along + np.pi):
                     t = float(wrap(g - a))
                     if abs(t) < np.radians(130):
-                        plans.append((plan_grasp(r, at, now.width, now.top, az=float(a), later=[
+                        plans.append((plan_grasp(r, at, now.width, now.top, az=float(a), clear=0.010, open_extra=0.018, later=[
                             pose(np.r_[at, over]), pose(np.r_[via, over], t), pose(np.r_[inside, over], t), pose(np.r_[inside, 0.016], t)]), t))
             plan, t = min(plans, key=lambda x: x[0].cost + 0.2 * abs(x[1]))
             plan.info['turn'] = t
+            a1, lid_az = float(np.arctan2(at[1], at[0])), float(np.arctan2(hinge[1], hinge[0]))
+            if plan.ok and a1 < lid_az:                                                     # the folded arm is on the other side: swing past
+                a0 = float(np.arctan2(*r.tcp()[[1, 0]]))                                    # in front of the open lid, not through it
+                f = lambda u: a0 + (a1 - a0) * min_jerk(u)
+                r.open(0.02)
+                r.follow(lambda u: np.r_[radial([np.cos(f(u)), np.sin(f(u))]) * 0.12, 0.14], lambda u: topdown_R(f(u) + np.pi / 2), 1.8, w_rot=0.08)
             return plan
 
         held, why = pick(r, find, retries=2, tag='cube', set_down=0.002)
