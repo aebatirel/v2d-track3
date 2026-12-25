@@ -468,7 +468,7 @@ def _classify(r, o, boards):
                         axis=np.asarray(b['axis'], float)[:2], n=int(b.get('n', base['n'])))
             return Part('board', board=b, **base)
     rk = _rack(o)
-    if rk is not None:
+    if rk is not None and not _box_with_things(o):
         base['center'] = np.asarray(rk['center'], float)
         base['top'] = float(rk['wall_top'])
         base['axis'] = np.asarray(rk['u'], float)
@@ -619,6 +619,21 @@ def _open_box(o):
     bx.update(inner=np.asarray(bx['size']) - 2 * wall, wall=wall,
               floor=float(np.percentile(low[:, 2], 30)) if cov > 0.5 else None)
     return bx
+
+
+def _box_with_things(o):
+    """v6.1: an open box whose inside holds only small things: nothing near the walls' height runs from side to side, as a rack's walls do."""
+    ob = _open_box(o)
+    if ob is None:
+        return False
+    q = o['P'][:, :2] - ob['center']
+    a, b = q @ ob['u'], q @ ob['v']
+    La, Lb = np.asarray(ob['size']) / 2 - 0.010
+    k = (np.abs(a) < La) & (np.abs(b) < Lb) & (o['P'][:, 2] > ob['top'] - 0.015)
+    if k.sum() < 20:
+        return True
+    span = max(np.ptp(np.percentile(a[k], [3, 97])) / (2 * La), np.ptp(np.percentile(b[k], [3, 97])) / (2 * Lb))
+    return bool(span < 0.7)
 
 
 def _square_rim(P, rim):
@@ -950,7 +965,7 @@ def _columns(P, dz=0.005):
 SAME_SIZE = 1.12          # a blob at most this much longer and wider than a part known there is that part
 
 
-LANDED = 0.035            # m: v6.1: a part put down is looked for within this of where it was meant to land ...
+LANDED = 0.05             # m: v6.1: a part put down is looked for within this of where it was meant to land ...
 LANDED_FIT = 0.0025       # ... and found there if its known surface lies on what is seen (mean distance, m; each at most 1 cm)
 
 
@@ -2834,7 +2849,7 @@ def _rack(o, min_pitch=0.02):
             best = (score, dict(center=c, u=u, v=v, length=float(Lu), width=float(Lv), wall_top=z_wall, floor=floor,
                                 fin_top=z_wall - 0.01, pitch=pitch, fins=[c + u * f for f in fins], slots=slots,
                                 occupied=occ, free=free, standing=standing, contrast=round(contrast, 2),
-                                cover=round(float(np.median(cover)), 2),
+                                cover=round(float(np.median(cover)), 2), covers=np.round(cover, 2).tolist(),
                                 top=float(np.percentile(Q[:, 2], 99.5))))
     return None if best is None else best[1]
 
@@ -3481,6 +3496,7 @@ def fits(part, opening, margin=0.001):
 
 HELD_LOOKS = 2                      # looks at the hanging part over an opening
 HELD_DONE = 0.0008                  # ... stop correcting when it is within this of the target (m)
+HELD_MAX_LID = 0.014                # v6.1: ... a lid's, measured by its plate's edges, up to this
 HELD_MAX = 0.008                    # ... a measured offset larger than this is not trusted
 
 
@@ -3564,7 +3580,7 @@ def _correct_held(r, held, xy, place):
             return
         err = np.asarray(xy, float)[:2] - c
         r.log('held_look', i=i, ok=True, points=n, err_mm=np.round(err * 1000, 1).tolist())
-        if np.linalg.norm(err) < HELD_DONE or np.linalg.norm(err) > HELD_MAX:
+        if np.linalg.norm(err) < HELD_DONE or np.linalg.norm(err) > (HELD_MAX_LID if part.kind == 'lid' else HELD_MAX):
             return
         now = held.where(r)
         off = np.r_[c - now[:2], 0.0]                 # where the part is, against where the grasp put it

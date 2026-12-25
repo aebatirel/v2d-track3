@@ -1,0 +1,25 @@
+{
+ "n": 40,
+ "successes": 36,
+ "success_rate": 0.9,
+ "wilson95": [
+  0.7695,
+  0.9604
+ ],
+ "failures": {
+  "perception": 2,
+  "not_covered": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 689.9,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m8/lost_v61_rep4/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98100
+ }
+}

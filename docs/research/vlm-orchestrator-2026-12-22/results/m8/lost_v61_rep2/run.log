@@ -25,3 +25,42 @@ seed 98123: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 
 seed 98124: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.1 box_shift_mm 3.0 sim_time_s 29.97
 seed 98125: not_covered  toy_in True lid_dz_mm 5.2 lid_tilt_deg 3.6 lid_yaw_err_deg 3.0 box_shift_mm 5.3 sim_time_s 30.13
 seed 98126: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.4 box_shift_mm 0.3 sim_time_s 28.96
+seed 98127: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.9 box_shift_mm 3.4 sim_time_s 30.78
+seed 98128: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.8 box_shift_mm 1.2 sim_time_s 30.33
+seed 98129: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.1 box_shift_mm 0.3 sim_time_s 30.58
+seed 98130: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.4 box_shift_mm 2.6 sim_time_s 35.93
+seed 98131: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.2 box_shift_mm 0.8 sim_time_s 30.24
+seed 98132: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.2 box_shift_mm 0.4 sim_time_s 29.89
+seed 98133: perception  toy_in True lid_dz_mm -36.4 lid_tilt_deg 0.0 lid_yaw_err_deg 5.6 box_shift_mm 0.2 sim_time_s 20.54
+seed 98134: perception  toy_in True lid_dz_mm -34.7 lid_tilt_deg 0.0 lid_yaw_err_deg 5.0 box_shift_mm 7.6 sim_time_s 20.27
+seed 98135: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.4 box_shift_mm 1.9 sim_time_s 30.27
+seed 98136: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.1 box_shift_mm 0.3 sim_time_s 30.84
+seed 98137: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.4 box_shift_mm 8.0 sim_time_s 29.84
+seed 98138: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.1 box_shift_mm 1.4 sim_time_s 30.83
+seed 98139: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 8.3 sim_time_s 29.48
+{
+ "n": 40,
+ "successes": 36,
+ "success_rate": 0.9,
+ "wilson95": [
+  0.7695,
+  0.9604
+ ],
+ "failures": {
+  "perception": 2,
+  "box_moved": 1,
+  "not_covered": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 563.1,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/results/m8/lost_v61_rep2/program.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 98100
+ }
+}
