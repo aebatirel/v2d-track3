@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":150.7,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'red', 'center': [0.1621, 0.0139], 'top': 0.0487, 'length': 0.1113, 'width': 0.0875, 'n': 6401, 'shape': 'rect', 'face_deg': -78.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1562, 0.0445], 'top': 0.0712, 'length': 0.022, 'width': 0.022, 'n': 299, 'on': 1, 'grip_deg': 93.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1164, -0.1403], 'top': 0.0296, 'length': 0.0383, 'width': 0.0375, 'n': 1312, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15578}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': False, 'reason': 'later_unreachable', 'az_deg': 15.9, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.146, 0.042, 0.127), 15.1 cm from the base and 12.7 cm high, and misses it by 27 mm / 11 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.146, 0.042, 0.127), 15.1 cm from the base and 12.7 cm high, and misses it by 27 mm / 11 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":160.5,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'green', 'center': [0.1336, -0.0965], 'top': 0.0491, 'length': 0.112, 'width': 0.0904, 'n': 8585, 'shape': 'rect', 'face_deg': 42.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1571, -0.0748], 'top': 0.0679, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 101.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1173, 0.0561], 'top': 0.0248, 'length': 0.0383, 'width': 0.036, 'n': 822, 'shape': 'square', 'face_deg': 13.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15553}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -25.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.148, -0.071, 0.122), 16.4 cm from the base and 12.2 cm high, and misses it by 21 mm / 8 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.148, -0.071, 0.122), 16.4 cm from the base and 12.2 cm high, and misses it by 21 mm / 8 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":111.2,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1571, -0.0368], 'top': 0.0479, 'length': 0.1073, 'width': 0.0883, 'n': 6891, 'shape': 'rect', 'face_deg': -83.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1539, -0.0079], 'top': 0.0686, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 86.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1239, -0.1517], 'top': 0.0256, 'length': 0.0378, 'width': 0.0369, 'n': 1265, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15589}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'knob', 'how': 'across two sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'knob', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -2.9, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.144, -0.007, 0.123), 14.4 cm from the base and 12.3 cm high, and misses it by 23 mm / 9 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.144, -0.007, 0.123), 14.4 cm from the base and 12.3 cm high, and misses it by 23 mm / 9 deg'}
+t=0.4 step "open_lid" FAILED: unreachable {'dt': 0.0, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 3 tests, 5 submissions, 8 replies.

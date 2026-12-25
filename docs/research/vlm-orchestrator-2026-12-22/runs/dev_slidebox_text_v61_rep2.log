@@ -13,3 +13,8 @@
   request 6 was above 63000 characters: trace lines 30 -> 10, cut 0
   reply 6: TEST 0/3  tokens in 19972 out 3752
 [gemini/gemma-4-31b-it slidebox text_v61 rep2] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 18548 out 3317
+[gemini/gemma-4-31b-it slidebox text_v61 rep2] reply 8: calling the model
+  model call refused (429, try 1, ~20536 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  reply 8: TEST 0/3  tokens in 18624 out 4939
+[gemini/gemma-4-31b-it slidebox text_v61 rep2] reply 9: calling the model

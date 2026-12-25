@@ -1,0 +1,26 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":150.7,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "identify_scene" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.156, 0.0436], 'top': 0.0646, 'length': 0.1074, 'width': 0.0791, 'n': 6401, 'knob_r': 0.01, 'plate_top': 0.0489, 'plate_r': 0.0876}, {'id': 2, 'kind': 'block', 'center': [0.1164, -0.1403], 'top': 0.0296, 'length': 0.0383, 'width': 0.0375, 'n': 1312, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15578}
+t=0.4 step "identify_scene" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 2: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":160.5,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "identify_scene" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1572, -0.0756], 'top': 0.0536, 'length': 0.109, 'width': 0.0845, 'n': 8585, 'knob_r': 0.0091, 'plate_top': 0.0492, 'plate_r': 0.0892}, {'id': 2, 'kind': 'block', 'center': [0.1173, 0.0561], 'top': 0.0248, 'length': 0.0383, 'width': 0.036, 'n': 822, 'shape': 'square', 'face_deg': 13.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15553}
+t=0.4 step "identify_scene" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+
+Practice scene 3: failure perception; scorer: {"sim_time_s":0.38,"lid_open_mm":-0.0,"block_where":"box","block_off_mm":111.2,"block_tilt_deg":0.0,"box_shift_mm":0.0,"box_turn_deg":0.0}
+Trace of your run (3 logged events):
+```
+t=0.3 step "identify_scene" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1541, -0.0087], 'top': 0.0596, 'length': 0.104, 'width': 0.08, 'n': 6891, 'knob_r': 0.0091, 'plate_top': 0.0481, 'plate_r': 0.0844}, {'id': 2, 'kind': 'block', 'center': [0.1239, -0.1517], 'top': 0.0256, 'length': 0.0378, 'width': 0.0369, 'n': 1265, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15589}
+t=0.4 step "identify_scene" FAILED: perception {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+```
+Budget left: 3 tests, 5 submissions, 8 replies.
