@@ -21,3 +21,8 @@
 [gemini/gemma-4-31b-it chest text_v5r rep1] reply 10: calling the model
   reply 10: TEST 0/3  tokens in 16683 out 5952
 [gemini/gemma-4-31b-it chest text_v5r rep1] reply 11: calling the model
+  model call refused (429, try 1, ~18591 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  reply 11: TEST 0/3  tokens in 16715 out 2878
+[gemini/gemma-4-31b-it chest text_v5r rep1] reply 12: calling the model
+  reply 12: SUBMIT 0/20  tokens in 16742 out 4029
+[gemini/gemma-4-31b-it chest text_v5r rep1] reply 13: calling the model

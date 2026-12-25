@@ -28,3 +28,9 @@
   reply 12: SUBMIT 0/20  tokens in 15813 out 4976
 [gemini/gemma-4-31b-it slidebox text_v5r rep1] reply 13: calling the model
   model call refused (429, try 1, ~19941 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
+  reply 13: SUBMIT 0/20  tokens in 18716 out 5402
+[gemini/gemma-4-31b-it slidebox text_v5r rep1] reply 14: calling the model
+  reply 14: SUBMIT 0/20  tokens in 18727 out 6238
+[gemini/gemma-4-31b-it slidebox text_v5r rep1] reply 15: calling the model
+  model call refused (429, try 1, ~19560 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 49 s
+  model call refused (429, try 2, ~19560 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 59 s

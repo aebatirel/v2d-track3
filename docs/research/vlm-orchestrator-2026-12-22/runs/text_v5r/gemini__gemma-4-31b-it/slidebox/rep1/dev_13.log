@@ -10,3 +10,35 @@ seed 89108: perception  lid_open_mm -0.6 block_where box block_off_mm 128.5 bloc
 seed 89109: perception  lid_open_mm 56.1 block_where box block_off_mm 131.8 block_tilt_deg 0.0 box_shift_mm 13.9 sim_time_s 7.92
 seed 89111: perception  lid_open_mm -0.5 block_where box block_off_mm 166.5 block_tilt_deg 0.0 box_shift_mm 13.7 sim_time_s 8.73
 seed 89110: perception  lid_open_mm 14.9 block_where box block_off_mm 233.3 block_tilt_deg 0.0 box_shift_mm 43.1 sim_time_s 8.3
+seed 89113: perception  lid_open_mm 63.8 block_where box block_off_mm 154.4 block_tilt_deg 0.0 box_shift_mm 13.3 sim_time_s 8.03
+seed 89114: perception  lid_open_mm 26.4 block_where box block_off_mm 171.9 block_tilt_deg 90.0 box_shift_mm 10.5 sim_time_s 7.84
+seed 89112: perception  lid_open_mm 35.5 block_where box block_off_mm 151.0 block_tilt_deg 0.0 box_shift_mm 44.2 sim_time_s 12.95
+seed 89115: perception  lid_open_mm -0.6 block_where box block_off_mm 184.5 block_tilt_deg 0.0 box_shift_mm 14.1 sim_time_s 8.75
+seed 89117: perception  lid_open_mm -0.7 block_where box block_off_mm 179.7 block_tilt_deg 0.0 box_shift_mm 15.2 sim_time_s 8.76
+seed 89116: perception  lid_open_mm 43.8 block_where box block_off_mm 139.4 block_tilt_deg 0.0 box_shift_mm 8.2 sim_time_s 7.87
+seed 89119: perception  lid_open_mm 59.5 block_where box block_off_mm 158.3 block_tilt_deg 0.0 box_shift_mm 44.4 sim_time_s 8.45
+seed 89118: perception  lid_open_mm 2.8 block_where box block_off_mm 198.6 block_tilt_deg 0.0 box_shift_mm 39.2 sim_time_s 8.62
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 29.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v5r/gemini__gemma-4-31b-it/slidebox/rep1/program_13.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}
