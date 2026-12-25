@@ -6318,3 +6318,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Causes of the misses on the way: the pointer read backwards when the bar lines up with the camera (2 of 40 looks; now a likelihood
   count per end of the bar, kept over the looks: 0 wrong of 80), and the red mark merged into the knob beside it.
 - Not checked on fresh scenes yet; that is the one check after the freeze.
+
+## 2026-12-25 10:50 UTC — library v6: fence walls, `push`; corner 19/20 on development scenes
+- Container CPU, smooth robot, development scenes 87100..87119, `programs6/corner.py` [M]: 0 (crash, my typo) -> 2 -> 13 -> 14 -> 13 -> **19/20** (median 24 s).
+- What was wrong, from the logged contacts: a blob of box + fence read as one part (now: walls stay put, the rest is the box, its size is known);
+  one narrow push point turns a crooked box away (now both fingers, 46 mm apart); the hand cut the corner on the way down and hit the box (44 N);
+  fingertips dragged on the table, stuck, then jumped at 200 mm/s; the step back was measured from the planned end, so a jammed box was lifted.
+- A void measurement: my first push log ran backwards in time. The probe called `tcp_measured()` from the control hook, which makes the smooth
+  robot finish its motion. Replaced by reading the pad's pose from the simulator state; nothing was concluded from the void log.

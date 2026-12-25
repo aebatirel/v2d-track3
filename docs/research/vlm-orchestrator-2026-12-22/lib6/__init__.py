@@ -3571,8 +3571,10 @@ def _far_side(part, n):
 
 # ---------------------------------------------------------------------- v6: pushing
 PUSH_FRONT = 0.008        # m: the closed pads' side faces are this far from the TCP along the gripper's y axis
-PUSH_MID = 0.0049         # m: the closed pads' middle is this far from the TCP along the closing axis
-PUSH_Z = 0.0205           # m: TCP height while pushing (the fingertips 4 mm over the table)
+PUSH_TIP = (0.006, 0.010) # m: the fingertips' height over the table while pushing (a third of the part's height; the arm
+                          # sags 3 mm, and tips that touch the table stick and jump)
+PUSH_SPREAD = 0.046       # m: ... or the two fingers this far apart, against a wide face (wider, the moving tip lifts)
+PUSH_MIDS = ((0.0, 0.012, 0.020, 0.035, 0.046), (0.0049, 0.0075, 0.0108, 0.020, 0.0266))   # opening -> the fork's middle
 PUSH_BEFORE = 0.015       # m: a push starts this far before the part
 PUSH_MORE = 0.002         # m: ... and ends this much further than asked when a wall stops the part
 PUSH_SPEED = 0.03         # m/s
@@ -3661,12 +3663,12 @@ def _same_part(r, sc, k, seen):
 
 
 def push(r, part, against=None, to=None, distance=None, az=None, tries=6):
-    """Push a part over the table with the closed fingers, look after each push and push again until it is there.
+    """Push a part over the table with the fingers, look after each push and push again until it is there.
     against: a wall (kind 'wall', or a block that stays put), or a list of two: until the part is flush with it / with
     both (this lines a square part up with them); or to: an xy point (or a Place) for the part's middle; or distance (m)
     with az (rad, the direction).
-    For parts too wide to grasp, or to line something up. A square part is pushed on the middle of the face nearest to
-    square to the push, a round one lies in the open fork of the two fingers.
+    For parts too wide to grasp, or to line something up. Both fingers, spread, push on the middle of the
+    face nearest to square to the push (the face turns square against them); a round part lies in their fork.
     Returns (Rec(part (as seen now), gaps (list, m, one per wall), left (m, to the goal), pushes, scene), None) or
     (None, Why): 'unreachable' (no way to stand behind the part), 'stuck' (it did not get there), 'perception',
     'occupied' (something else is in the way)."""
@@ -3771,8 +3773,10 @@ def _push_once(r, k, d, dist):
     c0 = np.asarray(k.center, float)[:2]
     if square:
         m, nv, half = max(_faces(k), key=lambda f: float(f[1] @ -d))
-        gap, back = 0.0, PUSH_FRONT + PUSH_BEFORE
-        shifts = [s_ for s_ in PUSH_SHIFT if s_ <= half - 0.012] or [0.0]
+        # two fingers apart: the face turns square against both and stays so (one narrow point turns the box away)
+        gap, back = float(np.clip(2 * half - 0.02, 0.0, PUSH_SPREAD)), PUSH_FRONT + PUSH_BEFORE
+        gap = gap if gap >= 0.012 else 0.0
+        shifts = [s_ for s_ in PUSH_SHIFT if s_ <= max(0.0, 0.7 * gap / 2)] or [0.0]
         fv = np.array([-nv[1], nv[0]])
         fv = fv if fv @ along > 0 else -fv
         sg = -1.0 if np.linalg.norm(m + fv * 0.01) > np.linalg.norm(m) else 1.0      # towards the base first
@@ -3784,17 +3788,18 @@ def _push_once(r, k, d, dist):
         reach_ = float(np.sqrt(max(R_ ** 2 - inner ** 2, 0.0)))           # the fork's tines touch the round here
         back = PUSH_FRONT + PUSH_BEFORE
         spots = [c0 - d * reach_]
-    z = max(PUSH_Z, min(PUSH_Z, k.top - 0.004)) if k.on is None else float(_foot(k)[1]) + PUSH_Z
+    base = 0.0 if k.on is None else float(_foot(k)[1])
+    z = base + TIP + float(np.clip((k.top - base) / 3, *PUSH_TIP))
     safe = max([k.top] + [q.top for q, P in _now(r, k)
-                          if len(P) and np.min(np.linalg.norm(P[:, :2] - (c0 - d * (k.length / 2 + 0.02)), axis=1)) < 0.10]) + 0.03
+                          if len(P) and np.min(np.linalg.norm(P[:, :2] - (c0 - d * (k.length / 2 + 0.02)), axis=1)) < 0.10]) + 0.045
     best = None
     for spot in spots:
         for az_ in (a, a + np.pi):
             R = topdown_R(az_)
             c = np.array([np.cos(az_), np.sin(az_)])
-            mid = PUSH_MID if square else gap / 2
+            mid = float(np.interp(gap, *PUSH_MIDS))
             start = np.r_[spot - d * back - c * mid, z]
-            hit = _finger_hit_closed(r, start, d, k)
+            hit = any(_finger_hit_closed(r, start + np.r_[c * g_, 0.0], d, k) for g_ in ((0.0,) if gap == 0.0 else (0.0, gap)))
             ok, q = r.reach(start, R)
             if ok and not hit:
                 ok, _ = r.reach(start + np.r_[d * (PUSH_BEFORE + dist), 0.0], R, q)
@@ -3810,15 +3815,28 @@ def _push_once(r, k, d, dist):
     ok, q_up = r.reach(start + up_, R, q)
     jaw = r.jaw(gap)
     r.move_joints(q_up if ok else q, 1.2, jaw=jaw)
+    _stop(r)                                             # first over the spot, then down: the hand swings in over the part
     r.move_line(start, R, 0.7)
+    _stop(r)                                             # straight down, then straight on: no rounded corner here
     out = r.move_line(end, R, max(0.6, (PUSH_BEFORE + dist) / PUSH_SPEED))
-    r.hold(0.2)
-    r.move_line(r.tcp() - np.r_[d * 0.012, 0.0], R, 0.4)
-    r.move_line(r.tcp() + up_, R, 0.5, w_rot=0.08)
+    _stop(r)
+    at = r.tcp_measured()                                # where a stopped part has held the hand, not where it was sent
+    short = float((end - at)[:2] @ d)
+    away = np.r_[at[:2] - d * 0.016, z]
+    r.move_line(away, R, 0.5)
+    _stop(r)                                             # clear of the part before going up
+    r.move_line(away + up_, R, 0.5, w_rot=0.08)
     r.log('push', dist_mm=round(dist * 1000, 1), az_deg=round(float(np.degrees(np.arctan2(d[1], d[0]))), 1),
           at=np.round(start[:2] + d * back, 4).tolist(), off_middle_mm=round(float(np.linalg.norm(spot - spots[0])) * 1000, 1),
-          worst_ik_mm=round(out[1] * 1000, 1))
+          worst_ik_mm=round(out[1] * 1000, 1), stopped_short_mm=round(short * 1000, 1))
     return None
+
+
+def _stop(r):
+    """Finish the motion and stand still (the smooth robot rounds the corners between moves)."""
+    if callable(getattr(r, 'flush', None)):
+        r.flush()
+    r.hold(0.15)
 
 
 def _finger_hit_closed(r, tcp, d, k):
