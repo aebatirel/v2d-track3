@@ -1,0 +1,6 @@
+Your program was not run: the pre-run check found calls that would fail (it reads the program without running it; this cost a reply, not a test or a submission).
+- line 59: r.tcp_R is not part of the robot API; did you mean r.tcp?
+- line 110: r.tcp_R is not part of the robot API; did you mean r.tcp?
+
+Send the complete corrected program.
+Budget left: 5 tests, 5 submissions, 8 replies.
