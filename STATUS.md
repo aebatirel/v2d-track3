@@ -1,6 +1,10 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-25 09:58 UTC: milestone 8 running (owner's go-ahead)
+- Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 8". Now: library v6.1 (`lib61/`) on development scenes, and a separate agent building four sealed
+  tasks in `sealed/m8_tasks/` (**do not open that folder** before v6.1 is frozen). Then 24 Gemma sessions. No rental.
+
 ## 2026-12-25 09:55 UTC: milestone 7 done; milestone 8 waits for the owner's go-ahead
 - [M] Simulation, library v6 (`docs/research/vlm-orchestrator-2026-12-22/lib6/`, frozen at 9560596d), smooth robot. My own programs on fresh scenes: 238/240; the four
   milestone-5 tasks 20, 20, 20, 19 of 20 (H18). v6 was built on these tasks: an upper bound for a model, not a prediction.

@@ -461,18 +461,38 @@ Seed blocks as before (toybox 98000, bridge 99000, stove 86000, corner 87000, ot
 ### Cost
 CPU only in this container; no model calls, nothing rented. H23 would use about as many tokens as milestone 5 (7.5M; price unconfirmed).
 
-## Milestone 8: does the model solve new tasks with library v6? (H23; PROPOSAL, nothing started, needs the owner's go-ahead)
+## Milestone 8: does the model solve new tasks with library v6.1? (H23; owner's go-ahead 2026-12-25; fixed before any milestone-8 code or run)
 Question: milestone 5's near tasks scored 0 (toybox) and 17 (bridge) of 100 and the far ones 0. Milestone 7 fixed the library and the runner on those
 tasks, so they can no longer answer whether the model gets further on a task nobody tuned for. That needs four new tasks.
 
-- **Step 0, no model calls:** fix the library faults the swap test showed (a part that lands off its place is lost; `push` can swing in at working height; refusals at
-  the carry height don't say to carry lower) and `look_held`'s error when the hand covers one side of the part (reported by the UR5e session, untested on v6), on development scenes, then the full gate and a new freeze as v6.1.
-- **Tasks:** two near, two far, built sealed by a separate agent from a brief like `m5_task_builder_brief.md`: it adds the four milestone-5 tasks to the
-  list of known ones and says nothing about the library. The folder is committed unread; v6.1 is frozen before the agent starts.
-- **Sessions:** Gemma 4 31B, task text only, protocol v3. `text_v6` (library v6.1, smooth robot, tolerant reading) and the control `text_v5r`: library v5
-  with the same robot and the same reading, so that the difference is the library alone. 4 tasks x 2 conditions x 3 sessions = 24.
-- **H24 (near):** v6 mean of the two near tasks >= 50 of 100; falsified below 20 (milestone 5 on v5: 8).
-- **H25 (the library matters):** v6 minus v5r on the near tasks >= 20 points; falsified below 5.
-- **H26 (far):** v6 mean of the far tasks >= 20; falsified at 0. A far task may need a step v6 does not have either.
-- **Cost:** about 7-8 million tokens (estimate: milestone 5 used 7.5M for 27 sessions; the v6 document is 18 % longer). The key is on a paid tier and no price
-  for this model was found, so the price is unconfirmed. No rental; CPU in this container.
+### Step 0: library v6.1 (`lib61/`; v6 stays frozen as it is), no model calls
+| known fault (results/README.md, milestone 7) | wanted |
+|---|---|
+| a part that lands off its place and touches another is cut along the wrong outline, then dropped without a word | it is found where it lies; points left over are never dropped silently |
+| `push` can come in at working height when the pose above is out of reach | it comes down from above, at a lower height if need be, or refuses |
+| a refusal at the carry height does not say to carry lower | it does, with the height that would work |
+| `look_held` takes the middle of the points it sees; the hand covers one side (reported by the UR5e session, 6-12 mm) | measured on this arm first; then the known outline of the part is fitted, not the middle of the points |
+| the dish rack is not recognised in ~2 of 100 scenes | found, if the fix does not touch other kinds |
+| the v6 document (41,300 characters) leaves less room for traces: one request may hold ~63,000 | the v6.1 document is no longer than v5's (34,700) plus 10 % |
+- Development scenes only (+100..139). **H27:** Gemma's toybox programs rep2 and rep4 (the two that lost the lid) end with the lid lost in <= 2 of 40 development scenes each
+  (counted on v6 first). Gate: the 12 programs on +100..119, each >= 19/20, total >= 236/240; then the freeze, then once fresh scenes +340..359, each >= 18/20.
+
+### The new tasks
+Two near, two far, built by a separate agent with a fresh context from `m8_task_builder_brief.md` (committed with this plan; it says nothing about the library and forbids the files that
+do). Change from the proposal: the builder works **while** I fix v6.1, as in milestone 5, not after the freeze. It never sees the library, I do not open
+its folder, and it is committed unread with a hash manifest; after the freeze I check texts and labels against the code before any model run.
+Seeds (practice / dev / final; 3, 20, 100 scenes): near 1 88000/88100/88200, near 2 89000/89100/89200, far 1 84000/84100/84200, far 2 85000/85100/85200.
+
+### Sessions
+Gemma 4 31B, task text only, protocol v3 (10 TESTs, 5 SUBMITs, at most 15 replies, best SUBMIT once on 100 final scenes). `text_v61`: library v6.1, smooth robot, tolerant
+reading. Control `text_v5r`: library v5, with the same robot, the same reading and the same common text, so that the difference is the library and its document.
+4 tasks x 2 conditions x 3 sessions = 24, queued round-robin, at most 4 at a time. A cell's score is the mean of its 3 finals.
+- **H24 (near):** v6.1 mean of the two near tasks >= 50 of 100; falsified below 20 (milestone 5 on v5: 8).
+- **H25 (the library matters):** v6.1 minus v5r on the near tasks >= 20 points; falsified below 5.
+- **H26 (far):** v6.1 mean of the far tasks >= 20; falsified at 0. A far task may need a step v6.1 does not have either.
+- My own programs on the new tasks are written only **after** the 24 sessions, to tell what the library cannot do from what the model did not do.
+- The four unseen tasks of the UR5e session stay unopened; they may serve as extras later, not here.
+
+### Cost
+About 7-8 million tokens (estimate: milestone 5 used 7.5M for 27 sessions). The key is on a paid tier and no price for this model was found, so the price is unconfirmed; the
+owner knows this and said go. No rental; CPU in this container. If the API starts refusing for billing reasons, the driver stops and I report.

@@ -6424,3 +6424,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   driverstand 19/20, bottle 15/20 (SO-101 on the same scenes 20, 19, 19, 20). Four bottle failures come from `look_held`'s `across`, 6-12 mm off.
 - Checked here: lib6 has the same `look_held` code. Added to v6's known faults and to milestone 8's step 0. Nothing changed in the frozen library.
 - Their tasks and programs (`docs/research/unseen-tasks-2026-12-25-a`, `-b` on their branch) were **not opened**, so they can still serve as held-out tasks here.
+
+## 2026-12-25 09:58 UTC — M8 started (owner: "Start milestone 8"); plan fixed before any code or run
+- `PLAN.md`, "Milestone 8": step 0 (library v6.1, `lib61/`, no model calls), four new sealed tasks, 24 Gemma sessions (`text_v61` against `text_v5r`), H24-H27.
+- Change from the proposal: the builder works while v6.1 is made, as in milestone 5, not after its freeze. It cannot see the library; I do not open its folder.
+- Brief for the builder: `m8_task_builder_brief.md` (committed before the agent starts). Seeds: 88000, 89000, 84000, 85000 blocks.
+- Cost: about 7-8M Gemma tokens (estimate), price unconfirmed, known to the owner. No rental.
