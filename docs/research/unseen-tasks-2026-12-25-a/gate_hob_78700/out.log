@@ -1,0 +1,42 @@
+seed 78701: OK  pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.0 knob_deg 89.9 hob_shift_mm 0.2 hob_turn_deg 0.0 sim_time_s 27.87
+seed 78700: OK  pan_off_mm 0.7 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.1 knob_deg 89.9 hob_shift_mm 0.1 hob_turn_deg 0.1 sim_time_s 30.4
+seed 78702: OK  pan_off_mm 0.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.0 knob_deg 90.3 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 28.31
+seed 78703: OK  pan_off_mm 0.9 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 91.2 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 31.05
+seed 78704: OK  pan_off_mm 2.9 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.8 knob_deg 90.7 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 30.6
+seed 78705: OK  pan_off_mm 1.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 90.7 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 28.7
+seed 78706: OK  pan_off_mm 1.2 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 88.8 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 28.3
+seed 78707: OK  pan_off_mm 0.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 90.5 hob_shift_mm 0.3 hob_turn_deg 0.1 sim_time_s 28.69
+seed 78708: OK  pan_off_mm 1.2 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 89.8 hob_shift_mm 0.1 hob_turn_deg 0.1 sim_time_s 29.06
+seed 78709: OK  pan_off_mm 1.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.7 knob_deg 90.3 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 29.03
+seed 78710: OK  pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.0 knob_deg 90.2 hob_shift_mm 0.0 hob_turn_deg 0.1 sim_time_s 29.45
+seed 78711: OK  pan_off_mm 1.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 88.6 hob_shift_mm 0.1 hob_turn_deg 0.1 sim_time_s 28.1
+seed 78712: OK  pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.5 knob_deg 89.6 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 30.03
+seed 78713: OK  pan_off_mm 1.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.5 knob_deg 90.7 hob_shift_mm 0.1 hob_turn_deg 0.1 sim_time_s 28.52
+seed 78714: OK  pan_off_mm 3.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.4 knob_deg 90.3 hob_shift_mm 0.0 hob_turn_deg 0.0 sim_time_s 28.88
+seed 78715: OK  pan_off_mm 2.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 91.9 hob_shift_mm 6.1 hob_turn_deg 1.8 sim_time_s 29.77
+seed 78716: OK  pan_off_mm 1.0 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.1 knob_deg 90.2 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 27.87
+seed 78717: OK  pan_off_mm 0.9 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.9 knob_deg 90.3 hob_shift_mm 0.1 hob_turn_deg 0.0 sim_time_s 27.77
+seed 78718: OK  pan_off_mm 0.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.5 knob_deg 90.7 hob_shift_mm 0.1 hob_turn_deg 0.1 sim_time_s 29.96
+seed 78719: OK  pan_off_mm 0.6 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 91.1 hob_shift_mm 0.2 hob_turn_deg 0.1 sim_time_s 28.81
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 138.3,
+ "workers": 2,
+ "config": {
+  "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/hob.py",
+  "program": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/hob_prog.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 78700
+ }
+}
