@@ -6498,3 +6498,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   (x, y, z) is wanted; `Scene.all(exclude=...)`, which does not exist; a field asked of a tuple. The pre-run check does not catch these.
   **Idea for the version after v6.1** [hypothesis]: catch them before the run; falsified if replies lost to such errors do not drop in a repeat. Nothing changed now.
 - Bottle v6.1: `reorient` refuses the 90 deg turn ("the arm cannot follow the turn here", 91-116 mm off); bottle v5r: the grasp closes on nothing or slips.
+
+## 2026-12-25 16:35 UTC — M8: 18 of 24 Gemma sessions scored (tokens so far 3.35M in, 1.02M out, price unconfirmed)
+- Same run, no aborts, frozen hashes unchanged. [M] jar complete: v6.1 99, 98, 99 (mean 98.7), v5r 98, 98, 99 (98.3). slidebox, chest and bottle: two sessions each per
+  condition, all 0/100. Running: slidebox rep3 and chest rep3 in both conditions; then bottle rep3 in both.
