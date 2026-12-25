@@ -1,0 +1,63 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure perception; scorer: {"attempts_pick":1,"sim_time_s":5.88,"block_in":false,"lid_deg":9.7}
+Trace of your run (16 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628, 'shape': 'rect', 'face_deg': 69.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "perception" done {'dt': 0.08, 'pivot': [0.1599, 0.0428, 0.0431], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (17 mm across), 17 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 carry_lower {'place': 'at', 'by_mm': 26, 'note': 'the height asked for is out of reach there'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 339.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 16.6, 'track_err_mm': None}
+t=3.5 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 61.5, 'worst_rot_deg': 85.0, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 61 mm / 85 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=4.0 let_go {'gap_mm': 42.3, 'relaxed': False}
+t=5.9 step "open_lid" done {'dt': 5.5, 'tcp': [0.1182, -0.0296, 0.0786], 'track_mm': 21.7, 'gap_mm': 42.5}
+t=5.9 step "place_cube" begins
+t=5.9 look_moving {'left_s': 0.55, 'arm_points_dropped': 25171}
+t=5.9 unexplained_points {'part': 'the lid (id 0) at (0.134, -0.036)', 'n': 1450, 'at': [0.173, -0.056]}
+t=5.9 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1339, -0.0356], 'top': 0.0696, 'length': 0.0925, 'width': 0.0577, 'n': 4905, 'knob_r': 0.0081, 'plate_top': 0.0513, 'plate_r': 0.0506, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1053, -0.1533], 'top': 0.0212, 'length': 0.0221, 'width': 0.0209, 'n': 424, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.9 step "place_cube" FAILED: perception {'dt': -0.0, 'tcp': [0.0424, 0.117, 0.1364], 'track_mm': 4.4, 'gap_mm': 26.5}
+```
+
+Practice scene 2: failure perception; scorer: {"attempts_pick":1,"sim_time_s":5.63,"block_in":false,"lid_deg":15.7}
+Trace of your run (15 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'blue', 'center': [0.1234, -0.04], 'top': 0.0461, 'length': 0.092, 'width': 0.0629, 'n': 4895, 'knob_r': 0.0075, 'plate_top': 0.0415, 'plate_r': 0.0659, 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.1098], 'top': 0.0232, 'length': 0.0273, 'width': 0.0246, 'n': 391, 'shape': 'square', 'face_deg': 22.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15606}
+t=0.4 step "perception" done {'dt': 0.08, 'pivot': [0.1535, 0.0363, 0.0415], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (15 mm across), 14 mm deep, over its middle: it hangs level (risk 0.1 of 1)'}
+t=0.4 carry_lower {'place': 'at', 'by_mm': 22, 'note': 'the height asked for is out of reach there'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 338.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.2 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 15.0, 'track_err_mm': None}
+t=3.2 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 54.5, 'worst_rot_deg': 85.0, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 55 mm / 85 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.7 let_go {'gap_mm': 40.6, 'relaxed': False}
+t=5.6 step "open_lid" done {'dt': 5.25, 'tcp': [0.1167, -0.0373, 0.0993], 'track_mm': 1.1, 'gap_mm': 40.9}
+t=5.6 step "place_cube" begins
+t=5.6 look_moving {'left_s': 0.58, 'arm_points_dropped': 25696}
+t=5.6 see {'n': 4, 'parts': [{'id': 3, 'kind': 'wall', 'color': 'black', 'center': [0.1327, -0.0414], 'top': 0.0565, 'length': 0.0974, 'width': 0.0117, 'n': 1049, 'shape': 'rect', 'face_deg': 66.0, 'sym_deg': 180}, {'id': 4, 'kind': 'wall', 'color': 'blue', 'center': [0.1211, -0.0376], 'top': 0.0565, 'length': 0.0967, 'width': 0.0113, 'n': 711, 'shape': 'rect', 'face_deg': 67.0, 'sym_deg': 180}, {'id': 1, 'kind': 'wall', 'color': 'blue', 'center': [0.1446, -0.0472], 'top': 0.0565, 'length': 0.0948, 'width': 0.0134, 'n': 3483, 'shape': 'rect', 'face_deg': 66.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1426, 0.1107], 'top': 0.0244, 'length': 0.0271, 'width': 0.0236, 'n': 399, 'shape': 'square', 'face_deg': 19.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.6 step "place_cube" FAILED: perception {'dt': -0.0, 'tcp': [0.0497, 0.1125, 0.1339], 'track_mm': 4.4, 'gap_mm': 26.4}
+```
+
+Practice scene 3: failure perception; scorer: {"attempts_pick":1,"sim_time_s":5.74,"block_in":false,"lid_deg":18.6}
+Trace of your run (15 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1277, -0.0469], 'top': 0.056, 'length': 0.0931, 'width': 0.0594, 'n': 4933, 'knob_r': 0.0073, 'plate_top': 0.0449, 'plate_r': 0.0636, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1176, 0.0571], 'top': 0.024, 'length': 0.0264, 'width': 0.0237, 'n': 412, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15605}
+t=0.4 step "perception" done {'dt': 0.08, 'pivot': [0.1589, 0.0301, 0.0449], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 grip {'kind': 'lid', 'how': 'by its knob (15 mm across), 15 mm deep, over its middle: it hangs level (risk 0.0 of 1)'}
+t=0.4 carry_lower {'place': 'at', 'by_mm': 26, 'note': 'the height asked for is out of reach there'}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': 338.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None}
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 14.7, 'track_err_mm': None}
+t=3.3 reorient {'ok': False, 'angle_deg': 90.0, 'worst_ik_mm': 58.4, 'worst_rot_deg': 84.3, 'why': "the arm cannot follow the turn of 90 deg here: it misses the path by 58 mm / 84 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.8 let_go {'gap_mm': 40.3, 'relaxed': False}
+t=5.7 step "open_lid" done {'dt': 5.36, 'tcp': [0.1227, -0.0449, 0.1026], 'track_mm': 1.1, 'gap_mm': 40.5}
+t=5.7 step "place_cube" begins
+t=5.7 look_moving {'left_s': 0.61, 'arm_points_dropped': 26473}
+t=5.7 see {'n': 4, 'parts': [{'id': 3, 'kind': 'wall', 'color': 'black', 'center': [0.1335, -0.0475], 'top': 0.0615, 'length': 0.098, 'width': 0.0115, 'n': 961, 'shape': 'rect', 'face_deg': 64.0, 'sym_deg': 180}, {'id': 4, 'kind': 'wall', 'color': 'brown', 'center': [0.1242, -0.0429], 'top': 0.0615, 'length': 0.0975, 'width': 0.0102, 'n': 471, 'shape': 'rect', 'face_deg': 62.0, 'sym_deg': 180}, {'id': 1, 'kind': 'wall', 'color': 'brown', 'center': [0.1446, -0.0526], 'top': 0.0615, 'length': 0.0967, 'width': 0.0124, 'n': 3830, 'shape': 'rect', 'face_deg': 64.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1175, 0.0568], 'top': 0.0243, 'length': 0.0269, 'width': 0.0241, 'n': 416, 'shape': 'square', 'face_deg': 22.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.7 step "place_cube" FAILED: perception {'dt': -0.0, 'tcp': [0.0576, 0.1104, 0.1362], 'track_mm': 4.4, 'gap_mm': 26.8}
+```
+Budget left: 8 tests, 5 submissions, 12 replies.

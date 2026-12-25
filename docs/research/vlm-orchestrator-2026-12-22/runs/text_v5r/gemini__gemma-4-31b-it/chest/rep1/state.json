@@ -41,6 +41,54 @@
     "unreachable",
     "unreachable"
    ]
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 16275,
+    "completion_tokens": 5225,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3981
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 149.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 60: name locals is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 14280,
+    "completion_tokens": 3945,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2489
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 112.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "unreachable",
+    "unreachable",
+    "unreachable"
+   ]
   }
  ],
  "started": "2026-12-25 11:14:04",
@@ -48,6 +96,6 @@
   "repo": "24a74b23",
   "kit": "86b9dcc"
  },
- "tests": 1,
+ "tests": 2,
  "submits": 0
 }
