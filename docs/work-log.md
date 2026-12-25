@@ -6334,3 +6334,20 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Last two causes in the corner: a crooked box's near corner stood under one finger's landing spot, and the push was planned 3 cm too far
   (from the far corner instead of from the box lined up); then `push` polished 4.7 mm at one wall and never started on the other.
 - Left before the freeze: look_held fix for the slotted plate, grips scored and explained, API_v6.md, runner condition `text_v6`, regressions.
+
+## 2026-12-25 08:19 UTC — M7: grips explained, runner condition text_v6, slot and surface fixes (simulation)
+
+- lib6: `grips(part)` lists the ways to hold a part with depth, lever, risk (0-1) and a reason; `pick_for` logs a `grip` event
+  with it. Geometry only (no weight, friction, cracks). The default choice of grip is unchanged.
+- lib6 regression found and fixed: `_surface` read the dish rack's floor as a tabletop (94119). Racks, open boxes and tops walled
+  at the edge are now left alone. First looks of v5 and v6 agree on 24 dev scenes of each of 9 tasks except 3 sorter scenes, where
+  a hole's wall was read as a coloured mark; fixed (a mark must lie at the top's height).
+- Rack 94100..119, `programs6/rack.py`, before the surface fix: 19/20 (miss: 94119).
+- Runner: condition `text_v6` (library v6, `API_v6.md`, `specs6/common6.md`, smooth robot through `run_trials6.py`, `reply7.py`
+  reads the reply; no ACTION line = TEST). Older conditions keep their code path. Checked offline with a stand-in for the model
+  (`probes/fake_runner7.py`, no API call): 4 awkward replies handled as intended.
+- New probe `probes/primitives7.py` (uses beyond the four tasks): `turn(angle=)` 2/2 within 1.4 deg. `push(to=)`: plate 3/3 (1.7-5.1 mm),
+  tower block 2/3 (4.1 and 11.5 mm; one 'unreachable' 13 mm short), cup 0/3 (knocked over or lost: too tall), big corner box 0/3
+  ('unreachable'). So a push of a part over 5.5 cm tall will be refused with the reason, and the box case needs a look.
+- Running: `bash gates7.sh dev1 100` (12 programs, 20 dev scenes each, 4 lanes, this container), output `results/m7/*_dev1`; so far
+  tower 20/20, rack 20/20.

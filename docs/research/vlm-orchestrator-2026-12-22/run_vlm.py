@@ -43,6 +43,7 @@ KIT = os.environ.get('V2D_DEMO', '/home/user/aebatirel/so101-home/v2d_demo')
 sys.path[:0] = [f'{KIT}/llm_test', KIT]
 import check_program                                   # noqa: E402
 import precheck                                        # noqa: E402
+import reply7                                                  # noqa: E402
 from run_llm import MAX_TOKENS, TIME_LIMIT, WALL_LIMIT, _from_gemini, _program_frames, extract_code, slug  # noqa: E402
 from run_llm2 import (GEMINI_GAP_S, MAX_REPLIES, MAX_SUBMITS, MAX_TESTS, N_DEV, N_FINAL, N_PRACTICE,  # noqa: E402
                       TRACE_LINES, budget_line, compact_messages, feedback_submit, feedback_test, history_line,
@@ -68,7 +69,8 @@ M5_TASKS = {'toybox', 'bridge', 'stove', 'corner'}
 NEW_TASKS = M4_TASKS | M5_TASKS                   # task modules outside the kit: run_trials4.py, sk = {}
 SEALED_DIR = {**{t: SEALED4 for t in M4_TASKS}, **{t: SEALED5 for t in M5_TASKS}}
 SPEC_DIR = {**{t: 'specs4' for t in M4_TASKS}, **{t: 'specs5' for t in M5_TASKS}}     # else specs3
-COMMON_DIR = {'common.md': 'specs3', 'common_video_goal.md': 'specs3', 'common4.md': 'specs4', 'common5.md': 'specs5'}
+COMMON_DIR = {'common.md': 'specs3', 'common_video_goal.md': 'specs3', 'common4.md': 'specs4', 'common5.md': 'specs5',
+              'common6.md': 'specs6'}
 # condition: (task spec, sk mode, common part)
 CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.md', 'no_task_name', 'common.md'),
          'video': ('{task}_video_only.md', None, 'common.md'),
@@ -76,11 +78,15 @@ CONDS = {'text': ('{task}.md', 'full', 'common.md'), 'video_sk': ('{task}_video.
          'text_v32': ('{task}.md', 'full', 'common.md'),    # milestone 3: as text, on library v3.2
          'text_v4': ('{task}.md', 'full', 'common4.md'),    # milestone 4: as text, on library v4
          'text_v5': ('{task}.md', 'full', 'common5.md'),    # milestone 5: as text, on library v5
-         'text_v4c': ('{task}.md', 'full', 'common4.md')}   # milestone 5: the v4 control (text_v4 + pre-run check)
+         'text_v4c': ('{task}.md', 'full', 'common4.md'),   # milestone 5: the v4 control (text_v4 + pre-run check)
+         'text_v6': ('{task}.md', 'full', 'common6.md')}    # milestone 7: library v6, smooth robot, reply7's reading
 LIBS = {'text_v4': ('lib4', 'lib4/API_v4.md', 'API_v4.md'),   # (module, doc, its name); other conditions: v3
         'text_v5': ('lib5', 'lib5/API_v5.md', 'API_v5.md'),
-        'text_v4c': ('lib4', 'lib4/API_v4.md', 'API_v4.md')}
-PRECHECK = {'text_v5', 'text_v4c'}                # conditions that run the pre-run check against their library
+        'text_v4c': ('lib4', 'lib4/API_v4.md', 'API_v4.md'),
+        'text_v6': ('lib6', 'lib6/API_v6.md', 'API_v6.md')}
+PRECHECK = {'text_v5', 'text_v4c', 'text_v6'}     # conditions that run the pre-run check against their library
+SMOOTH = {'text_v6'}                              # conditions on the smooth robot (run_trials6.py, every task through harness4)
+READ7 = {'text_v6'}                               # conditions whose replies reply7 reads: a misplaced ACTION line costs nothing
 LIB_V3 = ('lib3', 'lib3/API_v3.md', 'API_v3.md')
 HIDE_JUDGE = {'video_goal'}
 FRAMES = {'mug': 'frames/ep11_cam_a', 'lid': 'frames/ep2_cam_a', 'pour': 'frames/ep21_cam_a',
@@ -241,7 +247,18 @@ def queued_post(model, body, tokens, gap=GEMINI_GAP_S):
 
 
 
-def run_trials(task, program, seed0, n, out):
+def run_trials(task, program, seed0, n, out, cond=None):
+    if cond in SMOOTH:
+        path = f'{SEALED_DIR[task]}/{task}.py' if task in NEW_TASKS else f'kit:{task}'
+        cmd = [PY, f'{HERE}/run_trials6.py', '--robot', 'smooth', '--task', path, '--program', os.path.abspath(program),
+               '--n', str(n), '--seed0', str(seed0), '--workers', str(min(4, n)), '--out', out, '--api', 'v2',
+               '--time_limit', str(TIME_LIMIT), '--wall_limit', str(WALL_LIMIT)]
+        env = dict(os.environ, MUJOCO_GL='egl', PYTHONDONTWRITEBYTECODE='1')
+        with open(out + '.log', 'w') as lf:
+            p = subprocess.run(cmd, cwd=HERE, env=env, stdout=lf, stderr=subprocess.STDOUT,
+                               timeout=n * WALL_LIMIT / min(4, n) + 600)
+        res = [json.loads(l) for l in open(f'{out}/trials.jsonl')] if os.path.exists(f'{out}/trials.jsonl') else []
+        return sorted(res, key=lambda x: x['seed']), p.returncode
     if task in NEW_TASKS:                              # outside the kit: harness4 via run_trials4 (same robot API)
         cmd = [PY, f'{HERE}/run_trials4.py', '--task', f'{SEALED_DIR[task]}/{task}.py', '--program', os.path.abspath(program),
                '--n', str(n), '--seed0', str(seed0), '--workers', str(min(4, n)), '--out', out, '--api', 'v2',
@@ -388,7 +405,7 @@ def dev(a):
     sd = SEEDS[a.task]
     state = dict(model=a.model, task=a.task, cond=a.cond, rep=a.rep, protocol='v3 (v2b loop)',
                  seeds=dict(sd, n_practice=N_PRACTICE, n_dev=N_DEV), frames=frames and [f[1] for f in frames],
-                 library=LIBS.get(a.cond, LIB_V3)[0], replies=[], started=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 library=LIBS.get(a.cond, LIB_V3)[0], robot='smooth' if a.cond in SMOOTH else 'kit', replies=[], started=time.strftime('%Y-%m-%d %H:%M:%S'),
                  code_version=dict(repo=_rev(HERE), kit=_rev(KIT)))
     json.dump(first, open(f'{out}/prompt.json', 'w'), indent=1)
     tests = submits = 0
@@ -411,13 +428,17 @@ def dev(a):
         text = msg.get('content') or ''
         finish = resp['choices'][0].get('finish_reason')
         usage = resp.get('usage', {})
-        code = extract_code(text)
-        asked = parse_action(text)
+        if a.cond in READ7:
+            code, asked, read_notes = reply7.parse(text)
+        else:
+            code, asked, read_notes = extract_code(text), parse_action(text), []
         rep = dict(reply=k, usage=usage, finish=finish, wall_s=resp['_wall_s'], provider=resp.get('provider'),
                    action_asked=asked)
         if shortened:
             rep['request_shortened'] = shortened
-        note, fb_lines, lines = '', None, nl['test']
+        note, fb_lines, lines = ''.join(f'{x}\n' for x in read_notes), None, nl['test']
+        if read_notes:
+            rep['read_notes'] = read_notes
         if code is None and finish == 'length':
             fb = (f'Your reply was cut off at the output limit ({MAX_TOKENS} tokens; reasoning counts toward it) '
                   'before it contained a complete program. Reason more briefly and reply with the complete program '
@@ -439,10 +460,12 @@ def dev(a):
                 except Exception as e:                  # the check must never be the failure
                     rep['precheck_error'] = f'{type(e).__name__}: {e}'[:300]
                 rep['precheck'] = pv
-            action = asked or 'SUBMIT'
+            action = asked or ('TEST' if a.cond in READ7 and tests < MAX_TESTS else 'SUBMIT')
             if action == 'TEST' and tests >= MAX_TESTS:
-                action, note = 'SUBMIT', 'No tests left, so this was run as a SUBMIT.\n'
+                action, note = 'SUBMIT', note + 'No tests left, so this was run as a SUBMIT.\n'
             rep['action'] = action
+            if a.cond in READ7:
+                v, pv = reply7.explain(v), reply7.explain(pv)
             if v:
                 fb = ('Your program was not run: it failed the static check.\n' +
                       '\n'.join(f'- {x}' for x in v) + '\n\nSend the complete corrected program.')
@@ -455,7 +478,7 @@ def dev(a):
             elif action == 'TEST':
                 tests += 1
                 res, rc = run_trials(a.task, wrap(path) if hide else path, sd['practice'], N_PRACTICE,
-                                     f'{out}/test_{k}')
+                                     f'{out}/test_{k}', a.cond)
                 rep.update(success=sum(r['success'] for r in res), n=len(res), returncode=rc,
                            failures=[r['failure'] for r in res])
                 if hide:
@@ -465,7 +488,7 @@ def dev(a):
                 fb = fb_lines(lines)
             else:
                 submits += 1
-                res, rc = run_trials(a.task, wrap(path) if hide else path, sd['dev'], N_DEV, f'{out}/dev_{k}')
+                res, rc = run_trials(a.task, wrap(path) if hide else path, sd['dev'], N_DEV, f'{out}/dev_{k}', a.cond)
                 ok = sum(r['success'] for r in res)
                 rep.update(success=ok, n=len(res), returncode=rc,
                            failures={l: sum(r['failure'] == l for r in res if not r['success'])
@@ -510,7 +533,7 @@ def final(a):
     if os.path.exists(f'{a.run}/final'):
         raise SystemExit('final already run: fresh seeds are scored once')
     prog = f'{a.run}/program_{state["best_reply"]}.py'
-    res, rc = run_trials(state['task'], prog, SEEDS[state['task']]['final'], N_FINAL, f'{a.run}/final')
+    res, rc = run_trials(state['task'], prog, SEEDS[state['task']]['final'], N_FINAL, f'{a.run}/final', state['cond'])
     k = sum(r['success'] for r in res)
     state['final'] = dict(success=k, n=len(res), returncode=rc, program=os.path.basename(prog),
                           failures={l: sum(r['failure'] == l for r in res if not r['success'])

@@ -629,6 +629,7 @@ def _plate_box(P, k):
 SURF_MIN, SURF_TOP = 0.07, 0.07     # m: a flat top at least this wide both ways, at most this high, is searched
 SURF_SHARE = 0.55         # ... if at least this share of its outline is at one height
 SURF_CELL = 0.002
+SURF_WALLED = 0.35        # raised share of the outer 8 mm: more is a wall round it
 RAISED = 0.0045           # m above the top: a raised thing (averaged over 3 x 3 cells); lower ones are flat patches
 MARK_MIN = 12             # cells (of 4 mm2 / 1): the smallest patch or raised thing
 KNOB_R, KNOB_RISE = 0.024, 0.028    # m: a knob is at most this big
@@ -656,6 +657,8 @@ def _surface(o, rgb):
     colour, each with on = the slab."""
     P = o['P']
     if o['length'] < SURF_MIN or o['width'] < SURF_MIN or len(P) < 800:
+        return None
+    if _rack(o) is not None or _open_box(o) is not None:     # the floor between walls is no table top
         return None
     h, e = np.histogram(P[:, 2], bins=np.arange(0.006, 0.2, 0.001))
     h = np.convolve(h, np.ones(3), 'same')
@@ -691,6 +694,10 @@ def _surface(o, rgb):
     chroma = np.linalg.norm(RGB / np.maximum(RGB.sum(axis=2, keepdims=True), 30.0) - base / max(base.sum(), 30.0), axis=2)
     other = ((bright < 0.45) | (chroma > 0.10)) & (cnt > 0)
     up = (Z - h0 > RAISED) & (cnt > 0)
+    edge = np.ones(n, bool)
+    edge[4:-4, 4:-4] = False
+    if up[edge].sum() > SURF_WALLED * edge.sum():        # walls round it: a container
+        return None
     vivid = up & (chroma > 0.10)                 # a coloured spot against a knob: a patch, unless it is the thing itself
     big = [c for c in _near_components(up) if len(c) >= MARK_MIN]
     out, taken = [], np.zeros(n, bool)
@@ -720,7 +727,7 @@ def _surface(o, rgb):
         if (m & near).sum() > 0.5 * m.sum() and np.nanmedian(chroma[m]) < 0.10:   # the shadow or foot of a raised thing
             continue
         k = inside & m[ia, ib]
-        if k.sum() < 8:
+        if k.sum() < 8 or np.median(P[k, 2]) < h0 - 0.0015:                    # (below the top: the wall of a hole)
             continue
         Q = P[k]
         b_ = _blob(Q)
@@ -1687,6 +1694,83 @@ def _neighbour_cost(turn, down, here, there, more=None):
     return check
 
 
+JAW_WIDEST = 0.074         # m: the widest part the jaws close on with room to come down beside it
+FINGER_UNDER = 0.016       # m: the free height a finger needs to get under a rim (its thickness and the arm's sag)
+
+
+def grips(part):
+    """v6: the ways to hold a part from above, the safest first: a list of Rec(at (what pick_for's at= takes; None: not
+    possible), ok, deep (m of the pads' height that touch the part), lever (m from the grip to the part's middle, across
+    the closing direction), risk (0 = safe, 1 = likely to slip or swing), why (one sentence)). pick_for(at='auto') takes
+    the first one that is ok. Geometry only: weight, friction, cracks and bending are not seen by the camera."""
+    _part(part)
+    out = []
+
+    def add(at, ok, deep, lever, why, more=0.0):
+        risk = 1.0 if not ok else float(np.clip(max(0.0, 1.0 - deep / 0.016) * 0.5 + abs(lever) / 0.06 * 0.7 + more, 0.0, 1.0))
+        out.append(Rec(at=at if ok else None, ok=bool(ok), deep=float(max(0.0, deep)), lever=float(lever), risk=round(risk, 2),
+                       why=why))
+
+    def depth(at):
+        _, _, top, floor, ref, z = _grip(part, at)
+        z = grasp_z(top, floor) if z is None else z
+        z = max(z, floor + PAD_HALF_H + 0.003)               # the fingertips stay off the table
+        return float(min(top - (z - PAD_HALF_H), 2 * PAD_HALF_H))
+    if part.kind in ('mark', 'wall'):
+        return [Rec(at=None, ok=False, deep=0.0, lever=0.0, risk=1.0, why=f'a {part.kind} cannot be picked up')]
+    if part.kind == 'disc':
+        d = part.disc
+        R = float(d['radius'])
+        add('edge', True, HOOK + 0.006, 0.0, f'across the brim, one finger in the well and one outside, {R * 100:.1f} cm from '
+            f'the middle: lying flat, the weight pulls the brim down between the fingers; so stand it up while lifting '
+            f'(place_in_gap does that first): then the brim lies on the lower finger and the weight hangs straight below it, '
+            f'and it cannot slide out downwards', more=0.1)
+        gap = max(0.0, float(d.get('brim_top', part.top)) - 0.003)
+        add('under', False, 0.0, 0.0, f'a finger under the rim: not from the table: {gap * 1000:.0f} mm are free under the brim, a '
+            f'finger needs {FINGER_UNDER * 1000:.0f} mm')
+        return sorted(out, key=lambda g: g.risk)
+    if part.kind == 'lid':
+        k = part.knob
+        dp = depth('auto')
+        add('auto', True, dp, 0.0, f'by its knob ({2 * k["radius"] * 1000:.0f} mm across), {dp * 1000:.0f} mm deep, over its '
+            f'middle: it hangs level')
+        return out
+    if part.kind == 'cup':
+        w = 2 * float(part.rim['outer'])
+        ok = w <= JAW_WIDEST
+        for at, text in (('auto', 'across its body at half its height'), ('rim', 'across its body just under the rim')):
+            dp = depth(at)
+            add(at, ok, dp, 0.0, f'{text}, {dp * 1000:.0f} mm deep, over its middle: it does not swing' if ok else
+                f'{w * 100:.1f} cm across: wider than the jaws ({JAW_WIDEST * 100:.1f} cm)', more=0.0 if at == 'auto' else 0.05)
+        return sorted(out, key=lambda g: g.risk)
+    _, w, top, _, _, _ = _grip(part, 'auto')
+    long_ = float(part.length)
+    if part.kind == 'tray' or w > JAW_WIDEST:
+        add('auto', part.kind != 'tray' and w <= JAW_WIDEST, 0.0, 0.0, f'{w * 100:.1f} cm across: '
+            + ('wider than the jaws' if w > JAW_WIDEST else 'a container, not to be carried; the jaws open')
+            + f' ({JAW_WIDEST * 100:.1f} cm): ' + ('move it with push()' if part.kind == 'block' else 'it stays where it is'))
+        return out
+    for at, text in (('auto', 'across its two long sides at its middle' if long_ > 1.3 * w else 'across two sides at its middle'),
+                     ('top', 'the same, higher up')):
+        dp = depth(at)
+        tip = '; only the fingertips hold it: lift it slowly and keep it level' if dp < TIP_TOUCH else ''
+        add(at, True, dp, 0.0, f'{text}, {dp * 1000:.0f} mm deep: the weight is right under the grip, it does not swing{tip}',
+            more=0.0 if at == 'auto' else 0.05)
+    return sorted(out, key=lambda g: g.risk)
+
+
+def _grip_note(part, at):
+    """One sentence for the log: how pick_for holds this part, and how sure that is."""
+    try:
+        gs = grips(part)
+        if part.kind == 'disc':
+            at = 'edge'
+        g = next((g for g in gs if g.at == at), None) or next((g for g in gs if g.ok), None)
+        return None if g is None else f'{g.why} (risk {g.risk:.1f} of 1)'
+    except Exception:                                     # a note must never be the failure
+        return None
+
+
 def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_above=None, **grab_kw):
     """Grasp `part` so that the whole of `place` is reachable with the same grasp, with retries.
     at: 'rim'/'top'/'high' (pads near the top, as a person grasping a cup at its rim) or 'mid'/'auto' (mid-height).
@@ -1725,6 +1809,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         if why is not None:
             r.log('refusal', what='pick_for', label=str(why), detail=why.detail)
             return None, why
+    r.log('grip', kind=part.kind, how=_grip_note(part, at))       # v6: said in words, for whoever reads the log
     state, tips = dict(part=part, plan=None), []
 
     def find(attempt):
@@ -2858,6 +2943,8 @@ SEAT_ABOVE_SEEN = 0.004            # ... when the lowest point is measured
 STEP_OFF = 0.004                   # after opening: the inner pad this far down off the part
 BACK_OUT = 0.045                   # ... then this far back towards the base
 MAX_LEAN_FIX = 0.45                # rad: a larger measured lean is not trusted
+ACROSS_MAX = 0.03                  # m: nor a part this far off across the gap (v6)
+HAND_CLEAR = 0.002                 # v6: m between the hand and the rack when letting go
 
 
 def _edge_plan(r, p, attempt, check=None, later=(), toward=None):
@@ -2927,24 +3014,45 @@ class GapPlace:
         order = self._order()
 
         def check(plan):
-            for i in order:                                   # the farthest free gap the hand can reach
+            # v6: the farthest free gap the hand can reach *and* where, letting go at the seat, it stays clear of the
+            # rack's walls and fins; if it is clear at none, the one with the most room
+            best = None
+            for i in order:
                 ok, q = True, plan.q_at
                 a_rel = float(wrap(plan.az - np.arctan2(plan.closed_at[1], plan.closed_at[0])))
                 for tcp, R in self._poses(i, plan.ref_local, a_rel, p):
                     ok_i, q = r.reach(tcp, R, q)
                     ok &= ok_i
                 if ok:
-                    return True, 0.0, dict(gap=i)
-            return False, 0.0, dict(gap=None)
+                    q = np.array(q, float)
+                    q[5] = r.jaw(plan.gap_open)
+                    room = self._room(r.hand_points(q))
+                    if room >= HAND_CLEAR:
+                        return True, 0.0, dict(gap=i, room_mm=round(room * 1000, 1))
+                    if best is None or room > best['room']:
+                        best = dict(gap=i, room=room, room_mm=round(room * 1000, 1))
+            return best is not None, 0.0, dict(gap=None) if best is None else best
 
         plan = _edge_plan(r, p, attempt, check=check)
         plan.info.update(part_P=np.vstack([p.P, np.c_[p.P[:, :2], np.zeros(len(p.P))]]), turn=0.0, height=p.top,
                          target=self.xy)
         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason, place=self.name,
-              gap=plan.info.get('gap'), az_deg=round(float(np.degrees(plan.az)), 1))
+              gap=plan.info.get('gap'), room_mm=plan.info.get('room_mm'), az_deg=round(float(np.degrees(plan.az)), 1))
         if plan.ok:
             self._transit(r, plan)
         return plan
+
+    def _room(self, H):
+        """How far the hand's points H stay above the rack under them (m; 1.0 if none is over it)."""
+        k = self.holder.rack
+        d = H[:, :2] - np.asarray(k['center'], float)
+        a, b = np.abs(d @ np.asarray(k['u'], float)), np.abs(d @ np.asarray(k['v'], float))
+        L, W = k['length'] / 2, k['width'] / 2
+        over = (a < L + 0.004) & (b < W + 0.004)
+        if not over.any():
+            return 1.0
+        wall = (a > L - 0.010) | (b > W - 0.010)
+        return float((H[over, 2] - np.where(wall[over], k['wall_top'], k['fin_top'])).min())
 
     def _transit(self, r, plan):
         """From home the pan swings across the rack's direction; swing first at a radius inside the rack's near
@@ -2967,6 +3075,10 @@ class GapPlace:
         if i is None:
             return 'unreachable'
         P_bg = r.look(VIEW)[1]                            # the rack and the parts in it, with nothing over them
+        try:                                              # v6: ... and what the arm hides now, from the last look
+            P_bg = np.vstack([P_bg, _BACKGROUND.get(r, P_bg[:0])])
+        except TypeError:
+            pass
         p_part = held.plan.info['part']
         D = 2 * p_part.radius
         carry_z, hover_z, seat_z = self.heights(p_part)
@@ -3002,9 +3114,15 @@ class GapPlace:
         z_low = None
         for look_i in range(2 if self.look else 0):
             m = look_held(r, held, sc, u, P_bg, box=(0.045, p_part.radius + 0.015), z_min=k['fin_top'] - 0.005)
+            if m is not None and (abs(m.lean) > MAX_LEAN_FIX or abs(m.across) > ACROSS_MAX):
+                r.log('look_held_again', lean_deg=round(float(np.degrees(m.lean)), 1), across_mm=round(m.across * 1000, 1))
+                r.hold(0.4)                               # v6: that is not the part: look once more, else leave it as it hangs
+                m = look_held(r, held, sc, u, P_bg, box=(0.045, p_part.radius + 0.015), z_min=k['fin_top'] - 0.005)
+                if m is not None and (abs(m.lean) > MAX_LEAN_FIX or abs(m.across) > ACROSS_MAX):
+                    m = None
             if m is None:
                 break
-            d_th = float(np.clip(m.lean, -MAX_LEAN_FIX, MAX_LEAN_FIX))
+            d_th = float(m.lean)
             t_ax = np.array([-np.sin(np.arctan2(ph[1], ph[0])), np.cos(np.arctan2(ph[1], ph[0])), 0.0])
             Q2 = r.tcp() + (m.Q - r.tcp()) @ rot(t_ax, -d_th).T          # what the change of pitch does to it
             m2 = _fit_front(Q2, sc, u, v, r.tcp()[2]) or m
@@ -3997,7 +4115,7 @@ def _turn_once(r, k, delta, first=True):
 
 
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
-                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'push', 'gap_to', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
+                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'push', 'gap_to', 'grips', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
                            'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']
