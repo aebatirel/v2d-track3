@@ -3,3 +3,11 @@
 [gemini/gemma-4-31b-it bottle text_v5r rep3] reply 2: calling the model
   reply 2: TEST 0/3  tokens in 14269 out 8192
 [gemini/gemma-4-31b-it bottle text_v5r rep3] reply 3: calling the model
+  reply 3: TEST 0/3  tokens in 15901 out 7459
+[gemini/gemma-4-31b-it bottle text_v5r rep3] reply 4: calling the model
+  model call refused (429, try 1, ~21048 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 48 s
+  reply 4: TEST 0/3  tokens in 20148 out 4573
+[gemini/gemma-4-31b-it bottle text_v5r rep3] reply 5: calling the model
+  reply 5: TEST 0/3  tokens in 19979 out 3741
+[gemini/gemma-4-31b-it bottle text_v5r rep3] reply 6: calling the model
+  model call refused (429, try 1, ~20895 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 46 s
