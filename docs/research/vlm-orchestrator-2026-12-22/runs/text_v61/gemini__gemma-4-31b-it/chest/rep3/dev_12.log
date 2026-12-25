@@ -1,0 +1,46 @@
+seed 84100: occupied  block_in False lid_deg 2.0 sim_time_s 13.28
+seed 84103: occupied  block_in False lid_deg 3.5 sim_time_s 13.81
+seed 84101: occupied  block_in False lid_deg 11.1 sim_time_s 12.68
+seed 84102: occupied  block_in False lid_deg -0.8 sim_time_s 13.65
+seed 84104: occupied  block_in False lid_deg -0.3 sim_time_s 13.31
+seed 84105: occupied  block_in False lid_deg 3.4 sim_time_s 13.57
+seed 84106: occupied  block_in False lid_deg 4.4 sim_time_s 13.8
+seed 84107: occupied  block_in False lid_deg -0.6 sim_time_s 14.62
+seed 84109: occupied  block_in False lid_deg 18.4 sim_time_s 13.09
+seed 84108: occupied  block_in False lid_deg -0.7 sim_time_s 13.66
+seed 84110: occupied  block_in False lid_deg 5.7 sim_time_s 13.17
+seed 84111: occupied  block_in False lid_deg -0.6 sim_time_s 13.93
+seed 84112: occupied  block_in False lid_deg 4.2 sim_time_s 13.72
+seed 84113: occupied  block_in False lid_deg -0.7 sim_time_s 13.03
+seed 84115: occupied  block_in False lid_deg 0.5 sim_time_s 13.13
+seed 84114: occupied  block_in False lid_deg 3.5 sim_time_s 14.01
+seed 84116: occupied  block_in False lid_deg 7.9 sim_time_s 13.91
+seed 84118: occupied  block_in False lid_deg 2.6 sim_time_s 12.62
+seed 84119: occupied  block_in False lid_deg -0.5 sim_time_s 12.93
+seed 84117: unreachable  block_in False lid_deg 4.0 sim_time_s 24.35
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "unreachable": 1
+ },
+ "other_failures": [
+  "occupied"
+ ],
+ "wall_s_total": 40.0,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v61/gemini__gemma-4-31b-it/chest/rep3/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}

@@ -330,6 +330,52 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 15890,
+    "completion_tokens": 5711,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4499
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 166.2,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 18: attribute .__dict__ is not allowed"
+   ],
+   "action": "SUBMIT",
+   "note": "static check failed"
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 14756,
+    "completion_tokens": 2988,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2088
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 83.1,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 20
+   }
   }
  ],
  "started": "2026-12-25 15:46:45",
@@ -338,5 +384,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 0
+ "submits": 1
 }
