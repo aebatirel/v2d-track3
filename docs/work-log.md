@@ -6294,3 +6294,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - The 6 rack failures of milestone 5 are two scenes (94231, 94243), three times each. The plate was still held at the release (gap unchanged):
   `look_held` misread the hanging plate (198 points, lean -71 deg; -17 then -22 deg) and the hand was tilted wrongly by up to 39 deg. To fix in v6.
 - Not modelled: a plate cracking or bending under the squeeze, wear, a real jaw that closes fully. Needs evidence from the real arm.
+
+## 2026-12-25 07:25 UTC — the runner reads a misplaced ACTION line (H21 holds)
+- [M] `reply7.py`: `python3 reply7.py --audit` over all 448 stored replies of milestones 1-5: 86 were refused for the ACTION line, all 86 are read
+  now; the other 362 keep their verdict (0 counter-examples). Older conditions keep the old reading.
+- Work paused between 03:00 and 07:20 UTC (the session was idle; nothing ran, nothing was rented). Next: library v6 in `lib6/`.
