@@ -38,3 +38,6 @@
   model call refused (429, try 1, ~17331 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 34 s
   reply 14: SUBMIT 0/20  tokens in 14756 out 2988
 [gemini/gemma-4-31b-it slidebox text_v5r rep3] reply 15: calling the model
+  model call refused (429, try 1, ~17812 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 36 s
+  reply 15: SUBMIT 0/20  tokens in 15741 out 4900
+done: 10 tests, 2 submissions, best reply 15

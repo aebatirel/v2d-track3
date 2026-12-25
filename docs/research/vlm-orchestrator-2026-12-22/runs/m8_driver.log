@@ -79,3 +79,7 @@
 2026-12-25T17:00:41Z final slidebox text_v61 rep3: start
 2026-12-25T17:02:50Z final slidebox text_v61 rep3: 0/100 {'unreachable': 100}
 2026-12-25T17:02:50Z dev bottle text_v61 rep3: start
+2026-12-25T17:16:34Z dev slidebox text_v5r rep3: done, 10 tests, 2 submits, best reply 15
+2026-12-25T17:16:34Z final slidebox text_v5r rep3: start
+2026-12-25T17:17:46Z final slidebox text_v5r rep3: 0/100 {'crash': 100}
+2026-12-25T17:17:46Z dev bottle text_v5r rep3: start

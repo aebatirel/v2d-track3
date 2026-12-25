@@ -1,0 +1,13 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 53, in run
+    p_arc = p_hinge + dist_knob_to_hinge * np.r_[-u * np.cos(theta), 0, np.sin(theta)]
+            ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (4,) 
+```
+Budget left: 0 tests, 2 submissions, 2 replies.

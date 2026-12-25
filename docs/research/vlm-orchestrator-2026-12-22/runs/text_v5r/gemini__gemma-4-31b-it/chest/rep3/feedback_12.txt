@@ -1,0 +1,87 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 18 x perception, 1 x grasp_miss, 1 x unreachable
+
+Development scene 84100: failure perception; scorer: {"attempts_pick":1,"sim_time_s":8.17,"block_in":false,"lid_deg":11.6}
+Trace of your run (16 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1277, -0.0413], 'top': 0.0576, 'length': 0.0835, 'width': 0.0596, 'n': 4282, 'knob_r': 0.0075, 'plate_top': 0.0423, 'plate_r': 0.0613}, {'id': 2, 'kind': 'block', 'center': [0.1426, 0.0603], 'top': 0.0195, 'length': 0.0227, 'width': 0.0202, 'n': 299, 'shape': 'square', 'face_deg': 28.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15494}
+t=0.4 step "initial_perception" done {'dt': 0.08, 'p_knob_shut': [0.1277, -0.0413, 0.061], 'p_knob_open': [0.1976, -0.064, 0.1344], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -17.9, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.190, -0.062, 0.198), 20.0 cm from the base and 19.8 cm high, and misses it by 73 mm / 52 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+t=0.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.190, -0.062, 0.198), 20.0 cm from the base and 19.8 cm high, and misses it by 73 mm / 52 deg'}
+t=0.4 place_aside {'ok': True, 'xy': [0.1585, 0.0538], 'dist': 0.1}
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': True, 'reason': None, 'az_deg': -17.9, 'turn_deg': 0.0}
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 14.9, 'track_err_mm': None}
+t=6.2 let_go {'gap_mm': 40.6, 'relaxed': False}
+t=8.2 step "open_lid" done {'dt': 7.79, 'tcp': [0.2641, -0.0848, 0.2067], 'track_mm': 0.6, 'gap_mm': 40.8}
+t=8.2 step "place_cube" begins
+t=8.2 look_moving {'left_s': 0.58, 'arm_points_dropped': 23473}
+t=8.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1322, -0.0426], 'top': 0.0688, 'length': 0.0841, 'width': 0.058, 'n': 4470, 'knob_r': 0.0076, 'plate_top': 0.0529, 'plate_r': 0.0446}, {'id': 2, 'kind': 'block', 'center': [0.1427, 0.0602], 'top': 0.0202, 'length': 0.0236, 'width': 0.0205, 'n': 300, 'shape': 'rect', 'face_deg': -62.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=8.2 step "place_cube" FAILED: perception {'dt': -0.0, 'tcp': [0.0585, 0.1322, 0.2102], 'track_mm': 7.3, 'gap_mm': 26.4}
+```
+
+Development scene 84105: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":36.97,"block_in":false,"lid_deg":-10.2}
+Trace of your run (53 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1374, -0.0275], 'top': 0.0631, 'length': 0.0845, 'width': 0.062, 'n': 4336, 'knob_r': 0.0082, 'plate_top': 0.0453, 'plate_r': 0.0648}, {'id': 2, 'kind': 'block', 'center': [0.0867, -0.1578], 'top': 0.0213, 'length': 0.0219, 'width': 0.0214, 'n': 447, 'shape': 'square', 'face_deg': 27.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15503}
+t=0.4 step "initial_perception" done {'dt': 0.08, 'p_knob_shut': [0.1374, -0.0275, 0.066], 'p_knob_open': [0.2105, -0.0421, 0.1405], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -11.3, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.202, -0.041, 0.204), 20.6 cm from the base and 20.4 cm high, and misses it by 65 mm / 52 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+... (28 events left out) ...
+t=22.2 place_aside {'ok': True, 'xy': [0.1796, 0.071], 'dist': 0.1}
+t=23.0 via_above {'z_mm': 94.8, 'tallest_mm': 59.8}
+t=23.0 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 356.0, 'turn_deg': 0.0}
+t=25.1 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0621, 'width_from_gap_mm': None, 'planned_width_mm': 66.1, 'track_err_mm': 36.3}
+t=25.1 pick_back_off {'attempt': 0, 'closed': False}
+t=27.0 look_moving {'left_s': 0.34, 'arm_points_dropped': 19244}
+t=27.0 see {'n': 2, 'parts': [{'id': 2, 'kind': 'block', 'center': [0.1503, -0.0226], 'top': 0.0594, 'length': 0.0399, 'width': 0.0228, 'n': 565, 'on': 1, 'shape': 'rect', 'face_deg': 30.0, 'sym_deg': 180}, {'id': 1, 'kind': 'block', 'center': [0.1629, -0.028], 'top': 0.0421, 'length': 0.0879, 'width': 0.0662, 'n': 3524, 'shape': 'rect', 'face_deg': 86.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=28.0 via_above {'z_mm': 94.4, 'tallest_mm': 59.4}
+t=28.0 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 356.0, 'turn_deg': 0.0}
+t=30.1 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0622, 'width_from_gap_mm': None, 'planned_width_mm': 66.2, 'track_err_mm': 36.1}
+t=30.1 pick_back_off {'attempt': 1, 'closed': False}
+t=32.0 look_moving {'left_s': 0.34, 'arm_points_dropped': 19122}
+t=32.0 see {'n': 2, 'parts': [{'id': 2, 'kind': 'block', 'center': [0.15, -0.0232], 'top': 0.0595, 'length': 0.0401, 'width': 0.0228, 'n': 563, 'on': 1, 'shape': 'rect', 'face_deg': 31.0, 'sym_deg': 180}, {'id': 1, 'kind': 'block', 'center': [0.1629, -0.0278], 'top': 0.0423, 'length': 0.0881, 'width': 0.0662, 'n': 3536, 'shape': 'rect', 'face_deg': 86.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=33.0 via_above {'z_mm': 94.5, 'tallest_mm': 59.5}
+t=33.0 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 356.0, 'turn_deg': 0.0}
+t=35.1 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0622, 'width_from_gap_mm': None, 'planned_width_mm': 66.2, 'track_err_mm': 36.0}
+t=35.1 pick_back_off {'attempt': 2, 'closed': False}
+t=37.0 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=37.0 step "close_lid" FAILED: grasp_miss {'dt': 14.78, 'tcp': [0.1234, -0.0252, 0.0715], 'track_mm': 21.6, 'gap_mm': 92.2}
+```
+
+Development scene 84111: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":15.45,"block_in":true,"lid_deg":110.7}
+Trace of your run (33 logged events):
+```
+t=0.3 step "initial_perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'center': [0.1332, -0.0285], 'top': 0.0606, 'length': 0.0887, 'width': 0.0631, 'n': 4663, 'knob_r': 0.0077, 'plate_top': 0.0451, 'plate_r': 0.0654}, {'id': 2, 'kind': 'block', 'center': [0.1055, 0.069], 'top': 0.0191, 'length': 0.0234, 'width': 0.0206, 'n': 291, 'shape': 'square', 'face_deg': 37.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15424}
+t=0.4 step "initial_perception" done {'dt': 0.08, 'p_knob_shut': [0.1332, -0.0285, 0.0645], 'p_knob_open': [0.2102, -0.045, 0.1432], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=0.4 pick_for {'attempt': 0, 'kind': 'lid', 'ok': False, 'reason': 'later_unreachable', 'az_deg': -12.1, 'turn_deg': 0.0, 'detail': 'over the place (at, at the carry height) is out of reach with this grasp: the hand would have to be at (0.203, -0.043, 0.207), 20.7 cm from the base and 20.7 cm high, and misses it by 63 mm / 52 deg'}
+t=0.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'later_unreachable'}
+... (8 events left out) ...
+t=8.0 see {'n': 5, 'parts': [{'id': 3, 'kind': 'block', 'center': [0.1693, -0.0347], 'top': 0.0967, 'length': 0.0918, 'width': 0.0052, 'n': 688, 'on': 4, 'shape': 'rect', 'face_deg': 77.0, 'sym_deg': 180}, {'id': 4, 'kind': 'cup', 'center': [0.2253, -0.068], 'top': 0.0849, 'length': 0.0903, 'width': 0.0074, 'n': 558, 'on': 5, 'outer_r': 0.0827, 'circ': 0.66}, {'id': 5, 'kind': 'block', 'center': [0.1847, -0.0384], 'top': 0.0627, 'length': 0.0918, 'width': 0.0042, 'n': 599, 'on': 1, 'shape': 'rect', 'face_deg': 77.5, 'sym_deg': 180}, {'id': 1, 'kind': 'block', 'center': [0.1596, -0.0321], 'top': 0.0419, 'length': 0.0895, 'width': 0.0704, 'n': 1917, 'shape': 'rect', 'face_deg': 77.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'center': [0.1052, 0.0696], 'top': 0.0196, 'length': 0.0217, 'width': 0.0206, 'n': 301, 'shape': 'square', 'face_deg': 37.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=8.0 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 37.5, 'turn_deg': 0.0}
+t=9.9 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0196, 'width_from_gap_mm': 20.1, 'planned_width_mm': 20.6, 'track_err_mm': 1.2}
+t=11.5 check_holding {'ok': True, 'gap_mm': 19.6, 'gap_at_grasp_mm': 19.6, 'margin_mm': 3.0, 'track_mm': 0.7}
+t=13.1 lower {'target': [0.1693, -0.0347, 0.007], 'drop_mm': 38.0, 'T': 1.9, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 30.6}
+t=13.1 put {'place': 'at', 'xy': [0.1693, -0.0347], 'seated': None}
+t=13.6 let_go {'gap_mm': 39.3, 'relaxed': False}
+t=15.4 step "place_cube" done {'dt': 7.41, 'tcp': [0.1402, -0.0504, 0.0604], 'track_mm': 24.7, 'gap_mm': 39.0}
+t=15.4 step "close_lid" begins
+t=15.4 look_moving {'left_s': 0.52, 'arm_points_dropped': 23689}
+t=15.4 see {'n': 1, 'parts': [{'id': 1, 'kind': 'block', 'center': [0.2207, -0.0476], 'top': 0.0906, 'length': 0.0899, 'width': 0.0293, 'n': 4065, 'shape': 'rect', 'face_deg': 78.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=15.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 348.0, 'turn_deg': 0.0, 'detail': 'the grasp itself is out of reach: the hand at (0.200, -0.043, 0.045), 20.5 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=15.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=15.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.200, -0.043, 0.045), 20.5 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=15.4 place_aside {'ok': True, 'xy': [0.1665, 0.0364], 'dist': 0.1}
+t=15.4 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 348.0, 'turn_deg': 0.0, 'detail': 'the grasp itself is out of reach: the hand at (0.200, -0.043, 0.045), 20.5 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=15.4 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=15.4 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.200, -0.043, 0.045), 20.5 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=15.4 step "close_lid" FAILED: unreachable {'dt': -0.0, 'tcp': [0.0314, 0.136, 0.1336], 'track_mm': 15.5, 'gap_mm': 27.1}
+```
+Budget left: 0 tests, 3 submissions, 3 replies.
