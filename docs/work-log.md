@@ -6299,3 +6299,15 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - [M] `reply7.py`: `python3 reply7.py --audit` over all 448 stored replies of milestones 1-5: 86 were refused for the ACTION line, all 86 are read
   now; the other 362 keep their verdict (0 counter-examples). Older conditions keep the old reading.
 - Work paused between 03:00 and 07:20 UTC (the session was idle; nothing ran, nothing was rented). Next: library v6 in `lib6/`.
+
+## 2026-12-25 08:20 UTC — library v6, first part: toybox and bridge solved on development scenes
+- Container CPU, simulation, smooth robot, `run_trials6.py`, code of this commit. My own programs (`programs6/`), development scenes (+100..+119), not fresh ones:
+  [M] toybox 20/20, bridge 20/20. Regression so far [M]: tower 10/10, sorter 8/8, lid 8/8, mug 8/8, rack 6/6.
+- Library faults found on the way (all also present in v5, and visible in Gemma's milestone-5 failures):
+  1. A thin part (plank, 10-14 mm) is held by the fingertips only; the jaw then reads up to 3 mm less than the part's width, and the library took
+     a lifted plank for a miss and put it down again (5 of 20 bridges with my program). Now squeezed and tested 3 mm deeper.
+  2. `put` carried a part straight through a standing neighbour unless the program listed it as an obstacle. Now every known part on the way counts.
+  3. The jaw opened to its full approach width inside a small box, jammed and lifted the box. Now it opens only as far as there is room.
+  4. The "look at the hanging part" routine was up to 7 mm off for a lid. New: from the plate's edges on the camera's side.
+- New in v6: memory of outlines (touching parts told apart), colours, open boxes as trays with straight sides, `place_beside`, `place_across`,
+  free spots measured from the part's outline, taken spots refused by name.

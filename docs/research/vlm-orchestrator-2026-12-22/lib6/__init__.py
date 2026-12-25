@@ -1191,7 +1191,7 @@ def place_beside(r, base, part, gap=0.03, az=None, align=True, avoid=()):
         dirs = [(0.0, _angle(az, 'az'))]
     else:
         y0 = 0.0 if yaw is None else yaw
-        dirs = [(0.0 if k % 6 == 0 and yaw is not None else 0.03, y0 + k * np.pi / 12) for k in range(24)]
+        dirs = [(0.0 if k % 6 == 0 and yaw is not None else 0.03, float(wrap(y0 + k * np.pi / 12))) for k in range(24)]
     cands = []
     for cost, a in dirs:
         pyaw = None if part.box is None or part.box['shape'] == 'round' or not align else a
@@ -1305,6 +1305,9 @@ def _azimuths(part, attempt):
     return None
 
 
+TIP_TOUCH = 0.012         # m: a part this thin (above the fingertips) is held by the tips only ...
+TIP_DEEPER = 0.003        # ... and the jaw then reads up to 3 mm less than its width: squeeze and test 3 mm deeper (a
+                          # 12 mm thick plank was lifted, taken for a miss and put down again, 5 of 20 bridges)
 HIT_COST = 400.0          # per m a finger would have to go into a neighbour (2 for 5 mm)
 
 
@@ -1369,7 +1372,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         if why is not None:
             r.log('refusal', what='pick_for', label=str(why), detail=why.detail)
             return None, why
-    state = dict(part=part, plan=None)
+    state, tips = dict(part=part, plan=None), []
 
     def find(attempt):
         p = state['part']
@@ -1423,6 +1426,10 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
             if best.ok and best.info.get('hit_grasp', 0.0) == 0.0:
                 break
         plan, turn = best, best.info['turn']
+        touch = top - (float(plan.at[2]) - PAD_HALF_H)      # how much of the pads' height touches the part
+        if touch < TIP_TOUCH:                 # v6: only the tips hold it: the jaw reads narrower than the part is
+            plan.width = max(0.004, plan.width - TIP_DEEPER)
+            tips.append(True)
         plan.info.update(target=place.target(p), height=float(top - ref[2]), part=p,
                          part_P=np.vstack([p.P, np.c_[p.P[:, :2], np.full(len(p.P), float(ref[2]))]]))
         state['plan'] = plan
@@ -1451,6 +1458,8 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         grab_kw.setdefault('close_s', 0.4)
     held, why = pick(r, find, retries=retries, tag='pick', **grab_kw)
     if why is None:
+        if tips:                              # the encoder's calibration holds for full pads only
+            held.ref_local = held.plan.ref_local.copy()
         return held, None
     plan = state['plan']
     if why == 'perception':
@@ -1470,6 +1479,22 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
     return None, Why(why, detail)
 
 
+def _on_the_way(r, held):
+    """v6: every part known to stand on the table, as obstacles for the carry: [(xy, radius, top)], each radius with
+    the held part's own size, each top with what hangs below the held part's reference point (a lid's skirt)."""
+    part = held.plan.info.get('part')
+    if part is None:
+        return []
+    own = float(np.max(np.linalg.norm(_foot(part)[0], axis=1))) + 0.008
+    below = 0.009 if part.kind == 'lid' else 0.0
+    out = []
+    for q, P in _now(r, part):
+        c = (P[:, :2].min(axis=0) + P[:, :2].max(axis=0)) / 2
+        out.append((c, float(np.percentile(np.linalg.norm(P[:, :2] - c, axis=1), 98)) + own,
+                    float(np.percentile(P[:, 2], 98)) + below))
+    return out
+
+
 def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None):
     """Carry the held part over `place` (up, across at the hover height, clear of the place's obstacles), check it
     is still held, lower it at the place's descent speed, wait `wait` s, let go, rise above the part's top and fold
@@ -1487,7 +1512,7 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
                         'if why: return why)')
     wait = _num(wait, 'wait', 0.0, 5.0, 's', '0.2-1')
     turn, xy = held.plan.info.get('turn', 0.0), held.plan.info.get('target', place.xy)
-    carry(r, held, np.r_[xy, place.hover], turn=turn, clear=place.clear)
+    carry(r, held, np.r_[xy, place.hover], turn=turn, clear=list(place.clear) + _on_the_way(r, held))
     if not check_holding(r, held)['ok']:
         r.log('refusal', what='put', label='dropped', detail='the part was no longer in the jaw after the carry')
         return Why('dropped', 'the part was no longer in the jaw after the carry (it slipped while moving)')
@@ -3190,7 +3215,7 @@ def _far_side(part, n):
 
 
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
-                           'place_on', 'place_aside', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
+                           'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
                            'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']
