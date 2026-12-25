@@ -62,6 +62,27 @@
    ],
    "action": "TEST",
    "note": "static check failed"
+  },
+  {
+   "reply": 3,
+   "usage": {
+    "prompt_tokens": 14757,
+    "completion_tokens": 4559,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2944
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 131.3,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [
+    "line 74: name locals is not allowed"
+   ],
+   "action": "TEST",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-25 14:23:54",
