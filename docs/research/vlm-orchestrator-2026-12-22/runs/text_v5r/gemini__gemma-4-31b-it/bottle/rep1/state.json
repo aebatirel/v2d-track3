@@ -377,6 +377,32 @@
     "unreachable": 15,
     "grasp_miss": 4
    }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 19476,
+    "completion_tokens": 5140,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3445
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 144.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 16,
+    "grasp_miss": 4
+   }
   }
  ],
  "started": "2026-12-25 12:30:54",
@@ -385,5 +411,21 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 2,
+ "best_reply": 15,
+ "finished": "2026-12-25 14:01:47",
+ "tokens_in": 260568,
+ "tokens_out": 83900,
+ "model_wall_s": 2358.7,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "unreachable": 76,
+   "grasp_miss": 14,
+   "perception": 10
+  }
+ }
 }
