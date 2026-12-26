@@ -2018,19 +2018,6 @@ def _round_centre(Q, c, u, v, radius, slope):
     return float(m[0]), float(m[1]), zm
 
 
-SEEN_MIN = 0.0                     # change 5 tried 0.6 (ignore looks at a mostly hidden part): worse, the readings were right; off
-
-
-def _seen_share(r, held, c, u, v, z0, z1):
-    """Share of the upright held part's front (its width, from z0 to z1) that the camera sees past the robot itself."""
-    if held is None or z1 - z0 < 0.004:
-        return None
-    part = held.plan.info.get('part')
-    half = float(part.radius) if part is not None and part.disc is not None else width_from_gap(held.grasp.gap) / 2
-    pts = [np.r_[c + v * a, z] for a in np.linspace(-0.85, 0.85, 7) * half for z in np.linspace(z0 + 0.002, z1, 6)]
-    return float(r.camera_sees(r.q, pts))
-
-
 def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VIEW):
     """Look at the part hanging in the jaws: the points new since `before` (an earlier look's points, e.g.
     scene.P_all: the background) within `box` (along `axis`, across it; m) of `near` (xy), below the jaws and above
@@ -2043,11 +2030,6 @@ def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VI
     u = u / np.linalg.norm(u)
     v = np.array([-u[1], u[0]])
     tcp = r.tcp()
-    # embodiments change 5: where the hand hides most of the part, what is left of it gives a wrong place and lean
-    seen_share = _seen_share(r, held, c, u, v, z_min, tcp[2] - LOOK_BAND)
-    if seen_share is not None and seen_share < SEEN_MIN:
-        r.log('look_held', found=False, n=0, hidden=True, seen_share=round(seen_share, 2))
-        return None
     P = r.look(roi)[1]
     Q = P[(P[:, 2] > z_min) & (P[:, 2] < tcp[2] - LOOK_BAND)]
     qu, qv = (Q[:, :2] - c) @ u, (Q[:, :2] - c) @ v
@@ -2062,7 +2044,7 @@ def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VI
         o = _round_centre(m.Q, c, u, v, rad, m.slope)
         if o is not None:
             m.update(across=o[1], front=o[0] - rad - m.slope * o[2], round=True)
-    r.log('look_held', found=m is not None, n=int(len(Q)), seen_share=None if seen_share is None else round(seen_share, 2),
+    r.log('look_held', found=m is not None, n=int(len(Q)),
           **({} if m is None else dict(lean_deg=round(float(np.degrees(m.lean)), 1),
                                         z_low_mm=round(m.z_low * 1000, 1), across_mm=round(m.across * 1000, 1), across_seen_mm=round(seen * 1000, 1),
                                         round=bool(m.get('round', False)))))
@@ -2070,7 +2052,9 @@ def look_held(r, held, near, axis, before, box=(0.045, 0.075), z_min=0.0, roi=VI
 
 
 # ---------------------------------------------------------------------- a thin part into a gap between walls
-HOOK = float(_os.environ.get('HOOK', 0.002))                       # edge pinch: the inner pad's bottom this far below the brim's top
+HOOK = 0.002                       # edge pinch: the inner pad's bottom this far below the brim's top
+HOOK_SHORT = 0.005                 # embodiments change 7: ... with pads under 2 cm tall, which lose 2 mm at the first slip
+_hook = lambda: HOOK if PAD_HALF_H >= 0.010 else HOOK_SHORT
 GRIP_DEEPER = 0.006                # the jaw target this far inside the brim's width
 APPROACH_CLEAR = 0.010
 TABLE_CLEAR = 0.015                # the part's lowest point at least this high while it is stood up
@@ -2093,8 +2077,8 @@ def _edge_plan(r, p, attempt, check=None, later=(), toward=None):
     c, R, top = np.asarray(d['center'], float), float(d['radius']), float(d['top'])
     rad_ = radial(c) if toward is None else (_xy(toward, 'toward') - c) / max(np.linalg.norm(_xy(toward) - c), 1e-9)
     az = float(np.arctan2(rad_[1], rad_[0]))
-    z_tcp = top - HOOK + PAD_HALF_H
-    rho = _wall_radius_at(d, top - HOOK)
+    z_tcp = top - _hook() + PAD_HALF_H
+    rho = _wall_radius_at(d, top - _hook())
     width = R - rho - GRIP_DEEPER
     centre = c + rad_ * (rho + width / 2)
     offs = (0, 8, -8, 15, -15) if attempt % 2 == 0 else (0, -8, 8, -15, 15)

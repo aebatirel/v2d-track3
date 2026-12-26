@@ -151,3 +151,15 @@ a joint at its end stops and the others make up for it; slowing down only where 
 the 2F-85's; grip as a force, at most 20 N per finger; pads told 2 mm short; own body removed from every look.
 Known limits not fixable there: `pour` (the palm covers the cup's mouth) and `rack` (the hand hides the plate). Expected: about 10 of
 14, so H16 (>= 12) will probably fail. Seeds: 7T720-7T739; the six 79960-79979. `bash embodiments/gate_panda.sh results/panda_gate`.
+
+## Amendment 7 (2026-12-26): the four failing Franka tasks, with library changes (owner: "Fix the four tasks")
+Written after development on the spent gate scenes (7T720-739, 79960-79979), before the gate. New library copy `lib_changed2/` (changes 1-3 kept); programs unchanged.
+- **Change 4** `reorient`: if the arm cannot make the turn, first the elbow goes elsewhere while the hand stays, or the part is spun once in place, level. **Change 5** `move_object`:
+  a turn that winds a joint to its end goes the other way round. **Change 6** `pour_plan`: grip high enough that the palm leaves 22 mm above the cup's mouth. **Change 7**: rim hook 5 mm for short pads.
+  Three more robot calls in the contract, only for arms with a spare joint: `postures`, `take_posture`, `room` (added to the kit's list of allowed calls in memory).
+- **Robot layer:** `reach` tries other elbow positions and avoids joint ends with an empty hand; palm covered with points, not corners only; pads with friction against twisting (0.005, kit pads 0.01).
+- **Falsified:** ignoring looks at a mostly hidden part (bottle got worse: the readings were right, the bottle hung crooked); rack by hook depth 2-6 mm or grip 8-20 N.
+- **Development:** pour 20/20, bottle 18/20, driverstand 17 of 19, rack 4/20.
+- **H17.** On fresh scenes (7T740-759; the six 79980-79999) pour, bottle and driverstand reach >= 18/20 on the Franka; rack does not (expected about 4/20). So 13 of 14 tasks.
+  **H18.** UR5e (smooth) and SO-101 with `lib_changed2` keep >= 18/20 on pour, bottle, driverstand, rack.
+- Commands: `bash embodiments/gate_panda2.sh results/panda_gate2 panda`, then `... control`.
