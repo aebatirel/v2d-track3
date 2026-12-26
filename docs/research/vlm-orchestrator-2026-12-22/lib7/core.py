@@ -60,6 +60,8 @@ import numpy as np
 from actions2 import *                       # noqa: F401,F403
 from actions2 import __all__ as _V2_ALL
 from actions2.skills import OPEN_EXTRA, _as_pose, point
+from actions2.watch import step as _step2
+from sim.control import min_jerk
 from actions.robot import TCP_LOCAL
 from scipy.spatial import ConvexHull as _Hull, cKDTree as _Tree
 from sim.pick_place import CAM_NOMINAL as _CAM
@@ -232,36 +234,61 @@ class Part:
         return s
 
 
+def _ids(exclude):
+    """The ids of `exclude`: a Part, an id, or a list of them (None: nothing)."""
+    ex = set()
+    for e in [exclude] if isinstance(exclude, (Part, int, np.integer)) or exclude is None else exclude:
+        if e is None:                         # v6: a part that was not found: nothing to exclude
+            continue
+        if isinstance(e, (int, np.integer)):              # v6.1: an id
+            ex.add(int(e))
+        elif isinstance(e, Part):
+            ex.add(e.id)
+        else:
+            raise TypeError(f'exclude: a Part or a list of Parts, got a {type(e).__name__} in it')
+    return ex
+
+
+_NOTE_TAKEN = ('name', 'phase', 'dt', 'failed', 'error', 'tcp', 'track_mm', 'gap_mm', 'ev', 't')
+
+
+class step(_step2):
+    """actions2's step; v7: s.note('a text') is taken too, and names the log uses itself (tcp, dt, ...) get a '_' behind them."""
+
+    def note(self, *texts, **values):
+        for x in texts:
+            self.notes[f'note_{len(self.notes)}'] = str(x)
+        super().note(**{k + '_' if k in _NOTE_TAKEN else k: v for k, v in values.items()})
+
+    def fail(self, label, *texts, **values):
+        out = super().fail(label)
+        self.note(*texts, **values)
+        if isinstance(label, Why):
+            self.notes.setdefault('detail', label.detail)
+            return label
+        return out
+
+
 class Scene:
     """What one look saw: `parts` (largest first), the raw points `P` and the image `rgb`."""
 
     def __init__(self, parts, P, rgb):
         self.parts, self.P, self.rgb = parts, P, rgb
 
-    def all(self, kind=None, color=None):
+    def all(self, kind=None, color=None, exclude=()):
         if color is not None and color not in COLORS:
             raise ValueError(f"color {color!r} is not a name see() gives; names: {', '.join(COLORS)}")
         if kind is not None and kind not in KINDS:
             raise ValueError(f"kind {kind!r} is not a kind see() gives; kinds: {', '.join(KINDS)} (see() names "
                              f"parts by shape only: a cube, a cabinet or a marker is a 'block')")
-        return [p for p in self.parts if (kind is None or p.kind == kind) and (color is None or p.color == color)]
+        ex = _ids(exclude)
+        return [p for p in self.parts if (kind is None or p.kind == kind) and (color is None or p.color == color) and p.id not in ex]
 
     def find(self, kind=None, near=None, within=None, exclude=(), color=None):
         """The largest part of that kind (any kind if None), or the nearest one to `near` (xy, or a Part) within
         `within` m. None if there is none. exclude: parts (of this look or an earlier one: a part keeps its id while
         it stays where it was) not to return."""
-        if isinstance(exclude, (Part, int, np.integer)):
-            exclude = [exclude]
-        ex = set()
-        for e in exclude:
-            if e is None:                     # v6: a part that was not found: nothing to exclude
-                continue
-            if isinstance(e, (int, np.integer)):          # v6.1: an id
-                ex.add(int(e))
-                continue
-            if not isinstance(e, Part):
-                raise TypeError(f'exclude: a list of Parts, got a {type(e).__name__} in it')
-            ex.add(e.id)
+        ex = _ids(exclude)
         c = [p for p in self.all(kind, color) if p.id not in ex]
         if near is not None:
             near = np.asarray(near.center, float) if isinstance(near, Part) else _xy(near, 'near')
@@ -1658,17 +1685,98 @@ VIA_CLEAR = 0.035                   # come in from above: the via point's TCP th
 VIA_MIN_Z = 0.088                   # ... and at least this high (the tower oracle's via height)
 
 
+# ---------------------------------------------------------------------- v7: ways round what stands there
+HAND_SKIN = 0.008         # m: the hand's surface stays this far from things on a free move
+SWING = ((0.13, 0.14), (0.12, 0.12), (0.15, 0.13), (0.11, 0.10), (0.10, 0.12))      # (m from the base axis, m high): ways past, in front of things
+TALL = 0.045              # m: what is lower is passed over by every move
+
+
+def _obstacles(r, skip=(), low=0.0):
+    """A tree of the points of everything known to stand on the table (with the space under it; a leaning lid without), or None."""
+    st = _state(r)
+    if st is None:
+        return None
+    P = [Q if q.open is not None else _columns(Q) for i, (q, Q) in st.get('now', {}).items() if i not in skip and len(Q)]
+    P = np.vstack(P) if P else np.zeros((0, 3))
+    P = P[P[:, 2] >= low]
+    return _Tree(P) if len(P) else None
+
+
+def _room(r, tree, Q):
+    """The least distance of the hand from the things in `tree` over the joint vectors Q."""
+    return 1.0 if tree is None else min(float(tree.query(r.hand_points(q)[::2])[0].min()) for q in Q)
+
+
+def _between(q0, q1, n=14):
+    q0, q1 = np.asarray(q0, float), np.asarray(q1, float)
+    return [np.r_[q0[:5] + u * (q1[:5] - q0[:5]), q0[5] if len(q0) > 5 else 0.0] for u in np.linspace(0, 1, n)]
+
+
+def _swing(r, a0, a1, rad, z, n=9):
+    """The hand's turn about the base from azimuth a0 to a1, in front of things: joint vectors, or None if out of reach."""
+    out, q = [], None
+    for a in np.linspace(a0, a1, n):
+        p = np.r_[np.cos(a) * rad, np.sin(a) * rad, z]
+        ok, q = r.reach(p, topdown_R(a + np.pi / 2), r.seed(p) if q is None else q, loose=True)
+        if not ok:
+            return None
+        out.append(np.r_[q[:5], 0.0])
+    return out
+
+
+def _way_past(r, q1, tree, a_end=None):
+    """Joint vectors to pass between where the arm is and q1 without touching what stands there: [] (go straight), a list, or None."""
+    q0 = r.q
+    d0 = _room(r, tree, _between(q0, q1))
+    if d0 > HAND_SKIN:
+        return []
+    p0, p1 = r.fk(q0)[0], r.fk(np.r_[np.asarray(q1, float)[:5], 0.0])[0]
+    a0 = float(np.clip(np.arctan2(p0[1], p0[0]), -1.9, 1.9))
+    a1 = float(np.arctan2(p1[1], p1[0])) if a_end is None else a_end
+    best = (d0 + 0.002, [])                                           # a way has to be better than the straight one
+    for rad, z in SWING:
+        Q = _swing(r, a0, a1, rad, z)
+        if Q is None:
+            continue
+        d = min(_room(r, tree, _between(q0, Q[0], 6)), _room(r, tree, Q), _room(r, tree, _between(Q[-1], q1, 8)))
+        if d > best[0]:
+            best = (d, Q)
+        if d > HAND_SKIN:
+            break
+    return best[1]
+
+
+def fold(r):
+    """Fold the arm home (out of the camera's view), round what it would hit on the way (a lid that stands open)."""
+    st = _state(r)
+    tall = st is not None and any(t > TALL + 0.02 for _, _, t in st.get('tops', []))
+    if tall:
+        tree = _obstacles(r, low=TALL)
+        Q = _way_past(r, ARM_HOME, tree)
+        if Q:
+            r.log('fold_round', points=len(Q))
+            _run_joints(r, Q)
+    r.home()
+
+
+def _run_joints(r, Q, T_each=0.22):
+    """Through joint vectors in one motion: the hand along the way they give."""
+    X = np.array([r.fk(q)[0] for q in Q])
+    k = np.linspace(0, 1, len(Q))
+    r.move_joints(Q[0], 0.8)
+    a = np.unwrap([float(np.arctan2(x[1], x[0])) for x in X])
+    r.follow(lambda u: np.array([np.interp(min_jerk(u), k, X[:, i]) for i in range(3)]), lambda u: topdown_R(np.interp(min_jerk(u), k, a) + np.pi / 2),
+             max(0.8, T_each * len(Q) * abs(a[-1] - a[0]) / 0.8), w_rot=0.08)
+
+
 def _via_above(r, plan, part, own_top=False):
     """Before the grasp: if a part of the last look other than `part` (or, own_top, `part` itself: a grasp on its
     side) stands taller than the pre-grasp height, go first to above the pre-grasp at a safe height, so the swing
     from the folded arm does not sweep low over it (a two-block stack knocked down in 2 of 20 tower trials; an
-    opened drawer pushed back in by the swing to its knob)."""
+    opened drawer pushed back in by the swing to its knob). v7: what is too tall to pass over is passed in front."""
     if not plan.ok:
         return
-    try:
-        st = _SEEN.get(r)
-    except TypeError:
-        st = None
+    st = _state(r)
     tops = [] if st is None else [t for pid, xy, t in st.get('tops', []) if pid != part.id]
     if own_top:
         tops.append(float(part.box['top'] if part.box is not None and part.knob is None else part.top))
@@ -1676,9 +1784,123 @@ def _via_above(r, plan, part, own_top=False):
         return
     z = max(VIA_MIN_Z, max(tops) + VIA_CLEAR, float(plan.above[2]))
     ok, q = r.reach(np.r_[plan.above[:2], z], plan.R, plan.q_pre)
+    if max(tops) > TALL + 0.02:
+        tree = _obstacles(r, skip=() if own_top else (part.id,), low=TALL - 0.01)
+        d = _room(r, tree, _between(r.q, q) + _between(q, plan.q_pre, 6)) if ok else -1.0
+        if d <= HAND_SKIN:
+            Q = _way_past(r, plan.q_pre, tree)
+            if Q:
+                r.log('way_past', points=len(Q), room_mm=round(1000 * _room(r, tree, Q), 1))
+                _run_joints(r, Q)
+                return
+            if Q is not None and not ok:
+                return
     if ok:
         r.move_joints(q, 1.4, jaw=r.jaw(plan.gap_open))
         r.log('via_above', z_mm=round(z * 1000, 1), tallest_mm=round(max(tops) * 1000, 1))
+
+
+GRID_A, GRID_R = np.radians(np.arange(-105, 106, 3.0)), np.arange(0.09, 0.2651, 0.01)      # the carry's way round: azimuths, distances from the base
+
+
+def travel(r, held, p, turn=None, clear=()):
+    """carry(), and v7: if something on the way is too tall to pass over (out of reach at that height), round it at the height of p. Returns
+    the height used."""
+    p0, p1 = held.where(r), point(p)
+    h = max(p0[2], p1[2])
+    for xy, rad, top in clear:
+        seg = p0[:2] + np.linspace(0, 1, 50)[:, None] * (p1[:2] - p0[:2])
+        if (np.linalg.norm(seg - np.asarray(xy, float)[:2], axis=1) < float(rad)).any():
+            h = max(h, float(top) + 0.01)
+    t0, t1 = held.turn, held.turn if turn is None else float(turn)
+
+    def reach_line(z, X):
+        q, worst = r.q, 0.0
+        n = len(X)
+        for i, x in enumerate(X):
+            q, ep, er = r.ik(*held.tcp_for(np.r_[x, z], t0 + (t1 - t0) * i / max(1, n - 1)), q)
+            worst = max(worst, ep + 0.03 * max(0.0, er - 0.25))
+        return worst
+    line = p0[:2] + np.linspace(0, 1, 9)[:, None] * (p1[:2] - p0[:2])
+    if h <= max(p0[2], p1[2]) + 0.004 or reach_line(h, line) < 0.004:
+        return carry(r, held, p, turn=turn, clear=clear)
+    part = held.plan.info.get('part')
+    # what stands higher than the held part's underside at the carry's height (a wall that is passed over is no obstacle)
+    z = max(float(p1[2]), p0[2])
+    X = np.vstack([P[P[:, 2] > z - 0.006] for _, P in _now(r, part)] or [np.zeros((0, 3))])
+    own = 0.012 + (0.02 if part is None else float(np.max(np.linalg.norm(_foot(part)[0], axis=1))))
+    way = _round(r, held, X[:, :2], p0[:2], p1[:2], z, own) if len(X) else line
+    if way is None:
+        r.log('travel', ok=False, note='no way round found: straight over, as high as asked')
+        return carry(r, held, p, turn=turn, clear=clear)
+    r.log('travel', ok=True, round=len(way), z_mm=round(1000 * z, 1), over_mm=round(1000 * h, 1), room_mm=None if not len(X) else
+          round(1000 * float(_Tree(X[:, :2]).query(way)[0].min()), 1))
+    if z > p0[2] + 0.001:
+        move_object(r, held, np.r_[p0[:2], z], T=max(0.6, (z - p0[2]) / 0.05))
+    s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+    s = s / max(s[-1], 1e-9)
+    at = lambda u: np.r_[np.interp(min_jerk(u), s, way[:, 0]), np.interp(min_jerk(u), s, way[:, 1]), z]
+    tu = lambda u: t0 + (t1 - t0) * min_jerk(u)
+    length = float(np.linalg.norm(np.diff(way, axis=0), axis=1).sum())
+    r.follow(lambda u: held.tcp_for(at(u), tu(u))[0], lambda u: held.R(tu(u)), max(0.8, length / V_CARRY, abs(t1 - t0) / np.radians(60)))
+    held.turn = t1
+    if z > p1[2] + 0.001:
+        move_object(r, held, p1, T=max(0.6, (z - p1[2]) / 0.05))
+    return z
+
+
+def _round(r, held, X, a, b, z, own):
+    """The cheapest way (xy points) from a to b round the points X, `own` m away from them where there is room, within the arm's reach."""
+    import heapq
+    tree = _Tree(X)
+    A, R = np.meshgrid(GRID_A, GRID_R, indexing='ij')
+    N = np.c_[(R * np.cos(A)).ravel(), (R * np.sin(A)).ravel()]
+    d = tree.query(N)[0]
+    na, nr = A.shape
+    bad = np.zeros(len(N), bool)
+    ids = lambda p_: int(np.argmin(np.linalg.norm(N - p_, axis=1) + 1.0 * bad))
+    for _ in range(6):
+        price = 1.0 + 60.0 * np.clip(own - d, 0, own) / own
+        i0, i1 = ids(a), ids(b)
+        D, prev, heap = {i0: 0.0}, {}, [(0.0, i0)]
+        while heap:
+            c, i = heapq.heappop(heap)
+            if i == i1:
+                break
+            if c > D[i]:
+                continue
+            ia, ir = divmod(i, nr)
+            for da in (-1, 0, 1):
+                for dr in (-1, 0, 1):
+                    ja, jr = ia + da, ir + dr
+                    if (da or dr) and 0 <= ja < na and 0 <= jr < nr:
+                        j = ja * nr + jr
+                        if bad[j]:
+                            continue
+                        c2 = c + float(np.linalg.norm(N[i] - N[j])) * (price[i] + price[j]) / 2
+                        if c2 < D.get(j, np.inf):
+                            D[j], prev[j] = c2, i
+                            heapq.heappush(heap, (c2, j))
+        if i1 not in D:
+            return None
+        k = [i1]
+        while k[-1] != i0:
+            k.append(prev[k[-1]])
+        k = k[::-1]
+        lost, q = [], r.q
+        for i in k:
+            p_, R_ = held.tcp_for(np.r_[N[i], z])
+            ok, q_ = r.reach(p_, R_, r.seed(p_), loose=True)
+            if not ok:
+                lost.append(i)
+        if not lost:
+            W = np.vstack([a, N[k][1:-1], b])
+            for _ in range(2):                                         # round its corners
+                if len(W) > 2:
+                    W = np.vstack([W[0], *[np.vstack([0.75 * p_ + 0.25 * q_, 0.25 * p_ + 0.75 * q_]) for p_, q_ in zip(W[:-1], W[1:])], W[-1]])
+            return W
+        bad[lost] = True
+    return None
 
 
 def _moved(r, part, xy, turn=0.0, ref=None, z=0.0):
@@ -1786,12 +2008,14 @@ class Place:
 
 
 def place_in(container, part, floor=None, gap=0.002, clear_over=0.02, orient=None, footprint=True,
-             descent_speed=0.02):
+             descent_speed=0.02, hover=None):
     """A Place inside a container part (a tray or a cup), for `part` standing upright on the container's floor.
     floor: height of the container's inside floor (default: 0.004 for a tray, i.e. a thin floor; for a cup, 0.004
       too: give the real value when the task description has it). The part's underside goes to floor + gap.
     clear_over: how far the part's underside passes above the container's top during the carry.
-    orient: (feature, az) orientation goal, e.g. ('handle', 0.0); footprint: centre body + that feature."""
+    orient: (feature, az) orientation goal, e.g. ('handle', 0.0); footprint: centre body + that feature.
+    v7: hover: the underside's height for the carry (instead of clear_over). In a narrow opening a part with sides is turned
+    along the walls by itself."""
     _part(container, 'container')
     _part(part, 'part')
     seen = container.inside.get('floor') if container.inside is not None else None
@@ -1799,9 +2023,17 @@ def place_in(container, part, floor=None, gap=0.002, clear_over=0.02, orient=Non
     gap = _num(gap, 'gap', 0.0, 0.03, 'm', '0.001-0.005')
     clear_over = _num(clear_over, 'clear_over', 0.0, 0.15, 'm', '0.01-0.04')
     descent_speed = _num(descent_speed, 'descent_speed', 0.002, 0.2, 'm/s', '0.01-0.05')
+    if hover is not None:
+        hover = _num(hover, 'hover', 0.0, 0.35, 'm', f'{float(container.top) + 0.01:.2f}-{float(container.top) + 0.05:.2f} (a height above the table)')
+        clear_over = max(0.005, float(hover) - float(container.top))
     if container.kind == 'tray':
         xy = np.asarray(container.inside['center'], float)
         rad = float(np.linalg.norm(container.inside['size']) / 2)
+        iu = container.inside.get('u')
+        if orient is None and iu is not None and part.box is not None and part.box['shape'] in ('square', 'rect') \
+                and float(np.min(container.inside['size'])) < float(np.linalg.norm(part.box['size'])) + 0.015:
+            long_ = np.asarray(iu if container.inside['size'][0] >= container.inside['size'][1] else container.inside['v'], float)
+            orient = ('faces', float(np.arctan2(long_[1], long_[0])))
     elif container.kind == 'cup':
         xy = np.asarray(container.rim['center'], float)
         rad = float(container.rim['outer']) + 0.01
@@ -2052,7 +2284,8 @@ def _grip(part, at):
     if part.box is not None:
         w = float(part.box['size'][1])                # across the faces the jaws close on (a round's diameter)
     z = part.top - PAD_HALF_H + 0.003 if at in ('top', 'high') else None
-    return part.center, w, part.top, 0.0, np.r_[part.center, 0.0], z
+    base = float(part.base)                           # v7: what it stands on is not always the table
+    return part.center, w, part.top, base, np.r_[part.center, base], z
 
 
 FACE_OFFSETS = (0, 10, -10)          # deg: face-square grasp azimuths tried, squarest first
@@ -2070,6 +2303,9 @@ def _face_cost(part):
 
 
 def _azimuths(part, attempt):
+    if part.rod is not None:                          # v7: a lying round part: across it, whatever its length
+        a = float(np.arctan2(part.axis[1], part.axis[0])) + np.pi / 2
+        return [a + s + np.radians(o) for s in ((0, np.pi) if attempt % 2 == 0 else (np.pi, 0)) for o in (0, 10, -10, 20, -20)]
     if part.box is not None and part.box['shape'] in ('square', 'rect') and part.handle is None:
         b = part.box                                   # v5: jaws square to a pair of faces
         if b['shape'] == 'square':
@@ -2212,7 +2448,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
     _part(part, 'part')
     if place is None:
         raise TypeError('pick_for: place is None (place_aside returns None when no free spot fits: check it first)')
-    if not isinstance(place, (Place, SlotPlace, PourPlan, GapPlace)):
+    if not isinstance(place, Place) and not callable(getattr(place, 'plan', None)):
         raise TypeError(f'pick_for: place must be a Place (place_in, place_on, place_at, place_aside), a SlotPlace, '
                         f'a PourPlan or a GapPlace, got {type(place).__name__}')
     if at not in GRIP_AT:
@@ -2243,7 +2479,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
             if p is None:
                 return 'perception'
             state['part'] = p
-        if isinstance(place, (SlotPlace, PourPlan, GapPlace)):
+        if not isinstance(place, Place):
             plan = place.plan(r, p, attempt)
             plan.info.setdefault('part_P', np.vstack([p.P, np.c_[p.P[:, :2], np.zeros(len(p.P))]]))
             plan.info['part'] = p
@@ -2267,8 +2503,10 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         there = here if place.loose or place.name in ('at', 'aside', 'beside') else []
         if place.base is not None:            # ... what else stands on or by the base
             there = [(q, P) for q, P in here if q.id != place.base.id and (place.base.on is None or q.id != place.base.on.id)]
-        if place.container is not None:       # ... its walls: the jaw opens between them
+        if place.container is not None:       # ... its walls: the jaw opens between them (v7: and what leans over it)
             there = [(place.container, _state(r)['now'].get(place.container.id, (0, place.container.P))[1])]
+            there += [(q, P) for q, P in here if q.id != place.container.id and (q.on is None or q.on.id != place.container.id)
+                      and (np.linalg.norm(P[:, :2] - np.asarray(place.xy, float)[:2], axis=1) < 0.05).any()]
         if place.orient is None and p.handle is None and place.name != 'at' and at != 'edge':
             turns = turns + [np.radians(a) for a in (30, -30, 60, -60, 90, -90)]        # any way round will do
 
@@ -2332,6 +2570,8 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         grab_kw.setdefault('lift_s', 0.6)
     if isinstance(place, PourPlan):
         grab_kw.setdefault('back_up', 0.04)
+    for k_, v_ in getattr(place, 'grab', {}).items():
+        grab_kw.setdefault(k_, v_)
     if isinstance(place, GapPlace) or at == 'edge':
         grab_kw.setdefault('set_down', 0.003)
         grab_kw.setdefault('track_max', None)
@@ -2379,15 +2619,17 @@ def _on_the_way(r, held):
     return out
 
 
-def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None):
+def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None, descent_speed=None):
     """Carry the held part over `place` (up, across at the hover height, clear of the place's obstacles), check it
     is still held, lower it at the place's descent speed, wait `wait` s, let go, rise above the part's top and fold
     the arm away.
     Returns None, or 'dropped' (no longer in the jaw after the carry).
     For a SlotPlace: carry above the slot turned across, look again, the insertion descent, release, check the
     crossing (and straighten it). Returns None or 'dropped'."""
-    if isinstance(place, (SlotPlace, GapPlace)):
+    if hasattr(place, 'insert'):                         # a slot, a gap, a part stood on its end: the place does it
         return place.insert(r, held)
+    if isinstance(place, (tuple, list, np.ndarray)) and np.size(place) in (2, 3):      # v7: a bare point
+        place = place_at(np.asarray(place, float).ravel()[:2], z=0.0 if np.size(place) == 2 else float(np.ravel(place)[2]))
     if isinstance(place, PourPlan):
         raise ValueError("put(r, held, pour): to pour, call pour_into(r, held, pour); then put the cup down with "
                          "put(r, held, place_at(xy))")
@@ -2396,7 +2638,9 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
                         'if why: return why)')
     wait = _num(wait, 'wait', 0.0, 5.0, 's', '0.2-1')
     turn, xy = held.plan.info.get('turn', 0.0), held.plan.info.get('target', place.xy)
-    carry(r, held, np.r_[xy, place.hover], turn=turn, clear=list(place.clear) + _on_the_way(r, held))
+    if descent_speed is not None:
+        place = _replace(place, descent_speed=_num(descent_speed, 'descent_speed', 0.002, 0.2, 'm/s', '0.01-0.05'))
+    travel(r, held, np.r_[xy, place.hover], turn=turn, clear=list(place.clear) + _on_the_way(r, held))
     if not check_holding(r, held)['ok']:
         r.log('refusal', what='put', label='dropped', detail='the part was no longer in the jaw after the carry')
         return Why('dropped', 'the part was no longer in the jaw after the carry (it slipped while moving)')
@@ -2414,7 +2658,8 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     z_up = max(tcp[2] + 0.03, z_in) if h is None else max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02, z_in)
     open_to = held.plan.info.get('open_to') if place.open_to is None else place.open_to
     open_to = None if open_to is None else max(open_to, r.gap() + OPEN_MIN_EXTRA)     # never less than it holds
-    let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=open_to)
+    let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=open_to, home=False)
+    fold(r)
     _moved(r, held.plan.info.get('part'), xy, turn, held.plan.ref, place.z)
     return None
 
@@ -4080,7 +4325,8 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     # panel stands as tall as its cabinet), then home
     off_ = min(SLIDE_STEP_OFF, 0.5 * (held.plan.gap_open - w))
     let_go(r, held, open_to=held.plan.gap_open, step_off=off_,
-           up=max(0.03, top + PAD_HALF_H + SLIDE_CLEAR - r.tcp()[2]))
+           up=max(0.03, top + PAD_HALF_H + SLIDE_CLEAR - r.tcp()[2]), home=False)
+    fold(r)
     off = np.r_[n * moved, 0.0][:2]
     feat = Rec(**{k: v for k, v in feature.items()})
     for key in ('center', 'base'):
@@ -4595,4 +4841,4 @@ __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_
                            'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'push', 'gap_to', 'grips', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
-                           'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide']
+                           'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide', 'step', 'travel', 'fold']

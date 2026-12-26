@@ -6551,3 +6551,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `probes/looks9.py` saves every camera look of a program's run (development scenes only). `lib7/core.py` = lib61 + new perception: lying round part (`rod`), a block on a flat disc
   (was `lid`), an opened box as `tray` with what lies in it, a lid seen before that leans open (`open`) and the box under it. Recorded looks: bottle 24 of 24 right, slidebox 12 of 12
   opened boxes with the block found, chest 12 of 12 (lid + tray + cube). Older tasks, 182 looks: only the pens changed (right) and one lying board (wrong; minimum radius added).
+
+## 2026-12-26 18:47 UTC — M9: lib7 core fixes, quick regression
+- `lib7/core.py`: `travel` (a carry goes round what is too tall to pass over), `fold` and `_way_past` (free moves checked with the hand's own points), `base` heights in `_grip`, rod azimuths,
+  `put(descent_speed=)`, `place_in(hover=)` and turning along the walls, `Scene.all(exclude=)`, `step.note` with reserved names. The 12 older programs copied to `programs7/`
+  (import line only). `OUT=<scratch> bash gates9.sh q1 100 "<tasks>" 3`: 36 of 36 (3 development scenes each, seeds +100..102; cloud container, 4 lanes, under 100 s).
