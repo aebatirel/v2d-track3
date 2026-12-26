@@ -25,3 +25,4 @@
   reply 8: TEST 0/3  tokens in 21269 out 4728
 [gemini/gemma-4-31b-it bottle text_v7x rep2] reply 9: calling the model
   request 9 was above 63000 characters: trace lines 30 -> 15, cut 0
+  model call refused (429, try 1, ~22264 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 32 s
