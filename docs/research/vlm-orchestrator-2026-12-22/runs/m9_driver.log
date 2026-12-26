@@ -19,3 +19,7 @@
 2026-12-26T21:27:59Z final slidebox text_v7x rep1: start
 2026-12-26T21:29:08Z final slidebox text_v7x rep1: 0/100 {'crash': 100}
 2026-12-26T21:29:08Z dev slidebox text_v7x rep2: start
+2026-12-26T21:29:29Z dev chest text_v7x rep1: done, 10 tests, 4 submits, best reply 15
+2026-12-26T21:29:29Z final chest text_v7x rep1: start
+2026-12-26T21:30:44Z final chest text_v7x rep1: 0/100 {'occupied': 50, 'grasp_miss': 50}
+2026-12-26T21:30:44Z dev chest text_v7 rep2: start
