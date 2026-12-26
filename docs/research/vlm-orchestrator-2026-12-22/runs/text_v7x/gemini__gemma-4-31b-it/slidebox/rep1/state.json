@@ -1,0 +1,85 @@
+{
+ "model": "gemini/gemma-4-31b-it",
+ "task": "slidebox",
+ "cond": "text_v7x",
+ "rep": 1,
+ "protocol": "v3 (v2b loop)",
+ "seeds": {
+  "practice": 89000,
+  "dev": 89100,
+  "final": 89400,
+  "n_practice": 3,
+  "n_dev": 20
+ },
+ "frames": null,
+ "library": "lib7x",
+ "robot": "smooth",
+ "replies": [
+  {
+   "reply": 1,
+   "usage": {
+    "prompt_tokens": 14892,
+    "completion_tokens": 5698,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4352
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 157.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "not_closed",
+    "not_closed",
+    "box_moved"
+   ]
+  },
+  {
+   "reply": 2,
+   "usage": {
+    "prompt_tokens": 21434,
+    "completion_tokens": 5336,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3907
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 148.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 15,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "box_moved",
+    "box_moved"
+   ]
+  }
+ ],
+ "started": "2026-12-26 20:00:45",
+ "code_version": {
+  "repo": "04d52248",
+  "kit": "86b9dcc"
+ },
+ "tests": 2,
+ "submits": 0
+}

@@ -1,0 +1,28 @@
+seed 89002: box_moved  lid_open_mm 1.7 block_where pedestal block_off_mm 3.1 block_tilt_deg 0.0 box_shift_mm 7.8 sim_time_s 30.1
+seed 89001: not_closed  lid_open_mm 6.5 block_where pedestal block_off_mm 3.1 block_tilt_deg 0.0 box_shift_mm 10.0 sim_time_s 29.31
+seed 89000: not_closed  lid_open_mm 10.8 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 10.6 sim_time_s 33.94
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "box_moved": 1,
+  "not_closed": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 8.2,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7x/gemini__gemma-4-31b-it/slidebox/rep1/program_1.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89000
+ }
+}
