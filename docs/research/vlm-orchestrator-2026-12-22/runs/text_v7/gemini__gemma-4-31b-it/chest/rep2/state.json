@@ -491,5 +491,17 @@
  "finished": "2026-12-26 23:09:05",
  "tokens_in": 300435,
  "tokens_out": 63645,
- "model_wall_s": 1770.2
+ "model_wall_s": 1770.2,
+ "final": {
+  "success": 80,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_12.py",
+  "failures": {
+   "dropped": 7,
+   "unreachable": 9,
+   "occupied": 2,
+   "perception: chest not found": 2
+  }
+ }
 }

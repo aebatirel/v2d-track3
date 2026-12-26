@@ -1,0 +1,28 @@
+{
+ "n": 100,
+ "successes": 80,
+ "success_rate": 0.8,
+ "wilson95": [
+  0.7112,
+  0.8666
+ ],
+ "failures": {
+  "unreachable": 9,
+  "dropped": 7
+ },
+ "other_failures": [
+  "occupied",
+  "perception: chest not found"
+ ],
+ "wall_s_total": 491.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84400
+ }
+}

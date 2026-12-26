@@ -6644,3 +6644,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-26 23:03 UTC — fifth message from the session on other robot arms (reported by it, not checked here)
 - Franka plate rack in simulation with a stop on contact (branch `claude/embodiments-ur5e`, 583e058): 19/20 on fresh scenes, hardest push on the rack 22 N (was up to 384 N). SO-101 10/10, UR5e 9/10 on the rack.
 - Its change 10 in `lib_changed5/`, candidate for the version after v7: go in slowly, stop at 5 N felt at the wrist, back out, try another angle (`push_until(anywhere=True)`). So far only in this one approach.
+
+## 2026-12-26 23:19 UTC — M9: 10 of 18 sessions scored
+- With the step: slidebox 89, 80; chest 88, 80; bottle 99, 99. Examples alone: slidebox 0, 0; chest 0; bottle 0. No aborts.

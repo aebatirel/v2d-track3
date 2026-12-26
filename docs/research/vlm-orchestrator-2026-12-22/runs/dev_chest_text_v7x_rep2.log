@@ -13,3 +13,10 @@
 [gemini/gemma-4-31b-it chest text_v7x rep2] reply 6: calling the model
   reply 6: TEST 0/3  tokens in 20714 out 4798
 [gemini/gemma-4-31b-it chest text_v7x rep2] reply 7: calling the model
+  reply 7: TEST 0/3  tokens in 20577 out 5669
+[gemini/gemma-4-31b-it chest text_v7x rep2] reply 8: calling the model
+  request 8 was above 63000 characters: trace lines 30 -> 20, cut 0
+  model call refused (429, try 1, ~22367 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 44 s
+  reply 8: TEST 0/3  tokens in 21430 out 4439
+[gemini/gemma-4-31b-it chest text_v7x rep2] reply 9: calling the model
+  request 9 was above 63000 characters: trace lines 30 -> 20, cut 0
