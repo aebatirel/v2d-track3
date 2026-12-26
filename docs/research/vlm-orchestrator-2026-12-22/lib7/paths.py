@@ -29,6 +29,8 @@ EASE_S = 0.3                      # s: the squeeze is let out this slowly
 AZ_COST = 0.012                   # per deg: the jaws' direction off the best one (across a track they drag the box round)
 TILTS = np.radians([0, 4, 8, 12, 16, 20, 25, -8, -16, 32, 40, -25])      # the hand's lean at the end of the way (> 0: fingers outward)
 HAND_NEAR = 0.006                 # m: the hand this near to another part on the way costs
+AGAIN_ROOM = 0.006         # m: a part may come to rest this much further than planned and must still be within reach for the way back
+JAW_BACK = 0.008           # m: the closed moving jaw is this much broader than the fixed finger, 2-4 cm above its tip
 FINGER_HALF, FINGER_SIDE = 0.009, 0.013      # m: the closed fingers' half size across and along the closing direction
 
 
@@ -342,7 +344,7 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
             break
     if best.ok and again and path.kind == 'track':                      # can it be taken again there, for the way back?
         e = path.moved(amount).at(path.s0 + amount)
-        for dx in (0.0, PAST_TRACK):
+        for dx in (0.0, PAST_TRACK + AGAIN_ROOM):
             y = e + path.d * dx * np.sign(amount)
             p2 = plan_grasp(r, y[:2], k.width, k.top + (y[2] - k.z), floor=k.base + (y[2] - k.z), ref=y, az=[a for a, _ in _az_list(path, k, -amount)],
                             later=[pose(x, loose=True)], clear=0.010, open_extra=0.018, first_ok=True)
@@ -443,6 +445,22 @@ def move_along(r, path, hold='auto', wrist='free', enough=0.85, retries=2, look=
     sc = part = None
     if look:
         sc = see(r, show=False)
+        for _ in range(2 if down else 0):                               # shut? if not, once more from where it stands now
+            left = _still_open(r, after)
+            if left < np.radians(6):
+                break
+            r.log('still_open', left_deg=round(float(np.degrees(left)), 1))
+            after = after.moved(0.0)
+            after.s0 = float(np.sign(s0) * left)
+            after.amount = -after.s0
+            out, why = _press_down(r, after)
+            if out is None:
+                break
+            after = after.moved(out[0])
+            moved, stopped = float(after.s0 - s0), 'resistance' if out[1] > LAG_STOP else 'distance'
+            _remember(r, path, after)
+            C.fold(r)
+            sc = see(r, show=False)
         x = after.at(after.s0)
         part = sc.get(path.part.id)
         if part is None and path.kind == 'track':
@@ -450,6 +468,26 @@ def move_along(r, path, hold='auto', wrist='free', enough=0.85, retries=2, look=
         if part is not None:
             after.part = part
     return Rec(moved=float(moved), stopped=stopped, how=how, back=after.back(), part=part, scene=sc, path=after), None
+
+
+def _still_open(r, after):
+    """How far (rad) a lid that was pressed shut still stands open in the last look: the opening at which it would be as tall as what is seen there."""
+    st = C._state(r)
+    rest = st.get('rest', {}).get(after.part.id)
+    if rest is None:
+        return 0.0
+    own = rest[rest[:, 2] > after.through[2] - 0.001]
+    P = np.vstack([Q for _, Q in st['now'].values()] or [np.zeros((0, 3))])
+    d, e3 = after.d[:2], np.array([-after.d[1], after.d[0]])
+    lo, hi = ((own[:, :2] @ np.c_[d, e3]).min(0), (own[:, :2] @ np.c_[d, e3]).max(0))
+    X = P[:, :2] @ np.c_[d, e3]
+    P = P[((X > lo - 0.005) & (X < hi + [0.03, 0.005])).all(1)]
+    if len(P) < 30:
+        return 0.0
+    top, A = np.percentile(P[:, 2], 99), np.radians(np.arange(0, 91, 3))
+    T = np.array([np.percentile(after.at(np.sign(after.amount or 1.0) * -a, own)[:, 2], 99) for a in A])
+    k = int(np.argmin(np.abs(T[:int(np.argmax(T)) + 1] - top)))
+    return float(A[k])
 
 
 def _remember(r, path, after):
@@ -580,8 +618,7 @@ def _press_down(r, path):
     now = abs(path.s0)
     start = min(now + np.radians(14), np.radians(120))
     side_ = 0.0 if path.spot.kind not in ('knob', 'bar') else path.spot.width / 2 + 0.018
-    room = path.half - FINGER_SIDE + 0.004
-    sides = (0.0,) if side_ == 0.0 else tuple(s * min(side_ + e, max(room, side_)) for e in (0.0, 0.005) for s in (1, -1))
+    room = max(path.half - FINGER_SIDE + 0.004, side_)
     t = C.LID_T
 
     def press(th, side, az, lean):
@@ -608,8 +645,12 @@ def _press_down(r, path):
 
     a = float(np.arctan2(e3[1], e3[0]))
     a0 = float(np.arctan2(*r.tcp()[[1, 0]]))
-    opts = [(s, b, c_) for c_ in np.radians([5, 12, 20, 28, 36]) for s in sides for b in (a, a + np.pi)]
-    cost = [misses(o) + (0.004 if side_ and (np.cos(o[1] - a) > 0) != (o[0] > 0) else 0.0) for o in opts]      # the jaw's broad back away from the knob
+    # beside a knob: with the fixed finger towards it, or JAW_BACK further off: the moving jaw's back is broad, and hooked under the knob on the way up
+    sides = [(0.0, a), (0.0, a + np.pi)] if side_ == 0.0 else \
+        [(g * (side_ + e), a + (0.0 if (g > 0) == good else np.pi)) for good in (True, False) for e in ((0.0, 0.005) if good else (JAW_BACK, JAW_BACK + 0.004))
+         for g in (1, -1) if side_ + e <= room + 1e-9 or good and e == 0.0]
+    opts = [(s, b, c_) for c_ in np.radians([5, 12, 20, 28, 36]) for s, b in sides]
+    cost = [misses(o) for o in opts]
     i = int(np.argmin([m + 0.0002 * abs(np.degrees(o[2])) / 5 for m, o in zip(cost, opts)]))
     o, miss = opts[i], cost[i]
     r.log('press_plan', side_mm=round(o[0] * 1000, 1), lean_deg=round(float(np.degrees(o[2]))), miss_mm=round(miss * 1000, 1))

@@ -6563,3 +6563,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   about 1 deg in free air) and the hand jumps 3.5 mm when the jaw opens. Fix: read the effort in free air just before the grasp and restore it (`r.relax`) before letting go; jaws close along the track.
   After it: box shift 0.1-2.2 mm in the successful scenes (milestone 8 program: up to 7 mm).
 - `bash fan9.sh <scratch>/sb2 slidebox 89100 20`: 11 of 20; the failures are mostly at taking the block out of the box, not at the lid.
+
+## 2026-12-26 19:11 UTC — M9: the three tasks at 20/20 with the general step (development scenes +100..119)
+- `bash fan9.sh <dir> slidebox|chest|bottle 89100|84100|85100 20`: slidebox 11 -> 16 -> 18 -> 20, chest 9 -> 16 -> 20, bottle 20 of 20. Copies in `results/m9/dev/`. These are the scenes I tuned on, not a result.
+- What was wrong, each found by tracing one scene tick by tick:
+  - The moving jaw's tip dips 2.5 mm while it opens to 25 mm (it turns on a hinge) and the hand sags 2-3 mm when the part stops carrying it: together the 5 mm there were under the fingertips. The tip
+    then dragged lids 6-9 mm and kicked blocks 9 mm. Now the hand rises 5 mm while the jaw opens. Block off the pedestal's middle: mostly 1-4 mm, was 2-9.
+  - Taking a block out of a box: the jaw's opening is now chosen from the box's inner walls.
+  - The way past an open lid never worked (its preset poses are out of reach) and fell back to straight through, silently. Now: draw the arm in, turn the base, reach out.
+  - Pressing a lid shut worked, but the jaw's back hooked under the knob on the way up. Now: that side away from the knob or 8 mm further off; the lid is looked at afterwards and pressed again if it stands open
+    (reads 15.0/27.0/39.0 deg for true 15.7/26.8/38.4; above about 45 deg it reads too little; not needed in these 20 scenes).
+  - A closed box with a knob was read as a rack in 1 of 20 scenes: fixed.
