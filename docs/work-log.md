@@ -6542,3 +6542,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Reading: the zeros are not a limit of what v6.1 can do. The model combines helpers; it does not build a motion that no helper covers. H24 undecided (49.3), H25 and H26 falsified, H27 holds.
 - Report: `results/README.md`, "Milestone 8". Clip of the four programs: `probes/film9.py`, sent to the owner, not in git.
 - Next, only with the owner's go-ahead: see STATUS.md.
+
+## 2026-12-26 18:45 UTC — M9 started: review and plan fixed (owner's go-ahead: "Start milestone 9")
+- PLAN.md, "Milestone 9": review (CaP-X tiers S3/S4, arXiv 2503.15231, 2311.09635, 2311.02847, screw-based steps), library v7 with two documents (examples alone / examples + a general
+  path step), H28-H31, new finals +400..499. No code yet, no model call.

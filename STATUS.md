@@ -1,7 +1,10 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 proposed, waits for the owner's go-ahead
+## 2026-12-26 18:45 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
+- Plan fixed before code: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 9" (review, H28-H31). Now: library v7 (`lib7/`), then gates, freeze, 18 Gemma sessions. No rental.
+
+## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 approved 2026-12-26
 - [M] Simulation, final scenes (100 each), four new sealed tasks. **Gemma 4 31B** (24 sessions, 3 per cell, no aborts): jar 99, 98, 99 with library v6.1 and 98, 98, 99 with v5;
   **slidebox, chest and bottle 0 in all 18 sessions.** H24 undecided (49.3), H25 (v6.1 better than v5) and H26 (far tasks) falsified, H27 holds.
 - [M] **My own programs on the same frozen v6.1 and the same scenes: jar 98, slidebox 83, chest 96, bottle 96.** So the library can do them; an upper bound (its author, true-pose diagnostics), not a rival.

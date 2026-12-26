@@ -498,3 +498,42 @@ reading. Control `text_v5r`: library v5, with the same robot, the same reading a
 ### Cost
 About 7-8 million tokens (estimate: milestone 5 used 7.5M for 27 sessions). The key is on a paid tier and no price for this model was found, so the price is unconfirmed; the
 owner knows this and said go. No rental; CPU in this container. If the API starts refusing for billing reasons, the driver stops and I report.
+
+## Milestone 9: can the model move a part along its path? (owner's go-ahead 2026-12-26; fixed before any milestone-9 code or run)
+Question: in milestone 8 Gemma scored 0 of 100 on slidebox, chest and bottle in all 18 sessions, while my own programs on the same library score 83, 96 and 96. No program of Gemma's used
+`r.follow` or `tilt_pose`. Is the missing piece an **example** of how to build such a motion, or a **ready step** that does it?
+
+### Review (2026-12-26; read in the papers' own text unless marked)
+- CaP-X (Fu et al., ICML 2026, arXiv 2603.22435; read before for milestone 4, now for its tiers S3 and S4): the same low-level calls with and without usage examples in the document. "Almost all
+  models benefited" from the examples; hand-made high-level steps still score higher.
+- Chen et al. 2025 (arXiv 2503.15231): with documents of less common libraries, example code helps most, more than descriptions and parameter lists; examples that do not cover the use mislead.
+  Against it: Patel et al., NAACL 2024 (arXiv 2311.09635): strong models learn a new library as well from descriptions as from demonstrations.
+- Xia et al., ICRA 2024 (arXiv 2311.02847): a language model writing waypoints manages parts on a straight track, and gets much worse on hinges; it needs the joint described (axis, place) and a
+  path made from it. Their test is small (a few trials per cell).
+- One description covers hinge, drawer and knob: a motion about or along an axis (screw). ScrewNet (arXiv 2008.10518), Pettinger et al., RA-L 2022 (10.1109/LRA.2022.3181732, abstract only: 90 trials,
+  robust to about 10 cm and 0.35 rad of error), RelAfford6D (arXiv 2606.27036, abstract only). Task Space Regions (Berenson et al., IJRR 2011): plan the arm for the whole constrained way, not pose by pose.
+- What none of these gives: the grasp chosen for the whole way on a 5-axis arm that cannot hold any orientation. My three programs of milestone 8 do that by search; that is what gets generalised.
+
+### Library v7 (`lib7/`; v6.1 stays frozen), one code base, two documents
+| part | `text_v7x` "examples alone" | `text_v7` "examples + step" |
+|---|---|---|
+| the faults of v6.1 found in milestone 8 (`put` over tall things, ways that hit what stands there, `r.move_line` losing its way, reserved note names, cube on a coaster seen as a knob, lying bottle cut in two) | yes | yes |
+| calls the model gets wrong are accepted or answered (a `Place` or (x, y) for a point, `Scene.all(exclude=)`, `r.lift(dz)`, `r.let_go`, `place_in(hover=)`) | yes | yes |
+| hidden arguments of `plan_grasp` (`check`, `clear`, `open_extra`, `first_ok`) documented | yes | yes |
+| worked examples of the low level: a cup tilted by hand (`plan_grasp(check=)`, `tilt_pose`, `r.follow`), a drawer pulled by hand | yes | yes |
+| **the general step:** move a part that is bound to a hinge or a track along its path, there or back, grasp and tilt searched for the whole way; and set a long part up on its end | **no** (the names do not exist) | **yes**, with an example |
+- The examples come from the old development tasks (pour, drawer), are run on their scenes before the freeze, and name none of the three test tasks.
+- Gate: the 12 older programs on +100..119, each >= 19/20 and total >= 236/240; my v7 programs for the three tasks, using the step, >= 18/20 each on +100..119; then the freeze; then once fresh: the
+  12 on +360..379 (each >= 18/20), the three on +500..519.
+
+### Sessions
+Gemma 4 31B, protocol of milestone 8 (10 TESTs, 5 SUBMITs, at most 15 replies, best SUBMIT once on 100 final scenes), slidebox, chest, bottle x 2 conditions x 3 sessions = **18**.
+Practice +0..2 and development +100..119 as in milestone 8; **finals +400..499, never used**. A cell's score is the mean of its 3 finals.
+- **H28 (the step):** `text_v7` mean over the three tasks >= 30 of 100; falsified if all nine sessions stay at 0.
+- **H29 (examples alone):** at least one of the nine `text_v7x` sessions >= 20 of 100; falsified if all nine stay at 0.
+- **H30 (the step is what matters):** `text_v7` minus `text_v7x` >= 20 points; falsified below 5.
+- **H31 (wrong calls):** programs that run and hit a program error in at least one scene: <= 10 % over both conditions (milestone 8: 56 of 243, 23 %); falsified at >= 20 %.
+- Also counted: how many programs use `r.follow`, `tilt_pose` or the new step (milestone 8: 0 of 270).
+- **What this cannot show:** v7 is built from my own solutions of these three tasks. A success here says the model can use such a step when it fits, not that it will get further on a task nobody tuned
+  for. That needs new sealed tasks (a later milestone). A failure here is informative as it stands.
+- Cost: about 6-7M tokens (milestone 8: 0.35M per unsolved session), price unconfirmed; no rental. The owner knows this and said go.
