@@ -362,6 +362,34 @@
    "failures": {
     "crash": 20
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 16807,
+    "completion_tokens": 4633,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3198
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 128.9,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "read_notes": [
+    "Your ACTION line stood inside the code block; it was read and taken out. Put it after the block."
+   ],
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "crash": 20
+   }
   }
  ],
  "started": "2026-12-26 21:05:56",
@@ -370,5 +398,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 3
+ "submits": 4
 }
