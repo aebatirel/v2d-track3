@@ -1,0 +1,11 @@
+seed 76760: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.55 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.5 cabinet_shift_mm 2.3 cabinet_turn_deg 0.2 
+seed 76761: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.36 drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.3 cabinet_shift_mm 4.7 cabinet_turn_deg 1.1 
+seed 76762: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.65 drawer_open_mm -0.8 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 3.3 cabinet_turn_deg 2.2 
+seed 76763: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.27 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.3 cabinet_shift_mm 7.0 cabinet_turn_deg 1.4 
+seed 76764: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.89 drawer_open_mm -0.9 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 2.1 cabinet_turn_deg 0.9 
+seed 76765: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.32 drawer_open_mm -1.0 marker_in True marker_yaw_deg 1.0 cabinet_shift_mm 3.6 cabinet_turn_deg 1.4 
+seed 76766: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.27 drawer_open_mm -0.4 marker_in True marker_yaw_deg 1.1 cabinet_shift_mm 1.8 cabinet_turn_deg 0.2 
+seed 76767: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.06 drawer_open_mm -0.8 marker_in True marker_yaw_deg 1.4 cabinet_shift_mm 6.6 cabinet_turn_deg 2.1 
+seed 76768: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.88 drawer_open_mm -0.4 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 5.0 cabinet_turn_deg 0.0 
+seed 76769: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.01 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.8 cabinet_shift_mm 1.0 cabinet_turn_deg 0.4 
+{"robot": "panda", "lib": "changed2", "task": "drawer", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 24.06, "wall_s_total": 66.1, "seed0": 76760, "program": "programs5/drawer.py", "sha256_16": {"program": "441fa593ccebdea1", "lib5": "4677aad83a5ce3c3", "layer": "1abdb14d670f87d1", "twofinger": "086d093adc0c8026", "place": "d22706d7c4098199"}, "noslip": "kit"}

@@ -1,0 +1,11 @@
+seed 73770: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.2 place_err_mm 5.6 sim_time_s 13.58 
+seed 73771: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 0.6 place_err_mm 17.9 sim_time_s 11.68 
+seed 73772: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.6 place_err_mm 17.9 sim_time_s 11.83 
+seed 73773: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.2 place_err_mm 22.5 sim_time_s 12.34 
+seed 73774: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.6 place_err_mm 15.7 sim_time_s 14.77 
+seed 73775: handle  attempts_pick 1 tilt_deg 0.0 handle_err_deg 22.2 place_err_mm 11.3 sim_time_s 11.15 
+seed 73776: handle  attempts_pick 1 tilt_deg 0.0 handle_err_deg 22.8 place_err_mm 1.5 sim_time_s 11.88 
+seed 73777: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.1 place_err_mm 11.3 sim_time_s 12.22 
+seed 73778: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 2.2 place_err_mm 12.5 sim_time_s 12.46 
+seed 73779: OK  attempts_pick 1 tilt_deg 0.0 handle_err_deg 1.2 place_err_mm 7.8 sim_time_s 12.23 
+{"robot": "panda", "lib": "changed2", "task": "mug", "n": 10, "successes": 8, "wilson95": [0.4902, 0.9433], "failures": {"handle": 2}, "sim_time_s_median": 12.23, "wall_s_total": 40.0, "seed0": 73770, "program": "programs5/mug.py", "sha256_16": {"program": "5fbe246f636e477a", "lib5": "4677aad83a5ce3c3", "layer": "1abdb14d670f87d1", "twofinger": "086d093adc0c8026", "place": "d22706d7c4098199"}, "noslip": "kit"}

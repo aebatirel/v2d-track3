@@ -6170,3 +6170,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Mistakes: one development run used the old base because a piped command ended before the place file was written (kept as a comparison: the solver alone fixed the mug);
   the first placement search counted the hand either way round as reached (rack 0/10). Falsified: pour fails from tilting slowly.
 - Owner on the plate: plastic would snap, porcelain slips or breaks. Answered: the simulation has no breakage; noted as untested in results/README.md.
+
+- **Four failing Franka tasks** (owner: "Fix the four tasks"; PLAN amendment 7). `lib_changed2/` changes 4-7. Gate 2 (9deaa38) Franka 12 of 14, 255/280, but SO-101 pour 1/20 (my change 6); gate 3 (d3be0df) Franka
+  12 of 14, 254/280, controls 18-20/20. H17 failed both times (driverstand 16, 17 of 20). Mistakes: the new robot calls were blocked by the harness's list at first (one development round without effect);
+  pads modelled without twisting friction; two wrong guesses about the camera. Seeds used: 7T740-779, 79980-79999, 70900-70919 (the six unseen tasks).

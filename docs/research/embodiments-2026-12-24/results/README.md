@@ -300,3 +300,55 @@ The simulated plate (about 10 cm, 20-24 g) is rigid: it can slip but **never ben
 real plastic or porcelain plate survives. Measured: the old grip pressed the rim with a median of 31-37 N per finger (peaks to 67 N) on a few millimetres. Harder was not
 better: on six development scenes 8 mm squeeze 0/6, 2 mm 2/6; as a force, 15 N 2/6, 10 N 1/6, 6 N 2/6 (too few to rank). The wedge shape of the rim pushes the plate out. Before a real plate: a force limit
 per part, and a test of what the part stands.
+
+# The four failing Franka tasks (2026-12-26, simulation, CPU, $0; PLAN amendment 7)
+
+**Two of the four are fixed: pour 20/20 (was 12) and bottle 19/20 (was 8). Driverstand 17/20 (was 12) misses the 18/20 bar by one; the rack is not solved: 2/20 (was 5).
+The Franka passes 12 of 14 tasks (was 10), 254/280 scenes (was 231).** [M] Programs unchanged, library `lib_changed2/` (changes 4-7).
+H17 (13 of 14) **failed** twice, by the driverstand. H18 (other robots unharmed) failed at gate 2 and holds at gate 3.
+
+Gate 3 (d3be0df, run once, seeds 7T760-779 and 70900-70919):
+
+| task | success | failures | sim s | peak speed / limit | peak accel. / limit | s over accel. limit |
+|---|---|---|---|---|---|---|
+| panda-bottle | 19/20 | not_upright 1 | 15.7 | 0.89 | 1.2 | 0.13 |
+| panda-bridge | 20/20 |  | 17.8 | 0.72 | 1.2 | 0.0 |
+| panda-drawer | 20/20 |  | 24.0 | 0.85 | 1.1 | 0.0 |
+| panda-driverstand | 17/20 | not_in_hole 3 | 18.7 | 0.93 | 7.5 | 0.0 |
+| panda-hob | 20/20 |  | 21.9 | 0.89 | 1.0 | 0.0 |
+| panda-lid | 20/20 |  | 15.5 | 0.6 | 1.3 | 0.0 |
+| panda-mug | 18/20 | handle 2 | 12.2 | 0.89 | 0.9 | 0.0 |
+| panda-pour | 20/20 |  | 21.9 | 0.89 | 1.0 | 0.0 |
+| panda-rack | 2/20 | dropped 7, not_in_slot 7, shared_slot 2, perception 1, unreachable 1 | 20.7 | 3.54 | 65.3 | 0.03 |
+| panda-ring_stacker | 20/20 |  | 17.8 | 0.6 | 1.1 | 0.0 |
+| panda-slot | 20/20 |  | 16.3 | 0.89 | 2.4 | 0.0 |
+| panda-sorter | 19/20 | stuck 1 | 15.8 | 0.6 | 2.8 | 0.08 |
+| panda-toolcaddy | 19/20 | overhang 1 | 18.3 | 0.89 | 1.0 | 0.0 |
+| panda-tower | 20/20 |  | 14.1 | 0.6 | 1.1 | 0.0 |
+| so101-bottle | 20/20 |  | 19.1 | 0 | 0 | 0 |
+| so101-driverstand | 20/20 |  | 19.3 | 0 | 0 | 0 |
+| so101-pour | 20/20 |  | 21.2 | 0 | 0 | 0 |
+| so101-rack | 19/20 | perception 1 | 22.8 | 0 | 0 | 0 |
+| ur5e_smooth-bottle | 19/20 | dropped 1 | 16.1 | 0 | 0 | 0 |
+| ur5e_smooth-driverstand | 20/20 |  | 15.8 | 0 | 0 | 0 |
+| ur5e_smooth-pour | 20/20 |  | 18.4 | 0 | 0 | 0 |
+| ur5e_smooth-rack | 18/20 | perception 1, dropped 1 | 17.5 | 0 | 0 | 0 |
+
+Peak columns are measured for the Franka only (0 = not measured). One Franka scene of 280 over the joint speed limit (rack 74762, 3.5 times).
+
+Gate 2 (9deaa38, seeds 7T740-759, 79980-79999; `results/panda_gate2`): Franka 255/280, 12 of 14 (bottle 18, driverstand 16, pour 20, rack 3); **SO-101 pour 1/20**: change 6 made that robot grip too high.
+It had counted the jaw beside the cup as being over its mouth. Fixed before gate 3. Without the control runs this would have gone unnoticed.
+
+## What was wrong, and the fix
+| cause (measured) | fix |
+|---|---|
+| pour: 4 mm between palm and cup rim where the beads leave (UR5e 50, SO-101 34) | change 6: grip higher when under 22 mm |
+| bottle, driverstand: the wrist is wound to its end before a 90 deg turn; every failed turn traced was possible from another arm position | changes 4, 5: elbow first, the other way round, or one spin in place |
+| driverstand: the wrist lies on the table while the driver is let down | change 4: choose the posture that keeps the wrist high |
+| bottle: hung up to 30 deg crooked: my pad model had no friction against twisting (the kit's own pads have it) | robot data: twisting friction 0.005 (kit pads 0.01) |
+
+- **Falsified on the way:** the look at a half-hidden bottle misleads (its reading was right); the robot's own removal from the picture hides the blade; three pictures instead of one.
+- **Driverstand**, the three misses: the blade is mostly hidden or not aligned; not traced further.
+- **Rack**: the program pinches the plate between its rim and a sloping inner wall. By the angle (0.6 rad) that needs a friction above 0.68; the pads have 0.7. The plate creeps out. Grip 8-20 N and hook 2-6 mm: 0-2 of up to 10.
+  With friction 1.0 (diagnosis only, not used): 4/8 against 1/8. It needs another grip of the plate, not tuning.
+- The gain from the pad model is a change of the simulated robot, not of the library. Whether real Franka pads hold as well is not tested.

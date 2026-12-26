@@ -1,0 +1,91 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74770: OK  attempts_pick 1 slot 0 lean_deg 18.5 yaw_deg 0.0 bottom_mm 0.7 across_mm 5.2 n_pre 1 sim_time_s 17.6 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74771: OK  attempts_pick 1 slot 0 lean_deg 3.4 yaw_deg 0.2 bottom_mm -0.0 across_mm 3.0 n_pre 2 sim_time_s 17.01 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74772: OK  attempts_pick 1 slot 0 lean_deg 20.7 yaw_deg 0.0 bottom_mm 0.8 across_mm -5.9 n_pre 0 sim_time_s 16.67 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74773: OK  attempts_pick 1 slot 0 lean_deg 9.5 yaw_deg 0.0 bottom_mm 0.4 across_mm 0.6 n_pre 0 sim_time_s 17.32 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74774: OK  attempts_pick 1 slot 1 lean_deg 15.7 yaw_deg 0.0 bottom_mm 0.5 across_mm -3.0 n_pre 1 sim_time_s 18.03 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74775: dropped  attempts_pick 1 slot 1 lean_deg 69.3 yaw_deg 3.4 bottom_mm 178.9 across_mm -8.2 n_pre 1 sim_time_s 9.55 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74776: OK  attempts_pick 1 slot 1 lean_deg 15.1 yaw_deg 0.0 bottom_mm 0.5 across_mm 6.4 n_pre 1 sim_time_s 18.04 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74777: OK  attempts_pick 1 slot 0 lean_deg 14.0 yaw_deg 0.0 bottom_mm -0.0 across_mm -0.2 n_pre 0 sim_time_s 18.63 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74778: OK  attempts_pick 1 slot 0 lean_deg 7.3 yaw_deg 0.0 bottom_mm 0.1 across_mm -2.3 n_pre 1 sim_time_s 17.41 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/rack.py:230: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 74779: OK  attempts_pick 1 slot 0 lean_deg 23.9 yaw_deg 0.0 bottom_mm -0.1 across_mm -1.0 n_pre 1 sim_time_s 17.51 
+{"robot": "ur5e_smooth", "lib": "changed2", "task": "rack", "n": 10, "successes": 9, "wilson95": [0.5958, 0.9821], "failures": {"dropped": 1}, "sim_time_s_median": 17.51, "wall_s_total": 54.8, "seed0": 74770, "program": "programs5/rack.py", "sha256_16": {"program": "a5b60843987a76e6", "lib5": "4677aad83a5ce3c3", "layer": "bec60a54af7de470", "twofinger": "086d093adc0c8026"}, "noslip": "kit"}

@@ -32,7 +32,10 @@
   Causes: short fingers and a wide palm (covers the cup's mouth, hides the plate), and joint ends at 90 deg turns.
 - For library v6: grip a cup to be poured near enough to its rim for the palm to clear the mouth; plan turns where the arm has room; a grip force per part.
   Parts in simulation cannot break: nothing here says a real plate survives the grip (owner's point).
-- Next (owner's call): these library changes, or stop here with the other robots.
+- [M] **The four Franka tasks** (owner: "Fix the four tasks"; gate 3, d3be0df): pour **20/20**, bottle **19/20**, driverstand **17/20** (one short), rack **2/20** (not solved). Franka
+  12 of 14 tasks, 254/280. UR5e and SO-101 with the same library: 18-20/20 on all four. An earlier version broke the SO-101's pour (1/20); found by the controls, fixed.
+- For library v6: changes 4-7 of `lib_changed2/` (elbow first or spin before a turn; turn the way the wrist has room; keep the palm off a pouring cup's mouth). The rack needs a new way to hold a plate.
+- Next (owner's call): a new plate grip for the rack; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

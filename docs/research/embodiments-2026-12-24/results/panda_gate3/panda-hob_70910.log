@@ -1,0 +1,11 @@
+seed 70910: OK  attempts_pick 1 sim_time_s 35.07 pan_off_mm 2.7 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.6 knob_deg 88.2 hob_shift_mm 1.6 hob_turn_deg 0.9 
+seed 70911: OK  attempts_pick 1 sim_time_s 21.94 pan_off_mm 0.8 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 2.7 knob_deg 90.1 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 70912: OK  attempts_pick 1 sim_time_s 21.17 pan_off_mm 0.7 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.3 knob_deg 90.4 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 70913: OK  attempts_pick 1 sim_time_s 22.64 pan_off_mm 1.1 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 1.2 knob_deg 90.4 hob_shift_mm 1.9 hob_turn_deg 0.0 
+seed 70914: OK  attempts_pick 1 sim_time_s 22.96 pan_off_mm 0.5 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 3.5 knob_deg 90.3 hob_shift_mm 2.9 hob_turn_deg 0.2 
+seed 70915: OK  attempts_pick 1 sim_time_s 21.67 pan_off_mm 1.4 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.2 knob_deg 90.1 hob_shift_mm 0.2 hob_turn_deg 0.1 
+seed 70916: OK  attempts_pick 1 sim_time_s 23.87 pan_off_mm 2.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.7 knob_deg 89.8 hob_shift_mm 1.1 hob_turn_deg 0.0 
+seed 70917: OK  attempts_pick 1 sim_time_s 22.35 pan_off_mm 0.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 2.6 knob_deg 90.4 hob_shift_mm 2.1 hob_turn_deg 0.3 
+seed 70918: OK  attempts_pick 1 sim_time_s 20.36 pan_off_mm 0.3 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.1 knob_deg 90.1 hob_shift_mm 0.1 hob_turn_deg 0.1 
+seed 70919: OK  attempts_pick 1 sim_time_s 21.92 pan_off_mm 0.1 pan_dz_mm -0.0 pan_tilt_deg 0.0 handle_err_deg 0.5 knob_deg 89.5 hob_shift_mm 1.4 hob_turn_deg 0.1 
+{"robot": "panda", "lib": "changed2", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/hob.py", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 22.35, "wall_s_total": 121.0, "seed0": 70910, "program": "../unseen-tasks-2026-12-25-a/hob_prog.py", "sha256_16": {"program": "00e531c1564685e0", "lib5": "4677aad83a5ce3c3", "layer": "1abdb14d670f87d1", "twofinger": "086d093adc0c8026", "place": "d22706d7c4098199"}, "noslip": "kit"}

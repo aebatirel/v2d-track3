@@ -1,0 +1,21 @@
+{
+ "robot": "so101",
+ "lib": "changed2",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 20.08,
+ "wall_s_total": 150.1,
+ "seed0": 70900,
+ "program": "../unseen-tasks-2026-12-25-b/driverstand_prog.py",
+ "sha256_16": {
+  "program": "f041f2dcd26e51ea",
+  "lib5": "4677aad83a5ce3c3"
+ },
+ "noslip": "kit"
+}

@@ -1,0 +1,11 @@
+seed 74760: dropped  attempts_pick 1 lean_deg 37.0 yaw_deg 17.5 bottom_mm -8.1 across_mm 60.5 n_pre 0 sim_time_s 19.76 
+seed 74761: dropped  attempts_pick 1 lean_deg 40.9 yaw_deg 11.5 bottom_mm 50.7 across_mm -66.5 n_pre 1 sim_time_s 26.12 
+seed 74762: dropped  attempts_pick 1 lean_deg 90.0 yaw_deg 90.0 bottom_mm 5.6 across_mm -161.4 n_pre 1 sim_time_s 19.8 
+seed 74763: not_in_slot  attempts_pick 1 slot 1 lean_deg 87.2 yaw_deg 0.7 bottom_mm 55.7 across_mm -9.8 n_pre 0 sim_time_s 26.36 
+seed 74764: dropped  attempts_pick 1 lean_deg 90.0 yaw_deg 90.0 bottom_mm 4.0 across_mm -123.4 n_pre 0 sim_time_s 20.53 
+seed 74765: not_in_slot  attempts_pick 1 slot 2 lean_deg 26.6 yaw_deg 1.9 bottom_mm 29.0 across_mm -10.9 n_pre 2 sim_time_s 20.21 
+seed 74766: not_in_slot  attempts_pick 1 slot 1 lean_deg 48.8 yaw_deg 0.3 bottom_mm 37.7 across_mm 1.5 n_pre 2 sim_time_s 24.89 
+seed 74767: OK  attempts_pick 1 slot 0 lean_deg 12.1 yaw_deg 0.0 bottom_mm 0.3 across_mm -6.6 n_pre 0 sim_time_s 20.67 
+seed 74768: perception  lean_deg 90.0 yaw_deg 90.0 bottom_mm 8.9 across_mm -147.5 n_pre 2 sim_time_s 0.83 
+seed 74769: shared_slot  attempts_pick 1 slot 2 lean_deg 1.4 yaw_deg 0.3 bottom_mm -0.0 across_mm -1.5 n_pre 1 sim_time_s 20.66 
+{"robot": "panda", "lib": "changed2", "task": "rack", "n": 10, "successes": 1, "wilson95": [0.0179, 0.4042], "failures": {"dropped": 4, "not_in_slot": 3, "perception": 1, "shared_slot": 1}, "sim_time_s_median": 20.66, "wall_s_total": 142.0, "seed0": 74760, "program": "programs5/rack.py", "sha256_16": {"program": "a5b60843987a76e6", "lib5": "4677aad83a5ce3c3", "layer": "1abdb14d670f87d1", "twofinger": "086d093adc0c8026", "place": "d22706d7c4098199"}, "noslip": "kit"}

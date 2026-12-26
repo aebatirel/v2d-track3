@@ -1,0 +1,29 @@
+{
+ "robot": "panda",
+ "lib": "changed2",
+ "task": "rack",
+ "n": 10,
+ "successes": 1,
+ "wilson95": [
+  0.0179,
+  0.4042
+ ],
+ "failures": {
+  "dropped": 4,
+  "not_in_slot": 3,
+  "perception": 1,
+  "shared_slot": 1
+ },
+ "sim_time_s_median": 20.66,
+ "wall_s_total": 142.0,
+ "seed0": 74760,
+ "program": "programs5/rack.py",
+ "sha256_16": {
+  "program": "a5b60843987a76e6",
+  "lib5": "4677aad83a5ce3c3",
+  "layer": "1abdb14d670f87d1",
+  "twofinger": "086d093adc0c8026",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}
