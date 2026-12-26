@@ -1,0 +1,44 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure grasp_miss; scorer: {"attempts_pick":2,"sim_time_s":8.4,"lid_open_mm":-0.1,"block_where":"box","block_off_mm":152.1,"block_tilt_deg":0.0,"box_shift_mm":5.7,"box_turn_deg":2.6}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'red', 'center': [0.1621, 0.0139], 'top': 0.0487, 'length': 0.1113, 'width': 0.0875, 'n': 6401, 'shape': 'rect', 'face_deg': -78.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1562, 0.0445], 'top': 0.0712, 'length': 0.022, 'width': 0.022, 'n': 299, 'on': 1, 'grip_deg': 93.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1164, -0.1403], 'top': 0.0296, 'length': 0.0383, 'width': 0.0375, 'n': 1312, 'shape': 'square', 'face_deg': 38.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15578}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.4 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0198, 'width_from_gap_mm': 20.3, 'planned_width_mm': 22.0, 'track_err_mm': 12.5}
+t=3.4 pick_back_off {'attempt': 0, 'closed': True}
+t=6.7 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0194, 'width_from_gap_mm': None, 'planned_width_mm': 22.0, 'track_err_mm': 10.0}
+t=6.7 pick_back_off {'attempt': 1, 'closed': False}
+t=8.4 step "open_lid" FAILED: grasp_miss {'dt': 8.02, 'tcp': [0.1524, 0.0437, 0.1116], 'track_mm': 11.1, 'gap_mm': 47.8}
+```
+
+Practice scene 2: failure grasp_miss; scorer: {"attempts_pick":2,"sim_time_s":10.1,"lid_open_mm":-1.1,"block_where":"box","block_off_mm":160.9,"block_tilt_deg":0.0,"box_shift_mm":0.2,"box_turn_deg":0.8}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'green', 'center': [0.1336, -0.0965], 'top': 0.0491, 'length': 0.112, 'width': 0.0904, 'n': 8585, 'shape': 'rect', 'face_deg': 42.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1571, -0.0748], 'top': 0.0679, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 101.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1173, 0.0561], 'top': 0.0248, 'length': 0.0383, 'width': 0.036, 'n': 822, 'shape': 'square', 'face_deg': 13.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15553}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.8 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0257, 'width_from_gap_mm': 25.0, 'planned_width_mm': 20.0, 'track_err_mm': 12.2}
+t=3.8 pick_back_off {'attempt': 0, 'closed': True}
+t=8.0 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.0257, 'width_from_gap_mm': 25.0, 'planned_width_mm': 20.0, 'track_err_mm': 12.2}
+t=8.0 pick_back_off {'attempt': 1, 'closed': True}
+t=10.1 step "open_lid" FAILED: grasp_miss {'dt': 9.72, 'tcp': [0.1646, -0.0844, 0.0981], 'track_mm': 2.9, 'gap_mm': 45.8}
+```
+
+Practice scene 3: failure grasp_miss; scorer: {"attempts_pick":2,"sim_time_s":8.82,"lid_open_mm":1.1,"block_where":"box","block_off_mm":112.3,"block_tilt_deg":0.0,"box_shift_mm":1.2,"box_turn_deg":0.8}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1571, -0.0368], 'top': 0.0479, 'length': 0.1073, 'width': 0.0883, 'n': 6891, 'shape': 'rect', 'face_deg': -83.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1539, -0.0079], 'top': 0.0686, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 86.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1239, -0.1517], 'top': 0.0256, 'length': 0.0378, 'width': 0.0369, 'n': 1265, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15589}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.5 pick {'attempt': 0, 'held': False, 'closed': True, 'gap': 0.0218, 'width_from_gap_mm': 22.0, 'planned_width_mm': 20.0, 'track_err_mm': 9.9}
+t=3.5 pick_back_off {'attempt': 0, 'closed': True}
+t=6.9 pick {'attempt': 1, 'held': False, 'closed': True, 'gap': 0.0211, 'width_from_gap_mm': 21.4, 'planned_width_mm': 20.0, 'track_err_mm': 9.8}
+t=6.9 pick_back_off {'attempt': 1, 'closed': True}
+t=8.8 step "open_lid" FAILED: grasp_miss {'dt': 8.44, 'tcp': [0.1469, -0.0093, 0.1048], 'track_mm': 5.2, 'gap_mm': 45.8}
+```
+Budget left: 6 tests, 5 submissions, 11 replies.

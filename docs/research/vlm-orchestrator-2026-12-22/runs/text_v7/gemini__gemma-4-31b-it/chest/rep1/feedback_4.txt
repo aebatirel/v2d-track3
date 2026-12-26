@@ -1,0 +1,86 @@
+SUBMIT on the 20 development scenes: 15/20 succeeded.
+Failures: 4 x occupied, 1 x dropped
+
+Development scene 84100: failure occupied; scorer: {"attempts_path_grasp":1,"sim_time_s":12.41,"block_in":false,"lid_deg":84.8}
+Trace of your run (21 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1277, -0.0413], 'top': 0.0576, 'length': 0.0835, 'width': 0.0596, 'n': 4282, 'knob_r': 0.0075, 'plate_top': 0.0423, 'plate_r': 0.0613, 'shape': 'rect', 'face_deg': 75.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1426, 0.0603], 'top': 0.0195, 'length': 0.0227, 'width': 0.0202, 'n': 299, 'shape': 'square', 'face_deg': 28.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15494}
+t=0.4 step "initial_look" done {'dt': 0.08, 'lid_id': 1, 'cube_id': 2, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=1.7 via_above {'z_mm': 92.6, 'tallest_mm': 57.6}
+t=1.8 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 255.5, 'tilt_deg': 16.0, 'near_mm': 75.9}
+t=4.2 path_grasp {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0159, 'width_from_gap_mm': 16.5, 'planned_width_mm': 14.9, 'track_err_mm': None}
+t=8.3 path_done {'lag_mm': [-0.8, -1.1, -0.7], 'gap_mm': 16.0}
+t=11.5 moved_along {'kind': 'hinge', 'how': 'grip', 'asked': 90.0, 'moved': 90.0, 'unit': 'deg', 'stopped': 'distance', 'lag_mm': 1.5}
+t=12.4 look_moving {'left_s': 0.51, 'arm_points_dropped': 24386}
+t=12.4 split_known {'known': [[1]], 'others': 1, 'points': [1011, 1932]}
+t=12.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'green', 'center': [0.1517, -0.0464], 'top': 0.0381, 'length': 0.0836, 'width': 0.0672, 'n': 1932, 'inside_size': [0.072, 0.055], 'shape': 'rect', 'face_deg': 74.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1883, -0.057], 'top': 0.097, 'length': 0.087, 'width': 0.024, 'n': 1011, 'shape': 'rect', 'face_deg': 74.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.0602], 'top': 0.0201, 'length': 0.0236, 'width': 0.0205, 'n': 300, 'shape': 'rect', 'face_deg': -62.0, 'sym_deg': 180}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=12.4 step "open_lid" done {'dt': 12.03, 'moved_rad': 1.5708, 'tcp': [0.024, 0.1218, 0.1566], 'track_mm': 4.2, 'gap_mm': 18.0}
+t=12.4 step "look_inside" begins
+t=12.4 look_moving {'left_s': 0.51, 'arm_points_dropped': 24412}
+t=12.4 rest_is_a_part {'beside': 'the block (id 0) at (0.188, -0.058)', 'found': ['the cup (id 0) at (0.147, -0.046)']}
+t=12.4 see {'n': 3, 'parts': [{'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1879, -0.0578], 'top': 0.0945, 'length': 0.086, 'width': 0.0243, 'n': 1303, 'shape': 'rect', 'face_deg': 73.0, 'sym_deg': 180}, {'id': 1, 'kind': 'cup', 'color': 'green', 'center': [0.1472, -0.0458], 'top': 0.0407, 'length': 0.0822, 'width': 0.0466, 'n': 1648, 'outer_r': 0.0453, 'circ': 0.61}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1426, 0.0602], 'top': 0.0197, 'length': 0.0219, 'width': 0.0206, 'n': 301, 'shape': 'square', 'face_deg': 27.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=12.4 step "look_inside" done {'dt': 0.0, 'chest_id': 3, 'tcp': [0.024, 0.1218, 0.1566], 'track_mm': 4.2, 'gap_mm': 18.0}
+t=12.4 step "place_cube" begins
+t=12.4 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.188, -0.058) at height 0.006 is taken: the green block (id 3) at (0.188, -0.058), 8.6 x 2.4 cm, top at 9.4 cm, reaches 10 mm into it; the nearest free spot is (0.228, -0.038). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=12.4 step "place_cube" FAILED: occupied {'dt': 0.0, 'detail': 'the place (0.188, -0.058) at height 0.006 is taken: the green block (id 3) at (0.188, -0.058), 8.6 x 2.4 cm, top at 9.4 cm, reaches 10 mm into it; the nearest free spot is (0.228, -0.038). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)', 'tcp': [0.024, 0.1218, 0.1566], 'track_mm': 4.2, 'gap_mm': 18.0}
+```
+
+Development scene 84118: failure dropped; scorer: {"attempts_path_grasp":1,"attempts_pick":1,"sim_time_s":18.61,"block_in":false,"lid_deg":85.7}
+Trace of your run (28 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1331, 0.0038], 'top': 0.0628, 'length': 0.0885, 'width': 0.0551, 'n': 3734, 'knob_r': 0.0082, 'plate_top': 0.0443, 'plate_r': 0.0611, 'shape': 'rect', 'face_deg': -88.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1116, -0.1351], 'top': 0.0216, 'length': 0.0225, 'width': 0.0216, 'n': 448, 'shape': 'square', 'face_deg': 23.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15817}
+t=0.4 step "initial_look" done {'dt': 0.08, 'lid_id': 1, 'cube_id': 2, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=1.6 via_above {'z_mm': 97.8, 'tallest_mm': 62.8}
+t=1.7 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 91.5, 'tilt_deg': 16.0, 'near_mm': 111.5}
+... (3 events left out) ...
+t=12.0 look_moving {'left_s': 0.52, 'arm_points_dropped': 27480}
+t=12.0 lid_open {'lid': 1, 'open_deg': 85.7, 'open_part_mm': [51.9, 75.9]}
+t=12.0 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'yellow', 'center': [0.1905, -0.0024], 'top': 0.0999, 'length': 0.0925, 'width': 0.0241, 'n': 423}, {'id': 3, 'kind': 'tray', 'color': 'green', 'center': [0.1538, 0.0066], 'top': 0.0403, 'length': 0.0925, 'width': 0.0623, 'n': 1961, 'inside_size': [0.052, 0.076], 'shape': 'rect', 'face_deg': -88.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1116, -0.1349], 'top': 0.0215, 'length': 0.0226, 'width': 0.0217, 'n': 438, 'shape': 'square', 'face_deg': 22.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=12.0 step "open_lid" done {'dt': 11.65, 'moved_rad': 1.5708, 'tcp': [0.0535, 0.1175, 0.1623], 'track_mm': 5.1, 'gap_mm': 18.5}
+t=12.0 step "look_inside" begins
+t=12.0 look_moving {'left_s': 0.52, 'arm_points_dropped': 27497}
+t=12.7 look_again {'still_hidden': 0}
+t=12.7 split_known {'known': [[3], [1]], 'others': 0, 'points': [2047, 423]}
+t=12.7 see {'n': 3, 'parts': [{'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1547, 0.0064], 'top': 0.0403, 'length': 0.0888, 'width': 0.0594, 'n': 2047, 'shape': 'rect', 'face_deg': -87.0, 'sym_deg': 180}, {'id': 1, 'kind': 'cup', 'color': 'yellow', 'center': [0.1988, 0.0169], 'top': 0.0998, 'length': 0.0873, 'width': 0.0236, 'n': 423, 'outer_r': 0.0544, 'circ': 0.76}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1115, -0.1348], 'top': 0.0219, 'length': 0.0229, 'width': 0.0214, 'n': 445, 'shape': 'square', 'face_deg': 25.5, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 15877}
+t=12.7 step "look_inside" done {'dt': 0.63, 'chest_id': 3, 'tcp': [-0.0391, 0.1155, 0.1455], 'track_mm': 0.5, 'gap_mm': 17.1}
+t=12.7 step "place_cube" begins
+t=12.7 grip {'kind': 'block', 'how': 'across two sides at its middle, 19 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=12.7 way_past {'points': 1, 'room_mm': 111.2}
+t=14.1 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 295.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': 32.8}
+t=16.0 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0204, 'width_from_gap_mm': 20.8, 'planned_width_mm': 21.4, 'track_err_mm': 3.7}
+t=16.0 travel {'ok': True, 'round': 96, 'z_mm': 44.0, 'over_mm': 109.8, 'room_mm': 0.4}
+t=18.6 check_holding {'ok': False, 'gap_mm': 17.2, 'gap_at_grasp_mm': 20.4, 'margin_mm': -0.2, 'track_mm': 0.8}
+t=18.6 refusal {'what': 'put', 'label': 'dropped', 'detail': 'the part was no longer in the jaw after the carry'}
+t=18.6 step "place_cube" FAILED: dropped {'dt': 5.95, 'detail': 'the part was no longer in the jaw after the carry (it slipped while moving)', 'tcp': [0.1502, 0.0157, 0.0635], 'track_mm': 0.1, 'gap_mm': 17.2}
+```
+
+Development scene 84110: failure occupied; scorer: {"attempts_path_grasp":1,"sim_time_s":12.31,"block_in":false,"lid_deg":83.7}
+Trace of your run (21 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1395, -0.0076], 'top': 0.0599, 'length': 0.0878, 'width': 0.0598, 'n': 4178, 'knob_r': 0.0075, 'plate_top': 0.045, 'plate_r': 0.0631, 'shape': 'rect', 'face_deg': 84.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1142, -0.1064], 'top': 0.0226, 'length': 0.0232, 'width': 0.0231, 'n': 483, 'shape': 'square', 'face_deg': -27.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15675}
+t=0.4 step "initial_look" done {'dt': 0.08, 'lid_id': 1, 'cube_id': 2, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=1.6 via_above {'z_mm': 94.9, 'tallest_mm': 59.9}
+t=1.7 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 84.0, 'tilt_deg': 20.0, 'near_mm': 76.4}
+t=4.1 path_grasp {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 15.0, 'track_err_mm': None}
+t=8.3 path_done {'lag_mm': [-0.8, -0.5, -1.3], 'gap_mm': 16.0}
+t=11.6 moved_along {'kind': 'hinge', 'how': 'grip', 'asked': 90.0, 'moved': 90.0, 'unit': 'deg', 'stopped': 'distance', 'lag_mm': 1.7}
+t=12.3 look_moving {'left_s': 0.49, 'arm_points_dropped': 25902}
+t=12.3 lid_open {'lid': 1, 'open_deg': 83.9, 'open_part_mm': [52.9, 75.8]}
+t=12.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1941, -0.0195], 'top': 0.0995, 'length': 0.0917, 'width': 0.0189, 'n': 682}, {'id': 3, 'kind': 'tray', 'color': 'brown', 'center': [0.1618, -0.008], 'top': 0.041, 'length': 0.0917, 'width': 0.0654, 'n': 1973, 'inside_size': [0.053, 0.076], 'shape': 'rect', 'face_deg': 84.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1142, -0.1065], 'top': 0.022, 'length': 0.0231, 'width': 0.0226, 'n': 481, 'shape': 'square', 'face_deg': -27.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=12.3 step "open_lid" done {'dt': 11.93, 'moved_rad': 1.5708, 'tcp': [0.0373, 0.1212, 0.1622], 'track_mm': 5.0, 'gap_mm': 18.2}
+t=12.3 step "look_inside" begins
+t=12.3 look_moving {'left_s': 0.49, 'arm_points_dropped': 25905}
+t=12.3 rest_is_a_part {'beside': 'the block (id 0) at (0.193, -0.014)', 'found': ['the cup (id 0) at (0.162, -0.009)']}
+t=12.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.193, -0.0136], 'top': 0.0835, 'length': 0.0889, 'width': 0.0035, 'n': 830, 'shape': 'rect', 'face_deg': 81.5, 'sym_deg': 180}, {'id': 3, 'kind': 'cup', 'color': 'brown', 'center': [0.1619, -0.0088], 'top': 0.0427, 'length': 0.0849, 'width': 0.0485, 'n': 1819, 'outer_r': 0.0479, 'circ': 0.61}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1143, -0.1064], 'top': 0.0224, 'length': 0.0233, 'width': 0.0228, 'n': 482, 'shape': 'square', 'face_deg': -25.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=12.3 step "look_inside" done {'dt': 0.0, 'chest_id': 1, 'tcp': [0.0373, 0.1212, 0.1622], 'track_mm': 5.0, 'gap_mm': 18.2}
+t=12.3 step "place_cube" begins
+t=12.3 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.193, -0.014) at height 0.006 is taken: the brown block (id 1) at (0.193, -0.014), 8.9 x 0.3 cm, top at 8.4 cm, reaches 11 mm into it; the nearest free spot is (0.233, -0.024). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=12.3 step "place_cube" FAILED: occupied {'dt': 0.0, 'detail': 'the place (0.193, -0.014) at height 0.006 is taken: the brown block (id 1) at (0.193, -0.014), 8.9 x 0.3 cm, top at 8.4 cm, reaches 11 mm into it; the nearest free spot is (0.233, -0.024). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)', 'tcp': [0.0373, 0.1212, 0.1622], 'track_mm': 5.0, 'gap_mm': 18.2}
+```
+Budget left: 7 tests, 4 submissions, 11 replies.
