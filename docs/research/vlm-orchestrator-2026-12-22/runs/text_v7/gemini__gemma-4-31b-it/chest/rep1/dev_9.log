@@ -1,0 +1,44 @@
+seed 84100: OK  block_in True lid_deg -0.3 sim_time_s 34.92
+seed 84103: OK  block_in True lid_deg -0.3 sim_time_s 35.26
+seed 84101: OK  block_in True lid_deg -0.3 sim_time_s 34.6
+seed 84102: OK  block_in True lid_deg -0.4 sim_time_s 35.07
+seed 84105: OK  block_in True lid_deg -0.3 sim_time_s 35.95
+seed 84106: dropped  block_in False lid_deg -0.3 sim_time_s 38.01
+seed 84104: OK  block_in True lid_deg -0.3 sim_time_s 35.58
+seed 84107: OK  block_in True lid_deg -0.3 sim_time_s 36.16
+seed 84109: OK  block_in True lid_deg -0.3 sim_time_s 33.26
+seed 84108: OK  block_in True lid_deg -0.4 sim_time_s 35.28
+seed 84110: OK  block_in True lid_deg -0.3 sim_time_s 34.52
+seed 84111: dropped  block_in False lid_deg -0.3 sim_time_s 36.69
+seed 84114: OK  block_in True lid_deg -0.4 sim_time_s 33.29
+seed 84113: OK  block_in True lid_deg -0.3 sim_time_s 34.49
+seed 84112: OK  block_in True lid_deg -0.3 sim_time_s 34.26
+seed 84115: OK  block_in True lid_deg -0.7 sim_time_s 35.5
+seed 84116: dropped  block_in False lid_deg -10.0 sim_time_s 37.08
+seed 84117: OK  block_in True lid_deg -0.3 sim_time_s 33.44
+seed 84118: OK  block_in True lid_deg -0.4 sim_time_s 35.08
+seed 84119: OK  block_in True lid_deg -0.3 sim_time_s 34.53
+{
+ "n": 20,
+ "successes": 17,
+ "success_rate": 0.85,
+ "wilson95": [
+  0.6396,
+  0.9476
+ ],
+ "failures": {
+  "dropped": 3
+ },
+ "other_failures": [],
+ "wall_s_total": 74.9,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep1/program_9.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}
