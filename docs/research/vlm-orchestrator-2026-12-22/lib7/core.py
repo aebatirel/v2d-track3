@@ -83,6 +83,8 @@ class Rec(dict):
     """A record that reads both ways: rec['slot'] and rec.slot."""
 
     def __getattr__(self, k):
+        if k in ('length', 'width') and 'size' in self:                 # v7: a box or a hole: its longer and its shorter side
+            return float(max(self['size']) if k == 'length' else min(self['size']))
         try:
             return self[k]
         except KeyError:
@@ -2062,6 +2064,8 @@ def place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_sp
     gap = _num(gap, 'gap', 0.0, 0.03, 'm', '0.001-0.005')
     descent_speed = _num(descent_speed, 'descent_speed', 0.002, 0.2, 'm/s', '0.01-0.05')
     if hover is not None:
+        if isinstance(hover, (int, float)) and 0 <= hover < z:          # v7: meant as a height over the place
+            hover = z + max(0.02, float(hover))
         hover = _num(hover, 'hover', z, 0.35, 'm', f'{z + 0.02:.2f}-{z + 0.08:.2f}', hint='hover is a height (m above '
                      'the table) for the part\'s underside during the carry, at least z')
     for c_ in clear:
@@ -3162,6 +3166,8 @@ def _xy(x, name='xy'):
     a = np.asarray(x, float).ravel()
     if a.size < 2:
         raise TypeError(f'{name} must be an xy point (2 numbers) or xyz (3), got {x!r}')
+    if not np.isfinite(a[:2]).all():
+        raise ValueError(f'{name} is {a[:2].tolist()}: something it was computed from is NaN (a vector of length 0 that was divided by its length?)')
     return a[:2]
 
 
@@ -4225,12 +4231,12 @@ def protrusions(part, min_reach=0.006):
       center (xy of the middle of what sticks out), base (xy where it leaves the face), normal (xy unit vector out
       of that face), az (of normal), reach (how far it sticks out, m), width (along the face, m), top and bottom
       (heights seen), z (its middle's height: top - width / 2, for a round knob), xyz (center at z), n (points).
-    Needs a part with a box fit (a block). Use slide(r, part, feature, distance) to pull or push it."""
+    Only for a part with straight sides (part.box; else empty). A knob on TOP of a lid is part.knob, not one of these. Use slide(r, part, feature, distance) to pull or push it."""
     _part(part, 'part')
     min_reach = _num(min_reach, 'min_reach', 0.001, 0.1, 'm', '0.004-0.01')
     b = part.box
     if b is None:
-        raise ValueError(f'protrusions: this {part.kind} has no straight-sided top face seen (part.box is None)')
+        return []                                          # v7: no straight sides, nothing sticks out of them
     u, v, c = np.asarray(b['u']), np.asarray(b['v']), np.asarray(b['center'])
     L, W = float(b['size'][0]), float(b['size'][1])
     P = part.P[part.P[:, 2] > PROT_LOW]
@@ -4311,7 +4317,8 @@ def slide(r, part, feature, distance, speed=0.03, stop_lag=SLIDE_LAG, look=True,
     pass it to the next slide), part (the part in the new look, or None)), None) or (None, Why label)."""
     _part(part, 'part')
     if not isinstance(feature, dict) or 'normal' not in feature:
-        raise TypeError('slide: feature must be one of protrusions(part)')
+        raise TypeError('slide: feature must be one of protrusions(part): something that sticks out of a SIDE. ' + (ON_TOP if ON_TOP else 'What stands on '
+                        'top (a lid\'s knob) is gripped from above (plan_grasp, r.grasp) and moved with r.move_line or r.follow'))
     distance = _num(distance, 'distance', -0.2, 0.2, 'm', '-0.1 to 0.1 (+ pulls out, - pushes in)')
     speed = _num(speed, 'speed', 0.005, 0.1, 'm/s', '0.02-0.05')
     stop_lag = _num(stop_lag, 'stop_lag', 0.0005, 0.02, 'm', '0.002-0.005')
@@ -4893,8 +4900,120 @@ def _turn_once(r, k, delta, first=True):
     return d, None
 
 
+# ---------------------------------------------------------------------- v7: calls taken as they are meant
+class Pose(tuple):
+    """(p, R): a hand position and orientation; also as .p and .R."""
+    p = property(lambda self: self[0])
+    R = property(lambda self: self[1])
+
+
+class Two(tuple):
+    """(result, why) of a call that can fail. Meant to be unpacked; the fields of the result can also be read directly."""
+
+    def __getattr__(self, k):
+        if k.startswith('__'):
+            raise AttributeError(k)
+        if self[0] is None:
+            raise AttributeError(f'.{k} of a call that failed ({self[1]}): it returns two values, unpack them: res, why = ...; if res is None: return why')
+        return getattr(self[0], k)
+
+
+def _goal(p, name, z=None, over=False):
+    """A point from what stands for one: xyz, a Place (its carry height if `over`), a Part (its top), a (p, R) pair, or xy at the height z."""
+    if isinstance(p, Place):
+        return np.r_[np.asarray(p.xy, float)[:2], float(p.hover if over else p.z)]
+    if isinstance(p, Part):
+        return np.r_[np.asarray(p.center, float)[:2], float(p.top)]
+    if isinstance(p, tuple) and len(p) == 2 and np.shape(p[1]) == (3, 3):
+        p = p[0]
+    if z is not None and np.size(p) == 2 and not isinstance(p, dict):
+        p = np.r_[_xy(p, name), float(z)]
+    return point(p, name)
+
+
+class HeldPart(Held):
+    def tcp_for(self, p, turn=None):
+        return Pose(Held.tcp_for(self, _goal(p, 'p'), turn))
+
+
+def _held(h):
+    if isinstance(h, Held) and type(h) is Held:
+        h.__class__ = HeldPart
+        h.plan.info.setdefault('az', h.plan.az)
+    return h
+
+
+def _cross(a, b, *x, **k):
+    """np.cross, also for two 2-D vectors (a number), as numpy 1 had it."""
+    A, B = np.asarray(a), np.asarray(b)
+    if not x and not k and A.shape[-1:] == (2,) == B.shape[-1:]:
+        return A[..., 0] * B[..., 1] - A[..., 1] * B[..., 0]
+    return _np_cross(a, b, *x, **k)
+
+
+if not hasattr(np, '_cross3'):
+    np._cross3 = np.cross
+_np_cross = np._cross3
+np.cross = _cross
+
+
+def _easy(fn):
+    """fn with its goal taken as it is meant, or with its pair of results as a Two."""
+    import functools
+    name = fn.__name__
+
+    @functools.wraps(fn)
+    def call(r, *a, **k):
+        a = list(a)
+        if name in ('carry', 'move_object', 'lower') and (len(a) > 1 or 'p' in k):
+            held, p = (a[0] if a else k['held']), (a[1] if len(a) > 1 else k['p'])
+            if held is None:
+                raise TypeError(f'{name}: held is None: the pick failed; check its label first (held, why = ...; if why: return why)')
+            z = float(held.where(r)[2]) if name == 'carry' and hasattr(held, 'where') else None
+            p = _goal(p, 'p', z=z, over=name == 'carry')
+            if len(a) > 1:
+                a[1] = p
+            else:
+                k['p'] = p
+        if name == 'let_go' and k.get('to') is not None:
+            k['to'] = _goal(k['to'], 'to', over=True)
+        if name == 'reorient':
+            tcp = r.tcp()
+            for key, i in (('pivot', 2), ('to', 3)):
+                v = a[i] if len(a) > i else k.get(key)
+                if v is None or isinstance(v, str):
+                    continue
+                v = _goal(v, key, z=float(tcp[2]))                      # (x, y): at the hand's height
+                if len(a) > i:
+                    a[i] = v
+                else:
+                    k[key] = v
+        if name == 'pick':
+            f = a[0] if a else k.get('find')
+            if isinstance(f, Part):                                     # pick(r, part): grasp it, to be put down anywhere near
+                kw = {x: v for x, v in k.items() if x != 'find'}
+                kw.pop('tag', None)
+                return Two(pick_for(r, f, place_at(f.center, z=max(0.0, float(f.base or 0.0)) if isinstance(f.base, (int, float)) else 0.0), **kw))
+            if f is not None and not callable(f):
+                raise TypeError(f'pick: find must be a function find(attempt) that returns a GraspPlan, or a Part; got a {type(f).__name__}')
+        out = fn(r, *a, **k)
+        if name in ('pick', 'pick_for', 'slide', 'grab'):
+            if name == 'grab':
+                return _held(out)
+            if name != 'slide':
+                _held(out[0])
+            return Two(out)
+        return out
+    return call
+
+
+ON_TOP = ''            # what slide() says about a knob on top (lib7 names its general step)
+for _n in ('pick', 'pick_for', 'slide', 'grab', 'carry', 'move_object', 'lower', 'let_go', 'reorient'):
+    globals()[_n] = _easy(globals()[_n])
+
+
 __all__ = list(_V2_ALL) + ['np', 'VIEW', 'Z_CUT', 'Part', 'Scene', 'see', 'turn_to', 'Place', 'place_in', 'place_at',
                            'place_on', 'place_aside', 'place_beside', 'place_across', 'COLORS', 'turn', 'push', 'gap_to', 'grips', 'Rec', 'across', 'SlotPlace', 'place_in_slot', 'PourPlan',
                            'pour_plan', 'pour_into', 'pick_for', 'put', 'check_in', 'point', 'drop_robot',
                            'outline_circle', 'reorient', 'look_held', 'GapPlace', 'place_in_gap',
-                           'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide', 'step', 'travel', 'fold']
+                           'Why', 'KINDS', 'openings', 'fits', 'place_in_opening', 'protrusions', 'slide', 'step', 'travel', 'fold', 'Pose', 'Two']

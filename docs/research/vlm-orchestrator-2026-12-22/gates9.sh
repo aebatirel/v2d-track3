@@ -11,7 +11,7 @@ for t in $3; do
   for m in m4 m5 m8; do [ -f ../../../sealed/${m}_tasks/$t.py ] && task=../../../sealed/${m}_tasks/$t.py; done
   [ -f programs9/$t.py ] && prog=programs9/$t.py
   out=${OUT:-results}/$1/$t; mkdir -p ${OUT:-results}/$1; [ -f $out/summary.json ] && continue
-  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LP_NUM_THREADS=1 MUJOCO_GL=egl PYTHONDONTWRITEBYTECODE=1 timeout 7200 python3 run_trials6.py --robot smooth --task $task \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LP_NUM_THREADS=1 MUJOCO_GL=egl PYTHONDONTWRITEBYTECODE=1 timeout 7200 python3 run_trials9.py --robot smooth --task $task \
     --program $prog --n ${4:-20} --seed0 $(( ${B[$t]} + $2 )) --workers 1 --wall_limit 1800 --out $out > $out.log 2>&1
   echo "$t done: $(python3 -c "import json; s=json.load(open('$out/summary.json')); print(s['successes'], '/', s['n'], s['failures'])" 2>&1 | tail -1)"
 done

@@ -5,7 +5,7 @@ o=$1; t=$2; s=$3; n=$4; prog=programs7/$t.py; [ -f programs9/$t.py ] && prog=pro
 task=kit:$t; for m in m4 m5 m8; do [ -f ../../../sealed/${m}_tasks/$t.py ] && task=../../../sealed/${m}_tasks/$t.py; done
 mkdir -p $o; k=$(( (n + 3) / 4 ))
 for i in 0 1 2 3; do a=$(( i * k )); m=$(( n - a < k ? n - a : k )); [ $m -gt 0 ] || continue
-  timeout 1700 python3 run_trials6.py --robot smooth --task $task --program $prog --n $m --seed0 $(( s + a )) --workers 1 --wall_limit 1800 --out $o/l$i > $o/l$i.log 2>&1 & done; wait
+  timeout 1700 python3 run_trials9.py --robot smooth --task $task --program $prog --n $m --seed0 $(( s + a )) --workers 1 --wall_limit 1800 --out $o/l$i > $o/l$i.log 2>&1 & done; wait
 cat $o/l?/trials.jsonl > $o/trials.jsonl
 python3 - $o/trials.jsonl <<'P'
 import json, sys
