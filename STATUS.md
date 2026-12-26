@@ -1,8 +1,12 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-26 18:31 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
-- Plan fixed before code: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 9" (review, H28-H31). Now: library v7 (`lib7/`), then gates, freeze, 18 Gemma sessions. No rental.
+## 2026-12-26 19:28 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
+- Plan fixed before code: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 9" (review, H28-H31).
+- Library v7 is written (`lib7/` core + general step, `lib7x/` without the step, `robot9.py`, `precheck7.py`, documents `API_v7.md`, `API_v7x.md`, runner `run_vlm9.py`, driver `drive_m9.py`).
+- [M] On development scenes (+100..119, tuned on them): slidebox, chest, bottle 20/20 each with the step; the 12 older programs 240/240 (commit 369720f2). Worked examples: cup tilted by hand 20/20,
+  drawer by hand 18/20, drawer with the step 19/20.
+- Now: gate of all 15 programs on the final code (`results/m9/gate/`), then freeze (`results/m9/freeze.sha256`), fresh scenes once, then 18 Gemma sessions (`drive_m9.py`, autosave `save_m9_runs.sh`). No rental.
 
 ## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 approved 2026-12-26
 - [M] Simulation, final scenes (100 each), four new sealed tasks. **Gemma 4 31B** (24 sessions, 3 per cell, no aborts): jar 99, 98, 99 with library v6.1 and 98, 98, 99 with v5;

@@ -6574,3 +6574,15 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   - Pressing a lid shut worked, but the jaw's back hooked under the knob on the way up. Now: that side away from the knob or 8 mm further off; the lid is looked at afterwards and pressed again if it stands open
     (reads 15.0/27.0/39.0 deg for true 15.7/26.8/38.4; above about 45 deg it reads too little; not needed in these 20 scenes).
   - A closed box with a knob was read as a rack in 1 of 20 scenes: fixed.
+
+## 2026-12-26 19:28 UTC — M9: calls taken as they are meant, worked examples, documents, pre-run check
+- `lib7/core.py`: a Place, a Part, (x, y) or a (p, R) pair for a point; `pick(r, part)`; pairs whose first result's fields can be read; `lid.base_top`, `box.width`; clear texts for NaN and for a knob on top.
+  `robot9.py`: arguments left out are filled in; a straight line the arm cannot follow is answered (it stays, or goes by its joints if only the line is out of reach). `probes/easy9.py`: 34 of 34 calls, 1 scene.
+- Found with the first example: after a grasp the program planned itself, `put` did not know the part's height and the hand folded away through the cup (4 of 5 toppled). Now `pick` notes the part under
+  the grasp, its points and its height (event `own_grasp`).
+- `examples7/`: tilt_by_hand 20/20 (pour 90100+), track_by_hand 18/20 and track_step 19/20 (drawer 96100+), `bash fan9.sh <scratch> ...`. Both documents quote parts of these files.
+- The 12 older programs on lib7 at 369720f2: 240/240 (+100..119; `results/m9/dev/reg1/`).
+- The API refuses a Gemma request above about 64,000 characters. First documents 49k and 54k: too long with a program and its trace. Shortened to 39.2k (v7x) and 42.4k (v7); v6.1 had 38.2k. The step
+  condition therefore has about 3k characters less room for traces, which works against it.
+- `precheck7.py`: adds field names and numpy names that exist nowhere. Audit on 142 milestone-8 programs: 0 newly flagged, so no false alarm, and no gain either on those programs; the gain has to come
+  from the calls that now work.
