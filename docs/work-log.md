@@ -6586,3 +6586,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   condition therefore has about 3k characters less room for traces, which works against it.
 - `precheck7.py`: adds field names and numpy names that exist nowhere. Audit on 142 milestone-8 programs: 0 newly flagged, so no false alarm, and no gain either on those programs; the gain has to come
   from the calls that now work.
+
+## 2026-12-26 19:38 UTC — M9: the step says when it did not work
+- Before the freeze I ran the step as a model might misuse it (practice and development scenes only):
+  - lid asked to open 170 deg: it slipped out of the jaws, true opening 26 deg, but the step reported "moved 170". Now the jaw's opening is compared with that at the grasp (at most 0.1 mm of change in 60
+    good moves, 5 mm when lost): label 'dropped', with what the look afterwards shows. Asked for 85, 100, 120 and 140 deg: 12 of 12 scenes succeed (+110..112) and 5 of 5 more at 120 (+100..104).
+    Above 145 deg about a level hinge: refused with a reason.
+  - lid pulled the wrong way: the whole box came along 70-76 mm and the step reported "moved 75 mm". Now it looks whether the box's far end is still in place: label 'stuck' (4 of 4 wrong-way scenes, 0 of 4 right ones).
+- robot9's guard on straight lines also acted on the library's own ways out (confusing refusals in the trace): now only on the program's moves.
+- The first gate (commit 76c820b6) was stopped for these changes at 177 of 177 on the older tasks (`results/m9/dev/gate_stopped/`). The gate now running is on 2a9a587e; slidebox, chest and bottle are
+  run again afterwards, because only they use `lib7/paths.py`.

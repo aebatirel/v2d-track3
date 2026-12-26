@@ -468,6 +468,11 @@ def move_along(r, path, hold='auto', wrist='free', enough=0.85, retries=2, look=
             _remember(r, path, after)
             C.fold(r)
             sc = see(r, show=False)
+        if path.kind == 'track' and _dragged(path, moved, sc):
+            why = Why('stuck', f'move_along: the part did not slide: what it sits on came along, by about {abs(moved) * 1000:.0f} mm. It does not slide that way (try the other '
+                               'direction), or it was at its stop. Things have moved: start again from a new look')
+            r.log('refusal', what='move_along', label=str(why), detail=why.detail)
+            return None, why
         x = after.at(after.s0)
         part = sc.get(path.part.id)
         if part is None and path.kind == 'track':
@@ -475,6 +480,24 @@ def move_along(r, path, hold='auto', wrist='free', enough=0.85, retries=2, look=
         if part is not None:
             after.part = part
     return Rec(moved=float(moved), stopped=stopped, how=how, back=after.back(), part=part, scene=sc, path=after), None
+
+
+def _dragged(path, moved, sc):
+    """Did what the part runs on come along (a wrong direction, or a stop)? True if the end it should have left behind is gone from its place."""
+    if path.under is None or abs(moved) < 0.03 or sc is None:
+        return False
+    d = path.d[:2] * np.sign(moved)
+    side = np.array([-d[1], d[0]])
+    P0 = path.under[0].P
+    P0 = P0[P0[:, 2] > 0.015]
+    if len(P0) < 40:
+        return False
+    a0, b0 = P0[:, :2] @ d, P0[:, :2] @ side
+    a, (b1, b2) = np.percentile(a0, 1), np.percentile(b0, [5, 95])
+    cells = lambda P: {(int(x // 0.004), int(y // 0.004)) for x, y in zip(P[:, :2] @ d - a, P[:, :2] @ side)
+                       if -0.004 < x < 0.012 and b1 < y < b2}
+    was, now = cells(P0), cells(sc.P[sc.P[:, 2] > 0.015])
+    return len(was) >= 8 and len(was & now) < 0.35 * len(was)
 
 
 def _still_open(r, after):

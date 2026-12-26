@@ -334,7 +334,7 @@ a `disc` lying flat is pinched at its edge, stood up while it is lifted, looked 
 - **Returns:** `Rec(moved` (m, or rad), `stopped` (`'distance'` or `'resistance'`), **`back`** (the path back to where the part came from:
   `move_along(r, res.back)` shuts it again, also after other things were done), `part`, `scene` (the new look: use this one afterwards)`)`.
 - **Labels:** `'unreachable'` (`.detail`: where on the way, and how far it would get), `'grasp_miss'`, `'dropped'` (it slipped out of the jaws on the way: an end stop?),
-  `'perception'`.
+  `'stuck'` (what it sits on came along: the wrong direction?), `'perception'`.
 
 `along_track(part, direction, distance, feature=None)` → `Path`: straight on, for a part that slides (a drawer, a slider, a cover in grooves). `part`:
 what the hand takes: a `knob`, a `lid` (by its knob), a `block`; `direction`: a unit xy vector (e.g. `box.box.u` or `-box.box.u` of what it slides
