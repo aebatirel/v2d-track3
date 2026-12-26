@@ -1,0 +1,14 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 79, in run
+    res = along(r, spot, width, top, floor, slide_dir, 0.10, az_grasp)
+  File "program.py", line 39, in along
+    moved = float((r.tcp_measured() - p0) @ d)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)
+```
+Budget left: 0 tests, 1 submissions, 0 replies.

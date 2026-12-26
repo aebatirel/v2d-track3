@@ -2,3 +2,5 @@
   reply 1: TEST 3/3  tokens in 15686 out 3930
 [gemini/gemma-4-31b-it bottle text_v7 rep2] reply 2: calling the model
   request 2 was above 63000 characters: trace lines 30 -> 15, cut 0
+  reply 2: SUBMIT 20/20  tokens in 21290 out 1607
+done: 1 tests, 1 submissions, best reply 2

@@ -31,3 +31,9 @@
 2026-12-26T22:44:47Z final slidebox text_v7 rep2: start
 2026-12-26T22:52:42Z final slidebox text_v7 rep2: 80/100 {'grasp_miss': 1, 'box_moved': 1, 'perception': 1, 'unreachable': 1, 'not_closed': 8, 'off_centre': 8}
 2026-12-26T22:52:42Z dev bottle text_v7 rep2: start
+2026-12-26T23:04:01Z dev bottle text_v7 rep2: done, 1 tests, 1 submits, best reply 2
+2026-12-26T23:04:01Z final bottle text_v7 rep2: start
+2026-12-26T23:04:23Z dev slidebox text_v7x rep2: done, 10 tests, 4 submits, best reply 15
+2026-12-26T23:06:33Z final bottle text_v7 rep2: 99/100 {'perception': 1}
+2026-12-26T23:06:33Z dev bottle text_v7x rep2: start
+2026-12-26T23:06:33Z final slidebox text_v7x rep2: start
