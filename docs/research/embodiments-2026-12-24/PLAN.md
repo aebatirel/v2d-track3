@@ -177,3 +177,8 @@ Development: driverstand 11/11 including the 8 former misses, bottle 19/20, pour
 - **Development** on spent rack scenes (74720-74779). Falsified if the plate slips in the second grip (more than 2 mm) or cannot be leaned in at least 18 of 20 scenes.
 - **H19.** Franka rack >= 18/20 on 20 fresh scenes (74780-74799), once. **H20.** Rack on UR5e and SO-101 with `lib_changed3` >= 18/20 on the same scenes. The Franka's other tasks: five that share the changed file, 10 scenes each, >= 9/10.
 - The simulated plate cannot bend or break; forces on it are reported.
+
+**Frozen before the gate.** What changed on the way: rim hook 3.5 mm (5 mm lost the plate in half of the scenes; 10 N instead of 20 leaned it as well), lean 20 deg; back right out before folding home (the hand had knocked the leaning plate
+over); the second grip from the top or an upper side, up to 20 deg more upright than the plate, wherever the wide hand is clear; six places for the first turn; up to three tries of the first grip.
+Mistake: one comparison read the plate before the queued moves had run ("16 of 16" while most fell later); redone. Development: about 50 of 52 scenes (8 failing scenes re-run after the last change, then 18 of 20 on a mix).
+`bash embodiments/gate_rack.sh results/panda_rack`: rack 74780-74799 on the three robots, pour 70780-, mug 73780-, bottle, driverstand, toolcaddy 70920-, then the forces on the same rack scenes.

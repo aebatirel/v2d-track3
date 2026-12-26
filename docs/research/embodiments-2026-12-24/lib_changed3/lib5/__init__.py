@@ -2343,13 +2343,17 @@ class GapPlace:
         z = Rp * np.cos(b) + 0.003
         return [np.r_[xy, z + 0.02], np.r_[xy, z]]
 
-    def _by_the_brim(self, r, held):
+    def _lean_it(self, r, held):
         k, p, info = self.holder.rack, held.plan.info['part'], held.plan.info
-        u, v = np.asarray(k['u'], float), np.asarray(k['v'], float)
+        u = np.asarray(k['u'], float)
         th = np.pi / 2 - LEAN - LEAN_SLIP
         over, down = self._lean_places(p)
         # 1. stand it up beside where it lay, carry it in front of the rack, set it down leaning
-        why = reorient(r, held, th, pivot='grip', to=np.r_[r.tcp()[:2], over[2] + 0.5 * p.radius], T=2.0, keep_above=TABLE_CLEAR)
+        here, there = r.tcp()[:2], over[:2]
+        for f_, z in ((0, 0.5), (0, 0.2), (0.4, 0.5), (0, 1.0), (0.4, 1.0), (0.8, 0.5)):      # where the arm can make the turn
+            why = reorient(r, held, th, pivot='grip', to=np.r_[here + f_ * (there - here), over[2] + z * p.radius], T=2.0, keep_above=TABLE_CLEAR)
+            if why != 'unreachable':
+                break
         if why:
             return why
         a_rel = info['a_rel']
@@ -2377,9 +2381,31 @@ class GapPlace:
         r.move_line(r.tcp() + [0, 0, 0.09], R, 1.0, w_rot=0.1)
         r.hold(0.6)
         r.home()
+        return None
+
+    def _by_the_brim(self, r, held):
+        k, p, info = self.holder.rack, held.plan.info['part'], held.plan.info
+        u = np.asarray(k['u'], float)
+        for attempt in range(3):
+            why = self._lean_it(r, held)
+            f = None if why else _leaning(r, self.holder, p)
+            if f is not None or why == 'unreachable' or attempt == 2:
+                break
+            r.home()                                            # it fell: look for it, pick it up and lean it again
+            part = see(r).find('disc')
+            plan = None if part is None else self.plan(r, part, attempt + 1)
+            if plan is None or not plan.ok:
+                break
+            plan.info['part'], plan.info['gap'] = part, info['gap']
+            r.log('lean', name='again', why=why)
+            held = grab(r, plan)
+            if not held.ok:
+                break
+        if f is None:
+            return why or 'dropped'
         # 2. see how it leans, 3. grip the brim through its thickness from above
         for attempt in range(2):
-            f = _leaning(r, self.holder, p)
+            f = f if attempt == 0 else _leaning(r, self.holder, p)
             if f is None:
                 return 'dropped'
             got, phi = self._grip_brim(r, f, p, info['gap'])
@@ -2431,13 +2457,19 @@ class GapPlace:
         v = np.r_[np.asarray(k['v'], float), 0.0]
         side = v - f.normal * (v @ f.normal) - f.up * (v @ f.up)
         side = side / np.linalg.norm(side)
-        x = -f.normal                                       # finger A stands on the well's side (towards the base)
         H = _heights(_BACKGROUND[r])
         best = None
-        for phi in np.radians([0, 30, -30, 45, -45, 60, -60, 75, -75]):
-            e = f.up * np.cos(phi) + side * np.sin(phi)
+        tries = [(phi, off) for off in (0, 10, 20) for phi in (0, 30, -30, 45, -45, 60, -60, 75, -75)]
+        for phi, off in tries:                              # off: the hand this much more upright than the part, which then gives way
+            n, up = f.normal, f.up
+            c_, s_ = np.cos(np.radians(off)), np.sin(np.radians(off))
+            n, up = n * c_ - up * s_, up * c_ + n * s_
+            if n[2] < 0 and off:
+                continue
+            x, phi = -n, np.radians(phi)                    # finger A stands on the well's side (towards the base)
+            e = up * np.cos(phi) + side * np.sin(phi)
             R = np.c_[x, np.cross(e, x), e]
-            mid = f.center + e * (p.radius - BRIM_EDGE) - f.normal * BRIM_T / 2
+            mid = f.center + (f.up * np.cos(phi) + side * np.sin(phi)) * (p.radius - BRIM_EDGE) - f.normal * BRIM_T / 2
             closed = mid - x * BRIM_T / 2
             at = closed - x * BRIM_OPEN
             ok1, q1 = r.reach(at + e * 0.05, R, r.seed(at))
@@ -2452,21 +2484,22 @@ class GapPlace:
                 q[5] = r.jaw(gap)
                 P = r.hand_points(q)
                 free.append(min(float((P[:, 2] - _under(H, P)).min()), float(P[:, 2].min())))
-            if best is None or min(free) > best[0]:
-                best = min(free), phi, q1, at, closed, R, e, free
-            if best[0] > HAND_FREE:
+            worth = min(min(free), HAND_FREE) - 0.0007 * off
+            if best is None or worth > best[0]:
+                best = worth, phi, q1, at, closed, R, e, free, off
+            if best[0] >= HAND_FREE:
                 break
         if best is None:
             r.log('lean', name='brim out of reach')
             return 'unreachable', 0.0
-        _, phi, q1, at, closed, R, e, free = best
+        _, phi, q1, at, closed, R, e, free, off = best
         gap = BRIM_T + 2 * BRIM_OPEN
         r.move_joints(q1, 1.6, jaw=r.jaw(gap))
         r.hold(0.2)
         r.move_line(at + e * 0.002, R, 1.0)
         r.hold(0.1)
         g = r.grasp(r.q, at, closed, R, BRIM_T, gap, close_s=0.6, lift=0.02, lift_s=0.6)
-        r.log('lean', name='brim', held=bool(g.held), closed=bool(g.closed), gap_mm=round(g.gap * 1000, 1), angle_deg=round(np.degrees(phi)),
+        r.log('lean', name='brim', held=bool(g.held), closed=bool(g.closed), gap_mm=round(g.gap * 1000, 1), angle_deg=round(np.degrees(phi)), more_upright_deg=off,
               free_mm=np.round(np.array(free) * 1000, 1))
         return ('ok' if g.held else 'grasp_miss'), phi
 
