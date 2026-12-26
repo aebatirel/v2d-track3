@@ -1,0 +1,49 @@
+seed 89101: perception  lid_open_mm 49.3 block_where box block_off_mm 118.0 block_tilt_deg 0.0 box_shift_mm 9.1 sim_time_s 8.61
+seed 89103: perception  lid_open_mm 61.9 block_where box block_off_mm 221.1 block_tilt_deg 0.0 box_shift_mm 7.8 sim_time_s 8.59
+seed 89100: perception  lid_open_mm 64.7 block_where box block_off_mm 163.2 block_tilt_deg 90.0 box_shift_mm 7.7 sim_time_s 9.45
+seed 89104: perception  lid_open_mm 78.9 block_where box block_off_mm 123.1 block_tilt_deg 0.0 box_shift_mm 14.2 sim_time_s 9.32
+seed 89105: perception  lid_open_mm 85.4 block_where box block_off_mm 130.5 block_tilt_deg 0.0 box_shift_mm 15.1 sim_time_s 8.58
+seed 89106: dropped  lid_open_mm 2.9 block_where box block_off_mm 139.1 block_tilt_deg 0.0 box_shift_mm 59.1 sim_time_s 22.05
+seed 89102: grasp_miss  lid_open_mm 85.3 block_where box block_off_mm 150.9 block_tilt_deg 90.0 box_shift_mm 2.1 sim_time_s 24.03
+seed 89107: perception  lid_open_mm 80.8 block_where box block_off_mm 200.6 block_tilt_deg 0.0 box_shift_mm 14.7 sim_time_s 8.36
+seed 89109: perception  lid_open_mm 73.0 block_where box block_off_mm 147.3 block_tilt_deg 90.0 box_shift_mm 5.2 sim_time_s 8.31
+seed 89108: perception  lid_open_mm 82.4 block_where box block_off_mm 130.9 block_tilt_deg 0.0 box_shift_mm 16.6 sim_time_s 9.84
+seed 89111: perception  lid_open_mm 51.9 block_where box block_off_mm 157.1 block_tilt_deg 0.0 box_shift_mm 6.2 sim_time_s 8.85
+seed 89112: perception  lid_open_mm 59.4 block_where box block_off_mm 130.9 block_tilt_deg 0.0 box_shift_mm 20.4 sim_time_s 7.5
+seed 89110: box_moved  lid_open_mm 5.6 block_where pedestal block_off_mm 4.6 block_tilt_deg 0.0 box_shift_mm 21.9 sim_time_s 27.37
+seed 89114: perception  lid_open_mm 76.8 block_where box block_off_mm 125.5 block_tilt_deg 0.0 box_shift_mm 17.2 sim_time_s 9.1
+seed 89115: perception  lid_open_mm 53.5 block_where box block_off_mm 176.0 block_tilt_deg 0.0 box_shift_mm 7.5 sim_time_s 8.75
+seed 89117: perception  lid_open_mm 56.7 block_where box block_off_mm 171.9 block_tilt_deg 0.0 box_shift_mm 12.0 sim_time_s 8.71
+seed 89113: perception  lid_open_mm 82.3 block_where box block_off_mm 302.7 block_tilt_deg 38.8 box_shift_mm 265.0 sim_time_s 19.06
+seed 89116: unreachable  lid_open_mm 86.0 block_where pedestal block_off_mm 3.9 block_tilt_deg 0.0 box_shift_mm 5.5 sim_time_s 16.3
+seed 89118: unreachable  lid_open_mm 81.5 block_where pedestal block_off_mm 5.9 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 16.36
+seed 89119: off_centre  lid_open_mm 1.8 block_where pedestal block_off_mm 11.5 block_tilt_deg 0.0 box_shift_mm 2.2 sim_time_s 24.61
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 14,
+  "unreachable": 2,
+  "grasp_miss": 1,
+  "box_moved": 1,
+  "dropped": 1,
+  "off_centre": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 29.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7x/gemini__gemma-4-31b-it/slidebox/rep1/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}
