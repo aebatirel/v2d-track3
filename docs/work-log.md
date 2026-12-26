@@ -6607,3 +6607,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `bash gates9.sh m9/fresh 360 ...` and `... 500 "slidebox chest bottle"` (4 lanes, this container, code d4d47376), once: 12 older 235/240 (stove 86360, corner 87371, rack 94372 perception; tower 95367 grasp_miss;
   pour 90379 dropped); slidebox 19 (89511 unreachable), chest 18 (84504 perception, 84517 dropped), bottle 19 (85510 unreachable). Every task >= 18/20. Nothing is changed after this.
 - 20:00:39 UTC: `drive_m9.py` started (repo a696bdc0, library frozen at d4d47376): 18 sessions, conditions text_v7 and text_v7x, 4 at a time. The last few fresh scenes ran beside the first requests.
+
+## 2026-12-26 20:04 UTC — message from the session on other robot arms (reported by it, not checked here)
+- Franka Panda in simulation, branch `claude/embodiments-ur5e`, its `results/README.md`; programs unchanged, its own changed library. First try 116/140 (8 of 14 tasks >= 9/10); after robot-side fixes, fresh
+  scenes 231/280 (10 of 14 tasks >= 18/20); both of its predictions (9 and 12 tasks) failed. Weak: rack 5/20, bottle 8/20, driverstand 12/20, pour 12/20.
+- Its wishes for the library: grip a cup to be poured near its rim (a wide palm clears the mouth), plan 90 deg turns where the arm has room, a grip force per part. Candidates for the version after v7: v7 is frozen.
