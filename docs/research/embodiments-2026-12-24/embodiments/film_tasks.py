@@ -1,8 +1,8 @@
-"""The smooth UR5e on several harness4 tasks, side by side at 2x: film_tasks.py <out.mp4> <title>=<task.py>:<seed> ..."""
+"""The smooth UR5e (or ROB=panda) on several harness4 tasks, side by side at 2x: film_tasks.py <out.mp4> <title>=<task.py>:<seed> ..."""
 import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
-run.use_robot('ur5e_smooth', os.environ.get('LIB', 'stock'))
+run.use_robot(os.environ.get('ROB', 'ur5e_smooth'), os.environ.get('LIB', 'stock'))
 import cv2, mujoco, numpy as np, harness4
 out, clips = sys.argv[1], []
 for a in sys.argv[2:]:

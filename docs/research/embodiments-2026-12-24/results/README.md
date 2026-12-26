@@ -250,3 +250,53 @@ Left over:
 - Driverstand: 3 misses in 40, all `not_in_hole`, the screwdriver upside down in the two looked at. Those two fail the same way with the stock
   library. Not diagnosed.
 - Bottle 79736 (slips while being lifted) was not looked into.
+
+# Franka Panda (2026-12-26, simulation, CPU, $0; PLAN amendment 6)
+
+**10 of the 14 tasks reach the 18/20 bar on fresh scenes (231/280 scenes), with the programs unchanged and the same changed library as the UR5e.
+Both predictions failed: H15 (>= 9 of 14 tasks at first try) by one, H16 (>= 12 of 14 after robot-side fixes) by two.** [M]
+
+- **First try**, nothing debugged on a task (33631a6, `bash embodiments/first_try.sh panda results/panda_first`): 116/140, 8 of 14 tasks at >= 9/10.
+  Bottle 8, driverstand 7, mug 7, pour 8, toolcaddy 7, rack 0 of 10.
+- **Gate** (29bbe26, `bash embodiments/gate_panda.sh results/panda_gate`, seeds 7T720-7T739 and 79960-79979), after fixes to the robot layer and data only:
+
+| task | success | failures | sim s | peak speed / limit | peak accel. / limit | s over accel. limit |
+|---|---|---|---|---|---|---|
+| bottle | 8/20 | unreachable 7, not_upright 5 | 15.2 | 0.93 | 1.2 | 0.13 |
+| bridge | 19/20 | not_covering 1 | 17.7 | 0.89 | 1.1 | 0.0 |
+| drawer | 20/20 |  | 24.2 | 0.88 | 1.0 | 0.0 |
+| driverstand | 12/20 | unreachable 4, not_in_hole 4 | 15.1 | 0.95 | 3.6 | 0.0 |
+| hob | 19/20 | pan_not_on_burner 1 | 22.0 | 0.89 | 1.0 | 0.0 |
+| lid | 19/20 | perception 1 | 15.5 | 0.6 | 1.3 | 0.0 |
+| mug | 19/20 | handle 1 | 11.6 | 0.89 | 0.9 | 0.0 |
+| pour | 12/20 | not_poured 7, dropped_cup 1 | 21.9 | 0.89 | 0.9 | 0.0 |
+| rack | 5/20 | dropped 9, not_in_slot 3, unreachable 3 | 19.5 | 4.33 | 76.3 | 0.0 |
+| ring_stacker | 20/20 |  | 17.8 | 0.6 | 1.5 | 0.0 |
+| slot | 20/20 |  | 16.5 | 0.89 | 1.5 | 0.0 |
+| sorter | 20/20 |  | 16.1 | 0.6 | 2.5 | 0.06 |
+| toolcaddy | 18/20 | overhang 2 | 18.0 | 0.89 | 1.0 | 0.0 |
+| tower | 20/20 |  | 13.9 | 0.6 | 1.1 | 0.0 |
+
+231/280; 10 of 14 tasks at 90 % or more
+
+1 of 280 scenes over the joint speed limit (seed, times the limit): [(74731, 4.33)]. Accelerations go over the limit briefly where moves overlap.
+No SO-101 or UR5e control was run on these scenes; their results on other scenes are above.
+
+## Why the four fail
+- **pour**: the fingers are short, and the palm covers the mouth of the tipped cup; the beads pile up against the hand (contacts and pictures). The cup would have to be gripped
+  nearer its rim: a library matter. Falsified on the way: tilting too slowly. The first try's 8/10 probably owed something to the cup sliding in soft pads (not traced).
+- **rack**: the wide hand hides most of the hanging plate from the camera (often 80-120 points left), the correction is then wrong; some turns are out of reach.
+- **bottle, driverstand**: mostly `unreachable`: the arm cannot make the 90 deg turn where the program asks for it (joints 2, 6 and 7 end). Bottle's `not_upright` is not explained.
+- The development scenes were kinder than the gate: bottle 7/10 and driverstand 8/10 there, 8/20 and 12/20 here.
+
+## What was changed after the first try (robot side only)
+Place search counts every side of finger A and keeps the arm off the camera (base (-0.16, 0.40) -> (0.00, 0.46)); a joint at its end stops and the others
+make up for it; slowing down only where acceleration needs it; the pads' contact as the 2F-85's (Menagerie leaves them soft; parts crept out);
+grip as a force of at most 20 N per finger; pads told 2 mm shorter; the robot's own body removed from every look.
+Mug and toolcaddy went from 7/10 to 19/20 and 18/20.
+
+## The plate, and what the simulation cannot say (owner's question, 2026-12-26)
+The simulated plate (about 10 cm, 20-24 g) is rigid: it can slip but **never bend, snap or chip**. No breakage was tested, so a rack success does not show that a
+real plastic or porcelain plate survives. Measured: the old grip pressed the rim with a median of 31-37 N per finger (peaks to 67 N) on a few millimetres. Harder was not
+better: on six development scenes 8 mm squeeze 0/6, 2 mm 2/6; as a force, 15 N 2/6, 10 N 1/6, 6 N 2/6 (too few to rank). The wedge shape of the rim pushes the plate out. Before a real plate: a force limit
+per part, and a test of what the part stands.

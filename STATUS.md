@@ -27,7 +27,12 @@
 - [M] **Bottle fixed** (2026-12-25): 20/20 and 19/20 on two sets of fresh scenes; driverstand 18 and 19/20, rack 19 and 19/20,
   SO-101 bottle 20/20 twice; no scene over the joint limit in the second run. Library change 3 (`look_held` fits a circle of
   the gripped width), and the UR5e rises before folding away with its hand on its side. The unseen score stays 15/20.
-- Next (owner's call): another robot (Franka); or the driverstand's upside-down screwdriver.
+- [M] **Franka Panda** (2026-12-26): first try 116/140 (8 of 14 tasks at >= 9/10; H15 missed by one). After robot-side fixes, fresh scenes: **231/280,
+  10 of 14 tasks at >= 18/20** (H16 asked for 12, failed). Failing: rack 5/20, bottle 8/20, driverstand 12/20, pour 12/20.
+  Causes: short fingers and a wide palm (covers the cup's mouth, hides the plate), and joint ends at 90 deg turns.
+- For library v6: grip a cup to be poured near enough to its rim for the palm to clear the mouth; plan turns where the arm has room; a grip force per part.
+  Parts in simulation cannot break: nothing here says a real plate survives the grip (owner's point).
+- Next (owner's call): these library changes, or stop here with the other robots.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

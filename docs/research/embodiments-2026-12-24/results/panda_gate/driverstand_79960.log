@@ -1,0 +1,11 @@
+seed 79960: unreachable  attempts_pick 1 sim_time_s 6.16 in_hole False depth_mm -37.7 lean_deg 86.9 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79961: unreachable  attempts_pick 1 sim_time_s 5.88 in_hole False depth_mm -33.9 lean_deg 87.2 stand_shift_mm 0.1 stand_tilt_deg 0.0 
+seed 79962: OK  attempts_pick 1 sim_time_s 14.05 in_hole True depth_mm 41.5 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79963: unreachable  attempts_pick 1 sim_time_s 6.93 in_hole False depth_mm -42.2 lean_deg 90.4 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79964: OK  attempts_pick 1 sim_time_s 14.59 in_hole True depth_mm 36.4 lean_deg 0.0 stand_shift_mm 0.1 stand_tilt_deg 0.0 
+seed 79965: not_in_hole  attempts_pick 1 sim_time_s 18.63 in_hole False depth_mm 10.9 lean_deg 106.7 stand_shift_mm 0.1 stand_tilt_deg 0.0 
+seed 79966: OK  attempts_pick 1 sim_time_s 14.19 in_hole True depth_mm 41.3 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79967: OK  attempts_pick 1 sim_time_s 15.45 in_hole True depth_mm 38.2 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79968: unreachable  attempts_pick 1 sim_time_s 5.76 in_hole False depth_mm -30.9 lean_deg 86.4 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+seed 79969: OK  attempts_pick 1 sim_time_s 15.18 in_hole True depth_mm 37.7 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+{"robot": "panda", "lib": "changed", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py", "n": 10, "successes": 5, "wilson95": [0.2366, 0.7634], "failures": {"unreachable": 4, "not_in_hole": 1}, "sim_time_s_median": 14.19, "wall_s_total": 88.8, "seed0": 79960, "program": "../unseen-tasks-2026-12-25-b/driverstand_prog.py", "sha256_16": {"program": "f041f2dcd26e51ea", "lib5": "c37d1636834e01af", "layer": "b6c652bf943e0c78", "twofinger": "926417f5984308c2", "place": "d22706d7c4098199"}, "noslip": "kit"}

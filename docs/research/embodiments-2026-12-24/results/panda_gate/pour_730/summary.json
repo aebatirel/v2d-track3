@@ -1,0 +1,26 @@
+{
+ "robot": "panda",
+ "lib": "changed",
+ "task": "pour",
+ "n": 10,
+ "successes": 6,
+ "wilson95": [
+  0.3127,
+  0.8318
+ ],
+ "failures": {
+  "not_poured": 4
+ },
+ "sim_time_s_median": 21.65,
+ "wall_s_total": 108.0,
+ "seed0": 70730,
+ "program": "programs5/pour.py",
+ "sha256_16": {
+  "program": "5d04e4856b925b5f",
+  "lib5": "c37d1636834e01af",
+  "layer": "b6c652bf943e0c78",
+  "twofinger": "926417f5984308c2",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

@@ -6162,3 +6162,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   width), `_rise` in `ur5e.py`, joint limit on overlapping moves in `ur5e_smooth.py`. Development 34/34 at the end. Gate 3 (5b18af4): bottle
   20/20, driverstand 18/20, rack 19/20, SO-101 bottle 20/20, but 13 scenes over the joint limit; fixed, gate 3b (c8e88b3)
   on new scenes: 19, 19, 19, 20 of 20, none over. A log field (`round`) was wrong for one development round; the fit itself had run.
+
+## 2026-12-26 (embodiments session): the Franka Panda
+- Owner: "Start the Franka". PLAN amendment 6 first. `twofinger.py` (generic layer; UR5e through it: identical records 12/12, again 4/4 before the first try), `panda.py`,
+  `place.py` (placement search without tasks; version 1 kept as `place1.py`). First try at 33631a6: 116/140. Development on the same scenes, then frozen at 29bbe26; gate 231/280,
+  10 of 14 tasks at the bar. H15 and H16 both failed. Seeds used: 7T700-709, 7T720-739, 79900-79979.
+- Mistakes: one development run used the old base because a piped command ended before the place file was written (kept as a comparison: the solver alone fixed the mug);
+  the first placement search counted the hand either way round as reached (rack 0/10). Falsified: pour fails from tilting slowly.
+- Owner on the plate: plastic would snap, porcelain slips or breaks. Answered: the simulation has no breakage; noted as untested in results/README.md.
