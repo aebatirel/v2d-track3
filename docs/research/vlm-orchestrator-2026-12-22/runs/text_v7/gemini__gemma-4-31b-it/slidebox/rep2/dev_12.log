@@ -14,3 +14,32 @@ seed 89113: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 3.7 block_til
 seed 89112: off_centre  lid_open_mm 79.9 block_where pedestal block_off_mm 12.3 block_tilt_deg 0.0 box_shift_mm 3.9 sim_time_s 17.19
 seed 89114: off_centre  lid_open_mm -0.6 block_where pedestal block_off_mm 12.5 block_tilt_deg 0.0 box_shift_mm 6.4 sim_time_s 24.91
 seed 89115: not_closed  lid_open_mm 82.5 block_where pedestal block_off_mm 5.9 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 17.49
+seed 89117: OK  lid_open_mm 1.4 block_where pedestal block_off_mm 1.8 block_tilt_deg 0.0 box_shift_mm 3.5 sim_time_s 26.14
+seed 89116: OK  lid_open_mm -0.5 block_where pedestal block_off_mm 2.7 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 24.35
+seed 89118: OK  lid_open_mm -1.1 block_where pedestal block_off_mm 9.5 block_tilt_deg 0.0 box_shift_mm 2.4 sim_time_s 26.73
+seed 89119: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 3.4 block_tilt_deg 0.0 box_shift_mm 3.7 sim_time_s 25.55
+{
+ "n": 20,
+ "successes": 15,
+ "success_rate": 0.75,
+ "wilson95": [
+  0.5313,
+  0.8881
+ ],
+ "failures": {
+  "off_centre": 3,
+  "not_closed": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 80.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}

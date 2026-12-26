@@ -349,6 +349,58 @@
     "perception",
     "perception"
    ]
+  },
+  {
+   "reply": 12,
+   "usage": {
+    "prompt_tokens": 19509,
+    "completion_tokens": 4342,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2717
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 119.7,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 15,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "off_centre": 3,
+    "not_closed": 2
+   }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 19399,
+    "completion_tokens": 4546,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3170
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 124.3,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "request_shortened": {
+    "trace_lines": 5,
+    "of": 25,
+    "cut_chars": 0
+   },
+   "violations": [
+    "syntax error: invalid syntax (<unknown>, line 66)"
+   ],
+   "action": "SUBMIT",
+   "note": "static check failed"
   }
  ],
  "started": "2026-12-26 21:08:30",
@@ -357,5 +409,5 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 2
 }

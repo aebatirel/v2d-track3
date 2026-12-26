@@ -255,6 +255,38 @@
     "occupied",
     null
    ]
+  },
+  {
+   "reply": 9,
+   "usage": {
+    "prompt_tokens": 20263,
+    "completion_tokens": 4844,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3666
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 135.0,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 10,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 0,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    "perception",
+    "unreachable",
+    "perception"
+   ]
   }
  ],
  "started": "2026-12-26 21:30:45",
@@ -262,6 +294,6 @@
   "repo": "9a88f9c3",
   "kit": "86b9dcc"
  },
- "tests": 8,
+ "tests": 9,
  "submits": 0
 }
