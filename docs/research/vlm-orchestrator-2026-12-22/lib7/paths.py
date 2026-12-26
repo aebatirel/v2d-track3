@@ -546,9 +546,10 @@ def _by_grip(r, path, wrist, enough, retries):
     c = np.r_[R[:2, 0], 0.0]
     r.relax(R, effort=box.get('effort'))
     r.open(r.gap() + 0.001, EASE_S)
-    r.open(held.plan.gap_open)
+    rise = np.r_[0.0, 0.0, 0.005]
+    C._open_rising(r, R, held.plan.gap_open, rise[2])                   # the opening jaw's tip dips: not onto the lid under the knob
     r.hold(0.1)
-    r.move_line(tcp - c * step_off, R, 0.35)
+    r.move_line(tcp - c * step_off + rise, R, 0.35)
     r.move_line(tcp - c * step_off + [0, 0, way.up()], R, 0.8 if way.up() > 0.03 else 0.5, w_rot=0.08)
     if path.kind == 'hinge' and abs(path.axis[2]) < 0.5:                # and back to where it came from, away from the part that leans there
         r.open(0.02)

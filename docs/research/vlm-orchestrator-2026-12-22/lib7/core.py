@@ -2675,6 +2675,14 @@ def _on_the_way(r, held):
     return out
 
 
+def _open_rising(r, R, open_to, rise=0.005):
+    """Open the jaw without touching what is under the part. The moving jaw turns on a hinge beside it: its tip dips 2.5 mm while it opens to
+    25 mm, and the hand itself sags 2-3 mm once the part no longer carries it. So: free the part, then rise while the jaw opens the rest."""
+    r.open(min(open_to, r.gap() + 0.003), 0.15)
+    j0, j1 = r.jaw(min(open_to, r.gap() + 0.003)), r.jaw(open_to)
+    r.move_line(r.tcp() + [0, 0, rise], R, 0.3, jaw_fn=lambda u: j0 + min_jerk(u) * (j1 - j0), w_rot=0.08)
+
+
 def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None, descent_speed=None):
     """Carry the held part over `place` (up, across at the hover height, clear of the place's obstacles), check it
     is still held, lower it at the place's descent speed, wait `wait` s, let go, rise above the part's top and fold
@@ -2714,6 +2722,11 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     z_up = max(tcp[2] + 0.03, z_in) if h is None else max(tcp[2] + 0.03, place.z + h + PAD_HALF_H + 0.02, z_in)
     open_to = held.plan.info.get('open_to') if place.open_to is None else place.open_to
     open_to = None if open_to is None else max(open_to, r.gap() + OPEN_MIN_EXTRA)     # never less than it holds
+    wide = held.plan.gap_open if open_to is None else open_to
+    if tcp[2] - TIP - place.z < 0.010 and wide > r.gap() + 0.006:       # v7: the fingertips are close over what the part stands on
+        if relax:
+            r.relax(held.R(), effort=held.effort)
+        _open_rising(r, held.R(), wide)
     let_go(r, held, relax=relax, to=np.r_[tcp[:2], z_up], open_to=open_to, home=False)
     fold(r)
     _moved(r, held.plan.info.get('part'), xy, turn, held.plan.ref, place.z)
