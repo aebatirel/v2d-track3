@@ -6543,6 +6543,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Report: `results/README.md`, "Milestone 8". Clip of the four programs: `probes/film9.py`, sent to the owner, not in git.
 - Next, only with the owner's go-ahead: see STATUS.md.
 
-## 2026-12-26 18:45 UTC — M9 started: review and plan fixed (owner's go-ahead: "Start milestone 9")
+## 2026-12-26 18:31 UTC — M9 started: review and plan fixed (owner's go-ahead: "Start milestone 9")
 - PLAN.md, "Milestone 9": review (CaP-X tiers S3/S4, arXiv 2503.15231, 2311.09635, 2311.02847, screw-based steps), library v7 with two documents (examples alone / examples + a general
   path step), H28-H31, new finals +400..499. No code yet, no model call.
+
+## 2026-12-26 18:43 UTC — M9: lib7 perception on recorded looks
+- `probes/looks9.py` saves every camera look of a program's run (development scenes only). `lib7/core.py` = lib61 + new perception: lying round part (`rod`), a block on a flat disc
+  (was `lid`), an opened box as `tray` with what lies in it, a lid seen before that leans open (`open`) and the box under it. Recorded looks: bottle 24 of 24 right, slidebox 12 of 12
+  opened boxes with the block found, chest 12 of 12 (lid + tray + cube). Older tasks, 182 looks: only the pens changed (right) and one lying board (wrong; minimum radius added).

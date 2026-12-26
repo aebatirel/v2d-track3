@@ -1,7 +1,7 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-26 18:45 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
+## 2026-12-26 18:31 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
 - Plan fixed before code: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 9" (review, H28-H31). Now: library v7 (`lib7/`), then gates, freeze, 18 Gemma sessions. No rental.
 
 ## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 approved 2026-12-26
