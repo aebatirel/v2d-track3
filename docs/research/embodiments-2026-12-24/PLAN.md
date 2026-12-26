@@ -182,3 +182,13 @@ Development: driverstand 11/11 including the 8 former misses, bottle 19/20, pour
 over); the second grip from the top or an upper side, up to 20 deg more upright than the plate, wherever the wide hand is clear; six places for the first turn; up to three tries of the first grip.
 Mistake: one comparison read the plate before the queued moves had run ("16 of 16" while most fell later); redone. Development: about 50 of 52 scenes (8 failing scenes re-run after the last change, then 18 of 20 on a mix).
 `bash embodiments/gate_rack.sh results/panda_rack`: rack 74780-74799 on the three robots, pour 70780-, mug 73780-, bottle, driverstand, toolcaddy 70920-, then the forces on the same rack scenes.
+
+## Amendment 9 (2026-12-26): a gentle grip for dishes (owner: "Add gentle grip force")
+- **Measured first** (rack, `plate_force.py`): the steady 20 N is the cap of the grip; 33-65 N for up to 0.6 s when the plate is pressed onto the table and the rack; up to 82 N for 0.01-0.07 s around the lowering. With the cap at 4, 7, 10 N: 12/12 each.
+- **Change 9** (`lib_changed4/`): one more robot call, `grip_limit(newton)` (a Franka hand is told a force); `pick_for` holds plates and cups with GENTLE_N, other parts as before, `force=` overrides it; the leaning plate is set down until contact is felt and is not pushed.
+  Only for robots with that call (the Franka). The simulated parts still cannot break: the aim is a lower force, not proof that a real plate survives.
+- **H21.** On fresh scenes the Franka keeps rack >= 18/20, and pour and mug >= 18/20, with the steady finger force on the plate <= 8 N in every successful scene and its peak <= 30 N in at least 18 of 20.
+
+**Frozen before the gate.** GENTLE_N 6 N. With it the plate slips less on the way, so the hand turns further (slip allowance 8 deg instead of 12), the plate is set down 12 mm closer and gives way against the wall; the hand rises before folding home after a drop.
+Development 74720-74759: 38/40; pour 18/18, mug 19/20 (stopped by a time limit at 38 of 40). Raw peaks over 30 N remain in some scenes, 10 ms long: the simulator's contact flickers while the plate slides into the gap. So the 50 ms average is reported next to the raw peak;
+**H21 is judged on the raw peak as written.** `bash embodiments/gate_gentle.sh results/gentle`: rack 74800-819, pour 70800-819, mug 73800-819, the others 7T800-809 and 70930-939.

@@ -526,6 +526,15 @@ class SmoothTwoFinger(TwoFinger):
         self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, stretched=0, rechecks=0)
 
     # ---------------------------------------------------------------- a spare joint: other postures for the same hand pose
+    def grip_limit(self, newton=None):
+        """The most each finger presses with from now on (N); None: the robot's usual. Returns the limit set."""
+        lo, hi = C.GRIP_RANGE
+        n = C.GRIP_N if newton is None else float(np.clip(newton, lo, hi))
+        self.flush()
+        self._arm.m.actuator_forcerange[self._arm.act] = [-n * C.ACT_PER_N, n * C.ACT_PER_N]
+        self.log('grip_limit', newton=n)
+        return n
+
     def room(self, q):
         """Rad from the nearest joint end at the joint vector q."""
         a = self._arm_of(q)

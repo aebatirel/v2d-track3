@@ -38,6 +38,8 @@ def _noslip():
 
 
 def use_robot(name, lib='stock'):
+    if lib == 'changed4':                              # lib_changed4/lib5: change 9 (PLAN amendment 9)
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed4'))
     if lib == 'changed3':                              # lib_changed3/lib5: change 8 (PLAN amendment 8)
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed3'))
     if lib == 'changed2':                              # lib_changed2/lib5: changes 4 and later (PLAN amendment 7)
@@ -68,7 +70,7 @@ def use_robot(name, lib='stock'):
             raise ValueError(f'{name} must be a joint vector of {getattr(mod, 'NQ', 7)} numbers; got {np.shape(q)}')
         return a
     r2.joints = joints
-    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room'}   # three more calls in the contract (arms with a spare joint)
+    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room', 'grip_limit'}   # more calls in the contract (arms with a spare joint)
     for h in (h1, h4):
         h.start_sim, h.Robot, h.HOME = mod.start_sim, mod.ROBOT, mod.home_vector()
 
@@ -96,7 +98,7 @@ def main():
     ap.add_argument('--robot', required=True)
     ap.add_argument('--task', required=True)
     ap.add_argument('--program')
-    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3'), default='stock')
+    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3', 'changed4'), default='stock')
     ap.add_argument('--n', type=int, default=20)
     ap.add_argument('--seed0', type=int, required=True)
     ap.add_argument('--workers', type=int, default=4)
