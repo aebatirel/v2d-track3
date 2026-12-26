@@ -47,3 +47,5 @@
 [gemini/gemma-4-31b-it chest text_v7 rep2] reply 15: calling the model
   request 15 was above 63000 characters: trace lines 25 -> 5, cut 0
   model call refused (429, try 1, ~21387 tokens): GenerateContentPaidTierInputTokensPerModelPerMinute-PaidTier2; keeps its turn, again in 47 s
+  reply 15: SUBMIT 13/20  tokens in 19099 out 3995
+done: 10 tests, 5 submissions, best reply 12

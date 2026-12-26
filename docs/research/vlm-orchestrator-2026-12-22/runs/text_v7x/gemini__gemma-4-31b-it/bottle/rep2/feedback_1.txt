@@ -1,0 +1,59 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError(\"kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 18, in run
+    bottle = sc.find('rod', exclude=[cube])
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 300, in find
+    c = [p for p in self.all(kind, color) if p.id not in ex]
+                    ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 290, in all
+    raise ValueError(f"kind {kind!r} is not a kind see() gives; kinds: {', '.join(KINDS)} (see() names "
+                     f"parts by shape only: a cube, a cabinet or a marker is a 'block')")
+ValueError: kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError(\"kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 18, in run
+    bottle = sc.find('rod', exclude=[cube])
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 300, in find
+    c = [p for p in self.all(kind, color) if p.id not in ex]
+                    ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 290, in all
+    raise ValueError(f"kind {kind!r} is not a kind see() gives; kinds: {', '.join(KINDS)} (see() names "
+                     f"parts by shape only: a cube, a cabinet or a marker is a 'block')")
+ValueError: kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError(\"kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 18, in run
+    bottle = sc.find('rod', exclude=[cube])
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 300, in find
+    c = [p for p in self.all(kind, color) if p.id not in ex]
+                    ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 290, in all
+    raise ValueError(f"kind {kind!r} is not a kind see() gives; kinds: {', '.join(KINDS)} (see() names "
+                     f"parts by shape only: a cube, a cabinet or a marker is a 'block')")
+ValueError: kind 'rod' is not a kind see() gives; kinds: board, rack, cup, lid, disc, tray, block, knob, mark, wall (see() names parts by shape only: a cube, a cabinet or a marker is a 'block')
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 9 tests, 5 submissions, 14 replies.
