@@ -1,0 +1,47 @@
+seed 89102: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 0.8 block_tilt_deg 0.0 box_shift_mm 1.0 sim_time_s 25.54
+seed 89101: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 0.6 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 26.18
+seed 89100: not_closed  lid_open_mm 82.6 block_where pedestal block_off_mm 2.9 block_tilt_deg 0.0 box_shift_mm 1.7 sim_time_s 16.78
+seed 89103: perception  lid_open_mm 71.7 block_where box block_off_mm 286.2 block_tilt_deg 90.0 box_shift_mm 52.5 sim_time_s 14.9
+seed 89106: too_wide  lid_open_mm 72.5 block_where box block_off_mm 147.8 block_tilt_deg 0.0 box_shift_mm 1.0 sim_time_s 9.61
+seed 89104: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 4.2 block_tilt_deg 0.0 box_shift_mm 1.5 sim_time_s 26.58
+seed 89105: OK  lid_open_mm 1.1 block_where pedestal block_off_mm 2.5 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 24.59
+seed 89107: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 4.3 block_tilt_deg 0.0 box_shift_mm 0.5 sim_time_s 26.43
+seed 89109: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 0.5 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 24.53
+seed 89108: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 4.2 block_tilt_deg 0.0 box_shift_mm 0.4 sim_time_s 25.85
+seed 89110: OK  lid_open_mm -0.8 block_where pedestal block_off_mm 8.8 block_tilt_deg 0.0 box_shift_mm 2.8 sim_time_s 27.18
+seed 89111: OK  lid_open_mm 1.4 block_where pedestal block_off_mm 1.6 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 25.59
+seed 89113: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 0.0 block_tilt_deg 0.0 box_shift_mm 0.3 sim_time_s 25.42
+seed 89112: not_closed  lid_open_mm 79.3 block_where pedestal block_off_mm 3.6 block_tilt_deg 0.0 box_shift_mm 3.9 sim_time_s 17.17
+seed 89114: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 3.6 block_tilt_deg 0.0 box_shift_mm 5.4 sim_time_s 26.0
+seed 89115: not_closed  lid_open_mm 82.6 block_where pedestal block_off_mm 1.6 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 17.25
+seed 89116: perception  lid_open_mm 75.7 block_where box block_off_mm 131.5 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 8.36
+seed 89117: OK  lid_open_mm 0.9 block_where pedestal block_off_mm 0.6 block_tilt_deg 0.0 box_shift_mm 1.9 sim_time_s 26.02
+seed 89118: OK  lid_open_mm -1.0 block_where pedestal block_off_mm 2.0 block_tilt_deg 0.0 box_shift_mm 1.8 sim_time_s 25.51
+seed 89119: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 0.8 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 26.66
+{
+ "n": 20,
+ "successes": 14,
+ "success_rate": 0.7,
+ "wilson95": [
+  0.481,
+  0.8545
+ ],
+ "failures": {
+  "perception": 2,
+  "not_closed": 3
+ },
+ "other_failures": [
+  "too_wide"
+ ],
+ "wall_s_total": 71.6,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep2/program_5.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}

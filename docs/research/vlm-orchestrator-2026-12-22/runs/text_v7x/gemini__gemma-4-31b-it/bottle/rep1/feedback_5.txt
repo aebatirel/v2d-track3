@@ -1,0 +1,92 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1425, 0.043]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    held_bot, why = pick(r, find_radial_grasp, retries=1)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 5033, in call
+    out = fn(r, *a, **k)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "program.py", line 66, in find_radial_grasp
+    plan = plan_grasp(
+        r,
+    ...<6 lines>...
+        later=[dest_bot.poses(bottle)[0]]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1425, 0.043]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1995, 0.0065]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    held_bot, why = pick(r, find_radial_grasp, retries=1)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 5033, in call
+    out = fn(r, *a, **k)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "program.py", line 66, in find_radial_grasp
+    plan = plan_grasp(
+        r,
+    ...<6 lines>...
+        later=[dest_bot.poses(bottle)[0]]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1995, 0.0065]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('ref must be a 3-D point (x, y, z); got 2 numbers [0.1042, -0.1089]: add a height (e.g. np.r_[xy, z])')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 82, in run
+    held_bot, why = pick(r, find_radial_grasp, retries=1)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 5033, in call
+    out = fn(r, *a, **k)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "program.py", line 66, in find_radial_grasp
+    plan = plan_grasp(
+        r,
+    ...<6 lines>...
+        later=[dest_bot.poses(bottle)[0]]
+    )
+  File "actions2/skills.py", line 178, in plan_grasp
+    ref = np.r_[c, floor] if ref is None else point(ref, 'ref')
+                                              ~~~~~^^^^^^^^^^^^
+  File "actions2/robot2.py", line 61, in point
+    raise ValueError(f'{name} must be a 3-D point (x, y, z); got 2 numbers {a.round(4).tolist()}: add a height '
+                     f'(e.g. np.r_[xy, z])')
+ValueError: ref must be a 3-D point (x, y, z); got 2 numbers [0.1042, -0.1089]: add a height (e.g. np.r_[xy, z])
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 5 tests, 5 submissions, 10 replies.

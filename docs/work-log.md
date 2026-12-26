@@ -6625,3 +6625,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   254/280. UR5e and SO-101 with the same library 18-20/20 on those four.
 - Its changes in `lib_changed2/`, candidates for the version after v7: `reorient` elbow first or spin in place (4), `move_object` turns the way the wrist has room (5), `pour_plan` keeps the palm off the
   cup's mouth (6). Its warning: a first form of change 6 broke the SO-101's pour (1/20), so every robot is checked after a change to a grasp. A plate in a rack needs another way to be held on the Franka.
+
+## 2026-12-26 21:41 UTC — third message from the session on other robot arms (reported by it, not checked here)
+- Franka plate rack in simulation: 19/20 on fresh scenes (was 2/20), program unchanged; UR5e and SO-101 20/20 each with the same library (branch `claude/embodiments-ur5e`, d628f6e). Franka now 13 of 14 tasks
+  at the bar (driverstand 17/20).
+- Its change 8 in `lib_changed3/`, only for hands with short pads: lean the plate on the rack with the rim pinch, let go, look, grip the flat brim through its thickness, lower it upright. Finger force 20 N with
+  peaks up to 82 N; the simulated plate cannot break. Candidates for the version after v7: change 8 and a gentle force per part.
