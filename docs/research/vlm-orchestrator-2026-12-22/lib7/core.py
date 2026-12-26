@@ -1437,6 +1437,31 @@ FINGER_W = 0.011          # ... and reaches this far to each side of the pad's m
 TIP = PAD_HALF_H          # m: the fingertips are this far below the TCP
 
 
+def _jaw_out(gap):
+    """How far (m) from the fixed pad the moving jaw's outer side reaches at its tip when open by `gap`: it swings, so the tip leans out."""
+    return max(gap + FINGER_T, 1.14 * gap + 0.0115)
+
+
+def _room_inside(tray, xy, az, width):
+    """(room behind the fixed finger, room behind the moving one) in m, when the jaws open along az round a part `width` wide at xy in the tray:
+    how much wider than the part they can stand before the fingers' outer sides touch its walls."""
+    i = tray.inside
+    c, n = np.array([np.cos(az), np.sin(az)]), np.array([-np.sin(az), np.cos(az)])
+    u, v = np.asarray(i['u'], float)[:2], np.asarray(i['v'], float)[:2]
+    H = np.asarray(i['size'], float) / 2
+    d = []
+    for g in (-1, 1):
+        far = 1.0
+        for off in (-0.009, 0.009):
+            p = np.asarray(xy, float)[:2] + n * off - np.asarray(i['center'], float)[:2]
+            for ax, h in ((u, H[0]), (v, H[1])):
+                e = float(c @ ax) * g
+                if abs(e) > 1e-6:
+                    far = min(far, (h - np.sign(e) * float(p @ ax)) / abs(e))
+        d.append(far - width / 2)
+    return d[0] - 0.009, (d[1] + width - 0.0115) / 1.14 - width
+
+
 def _finger_hit(az, tcp, near, far, others):
     """How deep (m, 0: clear) something standing on the table reaches into the space of one finger: behind the fixed
     pad (from `near` - FINGER_T to near) or the moving one (far to far + FINGER_T), along the closing direction from
@@ -1448,7 +1473,7 @@ def _finger_hit(az, tcp, near, far, others):
         if not len(X):
             continue
         a, b = (X - tcp[:2]) @ c, np.abs((X - tcp[:2]) @ n)
-        for lo, hi in ((near - FINGER_T, near), (far, far + FINGER_T)):
+        for lo, hi in ((near - FINGER_T, near), (far, _jaw_out(far))):
             k = (a > lo) & (a < hi) & (b < FINGER_W)
             if k.sum() >= 4:
                 worst = max(worst, float(np.percentile(np.minimum(a[k] - lo, hi - a[k]), 80)) + 0.002)
@@ -1465,7 +1490,7 @@ def _free_opening(az, tcp, width, others, most):
             a, b = (X - tcp[:2]) @ c, np.abs((X - tcp[:2]) @ n)
             k = (b < FINGER_W) & (a > width)
             if k.sum() >= 4:
-                out = min(out, float(np.sort(a[k])[3]) - FINGER_T)
+                out = min(out, float(np.sort(a[k])[3]) - FINGER_T, (float(np.sort(a[k])[3]) - 0.0115) / 1.14)
     return out
 
 
@@ -2510,8 +2535,39 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
         if place.orient is None and p.handle is None and place.name != 'at' and at != 'edge':
             turns = turns + [np.radians(a) for a in (30, -30, 60, -60, 90, -90)]        # any way round will do
 
+        box_ = p.on if p.on is not None and p.on.kind == 'tray' and p.on.inside is not None and p.on.inside.get('u') is not None else None
+
+        def in_the_box(later, turn):          # v7: the part lies in an open box: each finger halfway between it and the wall
+            best = None
+            z_ = grasp_z(top, floor) if z is None else z
+            cands = az_ if az_ is not None else azimuths(c)
+            for j, a in enumerate(cands):
+                a = float(a)
+                room = _room_inside(p.on, c, a, w)
+                clear_, extra = float(np.clip(room[0] / 2, 0.003, 0.010)), float(np.clip(room[1] / 2, 0.003, 0.010))
+                short = max(0.0, 0.003 - min(room))
+                plan = plan_grasp(r, c, w, max(top, float(p.on.top)), z=z_, floor=floor, ref=ref, az=a, later=later, clear=clear_, open_extra=extra,
+                                  check=_neighbour_cost(turn, _as_pose(later[-1]), [], there, _face_cost(p) if square else None))
+                plan.cost += 200 * short + 20 * max(0.0, 0.010 - min(room)) + (0.2 if attempt % 2 == 1 and j < len(cands) // 2 else 0.0)
+                plan.info['room_mm'] = [round(x * 1000, 1) for x in room]
+                if best is None or plan.cost < best.cost:
+                    best = plan
+            return best
+
         def plan_at(hover):                   # v6.1: the best grasp with the carry at this height
             place.hover, best = float(hover), None
+            if box_ is not None:
+                for turn in turns:
+                    later = place.poses(p, turn)
+                    plan = in_the_box(later, turn)
+                    plan._later = [_as_pose(x) for x in later]
+                    plan.info = dict(plan.info, turn=turn)
+                    plan.cost += 0.15 * abs(turn)
+                    if best is None or plan.cost < best.cost:
+                        best = plan
+                    if best.ok and best.cost < 1.0:
+                        break
+                return best
             for extra in ((0.012,) if pads_above is not None else (OPEN_EXTRA, 0.008)):
                 for turn in turns:
                     later = place.poses(p, turn)
@@ -2561,7 +2617,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
             _via_above(r, plan, p)
         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason,
               az_deg=round(float(np.degrees(plan.az)), 1), turn_deg=round(float(np.degrees(turn)), 1),
-              hit_mm=round(1000 * plan.info.get('hit', 0.0), 1), open_mm=_mm(plan.info.get('open_to')),
+              hit_mm=round(1000 * plan.info.get('hit', 0.0), 1), open_mm=_mm(plan.info.get('open_to')), **({} if 'room_mm' not in plan.info else dict(room_mm=plan.info['room_mm'])),
               **({} if detail is None else dict(detail=detail)))
         return plan
 
