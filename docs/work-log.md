@@ -6619,3 +6619,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 ## 2026-12-26 21:10 UTC — M9: first session of each task with the step
 - text_v7, session 1, final scenes: slidebox 89, chest 88 (6 dropped, 3 unreachable, 2 perception, 1 grasp_miss), bottle 99 (1 perception) of 100. text_v7x: slidebox and chest still at 0 of 3 in all tests so far.
+
+## 2026-12-26 21:12 UTC — second message from the session on other robot arms (reported by it, not checked here)
+- Franka in simulation, fresh scenes, branch `claude/embodiments-ur5e` at d3be0df: pour 20/20 (was 12), bottle 19/20 (was 8), driverstand 17/20 (was 12), rack 2/20 (not solved); 12 of 14 tasks at the bar,
+  254/280. UR5e and SO-101 with the same library 18-20/20 on those four.
+- Its changes in `lib_changed2/`, candidates for the version after v7: `reorient` elbow first or spin in place (4), `move_object` turns the way the wrist has room (5), `pour_plan` keeps the palm off the
+  cup's mouth (6). Its warning: a first form of change 6 broke the SO-101's pour (1/20), so every robot is checked after a change to a grasp. A plate in a rack needs another way to be held on the Franka.
