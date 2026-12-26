@@ -15,3 +15,9 @@
   reply 5: SUBMIT 14/20  tokens in 19969 out 3431
 [gemini/gemma-4-31b-it slidebox text_v7 rep2] reply 6: calling the model
   request 6 was above 63000 characters: trace lines 25 -> 5, cut 0
+  reply 6: TEST 0/3  tokens in 19630 out 5082
+[gemini/gemma-4-31b-it slidebox text_v7 rep2] reply 7: calling the model
+  request 7 was above 63000 characters: trace lines 30 -> 5, cut 0
+  reply 7: TEST 0/3  tokens in 20618 out 5257
+[gemini/gemma-4-31b-it slidebox text_v7 rep2] reply 8: calling the model
+  request 8 was above 63000 characters: trace lines 30 -> 5, cut 0
