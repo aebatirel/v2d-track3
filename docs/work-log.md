@@ -6556,3 +6556,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `lib7/core.py`: `travel` (a carry goes round what is too tall to pass over), `fold` and `_way_past` (free moves checked with the hand's own points), `base` heights in `_grip`, rod azimuths,
   `put(descent_speed=)`, `place_in(hover=)` and turning along the walls, `Scene.all(exclude=)`, `step.note` with reserved names. The 12 older programs copied to `programs7/`
   (import line only). `OUT=<scratch> bash gates9.sh q1 100 "<tasks>" 3`: 36 of 36 (3 development scenes each, seeds +100..102; cloud container, 4 lanes, under 100 s).
+
+## 2026-12-26 18:58 UTC — M9: the general step (lib7/paths.py), first numbers
+- `move_along(r, along_track(...) | about_hinge(...))` and `place_upright`; short programs in `programs9/` (20-40 lines each). First try, 3 development scenes each: bottle 3/3, chest 2/3, slidebox 1/3.
+- Cause of lids left 5-8 mm open and of dragged boxes (traced tick by tick, `probes/truth9.py`): while a part on a track is held, the servos' integral term winds up against the rail (3-8 deg against
+  about 1 deg in free air) and the hand jumps 3.5 mm when the jaw opens. Fix: read the effort in free air just before the grasp and restore it (`r.relax`) before letting go; jaws close along the track.
+  After it: box shift 0.1-2.2 mm in the successful scenes (milestone 8 program: up to 7 mm).
+- `bash fan9.sh <scratch>/sb2 slidebox 89100 20`: 11 of 20; the failures are mostly at taking the block out of the box, not at the lid.

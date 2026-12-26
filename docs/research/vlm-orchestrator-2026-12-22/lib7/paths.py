@@ -23,7 +23,10 @@ V_PATH = 0.04                     # m/s: a bound part is moved this fast
 PAST_TRACK, PAST_HINGE = 0.007, np.radians(3)      # back to a stop: this far past where it came from, so that it ends at the stop
 LAG_STOP = 0.006                  # m: the hand this far behind its command at the end: something stopped the part
 SAMPLES = 9                       # poses along the path that are checked
-LEAVE_UP = 0.045                  # m: up after letting go
+LEAVE_UP = 0.045                  # m: up after letting go of a lid that was swung
+LEAVE_OVER = 0.004                # m: ... of something on a track: the fingertips this far over its top
+EASE_S = 0.3                      # s: the squeeze is let out this slowly
+AZ_COST = 0.012                   # per deg: the jaws' direction off the best one (across a track they drag the box round)
 TILTS = np.radians([0, 4, 8, 12, 16, 20, 25, -8, -16, 32, 40, -25])      # the hand's lean at the end of the way (> 0: fingers outward)
 HAND_NEAR = 0.006                 # m: the hand this near to another part on the way costs
 FINGER_HALF, FINGER_SIDE = 0.009, 0.013      # m: the closed fingers' half size across and along the closing direction
@@ -46,6 +49,7 @@ class Path:
     depth: float = 0.0                        # hinge: from the axis to the part's free edge (m)
     half: float = 0.0                         # hinge: half the part's width along the axis (m)
     feature: Optional[Rec] = field(repr=False, default=None)
+    under: Optional[tuple] = field(repr=False, default=None)      # track: what it runs on, as it was: (Part, spot from its middle along u and v, d along u and v)
 
     def at(self, s, X=None):
         """Where the grip spot (or the points X, given for the part at rest) is with the part moved by s from rest."""
@@ -66,7 +70,7 @@ class Path:
 
     def moved(self, by):
         """The path with the part moved by `by` along it."""
-        return Path(self.kind, self.part, self.spot, self.amount, self.d, self.axis, self.through, self.s0 + float(by), self.stop, self.depth, self.half, self.feature)
+        return Path(self.kind, self.part, self.spot, self.amount, self.d, self.axis, self.through, self.s0 + float(by), self.stop, self.depth, self.half, self.feature, self.under)
 
     def back(self):
         """The way back to where the part came from (from where it is now: after moved(by))."""
@@ -91,12 +95,12 @@ def _spot(part, feature=None):
     if part.kind == 'lid' and part.knob is not None:
         k = part.knob
         rad, base, top, xy = float(k['radius']), float(k['base_top']), float(k['top']), k['center']
-        return Rec(xy=np.asarray(xy, float)[:2], z=max(top - rad, (top + base) / 2), top=top, base=base, width=float(np.clip(1.9 * rad, 0.006, 0.05)), kind='knob', az=None)
+        return Rec(xy=np.asarray(xy, float)[:2], z=max(top - rad, (top + base) / 2), top=top, base=base, width=float(np.clip(2 * rad, 0.006, 0.05)), kind='knob', az=None)
     if part.kind == 'knob':
         g = part.grip
         base = float(part.on.top) if part.on is not None else float(g['base'])
         bar = bool(g['bar'])
-        w = float(g['thickness']) if bar else 0.95 * (float(g['length']) + float(g['thickness'])) / 2
+        w = float(g['thickness']) if bar else (float(g['length']) + float(g['thickness'])) / 2
         return Rec(xy=np.asarray(part.center, float)[:2], z=max(float(part.top) - w / 2, (float(part.top) + base) / 2), top=float(part.top), base=base,
                    width=float(np.clip(w, 0.006, 0.05)), kind='bar' if bar else 'knob', az=float(g['az']) + np.pi / 2 if bar else None)
     c, w, top, floor, ref, z = C._grip(part, 'auto')
@@ -144,7 +148,13 @@ def along_track(part, direction, distance, feature=None):
             f = np.r_[np.asarray(f, float)[:2], 0.0]
             if abs(f @ d) > np.cos(np.radians(12)):
                 d = f * np.sign(f @ d)
-    return Path('track', part, _spot(part, feature), float(distance), d, feature=feature)
+    k, w = _spot(part, feature), part.on
+    under = None
+    if feature is None and w is not None and w.box is not None and w.box['shape'] != 'round':
+        u, v = np.asarray(w.box['u'], float)[:2], np.asarray(w.box['v'], float)[:2]
+        x = k.xy - np.asarray(w.box['center'], float)[:2]
+        under = (w, np.array([x @ u, x @ v]), np.array([d[:2] @ u, d[:2] @ v]))
+    return Path('track', part, k, float(distance), d, feature=feature, under=under)
 
 
 SIDES = ('far', 'near', 'left', 'right')
@@ -247,36 +257,47 @@ class _Way:
                 return None
             Q.append(q)
         tcp, R = self.hand(1.0)
-        ok, q = r.reach(tcp + [0, 0, 0.03], R, q, loose=True)
-        return Q if ok else None
+        q, ep, er = r.ik(tcp + [0, 0, self.up()], R, q, w_rot=0.08)
+        return Q if ep < 0.004 and er < 0.7 else None
+
+    def up(self):
+        """How far the hand rises after letting go (m)."""
+        if not self.flat:
+            return LEAVE_UP
+        k = self.path.spot
+        return float(np.clip(k.top - k.z + self.local[2] + PAD_HALF_H + LEAVE_OVER, 0.015, LEAVE_UP))
 
     def follow(self, r, T):
         f = lambda u: self.hand(min_jerk(u))
         return r.follow(lambda u: f(u)[0], lambda u: f(u)[1], T)
 
 
-def _az_list(path, k):
+def _az_list(path, k, amount=1.0):
     """Closing directions to try, best first: [(az, cost)]."""
+    turned = 0.0
     if k.az is not None:                                                # a bar, a feature, straight sides: square to them
         base, offs = k.az, (0, 12, -12) if k.kind == 'bar' else (0,)
         more = (0.0,) if k.kind in ('bar', 'feature') else (0.0, np.pi / 2)
         return [(base + m + np.radians(o) + f, 0.01 * abs(o)) for m in more for o in offs for f in (0, np.pi)]
     if path.kind == 'track':                                            # the jaws close along the motion: they push, not only rub
-        a = float(np.arctan2(path.d[1], path.d[0]))
+        a = float(np.arctan2(path.d[1], path.d[0])) + (0.0 if amount > 0 else np.pi)      # the fixed finger behind: it springs back a little when
+        turned = 0.10                                                   # the jaw opens, and then pushes the part on, not back
         offs = (0, 15, -15, 30, -30, 45, -45, 65, -65, 90)
     elif abs(path.axis[2]) > 0.5:
         t = np.cross(path.axis, path.at(path.s0) - path.through)
         a, offs = float(np.arctan2(t[1], t[0])), (0, 15, -15, 30, -30, 50, -50, 75, -75, 90)
     else:                                                               # the fingers to the left and right of the lid's middle line
         a, offs = float(np.arctan2(path.axis[1], path.axis[0])), (0, 12, -12, 25, -25)
-    return [(a + np.radians(o) + f, 0.006 * abs(o)) for o in offs for f in (0, np.pi)]
+    return [(a + np.radians(o) + f, AZ_COST * abs(o) + (turned if f else 0.0)) for o in offs for f in (0, np.pi)]
 
 
 def _others(r, path):
     """A tree of the points of what else stands there (not the part, nor what it is on), or None."""
     p = path.part
     skip = {p.id} | ({p.on.id} if p.on is not None else set())
-    P = [Q for q, Q in C._now(r) if q.id not in skip and (q.on is None or q.on.id not in skip)]
+    x, k = path.at(path.s0), path.spot
+    here = lambda Q: ((np.linalg.norm(Q[:, :2] - x[:2], axis=1) < 0.012) & (Q[:, 2] > k.base + x[2] - k.z - 0.005)).sum() > 10      # the part itself, by another name
+    P = [Q for q, Q in C._now(r) if q.id not in skip and (q.on is None or q.on.id not in skip) and not here(Q)]
     P = np.vstack([C._columns(Q) for Q in P]) if P else np.zeros((0, 3))
     return C._Tree(P) if len(P) else None
 
@@ -292,7 +313,7 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
     lift = x[2] - k.z                                                   # the spot is that much higher (or lower) than at rest
     best = None
     sizes = ((0.010, 0.018), (0.008, 0.012)) if small else ((C.CLEAR if hasattr(C, 'CLEAR') else 0.012, C.OPEN_EXTRA), (0.006, 0.008))
-    offs = {round(float(wrap(a)), 6): c for a, c in _az_list(path, k)}
+    offs = {round(float(wrap(a)), 6): c for a, c in _az_list(path, k, amount)}
 
     def check(plan):
         got = None
@@ -308,13 +329,13 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
             cost = 0.02 * i + 150 * max(0.0, HAND_NEAR - near) + offs.get(round(float(wrap(plan.az)), 6), 0.0)
             if got is None or cost < got[0]:
                 got = (cost, dict(way=way, near_mm=round(near * 1000, 1), tilt_deg=round(float(np.degrees(tilt)), 1)))
-            if cost < 0.05 + 0.02 * i:
+            if near > HAND_NEAR:
                 break
         return (False, 0.0) if got is None else (True, got[0], got[1])
 
     for clear, extra in sizes:
-        plan = plan_grasp(r, x[:2], k.width, k.top + lift, z=z, floor=k.base + lift, ref=x, az=[a for a, _ in _az_list(path, k)], check=check,
-                          clear=clear, open_extra=extra, first_ok=False, flip=attempt % 2 == 1)
+        plan = plan_grasp(r, x[:2], k.width, k.top + lift, z=z, floor=k.base + lift, ref=x, az=[a for a, _ in _az_list(path, k, amount)], check=check,
+                          clear=clear, open_extra=extra, first_ok=False, flip=attempt % 2 == 1, roll_weight=0.4)
         if best is None or plan.cost < best.cost:
             best = plan
         if best.ok:
@@ -323,12 +344,33 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
         e = path.moved(amount).at(path.s0 + amount)
         for dx in (0.0, PAST_TRACK):
             y = e + path.d * dx * np.sign(amount)
-            p2 = plan_grasp(r, y[:2], k.width, k.top + (y[2] - k.z), floor=k.base + (y[2] - k.z), ref=y, az=[a for a, _ in _az_list(path, k)],
+            p2 = plan_grasp(r, y[:2], k.width, k.top + (y[2] - k.z), floor=k.base + (y[2] - k.z), ref=y, az=[a for a, _ in _az_list(path, k, -amount)],
                             later=[pose(x, loose=True)], clear=0.010, open_extra=0.018, first_ok=True)
             if not p2.ok:
                 best.ok, best.reason, best.cost = False, 'not_again', best.cost + 10
                 break
     return best
+
+
+def _with_base(r, path):
+    """What the part runs on may have been moved or turned a little since: the track goes with it."""
+    if path.under is None:
+        return
+    w, x, e = path.under
+    q = next((q for q, _ in C._now(r) if q.id == w.id), None)
+    if q is None or q.box is None or q.box['shape'] == 'round' or np.abs(np.sort(q.box['size']) - np.sort(w.box['size'])).max() > 0.007:
+        return
+    u0 = np.asarray(w.box['u'], float)[:2]
+    u = max((np.asarray(f, float)[:2] * g for f in (q.box['u'], q.box['v']) for g in (1, -1)), key=lambda f: f @ u0)
+    c = np.asarray(q.box['center'], float)[:2]
+    if u @ u0 < np.cos(np.radians(15)) or np.linalg.norm(c - w.box['center']) > 0.03:
+        return
+    v0 = np.asarray(w.box['v'], float)[:2]
+    v = np.array([-u[1], u[0]]) * np.sign(u0[0] * v0[1] - u0[1] * v0[0])
+    path.d = np.r_[u * e[0] + v * e[1], 0.0]
+    path.spot = Rec(**path.spot)
+    path.spot['xy'] = c + u * x[0] + v * x[1]
+    r.log('track_moved', turned_deg=round(float(np.degrees(np.arctan2(u0[0] * u[1] - u0[1] * u[0], u @ u0))), 1), shifted_mm=np.round((c - w.box['center']) * 1000, 1))
 
 
 def _refind(r, path, k):
@@ -445,6 +487,9 @@ def _by_grip(r, path, wrist, enough, retries):
     box = dict(k=path.spot, way=None)
 
     def find(attempt):
+        if path.s0 and not attempt:
+            _with_base(r, path)
+            box['k'] = path.spot
         k = _refind(r, path, box['k']) if attempt or path.s0 else box['k']
         if k is None:
             return 'perception'
@@ -468,6 +513,8 @@ def _by_grip(r, path, wrist, enough, retries):
         else:
             box['way'], box['share'] = best.info['way'], f
             C._via_above(r, best, path.part, own_top=True)
+            r.move_joints(best.q_pre, 1.4, jaw=r.jaw(best.gap_open))
+            box['effort'] = r.servo_effort()                            # what the servos need here in free air (for the letting go)
         r.log('path_plan', attempt=attempt, ok=best.ok, reason=best.reason, share=round(float(f), 2), az_deg=round(float(np.degrees(best.az)), 1),
               tilt_deg=best.info.get('tilt_deg'), near_mm=best.info.get('near_mm'))
         return best
@@ -491,14 +538,18 @@ def _by_grip(r, path, wrist, enough, retries):
         x = path.at(path.s0 + way.amount) + off
         moved = float(S[int(np.argmin([np.linalg.norm(path.at(s) - x) for s in S]))] - path.s0)
         moved = way.amount if lag < LAG_STOP else moved
-    r.log('path_done', worst_lag_mm=round(lag * 1000, 1), gap_mm=round(r.gap() * 1000, 1))
-    # off: only the moving jaw opens, the fixed finger steps off the part, then straight up
+    r.log('path_done', lag_mm=np.round(off * 1000, 1), gap_mm=round(r.gap() * 1000, 1))
+    # off: a part on a track or a hinge gives way in one direction only: in the others the servos' integral term winds up against it, and the hand
+    # jumps 3-4 mm when the jaw opens (it took a light lid along by up to 8 mm). So: stop pushing, let the squeeze out slowly, then only the moving
+    # jaw opens, the fixed finger steps off the part, and up
     step_off = 0.008 if path.kind == 'track' else 0.006
-    r.open(held.plan.gap_open)
-    r.hold(0.2)
     c = np.r_[R[:2, 0], 0.0]
+    r.relax(R, effort=box.get('effort'))
+    r.open(r.gap() + 0.001, EASE_S)
+    r.open(held.plan.gap_open)
+    r.hold(0.1)
     r.move_line(tcp - c * step_off, R, 0.35)
-    r.move_line(tcp - c * step_off + [0, 0, LEAVE_UP], R, 0.8, w_rot=0.08)
+    r.move_line(tcp - c * step_off + [0, 0, way.up()], R, 0.8 if way.up() > 0.03 else 0.5, w_rot=0.08)
     if path.kind == 'hinge' and abs(path.axis[2]) < 0.5:                # and back to where it came from, away from the part that leans there
         r.open(0.02)
         x0 = way.hand(0.0)[0]
@@ -588,6 +639,8 @@ def _push_behind(r, path):
     """Push the part along its track with the closed fingertips behind its knob (or its trailing side)."""
     if path.kind != 'track':
         return None, Why('unreachable', "move_along: hold='press' pushes along a track or shuts a lid from above; a door has to be gripped")
+    if path.s0:
+        _with_base(r, path)
     k = _refind(r, path, path.spot) or path.spot
     path.spot = k
     full = -path.s0 + PAST_TRACK * np.sign(path.amount) if path.stop else path.amount

@@ -7,7 +7,7 @@ def run(r, sk):
         sc = see(r)
         box = max(sc.parts, key=lambda p: p.length * p.width)
         knob = sc.find('knob') or sc.find('lid')
-        pedestal = sc.find('block', exclude=[box, knob])
+        pedestal = min((p for p in sc.all('block', exclude=[box, knob])), key=lambda p: -p.n, default=None)
         if knob is None or pedestal is None or box.box is None:
             return s.fail('perception', knob=knob is not None, pedestal=pedestal is not None)
         at = knob.knob.center if knob.kind == 'lid' else knob.center
