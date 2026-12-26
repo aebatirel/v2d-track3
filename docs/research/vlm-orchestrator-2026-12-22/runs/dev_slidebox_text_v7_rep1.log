@@ -19,3 +19,5 @@
   reply 7: SUBMIT 0/20  tokens in 20971 out 5092
 [gemini/gemma-4-31b-it slidebox text_v7 rep1] reply 8: calling the model
   request 8 was above 63000 characters: trace lines 25 -> 5, cut 0
+  reply 8: SUBMIT 0/20  tokens in 19101 out 4349
+done: 3 tests, 5 submissions, best reply 6
