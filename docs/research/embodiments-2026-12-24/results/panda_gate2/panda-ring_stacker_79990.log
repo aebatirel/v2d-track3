@@ -1,0 +1,11 @@
+seed 79990: OK  attempts_pick 1 sim_time_s 17.03 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 2.4 small_off_mm 2.4 
+seed 79991: OK  attempts_pick 1 sim_time_s 17.08 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 3.1 small_off_mm 3.2 
+seed 79992: OK  attempts_pick 1 sim_time_s 17.61 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 0.6 small_off_mm 0.5 
+seed 79993: OK  attempts_pick 1 sim_time_s 18.63 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.4 small_off_mm 1.0 
+seed 79994: OK  attempts_pick 1 sim_time_s 18.49 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 4.8 small_off_mm 3.3 
+seed 79995: OK  attempts_pick 1 sim_time_s 17.54 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 5.4 small_off_mm 5.5 
+seed 79996: OK  attempts_pick 1 sim_time_s 18.66 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 0.9 small_off_mm 0.9 
+seed 79997: OK  attempts_pick 1 sim_time_s 17.41 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 5.7 small_off_mm 5.4 
+seed 79998: OK  attempts_pick 1 sim_time_s 17.1 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 3.2 small_off_mm 2.9 
+seed 79999: OK  attempts_pick 1 sim_time_s 17.1 n_on 2 big_gap_mm -0.0 small_gap_mm -0.0 max_tilt_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 big_off_mm 1.5 small_off_mm 1.5 
+{"robot": "panda", "lib": "changed2", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 17.54, "wall_s_total": 50.8, "seed0": 79990, "program": "../unseen-tasks-2026-12-24/ring_stacker_prog.py", "sha256_16": {"program": "ea9363558fb08d01", "lib5": "5fb6e14b47a114ec", "layer": "1abdb14d670f87d1", "twofinger": "4f74a284936f46b2", "place": "d22706d7c4098199"}, "noslip": "kit"}

@@ -1,0 +1,23 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "changed2",
+ "task": "pour",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 18.82,
+ "wall_s_total": 55.9,
+ "seed0": 70740,
+ "program": "programs5/pour.py",
+ "sha256_16": {
+  "program": "5d04e4856b925b5f",
+  "lib5": "5fb6e14b47a114ec",
+  "layer": "bec60a54af7de470",
+  "twofinger": "4f74a284936f46b2"
+ },
+ "noslip": "kit"
+}

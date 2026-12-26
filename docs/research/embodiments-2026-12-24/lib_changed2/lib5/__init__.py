@@ -1215,7 +1215,8 @@ def _clear_of_mouth(r, c, Rv, Hv):
     q = np.array(q, float)
     q[5] = r.jaw(2 * Rv)
     H = r.hand_points(q)
-    over = np.linalg.norm(H[:, :2] - c, axis=1) < 0.8 * Rv
+    X = np.abs((H[:, :2] - c) @ np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]))
+    over = (X[:, 0] < 0.5 * Rv) & (X[:, 1] > 0.5 * Rv) & (X[:, 1] < 1.1 * Rv)       # where it pours out, between the fingers
     if not over.any():
         return None
     need = Hv + MOUTH_CLEAR - float(H[over, 2].min())
@@ -1786,6 +1787,7 @@ def move_object(r, held, p, turn=None, T=None, speed=V_CARRY, w_rot=0.25):
 
 
 move_object.__doc__ = _move_object.__doc__
+WRIST_FREE = 0.07                  # m: free height wanted under the hand and wrist at the end of a turn
 SPIN_T = 5.0                       # s for a full turn in place
 
 
@@ -1877,33 +1879,56 @@ def reorient(r, held, angle, pivot='grip', to=None, profile=None, T=None, arrive
                 at = at + [0, 0, deficit + 0.001]
             q, ep, er = r.ik(tcp, R, q, iters=120)
             worst_p, worst_r = max(worst_p, ep), max(worst_r, er)
-            path.append((u, tcp, psi, th, w))
+            path.append((u, tcp, psi, th, w, q.copy()))
         return path, worst_p, worst_r
 
     fine = lambda wp, wr: wp <= 0.004 and wr <= 0.06
     path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
-    if not fine(worst_p, worst_r) and getattr(r, 'postures', None) is not None:
-        # embodiments change 4: the turn may be possible with the elbow elsewhere (an arm with a spare joint): the hand stays, the elbow goes
-        # first; or with the wrist wound the other way: the part is spun once in place, level
-        def elbow(q=None):
+    if getattr(r, 'postures', None) is not None:
+        # embodiments change 4 (an arm with a spare joint): the turn may be possible, or end with more room between the wrist and the table (the
+        # part is mostly lowered next), with the elbow elsewhere: the hand stays, the elbow goes first; or with the wrist wound the other
+        # way: the part is spun once in place, level
+        def low(q):
+            return float(r.hand_points(q)[:, 2].min())
+
+        def elbow(q=None, least=-1.0):
+            """The way to the posture from which the turn works and ends highest; None if none ends above `least`."""
+            best = None
             for q_, way in r.postures(q):
-                if fine(*turn_from(q_.copy(), s_grid[::8])[1:]) and fine(*turn_from(q_.copy(), s_grid)[1:]):
-                    return way
-            return None
-        way = elbow()
-        if way is None and th0 == 0:
+                pth, wp, wr = turn_from(q_.copy(), s_grid[::8])
+                if fine(wp, wr) and low(pth[-1][5]) > max(least, -1.0 if best is None else best[0]):
+                    pth, wp, wr = turn_from(q_.copy(), s_grid)
+                    if fine(wp, wr) and low(pth[-1][5]) > least:
+                        best = low(pth[-1][5]), way
+                        if best[0] > WRIST_FREE:
+                            break
+            return best
+        ok = fine(worst_p, worst_r)
+        here = low(path[-1][5]) if ok else -1.0
+        best = None
+        if here < WRIST_FREE and abs(angle) > 1.2:
+            best = elbow(least=here + 0.01 if ok else -1.0)
+        if best is None and th0 == 0 and (not ok or (here < WRIST_FREE / 2 and abs(angle) > 1.2)):
+            ways = []
             for sign in (1, -1):
                 q_ = _spun(r, tcp0, R0, sign)
-                if q_ is None or not (fine(*turn_from(q_.copy(), s_grid[::8])[1:]) or elbow(q_) is not None):
+                if q_ is None:
                     continue
+                pth, wp, wr = turn_from(q_.copy(), s_grid[::4])
+                e_ = elbow(q_)
+                ends = ([low(pth[-1][5])] if fine(wp, wr) else []) + ([e_[0]] if e_ is not None else [])
+                if ends and max(ends) > here + 0.02:
+                    ways.append((max(ends), sign))
+            if ways:
+                sign = max(ways)[1]
                 r.follow(lambda u: tcp0, lambda u: rot([0, 0, 1], sign * 2 * np.pi * min_jerk(u)) @ R0, SPIN_T)
-                r.log('spun', sign=sign)
                 path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
-                way = None if fine(worst_p, worst_r) else elbow()
-                break
-        if way is not None:
-            r.take_posture(way)
-            r.log('elbow_first', steps=len(way))
+                now = low(path[-1][5]) if fine(worst_p, worst_r) else -1.0
+                r.log('spun', sign=sign, wrist_mm=[round(here * 1000), round(max(ways)[0] * 1000)])
+                best = elbow(least=now + 0.01 if now > -1 else -1.0) if now < WRIST_FREE else None
+        if best is not None:
+            r.take_posture(best[1])
+            r.log('elbow_first', steps=len(best[1]), wrist_mm=[round(here * 1000), round(best[0] * 1000)])
             path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
     th_end = th0 + (angle - th0) * prof(1.0) / fmax
     if abs(path[-1][3] - th_end) > 0.05:
@@ -1920,6 +1945,7 @@ def reorient(r, held, angle, pivot='grip', to=None, profile=None, T=None, arrive
         r.log('reorient', ok=False, angle_deg=round(np.degrees(angle), 1), worst_ik_mm=round(worst_p * 1000, 1),
               worst_rot_deg=round(np.degrees(worst_r), 1), why=d_)
         return Why('unreachable', d_)
+    path = [x[:5] for x in path]
     S = np.array([u for u, *_ in path])
     TCP = np.array([p for _, p, *_ in path])
     PSI = np.array([ps for _, _, ps, _, _ in path])

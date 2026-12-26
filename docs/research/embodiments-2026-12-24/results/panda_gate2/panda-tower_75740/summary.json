@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed2",
+ "task": "tower",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 13.75,
+ "wall_s_total": 46.9,
+ "seed0": 75740,
+ "program": "programs5/tower.py",
+ "sha256_16": {
+  "program": "9da5e3ce79a75049",
+  "lib5": "5fb6e14b47a114ec",
+  "layer": "1abdb14d670f87d1",
+  "twofinger": "4f74a284936f46b2",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

@@ -1,0 +1,11 @@
+seed 79980: OK  attempts_pick 1 sim_time_s 19.6 tilt_deg 0.0 off_mm 1.2 play_mm 6.3 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79981: OK  attempts_pick 1 sim_time_s 20.04 tilt_deg 0.0 off_mm 4.2 play_mm 6.3 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79982: OK  attempts_pick 1 sim_time_s 20.8 tilt_deg 0.0 off_mm 2.1 play_mm 6.3 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79983: OK  attempts_pick 1 sim_time_s 19.05 tilt_deg 0.0 off_mm 1.8 play_mm 5.7 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79984: OK  attempts_pick 1 sim_time_s 18.83 tilt_deg 0.0 off_mm 2.3 play_mm 6.1 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79985: OK  attempts_pick 1 sim_time_s 20.08 tilt_deg 0.0 off_mm 2.7 play_mm 5.3 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79986: OK  attempts_pick 1 sim_time_s 19.22 tilt_deg 0.0 off_mm 2.0 play_mm 6.6 bottom_mm -0.0 coaster_shift_mm 0.0 
+seed 79987: OK  attempts_pick 1 sim_time_s 20.53 tilt_deg 0.0 off_mm 3.3 play_mm 5.9 bottom_mm -0.0 coaster_shift_mm 0.1 
+seed 79988: OK  attempts_pick 1 sim_time_s 18.36 tilt_deg 0.0 off_mm 1.5 play_mm 6.6 bottom_mm -0.0 coaster_shift_mm 0.7 
+seed 79989: OK  attempts_pick 1 sim_time_s 19.49 tilt_deg 0.0 off_mm 2.1 play_mm 6.5 bottom_mm -0.1 coaster_shift_mm 0.0 
+{"robot": "so101", "lib": "changed2", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/bottle.py", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 19.6, "wall_s_total": 116.5, "seed0": 79980, "program": "../unseen-tasks-2026-12-25-a/bottle_prog.py", "sha256_16": {"program": "3bfff8bfd9f696cd", "lib5": "5fb6e14b47a114ec"}, "noslip": "kit"}

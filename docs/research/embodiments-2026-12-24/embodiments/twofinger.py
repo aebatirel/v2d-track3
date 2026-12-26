@@ -508,12 +508,12 @@ class Skin:
             s[over], t[over] = 1 - s[over], 1 - t[over]
             self.geoms.append((g, a[i] + s[:, None] * u[i] + t[:, None] * v[i]))
 
-    def drop(self, P, q):
+    def drop(self, P, q, near=SKIN):
         if not len(P):
             return P, 0
         self.robot._pose_model(self.d, q)
         S = np.vstack([self.d.geom_xpos[g] + X @ self.d.geom_xmat[g].reshape(3, 3).T for g, X in self.geoms])
-        far = cKDTree(S).query(P, distance_upper_bound=SKIN)[0] > SKIN
+        far = cKDTree(S).query(P, distance_upper_bound=near)[0] > near
         return P[far], int((~far).sum())
 
 

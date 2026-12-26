@@ -1,0 +1,23 @@
+{
+ "robot": "so101",
+ "lib": "changed2",
+ "task": "pour",
+ "n": 10,
+ "successes": 1,
+ "wilson95": [
+  0.0179,
+  0.4042
+ ],
+ "failures": {
+  "dropped": 9
+ },
+ "sim_time_s_median": 15.33,
+ "wall_s_total": 92.1,
+ "seed0": 70740,
+ "program": "programs5/pour.py",
+ "sha256_16": {
+  "program": "5d04e4856b925b5f",
+  "lib5": "5fb6e14b47a114ec"
+ },
+ "noslip": "kit"
+}

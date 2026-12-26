@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed2",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/ring_stacker.py",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 17.53,
+ "wall_s_total": 49.8,
+ "seed0": 79980,
+ "program": "../unseen-tasks-2026-12-24/ring_stacker_prog.py",
+ "sha256_16": {
+  "program": "ea9363558fb08d01",
+  "lib5": "5fb6e14b47a114ec",
+  "layer": "1abdb14d670f87d1",
+  "twofinger": "4f74a284936f46b2",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

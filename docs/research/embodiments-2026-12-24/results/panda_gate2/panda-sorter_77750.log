@@ -1,0 +1,11 @@
+seed 77750: OK  attempts_pick 1 sim_time_s 15.96 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77751: OK  attempts_pick 1 sim_time_s 17.12 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77752: OK  attempts_pick 1 sim_time_s 16.03 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77753: OK  attempts_pick 1 sim_time_s 17.72 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77754: OK  attempts_pick 1 sim_time_s 16.34 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77755: OK  attempts_pick 1 sim_time_s 17.54 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77756: OK  attempts_pick 1 sim_time_s 16.98 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77757: OK  attempts_pick 1 sim_time_s 15.65 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77758: OK  attempts_pick 1 sim_time_s 17.46 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+seed 77759: OK  attempts_pick 1 sim_time_s 18.09 n_in 2 cube_in True cyl_in True box_shift_mm 0.0 box_tilt_deg 0.0 
+{"robot": "panda", "lib": "changed2", "task": "sorter", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 17.12, "wall_s_total": 72.6, "seed0": 77750, "program": "programs5/sorter.py", "sha256_16": {"program": "32da646fcd7ac343", "lib5": "5fb6e14b47a114ec", "layer": "1abdb14d670f87d1", "twofinger": "4f74a284936f46b2", "place": "d22706d7c4098199"}, "noslip": "kit"}

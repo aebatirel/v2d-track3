@@ -1,0 +1,11 @@
+seed 75740: OK  attempts_pick 1 sim_time_s 13.97 levels 3 off_mid_mm 0.4 off_top_mm 0.3 max_tilt_deg 0.0 
+seed 75741: OK  attempts_pick 1 sim_time_s 13.75 levels 3 off_mid_mm 3.2 off_top_mm 2.8 max_tilt_deg 0.1 
+seed 75742: OK  attempts_pick 1 sim_time_s 13.72 levels 3 off_mid_mm 2.1 off_top_mm 0.5 max_tilt_deg 0.0 
+seed 75743: OK  attempts_pick 1 sim_time_s 14.15 levels 3 off_mid_mm 0.7 off_top_mm 0.8 max_tilt_deg 0.0 
+seed 75744: OK  attempts_pick 1 sim_time_s 13.19 levels 3 off_mid_mm 2.4 off_top_mm 6.1 max_tilt_deg 0.0 
+seed 75745: OK  attempts_pick 1 sim_time_s 14.34 levels 3 off_mid_mm 6.7 off_top_mm 5.0 max_tilt_deg 0.0 
+seed 75746: OK  attempts_pick 1 sim_time_s 12.86 levels 3 off_mid_mm 2.0 off_top_mm 1.1 max_tilt_deg 0.0 
+seed 75747: OK  attempts_pick 1 sim_time_s 13.18 levels 3 off_mid_mm 1.0 off_top_mm 0.9 max_tilt_deg 0.0 
+seed 75748: OK  attempts_pick 1 sim_time_s 12.82 levels 3 off_mid_mm 1.5 off_top_mm 1.7 max_tilt_deg 0.0 
+seed 75749: OK  attempts_pick 1 sim_time_s 14.53 levels 3 off_mid_mm 2.6 off_top_mm 1.5 max_tilt_deg 0.0 
+{"robot": "panda", "lib": "changed2", "task": "tower", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 13.75, "wall_s_total": 46.9, "seed0": 75740, "program": "programs5/tower.py", "sha256_16": {"program": "9da5e3ce79a75049", "lib5": "5fb6e14b47a114ec", "layer": "1abdb14d670f87d1", "twofinger": "4f74a284936f46b2", "place": "d22706d7c4098199"}, "noslip": "kit"}

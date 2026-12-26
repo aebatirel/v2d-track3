@@ -1,0 +1,11 @@
+seed 72750: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.0 slot_err_mm 0.9 sim_time_s 15.96 
+seed 72751: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.6 slot_err_mm 1.0 sim_time_s 16.14 
+seed 72752: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.5 slot_err_mm 0.7 sim_time_s 17.6 
+seed 72753: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.6 slot_err_mm 0.9 sim_time_s 16.82 
+seed 72754: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.1 slot_err_mm 0.6 sim_time_s 16.47 
+seed 72755: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.0 slot_err_mm 0.9 sim_time_s 16.59 
+seed 72756: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 0.5 slot_err_mm 0.3 sim_time_s 18.06 
+seed 72757: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.1 slot_err_mm 0.9 sim_time_s 15.85 
+seed 72758: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.0 slot_err_mm 0.9 sim_time_s 16.11 
+seed 72759: OK  attempts_pick 1 seat_height_mm -0.0 b_tilt_deg 0.0 cross_err_deg 1.8 slot_err_mm 0.5 sim_time_s 16.54 
+{"robot": "panda", "lib": "changed2", "task": "slot", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 16.54, "wall_s_total": 40.3, "seed0": 72750, "program": "programs5/slot.py", "sha256_16": {"program": "58cb1d799e54b6e1", "lib5": "5fb6e14b47a114ec", "layer": "1abdb14d670f87d1", "twofinger": "4f74a284936f46b2", "place": "d22706d7c4098199"}, "noslip": "kit"}

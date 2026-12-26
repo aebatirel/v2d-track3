@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed2",
+ "task": "drawer",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 23.77,
+ "wall_s_total": 66.8,
+ "seed0": 76740,
+ "program": "programs5/drawer.py",
+ "sha256_16": {
+  "program": "441fa593ccebdea1",
+  "lib5": "5fb6e14b47a114ec",
+  "layer": "1abdb14d670f87d1",
+  "twofinger": "4f74a284936f46b2",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

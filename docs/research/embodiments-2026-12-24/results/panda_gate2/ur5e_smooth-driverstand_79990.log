@@ -1,0 +1,91 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79990: OK  attempts_pick 1 sim_time_s 16.9 in_hole True depth_mm 41.2 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79991: OK  attempts_pick 1 sim_time_s 16.07 in_hole True depth_mm 41.9 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79992: OK  attempts_pick 1 sim_time_s 15.59 in_hole True depth_mm 38.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79993: OK  attempts_pick 1 sim_time_s 16.04 in_hole True depth_mm 36.1 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79994: OK  attempts_pick 1 sim_time_s 15.59 in_hole True depth_mm 41.1 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79995: not_in_hole  attempts_pick 1 sim_time_s 19.17 in_hole False depth_mm 36.6 lean_deg 90.0 stand_shift_mm 0.6 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79996: OK  attempts_pick 1 sim_time_s 16.34 in_hole True depth_mm 38.8 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79997: OK  attempts_pick 1 sim_time_s 15.04 in_hole True depth_mm 36.8 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79998: OK  attempts_pick 1 sim_time_s 16.0 in_hole True depth_mm 41.9 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py:142: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 79999: OK  attempts_pick 1 sim_time_s 14.97 in_hole True depth_mm 40.0 lean_deg 0.0 stand_shift_mm 0.0 stand_tilt_deg 0.0 
+{"robot": "ur5e_smooth", "lib": "changed2", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py", "n": 10, "successes": 9, "wilson95": [0.5958, 0.9821], "failures": {"not_in_hole": 1}, "sim_time_s_median": 16.04, "wall_s_total": 101.7, "seed0": 79990, "program": "../unseen-tasks-2026-12-25-b/driverstand_prog.py", "sha256_16": {"program": "f041f2dcd26e51ea", "lib5": "5fb6e14b47a114ec", "layer": "bec60a54af7de470", "twofinger": "c33253d056c10bc6"}, "noslip": "kit"}

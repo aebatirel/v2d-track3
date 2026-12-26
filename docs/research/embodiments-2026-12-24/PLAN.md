@@ -163,3 +163,9 @@ Written after development on the spent gate scenes (7T720-739, 79960-79979), bef
 - **H17.** On fresh scenes (7T740-759; the six 79980-79999) pour, bottle and driverstand reach >= 18/20 on the Franka; rack does not (expected about 4/20). So 13 of 14 tasks.
   **H18.** UR5e (smooth) and SO-101 with `lib_changed2` keep >= 18/20 on pour, bottle, driverstand, rack.
 - Commands: `bash embodiments/gate_panda2.sh results/panda_gate2 panda`, then `... control`.
+
+**After gate 2 (9deaa38).** Franka 12 of 14 (driverstand 16/20, rack 3/20): **H17 failed by one task**. SO-101 pour **1/20: change 6 broke it (H18 failed)**; every other control 18-20/20.
+Fixes: change 6 now asks for free height only where the cup pours out, between the fingers (Franka 4 mm, SO-101 34, UR5e 50; it had counted the SO-101's jaw beside the cup); change 4 also moves the elbow
+or spins the part if the wrist would end near the table (the Franka's wrist lay on the table while the driver was let down). Falsified: removing the robot from the picture hides the blade; three pictures instead of one.
+Development: driverstand 11/11 including the 8 former misses, bottle 19/20, pour 20/20, SO-101 pour 20/20, rack 4/20.
+**Gate 3**, once: H17 and H18 as before, seeds 7T760-779, the six unseen tasks 70900-70919. `bash embodiments/gate_panda3.sh results/panda_gate3 panda`, then `... control`.
