@@ -70,7 +70,7 @@ def use_robot(name, lib='stock'):
             raise ValueError(f'{name} must be a joint vector of {getattr(mod, 'NQ', 7)} numbers; got {np.shape(q)}')
         return a
     r2.joints = joints
-    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room', 'grip_limit'}   # more calls in the contract (arms with a spare joint)
+    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room', 'grip_limit', 'push_until'}   # more calls in the contract (arms with a spare joint)
     for h in (h1, h4):
         h.start_sim, h.Robot, h.HOME = mod.start_sim, mod.ROBOT, mod.home_vector()
 

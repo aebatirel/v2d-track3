@@ -535,6 +535,30 @@ class SmoothTwoFinger(TwoFinger):
         self.log('grip_limit', newton=n)
         return n
 
+    def push_until(self, p, R, newton=4.0, speed=0.025):
+        """Slowly in a straight line towards p, stopping where the wrist feels `newton` against the motion. Returns (stopped, m moved)."""
+        self.flush()
+        self.hold(0.4)
+        self.flush()
+        arm, tool, p0 = self._arm, self._tool(self._arm.jaw_des), self.tcp()
+        way = np.asarray(p, float) - p0
+        L = float(np.linalg.norm(way))
+        if L < 1e-4:
+            return False, 0.0
+        n, a, F0, F, x = way / L, arm.a_des.copy(), arm.force(), np.zeros(3), 0.0
+        self._budget(L / speed + 0.3)
+        i = 0
+        while x < L:
+            i += 1
+            x = min(L, x + speed * arm.ctrl_dt * min(1.0, i / 20))
+            a, _, _ = self._ik(p0 + x * n, R, a, tool, drift=0.0)
+            arm.tick(a, arm.jaw_des)
+            F = 0.7 * F + 0.3 * (arm.force() - F0)
+            if -F @ n > newton:
+                break
+        self.log('push_until', stopped=bool(x < L), moved_mm=round(x * 1000, 1), newton=round(float(-F @ n), 1))
+        return x < L, x
+
     def room(self, q):
         """Rad from the nearest joint end at the joint vector q."""
         a = self._arm_of(q)

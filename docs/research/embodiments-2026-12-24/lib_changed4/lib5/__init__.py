@@ -2125,6 +2125,8 @@ def _edge_plan(r, p, attempt, check=None, later=(), toward=None):
 
 # embodiments change 8: a flat part's second grip, for short pads
 LEAN = np.radians(20)              # it is leant this far from upright on the rack's near wall
+WALL_N = 3.0                       # change 9: N at which a push towards the rack stops
+CARRY_BACK = 0.022                 # change 9: carried to this far in front of that place, clear of the wall; the last bit is slow
 LEAN_GAP = -0.012                  # ... set down this far in front of touching it (change 9: closer, it gives way against the wall)
 LEAN_SLIP = np.radians(8)          # the rim pinch lets it turn about this much towards upright on the way (12 with 20 N, change 9)
 SET_DEEPER = 0.004                 # embodiments change 9: the set-down looks for the table this far below where it should be
@@ -2350,7 +2352,7 @@ class GapPlace:
         out = h * np.cos(b) + up * np.sin(b) - h / 2 * np.cos(b)                   # its middle, in front of the wall
         xy = c - u * (k['length'] / 2 + out + LEAN_GAP)
         z = Rp * np.cos(b) + 0.003
-        return [np.r_[xy, z + 0.02], np.r_[xy, z]]
+        return [np.r_[xy - u * CARRY_BACK, z + 0.02], np.r_[xy, z]]
 
     def _lean_it(self, r, held):
         k, p, info = self.holder.rack, held.plan.info['part'], held.plan.info
@@ -2381,8 +2383,10 @@ class GapPlace:
         tcp, R, _ = _tilt_pose(down, th, held.ref_local, a_rel)
         if getattr(r, 'grip_limit', None) is not None:        # embodiments change 9: down until it is felt to stand, no push
             z0 = r.tcp()[2]
-            r.move_line(np.r_[tcp[:2], z0], R, 0.5)
-            r.descend_compliant(tcp[:2], z0, tcp[2] - SET_DEEPER, 1.2, R, lambda s_: 1 - min_jerk(s_), admittance=False)
+            r.hold(0.1)
+            r.move_line(np.r_[tcp[:2] - 0.014 * u, z0], R, 0.6)
+            r.descend_compliant(tcp[:2] - 0.014 * u, z0, tcp[2] - SET_DEEPER, 1.2, R, lambda s_: 1 - min_jerk(s_), admittance=False)
+            r.push_until(np.r_[tcp[:2], r.tcp()[2] + 0.001], R, WALL_N)      # standing on the table: against the wall, until it is felt
         else:
             r.move_line(tcp, R, 0.8)
             r.move_line(tcp + np.r_[LEAN_PUSH * u, 0.0], R, 0.6)
@@ -2402,12 +2406,14 @@ class GapPlace:
         u = np.asarray(k['u'], float)
         for attempt in range(3):
             why = self._lean_it(r, held)
-            f = None if why else _leaning(r, self.holder, p)
-            if f is not None or why == 'unreachable' or attempt == 2:
-                break
             if why == 'dropped':                                # straight up first: the hand is low, next to the rack
                 r.move_line(r.tcp() + [0, 0, 0.12], r.fk(r.q)[1], 1.2, w_rot=0.1)
                 r.hold(0.6)
+                r.home()
+            # also after a drop: it mostly slips out where the rack stops it, and then leans there already
+            f = None if why == 'unreachable' else _leaning(r, self.holder, p)
+            if f is not None or why == 'unreachable' or attempt == 2:
+                break
             r.home()                                            # it fell: look for it, pick it up and lean it again
             part = see(r).find('disc')
             plan = None if part is None else self.plan(r, part, attempt + 1)
@@ -2488,7 +2494,8 @@ class GapPlace:
             R = np.c_[x, np.cross(e, x), e]
             mid = f.center + (f.up * np.cos(phi) + side * np.sin(phi)) * (p.radius - BRIM_EDGE) - f.normal * BRIM_T / 2
             closed = mid - x * BRIM_T / 2
-            at = closed - x * BRIM_OPEN
+            wide = BRIM_OPEN + 0.012 * s_                   # change 9: wider when the hand is not in line with the brim
+            at = closed - x * wide
             ok1, q1 = r.reach(at + e * 0.05, R, r.seed(at))
             ok2, q2 = r.reach(at, R, q1)
             tcp, Rs = self._seat(p, i, phi)
@@ -2496,21 +2503,21 @@ class GapPlace:
             if not (ok1 and ok2 and ok3):
                 continue
             free = []
-            for q, gap in ((q2, BRIM_T + 2 * BRIM_OPEN), (q3, BRIM_T + 2 * BRIM_OPEN_IN)):
+            for q, gap in ((q2, BRIM_T + 2 * wide), (q3, BRIM_T + 2 * BRIM_OPEN_IN)):
                 q = np.array(q, float)
                 q[5] = r.jaw(gap)
                 P = r.hand_points(q)
                 free.append(min(float((P[:, 2] - _under(H, P)).min()), float(P[:, 2].min())))
             worth = min(min(free), HAND_FREE) - 0.0007 * off
             if best is None or worth > best[0]:
-                best = worth, phi, q1, at, closed, R, e, free, off
+                best = worth, phi, q1, at, closed, R, e, free, off, wide
             if best[0] >= HAND_FREE:
                 break
         if best is None:
             r.log('lean', name='brim out of reach')
             return 'unreachable', 0.0
-        _, phi, q1, at, closed, R, e, free, off = best
-        gap = BRIM_T + 2 * BRIM_OPEN
+        _, phi, q1, at, closed, R, e, free, off, wide = best
+        gap = BRIM_T + 2 * wide
         r.move_joints(q1, 1.6, jaw=r.jaw(gap))
         r.hold(0.2)
         r.move_line(at + e * 0.002, R, 1.0)

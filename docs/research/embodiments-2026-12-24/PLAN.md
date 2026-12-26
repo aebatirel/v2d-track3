@@ -192,3 +192,8 @@ Mistake: one comparison read the plate before the queued moves had run ("16 of 1
 **Frozen before the gate.** GENTLE_N 6 N. With it the plate slips less on the way, so the hand turns further (slip allowance 8 deg instead of 12), the plate is set down 12 mm closer and gives way against the wall; the hand rises before folding home after a drop.
 Development 74720-74759: 38/40; pour 18/18, mug 19/20 (stopped by a time limit at 38 of 40). Raw peaks over 30 N remain in some scenes, 10 ms long: the simulator's contact flickers while the plate slides into the gap. So the 50 ms average is reported next to the raw peak;
 **H21 is judged on the raw peak as written.** `bash embodiments/gate_gentle.sh results/gentle`: rack 74800-819, pour 70800-819, mug 73800-819, the others 7T800-809 and 70930-939.
+
+**First gentle gate (920ebdf): H21 failed**, rack 16/20 (pour 20/20, mug 19/20, all others and the controls 9-10/10). Forces: 6 N steady, raw peak <= 30 N in 17 of 20 scenes. All four misses were called `dropped`, but the plate was already leaning in the right place.
+Fixes, rack only: look for the plate after a slip before giving up; carry it clear of the wall, then approach the wall slowly until 3 N are felt (new robot call `push_until`); fingers open wider when the hand is not in line with the brim.
+Falsified: a push at the plate's foot to stand it up steeper (31.8 -> 28.7, 32.5 -> 32.6 deg). A position-driven push into the wall was tried and removed (about 100 N on the plate).
+Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. **Second gate**, H21 as before for the rack: `bash embodiments/gate_gentle2.sh results/gentle2`, seeds 74820-74839, once.
