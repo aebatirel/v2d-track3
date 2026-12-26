@@ -10,3 +10,8 @@
 2026-12-26T20:59:30Z dev chest text_v7 rep1: done, 5 tests, 5 submits, best reply 9
 2026-12-26T20:59:30Z final chest text_v7 rep1: start
 2026-12-26T21:00:26Z dev bottle text_v7 rep1: done, 1 tests, 1 submits, best reply 2
+2026-12-26T21:05:56Z final chest text_v7 rep1: 88/100 {'perception': 2, 'grasp_miss': 1, 'dropped': 6, 'unreachable': 3}
+2026-12-26T21:05:56Z dev bottle text_v7x rep1: start
+2026-12-26T21:05:56Z final bottle text_v7 rep1: start
+2026-12-26T21:08:29Z final bottle text_v7 rep1: 99/100 {'perception': 1}
+2026-12-26T21:08:29Z dev slidebox text_v7 rep2: start
