@@ -1,0 +1,6 @@
+seed 74830: OK  attempts_pick 1 slot 0 lean_deg 10.5 yaw_deg 0.0 bottom_mm 0.3 across_mm -4.6 n_pre 2 sim_time_s 30.9 
+seed 74831: OK  attempts_pick 1 slot 0 lean_deg 17.2 yaw_deg 0.0 bottom_mm 0.5 across_mm 3.8 n_pre 2 sim_time_s 30.46 
+seed 74832: grasp_miss  attempts_pick 1 lean_deg 34.9 yaw_deg 7.4 bottom_mm -6.6 across_mm 3.8 n_pre 2 sim_time_s 28.68 
+seed 74833: OK  attempts_pick 1 slot 0 lean_deg 13.4 yaw_deg 0.0 bottom_mm 0.4 across_mm -5.9 n_pre 1 sim_time_s 28.67 
+seed 74834: OK  attempts_pick 1 slot 0 lean_deg 14.1 yaw_deg 0.0 bottom_mm 0.7 across_mm -5.7 n_pre 1 sim_time_s 34.96 
+{"robot": "panda", "lib": "changed4", "task": "rack", "n": 5, "successes": 4, "wilson95": [0.3755, 0.9638], "failures": {"grasp_miss": 1}, "sim_time_s_median": 30.46, "wall_s_total": 35.6, "seed0": 74830, "program": "programs5/rack.py", "sha256_16": {"program": "a5b60843987a76e6", "lib5": "66d0254ec645a367", "layer": "eefa26f9be43defb", "twofinger": "7042cc7827666c10", "place": "d22706d7c4098199"}, "noslip": "kit"}

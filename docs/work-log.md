@@ -6177,3 +6177,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **New plate grip** (owner: "Build a new plate grip"; PLAN amendment 8). `lib_changed3/` change 8. Development on spent scenes 74720-74779; one misleading check (plate read before queued moves had run), found when the full
   task disagreed, redone. Gate d628f6e: Franka rack 19/20, UR5e 20/20, SO-101 20/20; pour 10/10, bottle 10/10, toolcaddy 10/10, driverstand 9/10, mug 8/10. Forces measured (`plate_force.py`). Seeds: 74780-799, 70780-789, 73780-789, 70920-929.
+
+- **Gentle grip** (owner: "Add gentle grip force"; PLAN amendment 9). `lib_changed4/` change 9. Gate 1 (920ebdf) rack 16/20: H21 failed; gate 2 (0d9e85b) rack 18/20, forces as asked: H21 holds. Falsified: pushing the plate's foot. A push into the
+  wall without force sensing put about 100 N on the plate; replaced. Seeds: 74800-839, 70800-819, 73800-819, 71/72/75/76/77800-809, 70930-939.

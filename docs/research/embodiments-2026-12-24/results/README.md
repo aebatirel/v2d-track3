@@ -382,3 +382,21 @@ Gate (d628f6e, run once, `bash embodiments/gate_rack.sh results/panda_rack`; rac
 - Fingers: 20 N most of the time in 17 of 20 scenes; **short peaks of 26-82 N**, on a plate of 15-35 g. Rack or table on the plate: peaks of 10-63 N in the successful scenes, 102 N in the miss.
 - The plate is rigid here: it cannot flex, chip or break. Whether a real plastic or porcelain plate stands these peaks is **not tested**. Contact peaks in the simulator also depend on its contact stiffness.
 - A gentler first grip leans the plate as well (10 N, 16 of 16, a check with a flaw described in PLAN; not repeated), so a lower force per part is worth building before a real plate.
+
+# A gentle grip for dishes (2026-12-26, simulation, CPU, $0; PLAN amendment 9)
+
+**The Franka now holds plates and cups with 6 N per finger instead of 20, and the rack still passes: 18/20 on fresh scenes, exactly at the bar.** [M] H21 holds, **at the second gate; at the first the rack got 16/20**.
+Library `lib_changed4/` (change 9), programs unchanged. `pick_for` tells the hand its force (new robot call `grip_limit`; `force=` overrides it); other parts keep 20 N; robots without the call (UR5e, SO-101 here) are unaffected.
+
+| rack, finger on plate | 20 N grip (74780-74799) | gentle (74820-74839) |
+|---|---|---|
+| success | 19/20 | 18/20 |
+| steady force | 20 N | 6-7 N |
+| highest peak in a scene, median of 20 scenes | 48 N | 14 N |
+| scenes with a peak over 30 N | 15 of 20 | 2 of 20 (82 and 115 N; 31 and 29 N averaged over 50 ms) |
+
+- Different scenes in the two columns. The short peaks traced come while the plate slides into the gap: contact in the simulator switches on and off within 10 ms.
+- First gate (920ebdf, `results/gentle`): rack 16/20; pour 20/20, mug 19/20; the Franka's 11 other tasks 9-10 of 10; UR5e and SO-101 rack and pour 9-10 of 10. Second gate (0d9e85b, `results/gentle2`; only rack code had changed): Franka rack 18/20, UR5e 10/10, SO-101 10/10.
+- What it took besides the lower force: set the plate down until it is felt to stand (it had been pressed with 33-65 N), approach the wall until 3 N are felt (`push_until`), and look after a slip before giving up: in all four misses of the first gate the plate already leaned where it should.
+- The two misses: the second grip did not catch the brim, and the hand pushed against the rack or the plates in it with 97 and 384 N. **Not solved**: the hand does not yet stop when it hits something there.
+- **Still not shown:** that a real plate survives. The simulated one cannot flex, chip or break; 6 N was chosen because the plate holds from 4 N up (12/12), not from a plate's strength. The force signal at the wrist is noise-free here.

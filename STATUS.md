@@ -37,7 +37,10 @@
 - For library v6: changes 4-7 of `lib_changed2/` (elbow first or spin before a turn; turn the way the wrist has room; keep the palm off a pouring cup's mouth). The rack needs a new way to hold a plate.
 - [M] **Rack solved on the Franka** (owner: "Build a new plate grip"; d628f6e): **19/20** on fresh scenes (2/20 before). `lib_changed3/` change 8: lean the plate on the rack, let go, grip the flat brim from above or the side.
   UR5e and SO-101 20/20 each. Franka now 13 of 14 tasks (driverstand 17/20). Finger force 20 N, short peaks up to 82 N; the plate cannot break in simulation, so a real plate is untested.
-- Next (owner's call): a gentle force per part; or the driverstand's last misses; or stop.
+- [M] **Gentle grip for dishes** (owner: "Add gentle grip force"; 0d9e85b): plates and cups at 6 N per finger instead of 20; typical peak 14 N instead of 48. Franka rack **18/20** (first gate 16/20), pour 20/20, mug 19/20, other tasks and
+  robots 9-10 of 10. `lib_changed4/` change 9, new robot calls `grip_limit`, `push_until`. Breakage is still not simulated.
+- For library v6: a force per part; stop on contact when setting down or approaching; look after a slip before giving up.
+- Next (owner's call): make the hand stop when it hits the rack (two misses, up to 384 N); or stop here.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
