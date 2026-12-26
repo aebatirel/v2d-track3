@@ -60,8 +60,8 @@ def use_robot(name, lib='stock'):
 
     def joints(q, name='q'):                           # Robot2's size check, for this robot's joint vector
         a = np.asarray(q, dtype=float).ravel()
-        if a.size != 7 or not np.all(np.isfinite(a)):
-            raise ValueError(f'{name} must be a joint vector of 7 numbers; got {np.shape(q)}')
+        if a.size != getattr(mod, 'NQ', 7) or not np.all(np.isfinite(a)):
+            raise ValueError(f'{name} must be a joint vector of {getattr(mod, 'NQ', 7)} numbers; got {np.shape(q)}')
         return a
     r2.joints = joints
     for h in (h1, h4):
@@ -126,6 +126,7 @@ def main():
     code = {'program': sha(prog), 'lib5': sha(os.path.join(PARENT if a.lib == 'stock' else os.path.join(os.path.dirname(HERE), 'lib_changed'), 'lib5/__init__.py'))}
     if a.robot != 'so101':
         code['layer'] = sha(os.path.join(HERE, a.robot + '.py'))
+        code['twofinger'] = sha(os.path.join(HERE, 'twofinger.py'))
     if a.robot == 'ur5e':
         code['pads'] = os.environ.get('UR_PADS', 'menagerie')
     s = dict(robot=a.robot, lib=a.lib, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,

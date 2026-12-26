@@ -43,7 +43,7 @@ def one(seed):
             def run(rp, sk, **kw):
                 r = made[0]
                 ur = hasattr(r, '_fk')
-                hook = (lambda arm: rec.append((arm.d.qpos[:6].copy(), arm.a_des.copy()))) if ur else (
+                hook = (lambda arm: rec.append((arm.d.qpos[:len(arm.a_des)].copy(), arm.a_des.copy()))) if ur else (
                     lambda arm: rec.append((arm.d.qpos[:6].copy(), arm.q_des[:5].copy())))
                 r._arm.hooks.append(hook)
                 try:

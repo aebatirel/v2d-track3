@@ -1,0 +1,816 @@
+"""Any arm with a two-finger gripper behind the robot contract (CONTRACT.md), with moves that flow into each other: the
+UR5e layer (ur5e.py, ur5e_smooth.py; read their docstrings for the ideas) with every robot-specific number and name moved into a
+data object `C`. A robot is a module that fills C and calls use(C) (ur5e_data.py, panda.py). One robot per process.
+
+C holds: N arm joints; API, REST (which arm joints fill slots 0-4 and 6... of the joint vector), ROLL0; A_SEED, A_HOME (joints);
+BASE_XY; arm_spec(), base_spec(center); ROOT, HAND_ROOT, HAND_VERTS; F2C; KD_KP; JAW_ACT, JAW_JOINTS, JAW_POSE, CTRL_PER_JAW, TABLE (jaw
+value, gap, pad depth); PAD_HALF_H, PAD_HALF_W, GAP_MAX, GAP_MIN, SQUEEZE, RISE_Z; DQ_MAX, DQ_PATH, DQ_SUM (per joint, rad/s), DQ_FREE (per joint and jaw),
+STILL; POSTURE (pull of a spare joint towards A_SEED)."""
+import mujoco
+import numpy as np
+from scipy.spatial import cKDTree
+from types import SimpleNamespace
+
+from actions.robot import GRASP_MARGIN, JAM_T, TRACK_MAX, Grasp, Robot
+from sim.control import min_jerk, rot_err
+from sim.pick_place import CAM_NOMINAL
+
+C = SimpleNamespace()
+F_GUARD, F_DEAD, ADMIT, ADMIT_MAX = 6.0, 0.8, 1.0e-4, 0.004      # N, N, m per N per tick, m: descend_compliant
+SPIRAL_PITCH, SPIRAL_V = 0.001, 0.015                            # m per turn, m/s
+BLEND_FREE, BLEND_HELD, BLEND_NEAR = 0.015, 0.008, 0.003         # m
+SETTLE_MAX, HOVER, STILL_TICKS, READ, DOWN = 0.5, 0.2, 3, 10, 0.002
+STRETCH_MAX, T_MIN = 2.5, 0.4
+VIEW = (-0.10, 0.40, -0.30, 0.30)
+SKIN = 0.012
+
+
+class Arm:
+    """The simulated arm: kinematics of the flange (on an arm-only model), and tick(): one 10 ms servo command.
+    Every motion is a sequence of ticks; none has to start or end at rest."""
+
+    def __init__(self, model, data, ctrl_dt=0.01):
+        self.m, self.d, self.ctrl_dt = model, data, ctrl_dt
+        self.n_sub = int(round(ctrl_dt / model.opt.timestep))
+        self.mk = C.arm_spec().compile()
+        self.dk = mujoco.MjData(self.mk)
+        self.sid = self.mk.site('attachment_site').id
+        self.lo, self.hi = self.mk.jnt_range[:C.N, 0], self.mk.jnt_range[:C.N, 1]
+        self.table = C.TABLE
+        self.act = model.actuator(C.JAW_ACT).id
+        self.jq = [model.jnt_qposadr[model.joint(j).id] for j in C.JAW_JOINTS]
+        self.fs = model.sensor('wrist_force').adr[0]
+        self.a_des = data.qpos[:C.N].copy()
+        self.jaw_des = float(np.mean(data.qpos[self.jq]))
+        self.t, self.hooks = 0.0, []
+
+    def flange(self, a):
+        self.dk.qpos[:C.N] = a
+        mujoco.mj_kinematics(self.mk, self.dk)
+        return self.dk.site_xpos[self.sid].copy(), self.dk.site_xmat[self.sid].reshape(3, 3).copy()
+
+    def ik(self, p, R, a0, iters, w_rot, lam=1e-4):
+        a = np.array(a0, float)
+        jp, jr = np.zeros((3, self.mk.nv)), np.zeros((3, self.mk.nv))
+        for _ in range(iters):
+            self.dk.qpos[:C.N] = a
+            mujoco.mj_kinematics(self.mk, self.dk)
+            mujoco.mj_comPos(self.mk, self.dk)
+            e = np.r_[p - self.dk.site_xpos[self.sid], w_rot * rot_err(R, self.dk.site_xmat[self.sid].reshape(3, 3))]
+            if np.linalg.norm(e[:3]) < 1e-4 and np.linalg.norm(e[3:]) < 1e-3 * w_rot:
+                break
+            mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
+            J = np.r_[jp, w_rot * jr][:, :C.N]
+            da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
+            if C.N > 6:                                  # a spare joint: drift towards the chosen posture
+                post = np.r_[a[0], C.A_SEED[1:]] - a
+                da = da + C.POSTURE * (post - J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), J @ post))
+            n = np.linalg.norm(da)
+            if n > 0.4:
+                da *= 0.4 / n
+            a = np.clip(a + da, self.lo, self.hi)
+        return a
+
+    def gap_of(self, jaw):
+        return float(np.interp(jaw, self.table[:, 0], self.table[:, 1]))
+
+    def jaw_of(self, gap):
+        return float(np.interp(gap, self.table[::-1, 1], self.table[::-1, 0]))
+
+    def depth(self, gap):
+        return float(np.interp(gap, self.table[::-1, 1], self.table[::-1, 2]))
+
+    def jaw_now(self):
+        return float(np.mean(self.d.qpos[self.jq]))
+
+    def force(self):
+        """Force the world applies to the hand (world frame, N), from the wrist sensor (offset not removed)."""
+        R = self.d.site_xmat[self.m.site('attachment_site').id].reshape(3, 3)
+        return -R @ self.d.sensordata[self.fs:self.fs + 3]
+
+    def tick(self, a, jaw):
+        vel = (a - self.a_des) / self.ctrl_dt
+        self.d.ctrl[:C.N] = a + C.KD_KP * vel
+        self.d.ctrl[self.act] = jaw * C.CTRL_PER_JAW
+        self.a_des, self.jaw_des = np.array(a, float), float(jaw)
+        for _ in range(self.n_sub):
+            mujoco.mj_step(self.m, self.d)
+        self.t += self.ctrl_dt
+        for h in self.hooks:
+            h(self)
+
+    def hold(self, T, jaw=None):                      # used by the scoring code (STAND_S)
+        for _ in range(int(round(T / self.ctrl_dt))):
+            self.tick(self.a_des, self.jaw_des if jaw is None else jaw)
+
+
+def _rotvec(v):
+    q, R = np.zeros(4), np.zeros(9)
+    n = np.linalg.norm(v)
+    mujoco.mju_axisAngle2Quat(q, v / max(n, 1e-12), n)
+    mujoco.mju_quat2Mat(R, q)
+    return R.reshape(3, 3)
+
+
+class TwoFinger(Robot):
+    """The contract's calls. Inherits look, show, log, report, checkpoint, follow_points, lift, release, insert."""
+
+    def __init__(self, arm, cam, data, rng, **kw):
+        super().__init__(arm, cam, data, rng, **kw)
+        self._h = None                 # latched half gap while a part is held (and until the hand goes home)
+        self._play = 0.0
+        self._hp = None
+        self._inserting = False
+
+    # ---------------------------------------------------------------- joint vector, TCP
+    def _pack(self, a, jaw):
+        return np.r_[a[C.API[:4]], a[C.API[4]] - C.ROLL0, jaw, a[C.REST]]
+
+    def _arm_of(self, q):
+        q = np.asarray(q, float)
+        a = self._arm.a_des.copy()
+        a[C.API] = q[:5]
+        a[C.API[4]] += C.ROLL0
+        if len(q) > 6:
+            a[C.REST] = q[6:]
+        return a
+
+    def _tool(self, jaw):
+        """(h, depth) of the TCP for a jaw value, or the latched ones."""
+        gap = 2 * self._h if self._h is not None else self._arm.gap_of(jaw)
+        return gap / 2, self._arm.depth(gap)
+
+    def _fk(self, a, tool):
+        pf, Rf = self._arm.flange(a)
+        R = Rf @ C.F2C
+        return pf - R[:, 2] * tool[1] - R[:, 0] * tool[0], R
+
+    def _ik(self, p, R, a0, tool, iters=80, w_rot=0.25):
+        R = np.asarray(R, float)
+        pf = np.asarray(p, float) + R[:, 0] * tool[0] + R[:, 2] * tool[1]
+        a = self._arm.ik(pf, R @ C.F2C.T, a0, iters, w_rot)
+        x, Rx = self._fk(a, tool)
+        return a, float(np.linalg.norm(p - x)), float(np.linalg.norm(rot_err(R, Rx)))
+
+    @property
+    def q(self):
+        return self._pack(self._arm.a_des, self._arm.jaw_des)
+
+    def tcp(self):
+        return self._fk(self._arm.a_des, self._tool(self._arm.jaw_des))[0]
+
+    def tcp_measured(self):
+        return self._fk(self._d.qpos[:C.N].copy(), self._tool(self._arm.jaw_des))[0]
+
+    def gap(self):
+        return self._arm.gap_of(self._arm.jaw_now())
+
+    def jaw(self, gap):
+        return self._arm.jaw_of(gap)
+
+    def fk(self, q):
+        return self._fk(self._arm_of(q), self._tool(q[5]))
+
+    def ik(self, p, R, q0, iters=80, w_rot=0.25):
+        a, ep, er = self._ik(p, R, self._arm_of(q0), self._tool(q0[5]), iters, w_rot)
+        return self._pack(a, q0[5]), ep, er
+
+    def seed(self, p):
+        a = C.A_SEED.copy()
+        a[0] += np.arctan2(p[1] - C.BASE_XY[1], p[0] - C.BASE_XY[0])
+        return self._pack(a, self._arm.jaw_of(0.05))
+
+    def hand_points(self, q):
+        if self._hp is None:
+            m = self._arm.m
+            root = m.body(C.HAND_ROOT).id
+            ids = set()
+            for b in range(m.nbody):                             # wrist 2 and everything beyond it
+                k = b
+                while k > 0 and k != root:
+                    k = m.body_parentid[k]
+                if k == root:
+                    ids.add(b)
+            self._hp = [], mujoco.MjData(m)
+            for g in range(m.ngeom):
+                if m.geom_bodyid[g] not in ids or not (m.geom_contype[g] or m.geom_conaffinity[g]):
+                    continue
+                if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+                    k = m.geom_dataid[g]
+                    V = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+                    loc = V[np.linspace(0, len(V) - 1, min(C.HAND_VERTS, len(V))).astype(int)]
+                else:
+                    s = m.geom_size[g].copy()
+                    if m.geom_type[g] in (mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_CAPSULE):
+                        s = np.array([s[0], s[0], s[1]])
+                    loc = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * s
+                self._hp[0].append((g, loc))
+        geoms, d = self._hp
+        self._pose_model(d, q)
+        return np.vstack([d.geom_xpos[g] + loc @ d.geom_xmat[g].reshape(3, 3).T for g, loc in geoms])
+
+    def _pose_model(self, d, q):
+        """Scratch state with the arm at q and the fingers' joints at their share (C.JAW_POSE) of the jaw value."""
+        m = self._arm.m
+        d.qpos[:C.N] = self._arm_of(q)
+        for name, k in C.JAW_POSE:
+            d.qpos[m.jnt_qposadr[m.joint(name).id]] = k * q[5]
+        mujoco.mj_kinematics(m, d)
+
+    def camera_sees(self, q, pts):
+        m = self._arm.m
+        if self._dvis is None:
+            self._dvis = mujoco.MjData(m)
+        d = self._dvis
+        self._pose_model(d, q)
+        cam, gid, seen = np.asarray(CAM_NOMINAL['pos'], float), np.array([-1], dtype=np.int32), 0
+        for p in pts:
+            v = p - cam
+            dist = np.linalg.norm(v)
+            hit = mujoco.mj_ray(m, d, cam, v / dist, np.array([0, 0, 1, 0, 0, 0], np.uint8), 0, -1, gid)
+            seen += not (0 <= hit < dist - 0.002)
+        return seen / len(pts)
+
+    # ---------------------------------------------------------------- motion
+    def play_joints(self, t, Q, jaw=None):
+        """Timed joint path: Q (k x 7) at times t (s, from now, t[0] >= 0); no stop at the ends. jaw: values at t."""
+        t = np.asarray(t, float)
+        A = np.array([self._arm_of(q) for q in Q])
+        n = int(round(t[-1] / self._arm.ctrl_dt))
+        self._budget(n * self._arm.ctrl_dt)
+        for i in range(1, n + 1):
+            s = i * self._arm.ctrl_dt
+            self._arm.tick(np.array([np.interp(s, t, A[:, k]) for k in range(C.N)]),
+                           self._arm.jaw_des if jaw is None else float(np.interp(s, t, jaw)))
+
+    def play_tool(self, p_fn, R_fn, T, jaw_fn=None, w_rot=0.25, tool_fn=None):
+        """Timed tool path: p_fn(s), R_fn(s) at s seconds from now; may start and end moving. Returns the worst IK
+        error (m). follow and move_line are this with a rest-to-rest timing."""
+        self._budget(T)
+        n = max(1, int(round(T / self._arm.ctrl_dt)))
+        a, worst, tool = self._arm.a_des.copy(), 0.0, self._tool(self._arm.jaw_des)
+        for i in range(1, n + 1):
+            s = T * i / n
+            jaw = self._arm.jaw_des if jaw_fn is None else jaw_fn(s)
+            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot)
+            worst = max(worst, ep)
+            self._arm.tick(a, jaw)
+        return worst
+
+    def hold(self, T, jaw=None):
+        self._budget(T)
+        self._arm.hold(T, jaw)
+
+    def move_joints(self, q, T, jaw=None):
+        self._budget(T)
+        a0, a1, j0 = self._arm.a_des.copy(), self._arm_of(q), self._arm.jaw_des
+        j1 = j0 if jaw is None else jaw
+        n = max(1, int(round(T / self._arm.ctrl_dt)))
+        for i in range(1, n + 1):
+            s = min_jerk(i / n)
+            self._arm.tick(a0 + s * (a1 - a0), j0 + s * (j1 - j0))
+
+    def follow(self, p_fn, R_fn, T, jaw_fn=None, max_pos_err=0.004, w_rot=0.25):
+        worst = self.play_tool(lambda s: p_fn(s / T), lambda s: R_fn(s / T), T,
+                               None if jaw_fn is None else lambda s: jaw_fn(s / T), w_rot)
+        return worst <= max_pos_err, worst
+
+    def move_line(self, p, R, T, jaw_fn=None, w_rot=0.25):
+        p, R = np.asarray(p, float), np.asarray(R, float)
+        p0 = self.tcp()
+        if self._play > 0:                              # finger A steps off within the room it has opened
+            back = min(max(0.0, -(p - p0) @ R[:, 0]), self._play)
+            if back > 0:
+                self._h += back                         # finger A is this much further out than latched
+                self._play -= back
+                p0 = self.tcp()
+        # a new orientation is turned to along the line (the kit's robot asks for all of it in the first tick)
+        R0 = self._now_R()
+        v = rot_err(R, R0)
+        R_fn = (lambda u: R) if np.linalg.norm(v) < 1e-3 else (lambda u: _rotvec(min_jerk(u) * v) @ R0)
+        return self.follow(lambda u: p0 + min_jerk(u) * (p - p0), R_fn, T, jaw_fn, w_rot=w_rot)
+
+    def _now_R(self):
+        return self._fk(self._arm.a_des, (0.0, 0.0))[1]
+
+    def _rise(self):
+        """Before folding away with the hand on its side: straight up, as it is, until it is above the parts. The swing
+        home turns the hand, and from here the fingers would sweep through what was just set down (unseen task `bottle`)."""
+        R, p = self._now_R(), self.tcp()
+        if R[2, 2] > 0.8 or p[2] > C.RISE_Z:
+            return
+        to = np.r_[p[:2], C.RISE_Z]
+        for z in np.linspace(p[2], C.RISE_Z, 6)[1:]:
+            if self._ik(np.r_[p[:2], z], R, self._arm.a_des, self._tool(self._arm.jaw_des), 150)[1] > 0.004:
+                return                                    # out of reach that way: fold away directly
+        self.move_line(to, R, max(0.6, (C.RISE_Z - p[2]) / 0.25))
+
+    def home(self, T=1.5, settle=0.4):
+        self._rise()
+        self.move_joints(self._pack(C.A_HOME, 0.0), T, jaw=self._arm.jaw_of(0.05))
+        self._h, self._play = None, 0.0
+        self.hold(settle)
+
+    def open(self, gap, T=0.3):
+        gap = min(gap, C.GAP_MAX)
+        self._budget(T)
+        j0, j1 = self._arm.jaw_des, self._arm.jaw_of(gap)
+        if self._h is not None:
+            self._play = max(0.0, gap / 2 - self._h)
+        n = max(1, int(round(T / self._arm.ctrl_dt)))
+        for i in range(1, n + 1):
+            self._arm.tick(self._arm.a_des, j0 + min_jerk(i / n) * (j1 - j0))
+
+    # ---------------------------------------------------------------- grasp
+    def grasp(self, q_pre, at, closed_at, R, width, gap_open, close_s=0.5, lift=0.015, lift_s=0.5,
+              check_before_lift=False, track_max=TRACK_MAX):
+        """Same promise as the SO-101's: both pads converge on where the part was seen. The hand goes over the
+        part's middle (closed_at + width / 2 along x), open to gap_open, down, and both fingers close; the arm keeps
+        the pads at one height (they travel on an arc). Then lift and check, from the encoders."""
+        x = R[:, 0]
+        mid = np.asarray(closed_at, float) + x * width / 2
+        gap_open = min(gap_open, C.GAP_MAX)
+        z_pre = self.fk(q_pre)[0][2]
+        self._h, self._play = None, 0.0
+        tool = lambda gap: (0.0, self._arm.depth(gap))
+        a, _, _ = self._ik(np.r_[mid[:2], z_pre], R, self._arm_of(q_pre), tool(gap_open), 150)
+        self.move_joints(self._pack(a, 0.0), 1.6, jaw=self.jaw(gap_open))
+        p0 = np.r_[mid[:2], z_pre]
+        self.play_tool(lambda s: p0 + min_jerk(s) * (mid - p0), lambda s: R, 1.0, tool_fn=lambda s: tool(gap_open))
+        g1 = max(width - C.SQUEEZE, C.GAP_MIN)
+        gfn = lambda s: gap_open + min_jerk(s / close_s) * (g1 - gap_open)
+        self.play_tool(lambda s: mid, lambda s: R, close_s, jaw_fn=lambda s: self.jaw(gfn(s)),
+                       tool_fn=lambda s: tool(max(gfn(s), self.gap())))
+        # the fingers stop on the part, wherever that is: keep the pads level by the measured gap, not the planned one
+        self.play_tool(lambda s: mid, lambda s: R, 0.3, tool_fn=lambda s: tool(self.gap()))
+        gap = self.gap()
+        self._h = max(gap, 0.0) / 2                       # latched: the TCP is finger A's face on the part
+        thr = g1 + GRASP_MARGIN
+        if check_before_lift and not gap > thr:
+            return Grasp(False, False, gap, None, self.tcp(), R, width, gap_open)
+        g_tcp = self.tcp()
+        self.move_line(g_tcp + [0, 0, lift], R, lift_s)
+        self.hold(0.2)
+        gap = self.gap()
+        track = self.tracking_error() if track_max is not None else None
+        closed = gap > thr
+        return Grasp(closed and (track_max is None or track < track_max), closed, gap, track, g_tcp, R, width,
+                     gap_open)
+
+    # ---------------------------------------------------------------- contact
+    def servo_effort(self):
+        return np.zeros(C.N)                              # no integral term: gravity is compensated
+
+    def relax(self, R, effort=None, T=0.3):
+        """Command the measured horizontal position at the commanded height: the sideways force goes to zero."""
+        a, _, _ = self._ik(np.r_[self.tcp_measured()[:2], self.tcp()[2]], R, self._arm.a_des,
+                           self._tool(self._arm.jaw_des))
+        self.move_joints(self._pack(a, 0.0), T)
+
+    def insert(self, *a, **kw):
+        self._inserting = True
+        try:
+            return super().insert(*a, **kw)
+        finally:
+            self._inserting = False
+
+    def descend_compliant(self, xy, z_from, z_to, T, R, h_fn, admittance=True, push_max=None):
+        """As the contract, on the wrist force sensor: sideways the command moves with the force; the descent waits
+        while the part presses down with more than F_GUARD, and is 'held up' after JAM_T of waiting."""
+        self._budget(T)
+        arm, tool = self._arm, self._tool(self._arm.jaw_des)
+        n = max(1, int(round(T / arm.ctrl_dt)))
+        F0, F = arm.force(), np.zeros(3)
+        off, worst, wait, i = np.zeros(2), 0.0, 0, 0
+        a = arm.a_des.copy()
+        p, th, spiral = np.r_[xy, z_from], 0.0, np.zeros(2)
+        while i < n:
+            if F[2] > F_GUARD:
+                wait += 1
+                if wait * arm.ctrl_dt > JAM_T:
+                    if p[2] <= z_to + 0.003:
+                        break                             # resting on its seat
+                    if self._inserting:
+                        return False, p, off, worst       # insert() backs up and searches itself
+                    th = 0.0 if not admittance else th + SPIRAL_V * arm.ctrl_dt / max(SPIRAL_PITCH, SPIRAL_PITCH * th / 6.283)
+                    rad = SPIRAL_PITCH * th / 6.283       # held up: slide in a spiral under the same press
+                    if not admittance or rad > ADMIT_MAX:
+                        return False, p, off, worst
+                    spiral = rad * np.array([np.cos(th), np.sin(th)])
+            else:
+                wait, i = 0, i + 1
+            p = np.r_[np.asarray(xy) + off + spiral, z_to + (z_from - z_to) * h_fn(i / n)]
+            a, _, _ = self._ik(p, R, a, tool)
+            arm.tick(a, arm.jaw_des)
+            F = 0.7 * F + 0.3 * (arm.force() - F0)
+            worst = max(worst, self.tracking_error())
+            f = np.linalg.norm(F[:2])
+            if admittance and f > F_DEAD and th == 0:
+                off = off + ADMIT * F[:2] * (1 - F_DEAD / f)
+                if np.linalg.norm(off) > ADMIT_MAX:
+                    off = off * ADMIT_MAX / np.linalg.norm(off)
+        return True, p, off + spiral, worst
+
+
+class Skin:
+    """Points over the surface of the robot's own visual meshes, to remove the robot from a picture at any pose."""
+
+    def __init__(self, robot, spacing=0.006):
+        m, rng = robot._arm.m, np.random.default_rng(0)
+        self.robot, self.d, self.geoms = robot, mujoco.MjData(m), []
+        root = m.body(C.ROOT).id
+        for g in range(m.ngeom):
+            if m.body_rootid[m.geom_bodyid[g]] != root or m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or \
+                    m.geom_group[g] != 2:
+                continue
+            k = m.geom_dataid[g]
+            V = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+            F = m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]
+            a, u, v = V[F[:, 0]], V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]
+            area = np.linalg.norm(np.cross(u, v), axis=1) / 2
+            n = max(20, int(area.sum() / spacing ** 2))
+            i, (s, t) = rng.choice(len(F), n, p=area / area.sum()), rng.random((2, n))
+            over = s + t > 1
+            s[over], t[over] = 1 - s[over], 1 - t[over]
+            self.geoms.append((g, a[i] + s[:, None] * u[i] + t[:, None] * v[i]))
+
+    def drop(self, P, q):
+        if not len(P):
+            return P, 0
+        self.robot._pose_model(self.d, q)
+        S = np.vstack([self.d.geom_xpos[g] + X @ self.d.geom_xmat[g].reshape(3, 3).T for g, X in self.geoms])
+        far = cKDTree(S).query(P, distance_upper_bound=SKIN)[0] > SKIN
+        return P[far], int((~far).sum())
+
+
+class SmoothTwoFinger(TwoFinger):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._P = np.empty((0, C.N + 1))                           # commands still to be sent: arm joints, jaw
+        self._going_home = self._holding = self._down = self._up = self._opened = self._step_off = False
+        self._skin = self._see_home = None
+        self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, stretched=0, rechecks=0)
+
+    # ---------------------------------------------------------------- the queue
+    def _end(self):
+        return self._P[-1].copy() if len(self._P) else np.r_[self._arm.a_des, self._arm.jaw_des]
+
+    def _run(self, n=None):
+        n = len(self._P) if n is None else max(0, min(n, len(self._P)))
+        for c in self._P[:n]:
+            if self.time_limit is not None and self._arm.t > self.time_limit:
+                raise TimeoutError(f'simulated time limit {self.time_limit} s reached (t={self._arm.t:.1f} s)')
+            self._arm.tick(c[:C.N].copy(), float(c[C.N]))
+        self._P = self._P[n:]
+
+    def flush(self):
+        self._run()
+        self._going_home = self._down = False
+
+    def _pinch(self, c):
+        """The point between the pads and the hand's orientation (whatever is held) for a command."""
+        return self._fk(c[:C.N], (0.0, 0.15))
+
+    def _points(self, Q):
+        return np.array([self._pinch(c)[0] for c in Q])
+
+    def _dist(self, Q, ref):
+        p0, R0 = self._pinch(ref)
+        out = np.empty(len(Q))
+        for i, c in enumerate(Q):
+            p, R = self._pinch(c)
+            out[i] = np.linalg.norm(p - p0) + 0.05 * np.linalg.norm(rot_err(R, R0))
+        g = np.array([self._arm.gap_of(c[C.N]) for c in Q])
+        return np.maximum(out, np.abs(g - self._arm.gap_of(ref[C.N])))
+
+    def _limited(self, S):
+        dt, prev, out = self._arm.ctrl_dt, self._end(), []
+        k = (np.abs(np.diff(np.vstack([prev, S])[:, :C.N], axis=0)) / C.DQ_PATH).max() / dt
+        if 1 < k <= STRETCH_MAX:                             # a path a little too fast: all of it slower, evenly
+            x, y = np.arange(len(S) + 1), np.vstack([prev, S])
+            S = np.array([np.interp(np.linspace(0, len(S), int(np.ceil(k * len(S))) + 1)[1:], x, y[:, j])
+                          for j in range(C.N + 1)]).T
+            self.stats['stretched'] += 1
+        for c in S:
+            d = (np.abs(c[:C.N] - prev[:C.N]) / C.DQ_MAX).max()
+            if d > dt:
+                n = int(np.ceil(1.875 * d / dt))
+                out += [prev + min_jerk(i / n) * (c - prev) for i in range(1, n)]
+                self.stats['jumps'] += 1
+            out.append(c)
+            prev = c
+        return np.array(out)
+
+    def _add(self, S):
+        e = self._end()
+        if np.abs(S - e).max() < 1e-5:                       # nothing moves (e.g. a step off that the finger took)
+            return
+        S = self._limited(S)
+        a, b = self._pinch(e)[0], self._pinch(S[-1])[0]
+        side = np.linalg.norm(b[:2] - a[:2])
+        down = b[2] < a[2] - DOWN and side < 0.5 * (a[2] - b[2])
+        up = b[2] > a[2] + DOWN and side < 0.5 * (b[2] - a[2])
+        if self._down and not down:
+            self.flush()                                     # leave a place only after having been there
+        if self._step_off:
+            self.flush()
+            self._settle(0.2)
+        step_off = self._opened and not up and np.linalg.norm(b - a) < 0.03
+        self._opened = False
+        if len(self._P):
+            end = self._end()
+            M = min(len(self._P), len(S))
+            r = BLEND_NEAR if down or up or self._up else BLEND_HELD if self._holding else BLEND_FREE
+            m = self._turn(S, end, M) if self._going_home and not down else self._corner(S, end, M, r)
+            while m > 0:                                     # two overlapping moves add up: not past the joint limit
+                X = np.vstack([self._P[-m - 1:], np.tile(end, (len(S) - m, 1))])
+                X[-len(S):] += S - end
+                if (np.abs(np.diff(X[:, :C.N], axis=0)) / C.DQ_SUM).max() <= self._arm.ctrl_dt:
+                    break
+                m = int(0.75 * m)
+            self._run(len(self._P) - m)
+            S = np.vstack([self._P, np.tile(end, (len(S) - m, 1))]) + (S - end)
+            self.stats['blends'] += int(m > 0)
+            self.stats['overlap_s'] = round(self.stats['overlap_s'] + m * self._arm.ctrl_dt, 2)
+        self._P, self._going_home, self._down, self._up, self._step_off = S, False, down, up, step_off
+
+    def _corner(self, S, end, M, r):
+        """The longest overlap whose path stays within r of the two moves done one after the other."""
+        A, B = self._P[-M:], S[:M]
+        pa, pb, c = self._points(A), self._points(B), self._pinch(end)[0]
+        way = cKDTree(np.vstack([pa, pb]))
+        ta = self._dist(A, end) - np.linalg.norm(pa - c, axis=1)
+        tb = self._dist(B, end) - np.linalg.norm(pb - c, axis=1)
+        for m in range(M, 0, -max(1, M // 25)):
+            x = pa[M - m:] + pb[:m] - c
+            if (way.query(x)[0] + np.maximum(0, np.minimum(ta[M - m:], tb[:m]))).max() <= r:
+                return m
+        return 0
+
+    def _turn(self, S, end, M):
+        """Out of a swing home: the longest overlap for which the hand stays above the lower of its two ends."""
+        z_to = self._pinch(S[-1])[0][2]
+        for m in range(M, 0, -max(1, M // 8)):
+            rest = np.vstack([self._P[-m:], np.tile(end, (len(S) - m, 1))]) + (S - end)
+            z = self._points(rest[::4])[:, 2]
+            if z.min() >= min(z[0], z_to) - 0.005:
+                return m
+        return 0
+
+    # ---------------------------------------------------------------- state
+    @property
+    def t(self):
+        return self._arm.t + len(self._P) * self._arm.ctrl_dt
+
+    @property
+    def q(self):
+        e = self._end()
+        return self._pack(e[:C.N], e[C.N])
+
+    def tcp(self):
+        e = self._end()
+        return self._fk(e[:C.N], self._tool(e[C.N]))[0]
+
+    def _now_R(self):
+        return self._fk(self._end()[:C.N], (0.0, 0.0))[1]
+
+    def _near_end(self):
+        n = min(len(self._P), 80)
+        if n:
+            left = self._dist(self._P[-n:], self._end())
+            k = int(np.argmax(left <= (BLEND_HELD if self._holding else BLEND_FREE)))
+            self._run(len(self._P) - max(READ, n - k))
+
+    def _ready(self):
+        if self._down:
+            self.flush()
+        elif not self._going_home:
+            self._near_end()
+
+    def tcp_measured(self):
+        if not self._going_home:
+            self.flush()
+        return super().tcp_measured()
+
+    def _track(self):
+        tool = self._tool(self._arm.jaw_des)
+        return float(np.linalg.norm(self._fk(self._d.qpos[:C.N].copy(), tool)[0] - self._fk(self._arm.a_des, tool)[0]))
+
+    def tracking_error(self):
+        self._ready()
+        return self._track()
+
+    def gap(self):
+        self._ready()
+        return super().gap()
+
+    # ---------------------------------------------------------------- motion
+    def _n(self, T):
+        return max(1, int(round(T / self._arm.ctrl_dt)))
+
+    def move_joints(self, q, T, jaw=None):
+        self._budget(T)
+        e = self._end()
+        a1 = self._arm_of(q)
+        if len(np.asarray(q)) <= 6:
+            a1[C.REST] = e[C.REST]
+        c1 = np.r_[a1, e[C.N] if jaw is None else jaw]
+        if not self._holding:
+            T = min(T, max(T_MIN, 1.875 * (np.abs(c1 - e) / C.DQ_FREE).max()))
+        T = max(T, 1.875 * (np.abs(c1[:C.N] - e[:C.N]) / C.DQ_PATH).max())       # the skills' times ignore the distance
+        s = np.array([min_jerk(i / self._n(T)) for i in range(1, self._n(T) + 1)])[:, None]
+        self._add(e + s * (c1 - e))
+
+    def play_tool(self, p_fn, R_fn, T, jaw_fn=None, w_rot=0.25, tool_fn=None):
+        """As ur5e.py, but queued. A path that works the jaw runs at once, from an empty queue (contact)."""
+        if jaw_fn is not None:
+            self.flush()
+            return super().play_tool(p_fn, R_fn, T, jaw_fn, w_rot, tool_fn)
+        self._budget(T)
+        e, n, worst, S = self._end(), self._n(T), 0.0, []
+        a, tool = e[:C.N], self._tool(e[C.N])
+        for i in range(1, n + 1):
+            s = T * i / n
+            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot)
+            worst = max(worst, ep)
+            S.append(np.r_[a, e[C.N]])
+        self._add(np.array(S))
+        return worst
+
+    def play_joints(self, t, Q, jaw=None):
+        self.flush()
+        super().play_joints(t, Q, jaw)
+
+    def hold(self, T, jaw=None):
+        self._budget(T)
+        if self._holding and not self._down and T <= HOVER and jaw is None and len(self._P):
+            return self._near_end()
+        self.flush()
+        if T > SETTLE_MAX or jaw is not None:
+            return self._arm.hold(T, jaw)
+        self._settle(T)
+
+    def _enc(self):
+        return np.r_[self._d.qpos[:C.N], self._arm.jaw_now()]
+
+    def _settle(self, T):
+        q0, still = self._enc(), 0
+        for _ in range(int(round(T / self._arm.ctrl_dt))):
+            self._arm.hold(self._arm.ctrl_dt)
+            q1 = self._enc()
+            still = still + 1 if np.abs(q1 - q0).max() / self._arm.ctrl_dt < C.STILL else 0
+            q0 = q1
+            if still >= STILL_TICKS:
+                return
+
+    def open(self, gap, T=0.3):
+        self.flush()
+        super().open(gap, T)
+        self._holding, self._opened = False, True
+
+    def home(self, T=1.5, settle=0.4):
+        self._holding = False
+        self._rise()
+        self.move_joints(self._pack(C.A_HOME, 0.0), T, jaw=self._arm.jaw_of(0.05))
+        self._h, self._play, self._going_home = None, 0.0, True
+
+    # ---------------------------------------------------------------- camera
+    def _measured(self):
+        return self._pack(self._d.qpos[:C.N].copy(), self._arm.jaw_now())
+
+    def look(self, *a):
+        if not (self._going_home and len(self._P)):
+            self.flush()
+            self.hold(SETTLE_MAX)
+            return super().look(*a)
+        x, y, z = np.meshgrid(np.arange(VIEW[0] + 0.15, VIEW[1], 0.05), np.arange(VIEW[2], VIEW[3], 0.05),
+                              (0.0, 0.04, 0.08, 0.12))
+        G = np.c_[x.ravel(), y.ravel(), z.ravel()]
+        if self._see_home is None:
+            self._see_home = self.camera_sees(C.home_vector(), G)
+        while len(self._P) and self.camera_sees(self._measured(), G) < self._see_home:
+            self._run(8)
+        self.stats['looks_moving' if len(self._P) else 'looks_home'] += 1
+        rgb, P = super().look(*a)
+        if self._skin is None:
+            self._skin = Skin(self)
+        P, n = self._skin.drop(P, self._measured())
+        self.log('look_moving', left_s=round(len(self._P) * self._arm.ctrl_dt, 2), arm_points_dropped=n)
+        return rgb, P
+
+    # ---------------------------------------------------------------- contact
+    def grasp(self, q_pre, at, closed_at, R, width, gap_open, close_s=0.5, lift=0.015, lift_s=0.5,
+              check_before_lift=False, track_max=TRACK_MAX):
+        """ur5e.py's grasp; the way in is one motion, and the hand is checked near the end of the lift."""
+        mid = np.asarray(closed_at, float) + R[:, 0] * width / 2
+        gap_open = min(gap_open, C.GAP_MAX)
+        z_pre = self.fk(q_pre)[0][2]
+        self._h, self._play, self._holding = None, 0.0, False
+        tool = lambda gap: (0.0, self._arm.depth(gap))
+        p0 = np.r_[mid[:2], z_pre]
+        a, _, _ = self._ik(p0, R, self._arm_of(q_pre), tool(gap_open), 150)
+        self.move_joints(self._pack(a, 0.0), 1.6, jaw=self.jaw(gap_open))
+        self.play_tool(lambda s: p0 + min_jerk(s) * (mid - p0), lambda s: R, 1.0, tool_fn=lambda s: tool(gap_open))
+        self.flush()
+        self._settle(0.2)
+        g1 = max(width - C.SQUEEZE, C.GAP_MIN)
+        gfn = lambda s: gap_open + min_jerk(s / close_s) * (g1 - gap_open)
+        now = lambda: self._arm.gap_of(self._arm.jaw_now())
+        TwoFinger.play_tool(self, lambda s: mid, lambda s: R, close_s, jaw_fn=lambda s: self.jaw(gfn(s)),
+                              tool_fn=lambda s: tool(max(gfn(s), now())))
+        TwoFinger.play_tool(self, lambda s: mid, lambda s: R, 0.1, tool_fn=lambda s: tool(now()))
+        self._settle(0.2)
+        gap = now()
+        self._h = max(gap, 0.0) / 2
+        thr = g1 + GRASP_MARGIN
+        if check_before_lift and not gap > thr:
+            return Grasp(False, False, gap, None, self.tcp(), R, width, gap_open)
+        g_tcp = self.tcp()
+        self.move_line(g_tcp + [0, 0, lift], R, lift_s)
+        self._run(len(self._P) - READ)
+        for moving in (True, False):
+            gap, track = now(), None if track_max is None else self._track()
+            closed = gap > thr
+            if not moving or (closed and (track is None or track < track_max)):
+                break
+            self.flush()
+            self._arm.hold(0.2)
+            self.stats['rechecks'] += 1
+        self._holding = bool(closed)
+        return Grasp(closed and (track_max is None or track < track_max), closed, gap, track, g_tcp, R, width,
+                     gap_open)
+
+    def relax(self, *a, **kw):
+        self.flush()
+        super().relax(*a, **kw)
+        self.flush()
+
+    def descend_compliant(self, *a, **kw):
+        self.flush()
+        self.hold(SETTLE_MAX)
+        return super().descend_compliant(*a, **kw)
+
+    def checkpoint(self, *a, **kw):
+        if not self._going_home:
+            self.flush()
+        return super().checkpoint(*a, **kw)
+
+
+def table_and_lights(spec, center):
+    """Solver options, table and lights as the kit's sim.scene.base_spec."""
+    spec.option.timestep = 0.002
+    spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
+    spec.option.impratio = 10
+    spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 960
+    spec.stat.extent = 0.6
+    spec.stat.center = list(center)
+    wb = spec.worldbody
+    spec.add_texture(name='grid', type=mujoco.mjtTexture.mjTEXTURE_2D, builtin=mujoco.mjtBuiltin.mjBUILTIN_CHECKER,
+                     rgb1=[0.55, 0.47, 0.38], rgb2=[0.52, 0.44, 0.35], width=300, height=300)
+    mat = spec.add_material(name='table')
+    mat.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = 'grid'
+    mat.texrepeat = [8, 8]
+    wb.add_geom(name='table', type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0.6, 0.6, 0.01], pos=[0.15, 0, 0],
+                material='table', friction=[0.8, 0.005, 0.0001])
+    wb.add_light(name='sun', pos=[0.3, -0.2, 1.2], dir=[-0.2, 0.15, -1], diffuse=[0.7, 0.7, 0.7],
+                 type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, castshadow=True)
+    wb.add_light(name='fill', pos=[-0.3, 0.4, 0.8], dir=[0.3, -0.4, -0.8], diffuse=[0.3, 0.3, 0.3])
+
+
+def start_sim(model, recorder=None):
+    from sim.perception import Camera
+    d = mujoco.MjData(model)
+    d.qpos[:C.N] = C.A_HOME
+    d.ctrl[:C.N] = C.A_HOME
+    mujoco.mj_forward(model, d)
+    arm = Arm(model, d)
+    if recorder:
+        arm.hooks.append(recorder.hook)
+        recorder.begin(model, d, arm)
+    return d, arm, Camera(model, 'cam')
+
+
+def home_vector():
+    jaw = float(np.interp(0.05, C.TABLE[::-1, 1], C.TABLE[::-1, 0]))
+    return np.r_[C.A_HOME[C.API[:4]], C.A_HOME[C.API[4]] - C.ROLL0, jaw, C.A_HOME[C.REST]]
+
+
+def profile():
+    """The robot constants the library and the kit's skills read, by module."""
+    gaps, h = np.linspace(0, C.GAP_MAX, 18), home_vector()
+    pads = dict(PAD_HALF_H=C.PAD_HALF_H, TCP_LOCAL=np.array([0.0, 0.0, -0.15]))
+    wide = min(0.08, C.GAP_MAX - 0.002)
+    return {'actions': dict(pads, HOME=h), 'actions.robot': dict(pads, HOME=h), 'actions2.watch': dict(SQUEEZE=C.SQUEEZE),
+            'actions2.skills': dict(pads, _GAP=gaps, _CEN=gaps / 2, _WID=gaps, MAX_GRASP_WIDTH=wide),
+            'lib5': dict(pads, PAD_HALF_W=C.PAD_HALF_W, HOME=h, ARM_HOME=h[:5], MAX_GRASP_WIDTH=wide,
+                         _ARM_KEYS=(np.zeros(0, np.int64), 0.004))}
+
+
+def use(c):
+    C.__dict__.update(c.__dict__)
+    C.home_vector = home_vector
+    return C
+
+
+ROBOT = SmoothTwoFinger
