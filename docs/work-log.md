@@ -6640,3 +6640,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 ## 2026-12-26 22:41 UTC — M9: one session per cell scored
 - 100 final scenes each: with the step (text_v7) slidebox 89, chest 88, bottle 99; examples alone (text_v7x) 0, 0, 0 (final failures: 100 crash; 50 occupied + 50 grasp_miss; 99 crash + 1 perception). 12 sessions to go.
+
+## 2026-12-26 23:03 UTC — fifth message from the session on other robot arms (reported by it, not checked here)
+- Franka plate rack in simulation with a stop on contact (branch `claude/embodiments-ur5e`, 583e058): 19/20 on fresh scenes, hardest push on the rack 22 N (was up to 384 N). SO-101 10/10, UR5e 9/10 on the rack.
+- Its change 10 in `lib_changed5/`, candidate for the version after v7: go in slowly, stop at 5 N felt at the wrist, back out, try another angle (`push_until(anywhere=True)`). So far only in this one approach.
