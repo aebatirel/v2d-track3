@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-a/hob.py",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 22.29,
+ "wall_s_total": 118.3,
+ "seed0": 79920,
+ "program": "../unseen-tasks-2026-12-25-a/hob_prog.py",
+ "sha256_16": {
+  "program": "00e531c1564685e0",
+  "lib5": "c37d1636834e01af",
+  "layer": "cbf7578b01d042db",
+  "twofinger": "52fcc086cb96cf9e",
+  "place": "53f0d68233603337"
+ },
+ "noslip": "kit"
+}

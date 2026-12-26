@@ -1,0 +1,11 @@
+seed 70700: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 40 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 7.8 sim_time_s 20.63 
+seed 70701: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 34 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 19.4 sim_time_s 19.21 
+seed 70702: dropped  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 38 cup_tilt_deg 56.8 target_tilt_deg 0.0 target_shift_mm 61.6 cup_back_err_mm 29.3 sim_time_s 15.02 
+seed 70703: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 34 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 3.4 sim_time_s 21.06 
+seed 70704: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 42 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 10.3 sim_time_s 23.34 
+seed 70705: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 45 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 15.7 sim_time_s 21.86 
+seed 70706: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 44 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 7.4 sim_time_s 24.51 
+seed 70707: dropped_cup  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 34 cup_tilt_deg 90.0 target_tilt_deg 0.0 target_shift_mm 4.4 cup_back_err_mm 9.6 sim_time_s 17.69 
+seed 70708: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 40 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 10.0 sim_time_s 20.29 
+seed 70709: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 38 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 14.3 sim_time_s 26.45 
+{"robot": "panda", "lib": "changed", "task": "pour", "n": 10, "successes": 8, "wilson95": [0.4902, 0.9433], "failures": {"dropped": 1, "dropped_cup": 1}, "sim_time_s_median": 21.06, "wall_s_total": 114.8, "seed0": 70700, "program": "programs5/pour.py", "sha256_16": {"program": "5d04e4856b925b5f", "lib5": "c37d1636834e01af", "layer": "cbf7578b01d042db", "twofinger": "52fcc086cb96cf9e", "place": "53f0d68233603337"}, "noslip": "kit"}
