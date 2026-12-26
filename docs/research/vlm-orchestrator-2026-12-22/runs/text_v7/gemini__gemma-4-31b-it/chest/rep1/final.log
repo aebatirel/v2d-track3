@@ -11,3 +11,7 @@ seed 84410: OK  block_in True lid_deg -0.3 sim_time_s 33.72
 seed 84409: OK  block_in True lid_deg -0.3 sim_time_s 35.27
 seed 84411: OK  block_in True lid_deg -0.3 sim_time_s 35.89
 seed 84412: grasp_miss  block_in False lid_deg 91.1 sim_time_s 28.53
+seed 84413: OK  block_in True lid_deg -0.4 sim_time_s 33.04
+seed 84414: OK  block_in True lid_deg -0.3 sim_time_s 36.03
+seed 84416: OK  block_in True lid_deg -0.3 sim_time_s 32.44
+seed 84415: OK  block_in True lid_deg -0.4 sim_time_s 36.1
