@@ -13,3 +13,32 @@ seed 86371: OK  pot_off_mm 0.4 pot_tilt_deg 0.0 knob_deg 131.4 target_deg 131.7 
 seed 86372: OK  pot_off_mm 9.2 pot_tilt_deg 0.0 knob_deg -116.8 target_deg -116.9 knob_err_deg 0.1 sim_time_s 16.08
 seed 86373: OK  pot_off_mm 1.4 pot_tilt_deg 0.0 knob_deg 75.0 target_deg 72.6 knob_err_deg 2.4 sim_time_s 15.91
 seed 86374: OK  pot_off_mm 8.4 pot_tilt_deg 0.0 knob_deg 136.6 target_deg 136.2 knob_err_deg 0.4 sim_time_s 20.67
+seed 86375: OK  pot_off_mm 3.2 pot_tilt_deg 0.0 knob_deg 138.8 target_deg 136.6 knob_err_deg 2.2 sim_time_s 20.2
+seed 86376: OK  pot_off_mm 4.4 pot_tilt_deg 0.0 knob_deg -62.2 target_deg -63.1 knob_err_deg 0.9 sim_time_s 19.87
+seed 86377: OK  pot_off_mm 2.9 pot_tilt_deg 0.0 knob_deg 69.0 target_deg 70.4 knob_err_deg 1.4 sim_time_s 15.55
+seed 86378: OK  pot_off_mm 2.7 pot_tilt_deg 0.0 knob_deg -147.2 target_deg -145.4 knob_err_deg 1.8 sim_time_s 18.36
+seed 86379: OK  pot_off_mm 6.1 pot_tilt_deg 0.0 knob_deg 130.4 target_deg 131.3 knob_err_deg 0.9 sim_time_s 25.1
+{
+ "n": 20,
+ "successes": 19,
+ "success_rate": 0.95,
+ "wilson95": [
+  0.7639,
+  0.9911
+ ],
+ "failures": {
+  "perception": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 163.1,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/stove.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs7/stove.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 86360
+ }
+}

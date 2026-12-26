@@ -6602,3 +6602,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   slidebox, chest, bottle 20/20 each. Development scenes, tuned on them. Criteria of PLAN.md met (>= 19/20 each and >= 236/240; >= 18/20 each).
 - Examples in the documents, run again on this code: cup tilted by hand 20/20, drawer by hand 18/20 (both with the step-free library), drawer with the step 19/20 (`results/m9/dev/examples/`).
 - Frozen: `results/m9/freeze.sha256` (`bash freeze9.sh check`). Next: fresh scenes once (+360..379 and +500..519), then the 18 Gemma sessions.
+
+## 2026-12-26 20:06 UTC — M9: fresh check done, Gemma sessions running
+- `bash gates9.sh m9/fresh 360 ...` and `... 500 "slidebox chest bottle"` (4 lanes, this container, code d4d47376), once: 12 older 235/240 (stove 86360, corner 87371, rack 94372 perception; tower 95367 grasp_miss;
+  pour 90379 dropped); slidebox 19 (89511 unreachable), chest 18 (84504 perception, 84517 dropped), bottle 19 (85510 unreachable). Every task >= 18/20. Nothing is changed after this.
+- 20:00:39 UTC: `drive_m9.py` started (repo a696bdc0, library frozen at d4d47376): 18 sessions, conditions text_v7 and text_v7x, 4 at a time. The last few fresh scenes ran beside the first requests.

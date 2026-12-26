@@ -722,6 +722,24 @@ wrote v7. The final scenes (+400..499) are new. Whether v7 helps on tasks that n
 - The document of `text_v7` is about 3,300 characters longer (42.5k against 39.2k), so it leaves a little less room for traces in a request.
 
 ### My programs on v7 [M]
-GATES_TABLE
+| task | development +100..119: success | time, s | failures (scene) | fresh: success | time, s | failures (scene) |
+|---|---|---|---|---|---|---|
+| toybox | 20/20 | 28.9 | - | 20/20 | 29.1 | - |
+| bridge | 20/20 | 19.8 | - | 20/20 | 19.5 | - |
+| stove | 20/20 | 16.6 | - | 19/20 | 16.2 | perception (86360) |
+| corner | 20/20 | 21.6 | - | 19/20 | 22.0 | perception (87371) |
+| tower | 20/20 | 15.9 | - | 19/20 | 16.4 | grasp_miss (95367) |
+| drawer | 20/20 | 26.1 | - | 20/20 | 26.2 | - |
+| sorter | 20/20 | 18.5 | - | 20/20 | 18.1 | - |
+| rack | 20/20 | 17.3 | - | 19/20 | 17.2 | perception (94372) |
+| mug | 20/20 | 11.2 | - | 20/20 | 11.4 | - |
+| lid | 20/20 | 17.7 | - | 20/20 | 17.8 | - |
+| slot | 20/20 | 16.0 | - | 20/20 | 16.3 | - |
+| pour | 20/20 | 16.6 | - | 19/20 | 16.7 | dropped (90379) |
+| slidebox | 20/20 | 24.9 | - | 19/20 | 25.3 | unreachable (89511) |
+| chest | 20/20 | 29.3 | - | 18/20 | 29.7 | perception (84504), dropped (84517) |
+| bottle | 20/20 | 20.7 | - | 19/20 | 20.6 | unreachable (85510) |
+| **the 12 older** | **240/240** | |  | **235/240** | | |
 
-Development scenes: v7 was tuned on them. Fresh scenes: run once after the freeze. Examples in the documents, 20 development scenes each: 20, 18 and 19 of 20.
+Development scenes: v7 was tuned on them. Fresh scenes (+360..379 for the 12 older tasks, +500..519 for the other three): run once after the freeze, 291 of 300.
+Every program passes the bar of 18 of 20 fixed in PLAN.md; chest is exactly on it. Examples in the documents, 20 development scenes each: 20, 18 and 19 of 20.
