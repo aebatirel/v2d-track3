@@ -266,5 +266,18 @@
  "finished": "2026-12-26 20:44:57",
  "tokens_in": 154762,
  "tokens_out": 31501,
- "model_wall_s": 887.6
+ "model_wall_s": 887.6,
+ "final": {
+  "success": 89,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_6.py",
+  "failures": {
+   "perception": 2,
+   "crash": 2,
+   "unreachable": 4,
+   "not_closed": 2,
+   "dropped": 1
+  }
+ }
 }

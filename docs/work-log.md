@@ -6612,3 +6612,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Franka Panda in simulation, branch `claude/embodiments-ur5e`, its `results/README.md`; programs unchanged, its own changed library. First try 116/140 (8 of 14 tasks >= 9/10); after robot-side fixes, fresh
   scenes 231/280 (10 of 14 tasks >= 18/20); both of its predictions (9 and 12 tasks) failed. Weak: rack 5/20, bottle 8/20, driverstand 12/20, pour 12/20.
 - Its wishes for the library: grip a cup to be poured near its rim (a wide palm clears the mouth), plan 90 deg turns where the arm has room, a grip force per part. Candidates for the version after v7: v7 is frozen.
+
+## 2026-12-26 20:52 UTC — M9: first final
+- slidebox, text_v7, session 1: **89 of 100** on the final scenes 89400..89499 (`runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep1`; 8 replies, 3 tests, 5 submits, development 16, 16, 16, 0, 0 of 20).
+  Milestone 8 on this task: 0 in all six sessions. H28's falsifier (all nine v7 sessions at 0) can no longer occur.
