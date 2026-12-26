@@ -82,3 +82,48 @@ seed 89480: OK  lid_open_mm -0.8 block_where pedestal block_off_mm 3.8 block_til
 seed 89481: OK  lid_open_mm -0.1 block_where pedestal block_off_mm 5.2 block_tilt_deg 0.0 box_shift_mm 2.5 sim_time_s 25.67
 seed 89482: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 6.5 block_tilt_deg 0.0 box_shift_mm 1.6 sim_time_s 24.65
 seed 89483: OK  lid_open_mm 1.9 block_where pedestal block_off_mm 3.8 block_tilt_deg 0.0 box_shift_mm 2.2 sim_time_s 26.17
+seed 89485: OK  lid_open_mm -0.4 block_where pedestal block_off_mm 0.7 block_tilt_deg 0.0 box_shift_mm 0.6 sim_time_s 25.3
+seed 89484: OK  lid_open_mm 0.0 block_where pedestal block_off_mm 0.7 block_tilt_deg 0.0 box_shift_mm 1.2 sim_time_s 25.42
+seed 89487: OK  lid_open_mm -0.8 block_where pedestal block_off_mm 2.9 block_tilt_deg 0.0 box_shift_mm 1.5 sim_time_s 26.85
+seed 89486: OK  lid_open_mm -0.2 block_where pedestal block_off_mm 9.2 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 26.02
+seed 89488: OK  lid_open_mm 1.9 block_where pedestal block_off_mm 4.8 block_tilt_deg 0.0 box_shift_mm 0.4 sim_time_s 24.86
+seed 89490: OK  lid_open_mm -0.0 block_where pedestal block_off_mm 4.0 block_tilt_deg 0.0 box_shift_mm 1.1 sim_time_s 25.16
+seed 89489: not_closed  lid_open_mm 83.2 block_where pedestal block_off_mm 3.2 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 17.25
+seed 89491: OK  lid_open_mm 0.5 block_where pedestal block_off_mm 3.5 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 25.78
+seed 89492: OK  lid_open_mm -0.1 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 3.1 sim_time_s 25.67
+seed 89493: not_closed  lid_open_mm 81.1 block_where pedestal block_off_mm 6.5 block_tilt_deg 0.0 box_shift_mm 2.1 sim_time_s 17.2
+seed 89494: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 6.2 block_tilt_deg 0.0 box_shift_mm 0.5 sim_time_s 26.51
+seed 89495: not_closed  lid_open_mm 80.7 block_where pedestal block_off_mm 6.0 block_tilt_deg 0.0 box_shift_mm 1.3 sim_time_s 16.67
+seed 89496: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 1.2 block_tilt_deg 0.0 box_shift_mm 0.4 sim_time_s 25.29
+seed 89497: unreachable  lid_open_mm -0.0 block_where box block_off_mm 159.5 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 0.41
+seed 89499: OK  lid_open_mm -1.5 block_where pedestal block_off_mm 2.1 block_tilt_deg 0.0 box_shift_mm 1.2 sim_time_s 25.98
+seed 89498: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 0.6 block_tilt_deg 0.0 box_shift_mm 0.4 sim_time_s 25.56
+{
+ "n": 100,
+ "successes": 80,
+ "success_rate": 0.8,
+ "wilson95": [
+  0.7112,
+  0.8666
+ ],
+ "failures": {
+  "perception": 1,
+  "unreachable": 1,
+  "grasp_miss": 1,
+  "box_moved": 1,
+  "off_centre": 8,
+  "not_closed": 8
+ },
+ "other_failures": [],
+ "wall_s_total": 473.9,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89400
+ }
+}

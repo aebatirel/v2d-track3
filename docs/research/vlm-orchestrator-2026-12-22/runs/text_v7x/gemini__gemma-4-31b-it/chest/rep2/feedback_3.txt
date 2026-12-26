@@ -1,0 +1,54 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":8.94,"block_in":false,"lid_deg":110.7}
+Trace of your run (19 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628, 'shape': 'rect', 'face_deg': 69.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0157, 'width_from_gap_mm': 16.3, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=3.4 own_grasp {'part': 'the brown lid (id 1) at (0.130, -0.034)', 'height_mm': 20.0}
+t=8.9 step "open_lid" done {'dt': 8.56, 'follow_failed': True, 'tcp': [0.1773, -0.0839, 0.1138], 'track_mm': 31.8, 'gap_mm': 42.2}
+t=8.9 step "find_chest_and_cube" begins
+t=8.9 look_moving {'left_s': 0.53, 'arm_points_dropped': 25272}
+t=8.9 split_known {'known': [[1]], 'others': 1, 'points': [1112, 2526]}
+t=8.9 unexplained_points {'part': 'the block (id 0) at (0.202, -0.060)', 'n': 344, 'at': [0.186, -0.061]}
+t=8.9 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'brown', 'center': [0.1515, -0.0408], 'top': 0.0387, 'length': 0.093, 'width': 0.0627, 'n': 2526, 'inside_size': [0.081, 0.051], 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'brown', 'center': [0.2015, -0.0605], 'top': 0.0974, 'length': 0.0968, 'width': 0.005, 'n': 1112, 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1053, -0.1533], 'top': 0.021, 'length': 0.0221, 'width': 0.0209, 'n': 424, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=8.9 step "find_chest_and_cube" done {'dt': -0.0, 'tcp': [0.0395, 0.1228, 0.1405], 'track_mm': 12.4, 'gap_mm': 26.6}
+t=8.9 step "place_cube" begins
+t=8.9 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=8.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 338.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.194, -0.057, 0.049), 20.2 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=8.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=8.9 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.194, -0.057, 0.049), 20.2 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=8.9 step "place_cube" FAILED: unreachable {'dt': 0.0, 'detail': 'the grasp itself is out of reach: the hand at (0.194, -0.057, 0.049), 20.2 cm from the base (the arm reaches about 12-30 cm at table height)', 'tcp': [0.0395, 0.1228, 0.1405], 'track_mm': 12.4, 'gap_mm': 26.6}
+```
+
+Practice scene 2: failure grasp_miss; scorer: {"attempts_pick":2,"sim_time_s":9.41,"block_in":false,"lid_deg":-0.4}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'blue', 'center': [0.1234, -0.04], 'top': 0.0461, 'length': 0.092, 'width': 0.0629, 'n': 4895, 'knob_r': 0.0075, 'plate_top': 0.0415, 'plate_r': 0.0659, 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.1098], 'top': 0.0232, 'length': 0.0273, 'width': 0.0246, 'n': 391, 'shape': 'square', 'face_deg': 22.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15606}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.6 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.014, 'width_from_gap_mm': None, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=3.6 pick_back_off {'attempt': 0, 'closed': False}
+t=7.4 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.014, 'width_from_gap_mm': None, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=7.4 pick_back_off {'attempt': 1, 'closed': False}
+t=9.4 step "open_lid" FAILED: grasp_miss {'dt': 9.03, 'tcp': [0.0999, -0.0404, 0.0741], 'track_mm': 0.6, 'gap_mm': 43.9}
+```
+
+Practice scene 3: failure grasp_miss; scorer: {"attempts_pick":2,"sim_time_s":9.44,"block_in":false,"lid_deg":-0.4}
+Trace of your run (9 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1277, -0.0469], 'top': 0.056, 'length': 0.0931, 'width': 0.0594, 'n': 4933, 'knob_r': 0.0073, 'plate_top': 0.0449, 'plate_r': 0.0636, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1176, 0.0571], 'top': 0.024, 'length': 0.0264, 'width': 0.0237, 'n': 412, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15605}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.6 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0139, 'width_from_gap_mm': None, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=3.6 pick_back_off {'attempt': 0, 'closed': False}
+t=7.4 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0139, 'width_from_gap_mm': None, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=7.4 pick_back_off {'attempt': 1, 'closed': False}
+t=9.4 step "open_lid" FAILED: grasp_miss {'dt': 9.06, 'tcp': [0.1059, -0.0484, 0.0791], 'track_mm': 0.9, 'gap_mm': 43.8}
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

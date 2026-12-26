@@ -1,0 +1,81 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 18 x perception, 1 x too_wide, 1 x grasp_miss
+
+Development scene 89100: failure perception; scorer: {"attempts_pick":1,"sim_time_s":8.05,"lid_open_mm":-0.7,"block_where":"box","block_off_mm":166.2,"block_tilt_deg":90.0,"box_shift_mm":33.3,"box_turn_deg":51.4}
+Trace of your run (12 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1455, -0.0916], 'top': 0.047, 'length': 0.1096, 'width': 0.089, 'n': 8131, 'shape': 'rect', 'face_deg': 75.5, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1376, -0.1208], 'top': 0.0661, 'length': 0.018, 'width': 0.018, 'n': 251, 'on': 1, 'grip_deg': 120.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.1457, 0.0455], 'top': 0.0224, 'length': 0.0373, 'width': 0.036, 'n': 820, 'shape': 'square', 'face_deg': 25.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15647}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0167, 'width_from_gap_mm': 17.5, 'planned_width_mm': 18.0, 'track_err_mm': None}
+t=3.7 own_grasp {'part': 'the grey knob (id 2) at (0.138, -0.121)', 'height_mm': 38.0}
+t=7.4 step "open_lid" done {'dt': 7.04, 'tcp': [0.1033, -0.2191, 0.0291], 'track_mm': 5.5, 'gap_mm': 43.7}
+t=7.4 step "pick_block" begins
+t=7.4 look_moving {'left_s': 0.54, 'arm_points_dropped': 25559}
+t=8.0 look_again {'still_hidden': 1}
+t=8.0 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1777, -0.0848], 'top': 0.0474, 'length': 0.1098, 'width': 0.0891, 'n': 8060, 'shape': 'rect', 'face_deg': -52.5, 'sym_deg': 180}, {'id': 4, 'kind': 'knob', 'color': 'grey', 'center': [0.1955, -0.1089], 'top': 0.0662, 'length': 0.018, 'width': 0.018, 'n': 250, 'on': 1, 'grip_deg': 99.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.1457, 0.0455], 'top': 0.023, 'length': 0.0381, 'width': 0.0357, 'n': 830, 'shape': 'square', 'face_deg': 23.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15689}
+t=8.0 step "pick_block" FAILED: perception {'dt': 0.63, 'tcp': [-0.0393, 0.1154, 0.1456], 'track_mm': 0.4, 'gap_mm': 17.0}
+```
+
+Development scene 89107: failure too_wide; scorer: {"attempts_pick":2,"sim_time_s":12.41,"lid_open_mm":80.7,"block_where":"box","block_off_mm":186.5,"block_tilt_deg":90.0,"box_shift_mm":16.1,"box_turn_deg":9.2}
+Trace of your run (24 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.1289, -0.1072], 'top': 0.0477, 'length': 0.1062, 'width': 0.0912, 'n': 8215, 'shape': 'rect', 'face_deg': 42.5, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.15, -0.0875], 'top': 0.0676, 'length': 0.02, 'width': 0.02, 'n': 306, 'on': 1, 'grip_deg': 106.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.1101, 0.1009], 'top': 0.0241, 'length': 0.0382, 'width': 0.0366, 'n': 829, 'shape': 'square', 'face_deg': -28.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15289}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0191, 'width_from_gap_mm': 19.6, 'planned_width_mm': 20.0, 'track_err_mm': None}
+t=3.6 own_grasp {'part': 'the grey knob (id 2) at (0.150, -0.087)', 'height_mm': 38.8}
+t=7.1 step "open_lid" done {'dt': 6.77, 'tcp': [0.2221, -0.0068, 0.0307], 'track_mm': 8.4, 'gap_mm': 43.5}
+t=7.1 step "pick_block" begins
+t=7.1 look_moving {'left_s': 0.5, 'arm_points_dropped': 24320}
+t=7.1 split_known {'known': [[1, 2]], 'others': 1, 'points': [3853, 5425]}
+t=7.1 see {'n': 5, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'brown', 'center': [0.1297, -0.1017], 'top': 0.0474, 'length': 0.1104, 'width': 0.0923, 'n': 5425, 'inside_size': [0.074, 0.08], 'shape': 'rect', 'face_deg': 40.5, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'yellow', 'center': [0.1451, -0.0966], 'top': 0.0249, 'length': 0.0219, 'width': 0.0088, 'n': 154, 'on': 1, 'base': 0.006, 'shape': 'rect', 'face_deg': -57.5, 'sym_deg': 180}, {'id': 5, 'kind': 'block', 'color': 'brown', 'center': [0.1995, -0.0429], 'top': 0.0476, 'length': 0.0822, 'width': 0.076, 'n': 3853, 'shape': 'square', 'face_deg': 42.0, 'sym_deg': 90}, {'id': 6, 'kind': 'knob', 'color': 'grey', 'center': [0.2098, -0.0342], 'top': 0.0675, 'length': 0.021, 'width': 0.021, 'n': 288, 'on': 5, 'grip_deg': 144.0}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.1102, 0.1011], 'top': 0.0237, 'length': 0.038, 'width': 0.0369, 'n': 821, 'shape': 'square', 'face_deg': -31.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=7.1 grip {'kind': 'block', 'how': 'the same, higher up, 16 mm deep: the weight is right under the grip, it does not swing (risk 0.1 of 1)'}
+t=7.1 way_past {'points': 0, 'room_mm': 4.5, 'note': 'no way with more room'}
+t=8.0 via_above {'z_mm': 102.5, 'tallest_mm': 67.5}
+t=8.0 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 32.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'room_mm': [52.2, -9.3]}
+t=10.3 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0059, 'width_from_gap_mm': None, 'planned_width_mm': 8.8, 'track_err_mm': 36.6}
+t=10.3 pick_back_off {'attempt': 0, 'closed': False}
+t=12.4 look_moving {'left_s': 0.62, 'arm_points_dropped': 25087}
+t=12.4 split_known {'known': [[1, 2, 4], [5, 6]], 'others': 1, 'points': [2139, 3944, 3210]}
+t=12.4 see {'n': 5, 'parts': [{'id': 1, 'kind': 'block', 'color': 'brown', 'center': [0.1364, -0.0951], 'top': 0.0478, 'length': 0.0973, 'width': 0.0947, 'n': 3944, 'shape': 'square', 'face_deg': -42.5, 'sym_deg': 90}, {'id': 5, 'kind': 'block', 'color': 'brown', 'center': [0.1955, -0.0354], 'top': 0.0483, 'length': 0.0804, 'width': 0.0753, 'n': 3210, 'shape': 'square', 'face_deg': 44.0, 'sym_deg': 90}, {'id': 7, 'kind': 'mark', 'color': 'black', 'center': [0.2028, -0.0126], 'top': 0.0499, 'length': 0.0181, 'width': 0.008, 'n': 78, 'on': 5}, {'id': 8, 'kind': 'lid', 'color': 'brown', 'center': [0.2035, -0.0063], 'top': 0.0661, 'length': 0.1889, 'width': 0.0962, 'n': 2139, 'knob_r': 0.0093, 'plate_top': 0.0484, 'plate_r': 0.1635, 'shape': 'rect', 'face_deg': 53.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'blue', 'center': [0.11, 0.1011], 'top': 0.0244, 'length': 0.037, 'width': 0.0368, 'n': 824, 'shape': 'square', 'face_deg': -31.0, 'sym_deg': 90}], 'skipped_hanging': -2, 'robot_points_dropped': 0}
+t=12.4 pick_for {'attempt': 1, 'kind': 'block', 'ok': False, 'reason': 'too_wide', 'az_deg': -32.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the jaws would close across 95 mm of this part; they open at most 80 mm. Is this the part you meant? (see() lists every part with its length and width)'}
+t=12.4 pick {'attempt': 1, 'failure': 'unreachable', 'reason': 'too_wide'}
+t=12.4 refusal {'what': 'pick_for', 'label': 'too_wide', 'detail': 'the jaws would close across 95 mm of this part; they open at most 80 mm. Is this the part you meant? (see() lists every part with its length and width)'}
+t=12.4 step "pick_block" FAILED: too_wide {'dt': 5.26, 'detail': 'the jaws would close across 95 mm of this part; they open at most 80 mm. Is this the part you meant? (see() lists every part with its length and width)', 'tcp': [0.0552, 0.1312, 0.1286], 'track_mm': 19.6, 'gap_mm': 18.9}
+```
+
+Development scene 89112: failure grasp_miss; scorer: {"attempts_pick":3,"sim_time_s":22.36,"lid_open_mm":86.0,"block_where":"box","block_off_mm":154.3,"block_tilt_deg":90.0,"box_shift_mm":6.3,"box_turn_deg":1.4}
+Trace of your run (33 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1663, -0.0586], 'top': 0.0501, 'length': 0.115, 'width': 0.0935, 'n': 8561, 'shape': 'rect', 'face_deg': 62.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1825, -0.0298], 'top': 0.0701, 'length': 0.022, 'width': 0.022, 'n': 322, 'on': 1, 'grip_deg': 49.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1015, -0.1637], 'top': 0.0241, 'length': 0.0351, 'width': 0.0345, 'n': 1153, 'shape': 'square', 'face_deg': 11.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15579}
+t=0.4 step "perception" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0199, 'width_from_gap_mm': 20.4, 'planned_width_mm': 22.0, 'track_err_mm': None}
+t=3.5 own_grasp {'part': 'the grey knob (id 2) at (0.182, -0.030)', 'height_mm': 40.1}
+... (8 events left out) ...
+t=9.8 pick {'attempt': 0, 'held': False, 'closed': False, 'gap': 0.0102, 'width_from_gap_mm': None, 'planned_width_mm': 14.4, 'track_err_mm': 41.6}
+t=9.8 pick_back_off {'attempt': 0, 'closed': False}
+t=11.8 look_moving {'left_s': 0.55, 'arm_points_dropped': 24526}
+t=12.4 look_again {'still_hidden': 1}
+t=12.4 split_known {'known': [[1, 2, 4], [5, 6]], 'others': 0, 'points': [5800, 3684]}
+t=12.4 see {'n': 5, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'white', 'center': [0.1677, -0.0548], 'top': 0.05, 'length': 0.1192, 'width': 0.0951, 'n': 5800, 'inside_size': [0.08, 0.082], 'shape': 'rect', 'face_deg': 59.5, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'white', 'center': [0.1729, -0.0428], 'top': 0.0232, 'length': 0.0194, 'width': 0.0146, 'n': 220, 'on': 1, 'base': 0.006, 'shape': 'rect', 'face_deg': -31.5, 'sym_deg': 180}, {'id': 5, 'kind': 'block', 'color': 'grey', 'center': [0.2188, 0.0305], 'top': 0.0503, 'length': 0.0843, 'width': 0.0824, 'n': 3684, 'shape': 'square', 'face_deg': -30.0, 'sym_deg': 90}, {'id': 6, 'kind': 'knob', 'color': 'grey', 'center': [0.2277, 0.0455], 'top': 0.0708, 'length': 0.022, 'width': 0.022, 'n': 288, 'on': 5, 'grip_deg': 93.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1014, -0.1635], 'top': 0.0242, 'length': 0.0348, 'width': 0.0347, 'n': 1148, 'shape': 'square', 'face_deg': 10.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 15665}
+t=12.4 way_past {'points': 0, 'room_mm': 5.5, 'note': 'no way with more room'}
+t=12.4 pick_for {'attempt': 1, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 238.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'room_mm': [-5.1, 41.8]}
+t=15.7 pick {'attempt': 1, 'held': False, 'closed': False, 'gap': 0.0104, 'width_from_gap_mm': None, 'planned_width_mm': 14.6, 'track_err_mm': 41.6}
+t=15.7 pick_back_off {'attempt': 1, 'closed': False}
+t=17.7 look_moving {'left_s': 0.54, 'arm_points_dropped': 24416}
+t=17.7 split_known {'known': [[1, 2, 4], [5, 6]], 'others': 0, 'points': [5622, 3748]}
+t=17.7 see {'n': 5, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'white', 'center': [0.1689, -0.0543], 'top': 0.0498, 'length': 0.1178, 'width': 0.0948, 'n': 5622, 'inside_size': [0.08, 0.082], 'shape': 'rect', 'face_deg': 61.0, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'white', 'center': [0.1745, -0.0404], 'top': 0.023, 'length': 0.0205, 'width': 0.016, 'n': 235, 'on': 1, 'base': 0.006, 'shape': 'rect', 'face_deg': -27.0, 'sym_deg': 180}, {'id': 5, 'kind': 'block', 'color': 'grey', 'center': [0.2178, 0.0324], 'top': 0.0501, 'length': 0.0848, 'width': 0.0838, 'n': 3748, 'shape': 'square', 'face_deg': -29.5, 'sym_deg': 90}, {'id': 6, 'kind': 'knob', 'color': 'grey', 'center': [0.2264, 0.0478], 'top': 0.0705, 'length': 0.021, 'width': 0.021, 'n': 286, 'on': 5, 'grip_deg': 68.0}, {'id': 3, 'kind': 'block', 'color': 'orange', 'center': [0.1015, -0.1634], 'top': 0.0242, 'length': 0.0351, 'width': 0.0347, 'n': 1145, 'shape': 'square', 'face_deg': 9.5, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=17.7 way_past {'points': 0, 'room_mm': 5.9, 'note': 'no way with more room'}
+t=17.7 pick_for {'attempt': 2, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 243.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'room_mm': [-5.1, 40.1]}
+t=20.4 pick {'attempt': 2, 'held': False, 'closed': False, 'gap': 0.0118, 'width_from_gap_mm': None, 'planned_width_mm': 16.0, 'track_err_mm': 41.9}
+t=20.4 pick_back_off {'attempt': 2, 'closed': False}
+t=22.4 refusal {'what': 'pick_for', 'label': 'grasp_miss', 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')"}
+t=22.4 step "pick_block" FAILED: grasp_miss {'dt': 15.25, 'detail': "the jaw closed on nothing or the part slipped in all 3 attempts (the part may be heavier or smoother than the grasp allows, or the grasp off its middle: try at='mid')", 'tcp': [0.177, -0.0332, 0.0661], 'track_mm': 25.0, 'gap_mm': 28.9}
+```
+Budget left: 0 tests, 3 submissions, 2 replies.
