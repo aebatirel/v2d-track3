@@ -127,6 +127,8 @@ def main():
     if a.robot != 'so101':
         code['layer'] = sha(os.path.join(HERE, a.robot + '.py'))
         code['twofinger'] = sha(os.path.join(HERE, 'twofinger.py'))
+        if os.path.exists(os.path.join(HERE, a.robot + '_place.json')):
+            code['place'] = sha(os.path.join(HERE, a.robot + '_place.json'))
     if a.robot == 'ur5e':
         code['pads'] = os.environ.get('UR_PADS', 'menagerie')
     s = dict(robot=a.robot, lib=a.lib, task=a.task, n=n, successes=k, wilson95=wilson(k, n), failures=fails,

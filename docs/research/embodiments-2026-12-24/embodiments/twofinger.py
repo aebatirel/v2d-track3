@@ -23,6 +23,13 @@ SETTLE_MAX, HOVER, STILL_TICKS, READ, DOWN = 0.5, 0.2, 3, 10, 0.002
 STRETCH_MAX, T_MIN = 2.5, 0.4
 VIEW = (-0.10, 0.40, -0.30, 0.30)
 SKIN = 0.012
+DRIFT = 0.4                                                       # rad/s: a spare joint's drift on a path
+
+
+def _by_gap():
+    """(gap, jaw value, pad depth) with the gap increasing, whichever way the jaw value runs."""
+    t = C.TABLE if C.TABLE[-1, 1] > C.TABLE[0, 1] else C.TABLE[::-1]
+    return t[:, 1], t[:, 0], t[:, 2]
 
 
 class Arm:
@@ -37,6 +44,7 @@ class Arm:
         self.sid = self.mk.site('attachment_site').id
         self.lo, self.hi = self.mk.jnt_range[:C.N, 0], self.mk.jnt_range[:C.N, 1]
         self.table = C.TABLE
+        self.by_gap = _by_gap()
         self.act = model.actuator(C.JAW_ACT).id
         self.jq = [model.jnt_qposadr[model.joint(j).id] for j in C.JAW_JOINTS]
         self.fs = model.sensor('wrist_force').adr[0]
@@ -49,8 +57,13 @@ class Arm:
         mujoco.mj_kinematics(self.mk, self.dk)
         return self.dk.site_xpos[self.sid].copy(), self.dk.site_xmat[self.sid].reshape(3, 3).copy()
 
-    def ik(self, p, R, a0, iters, w_rot, lam=1e-4):
+    def ik(self, p, R, a0, iters, w_rot, lam=1e-4, drift=None):
+        """drift (a spare joint only): None, choosing a pose: pulled to the posture at every step. A number, on a path
+        that is being driven: at most that much (rad) towards it, so that the command stays smooth."""
         a = np.array(a0, float)
+        if drift and C.N > 6:
+            n = self._null(a, w_rot, lam)
+            a = np.clip(a + n * min(C.POSTURE, drift / max(np.linalg.norm(n), 1e-9)), self.lo, self.hi)
         jp, jr = np.zeros((3, self.mk.nv)), np.zeros((3, self.mk.nv))
         for _ in range(iters):
             self.dk.qpos[:C.N] = a
@@ -62,23 +75,35 @@ class Arm:
             mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
             J = np.r_[jp, w_rot * jr][:, :C.N]
             da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
-            if C.N > 6:                                  # a spare joint: drift towards the chosen posture
-                post = np.r_[a[0], C.A_SEED[1:]] - a
-                da = da + C.POSTURE * (post - J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), J @ post))
+            if C.N > 6 and drift is None:
+                da = da + C.POSTURE * self._pull(a, J, lam)
             n = np.linalg.norm(da)
             if n > 0.4:
                 da *= 0.4 / n
             a = np.clip(a + da, self.lo, self.hi)
         return a
 
+    def _pull(self, a, J, lam):
+        """The way to the chosen posture that leaves the hand where it is."""
+        post = np.r_[a[0], C.A_SEED[1:]] - a
+        return post - J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), J @ post)
+
+    def _null(self, a, w_rot, lam):
+        jp, jr = np.zeros((3, self.mk.nv)), np.zeros((3, self.mk.nv))
+        self.dk.qpos[:C.N] = a
+        mujoco.mj_kinematics(self.mk, self.dk)
+        mujoco.mj_comPos(self.mk, self.dk)
+        mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
+        return self._pull(a, np.r_[jp, w_rot * jr][:, :C.N], lam)
+
     def gap_of(self, jaw):
         return float(np.interp(jaw, self.table[:, 0], self.table[:, 1]))
 
     def jaw_of(self, gap):
-        return float(np.interp(gap, self.table[::-1, 1], self.table[::-1, 0]))
+        return float(np.interp(gap, *self.by_gap[:2]))
 
     def depth(self, gap):
-        return float(np.interp(gap, self.table[::-1, 1], self.table[::-1, 2]))
+        return float(np.interp(gap, self.by_gap[0], self.by_gap[2]))
 
     def jaw_now(self):
         return float(np.mean(self.d.qpos[self.jq]))
@@ -145,10 +170,10 @@ class TwoFinger(Robot):
         R = Rf @ C.F2C
         return pf - R[:, 2] * tool[1] - R[:, 0] * tool[0], R
 
-    def _ik(self, p, R, a0, tool, iters=80, w_rot=0.25):
+    def _ik(self, p, R, a0, tool, iters=80, w_rot=0.25, drift=None):
         R = np.asarray(R, float)
         pf = np.asarray(p, float) + R[:, 0] * tool[0] + R[:, 2] * tool[1]
-        a = self._arm.ik(pf, R @ C.F2C.T, a0, iters, w_rot)
+        a = self._arm.ik(pf, R @ C.F2C.T, a0, iters, w_rot, drift=drift)
         x, Rx = self._fk(a, tool)
         return a, float(np.linalg.norm(p - x)), float(np.linalg.norm(rot_err(R, Rx)))
 
@@ -252,7 +277,8 @@ class TwoFinger(Robot):
         for i in range(1, n + 1):
             s = T * i / n
             jaw = self._arm.jaw_des if jaw_fn is None else jaw_fn(s)
-            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot)
+            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot,
+                                drift=DRIFT * self._arm.ctrl_dt * np.sin(np.pi * i / n) ** 2)
             worst = max(worst, ep)
             self._arm.tick(a, jaw)
         return worst
@@ -364,7 +390,7 @@ class TwoFinger(Robot):
     def relax(self, R, effort=None, T=0.3):
         """Command the measured horizontal position at the commanded height: the sideways force goes to zero."""
         a, _, _ = self._ik(np.r_[self.tcp_measured()[:2], self.tcp()[2]], R, self._arm.a_des,
-                           self._tool(self._arm.jaw_des))
+                           self._tool(self._arm.jaw_des), drift=0.0)
         self.move_joints(self._pack(a, 0.0), T)
 
     def insert(self, *a, **kw):
@@ -400,7 +426,7 @@ class TwoFinger(Robot):
             else:
                 wait, i = 0, i + 1
             p = np.r_[np.asarray(xy) + off + spiral, z_to + (z_from - z_to) * h_fn(i / n)]
-            a, _, _ = self._ik(p, R, a, tool)
+            a, _, _ = self._ik(p, R, a, tool, drift=0.0)
             arm.tick(a, arm.jaw_des)
             F = 0.7 * F + 0.3 * (arm.force() - F0)
             worst = max(worst, self.tracking_error())
@@ -631,7 +657,8 @@ class SmoothTwoFinger(TwoFinger):
         a, tool = e[:C.N], self._tool(e[C.N])
         for i in range(1, n + 1):
             s = T * i / n
-            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot)
+            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot,
+                                drift=DRIFT * self._arm.ctrl_dt * np.sin(np.pi * i / n) ** 2)
             worst = max(worst, ep)
             S.append(np.r_[a, e[C.N]])
         self._add(np.array(S))
@@ -792,7 +819,7 @@ def start_sim(model, recorder=None):
 
 
 def home_vector():
-    jaw = float(np.interp(0.05, C.TABLE[::-1, 1], C.TABLE[::-1, 0]))
+    jaw = float(np.interp(0.05, *_by_gap()[:2]))
     return np.r_[C.A_HOME[C.API[:4]], C.A_HOME[C.API[4]] - C.ROLL0, jaw, C.A_HOME[C.REST]]
 
 

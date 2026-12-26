@@ -65,6 +65,12 @@ def one(seed):
         X = [r._fk(q, (0.0, 0.15))[0] if hasattr(r, '_fk') else r._arm.fk(q)[0] for q, _ in rec]
         out['motion'] = motion(np.array(X), np.array([c for _, c in rec]), r._arm.ctrl_dt)
         out['motion'].update(getattr(r, 'stats', {}))
+        K = getattr(sys.modules.get('embodiments.twofinger'), 'C', None)
+        if getattr(K, 'DDQ_MAX', None) is not None and len(rec) > 3:              # commanded, per joint, as a share of the maker's limit
+            dq = np.diff([c for _, c in rec], axis=0) / r._arm.ctrl_dt
+            dd = np.abs(np.diff(dq, axis=0)) / r._arm.ctrl_dt / K.DDQ_MAX
+            out['motion'].update(v_share=round(float((np.abs(dq) / K.DQ_MAX).max()), 2), a_share=round(float(dd.max()), 1),
+                                 a_over_s=round(float((dd > 1).any(1).sum() * r._arm.ctrl_dt), 2))
     made.clear()
     rec.clear()
     gc.collect()

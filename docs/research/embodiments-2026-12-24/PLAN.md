@@ -135,3 +135,12 @@ Owner: "Start the Franka". Simulation, CPU, $0. Model: MuJoCo Menagerie `franka_
   no library change), at least 12 of 14 reach >= 18/20 on fresh scenes (7T720-7T739; the six: 79960 onwards, listed when run).
 - **Prediction.** The hand is 20 cm wide just 4.5 cm behind the fingertips (UR5e's gripper: about 15 cm of slim fingers). Tasks that reach in beside
   something tall fail: rack first (hand on its side, half of its width reaches below the plate), then toolcaddy, bottle, driverstand.
+
+**Frozen before the first try (2026-12-26).** Data `embodiments/panda.py`, place and posture `embodiments/panda_place.json` (search:
+`place.py`, results `results/panda_place_search.json`), checks `check_robot.py panda`. No task has been run on the Panda up to
+here. Base beside the table's back left corner (-0.16, 0.40): the only region where all 18 sideways poses are reached (in front
+of the table, 4-9 of the 18 fail: joint 6 ends at 3.75 rad). 28 of 648 top-down poses out of reach (the far right corner). Departure from the Menagerie model:
+gripper spring 10 kN/m instead of 0.1 (18 N per finger at the usual squeeze; the real hand allows 70 N). One defect found by
+the checks and fixed: the pull of the spare joint shook the arm on a line (16 mm lag, torques at their limit); on a
+path it is now limited to 0.4 rad/s, starting and ending at zero (lag 1 mm). UR5e through the layer still gives identical records.
+Command: `bash embodiments/first_try.sh panda results/panda_first`.
