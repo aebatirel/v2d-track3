@@ -609,7 +609,7 @@ def _press_down(r, path):
     a = float(np.arctan2(e3[1], e3[0]))
     a0 = float(np.arctan2(*r.tcp()[[1, 0]]))
     opts = [(s, b, c_) for c_ in np.radians([5, 12, 20, 28, 36]) for s in sides for b in (a, a + np.pi)]
-    cost = [misses(o) for o in opts]
+    cost = [misses(o) + (0.004 if side_ and (np.cos(o[1] - a) > 0) != (o[0] > 0) else 0.0) for o in opts]      # the jaw's broad back away from the knob
     i = int(np.argmin([m + 0.0002 * abs(np.degrees(o[2])) / 5 for m, o in zip(cost, opts)]))
     o, miss = opts[i], cost[i]
     r.log('press_plan', side_mm=round(o[0] * 1000, 1), lean_deg=round(float(np.degrees(o[2]))), miss_mm=round(miss * 1000, 1))
@@ -632,7 +632,11 @@ def _press_down(r, path):
     lag = r.tcp_measured() - press(end, *o)[0]
     up = float(max(0.0, lag[2] - 0.004))                                # the hand stays high: the lid is not shut
     left = float(np.arcsin(np.clip(up / max(L, 0.01), 0, 1)))
-    r.move_line(r.tcp() + [0, 0, 0.05], topdown_R(o[1]), 0.8, w_rot=0.08)
+    p, R = press(end, *o)
+    at = r.tcp_measured()
+    r.move_line(np.r_[at[:2], p[2]], R, 0.3)                            # stop pushing: the hand would spring back as it comes free
+    r.move_line(np.r_[at[:2], p[2] + 0.035], R, 0.6)                    # straight up past the knob, and only then upright
+    r.move_line(np.r_[at[:2], p[2] + 0.05], topdown_R(o[1]), 0.5, w_rot=0.08)
     return (float(-path.s0 + np.sign(path.s0) * left), 0.0 if left < np.radians(5) else 0.01), None
 
 

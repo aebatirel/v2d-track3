@@ -1712,7 +1712,7 @@ VIA_MIN_Z = 0.088                   # ... and at least this high (the tower orac
 
 # ---------------------------------------------------------------------- v7: ways round what stands there
 HAND_SKIN = 0.008         # m: the hand's surface stays this far from things on a free move
-SWING = ((0.13, 0.14), (0.12, 0.12), (0.15, 0.13), (0.11, 0.10), (0.10, 0.12))      # (m from the base axis, m high): ways past, in front of things
+FOLDS = (0.0, 0.15, 0.3, 0.45)       # how far the arm reaches out while the base turns past what is tall (0: folded, 1: as at the end)
 TALL = 0.045              # m: what is lower is passed over by every move
 
 
@@ -1737,33 +1737,20 @@ def _between(q0, q1, n=14):
     return [np.r_[q0[:5] + u * (q1[:5] - q0[:5]), q0[5] if len(q0) > 5 else 0.0] for u in np.linspace(0, 1, n)]
 
 
-def _swing(r, a0, a1, rad, z, n=9):
-    """The hand's turn about the base from azimuth a0 to a1, in front of things: joint vectors, or None if out of reach."""
-    out, q = [], None
-    for a in np.linspace(a0, a1, n):
-        p = np.r_[np.cos(a) * rad, np.sin(a) * rad, z]
-        ok, q = r.reach(p, topdown_R(a + np.pi / 2), r.seed(p) if q is None else q, loose=True)
-        if not ok:
-            return None
-        out.append(np.r_[q[:5], 0.0])
-    return out
-
-
-def _way_past(r, q1, tree, a_end=None):
-    """Joint vectors to pass between where the arm is and q1 without touching what stands there: [] (go straight), a list, or None."""
-    q0 = r.q
+def _way_past(r, q1, tree):
+    """Joint vectors to pass between where the arm is and q1 without touching what stands there: [] (go straight, or nothing better), a list."""
+    q0, q1 = np.r_[np.asarray(r.q, float)[:5], 0.0], np.r_[np.asarray(q1, float)[:5], 0.0]
     d0 = _room(r, tree, _between(q0, q1))
     if d0 > HAND_SKIN:
         return []
-    p0, p1 = r.fk(q0)[0], r.fk(np.r_[np.asarray(q1, float)[:5], 0.0])[0]
-    a0 = float(np.clip(np.arctan2(p0[1], p0[0]), -1.9, 1.9))
-    a1 = float(np.arctan2(p1[1], p1[0])) if a_end is None else a_end
     best = (d0 + 0.002, [])                                           # a way has to be better than the straight one
-    for rad, z in SWING:
-        Q = _swing(r, a0, a1, rad, z)
-        if Q is None:
-            continue
-        d = min(_room(r, tree, _between(q0, Q[0], 6)), _room(r, tree, Q), _room(r, tree, _between(Q[-1], q1, 8)))
+    for lam in FOLDS:                                                 # the arm drawn in (folded, or nearly), the base turned, and out again
+        shape = lambda q: ARM_HOME[1:5] + lam * (q[1:5] - ARM_HOME[1:5])
+        Q = [np.r_[q0[0], shape(q1), 0.0], np.r_[q1[0], shape(q1), 0.0]]
+        if np.abs(Q[0][:5] - q0[:5]).max() < 0.05:
+            Q = Q[1:]
+        K = [q0] + Q + [q1]
+        d = min(_room(r, tree, _between(a, b, 10)) for a, b in zip(K[:-1], K[1:]) if np.abs(a - b).max() > 0.02)
         if d > best[0]:
             best = (d, Q)
         if d > HAND_SKIN:
@@ -1784,14 +1771,10 @@ def fold(r):
     r.home()
 
 
-def _run_joints(r, Q, T_each=0.22):
-    """Through joint vectors in one motion: the hand along the way they give."""
-    X = np.array([r.fk(q)[0] for q in Q])
-    k = np.linspace(0, 1, len(Q))
-    r.move_joints(Q[0], 0.8)
-    a = np.unwrap([float(np.arctan2(x[1], x[0])) for x in X])
-    r.follow(lambda u: np.array([np.interp(min_jerk(u), k, X[:, i]) for i in range(3)]), lambda u: topdown_R(np.interp(min_jerk(u), k, a) + np.pi / 2),
-             max(0.8, T_each * len(Q) * abs(a[-1] - a[0]) / 0.8), w_rot=0.08)
+def _run_joints(r, Q):
+    """Through joint vectors, one after the other (each move straight in the joints)."""
+    for q in Q:
+        r.move_joints(np.asarray(q, float)[:5], 1.4)
 
 
 def _via_above(r, plan, part, own_top=False):
@@ -1818,7 +1801,8 @@ def _via_above(r, plan, part, own_top=False):
                 r.log('way_past', points=len(Q), room_mm=round(1000 * _room(r, tree, Q), 1))
                 _run_joints(r, Q)
                 return
-            if Q is not None and not ok:
+            r.log('way_past', points=0, room_mm=round(1000 * _room(r, tree, _between(r.q, plan.q_pre)), 1), note='no way with more room')
+            if not ok:
                 return
     if ok:
         r.move_joints(q, 1.4, jaw=r.jaw(plan.gap_open))
@@ -3407,6 +3391,9 @@ def _rack(o, min_pitch=0.02):
         inner = (np.abs(qv) < Lv / 2 - 0.012) & (np.abs(qu) < Lu / 2 - 0.010)
         if inner.sum() < 30:
             continue
+        flat = float(np.median(Q[inner, 2]))
+        if (np.abs(Q[inner, 2] - flat) < 0.004).mean() > 0.6 and abs(float(np.median(Q[edge, 2])) - flat) < 0.006:
+            continue                                      # v7: flat from edge to edge: a closed box with something on its lid, no slots
         floor = float(np.percentile(Q[inner, 2], 3))
         tall = inner & (Q[:, 2] > z_wall + 0.012)
         standing = []
