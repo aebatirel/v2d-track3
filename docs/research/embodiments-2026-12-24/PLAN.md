@@ -118,3 +118,20 @@ do not fit such a circle it answers as before.
   joint speed limit (3.5 rad/s): the new rise and the swing home overlap and add up. Overlaps are now shortened to stay under
   3.0 rad/s together. H13 and H14 are tested once more on new scenes: bottle 79840-, driverstand 79860-, rack 74680-, with the
   added condition that no scene exceeds 3.14 rad/s. Both runs are reported.
+
+## Amendment 6 (2026-12-26, before any Franka code): a third robot, the Franka Panda
+Owner: "Start the Franka". Simulation, CPU, $0. Model: MuJoCo Menagerie `franka_emika_panda` with its hand (Apache-2.0).
+- **Method.** `embodiments/twofinger.py`: the UR5e layer made generic (any arm with 6 or more joints and two fingers); the robot becomes a
+  data file. Check: the UR5e through it gives the same records as its own layer. The Panda's base position, arm posture
+  and home are chosen by a kinematic search that knows no task result (reach over the work area, tool pitched outwards,
+  singular poses, joint limits, camera view).
+- **Limits** (Franka's libfranka 0.9.2, `rate_limiting.h`): joints 1-4 2.175 rad/s, 5-7 2.61 rad/s; accelerations 15, 7.5, 10, 12.5,
+  15, 20, 20 rad/s2. Speeds are kept; accelerations are measured and reported.
+- **Library:** `lib_changed/` (changes 1-3) and unchanged programs, all 14 tasks: the eight, and the six unseen ones of the UR5e.
+- **First try (the main number).** After checks without any task (kinematics, tracking, an empty look), all 14 tasks run once on
+  10 scenes each: 7T700-7T709 for the eight; ring_stacker 79900-, bridge 79910-, hob 79920-, bottle 79930-, toolcaddy 79940-,
+  driverstand 79950-. Nothing is debugged on a task before that.
+- **H15.** At first try at least 9 of the 14 tasks reach 9/10. **H16.** After fixes to the robot layer or data only (no program,
+  no library change), at least 12 of 14 reach >= 18/20 on fresh scenes (7T720-7T739; the six: 79960 onwards, listed when run).
+- **Prediction.** The hand is 20 cm wide just 4.5 cm behind the fingertips (UR5e's gripper: about 15 cm of slim fingers). Tasks that reach in beside
+  something tall fail: rack first (hand on its side, half of its width reaches below the plate), then toolcaddy, bottle, driverstand.
