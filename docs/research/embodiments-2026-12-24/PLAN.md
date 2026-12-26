@@ -197,3 +197,11 @@ Development 74720-74759: 38/40; pour 18/18, mug 19/20 (stopped by a time limit a
 Fixes, rack only: look for the plate after a slip before giving up; carry it clear of the wall, then approach the wall slowly until 3 N are felt (new robot call `push_until`); fingers open wider when the hand is not in line with the brim.
 Falsified: a push at the plate's foot to stand it up steeper (31.8 -> 28.7, 32.5 -> 32.6 deg). A position-driven push into the wall was tried and removed (about 100 N on the plate).
 Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. **Second gate**, H21 as before for the rack: `bash embodiments/gate_gentle2.sh results/gentle2`, seeds 74820-74839, once.
+
+**Second gentle gate (0d9e85b):** rack 18/20, steady 6-7 N, raw peak over 30 N in 2 of 20: H21 holds. Open: the hand pushed the rack or the plates in it with 97 and 384 N in the two misses.
+
+## Amendment 10 (2026-12-26): stop on contact (owner: "Stop on contact")
+- **Change 10** (`lib_changed5/`): in the second grip the hand goes in by a felt move that stops at a few N in any direction, backs out the way it came, and tries the next best angle; after a miss it backs out before folding home.
+- **H22.** On 20 fresh rack scenes (74840-74859), once: success >= 18/20, and the robot's push on the rack or the standing plates (`plate_force.py`, raw 10 ms peak) <= 40 N in at least 19 of 20 and never over 100 N.
+- **Frozen before the gate.** Only rack code differs from `lib_changed4/`. Also changed: the gap is chosen together with the grip's angle, the hand may be up to 30 deg more upright than the plate, the way in is felt to its end (5 N, 2 cm/s) and is taken back at once by the last 0.09 s.
+  Development 53/54 (74720-737, 74800-817, 74820-837); one of these scenes over 40 N on the rack (69 N). `bash embodiments/gate_contact.sh results/contact`.

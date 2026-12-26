@@ -535,8 +535,8 @@ class SmoothTwoFinger(TwoFinger):
         self.log('grip_limit', newton=n)
         return n
 
-    def push_until(self, p, R, newton=4.0, speed=0.025):
-        """Slowly in a straight line towards p, stopping where the wrist feels `newton` against the motion. Returns (stopped, m moved)."""
+    def push_until(self, p, R, newton=4.0, speed=0.025, anywhere=False):
+        """Slowly in a straight line towards p, stopping where the wrist feels `newton` against the motion (anywhere: in any direction). Returns (stopped, m moved)."""
         self.flush()
         self.hold(0.4)
         self.flush()
@@ -547,16 +547,19 @@ class SmoothTwoFinger(TwoFinger):
             return False, 0.0
         n, a, F0, F, x = way / L, arm.a_des.copy(), arm.force(), np.zeros(3), 0.0
         self._budget(L / speed + 0.3)
-        i = 0
+        i, w, past = 0, 0.6 if anywhere else 0.3, [a.copy()]
         while x < L:
             i += 1
             x = min(L, x + speed * arm.ctrl_dt * min(1.0, i / 20))
             a, _, _ = self._ik(p0 + x * n, R, a, tool, drift=0.0)
             arm.tick(a, arm.jaw_des)
-            F = 0.7 * F + 0.3 * (arm.force() - F0)
-            if -F @ n > newton:
+            past = (past + [a.copy()])[-9:]
+            F = (1 - w) * F + w * (arm.force() - F0)
+            if (np.linalg.norm(F) if anywhere else -F @ n) > newton:
+                for b in past[::-1] if anywhere else ():      # at once back to where it was free
+                    arm.tick(b, arm.jaw_des)
                 break
-        self.log('push_until', stopped=bool(x < L), moved_mm=round(x * 1000, 1), newton=round(float(-F @ n), 1))
+        self.log('push_until', stopped=bool(x < L), moved_mm=round(x * 1000, 1), newton=round(float(np.linalg.norm(F) if anywhere else -F @ n), 1))
         return x < L, x
 
     def room(self, q):
