@@ -144,3 +144,10 @@ gripper spring 10 kN/m instead of 0.1 (18 N per finger at the usual squeeze; the
 the checks and fixed: the pull of the spare joint shook the arm on a line (16 mm lag, torques at their limit); on a
 path it is now limited to 0.4 rad/s, starting and ending at zero (lag 1 mm). UR5e through the layer still gives identical records.
 Command: `bash embodiments/first_try.sh panda results/panda_first`.
+
+**Frozen before H16 (2026-12-26).** First try: 116/140, 8 of 14 tasks at >= 9/10, so **H15 fell short by one**. Changes since, robot layer and
+data only (development on the first try's scenes): place search counts each side of finger A and the camera as an obstacle (base 0.00, 0.46);
+a joint at its end stops and the others make up for it; slowing down only where accelerations need it; pads' contact as
+the 2F-85's; grip as a force, at most 20 N per finger; pads told 2 mm short; own body removed from every look.
+Known limits not fixable there: `pour` (the palm covers the cup's mouth) and `rack` (the hand hides the plate). Expected: about 10 of
+14, so H16 (>= 12) will probably fail. Seeds: 7T720-7T739; the six 79960-79979. `bash embodiments/gate_panda.sh results/panda_gate`.

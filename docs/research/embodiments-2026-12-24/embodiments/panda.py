@@ -1,7 +1,7 @@
 """The Franka Emika Panda with its own hand, as data for twofinger.py. Model: MuJoCo Menagerie franka_emika_panda (Apache-2.0),
 unmodified except: gravity compensation (Franka's controller does it), a wrist force signal (the arm estimates it from its
-joint torque sensors), and the gripper's stiffness. Menagerie's gripper is a weak spring (100 N/m: about 1 N per
-finger on a 4 cm part); the real hand holds with up to 70 N. Here 10 kN/m, capped at 50 N per finger, so 20 N at SQUEEZE.
+joint torque sensors), the pads' contact (below), and the gripper's stiffness. Menagerie's gripper is a weak spring (100 N/m: about 1 N per
+finger on a 4 cm part); the real hand holds with up to 70 N. Here 10 kN/m, and the force is capped (GRIP_N).
 Joint limits: libfranka 0.9.2, rate_limiting.h. Base, posture and home: panda_place.json, found by place.py without any task."""
 import json
 import os
@@ -18,8 +18,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLACE = os.path.join(HERE, 'panda_place.json')
 V = np.array([2.175] * 4 + [2.61] * 3)                        # rad/s
 DDQ = np.array([15, 7.5, 10, 12.5, 15, 20, 20.0])             # rad/s2
+GRIP_N = float(os.environ.get('GRIP_N', 20))                  # N per finger, at most
 FINGER_V = 0.05                                               # m/s per finger
-PAD_DEPTH = 0.0584 + 0.0445                                   # m: hand frame to the pads' middle
+TIP = 0.0584 + 0.0530                                         # m: hand frame to the pads' lower end
+SHY = 0.002                                                   # m: the library is told the pads end this much earlier: it hooks a
+PAD_HALF_H = 0.0075                                           # plate's rim with the last 2 mm, which these short pads (17 mm) lose
+PAD_DEPTH = TIP - SHY - PAD_HALF_H                            # m: hand frame to the middle of the pads as told
 
 
 def _spec():
@@ -29,8 +33,13 @@ def _spec():
         spec.delete(x)
     spec.body('link0').pos = [*T.C.BASE_XY, T.C.BASE_Z]
     spec.body('hand').add_site(name='attachment_site', pos=[0, 0, 0], size=[0.001] * 3)
+    for f in ('left_finger', 'right_finger'):                  # the pads' rubber as the 2F-85's in Menagerie (default: soft, parts creep out)
+        for g in spec.body(f).geoms:
+            if g.type == mujoco.mjtGeom.mjGEOM_BOX:
+                g.friction[0], g.priority, g.solref, g.solimp[:3] = 0.7, 1, [0.004, 1], [0.95, 0.99, 0.001]
     a = spec.actuator('actuator8')
     a.gainprm[0], a.biasprm[1], a.biasprm[2] = 10000 * 0.04 / 255, -10000, -200
+    a.forcerange = [-2 * GRIP_N, 2 * GRIP_N]                   # the real hand is told a force; the tendon halves it per finger
     return spec
 
 
@@ -52,9 +61,9 @@ def configure(place):
         F2C=np.array([[0, 1.0, 0], [1.0, 0, 0], [0, 0, -1.0]]).T,  # closing axis = the hand's y; its z points to the tips
         KD_KP=0.1, JAW_ACT='actuator8', JAW_JOINTS=['finger_joint1', 'finger_joint2'],
         JAW_POSE=[('finger_joint1', 1), ('finger_joint2', 1)], CTRL_PER_JAW=255 / 0.04,
-        TABLE=np.c_[q, 2 * q, np.full(9, PAD_DEPTH)], PAD_HALF_H=0.0085, PAD_HALF_W=0.0085, GAP_MAX=0.08, GAP_MIN=0.0,
+        TABLE=np.c_[q, 2 * q, np.full(9, PAD_DEPTH)], PAD_HALF_H=PAD_HALF_H, PAD_HALF_W=0.0085, GAP_MAX=0.08, GAP_MIN=0.0,
         SQUEEZE=0.008, RISE_Z=0.26, DQ_MAX=V, DQ_PATH=0.89 * V, DQ_SUM=0.95 * V, DQ_FREE=np.r_[0.6 * V, FINGER_V], STILL=0.02,
-        POSTURE=0.05, DDQ_MAX=DDQ))
+        POSTURE=0.05, SELF_OUT=True, DDQ_MAX=DDQ))
 
 
 NEUTRAL = dict(base=[-0.3, 0.0, 0.0], roll0=0.0, seed=[0, -0.3, 0, -2.2, 0, 1.9, 0.785], home=[0, -0.3, 0, -2.2, 0, 1.9, 0.785])

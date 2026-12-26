@@ -8,6 +8,7 @@ value, gap, pad depth); PAD_HALF_H, PAD_HALF_W, GAP_MAX, GAP_MIN, SQUEEZE, RISE_
 STILL; POSTURE (pull of a spare joint towards A_SEED)."""
 import mujoco
 import numpy as np
+from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 from types import SimpleNamespace
 
@@ -23,6 +24,8 @@ SETTLE_MAX, HOVER, STILL_TICKS, READ, DOWN = 0.5, 0.2, 3, 10, 0.002
 STRETCH_MAX, T_MIN = 2.5, 0.4
 VIEW = (-0.10, 0.40, -0.30, 0.30)
 SKIN = 0.012
+KEEP_OFF = 5.0                                                    # pull away from the last tenth of a joint's range
+DDQ_SHARE = 0.9                                                   # of the maker's acceleration limit, for one move alone
 DRIFT = 0.4                                                       # rad/s: a spare joint's drift on a path
 
 
@@ -70,23 +73,50 @@ class Arm:
             mujoco.mj_kinematics(self.mk, self.dk)
             mujoco.mj_comPos(self.mk, self.dk)
             e = np.r_[p - self.dk.site_xpos[self.sid], w_rot * rot_err(R, self.dk.site_xmat[self.sid].reshape(3, 3))]
-            if np.linalg.norm(e[:3]) < 1e-4 and np.linalg.norm(e[3:]) < 1e-3 * w_rot:
+            tight = 0.05 if C.N > 6 and drift is not None else 1.0      # on a path a tick's step is about 1e-4 itself
+            if np.linalg.norm(e[:3]) < 1e-4 * tight and np.linalg.norm(e[3:]) < 1e-3 * w_rot * tight:
                 break
             mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
             J = np.r_[jp, w_rot * jr][:, :C.N]
-            da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
-            if C.N > 6 and drift is None:
-                da = da + C.POSTURE * self._pull(a, J, lam)
+            if C.N > 6:
+                da = self._step7(a, J, e, lam, drift is None)
+            else:
+                da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
             n = np.linalg.norm(da)
             if n > 0.4:
                 da *= 0.4 / n
             a = np.clip(a + da, self.lo, self.hi)
         return a
 
-    def _pull(self, a, J, lam):
-        """The way to the chosen posture that leaves the hand where it is."""
-        post = np.r_[a[0], C.A_SEED[1:]] - a
-        return post - J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), J @ post)
+    def _step7(self, a, J, e, lam, pull):
+        """One step of an arm with a spare joint. A joint that would pass its end stops there, and the others make up for
+        it (clipping alone leaves the hand short although six joints are still free)."""
+        da, free, w = np.zeros(C.N), np.ones(C.N, bool), np.ones(C.N) if pull else self._ease(a)
+        post = self._pull(a) * C.POSTURE if pull else np.zeros(C.N)
+        for _ in range(3):
+            K = J[:, free]
+            Kw = w[free, None] * K.T
+            A = K @ Kw + lam * np.eye(6)
+            left = e - J[:, ~free] @ da[~free]
+            da[free] = Kw @ np.linalg.solve(A, left) + post[free] - Kw @ np.linalg.solve(A, K @ post[free])
+            out = free & ((a + da > self.hi) | (a + da < self.lo))
+            if not out.any() or free.sum() - out.sum() < 5:
+                break
+            da[out] = np.clip(a + da, self.lo, self.hi)[out] - a[out]
+            free &= ~out
+        return da
+
+    def _ease(self, a):
+        """A joint's share of the work: 1, falling smoothly to 0.01 as it nears its end (weighted least-norm, Chan and Dubey
+        1995), so that it slows down before its end instead of stopping there."""
+        u = np.abs((a - self.lo) / ((self.hi - self.lo) / 2) - 1)
+        return np.maximum(0.01, 1 / (1 + 10 * (np.maximum(0, u - 0.8) / np.maximum(1 - u, 1e-3)) ** 2))
+
+    def _pull(self, a):
+        """Where the spare joint should take the arm: towards the chosen posture, and away from joint ends."""
+        half = (self.hi - self.lo) / 2
+        u = (a - self.lo) / half - 1                              # -1 .. 1 over the joint's range
+        return np.r_[0.0, C.A_SEED[1:] - a[1:]] - KEEP_OFF * half * np.sign(u) * np.maximum(0, np.abs(u) - 0.8)
 
     def _null(self, a, w_rot, lam):
         jp, jr = np.zeros((3, self.mk.nv)), np.zeros((3, self.mk.nv))
@@ -94,7 +124,9 @@ class Arm:
         mujoco.mj_kinematics(self.mk, self.dk)
         mujoco.mj_comPos(self.mk, self.dk)
         mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
-        return self._pull(a, np.r_[jp, w_rot * jr][:, :C.N], lam)
+        J, post = np.r_[jp, w_rot * jr][:, :C.N], self._pull(a)
+        Jw = self._ease(a)[:, None] * J.T
+        return post - Jw @ np.linalg.solve(J @ Jw + lam * np.eye(6), J @ post)
 
     def gap_of(self, jaw):
         return float(np.interp(jaw, self.table[:, 0], self.table[:, 1]))
@@ -512,6 +544,8 @@ class SmoothTwoFinger(TwoFinger):
     def _limited(self, S):
         dt, prev, out = self._arm.ctrl_dt, self._end(), []
         k = (np.abs(np.diff(np.vstack([prev, S])[:, :C.N], axis=0)) / C.DQ_PATH).max() / dt
+        if C.DDQ_MAX is not None and len(S) > 2:
+            S, k = self._slowed(prev, S), 0.0
         if 1 < k <= STRETCH_MAX:                             # a path a little too fast: all of it slower, evenly
             x, y = np.arange(len(S) + 1), np.vstack([prev, S])
             S = np.array([np.interp(np.linspace(0, len(S), int(np.ceil(k * len(S))) + 1)[1:], x, y[:, j])
@@ -526,6 +560,25 @@ class SmoothTwoFinger(TwoFinger):
             out.append(c)
             prev = c
         return np.array(out)
+
+    def _slowed(self, prev, S):
+        """The same path, slower only around the moments that ask for more speed or acceleration than the arm has."""
+        dt, X = self._arm.ctrl_dt, np.vstack([prev, S])
+        for _ in range(6):
+            v = np.abs(np.diff(X[:, :C.N], axis=0) / dt / C.DQ_PATH).max(1)
+            acc = np.abs(np.diff(np.vstack([X[:1], X, X[-1:]])[:, :C.N], 2, axis=0)) / C.DDQ_MAX / dt ** 2
+            need = np.maximum(np.maximum(np.r_[v, 0], np.r_[0, v]), np.sqrt(acc.max(1) / DDQ_SHARE))
+            if need.max() <= 1.02 or len(X) > 4000:
+                break
+            need = np.clip(need, 1.0, STRETCH_MAX)
+            W = 12                                             # ticks on each side: slow down before, speed up after
+            near = np.array([need[max(0, i - W):i + W + 1].max() for i in range(len(need))])
+            h = np.hanning(2 * W + 3)[1:-1]
+            rate = np.convolve(np.pad(near, W, mode='edge'), h / h.sum(), 'valid')       # seconds per second of the plan
+            t = np.r_[0, np.cumsum((rate[1:] + rate[:-1]) / 2)]
+            X = CubicSpline(t, X, bc_type='clamped')(np.linspace(0, t[-1], int(np.ceil(t[-1])) + 1))
+            self.stats['stretched'] += 1
+        return X[1:]
 
     def _add(self, S):
         e = self._end()
@@ -709,7 +762,12 @@ class SmoothTwoFinger(TwoFinger):
         if not (self._going_home and len(self._P)):
             self.flush()
             self.hold(SETTLE_MAX)
-            return super().look(*a)
+            rgb, P = super().look(*a)
+            if getattr(C, 'SELF_OUT', False):                # a wide hand reaches into the picture of what it holds
+                self._skin = self._skin or Skin(self)
+                P, n = self._skin.drop(P, self._measured())
+                self.log('look_still', arm_points_dropped=n)
+            return rgb, P
         x, y, z = np.meshgrid(np.arange(VIEW[0] + 0.15, VIEW[1], 0.05), np.arange(VIEW[2], VIEW[3], 0.05),
                               (0.0, 0.04, 0.08, 0.12))
         G = np.c_[x.ravel(), y.ravel(), z.ravel()]

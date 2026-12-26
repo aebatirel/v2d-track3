@@ -2,9 +2,11 @@
     python3 place.py <robot module> search <part> <parts> <out.json>    one share of the grid
     python3 place.py <robot module> pick <in.json>...                    choose, find a home, write <robot>_place.json
 Score of a candidate, over the work area the library uses (x 0-0.32, y +-0.24 m, z 3 and 15 cm):
-  miss  poses out of reach: `up` hand down at 4 azimuths, either way round (the fingers are alike); `side` (counts 4) hand on
-        its side pointing outwards at 9 places x 2 closing directions, turned there from upright in small steps, no jump, then lowered to 8 cm
+  miss  poses out of reach: `up` hand down at 8 azimuths; `side` (counts 4) hand on its side pointing outwards at 9 places with
+        finger A at each of 4 sides (`lost`), both straight from upright and turned there in small steps
+        (version 1, place1.py, took either way round as reached: the library cares which finger is where; rack 0/10)
   low   any link of the arm (not the hand) under 2 cm
+  cam   poses with the arm within 13 cm (axis) of the camera: it would hit it
   sing  5th percentile of the smallest singular value (metres, 5 cm per rad)
   edge  5th percentile of the distance to the nearest joint limit (rad)
   see   share of points 4 cm beside the pads that the camera sees past the arm"""
@@ -21,6 +23,8 @@ from lib5 import _tilt_R as tilt_R
 from sim.control import topdown_R
 mod = importlib.import_module('embodiments.' + name)
 C = T.C
+from sim.pick_place import CAM_NOMINAL
+CAM = np.asarray(CAM_NOMINAL['pos'], float)
 
 
 def robot():
@@ -42,62 +46,65 @@ def set_seed(base, swivel, flip):
 
 
 def measure(r, quick=False):
-    up = side = low = n = 0; sing, edge, see = [], [], []
+    up = low = cam = n = 0; sing, edge, see = [], [], []
     tool, arm = (0.0, C.TABLE[0, 2]), r._arm
     links = [b for b in range(arm.mk.nbody) if arm.mk.body(b).name.startswith('link') and arm.mk.body(b).name not in ('link0', 'link7')]
+    chain = [b for b in range(1, arm.mk.nbody) if arm.mk.body(b).name.startswith('link') or arm.mk.body(b).name == 'hand']
     jp, jr = np.zeros((3, arm.mk.nv)), np.zeros((3, arm.mk.nv))
 
     def look(a, p, R):
-        nonlocal low
+        nonlocal low, cam
         arm.flange(a); mujoco.mj_comPos(arm.mk, arm.dk); mujoco.mj_jacSite(arm.mk, arm.dk, jp, jr, arm.sid)
         sing.append(np.linalg.svd(np.r_[jp, 0.05 * jr][:, :C.N], compute_uv=False)[-1])
         edge.append(np.minimum(a - arm.lo, arm.hi - a).min())
         low += min(arm.dk.xpos[b][2] for b in links) < 0.08               # link centres; a link's radius is about 6 cm
+        X = np.array([arm.dk.xpos[b] for b in chain]); D = np.diff(X, axis=0)
+        t = np.clip(((CAM - X[:-1]) * D).sum(1) / np.maximum((D ** 2).sum(1), 1e-9), 0, 1)
+        cam += np.linalg.norm(X[:-1] + t[:, None] * D - CAM, axis=1).min() < 0.13      # link radius 7 cm, camera 3 cm, room 3 cm
         if len(sing) % 5 == 0:
             q = r._pack(a, r.jaw(0.03)); Y = R[:, 1]
             see.append(r.camera_sees(q, [p + 0.04 * Y, p - 0.04 * Y, p - 0.03 * R[:, 2]]))
     for x in np.arange(0.0, 0.33, 0.16 if quick else 0.08):
         for y in np.arange(-0.24, 0.25, 0.12 if quick else 0.08):
             for z in (0.03, 0.15):
-                for az in np.radians(range(0, 180, 45)):
-                    n += 1; got = 0
-                    for turn in (0, np.pi):                             # the fingers are alike: either way round will do
-                        p, R = np.array([x, y, z]), topdown_R(az + turn)
-                        a0 = C.A_SEED.copy(); a0[0] += np.arctan2(y - C.BASE_XY[1], x - C.BASE_XY[0])
-                        a, ep, er = r._ik(p, R, a0, tool)
-                        if ep < 0.003 and er < 0.05:
-                            got += 1; look(a, p, R)
-                    up += not got
+                for az in np.radians(range(0, 360, 45)):
+                    p, R = np.array([x, y, z]), topdown_R(az); n += 1
+                    a0 = C.A_SEED.copy(); a0[0] += np.arctan2(y - C.BASE_XY[1], x - C.BASE_XY[0])
+                    a, ep, er = r._ik(p, R, a0, tool)
+                    if ep < 0.003 and er < 0.05: look(a, p, R)
+                    else: up += 1
+    lost = [0, 0, 0, 0]
     for x, y in ((0.12, -0.12), (0.15, 0.0), (0.12, 0.12), (0.2, -0.15), (0.22, 0.0), (0.2, 0.15), (0.28, -0.12), (0.29, 0.0), (0.28, 0.12)):
         psi = np.arctan2(y, x)
-        for pair in ((0.0, np.pi), (np.pi / 2, -np.pi / 2)):
-            good = 0
-            for a_rel in pair:
-                a = C.A_SEED.copy(); a[0] += np.arctan2(y - C.BASE_XY[1], x - C.BASE_XY[0])
-                a, _, _ = r._ik(np.array([x, y, 0.2]), tilt_R(psi, 0, a_rel), a, tool, 200)
-                bad, seen = False, []
-                for th, z in [(t, 0.2) for t in np.linspace(0, np.pi / 2, 31 if quick else 61)] + [(np.pi / 2, z) for z in np.linspace(0.2, 0.08, 13)]:
-                    p, R = np.array([x, y, z]), tilt_R(psi, th, a_rel); b = a
-                    a, ep, er = r._ik(p, R, a, tool, drift=0.0075); bad |= ep > 0.004 or er > 0.06 or np.abs(a - b).max() > (0.4 if quick else 0.2)
-                    if bad: break
-                    if round(th * 57.3) % 15 == 0 or th > 1.57: seen.append((a, p, R))
-                good += not bad
-                if not bad:
-                    for s in seen: look(*s)
-            side += not good; n += 1
-    return dict(miss=int(up + 4 * side), up=int(up), side=int(side), n=n, low=int(low), sing=float(np.percentile(sing, 5)), edge=float(np.percentile(edge, 5)), see=float(np.mean(see)))
+        for k, a_rel in enumerate((0.0, np.pi / 2, np.pi, -np.pi / 2)):
+            a = C.A_SEED.copy(); a[0] += np.arctan2(y - C.BASE_XY[1], x - C.BASE_XY[0]); n += 1
+            up0, ep, er = r._ik(np.array([x, y, 0.1]), tilt_R(psi, 0, a_rel), a, tool)
+            bad, seen, a = ep > 0.003 or er > 0.05, [], up0
+            for z in (0.2, 0.15, 0.08):                                # as the library plans: straight to the pose on its side
+                if bad: break
+                p, R = np.array([x, y, z]), tilt_R(psi, np.pi / 2, a_rel)
+                a, ep, er = r._ik(p, R, a, tool); bad |= ep > 0.003 or er > 0.05; seen.append((a, p, R))
+            a = up0
+            for th in np.linspace(0, np.pi / 2, 16 if quick else 31):  # as the arm drives: turned there in small steps
+                if bad: break
+                a, ep, er = r._ik(np.array([x, y, 0.1 + 0.1 * np.sin(th)]), tilt_R(psi, th, a_rel), a, tool, drift=0.015)
+                bad |= ep > 0.004 or er > 0.06
+            lost[k] += bad
+            if not bad:
+                for q in seen: look(*q)
+    return dict(miss=int(up + 4 * sum(lost)), up=int(up), side=int(sum(lost)), lost=[int(v) for v in lost], n=n, low=int(low), cam=int(cam), sing=float(np.percentile(sing, 5)), edge=float(np.percentile(edge, 5)), see=float(np.mean(see)))
 
 
 if sys.argv[2] == 'search':
     part, parts, out = int(sys.argv[3]), int(sys.argv[4]), []
-    grid = [((bx, by, bz), s, 0) for bx in (-0.55, -0.4, -0.25) for by in (0.0, 0.2, 0.4) for bz in (0.0, 0.15, 0.3) for s in (-1.2, -0.5, 0.0, 0.5, 1.2)]
+    grid = [((bx, by, 0.0), s, 0) for bx in (-0.5, -0.35, -0.2, -0.05, 0.12) for by in (-0.5, -0.35, 0.0, 0.35, 0.5) for s in (-0.8, 0.0, 0.8) if not (by < 0 and bx > -0.1)]   # not where the camera stands
     if len(sys.argv) > 6:                                       # refine: around the given candidates
         grid = [((round(c['base'][0] + dx, 3), round(c['base'][1] + dy, 3), c['base'][2]), round(c['swivel'] + ds, 2), c['flip'])
-                for c in json.load(open(sys.argv[6])) for dx in (-0.04, 0, 0.04) for dy in (-0.07, 0, 0.07) for ds in (-0.3, 0, 0.3)]
+                for c in json.load(open(sys.argv[6])) for dx in (-0.06, 0, 0.06) for dy in (-0.07, 0, 0.07) for ds in (-0.4, 0, 0.4)]
     for base, s, f in grid[part::parts]:
         r, ok = set_seed(base, s, f)
         if ok:
-            out.append(dict(base=base, swivel=s, flip=f, **measure(r, quick=len(sys.argv) <= 6), seed=C.A_SEED.tolist(), roll0=C.ROLL0))
+            out.append(dict(base=base, swivel=s, flip=f, **measure(r, quick=True), seed=C.A_SEED.tolist(), roll0=C.ROLL0))
     json.dump(out, open(sys.argv[5], 'w'))
 
 if sys.argv[2] == 'home':                                       # home for a chosen candidate: python3 place.py panda home cand.json out.json
