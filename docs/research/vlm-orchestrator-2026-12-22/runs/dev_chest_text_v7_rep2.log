@@ -18,3 +18,6 @@
   reply 6: TEST 2/3  tokens in 20006 out 5579
 [gemini/gemma-4-31b-it chest text_v7 rep2] reply 7: calling the model
   request 7 was above 63000 characters: trace lines 30 -> 15, cut 0
+  reply 7: TEST 2/3  tokens in 21080 out 3750
+[gemini/gemma-4-31b-it chest text_v7 rep2] reply 8: calling the model
+  request 8 was above 63000 characters: trace lines 30 -> 15, cut 0

@@ -1,0 +1,50 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"TypeError(\"'Part' object is not subscriptable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 41, in run
+    path_open = along_track(knob, direction, 0.09, feature=knob)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/paths.py", line 147, in along_track
+    n = np.r_[np.asarray(feature['normal'], float), 0.0]
+                         ~~~~~~~^^^^^^^^^^
+TypeError: 'Part' object is not subscriptable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"TypeError(\"'Part' object is not subscriptable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 41, in run
+    path_open = along_track(knob, direction, 0.09, feature=knob)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/paths.py", line 147, in along_track
+    n = np.r_[np.asarray(feature['normal'], float), 0.0]
+                         ~~~~~~~^^^^^^^^^^
+TypeError: 'Part' object is not subscriptable
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"TypeError(\"'Part' object is not subscriptable\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 41, in run
+    path_open = along_track(knob, direction, 0.09, feature=knob)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/paths.py", line 147, in along_track
+    n = np.r_[np.asarray(feature['normal'], float), 0.0]
+                         ~~~~~~~^^^^^^^^^^
+TypeError: 'Part' object is not subscriptable
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 1 tests, 4 submissions, 5 replies.
