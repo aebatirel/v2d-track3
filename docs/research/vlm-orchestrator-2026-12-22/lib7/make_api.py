@@ -72,7 +72,7 @@ def make(step):
   - Also `pose(p, turn=0, loose=False, tol=0.003)`, `grab(r, plan)`, `grasp_z(top, floor)`, `azimuths(xy, ...)`.
 """)
     rep("  `video_path(...)`, `tilt_pose(at, theta, local, side)`, `lower(", """  `video_path(...)`, `tilt_pose(at, theta, local, side)` → `(p, R, psi)`: the hand pose that has the point `local` (seen from the hand) at `at`
-  with the hand tilted by `theta` away from pointing down (first example below), `lower(""")
+  with the hand tilted by `theta` away from pointing down (the example with the cup, at the end), `lower(""")
     rep("""- Held part: `held.where(r)` (its reference point now), `held.tcp_for(p, turn)`, `held.plan` (`az`, `R`, ...).
 - Robot: `r.t`, `r.q`, `r.tcp()`, `r.gap()`, `r.reach(p, R)`, `r.move_line(p, R, T)`, `r.lift(dz, R, T)`,
   `r.hold(T)`, `r.open(gap)`, `r.home()`, `r.show(rgb, polys, texts)`, `r.follow(p_fn, R_fn, T, w_rot=1.0)` (a path
@@ -183,7 +183,8 @@ a `disc` lying flat is pinched at its edge, stood up while it is lifted, looked 
   jaws: a round knob) or `'with'` (the hand turns with it).
 - **Returns:** `Rec(moved` (m, or rad), `stopped` (`'distance'` or `'resistance'`), **`back`** (the path back to where the part came from:
   `move_along(r, res.back)` shuts it again, also after other things were done), `part`, `scene` (the new look: use this one afterwards)`)`.
-- **Labels:** `'unreachable'` (`.detail`: where on the way, and how far it would get), `'grasp_miss'`, `'perception'`.
+- **Labels:** `'unreachable'` (`.detail`: where on the way, and how far it would get), `'grasp_miss'`, `'dropped'` (it slipped out of the jaws on the way: an end stop?),
+  `'perception'`.
 
 `along_track(part, direction, distance, feature=None)` → `Path`: straight on, for a part that slides (a drawer, a slider, a cover in grooves). `part`:
 what the hand takes: a `knob`, a `lid` (by its knob), a `block`; `direction`: a unit xy vector (e.g. `box.box.u` or `-box.box.u` of what it slides

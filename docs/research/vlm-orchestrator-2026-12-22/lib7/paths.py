@@ -23,6 +23,7 @@ V_PATH = 0.04                     # m/s: a bound part is moved this fast
 PAST_TRACK, PAST_HINGE = 0.007, np.radians(3)      # back to a stop: this far past where it came from, so that it ends at the stop
 LAG_STOP = 0.006                  # m: the hand this far behind its command at the end: something stopped the part
 SAMPLES = 9                       # poses along the path that are checked
+LOST = 0.0015                     # m: the jaw closed this much further on the way: the part slipped out (0.1 mm at most in 60 ways that went well)
 LEAVE_UP = 0.045                  # m: up after letting go of a lid that was swung
 LEAVE_OVER = 0.004                # m: ... of something on a track: the fingertips this far over its top
 EASE_S = 0.3                      # s: the squeeze is let out this slowly
@@ -173,6 +174,8 @@ def about_hinge(part, angle, side='far', hinge=None, axis=None, thickness=None):
     angle = float(angle)
     if not np.isfinite(angle) or abs(angle) > np.radians(200):
         raise ValueError(f'about_hinge: angle in rad (np.radians(70)), got {angle:g}')
+    if abs(angle) > np.radians(145) and (axis is None or abs(np.asarray(axis, float).ravel()[-1]) < 0.5):
+        raise ValueError(f'about_hinge: {np.degrees(angle):.0f} deg is further than the arm can swing a lid over a level hinge (up to about 140); 70 to 100 is enough to reach under it')
     if part.open is not None:
         raise ValueError("about_hinge: this lid stands open: to shut it, move_along(r, res.back) with the res of the move that opened it")
     k = _spot(part)
@@ -435,6 +438,10 @@ def move_along(r, path, hold='auto', wrist='free', enough=0.85, retries=2, look=
         r.log('refusal', what='move_along', label=str(why), detail=getattr(why, 'detail', ''))
         return None, why
     moved, lag = out
+    if moved is None:
+        _, why = _slipped(r, path, f'{abs(path.amount) * 1000:.0f} mm' if path.kind == 'track' else f'{np.degrees(abs(path.amount)):.0f} deg')
+        r.log('refusal', what='move_along', label=str(why), detail=why.detail)
+        return None, why
     after = path.moved(moved)
     stopped = 'resistance' if lag > LAG_STOP else 'distance'
     _remember(r, path, after)
@@ -576,7 +583,8 @@ def _by_grip(r, path, wrist, enough, retries):
         x = path.at(path.s0 + way.amount) + off
         moved = float(S[int(np.argmin([np.linalg.norm(path.at(s) - x) for s in S]))] - path.s0)
         moved = way.amount if lag < LAG_STOP else moved
-    r.log('path_done', lag_mm=np.round(off * 1000, 1), gap_mm=round(r.gap() * 1000, 1))
+    lost = held.grasp.gap - r.gap() > LOST
+    r.log('path_done', lag_mm=np.round(off * 1000, 1), gap_mm=round(r.gap() * 1000, 1), **({'lost': True} if lost else {}))
     # off: a part on a track or a hinge gives way in one direction only: in the others the servos' integral term winds up against it, and the hand
     # jumps 3-4 mm when the jaw opens (it took a light lid along by up to 8 mm). So: stop pushing, let the squeeze out slowly, then only the moving
     # jaw opens, the fixed finger steps off the part, and up
@@ -593,7 +601,20 @@ def _by_grip(r, path, wrist, enough, retries):
         r.open(0.02)
         x0 = way.hand(0.0)[0]
         r.move_line(np.r_[x0[:2] - path.d[:2] * 0.01, tcp[2] + LEAVE_UP], topdown_R(way.az), 0.8, w_rot=0.08)
-    return (moved, lag), None
+    return (None if lost else moved, lag), None
+
+
+def _slipped(r, path, asked):
+    """The part slipped out of the jaws on the way: look where it is, and say so."""
+    C.fold(r)
+    sc = see(r, show=False)
+    p, now = sc.get(path.part.id), 'it is not recognised in the look afterwards'
+    if path.kind == 'track' and p is not None:
+        now = f'it is seen {float((np.asarray(p.center, float)[:2] - np.asarray(path.part.center, float)[:2]) @ path.d[:2]) * 1000:.0f} mm on now'
+    elif path.kind == 'hinge' and abs(path.axis[2]) < 0.5 and p is not None:
+        now = f'it is seen open by about {np.degrees(p.open):.0f} deg now' if (p.open or 0.0) > 0.2 else 'how far it stands open now is not clear from the look'
+    return None, Why('dropped', f'move_along: the part slipped out of the jaws on the way ({asked} asked); {now}. Does it come to a stop before that? Ask for less, '
+                                'and start again from a new look')
 
 
 def _too_far(r, path, k, full, wrist, tree, best):

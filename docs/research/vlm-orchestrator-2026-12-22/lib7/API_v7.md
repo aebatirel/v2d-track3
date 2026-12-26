@@ -333,7 +333,8 @@ a `disc` lying flat is pinched at its edge, stood up while it is lifted, looked 
   jaws: a round knob) or `'with'` (the hand turns with it).
 - **Returns:** `Rec(moved` (m, or rad), `stopped` (`'distance'` or `'resistance'`), **`back`** (the path back to where the part came from:
   `move_along(r, res.back)` shuts it again, also after other things were done), `part`, `scene` (the new look: use this one afterwards)`)`.
-- **Labels:** `'unreachable'` (`.detail`: where on the way, and how far it would get), `'grasp_miss'`, `'perception'`.
+- **Labels:** `'unreachable'` (`.detail`: where on the way, and how far it would get), `'grasp_miss'`, `'dropped'` (it slipped out of the jaws on the way: an end stop?),
+  `'perception'`.
 
 `along_track(part, direction, distance, feature=None)` → `Path`: straight on, for a part that slides (a drawer, a slider, a cover in grooves). `part`:
 what the hand takes: a `knob`, a `lid` (by its knob), a `block`; `direction`: a unit xy vector (e.g. `box.box.u` or `-box.box.u` of what it slides
@@ -384,7 +385,7 @@ Use these only when the parts above cannot say what the task needs.
 - Moving a held part: `carry(r, held, p, turn=None, height=None, clear=(), margin=0.01)`, `move_object(r, held, p,
   turn=None, T=None, speed=0.08)`, `follow_object(r, held, s, X, T, turn=None)`, `keep_above(X, regions)`,
   `video_path(...)`, `tilt_pose(at, theta, local, side)` → `(p, R, psi)`: the hand pose that has the point `local` (seen from the hand) at `at`
-  with the hand tilted by `theta` away from pointing down (first example below), `lower(r, held, p, turn=None, speed=0.02, profile=None,
+  with the hand tilted by `theta` away from pointing down (the example with the cup, at the end), `lower(r, held, p, turn=None, speed=0.02, profile=None,
   compliant=False, search_axis=None)`, `let_go(r, held, relax=False, open_to=None, step_off=0.0, up=0.03, to=None,
   home=True)` (`step_off`: move the fixed pad this far straight off the part before rising),
   `free_spot(r, center, dist, z, P=None, clear_r=0.0)`.

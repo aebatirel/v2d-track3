@@ -1,11 +1,18 @@
 """The robot a program of milestone 9 gets: actions2.Robot2 with the arguments people leave out filled in, and a straight line that the arm cannot
 follow answered instead of followed into nowhere (milestone 8: 28 cm off, without a word). Same calls, same motion for everything that worked."""
+import sys
+
 import numpy as np
 from actions2 import topdown_R
 from actions2.robot2 import Robot2, duration, orientation, point
 
 LOST = 0.02                  # m: a straight line that strays further than this is not driven
 SPEED = 0.10                 # m/s: moves whose duration is not given
+
+
+def _library(depth=2):
+    """Is the caller the library itself? Its own moves were planned and run as they are (some ways out aim past the reach on purpose)."""
+    return sys._getframe(depth).f_globals.get('__name__', '').split('.')[0] in ('lib7', 'actions2', 'actions')
 
 
 class Robot9:
@@ -75,6 +82,8 @@ class Robot9:
         return worst
 
     def move_line(self, p, R=None, T=None, jaw_fn=None, w_rot=0.25):
+        if _library():
+            return self._r.move_line(p, R, T, jaw_fn, w_rot=w_rot)
         p1, p0 = self._p(p), self._r.tcp()
         w_rot = w_rot if R is not None else min(w_rot, 0.05)          # no orientation asked for: the place counts
         R, T = self._R(R, p1), self._T(T, float(np.linalg.norm(p1 - p0)))
@@ -91,6 +100,8 @@ class Robot9:
         return self._r.move_line(p1, R, T, jaw_fn, w_rot=w_rot)
 
     def follow(self, p_fn, R_fn=None, T=None, jaw_fn=None, max_pos_err=0.004, w_rot=0.25):
+        if _library():
+            return self._r.follow(p_fn, R_fn, T, jaw_fn, max_pos_err=max_pos_err, w_rot=w_rot)
         if callable(p_fn):
             Rf = R_fn if callable(R_fn) else (lambda u, R=self._R(R_fn): R)
             pf = lambda u: self._p(p_fn(u), 'p_fn(u)')
@@ -105,6 +116,8 @@ class Robot9:
         return self._r.follow(p_fn, R_fn, 1.0 if T is None else T, jaw_fn, max_pos_err=max_pos_err, w_rot=w_rot)
 
     def lift(self, dz, R=None, T=None, w_rot=0.25):
+        if _library():
+            return self._r.lift(dz, R, 1.0 if T is None else T, w_rot=w_rot)
         return self.move_line(self._r.tcp() + [0, 0, float(dz)], R, T, w_rot=w_rot)
 
     def let_go(self, held, **kw):
