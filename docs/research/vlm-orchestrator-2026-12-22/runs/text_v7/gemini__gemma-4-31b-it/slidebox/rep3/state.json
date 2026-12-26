@@ -194,6 +194,38 @@
     "stuck",
     "stuck"
    ]
+  },
+  {
+   "reply": 7,
+   "usage": {
+    "prompt_tokens": 20365,
+    "completion_tokens": 5169,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3883
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 144.5,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "request_shortened": {
+    "trace_lines": 5,
+    "of": 30,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "TEST",
+   "success": 3,
+   "n": 3,
+   "returncode": 0,
+   "failures": [
+    null,
+    null,
+    null
+   ]
   }
  ],
  "started": "2026-12-26 23:08:21",
@@ -201,6 +233,6 @@
   "repo": "a3dc3d36",
   "kit": "86b9dcc"
  },
- "tests": 3,
+ "tests": 4,
  "submits": 3
 }

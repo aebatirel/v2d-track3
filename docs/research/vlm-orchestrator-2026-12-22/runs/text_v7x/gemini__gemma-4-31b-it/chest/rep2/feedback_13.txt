@@ -1,0 +1,56 @@
+No tests left, so this was run as a SUBMIT.
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x occupied
+
+Development scene 84100: failure occupied; scorer: {"attempts_pick":1,"sim_time_s":6.24,"block_in":false,"lid_deg":-0.4}
+Trace of your run (12 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1277, -0.0413], 'top': 0.0576, 'length': 0.0835, 'width': 0.0596, 'n': 4282, 'knob_r': 0.0075, 'plate_top': 0.0423, 'plate_r': 0.0613, 'shape': 'rect', 'face_deg': 75.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1426, 0.0603], 'top': 0.0195, 'length': 0.0227, 'width': 0.0202, 'n': 299, 'shape': 'square', 'face_deg': 28.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15494}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0364, 'width_from_gap_mm': 33.6, 'planned_width_mm': 14.9, 'track_err_mm': None}
+t=3.4 own_grasp {'part': 'the green lid (id 1) at (0.128, -0.041)', 'height_mm': 18.6}
+t=6.2 step "open_lid" done {'dt': 5.86, 'tcp': [0.2309, -0.0158, 0.1092], 'track_mm': 63.6, 'gap_mm': 43.4}
+t=6.2 step "place_cube" begins
+t=6.2 look_moving {'left_s': 0.55, 'arm_points_dropped': 25559}
+t=6.2 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1275, -0.0412], 'top': 0.0564, 'length': 0.0836, 'width': 0.0597, 'n': 4245, 'knob_r': 0.0073, 'plate_top': 0.0421, 'plate_r': 0.0616, 'shape': 'rect', 'face_deg': 73.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.0602], 'top': 0.0197, 'length': 0.0236, 'width': 0.0205, 'n': 298, 'shape': 'rect', 'face_deg': -62.0, 'sym_deg': 180}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=6.2 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.128, -0.041) at height 0.008 is taken: the green lid (id 1) at (0.128, -0.041), 8.4 x 6.0 cm, top at 5.6 cm, reaches 10 mm into it; the nearest free spot is (0.158, 0.039). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=6.2 step "place_cube" FAILED: occupied {'dt': -0.0, 'detail': 'the place (0.128, -0.041) at height 0.008 is taken: the green lid (id 1) at (0.128, -0.041), 8.4 x 6.0 cm, top at 5.6 cm, reaches 10 mm into it; the nearest free spot is (0.158, 0.039). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)', 'tcp': [0.0494, 0.124, 0.1513], 'track_mm': 5.6, 'gap_mm': 25.9}
+```
+
+Development scene 84101: failure occupied; scorer: {"attempts_pick":1,"sim_time_s":5.95,"block_in":false,"lid_deg":12.4}
+Trace of your run (13 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1253, -0.0117], 'top': 0.0466, 'length': 0.0914, 'width': 0.0591, 'n': 4244, 'knob_r': 0.0074, 'plate_top': 0.0416, 'plate_r': 0.0632, 'shape': 'rect', 'face_deg': 81.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1014, 0.0866], 'top': 0.023, 'length': 0.0264, 'width': 0.0248, 'n': 429, 'shape': 'square', 'face_deg': -15.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15891}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0164, 'width_from_gap_mm': 17.2, 'planned_width_mm': 14.8, 'track_err_mm': None}
+t=3.3 own_grasp {'part': 'the green lid (id 1) at (0.125, -0.012)', 'height_mm': 17.0}
+t=5.9 step "open_lid" done {'dt': 5.57, 'tcp': [0.1864, -0.0218, 0.1007], 'track_mm': 6.2, 'gap_mm': 42.6}
+t=5.9 step "place_cube" begins
+t=5.9 look_moving {'left_s': 0.49, 'arm_points_dropped': 26011}
+t=5.9 rest_is_a_part {'beside': 'the lid (id 0) at (0.130, -0.012)', 'found': ['the block (id 0) at (0.168, -0.016)']}
+t=5.9 see {'n': 3, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1301, -0.0124], 'top': 0.0614, 'length': 0.0913, 'width': 0.0573, 'n': 2830, 'knob_r': 0.0071, 'plate_top': 0.0527, 'plate_r': 0.0483, 'shape': 'rect', 'face_deg': 82.5, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1683, -0.0157], 'top': 0.0438, 'length': 0.0948, 'width': 0.0213, 'n': 1587, 'shape': 'rect', 'face_deg': 82.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1012, 0.0869], 'top': 0.0237, 'length': 0.0259, 'width': 0.0247, 'n': 430, 'shape': 'square', 'face_deg': -16.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=5.9 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.125, -0.012) at height 0.008 is taken: the green lid (id 1) at (0.130, -0.012), 9.1 x 5.7 cm, top at 6.1 cm, reaches 12 mm into it; the nearest free spot is (0.095, -0.092). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=5.9 step "place_cube" FAILED: occupied {'dt': -0.0, 'detail': 'the place (0.125, -0.012) at height 0.008 is taken: the green lid (id 1) at (0.130, -0.012), 9.1 x 5.7 cm, top at 6.1 cm, reaches 12 mm into it; the nearest free spot is (0.095, -0.092). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)', 'tcp': [0.0388, 0.1253, 0.1462], 'track_mm': 5.1, 'gap_mm': 25.8}
+```
+
+Development scene 84102: failure occupied; scorer: {"attempts_pick":1,"sim_time_s":6.57,"block_in":false,"lid_deg":-0.9}
+Trace of your run (12 logged events):
+```
+t=0.3 step "initial_look" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'pink', 'center': [0.1279, -0.0638], 'top': 0.06, 'length': 0.0883, 'width': 0.0614, 'n': 5035, 'knob_r': 0.0079, 'plate_top': 0.0441, 'plate_r': 0.0635, 'shape': 'rect', 'face_deg': 55.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0762, -0.1756], 'top': 0.0215, 'length': 0.023, 'width': 0.0223, 'n': 521, 'shape': 'square', 'face_deg': -11.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15418}
+t=0.4 step "initial_look" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.5 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0372, 'width_from_gap_mm': 34.2, 'planned_width_mm': 15.9, 'track_err_mm': None}
+t=3.5 own_grasp {'part': 'the pink lid (id 1) at (0.128, -0.064)', 'height_mm': 19.5}
+t=6.6 step "open_lid" done {'dt': 6.19, 'tcp': [0.1253, -0.0821, 0.0626], 'track_mm': 80.6, 'gap_mm': 22.9}
+t=6.6 step "place_cube" begins
+t=6.6 look_moving {'left_s': 0.57, 'arm_points_dropped': 25096}
+t=6.6 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'pink', 'center': [0.1278, -0.0635], 'top': 0.0598, 'length': 0.0881, 'width': 0.0614, 'n': 5023, 'knob_r': 0.0078, 'plate_top': 0.044, 'plate_r': 0.064, 'shape': 'rect', 'face_deg': 54.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.0764, -0.1756], 'top': 0.0217, 'length': 0.0224, 'width': 0.0224, 'n': 524, 'shape': 'square', 'face_deg': -6.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=6.6 refusal {'what': 'pick_for', 'label': 'occupied', 'detail': 'the place (0.128, -0.064) at height 0.008 is taken: the pink lid (id 1) at (0.128, -0.063), 8.8 x 6.1 cm, top at 6.0 cm, reaches 10 mm into it; the nearest free spot is (0.158, 0.016). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)'}
+t=6.6 step "place_cube" FAILED: occupied {'dt': -0.0, 'detail': 'the place (0.128, -0.064) at height 0.008 is taken: the pink lid (id 1) at (0.128, -0.063), 8.8 x 6.1 cm, top at 6.0 cm, reaches 10 mm into it; the nearest free spot is (0.158, 0.016). place_aside(r, part) finds a free spot itself; to put the part on top of something use place_on(base, part)', 'tcp': [0.0464, 0.1289, 0.1638], 'track_mm': 11.5, 'gap_mm': 25.5}
+```
+Budget left: 0 tests, 2 submissions, 2 replies.

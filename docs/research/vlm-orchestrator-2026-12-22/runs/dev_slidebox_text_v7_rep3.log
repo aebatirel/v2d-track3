@@ -18,3 +18,6 @@
   reply 6: TEST 0/3  tokens in 19844 out 3403
 [gemini/gemma-4-31b-it slidebox text_v7 rep3] reply 7: calling the model
   request 7 was above 63000 characters: trace lines 30 -> 5, cut 0
+  reply 7: TEST 3/3  tokens in 20365 out 5169
+[gemini/gemma-4-31b-it slidebox text_v7 rep3] reply 8: calling the model
+  request 8 was above 63000 characters: trace lines 30 -> 5, cut 0
