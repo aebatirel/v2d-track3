@@ -6637,3 +6637,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   other tasks and the UR5e and SO-101 controls 9-10 of 10. Typical peak force on the plate about 14 N instead of 48 N. Breakage is not simulated.
 - Its change 9 in `lib_changed4/`, candidate for the version after v7: a force per part (`grip_limit`), stop on contact (`push_until`), look after a slip before giving up. Open: when the second grip misses, the
   hand can still push the rack hard (97 and 384 N).
+
+## 2026-12-26 22:41 UTC — M9: one session per cell scored
+- 100 final scenes each: with the step (text_v7) slidebox 89, chest 88, bottle 99; examples alone (text_v7x) 0, 0, 0 (final failures: 100 crash; 50 occupied + 50 grasp_miss; 99 crash + 1 perception). 12 sessions to go.

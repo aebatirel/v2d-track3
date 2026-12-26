@@ -7,7 +7,7 @@
 - [M] On development scenes (+100..119, tuned on them): slidebox, chest, bottle 20/20 each with the step; the 12 older programs 240/240 (commit 369720f2). Worked examples: cup tilted by hand 20/20,
   drawer by hand 18/20, drawer with the step 19/20.
 - [M] Frozen at d4d47376 (`results/m9/freeze.sha256`). Final code: development scenes 300/300; fresh scenes, once: the 12 older 235/240, slidebox 19, chest 18, bottle 19 of 20 (bar: 18).
-- [M] First session of each task with the step, 100 final scenes: slidebox 89, chest 88, bottle 99 (milestone 8: 0). Examples alone: nothing finished yet.
+- [M] First session of each task with the step, 100 final scenes: slidebox 89, chest 88, bottle 99 (milestone 8: 0). Examples alone, first sessions: 0, 0, 0.
 - **Running since 20:00:39 UTC: the 18 Gemma sessions** (`drive_m9.py`, log `runs/m9_driver.log`, 4 at a time, resumable; `save_m9_runs.sh` pushes `runs/` every 10 min). After a restart:
   `bash freeze9.sh check`, then start both again (commands in their heads). At the end: `m9_report.py sessions` and `errors text_v7` / `errors text_v7x`, H28-H31, `results/README.md`. No rental.
 

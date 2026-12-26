@@ -1,0 +1,25 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 86, in run
+    held_bot, why = pick(r, find_neck_grasp, retries=1, track_max=None, check_before_lift=True)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 5033, in call
+    out = fn(r, *a, **k)
+  File "actions2/skills.py", line 272, in pick
+    plan = find(attempt)
+  File "program.py", line 78, in find_neck_grasp
+    return plan_grasp(
+        r, neck_xy, neck_width, bottle.top,
+    ...<2 lines>...
+        first_ok=True
+    )
+  File "actions2/skills.py", line 179, in plan_grasp
+    cands = azimuths(c, flip=flip) if az is None else [float(a) for a in np.atleast_1d(az)]
+                                                       ~~~~~^^^
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+```
+Budget left: 0 tests, 0 submissions, 0 replies.
