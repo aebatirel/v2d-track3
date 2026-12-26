@@ -15,3 +15,16 @@ seed 84413: OK  block_in True lid_deg -0.4 sim_time_s 33.04
 seed 84414: OK  block_in True lid_deg -0.3 sim_time_s 36.03
 seed 84416: OK  block_in True lid_deg -0.3 sim_time_s 32.44
 seed 84415: OK  block_in True lid_deg -0.4 sim_time_s 36.1
+seed 84417: dropped  block_in False lid_deg -0.3 sim_time_s 38.72
+seed 84420: OK  block_in True lid_deg -0.3 sim_time_s 34.61
+seed 84418: OK  block_in True lid_deg -0.3 sim_time_s 47.36
+seed 84419: OK  block_in True lid_deg -0.3 sim_time_s 34.93
+seed 84421: OK  block_in True lid_deg -0.3 sim_time_s 34.66
+seed 84423: OK  block_in True lid_deg -0.3 sim_time_s 33.43
+seed 84424: OK  block_in True lid_deg -0.4 sim_time_s 34.61
+seed 84422: dropped  block_in False lid_deg -0.3 sim_time_s 37.24
+seed 84425: perception  block_in False lid_deg 95.7 sim_time_s 12.98
+seed 84426: OK  block_in True lid_deg -0.3 sim_time_s 33.06
+seed 84427: OK  block_in True lid_deg -0.4 sim_time_s 34.66
+seed 84428: OK  block_in True lid_deg -0.3 sim_time_s 36.45
+seed 84429: OK  block_in True lid_deg -0.3 sim_time_s 34.63
