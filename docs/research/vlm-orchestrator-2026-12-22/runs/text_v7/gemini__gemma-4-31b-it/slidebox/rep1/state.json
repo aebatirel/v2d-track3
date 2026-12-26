@@ -157,6 +157,72 @@
     "perception": 3,
     "dropped": 1
    }
+  },
+  {
+   "reply": 6,
+   "usage": {
+    "prompt_tokens": 20429,
+    "completion_tokens": 5495,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4221
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 160.8,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "request_shortened": {
+    "trace_lines": 10,
+    "of": 25,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 16,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 2,
+    "dropped": 1,
+    "not_closed": 1
+   }
+  },
+  {
+   "reply": 7,
+   "usage": {
+    "prompt_tokens": 20971,
+    "completion_tokens": 5092,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3748
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 141.6,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "request_shortened": {
+    "trace_lines": 10,
+    "of": 25,
+    "cut_chars": 0
+   },
+   "read_notes": [
+    "Your ACTION line stood inside the code block; it was read and taken out. Put it after the block."
+   ],
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "perception": 3,
+    "unreachable": 17
+   }
   }
  ],
  "started": "2026-12-26 20:00:39",
@@ -165,5 +231,5 @@
   "kit": "86b9dcc"
  },
  "tests": 3,
- "submits": 2
+ "submits": 4
 }

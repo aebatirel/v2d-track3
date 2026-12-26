@@ -1,0 +1,53 @@
+seed 84100: perception  block_in False lid_deg 94.8 sim_time_s 13.54
+seed 84101: occupied  block_in False lid_deg 91.2 sim_time_s 13.2
+seed 84103: crash  block_in None lid_deg None sim_time_s None
+seed 84102: unreachable  block_in True lid_deg 91.5 sim_time_s 24.81
+seed 84104: crash  block_in None lid_deg None sim_time_s None
+seed 84105: crash  block_in None lid_deg None sim_time_s None
+seed 84106: perception  block_in False lid_deg 95.4 sim_time_s 13.55
+seed 84107: crash  block_in None lid_deg None sim_time_s None
+seed 84108: crash  block_in None lid_deg None sim_time_s None
+seed 84110: crash  block_in None lid_deg None sim_time_s None
+seed 84109: not_closed  block_in True lid_deg 62.0 sim_time_s 31.71
+seed 84111: crash  block_in None lid_deg None sim_time_s None
+seed 84112: crash  block_in None lid_deg None sim_time_s None
+seed 84115: occupied  block_in False lid_deg 91.6 sim_time_s 12.81
+seed 84113: unreachable  block_in True lid_deg 87.4 sim_time_s 24.07
+/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/paths.py:538: RuntimeWarning: Mean of empty slice
+  st['tops'] = [t for t in st.get('tops', []) if t[0] != p.id] + [(p.id, Q[:, :2].mean(0), float(Q[:, 2].max()))]
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+seed 84114: crash  block_in None lid_deg None sim_time_s None
+seed 84116: crash  block_in None lid_deg None sim_time_s None
+seed 84117: crash  block_in None lid_deg None sim_time_s None
+seed 84118: crash  block_in None lid_deg None sim_time_s None
+seed 84119: perception  block_in False lid_deg 93.2 sim_time_s 12.73
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 3,
+  "unreachable": 2,
+  "not_closed": 1,
+  "crash": 12
+ },
+ "other_failures": [
+  "occupied"
+ ],
+ "wall_s_total": 42.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep1/program_6.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}
