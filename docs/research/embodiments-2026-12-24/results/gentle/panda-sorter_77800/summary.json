@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed4",
+ "task": "sorter",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 16.98,
+ "wall_s_total": 63.5,
+ "seed0": 77800,
+ "program": "programs5/sorter.py",
+ "sha256_16": {
+  "program": "32da646fcd7ac343",
+  "lib5": "5d7dd818e701c0a7",
+  "layer": "eefa26f9be43defb",
+  "twofinger": "6e3428f4ee60ab6e",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

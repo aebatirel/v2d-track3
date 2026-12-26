@@ -1,0 +1,11 @@
+seed 76800: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.86 drawer_open_mm -1.3 marker_in True marker_yaw_deg 0.6 cabinet_shift_mm 6.5 cabinet_turn_deg 2.4 
+seed 76801: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.4 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.1 cabinet_shift_mm 4.5 cabinet_turn_deg 2.2 
+seed 76802: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.99 drawer_open_mm -0.5 marker_in True marker_yaw_deg 0.0 cabinet_shift_mm 3.4 cabinet_turn_deg 0.6 
+seed 76803: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.56 drawer_open_mm -0.7 marker_in True marker_yaw_deg 1.2 cabinet_shift_mm 2.7 cabinet_turn_deg 1.5 
+seed 76804: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 25.54 drawer_open_mm -1.0 marker_in True marker_yaw_deg 0.3 cabinet_shift_mm 1.8 cabinet_turn_deg 1.1 
+seed 76805: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.76 drawer_open_mm -1.0 marker_in True marker_yaw_deg 1.3 cabinet_shift_mm 5.5 cabinet_turn_deg 3.4 
+seed 76806: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.52 drawer_open_mm -0.6 marker_in True marker_yaw_deg 0.2 cabinet_shift_mm 1.6 cabinet_turn_deg 1.1 
+seed 76807: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 23.86 drawer_open_mm -0.3 marker_in True marker_yaw_deg 0.7 cabinet_shift_mm 4.0 cabinet_turn_deg 1.5 
+seed 76808: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.36 drawer_open_mm -0.6 marker_in True marker_yaw_deg 1.3 cabinet_shift_mm 1.2 cabinet_turn_deg 0.5 
+seed 76809: OK  attempts_slide_grasp 1 attempts_pick 1 sim_time_s 24.93 drawer_open_mm -0.7 marker_in True marker_yaw_deg 0.4 cabinet_shift_mm 1.7 cabinet_turn_deg 1.5 
+{"robot": "panda", "lib": "changed4", "task": "drawer", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 24.52, "wall_s_total": 64.2, "seed0": 76800, "program": "programs5/drawer.py", "sha256_16": {"program": "441fa593ccebdea1", "lib5": "5d7dd818e701c0a7", "layer": "eefa26f9be43defb", "twofinger": "6e3428f4ee60ab6e", "place": "d22706d7c4098199"}, "noslip": "kit"}

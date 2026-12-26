@@ -1,0 +1,11 @@
+seed 71800: OK  attempts_pick 1 seat_offset_mm 1.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 16.22 aside_err_mm 3.8 aside_on_table True 
+seed 71801: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 15.47 aside_err_mm 0.0 aside_on_table True 
+seed 71802: OK  attempts_pick 1 seat_offset_mm 2.6 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 15.46 aside_err_mm 0.1 aside_on_table True 
+seed 71803: OK  attempts_pick 1 seat_offset_mm 2.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 15.77 aside_err_mm 1.9 aside_on_table True 
+seed 71804: OK  attempts_pick 1 seat_offset_mm 1.7 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 15.98 aside_err_mm 4.7 aside_on_table True 
+seed 71805: OK  attempts_pick 1 seat_offset_mm 2.8 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 15.88 aside_err_mm 2.7 aside_on_table True 
+seed 71806: OK  attempts_pick 1 seat_offset_mm 1.5 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.1 sim_time_s 15.93 aside_err_mm 3.4 aside_on_table True 
+seed 71807: OK  attempts_pick 1 seat_offset_mm 0.3 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 16.15 aside_err_mm 5.1 aside_on_table True 
+seed 71808: OK  attempts_pick 1 seat_offset_mm 2.7 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.2 sim_time_s 15.95 aside_err_mm 0.1 aside_on_table True 
+seed 71809: OK  attempts_pick 1 seat_offset_mm 2.6 seat_tilt_deg 0.0 seat_dz_mm -0.0 pot_shift_mm 0.0 sim_time_s 16.0 aside_err_mm 1.2 aside_on_table True 
+{"robot": "panda", "lib": "changed4", "task": "lid", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 15.95, "wall_s_total": 45.3, "seed0": 71800, "program": "programs5/lid.py", "sha256_16": {"program": "e12a36f620fd8a4b", "lib5": "5d7dd818e701c0a7", "layer": "eefa26f9be43defb", "twofinger": "6e3428f4ee60ab6e", "place": "d22706d7c4098199"}, "noslip": "kit"}

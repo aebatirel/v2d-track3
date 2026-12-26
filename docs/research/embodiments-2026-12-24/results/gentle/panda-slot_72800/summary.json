@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed4",
+ "task": "slot",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 16.44,
+ "wall_s_total": 37.3,
+ "seed0": 72800,
+ "program": "programs5/slot.py",
+ "sha256_16": {
+  "program": "58cb1d799e54b6e1",
+  "lib5": "5d7dd818e701c0a7",
+  "layer": "eefa26f9be43defb",
+  "twofinger": "6e3428f4ee60ab6e",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

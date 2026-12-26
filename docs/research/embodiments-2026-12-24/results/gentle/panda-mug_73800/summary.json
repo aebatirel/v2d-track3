@@ -1,0 +1,26 @@
+{
+ "robot": "panda",
+ "lib": "changed4",
+ "task": "mug",
+ "n": 10,
+ "successes": 9,
+ "wilson95": [
+  0.5958,
+  0.9821
+ ],
+ "failures": {
+  "handle": 1
+ },
+ "sim_time_s_median": 11.56,
+ "wall_s_total": 36.0,
+ "seed0": 73800,
+ "program": "programs5/mug.py",
+ "sha256_16": {
+  "program": "5fbe246f636e477a",
+  "lib5": "5d7dd818e701c0a7",
+  "layer": "eefa26f9be43defb",
+  "twofinger": "6e3428f4ee60ab6e",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

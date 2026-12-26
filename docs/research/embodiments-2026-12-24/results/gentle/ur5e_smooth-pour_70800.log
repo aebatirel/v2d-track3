@@ -1,0 +1,91 @@
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70800: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 40 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 1.3 sim_time_s 17.26 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70801: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 30 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 2.4 sim_time_s 18.56 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70802: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 37 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 0.1 sim_time_s 18.96 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70803: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 35 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 2.9 sim_time_s 18.72 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70804: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 45 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 2.4 sim_time_s 18.45 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70805: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 37 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 0.4 sim_time_s 18.8 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70806: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 32 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 1.0 sim_time_s 18.0 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70807: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 42 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 1.9 sim_time_s 18.9 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70808: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 31 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 1.3 sim_time_s 18.03 
+WARNING: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+/home/user/aebatirel/so101-home/v2d_demo/sim/pour.py:135: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'ur5e', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  return spec.compile()
+seed 70809: OK  attempts_pick 1 poured_frac 1.0 left_frac 0.0 spilled_frac 0.0 n_beads 33 cup_tilt_deg 0.0 target_tilt_deg 0.0 target_shift_mm 0.0 cup_back_err_mm 2.7 sim_time_s 18.88 
+{"robot": "ur5e_smooth", "lib": "changed4", "task": "pour", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 18.72, "wall_s_total": 58.4, "seed0": 70800, "program": "programs5/pour.py", "sha256_16": {"program": "5d04e4856b925b5f", "lib5": "5d7dd818e701c0a7", "layer": "bec60a54af7de470", "twofinger": "6e3428f4ee60ab6e"}, "noslip": "kit"}

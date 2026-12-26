@@ -1,0 +1,24 @@
+{
+ "robot": "panda",
+ "lib": "changed4",
+ "task": "lid",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 15.95,
+ "wall_s_total": 45.3,
+ "seed0": 71800,
+ "program": "programs5/lid.py",
+ "sha256_16": {
+  "program": "e12a36f620fd8a4b",
+  "lib5": "5d7dd818e701c0a7",
+  "layer": "eefa26f9be43defb",
+  "twofinger": "6e3428f4ee60ab6e",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

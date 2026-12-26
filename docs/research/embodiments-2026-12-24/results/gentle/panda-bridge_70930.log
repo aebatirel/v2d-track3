@@ -1,0 +1,11 @@
+seed 70930: OK  attempts_pick 1 sim_time_s 17.55 passage_mm 61.1 off_line_mm 3.8 cover_mm 3.5 plank_tilt_deg 0.0 
+seed 70931: OK  attempts_pick 1 sim_time_s 17.39 passage_mm 58.8 off_line_mm 1.8 cover_mm 5.4 plank_tilt_deg 0.0 
+seed 70932: OK  attempts_pick 1 sim_time_s 17.49 passage_mm 59.7 off_line_mm 2.2 cover_mm 6.1 plank_tilt_deg 0.0 
+seed 70933: OK  attempts_pick 1 sim_time_s 17.08 passage_mm 52.7 off_line_mm 4.6 cover_mm -0.1 plank_tilt_deg 0.0 
+seed 70934: OK  attempts_pick 1 sim_time_s 17.89 passage_mm 53.4 off_line_mm 3.0 cover_mm -1.4 plank_tilt_deg 0.0 
+seed 70935: OK  attempts_pick 1 sim_time_s 17.06 passage_mm 59.6 off_line_mm 1.3 cover_mm 3.5 plank_tilt_deg 0.0 
+seed 70936: OK  attempts_pick 1 sim_time_s 19.67 passage_mm 65.8 off_line_mm 3.5 cover_mm 2.5 plank_tilt_deg 0.0 
+seed 70937: OK  attempts_pick 1 sim_time_s 19.31 passage_mm 59.6 off_line_mm 2.2 cover_mm 6.7 plank_tilt_deg 0.0 
+seed 70938: OK  attempts_pick 1 sim_time_s 16.44 passage_mm 56.5 off_line_mm 3.0 cover_mm -1.8 plank_tilt_deg 0.0 
+seed 70939: OK  attempts_pick 1 sim_time_s 19.61 passage_mm 51.7 off_line_mm 1.1 cover_mm -0.2 plank_tilt_deg 0.0 
+{"robot": "panda", "lib": "changed4", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 17.55, "wall_s_total": 39.0, "seed0": 70930, "program": "../unseen-tasks-2026-12-24/bridge_prog.py", "sha256_16": {"program": "88fc9abaf8c98756", "lib5": "5d7dd818e701c0a7", "layer": "eefa26f9be43defb", "twofinger": "6e3428f4ee60ab6e", "place": "d22706d7c4098199"}, "noslip": "kit"}

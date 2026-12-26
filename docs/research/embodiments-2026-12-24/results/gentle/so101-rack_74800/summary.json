@@ -1,0 +1,21 @@
+{
+ "robot": "so101",
+ "lib": "changed4",
+ "task": "rack",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 23.4,
+ "wall_s_total": 59.1,
+ "seed0": 74800,
+ "program": "programs5/rack.py",
+ "sha256_16": {
+  "program": "a5b60843987a76e6",
+  "lib5": "5d7dd818e701c0a7"
+ },
+ "noslip": "kit"
+}
