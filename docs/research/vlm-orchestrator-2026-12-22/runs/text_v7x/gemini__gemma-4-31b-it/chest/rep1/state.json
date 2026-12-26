@@ -389,6 +389,33 @@
     "occupied": 1,
     "unreachable": 19
    }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 21210,
+    "completion_tokens": 4808,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3120
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 133.9,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "request_shortened": {
+    "trace_lines": 20,
+    "of": 25,
+    "cut_chars": 0
+   },
+   "violations": [],
+   "precheck": [
+    "line 93: place_at(...): got an unexpected keyword argument 'compliant'. The signature: place_at(xy, z=0.0, hover=None, clear=(), orient=None, gap=0.002, descent_speed=0.02, open_to=None)"
+   ],
+   "action": "SUBMIT",
+   "note": "pre-run check failed"
   }
  ],
  "started": "2026-12-26 20:00:54",

@@ -15,3 +15,7 @@
 2026-12-26T21:05:56Z final bottle text_v7 rep1: start
 2026-12-26T21:08:29Z final bottle text_v7 rep1: 99/100 {'perception': 1}
 2026-12-26T21:08:29Z dev slidebox text_v7 rep2: start
+2026-12-26T21:27:59Z dev slidebox text_v7x rep1: done, 10 tests, 4 submits, best reply 15
+2026-12-26T21:27:59Z final slidebox text_v7x rep1: start
+2026-12-26T21:29:08Z final slidebox text_v7x rep1: 0/100 {'crash': 100}
+2026-12-26T21:29:08Z dev slidebox text_v7x rep2: start

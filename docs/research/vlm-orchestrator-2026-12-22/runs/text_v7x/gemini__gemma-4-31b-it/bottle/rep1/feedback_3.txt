@@ -1,0 +1,53 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"'HeldPart' object has no attribute 'box'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 70, in run
+    turn_to(held_bot, feature='axis', az=az_radial)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 1950, in turn_to
+    if feature == 'axis' and part.box is not None and part.box['shape'] == 'square':
+                             ^^^^^^^^
+AttributeError: 'HeldPart' object has no attribute 'box'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"'HeldPart' object has no attribute 'box'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 70, in run
+    turn_to(held_bot, feature='axis', az=az_radial)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 1950, in turn_to
+    if feature == 'axis' and part.box is not None and part.box['shape'] == 'square':
+                             ^^^^^^^^
+AttributeError: 'HeldPart' object has no attribute 'box'
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"AttributeError(\"'HeldPart' object has no attribute 'box'\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 70, in run
+    turn_to(held_bot, feature='axis', az=az_radial)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 1950, in turn_to
+    if feature == 'axis' and part.box is not None and part.box['shape'] == 'square':
+                             ^^^^^^^^
+AttributeError: 'HeldPart' object has no attribute 'box'
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.

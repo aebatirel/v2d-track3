@@ -1,0 +1,14 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 104, in run
+    actual_open = along(r, knob, d_open, 0.085, box_top)
+  File "program.py", line 64, in along
+    actual_moved = float((r.tcp_measured() - p0) @ d_open)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)
+```
+Budget left: 0 tests, 1 submissions, 0 replies.
