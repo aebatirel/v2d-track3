@@ -6631,3 +6631,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   at the bar (driverstand 17/20).
 - Its change 8 in `lib_changed3/`, only for hands with short pads: lean the plate on the rack with the rim pinch, let go, look, grip the flat brim through its thickness, lower it upright. Finger force 20 N with
   peaks up to 82 N; the simulated plate cannot break. Candidates for the version after v7: change 8 and a gentle force per part.
+
+## 2026-12-26 22:36 UTC — fourth message from the session on other robot arms (reported by it, not checked here)
+- Franka with a gentle grip in simulation (branch `claude/embodiments-ur5e`, 0d9e85b): plates and cups at 6 N per finger instead of 20; rack 18/20 on fresh scenes (a first version 16/20), pour 20/20, mug 19/20,
+  other tasks and the UR5e and SO-101 controls 9-10 of 10. Typical peak force on the plate about 14 N instead of 48 N. Breakage is not simulated.
+- Its change 9 in `lib_changed4/`, candidate for the version after v7: a force per part (`grip_limit`), stop on contact (`push_until`), look after a slip before giving up. Open: when the second grip misses, the
+  hand can still push the rack hard (97 and 384 N).
