@@ -169,3 +169,11 @@ Fixes: change 6 now asks for free height only where the cup pours out, between t
 or spins the part if the wrist would end near the table (the Franka's wrist lay on the table while the driver was let down). Falsified: removing the robot from the picture hides the blade; three pictures instead of one.
 Development: driverstand 11/11 including the 8 former misses, bottle 19/20, pour 20/20, SO-101 pour 20/20, rack 4/20.
 **Gate 3**, once: H17 and H18 as before, seeds 7T760-779, the six unseen tasks 70900-70919. `bash embodiments/gate_panda3.sh results/panda_gate3 panda`, then `... control`.
+
+## Amendment 8 (2026-12-26): a new plate grip for the rack (owner: "Build a new plate grip")
+- **Idea (hypothesis).** The rim pinch only has to lean the plate against the outside of the rack's near wall. Then the hand lets go, looks from home, and grips the flat brim through its thickness from above, one finger on
+  each face, and lowers the plate into the gap with the hand upright. Flat on flat needs almost no friction, and the hand is above the rack, not on its side in front of the camera.
+- **Change 8** (`lib_changed3/`, a copy of `lib_changed2/`), inside `place_in_gap`, only for short pads (half height < 1 cm); the program is unchanged; UR5e and SO-101 keep their grip.
+- **Development** on spent rack scenes (74720-74779). Falsified if the plate slips in the second grip (more than 2 mm) or cannot be leaned in at least 18 of 20 scenes.
+- **H19.** Franka rack >= 18/20 on 20 fresh scenes (74780-74799), once. **H20.** Rack on UR5e and SO-101 with `lib_changed3` >= 18/20 on the same scenes. The Franka's other tasks: five that share the changed file, 10 scenes each, >= 9/10.
+- The simulated plate cannot bend or break; forces on it are reported.

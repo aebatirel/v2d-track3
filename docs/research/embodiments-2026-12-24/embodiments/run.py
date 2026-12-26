@@ -38,6 +38,8 @@ def _noslip():
 
 
 def use_robot(name, lib='stock'):
+    if lib == 'changed3':                              # lib_changed3/lib5: change 8 (PLAN amendment 8)
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed3'))
     if lib == 'changed2':                              # lib_changed2/lib5: changes 4 and later (PLAN amendment 7)
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed2'))
     if lib == 'changed':                               # lib_changed/lib5: the parent's lib5 with recorded changes
@@ -94,7 +96,7 @@ def main():
     ap.add_argument('--robot', required=True)
     ap.add_argument('--task', required=True)
     ap.add_argument('--program')
-    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2'), default='stock')
+    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3'), default='stock')
     ap.add_argument('--n', type=int, default=20)
     ap.add_argument('--seed0', type=int, required=True)
     ap.add_argument('--workers', type=int, default=4)
