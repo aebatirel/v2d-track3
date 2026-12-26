@@ -1,0 +1,26 @@
+{
+ "robot": "panda",
+ "lib": "changed3",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/driverstand.py",
+ "n": 10,
+ "successes": 9,
+ "wilson95": [
+  0.5958,
+  0.9821
+ ],
+ "failures": {
+  "not_in_hole": 1
+ },
+ "sim_time_s_median": 15.69,
+ "wall_s_total": 109.0,
+ "seed0": 70920,
+ "program": "../unseen-tasks-2026-12-25-b/driverstand_prog.py",
+ "sha256_16": {
+  "program": "f041f2dcd26e51ea",
+  "lib5": "8adeb26cc065a584",
+  "layer": "1abdb14d670f87d1",
+  "twofinger": "086d093adc0c8026",
+  "place": "d22706d7c4098199"
+ },
+ "noslip": "kit"
+}

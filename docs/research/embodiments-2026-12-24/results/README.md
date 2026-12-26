@@ -352,3 +352,33 @@ It had counted the jaw beside the cup as being over its mouth. Fixed before gate
 - **Rack**: the program pinches the plate between its rim and a sloping inner wall. By the angle (0.6 rad) that needs a friction above 0.68; the pads have 0.7. The plate creeps out. Grip 8-20 N and hook 2-6 mm: 0-2 of up to 10.
   With friction 1.0 (diagnosis only, not used): 4/8 against 1/8. It needs another grip of the plate, not tuning.
 - The gain from the pad model is a change of the simulated robot, not of the library. Whether real Franka pads hold as well is not tested.
+
+# A new plate grip for the rack (2026-12-26, simulation, CPU, $0; PLAN amendment 8)
+
+**The Franka's rack is solved: 19/20 on fresh scenes (2/20 before), the program unchanged. H19 holds.** [M] Library `lib_changed3/`, change 8, used only by hands with short pads; UR5e and SO-101 keep their
+grip and get 20/20 each on the same scenes. With gate 3 for the other tasks, the Franka is at 13 of 14 tasks (driverstand 17/20 is the one under the bar; 9/10 here).
+
+How: the old rim pinch only leans the plate against the outside of the rack. The hand lets go, looks, and grips the flat brim through its thickness from the top or an upper side, whichever keeps the
+wide hand clear, then lowers the plate into the gap with the hand upright. In the traced successes the second grip mostly reads 2.5 mm, the brim's true thickness.
+
+Gate (d628f6e, run once, `bash embodiments/gate_rack.sh results/panda_rack`; rack 74780-74799, others 70780-, 73780-, 70920-):
+
+| task | success | failures | sim s | peak speed / limit | peak accel. / limit | s over accel. limit |
+|---|---|---|---|---|---|---|
+| panda-bottle | 10/10 |  | 15.7 | 0.89 | 1.1 | 0.13 |
+| panda-driverstand | 9/10 | not_in_hole 1 | 15.7 | 0.89 | 2.4 | 0.0 |
+| panda-mug | 8/10 | handle 2 | 11.3 | 0.89 | 1.0 | 0.0 |
+| panda-pour | 10/10 |  | 21.5 | 0.89 | 0.9 | 0.0 |
+| panda-rack | 19/20 | grasp_miss 1 | 30.6 | 0.89 | 1.9 | 0.0 |
+| panda-toolcaddy | 10/10 |  | 18.4 | 0.93 | 0.9 | 0.0 |
+| so101-rack | 20/20 |  | 22.6 | 0 | 0 | 0 |
+| ur5e_smooth-rack | 20/20 |  | 17.6 | 0 | 0 | 0 |
+
+- **H20 holds for the rack, not fully for the other Franka tasks:** mug 8/10 (asked: 9). Its code is the same as at gate 3 (18/20), so this looks like chance, but it was not traced.
+- It takes longer: 30.6 s of simulated time against 17.6 (UR5e) and 22.6 (SO-101).
+- The one miss (74796): the fingers did not close on the brim, and the hand pushed the rack with about 200 N.
+
+## Forces on the plate (`plate_force.py`, the same 20 scenes run again; `results/panda_rack/plate_force.txt`)
+- Fingers: 20 N most of the time in 17 of 20 scenes; **short peaks of 26-82 N**, on a plate of 15-35 g. Rack or table on the plate: peaks of 10-63 N in the successful scenes, 102 N in the miss.
+- The plate is rigid here: it cannot flex, chip or break. Whether a real plastic or porcelain plate stands these peaks is **not tested**. Contact peaks in the simulator also depend on its contact stiffness.
+- A gentler first grip leans the plate as well (10 N, 16 of 16, a check with a flaw described in PLAN; not repeated), so a lower force per part is worth building before a real plate.

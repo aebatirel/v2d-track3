@@ -1,0 +1,11 @@
+seed 74780: OK  attempts_pick 1 slot 1 lean_deg 12.8 yaw_deg 0.0 bottom_mm 0.5 across_mm -6.3 n_pre 1 sim_time_s 21.49 
+seed 74781: OK  attempts_pick 1 slot 0 lean_deg 17.1 yaw_deg 0.0 bottom_mm 0.6 across_mm 5.1 n_pre 2 sim_time_s 22.43 
+seed 74782: OK  attempts_pick 1 slot 0 lean_deg 17.3 yaw_deg 0.0 bottom_mm 0.5 across_mm -0.5 n_pre 2 sim_time_s 22.31 
+seed 74783: OK  attempts_pick 1 slot 1 lean_deg 16.4 yaw_deg 0.0 bottom_mm 0.5 across_mm 7.3 n_pre 2 sim_time_s 22.56 
+seed 74784: OK  attempts_pick 1 slot 1 lean_deg 6.6 yaw_deg 0.0 bottom_mm 0.3 across_mm -2.9 n_pre 1 sim_time_s 22.37 
+seed 74785: OK  attempts_pick 1 slot 3 lean_deg 12.8 yaw_deg 0.0 bottom_mm 0.3 across_mm -1.1 n_pre 0 sim_time_s 24.1 
+seed 74786: OK  attempts_pick 1 slot 3 lean_deg 15.4 yaw_deg 0.0 bottom_mm 0.5 across_mm -8.3 n_pre 0 sim_time_s 23.34 
+seed 74787: OK  attempts_pick 1 slot 2 lean_deg 18.7 yaw_deg 0.1 bottom_mm 0.6 across_mm -3.0 n_pre 0 sim_time_s 23.1 
+seed 74788: OK  attempts_pick 1 slot 1 lean_deg 18.3 yaw_deg 0.0 bottom_mm 0.6 across_mm -3.0 n_pre 1 sim_time_s 22.65 
+seed 74789: OK  attempts_pick 1 slot 2 lean_deg 14.6 yaw_deg 0.0 bottom_mm 0.4 across_mm -0.3 n_pre 0 sim_time_s 22.45 
+{"robot": "so101", "lib": "changed3", "task": "rack", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 22.56, "wall_s_total": 68.5, "seed0": 74780, "program": "programs5/rack.py", "sha256_16": {"program": "a5b60843987a76e6", "lib5": "8adeb26cc065a584"}, "noslip": "kit"}

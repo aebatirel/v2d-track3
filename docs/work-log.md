@@ -6174,3 +6174,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - **Four failing Franka tasks** (owner: "Fix the four tasks"; PLAN amendment 7). `lib_changed2/` changes 4-7. Gate 2 (9deaa38) Franka 12 of 14, 255/280, but SO-101 pour 1/20 (my change 6); gate 3 (d3be0df) Franka
   12 of 14, 254/280, controls 18-20/20. H17 failed both times (driverstand 16, 17 of 20). Mistakes: the new robot calls were blocked by the harness's list at first (one development round without effect);
   pads modelled without twisting friction; two wrong guesses about the camera. Seeds used: 7T740-779, 79980-79999, 70900-70919 (the six unseen tasks).
+
+- **New plate grip** (owner: "Build a new plate grip"; PLAN amendment 8). `lib_changed3/` change 8. Development on spent scenes 74720-74779; one misleading check (plate read before queued moves had run), found when the full
+  task disagreed, redone. Gate d628f6e: Franka rack 19/20, UR5e 20/20, SO-101 20/20; pour 10/10, bottle 10/10, toolcaddy 10/10, driverstand 9/10, mug 8/10. Forces measured (`plate_force.py`). Seeds: 74780-799, 70780-789, 73780-789, 70920-929.

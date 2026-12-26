@@ -35,7 +35,9 @@
 - [M] **The four Franka tasks** (owner: "Fix the four tasks"; gate 3, d3be0df): pour **20/20**, bottle **19/20**, driverstand **17/20** (one short), rack **2/20** (not solved). Franka
   12 of 14 tasks, 254/280. UR5e and SO-101 with the same library: 18-20/20 on all four. An earlier version broke the SO-101's pour (1/20); found by the controls, fixed.
 - For library v6: changes 4-7 of `lib_changed2/` (elbow first or spin before a turn; turn the way the wrist has room; keep the palm off a pouring cup's mouth). The rack needs a new way to hold a plate.
-- Next (owner's call): a new plate grip for the rack; or stop.
+- [M] **Rack solved on the Franka** (owner: "Build a new plate grip"; d628f6e): **19/20** on fresh scenes (2/20 before). `lib_changed3/` change 8: lean the plate on the rack, let go, grip the flat brim from above or the side.
+  UR5e and SO-101 20/20 each. Franka now 13 of 14 tasks (driverstand 17/20). Finger force 20 N, short peaks up to 82 N; the plate cannot break in simulation, so a real plate is untested.
+- Next (owner's call): a gentle force per part; or the driverstand's last misses; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98
