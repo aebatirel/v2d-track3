@@ -6596,3 +6596,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - robot9's guard on straight lines also acted on the library's own ways out (confusing refusals in the trace): now only on the program's moves.
 - The first gate (commit 76c820b6) was stopped for these changes at 177 of 177 on the older tasks (`results/m9/dev/gate_stopped/`). The gate now running is on 2a9a587e; slidebox, chest and bottle are
   run again afterwards, because only they use `lib7/paths.py`.
+
+## 2026-12-26 19:51 UTC — M9: gate passed, library v7 frozen
+- `bash gates9.sh m9/gate 100 ...` (4 lanes, this container, code edd3f296; the 12 older programs partly on 2a9a587e, which differs only in `lib7/paths.py`, unused by them): 12 older programs 240/240,
+  slidebox, chest, bottle 20/20 each. Development scenes, tuned on them. Criteria of PLAN.md met (>= 19/20 each and >= 236/240; >= 18/20 each).
+- Examples in the documents, run again on this code: cup tilted by hand 20/20, drawer by hand 18/20 (both with the step-free library), drawer with the step 19/20 (`results/m9/dev/examples/`).
+- Frozen: `results/m9/freeze.sha256` (`bash freeze9.sh check`). Next: fresh scenes once (+360..379 and +500..519), then the 18 Gemma sessions.

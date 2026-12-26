@@ -1,0 +1,27 @@
+seed 85110: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.8 bottle_z_mm -0.0 cube_off_mm 80.0 sim_time_s 20.29
+seed 85111: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.1 bottle_z_mm -0.0 cube_off_mm 147.8 sim_time_s 20.91
+seed 85112: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.7 bottle_z_mm -0.0 cube_off_mm 138.9 sim_time_s 20.84
+seed 85113: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.4 bottle_z_mm -0.0 cube_off_mm 154.5 sim_time_s 21.23
+seed 85114: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.4 bottle_z_mm -0.0 cube_off_mm 120.2 sim_time_s 20.08
+{
+ "n": 5,
+ "successes": 5,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.5655,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 32.5,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs9/bottle.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 85110
+ }
+}

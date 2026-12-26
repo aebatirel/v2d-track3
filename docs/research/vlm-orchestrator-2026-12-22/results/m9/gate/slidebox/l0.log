@@ -1,0 +1,27 @@
+seed 89100: OK  lid_open_mm 2.9 block_where pedestal block_off_mm 2.7 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 25.02
+seed 89101: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 0.7 block_tilt_deg 0.0 box_shift_mm 0.5 sim_time_s 24.8
+seed 89102: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 25.3
+seed 89103: OK  lid_open_mm 0.7 block_where pedestal block_off_mm 2.0 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 25.82
+seed 89104: OK  lid_open_mm -0.5 block_where pedestal block_off_mm 4.3 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 25.18
+{
+ "n": 5,
+ "successes": 5,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.5655,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 60.2,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs9/slidebox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}

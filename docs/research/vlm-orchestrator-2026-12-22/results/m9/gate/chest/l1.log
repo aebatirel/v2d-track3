@@ -1,0 +1,27 @@
+seed 84105: OK  block_in True lid_deg -0.3 sim_time_s 30.36
+seed 84106: OK  block_in True lid_deg -0.3 sim_time_s 30.25
+seed 84107: OK  block_in True lid_deg -0.3 sim_time_s 30.04
+seed 84108: OK  block_in True lid_deg -0.3 sim_time_s 30.5
+seed 84109: OK  block_in True lid_deg -0.4 sim_time_s 28.66
+{
+ "n": 5,
+ "successes": 5,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.5655,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 62.3,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs9/chest.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 84105
+ }
+}
