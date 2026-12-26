@@ -1,0 +1,16 @@
+seed 89102: OK  lid_open_mm -0.4 block_where pedestal block_off_mm 6.0 block_tilt_deg 0.0 box_shift_mm 2.5 sim_time_s 25.78
+seed 89101: OK  lid_open_mm -0.5 block_where pedestal block_off_mm 1.9 block_tilt_deg 0.0 box_shift_mm 1.8 sim_time_s 26.18
+seed 89100: not_closed  lid_open_mm 83.1 block_where pedestal block_off_mm 7.9 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 16.94
+seed 89103: OK  lid_open_mm 0.4 block_where pedestal block_off_mm 3.9 block_tilt_deg 0.0 box_shift_mm 1.4 sim_time_s 28.52
+seed 89104: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 6.4 block_tilt_deg 0.0 box_shift_mm 7.0 sim_time_s 25.64
+seed 89105: off_centre  lid_open_mm 1.4 block_where pedestal block_off_mm 11.6 block_tilt_deg 0.0 box_shift_mm 0.7 sim_time_s 24.76
+seed 89106: OK  lid_open_mm -0.1 block_where pedestal block_off_mm 9.9 block_tilt_deg 0.0 box_shift_mm 1.4 sim_time_s 26.87
+seed 89107: OK  lid_open_mm -0.5 block_where pedestal block_off_mm 6.9 block_tilt_deg 0.0 box_shift_mm 1.8 sim_time_s 26.54
+seed 89109: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 2.0 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 24.75
+seed 89108: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 4.0 block_tilt_deg 0.0 box_shift_mm 1.5 sim_time_s 25.98
+seed 89110: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 7.3 block_tilt_deg 0.0 box_shift_mm 2.8 sim_time_s 27.25
+seed 89111: OK  lid_open_mm 1.0 block_where pedestal block_off_mm 6.6 block_tilt_deg 0.0 box_shift_mm 3.4 sim_time_s 26.81
+seed 89113: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 3.7 block_tilt_deg 0.0 box_shift_mm 1.2 sim_time_s 25.56
+seed 89112: off_centre  lid_open_mm 79.9 block_where pedestal block_off_mm 12.3 block_tilt_deg 0.0 box_shift_mm 3.9 sim_time_s 17.19
+seed 89114: off_centre  lid_open_mm -0.6 block_where pedestal block_off_mm 12.5 block_tilt_deg 0.0 box_shift_mm 6.4 sim_time_s 24.91
+seed 89115: not_closed  lid_open_mm 82.5 block_where pedestal block_off_mm 5.9 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 17.49
