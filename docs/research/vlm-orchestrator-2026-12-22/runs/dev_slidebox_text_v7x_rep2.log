@@ -26,3 +26,5 @@
   request 10 was above 63000 characters: trace lines 30 -> 20, cut 0
   reply 10: TEST 0/3  tokens in 21717 out 6526
 [gemini/gemma-4-31b-it slidebox text_v7x rep2] reply 11: calling the model
+  reply 11: TEST 0/3  tokens in 21342 out 5987
+[gemini/gemma-4-31b-it slidebox text_v7x rep2] reply 12: calling the model
