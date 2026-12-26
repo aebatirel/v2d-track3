@@ -1,0 +1,50 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 38, in run
+    p_knob_start = get_knob_pos(0.0)
+  File "program.py", line 34, in get_knob_pos
+    return p_hinge + L * np.cos(theta) * (-depth_vec) + np.r_[0, 0, L * np.sin(theta) + h]
+           ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 38, in run
+    p_knob_start = get_knob_pos(0.0)
+  File "program.py", line 34, in get_knob_pos
+    return p_hinge + L * np.cos(theta) * (-depth_vec) + np.r_[0, 0, L * np.sin(theta) + h]
+           ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('operands could not be broadcast together with shapes (3,) (2,) ')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 38, in run
+    p_knob_start = get_knob_pos(0.0)
+  File "program.py", line 34, in get_knob_pos
+    return p_hinge + L * np.cos(theta) * (-depth_vec) + np.r_[0, 0, L * np.sin(theta) + h]
+           ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

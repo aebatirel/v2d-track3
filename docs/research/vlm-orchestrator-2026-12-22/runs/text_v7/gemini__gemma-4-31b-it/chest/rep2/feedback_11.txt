@@ -1,0 +1,106 @@
+SUBMIT on the 20 development scenes: 8/20 succeeded.
+Failures: 8 x crash, 3 x unreachable, 1 x dropped
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 76, in run
+    dest = place_in(chest, cube, floor=0.004, clear_over=0.05, footprint=False)
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 2060, in place_in
+    raise ValueError(f'place_in: a {container.kind} is not a container (tray or cup)')
+ValueError: place_in: a block is not a container (tray or cup)
+```
+
+Development scene 84107: failure unreachable; scorer: {"attempts_path_grasp":1,"attempts_pick":1,"sim_time_s":13.88,"block_in":false,"lid_deg":94.6}
+Trace of your run (28 logged events):
+```
+t=0.3 step "open_lid" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1122, -0.0539], 'top': 0.0641, 'length': 0.0886, 'width': 0.0633, 'n': 5162, 'knob_r': 0.0085, 'plate_top': 0.0461, 'plate_r': 0.0646, 'shape': 'rect', 'face_deg': 60.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'orange', 'center': [0.1982, 0.013], 'top': 0.0204, 'length': 0.022, 'width': 0.0215, 'n': 341, 'shape': 'square', 'face_deg': -39.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15559}
+t=1.8 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 60.0, 'tilt_deg': 20.0, 'near_mm': 65.2}
+t=4.2 path_grasp {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0178, 'width_from_gap_mm': 18.5, 'planned_width_mm': 17.1, 'track_err_mm': None}
+t=9.0 path_done {'lag_mm': [2.1, 2.7, 1.0], 'gap_mm': 17.8}
+t=12.3 moved_along {'kind': 'hinge', 'how': 'grip', 'asked': 100.0, 'moved': 100.0, 'unit': 'deg', 'stopped': 'distance', 'lag_mm': 3.5}
+... (3 events left out) ...
+t=13.2 step "open_lid" done {'dt': 12.95, 'moved': 1.7453, 'stopped': 'distance', 'tcp': [0.0485, 0.1151, 0.1607], 'track_mm': 4.6, 'gap_mm': 18.1}
+t=13.2 step "place_cube" begins
+t=13.2 look_moving {'left_s': 0.58, 'arm_points_dropped': 26440}
+t=13.9 look_again {'still_hidden': 0}
+t=13.9 rest_is_a_part {'beside': 'the block (id 0) at (0.168, -0.084)', 'found': ['the tray (id 0) at (0.126, -0.064)']}
+t=13.9 see {'n': 3, 'parts': [{'id': 3, 'kind': 'block', 'color': 'black', 'center': [0.1676, -0.0843], 'top': 0.0847, 'length': 0.0935, 'width': 0.0034, 'n': 1126, 'shape': 'rect', 'face_deg': 59.0, 'sym_deg': 180}, {'id': 1, 'kind': 'tray', 'color': 'green', 'center': [0.1256, -0.0642], 'top': 0.0436, 'length': 0.0902, 'width': 0.0557, 'n': 1987, 'inside_size': [0.076, 0.098]}, {'id': 2, 'kind': 'block', 'color': 'orange', 'center': [0.1981, 0.0131], 'top': 0.0202, 'length': 0.0212, 'width': 0.0212, 'n': 306, 'shape': 'square', 'face_deg': -41.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15607}
+t=13.9 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=13.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 329.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.042), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.9 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.042), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=13.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 329.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.042), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.9 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.042), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 grip {'kind': 'block', 'how': 'the same, higher up, 30 mm deep: the weight is right under the grip, it does not swing (risk 0.1 of 1)'}
+t=13.9 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 329.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.071), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.9 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.071), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.9 step "place_cube" FAILED: unreachable {'dt': 0.63, 'detail': 'the grasp itself is out of reach: the hand at (0.161, -0.080, 0.071), 18.0 cm from the base (the arm reaches about 12-30 cm at table height)', 'tcp': [-0.0393, 0.1154, 0.1455], 'track_mm': 0.5, 'gap_mm': 17.1}
+```
+
+Development scene 84111: failure dropped; scorer: {"attempts_path_grasp":1,"attempts_pick":1,"sim_time_s":33.42,"block_in":false,"lid_deg":-0.3}
+Trace of your run (36 logged events):
+```
+t=0.3 step "open_lid" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'green', 'center': [0.1332, -0.0285], 'top': 0.0606, 'length': 0.0887, 'width': 0.0631, 'n': 4663, 'knob_r': 0.0077, 'plate_top': 0.0451, 'plate_r': 0.0654, 'shape': 'rect', 'face_deg': 76.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1055, 0.069], 'top': 0.0191, 'length': 0.0234, 'width': 0.0206, 'n': 291, 'shape': 'square', 'face_deg': 37.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15424}
+t=1.7 via_above {'z_mm': 95.6, 'tallest_mm': 60.6}
+t=1.8 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 76.5, 'tilt_deg': 20.0, 'near_mm': 55.2}
+t=4.2 path_grasp {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0165, 'width_from_gap_mm': 17.3, 'planned_width_mm': 15.5, 'track_err_mm': None}
+t=9.1 path_done {'lag_mm': [0.9, 1.0, 1.0], 'gap_mm': 16.5}
+... (11 events left out) ...
+t=13.5 via_above {'z_mm': 89.0, 'tallest_mm': 54.0}
+t=13.5 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 43.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': 33.2}
+t=15.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0197, 'width_from_gap_mm': 20.2, 'planned_width_mm': 21.5, 'track_err_mm': 1.2}
+t=15.4 travel {'ok': False, 'note': 'no way round found: straight over, as high as asked'}
+t=17.2 move_warning {'what': 'move_object', 'worst_ik_mm': 37.8, 'target': [0.1049, 0.0686, 0.1098]}
+t=18.6 move_warning {'what': 'move_object', 'worst_ik_mm': 38.3, 'target': [0.1573, -0.0316, 0.1098]}
+t=19.0 move_warning {'what': 'move_object', 'worst_ik_mm': 41.0, 'target': [0.1573, -0.0316, 0.0859]}
+t=19.0 check_holding {'ok': True, 'gap_mm': 19.7, 'gap_at_grasp_mm': 19.7, 'margin_mm': 2.2, 'track_mm': 18.1}
+t=20.1 lower {'target': [0.1573, -0.0316, 0.006], 'drop_mm': 79.6, 'T': 3.98, 'seated': False, 'offset_mm': [-1.1, 1.0], 'worst_mm': 13.7, 'searches': 0, 'track_mm': 13.7}
+t=20.1 put {'place': 'in tray', 'xy': [0.1573, -0.0316], 'seated': False}
+t=20.6 let_go {'gap_mm': 33.2, 'relaxed': False}
+t=22.3 step "place_cube" done {'dt': 9.03, 'tcp': [0.1628, -0.04, 0.1229], 'track_mm': 8.0, 'gap_mm': 33.2}
+t=22.3 step "close_lid" begins
+t=22.3 press_plan {'side_mm': -33.7, 'lean_deg': 20, 'miss_mm': 4.8}
+t=31.6 moved_along {'kind': 'hinge', 'how': 'press', 'asked': -100.0, 'moved': -100.0, 'unit': 'deg', 'stopped': 'distance', 'lag_mm': 0.0}
+t=32.8 look_moving {'left_s': 0.55, 'arm_points_dropped': 24493}
+t=33.4 look_again {'still_hidden': 0}
+t=33.4 see {'n': 2, 'parts': [{'id': 2, 'kind': 'lid', 'color': 'green', 'center': [0.1332, -0.0285], 'top': 0.0608, 'length': 0.0887, 'width': 0.063, 'n': 4658, 'knob_r': 0.0077, 'plate_top': 0.0454, 'plate_r': 0.0657, 'shape': 'rect', 'face_deg': 77.5, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'pink', 'center': [0.2173, 0.0778], 'top': 0.0201, 'length': 0.0223, 'width': 0.0221, 'n': 310, 'shape': 'square', 'face_deg': -38.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15526}
+t=33.4 step "close_lid" done {'dt': 11.17, 'moved': -1.7453, 'stopped': 'distance', 'tcp': [-0.0393, 0.1154, 0.1454], 'track_mm': 0.5, 'gap_mm': 16.7}
+```
+
+Development scene 84116: failure unreachable; scorer: {"attempts_path_grasp":1,"attempts_pick":1,"sim_time_s":13.27,"block_in":false,"lid_deg":87.8}
+Trace of your run (28 logged events):
+```
+t=0.3 step "open_lid" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'pink', 'center': [0.1212, -0.0397], 'top': 0.0602, 'length': 0.0833, 'width': 0.0627, 'n': 4430, 'knob_r': 0.0078, 'plate_top': 0.0428, 'plate_r': 0.0639, 'shape': 'rect', 'face_deg': 77.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'orange', 'center': [0.1052, -0.1676], 'top': 0.0226, 'length': 0.0233, 'width': 0.0232, 'n': 535, 'shape': 'square', 'face_deg': -21.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15627}
+t=1.7 via_above {'z_mm': 95.2, 'tallest_mm': 60.2}
+t=1.8 path_plan {'attempt': 0, 'ok': True, 'reason': None, 'share': 1.0, 'az_deg': 257.0, 'tilt_deg': 16.0, 'near_mm': 71.0}
+t=4.2 path_grasp {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0167, 'width_from_gap_mm': 17.5, 'planned_width_mm': 15.7, 'track_err_mm': None}
+t=9.1 path_done {'lag_mm': [1.4, 6.6, -0.2], 'gap_mm': 16.7}
+... (3 events left out) ...
+t=13.3 see {'n': 3, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'red', 'center': [0.1473, -0.0437], 'top': 0.0381, 'length': 0.0833, 'width': 0.0707, 'n': 2080, 'inside_size': [0.072, 0.059], 'shape': 'rect', 'face_deg': 78.0, 'sym_deg': 180}, {'id': 3, 'kind': 'block', 'color': 'red', 'center': [0.1893, -0.0546], 'top': 0.0975, 'length': 0.0844, 'width': 0.0247, 'n': 701, 'shape': 'rect', 'face_deg': 76.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'orange', 'center': [0.1052, -0.1675], 'top': 0.0229, 'length': 0.0232, 'width': 0.0226, 'n': 536, 'shape': 'square', 'face_deg': -20.5, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=13.3 step "open_lid" done {'dt': 12.97, 'moved': 1.7453, 'stopped': 'resistance', 'tcp': [0.0261, 0.1211, 0.1571], 'track_mm': 4.2, 'gap_mm': 18.0}
+t=13.3 step "place_cube" begins
+t=13.3 look_moving {'left_s': 0.52, 'arm_points_dropped': 24806}
+t=13.3 rest_is_a_part {'beside': 'the block (id 0) at (0.180, -0.050)', 'found': ['the cup (id 0) at (0.153, -0.045)']}
+t=13.3 see {'n': 3, 'parts': [{'id': 3, 'kind': 'block', 'color': 'red', 'center': [0.1796, -0.0504], 'top': 0.0846, 'length': 0.0884, 'width': 0.0036, 'n': 863, 'shape': 'rect', 'face_deg': 76.0, 'sym_deg': 180}, {'id': 1, 'kind': 'cup', 'color': 'red', 'center': [0.1534, -0.0451], 'top': 0.0411, 'length': 0.082, 'width': 0.053, 'n': 1885, 'outer_r': 0.0527, 'circ': 0.6}, {'id': 2, 'kind': 'block', 'color': 'orange', 'center': [0.1053, -0.1676], 'top': 0.0229, 'length': 0.0234, 'width': 0.023, 'n': 545, 'shape': 'square', 'face_deg': -19.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 0}
+t=13.3 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=13.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 346.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.042), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.3 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.042), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 grip {'kind': 'block', 'how': 'across its two long sides at its middle, 33 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=13.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 346.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.042), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.3 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.042), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 grip {'kind': 'block', 'how': 'the same, higher up, 30 mm deep: the weight is right under the grip, it does not swing (risk 0.1 of 1)'}
+t=13.3 pick_for {'attempt': 0, 'kind': 'block', 'ok': False, 'reason': 'grasp_unreachable', 'az_deg': 346.0, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.071), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 pick {'attempt': 0, 'failure': 'unreachable', 'reason': 'grasp_unreachable'}
+t=13.3 refusal {'what': 'pick_for', 'label': 'unreachable', 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.071), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)'}
+t=13.3 step "place_cube" FAILED: unreachable {'dt': 0.0, 'detail': 'the grasp itself is out of reach: the hand at (0.172, -0.049, 0.071), 17.9 cm from the base (the arm reaches about 12-30 cm at table height)', 'tcp': [0.0261, 0.1211, 0.1571], 'track_mm': 4.2, 'gap_mm': 18.0}
+```
+Budget left: 0 tests, 4 submissions, 4 replies.
