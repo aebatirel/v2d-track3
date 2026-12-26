@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
 robot, task, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
 prog = sys.argv[4] if len(sys.argv) > 4 else os.path.join(run.PARENT, 'programs5', task + '.py')
-run.CFG.update(robot=robot, lib='changed', task=task, program=prog, time_limit=60)
-run.use_robot(robot, 'changed'); run.use_robot = lambda *a: None
+run.CFG.update(robot=robot, lib=os.environ.get('LIB', 'changed2'), task=task, program=prog, time_limit=60)
+run.use_robot(robot, run.CFG['lib']); run.use_robot = lambda *a: None
 import mujoco, numpy as np
 from embodiments import twofinger as T
 C = T.C

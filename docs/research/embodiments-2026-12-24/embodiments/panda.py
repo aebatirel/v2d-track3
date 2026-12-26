@@ -21,9 +21,8 @@ DDQ = np.array([15, 7.5, 10, 12.5, 15, 20, 20.0])             # rad/s2
 GRIP_N = float(os.environ.get('GRIP_N', 20))                  # N per finger, at most
 FINGER_V = 0.05                                               # m/s per finger
 TIP = 0.0584 + 0.0530                                         # m: hand frame to the pads' lower end
-SHY = 0.002                                                   # m: the library is told the pads end this much earlier: it hooks a
-PAD_HALF_H = 0.0075                                           # plate's rim with the last 2 mm, which these short pads (17 mm) lose
-PAD_DEPTH = TIP - SHY - PAD_HALF_H                            # m: hand frame to the middle of the pads as told
+PAD_HALF_H = 0.0085
+PAD_DEPTH = TIP - PAD_HALF_H                                  # m: hand frame to the pads' middle
 
 
 def _spec():
@@ -33,10 +32,11 @@ def _spec():
         spec.delete(x)
     spec.body('link0').pos = [*T.C.BASE_XY, T.C.BASE_Z]
     spec.body('hand').add_site(name='attachment_site', pos=[0, 0, 0], size=[0.001] * 3)
-    for f in ('left_finger', 'right_finger'):                  # the pads' rubber as the 2F-85's in Menagerie (default: soft, parts creep out)
+    for f in ('left_finger', 'right_finger'):                  # the pads' rubber as the 2F-85's in Menagerie (default: soft, parts creep out),
+        # and friction against twisting, as the kit gives its own pads (0.01 there): without it a held bottle swung round
         for g in spec.body(f).geoms:
             if g.type == mujoco.mjtGeom.mjGEOM_BOX:
-                g.friction[0], g.priority, g.solref, g.solimp[:3] = 0.7, 1, [0.004, 1], [0.95, 0.99, 0.001]
+                g.friction[:2], g.condim, g.priority, g.solref, g.solimp[:3] = [0.7, 0.005], 4, 1, [0.004, 1], [0.95, 0.99, 0.001]
     a = spec.actuator('actuator8')
     a.gainprm[0], a.biasprm[1], a.biasprm[2] = 10000 * 0.04 / 255, -10000, -200
     a.forcerange = [-2 * GRIP_N, 2 * GRIP_N]                   # the real hand is told a force; the tendon halves it per finger
@@ -57,7 +57,7 @@ def configure(place):
     q = np.linspace(0, 0.04, 9)
     T.use(SimpleNamespace(
         N=7, API=[0, 1, 2, 3, 6], REST=[4, 5], ROLL0=place['roll0'], A_SEED=np.array(place['seed']), A_HOME=np.array(place['home']),
-        BASE_XY=tuple(place['base'][:2]), BASE_Z=place['base'][2], arm_spec=_spec, ROOT='link0', HAND_ROOT='link6', HAND_VERTS=400,
+        BASE_XY=tuple(place['base'][:2]), BASE_Z=place['base'][2], arm_spec=_spec, ROOT='link0', HAND_ROOT='link6', HAND_VERTS=400, HAND_SPACING=0.008,
         F2C=np.array([[0, 1.0, 0], [1.0, 0, 0], [0, 0, -1.0]]).T,  # closing axis = the hand's y; its z points to the tips
         KD_KP=0.1, JAW_ACT='actuator8', JAW_JOINTS=['finger_joint1', 'finger_joint2'],
         JAW_POSE=[('finger_joint1', 1), ('finger_joint2', 1)], CTRL_PER_JAW=255 / 0.04,

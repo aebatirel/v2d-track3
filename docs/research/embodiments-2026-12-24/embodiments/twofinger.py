@@ -26,6 +26,7 @@ VIEW = (-0.10, 0.40, -0.30, 0.30)
 SKIN = 0.012
 KEEP_OFF = 5.0                                                    # pull away from the last tenth of a joint's range
 DDQ_SHARE = 0.9                                                   # of the maker's acceleration limit, for one move alone
+ROOM = 0.10                                                       # rad to the nearest joint end wanted when choosing a pose
 DRIFT = 0.4                                                       # rad/s: a spare joint's drift on a path
 
 
@@ -169,6 +170,17 @@ def _rotvec(v):
     return R.reshape(3, 3)
 
 
+def _surface(V, F, spacing):
+    """The corners of a mesh and points over its faces, one per spacing x spacing."""
+    a, u, v = V[F[:, 0]], V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]
+    area, rng = np.linalg.norm(np.cross(u, v), axis=1) / 2, np.random.default_rng(0)
+    n = max(10, int(area.sum() / spacing ** 2))
+    i, (s, t) = rng.choice(len(F), n, p=area / area.sum()), rng.random((2, n))
+    over = s + t > 1
+    s[over], t[over] = 1 - s[over], 1 - t[over]
+    return np.vstack([V, a[i] + s[:, None] * u[i] + t[:, None] * v[i]])
+
+
 class TwoFinger(Robot):
     """The contract's calls. Inherits look, show, log, report, checkpoint, follow_points, lift, release, insert."""
 
@@ -255,7 +267,11 @@ class TwoFinger(Robot):
                 if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
                     k = m.geom_dataid[g]
                     V = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
-                    loc = V[np.linspace(0, len(V) - 1, min(C.HAND_VERTS, len(V))).astype(int)]
+                    if getattr(C, 'HAND_SPACING', None):         # corners alone leave a flat palm empty: points all over it
+                        F = m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]
+                        loc = _surface(V, F, C.HAND_SPACING)
+                    else:
+                        loc = V[np.linspace(0, len(V) - 1, min(C.HAND_VERTS, len(V))).astype(int)]
                 else:
                     s = m.geom_size[g].copy()
                     if m.geom_type[g] in (mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_CAPSULE):
@@ -508,6 +524,77 @@ class SmoothTwoFinger(TwoFinger):
         self._going_home = self._holding = self._down = self._up = self._opened = self._step_off = False
         self._skin = self._see_home = None
         self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, stretched=0, rechecks=0)
+
+    # ---------------------------------------------------------------- a spare joint: other postures for the same hand pose
+    def room(self, q):
+        """Rad from the nearest joint end at the joint vector q."""
+        a = self._arm_of(q)
+        return float(np.minimum(a - self._arm.lo, self._arm.hi - a).min())
+
+    def postures(self, q=None, step=0.12, most=25):
+        """Joint vectors that keep the hand exactly where it is and move only the elbow, nearest first (none for 6 joints).
+        q: from there instead of here. [(joint vector, way there)]: the way is a list of arm joints from here, for `take_posture`."""
+        if C.N <= 6:
+            return []
+        e = self._end() if q is None else np.r_[self._arm_of(q), q[5]]
+        arm, tool, out = self._arm, self._tool(e[C.N]), []
+        p, R = self._fk(e[:C.N], tool)
+        jp, jr = np.zeros((3, arm.mk.nv)), np.zeros((3, arm.mk.nv))
+        for sign in (1, -1):
+            a, way, last = e[:C.N].copy(), [e[:C.N].copy()], None
+            for _ in range(most):
+                arm.flange(a)
+                mujoco.mj_comPos(arm.mk, arm.dk)
+                mujoco.mj_jacSite(arm.mk, arm.dk, jp, jr, arm.sid)
+                n = np.linalg.svd(np.r_[jp, 0.25 * jr][:, :C.N])[2][-1]
+                n = n * (sign if last is None else np.sign(n @ last) or 1.0)
+                if last is None and n[np.argmax(np.abs(n))] * sign < 0:
+                    n = -n
+                b, ep, er = self._ik(p, R, a + step * n, tool, drift=0.0)
+                if ep > 0.0005 or er > 0.005 or np.abs(b - a).max() > 3 * step or (b < arm.lo + 0.02).any() or (b > arm.hi - 0.02).any():
+                    break
+                last, a = n, b
+                way.append(b.copy())
+                out.append((len(way), self._pack(b, e[C.N]), np.array(way)))
+        return [(q, w) for _, q, w in sorted(out, key=lambda x: x[0])]
+
+    def take_posture(self, way):
+        """Move the elbow along `way` (from postures) while the hand stays still."""
+        e, W = self._end(), np.asarray(way)
+        tool = self._tool(e[C.N])
+        p, R = self._fk(e[:C.N], tool)
+        n = self._n(max(0.6, 1.875 * (np.abs(np.diff(W, axis=0)) / (0.5 * C.DQ_MAX)).max(1).sum()))
+        self._budget(n * self._arm.ctrl_dt)
+        x, S = np.arange(len(W)), []
+        for i in range(1, n + 1):
+            u = min_jerk(i / n) * (len(W) - 1)
+            a = np.array([np.interp(u, x, W[:, k]) for k in range(C.N)])
+            S.append(np.r_[self._ik(p, R, a, tool, drift=0.0)[0], e[C.N]])
+        self._add(np.array(S))
+
+    def reach(self, p, R, q0, loose=False):
+        """As the contract; if the search from q0 gets stuck at a joint's end, it also starts with the elbow elsewhere."""
+        ok, q = super().reach(p, R, q0, loose=loose)
+        if C.N <= 6:
+            return ok, q
+        room = lambda a: float(np.minimum(a - self._arm.lo, self._arm.hi - a).min())
+        free = not self._holding                         # an empty hand may take another way round; a held part should not
+        if ok and (not free or room(self._arm_of(q)) > ROOM):
+            return ok, q
+        tool, a0 = self._tool(q0[5]), self._arm_of(q0)
+        base = self._arm_of(self.seed(p))
+        best = (ROOM * 10 - room(self._arm_of(q)), self._arm_of(q)) if ok else None
+        for s in (0.0, 0.7, -0.7, 1.4, -1.4):
+            for start in ((a0, base) if s else (base,)):
+                b = start.copy()
+                b[2] += s
+                b[0] -= 0.8 * s
+                b, ep, er = self._ik(p, R, np.clip(b, self._arm.lo, self._arm.hi), tool, 120, 0.08 if loose else 0.25)
+                if ep < 0.003 and er < (0.35 if loose else 0.05):
+                    cost = 0.1 * np.abs(b - a0).max() + (0 if room(b) > ROOM else 10 * ROOM - room(b))
+                    if best is None or cost < best[0]:
+                        best = cost, b
+        return (False, q) if best is None else (True, self._pack(best[1], q0[5]))
 
     # ---------------------------------------------------------------- the queue
     def _end(self):
