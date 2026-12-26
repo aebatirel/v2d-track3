@@ -1,0 +1,70 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"AttributeError(\"this record has no field 'base'; its fields are: base_radius, base_top, center, n, radius, rise, top\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 146, in run
+    k_base = lid_part.knob.base
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 91, in __getattr__
+    raise AttributeError(f"this record has no field '{k}'; its fields are: {', '.join(sorted(self))}") from None
+AttributeError: this record has no field 'base'; its fields are: base_radius, base_top, center, n, radius, rise, top
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"AttributeError(\"this record has no field 'base'; its fields are: base_radius, base_top, center, n, radius, rise, top\")"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 146, in run
+    k_base = lid_part.knob.base
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 91, in __getattr__
+    raise AttributeError(f"this record has no field '{k}'; its fields are: {', '.join(sorted(self))}") from None
+AttributeError: this record has no field 'base'; its fields are: base_radius, base_top, center, n, radius, rise, top
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure not_closed; scorer: {"attempts_pick":1,"sim_time_s":19.94,"lid_open_mm":82.2,"block_where":"pedestal","block_off_mm":3.1,"block_tilt_deg":0.0,"box_shift_mm":2.7,"box_turn_deg":4.1}
+Trace of your run (32 logged events):
+```
+t=0.3 step "look_initial" begins
+t=0.4 see {'n': 3, 'parts': [{'id': 1, 'kind': 'block', 'color': 'white', 'center': [0.1571, -0.0368], 'top': 0.0479, 'length': 0.1073, 'width': 0.0883, 'n': 6891, 'shape': 'rect', 'face_deg': -83.0, 'sym_deg': 180}, {'id': 2, 'kind': 'knob', 'color': 'grey', 'center': [0.1539, -0.0079], 'top': 0.0686, 'length': 0.02, 'width': 0.02, 'n': 267, 'on': 1, 'grip_deg': 86.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1239, -0.1517], 'top': 0.0256, 'length': 0.0378, 'width': 0.0369, 'n': 1265, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15589}
+t=0.4 step "look_initial" done {'dt': 0.08, 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.3 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0226, 'width_from_gap_mm': 22.6, 'planned_width_mm': 20.0, 'track_err_mm': None}
+t=3.3 own_grasp {'part': 'the grey knob (id 2) at (0.154, -0.008)', 'height_mm': 73.6}
+t=5.8 step "open_lid" done {'dt': 5.45, 'moved': 0.013, 'tcp': [0.135, 0.0028, 0.0644], 'track_mm': 17.3, 'gap_mm': 45.8}
+... (2 events left out) ...
+t=5.8 split_known {'known': [[1, 2]], 'others': 1, 'points': [3012, 4442]}
+t=5.8 see {'n': 5, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'white', 'center': [0.1569, -0.0339], 'top': 0.0478, 'length': 0.1127, 'width': 0.0893, 'n': 4442, 'inside_size': [0.076, 0.078], 'shape': 'rect', 'face_deg': -84.0, 'sym_deg': 180}, {'id': 4, 'kind': 'block', 'color': 'yellow', 'center': [0.1607, -0.0472], 'top': 0.0349, 'length': 0.0227, 'width': 0.0211, 'n': 411, 'on': 1, 'base': 0.006, 'shape': 'square', 'face_deg': 10.5, 'sym_deg': 90}, {'id': 5, 'kind': 'block', 'color': 'white', 'center': [0.1478, 0.0595], 'top': 0.048, 'length': 0.0792, 'width': 0.0776, 'n': 3012, 'shape': 'square', 'face_deg': 4.5, 'sym_deg': 90}, {'id': 6, 'kind': 'knob', 'color': 'grey', 'center': [0.1464, 0.0738], 'top': 0.0687, 'length': 0.02, 'width': 0.02, 'n': 239, 'on': 5, 'grip_deg': 125.0}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.1238, -0.1517], 'top': 0.0253, 'length': 0.0381, 'width': 0.0372, 'n': 1267, 'shape': 'square', 'face_deg': 14.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 0}
+t=5.8 step "look_for_block" done {'dt': -0.0, 'tcp': [0.0227, 0.1322, 0.1195], 'track_mm': 9.6, 'gap_mm': 26.7}
+t=5.8 step "place_block" begins
+t=5.8 grip {'kind': 'block', 'how': 'across two sides at its middle, 26 mm deep: the weight is right under the grip, it does not swing (risk 0.0 of 1)'}
+t=6.8 via_above {'z_mm': 103.7, 'tallest_mm': 68.7}
+t=6.8 pick_for {'attempt': 0, 'kind': 'block', 'ok': True, 'reason': None, 'az_deg': 10.5, 'turn_deg': 0.0, 'hit_mm': 0.0, 'open_mm': None, 'room_mm': [21.6, 9.4]}
+t=8.6 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0212, 'width_from_gap_mm': 21.4, 'planned_width_mm': 21.1, 'track_err_mm': 1.3}
+t=10.9 check_holding {'ok': True, 'gap_mm': 21.2, 'gap_at_grasp_mm': 21.2, 'margin_mm': 4.0, 'track_mm': 0.5}
+t=11.5 lower {'target': [0.1239, -0.1517, 0.0256], 'drop_mm': 10.2, 'T': 0.51, 'seated': None, 'offset_mm': [0.0, 0.0], 'worst_mm': 0.2, 'searches': 0, 'track_mm': 1.8}
+t=11.5 put {'place': 'on block', 'xy': [0.1239, -0.1517], 'seated': None}
+t=12.3 let_go {'gap_mm': 35.9, 'relaxed': False}
+t=14.3 step "place_block" done {'dt': 8.48, 'tcp': [0.1134, -0.1536, 0.0819], 'track_mm': 1.4, 'gap_mm': 35.9}
+t=14.3 step "look_close" begins
+t=14.3 look_moving {'left_s': 0.54, 'arm_points_dropped': 25656}
+t=14.9 look_again {'still_hidden': 0}
+t=14.9 split_known {'known': [[1, 2], [5, 6]], 'others': 0, 'points': [3857, 3006]}
+t=14.9 see {'n': 5, 'parts': [{'id': 1, 'kind': 'tray', 'color': 'white', 'center': [0.1568, -0.0339], 'top': 0.0473, 'length': 0.1133, 'width': 0.0892, 'n': 3857, 'inside_size': [0.076, 0.078], 'shape': 'rect', 'face_deg': -84.0, 'sym_deg': 180}, {'id': 5, 'kind': 'block', 'color': 'white', 'center': [0.1479, 0.0596], 'top': 0.0475, 'length': 0.0789, 'width': 0.0779, 'n': 3006, 'shape': 'square', 'face_deg': 4.5, 'sym_deg': 90}, {'id': 6, 'kind': 'knob', 'color': 'grey', 'center': [0.1462, 0.074], 'top': 0.0677, 'length': 0.021, 'width': 0.021, 'n': 239, 'on': 5, 'grip_deg': 3.0}, {'id': 4, 'kind': 'block', 'color': 'yellow', 'center': [0.1266, -0.1501], 'top': 0.056, 'length': 0.0223, 'width': 0.0213, 'n': 588, 'on': 3, 'base': 0.0251, 'shape': 'square', 'face_deg': 9.0, 'sym_deg': 90}, {'id': 3, 'kind': 'block', 'color': 'green', 'center': [0.124, -0.152], 'top': 0.0251, 'length': 0.0378, 'width': 0.0374, 'n': 753, 'shape': 'square', 'face_deg': 15.0, 'sym_deg': 90}], 'skipped_hanging': -1, 'robot_points_dropped': 15656}
+t=14.9 step "look_close" done {'dt': 0.63, 'tcp': [-0.0392, 0.1154, 0.1454], 'track_mm': 0.5, 'gap_mm': 17.1}
+t=14.9 step "close_lid" begins
+t=17.7 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0195, 'width_from_gap_mm': 20.0, 'planned_width_mm': 20.0, 'track_err_mm': None}
+t=17.7 own_grasp {'part': 'the grey knob (id 6) at (0.146, 0.074)', 'height_mm': 72.7}
+t=19.9 step "close_lid" done {'dt': 5.0, 'moved': -0.0117, 'tcp': [0.1355, 0.0872, 0.0348], 'track_mm': 14.0, 'gap_mm': 45.8}
+```
+Budget left: 6 tests, 5 submissions, 11 replies.
