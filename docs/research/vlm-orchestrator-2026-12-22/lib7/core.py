@@ -4901,6 +4901,9 @@ def _turn_once(r, k, delta, first=True):
 
 
 # ---------------------------------------------------------------------- v7: calls taken as they are meant
+import sys as _sys
+
+
 class Pose(tuple):
     """(p, R): a hand position and orientation; also as .p and .R."""
     p = property(lambda self: self[0])
@@ -4957,6 +4960,29 @@ _np_cross = np._cross3
 np.cross = _cross
 
 
+def _own_grasp(r, held):
+    """After a grasp that the program planned itself (plan_grasp, pick): what pick_for would have noted about the held part: which part of the
+    last look it is, its points and its height, so that put, carry and reorient keep it off other things and the hand leaves above it."""
+    plan = held.plan
+    if 'part' in plan.info:
+        return
+    mid = plan.closed_at[:2] + plan.closing * plan.width / 2
+    top = float(plan.above[2]) - PAD_HALF_H - 0.008                      # (plan_grasp puts `above` 8 mm over the part)
+    plan.info.setdefault('height', top - float(plan.ref[2]))
+    best, d_best = None, 0.012
+    for q, P in _now(r, None):
+        if not (plan.width > 0.6 * q.width or (q.kind == 'lid' and q.knob is not None)):
+            continue                                                     # gripped by something small on it (a cabinet's knob): not held whole
+        d = float(np.min(np.linalg.norm(P[:, :2] - mid, axis=1)))
+        if d < d_best and abs(float(q.top) - top) < 0.02:
+            best, d_best = q, d
+    if best is not None:
+        z0 = max(0.0, float(getattr(best, 'base', 0.0) or 0.0))
+        plan.info.update(part=best)
+        plan.info.setdefault('part_P', np.vstack([best.P, np.c_[best.P[:, :2], np.full(len(best.P), z0)]]))
+    r.log('own_grasp', part=None if best is None else _label(best), height_mm=round(1000 * plan.info['height'], 1))
+
+
 def _easy(fn):
     """fn with its goal taken as it is meant, or with its pair of results as a Two."""
     import functools
@@ -5002,6 +5028,8 @@ def _easy(fn):
                 return _held(out)
             if name != 'slide':
                 _held(out[0])
+            if name == 'pick' and out[0] is not None and not _sys._getframe(1).f_globals.get('__name__', '').startswith('lib7'):
+                _own_grasp(r, out[0])
             return Two(out)
         return out
     return call
