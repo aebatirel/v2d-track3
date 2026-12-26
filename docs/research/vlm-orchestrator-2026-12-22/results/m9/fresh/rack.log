@@ -1,0 +1,44 @@
+seed 94360: OK  slot 0 lean_deg 15.6 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.67
+seed 94361: OK  slot 1 lean_deg 13.8 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 17.18
+seed 94362: OK  slot 3 lean_deg 13.6 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.07
+seed 94363: OK  slot 2 lean_deg 15.4 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.18
+seed 94364: OK  slot 2 lean_deg 13.8 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.15
+seed 94365: OK  slot 1 lean_deg 13.3 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.02
+seed 94366: OK  slot 2 lean_deg 8.4 yaw_deg 0.0 bottom_mm 0.2 sim_time_s 17.86
+seed 94367: OK  slot 1 lean_deg 15.8 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.23
+seed 94368: OK  slot 2 lean_deg 13.8 yaw_deg 0.0 bottom_mm 0.4 sim_time_s 18.1
+seed 94369: OK  slot 2 lean_deg 15.3 yaw_deg 0.0 bottom_mm 0.5 sim_time_s 17.84
+seed 94370: OK  slot 1 lean_deg 17.9 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 18.29
+seed 94371: OK  slot 2 lean_deg 6.7 yaw_deg 0.0 bottom_mm 0.1 sim_time_s 18.25
+seed 94372: perception  slot None lean_deg 90.0 yaw_deg 90.0 bottom_mm 7.7 sim_time_s 0.83
+seed 94373: OK  slot 3 lean_deg 20.0 yaw_deg 0.0 bottom_mm 0.8 sim_time_s 19.22
+seed 94374: OK  slot 1 lean_deg 13.3 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 18.47
+seed 94375: OK  slot 1 lean_deg 14.7 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 17.36
+seed 94376: OK  slot 2 lean_deg 14.6 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 18.98
+seed 94377: OK  slot 2 lean_deg 17.6 yaw_deg 0.0 bottom_mm 0.7 sim_time_s 17.87
+seed 94378: OK  slot 3 lean_deg 6.6 yaw_deg 0.0 bottom_mm 0.3 sim_time_s 20.13
+seed 94379: OK  slot 1 lean_deg 17.0 yaw_deg 0.0 bottom_mm 0.6 sim_time_s 17.86
+{
+ "n": 20,
+ "successes": 19,
+ "success_rate": 0.95,
+ "wilson95": [
+  0.7639,
+  0.9911
+ ],
+ "failures": {
+  "perception": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 135.5,
+ "workers": 1,
+ "config": {
+  "task": "kit:rack",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs7/rack.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 94360
+ }
+}

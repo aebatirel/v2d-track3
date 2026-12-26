@@ -1,0 +1,42 @@
+seed 98360: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.1 box_shift_mm 0.0 sim_time_s 29.55
+seed 98361: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.6 box_shift_mm 0.7 sim_time_s 28.86
+seed 98362: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.9 box_shift_mm 0.0 sim_time_s 29.02
+seed 98363: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.0 box_shift_mm 0.0 sim_time_s 31.21
+seed 98364: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.7 box_shift_mm 0.0 sim_time_s 28.73
+seed 98365: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 0.0 sim_time_s 30.12
+seed 98366: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.8 box_shift_mm 0.0 sim_time_s 28.68
+seed 98367: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 0.0 sim_time_s 30.14
+seed 98368: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.4 box_shift_mm 0.0 sim_time_s 28.4
+seed 98369: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.8 box_shift_mm 0.6 sim_time_s 29.3
+seed 98370: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.4 box_shift_mm 0.0 sim_time_s 29.47
+seed 98371: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 0.0 sim_time_s 28.69
+seed 98372: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.0 box_shift_mm 0.0 sim_time_s 27.42
+seed 98373: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.1 box_shift_mm 1.6 sim_time_s 34.92
+seed 98374: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.1 box_shift_mm 0.0 sim_time_s 29.79
+seed 98375: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.3 box_shift_mm 0.3 sim_time_s 29.05
+seed 98376: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.7 box_shift_mm 0.0 sim_time_s 28.08
+seed 98377: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.7 box_shift_mm 0.0 sim_time_s 29.48
+seed 98378: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 1.9 box_shift_mm 0.0 sim_time_s 30.09
+seed 98379: OK  toy_in True lid_dz_mm -0.0 lid_tilt_deg 0.0 lid_yaw_err_deg 0.2 box_shift_mm 0.0 sim_time_s 29.77
+{
+ "n": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.8389,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 197.2,
+ "workers": 1,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m5_tasks/toybox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs7/toybox.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 1800.0,
+  "oracle": false,
+  "seed0": 98360
+ }
+}

@@ -705,3 +705,23 @@ Development on scenes +100..119, any number of runs; then committed (fd476008) a
 
 ### Limits
 Simulation only, one model, three sessions per cell, one text prompt without pictures of the scene. The four tasks are development tasks from now on.
+
+## Milestone 9: a step for bound parts, and worked examples (2026-12-26)
+
+**In progress: the Gemma sessions are still running; this section has no result yet.**
+
+Everything here is simulation, in this container (CPU, nothing rented). [M] = measured. Plan and hypotheses: PLAN.md, "Milestone 9", fixed before the code (c50cdb1f). Library v7
+frozen at d4d47376 (`results/m9/freeze.sha256`, `bash freeze9.sh check`). slidebox, chest and bottle are **no longer unseen tasks**: I knew them, and why Gemma failed on them, when I
+wrote v7. The final scenes (+400..499) are new. Whether v7 helps on tasks that nobody had in mind needs new sealed tasks.
+
+### What is new in v7
+- **Both conditions** (`text_v7x` has only this): the faults of v6.1 fixed; wrong calls that Gemma made often are taken as they were meant or answered with a reason (`lib7/core.py`, `robot9.py`);
+  two worked examples in the document, a full cup tilted by hand and a drawer pulled out by hand, taken from older development tasks; a pre-run check that knows field names (`precheck7.py`).
+- **`text_v7` only:** the general step. Say the path, `move_along(r, along_track(...))`, `move_along(r, about_hinge(...))`, `place_upright(...)`; the library searches grasp, lean and way out for
+  the whole path. With a third example, the same drawer with the step.
+- The document of `text_v7` is about 3,300 characters longer (42.5k against 39.2k), so it leaves a little less room for traces in a request.
+
+### My programs on v7 [M]
+GATES_TABLE
+
+Development scenes: v7 was tuned on them. Fresh scenes: run once after the freeze. Examples in the documents, 20 development scenes each: 20, 18 and 19 of 20.
