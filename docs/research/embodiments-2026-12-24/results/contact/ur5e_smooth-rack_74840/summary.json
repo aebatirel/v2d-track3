@@ -1,0 +1,25 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "changed5",
+ "task": "rack",
+ "n": 10,
+ "successes": 9,
+ "wilson95": [
+  0.5958,
+  0.9821
+ ],
+ "failures": {
+  "dropped": 1
+ },
+ "sim_time_s_median": 17.66,
+ "wall_s_total": 42.5,
+ "seed0": 74840,
+ "program": "programs5/rack.py",
+ "sha256_16": {
+  "program": "a5b60843987a76e6",
+  "lib5": "4743959de7992c54",
+  "layer": "bec60a54af7de470",
+  "twofinger": "a86671fd9ff7ec85"
+ },
+ "noslip": "kit"
+}

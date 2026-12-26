@@ -40,7 +40,8 @@
 - [M] **Gentle grip for dishes** (owner: "Add gentle grip force"; 0d9e85b): plates and cups at 6 N per finger instead of 20; typical peak 14 N instead of 48. Franka rack **18/20** (first gate 16/20), pour 20/20, mug 19/20, other tasks and
   robots 9-10 of 10. `lib_changed4/` change 9, new robot calls `grip_limit`, `push_until`. Breakage is still not simulated.
 - For library v6: a force per part; stop on contact when setting down or approaching; look after a slip before giving up.
-- Next (owner's call): make the hand stop when it hits the rack (two misses, up to 384 N); or stop here.
+- [M] **Stop on contact** (owner's request; 583e058): Franka rack **19/20**, hardest push on the rack **22 N** (384 before). `lib_changed5/` change 10, first gate. Only the rack's second grip has it; other moves do not. SO-101 10/10, UR5e 9/10.
+- Next (owner's call): the same stop for every move that goes down or in; the driverstand's last misses; or hand the changes to library v6.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

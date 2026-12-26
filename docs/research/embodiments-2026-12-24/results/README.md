@@ -400,3 +400,20 @@ Library `lib_changed4/` (change 9), programs unchanged. `pick_for` tells the han
 - What it took besides the lower force: set the plate down until it is felt to stand (it had been pressed with 33-65 N), approach the wall until 3 N are felt (`push_until`), and look after a slip before giving up: in all four misses of the first gate the plate already leaned where it should.
 - The two misses: the second grip did not catch the brim, and the hand pushed against the rack or the plates in it with 97 and 384 N. **Not solved**: the hand does not yet stop when it hits something there.
 - **Still not shown:** that a real plate survives. The simulated one cannot flex, chip or break; 6 N was chosen because the plate holds from 4 N up (12/12), not from a plate's strength. The force signal at the wrist is noise-free here.
+
+# Stop on contact (2026-12-26, simulation, CPU, $0; PLAN amendment 10)
+
+**The hand now stops when it touches the rack: at most 22 N on 20 fresh scenes, against up to 384 N before. Success 19/20.** [M] H22 holds at the first gate (583e058, `results/contact`, seeds 74840-74859). Library `lib_changed5/` (change 10), program unchanged.
+
+| Franka, rack, 20 fresh scenes each | success | robot's hardest push on the rack or the plates in it | scenes over 40 N |
+|---|---|---|---|
+| 20 N grip (`panda_rack`) | 19/20 | 198 N | 1 |
+| gentle, first gate (`gentle`) | 16/20 | 304 N | 2 |
+| gentle, second gate (`gentle2`) | 18/20 | 384 N | 2 |
+| **stop on contact (`contact`)** | **19/20** | **22 N** | **0** |
+
+- How: the second grip goes in at 2 cm/s, stops when the wrist feels 5 N in any direction, goes back at once, and tries another angle (up to four). The gap in the rack is now chosen together with the angle, and the hand may be up to 30 deg more upright than the plate.
+- It touched something in 4 of 20 scenes and still finished in 3 of them; the miss (74843) touched three times. Finger on plate: 6 N steady, median peak 13 N, one scene over 30 N (35 N).
+- Slower: 34.5 s of simulated time (30.9 before). Controls: SO-101 10/10, UR5e 9/10; both have no such call and use their old grip.
+- The forces come from a second run of the same scenes with the same code: a wrong range in the gate script had skipped them. The success numbers are from the gate run.
+- **Only this one approach stops on contact.** Other moves, other tasks and the arm above the wrist do not. The wrist force is noise-free here; a real one needs a higher threshold or filtering, not tested.

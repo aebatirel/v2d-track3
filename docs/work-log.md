@@ -6180,3 +6180,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **Gentle grip** (owner: "Add gentle grip force"; PLAN amendment 9). `lib_changed4/` change 9. Gate 1 (920ebdf) rack 16/20: H21 failed; gate 2 (0d9e85b) rack 18/20, forces as asked: H21 holds. Falsified: pushing the plate's foot. A push into the
   wall without force sensing put about 100 N on the plate; replaced. Seeds: 74800-839, 70800-819, 73800-819, 71/72/75/76/77800-809, 70930-939.
+
+- **Stop on contact** (PLAN amendment 10). `lib_changed5/` change 10. Development 53/54, gate 583e058: Franka rack 19/20, hardest push 22 N; H22 holds. Mistake: the gate script's scene range for the force run was empty; run again afterwards on the same scenes, code unchanged. Seeds 74840-859.
