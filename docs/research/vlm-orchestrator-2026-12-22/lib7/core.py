@@ -153,6 +153,12 @@ class Part:
                         'scene.find(kind) for one')
 
     def __getattr__(self, k):                 # only for names that are not attributes
+        d = object.__getattribute__(self, '__dict__')
+        if not k.startswith('_') and 'kind' in d:
+            k_ = 'base_top' if k == 'plate_top' else k                  # v7: lid.base_top, block.corners, tray.floor: a field of its one record that has it
+            got = [rec[k_] for f in ('knob', 'box', 'inside', 'rim', 'disc', 'board', 'rack', 'rod') for rec in [d.get(f)] if rec is not None and k_ in rec]
+            if len(got) == 1:
+                return got[0]
         raise AttributeError(f"a Part has no attribute '{k}'. Every Part has: {', '.join(PART_FIELDS)} "
                              f"(None where it does not apply)")
 
@@ -502,6 +508,8 @@ def _rod(o):
         return None
     n, high = len(tops), float(np.nanpercentile(tops, 75))
     m = max(n // 6, 2)
+    if not np.isfinite(tops[:m]).any() or not np.isfinite(tops[-m:]).any():
+        return None                                                   # a gap at one end: not one long part
     if np.nanmean(tops[:m]) < np.nanmean(tops[-m:]):                  # the low end is the thin one: call it b
         u, s, tops, e = -u, -s, tops[::-1], -(e[::-1] + 0.003)
     low = [i for i in range(n // 2, n) if tops[i] < high - max(0.003, 0.12 * high)]

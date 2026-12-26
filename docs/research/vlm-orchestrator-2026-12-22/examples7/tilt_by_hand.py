@@ -8,6 +8,7 @@ def run(r, sk):
         if len(cups) < 2:
             return s.fail('perception', cups=len(cups))
         src, dst = cups[:2]
+# [doc
     start = src.center - src.radius * radial(src.center)               # xy of the lip while the cup stands: its rim's point nearest the base
     spout = np.r_[dst.center + 0.6 * dst.radius * radial(dst.center), dst.top + 0.025]        # the lip goes here: over the other cup
     phi = np.arctan2(src.center[1], src.center[0])                     # the direction from the base to the cup
@@ -50,6 +51,7 @@ def run(r, sk):
         r.move_line(*at(0.0), T=1.0)                                   # to where the motion starts (straight up)
         ok, worst = r.follow(lambda u: at(u)[0], lambda u: at(u)[1], T=8.0, w_rot=0.5)
         s.note(followed=ok, worst_mm=1000 * worst)
+# doc]
     with step(r, 'put back') as s:
         why = put(r, held, place_at(src.center))
         if why:

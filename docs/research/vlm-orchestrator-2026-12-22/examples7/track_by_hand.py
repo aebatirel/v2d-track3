@@ -2,6 +2,7 @@
 from lib7 import *
 
 
+# [doc
 def along(r, spot, width, top, floor, d, by, az):
     """Grip what stands at `spot` (xyz), move it by `by` m along the unit vector d (xy), let go and leave. Returns the m moved, or a Why."""
     d = np.r_[d, 0.0]
@@ -32,6 +33,16 @@ def along(r, spot, width, top, floor, d, by, az):
     r.home()
     return moved
 
+# doc]
+
+
+def seen_at(sc, k, moved):
+    """How far the knob k is out now, by the camera (m): letting go can move a drawer by a centimetre. None: not seen."""
+    P = sc.P[(sc.P[:, 2] > k.bottom + 0.001) & (sc.P[:, 2] < k.top + 0.002)]
+    out, side = (P[:, :2] - k.base) @ k.normal, (P[:, :2] - k.base) @ [-k.normal[1], k.normal[0]]
+    tip = out[(abs(side) < 0.02) & (abs(out - moved - k.reach) < 0.025)]
+    return None if len(tip) < 15 else float(np.percentile(tip, 98)) - k.reach
+
 
 def run(r, sk):
     with step(r, 'look') as s:
@@ -45,6 +56,10 @@ def run(r, sk):
         if not knobs:
             return s.fail('perception', knob=False)
         k = knobs[0]
+# [doc
+
+
+# in run(): k = protrusions(cab)[0], cab = the cabinet
     az = np.arctan2(k.normal[0], -k.normal[1])                         # the jaws close along the cabinet's face
     out = k.normal * (k.reach + 0.013) / 2                             # the pads are 16 mm wide: clear of the face, over the knob's tip
     grip = lambda moved: dict(spot=np.r_[k.base + k.normal * moved + out, k.z], width=min(k.width, k.top - k.bottom), top=cab.top + 0.005,
@@ -53,11 +68,13 @@ def run(r, sk):
         moved = along(r, by=0.066, **grip(0.0))
         if isinstance(moved, str):
             return s.fail(moved)
+# doc]
     with step(r, 'marker in') as s:
         sc = see(r)
         mk = sc.get(marker)
-        if mk is None:
-            return s.fail('perception', marker=False)
+        moved = seen_at(sc, k, moved)
+        if mk is None or moved is None:
+            return s.fail('perception', marker=mk is not None, knob=moved is not None)
         inside = k.base - k.normal * 0.006 + k.normal * moved / 2      # the middle of the part of the drawer that is out
         dest = place_at(inside, z=0.010, hover=cab.top + 0.012, clear=[(cab.center, 0.08, cab.top)], orient=('axis', az), open_to=mk.width + 0.006)
         held, why = pick_for(r, mk, dest)
