@@ -547,6 +547,8 @@ def _remember(r, path, after):
         return
     p = path.part
     if path.kind == 'track':
+        if path.under is not None:                                      # v7.1: what a lid slides on is a box
+            st.setdefault('boxes', []).append(np.asarray(path.under[0].center, float)[:2].copy())
         by = (after.at(after.s0) - path.at(path.s0))[:2]
         C._moved(r, p, np.asarray(p.center, float)[:2] + by, 0.0, ref=np.r_[np.asarray(p.center, float)[:2], after.spot.base], z=after.spot.base)
         return

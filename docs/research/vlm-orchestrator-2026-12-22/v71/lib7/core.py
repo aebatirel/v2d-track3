@@ -774,7 +774,7 @@ def _classify(r, o, boards):
                         axis=np.asarray(b['axis'], float)[:2], n=int(b.get('n', base['n'])))
             return Part('board', board=b, **base)
     rk = _rack(o)
-    if rk is not None and not _box_with_things(o):
+    if rk is not None and not _box_with_things(o) and not _was_shut(r, base['center']):
         base['center'] = np.asarray(rk['center'], float)
         base['top'] = float(rk['wall_top'])
         base['axis'] = np.asarray(rk['u'], float)
@@ -925,6 +925,11 @@ def _open_box(o):
     bx.update(inner=np.asarray(bx['size']) - 2 * wall, wall=wall,
               floor=float(np.percentile(low[:, 2], 30)) if cov > 0.5 else None)
     return bx
+
+
+def _was_shut(r, xy):
+    """v7.1: a lid was slid off the thing that stands here: it is a box, however its walls and what lies in it look this time, and no rack."""
+    return any(np.linalg.norm(np.asarray(xy, float)[:2] - c) < 0.04 for c in (_state(r) or {}).get('boxes', ()))
 
 
 def _box_with_things(o):
