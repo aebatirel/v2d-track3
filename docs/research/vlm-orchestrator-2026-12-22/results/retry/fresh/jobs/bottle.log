@@ -1,0 +1,123 @@
+library: v71/lib7/__init__.py retries: 3 check: None
+seed 85700: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.5 bottle_z_mm -0.0 cube_off_mm 149.7 sim_time_s 21.82
+seed 85702: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.1 bottle_z_mm -0.0 cube_off_mm 146.3 sim_time_s 20.96
+seed 85703: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.8 bottle_z_mm -0.0 cube_off_mm 138.9 sim_time_s 21.63
+seed 85701: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.5 bottle_z_mm -0.0 cube_off_mm 130.2 sim_time_s 22.43
+seed 85704: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.1 bottle_z_mm -0.0 cube_off_mm 148.3 sim_time_s 20.16
+seed 85706: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.1 bottle_z_mm -0.0 cube_off_mm 137.9 sim_time_s 22.02
+seed 85707: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.6 bottle_z_mm -0.0 cube_off_mm 162.2 sim_time_s 21.64
+seed 85705: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.6 bottle_z_mm -0.0 cube_off_mm 143.4 sim_time_s 21.26
+seed 85711: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.5 bottle_z_mm -0.0 cube_off_mm 78.9 sim_time_s 20.56
+seed 85710: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.3 bottle_z_mm -0.0 cube_off_mm 77.4 sim_time_s 20.13
+seed 85708: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.2 bottle_z_mm -0.0 cube_off_mm 128.7 sim_time_s 22.1
+seed 85709: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.9 bottle_z_mm -0.0 cube_off_mm 123.0 sim_time_s 22.78
+seed 85712: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.3 bottle_z_mm -0.0 cube_off_mm 74.6 sim_time_s 21.71
+seed 85713: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.9 bottle_z_mm -0.0 cube_off_mm 104.0 sim_time_s 21.34
+seed 85715: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.7 bottle_z_mm -0.0 cube_off_mm 126.8 sim_time_s 22.15
+seed 85714: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.9 bottle_z_mm -0.0 cube_off_mm 121.3 sim_time_s 21.99
+seed 85717: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.6 bottle_z_mm -0.0 cube_off_mm 83.1 sim_time_s 21.26
+seed 85716: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.6 bottle_z_mm -0.0 cube_off_mm 107.4 sim_time_s 21.32
+seed 85719: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.8 bottle_z_mm -0.0 cube_off_mm 76.6 sim_time_s 20.74
+seed 85718: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.3 bottle_z_mm -0.0 cube_off_mm 113.1 sim_time_s 21.93
+seed 85720: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 144.2 sim_time_s 21.24
+seed 85722: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.5 bottle_z_mm -0.0 cube_off_mm 92.3 sim_time_s 20.22
+seed 85721: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.3 bottle_z_mm -0.0 cube_off_mm 129.5 sim_time_s 20.57
+seed 85723: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.0 bottle_z_mm -0.0 cube_off_mm 93.5 sim_time_s 22.49
+seed 85724: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 96.7 sim_time_s 21.11
+seed 85725: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.1 bottle_z_mm -0.0 cube_off_mm 130.4 sim_time_s 21.67
+seed 85726: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.2 bottle_z_mm -0.0 cube_off_mm 147.2 sim_time_s 21.85
+seed 85727: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.1 bottle_z_mm -0.0 cube_off_mm 141.6 sim_time_s 22.19
+seed 85728: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.0 bottle_z_mm -0.0 cube_off_mm 136.8 sim_time_s 21.57
+seed 85729: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.7 bottle_z_mm -0.0 cube_off_mm 73.3 sim_time_s 22.35
+seed 85730: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.9 bottle_z_mm -0.0 cube_off_mm 149.9 sim_time_s 21.6
+seed 85731: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.6 bottle_z_mm -0.0 cube_off_mm 158.2 sim_time_s 22.21
+seed 85732: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.7 bottle_z_mm -0.0 cube_off_mm 98.9 sim_time_s 20.62
+seed 85733: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.1 bottle_z_mm -0.0 cube_off_mm 109.3 sim_time_s 21.19
+seed 85734: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.8 bottle_z_mm -0.0 cube_off_mm 119.7 sim_time_s 21.24
+seed 85735: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.3 bottle_z_mm -0.0 cube_off_mm 104.2 sim_time_s 20.94
+seed 85736: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.0 bottle_z_mm -0.0 cube_off_mm 145.1 sim_time_s 21.55
+seed 85737: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.7 bottle_z_mm -0.0 cube_off_mm 122.5 sim_time_s 21.29
+seed 85738: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.8 bottle_z_mm -0.0 cube_off_mm 110.5 sim_time_s 21.22
+seed 85739: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.1 bottle_z_mm -0.0 cube_off_mm 151.8 sim_time_s 21.37
+seed 85740: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.6 bottle_z_mm -0.0 cube_off_mm 103.2 sim_time_s 21.87
+seed 85741: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.3 bottle_z_mm -0.0 cube_off_mm 111.4 sim_time_s 21.34
+seed 85742: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.7 bottle_z_mm -0.0 cube_off_mm 104.3 sim_time_s 21.76
+seed 85743: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.9 bottle_z_mm -0.0 cube_off_mm 139.3 sim_time_s 20.7
+seed 85744: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 117.4 sim_time_s 20.83
+seed 85745: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.2 bottle_z_mm -0.0 cube_off_mm 88.4 sim_time_s 21.2
+seed 85746: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.9 bottle_z_mm -0.0 cube_off_mm 146.2 sim_time_s 21.42
+seed 85747: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.1 bottle_z_mm -0.0 cube_off_mm 110.5 sim_time_s 20.7
+seed 85748: OK  bottle_tilt_deg 0.0 bottle_off_mm 8.3 bottle_z_mm -0.0 cube_off_mm 85.6 sim_time_s 20.58
+seed 85749: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.3 bottle_z_mm -0.0 cube_off_mm 107.1 sim_time_s 21.27
+seed 85750: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.1 bottle_z_mm -0.0 cube_off_mm 76.7 sim_time_s 20.39
+seed 85751: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.0 bottle_z_mm -0.0 cube_off_mm 142.8 sim_time_s 21.7
+seed 85752: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.1 bottle_z_mm -0.0 cube_off_mm 76.7 sim_time_s 20.27
+seed 85753: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.4 bottle_z_mm -0.0 cube_off_mm 95.4 sim_time_s 22.29
+seed 85754: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.4 bottle_z_mm -0.0 cube_off_mm 150.4 sim_time_s 21.74
+seed 85755: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.0 bottle_z_mm -0.0 cube_off_mm 127.8 sim_time_s 21.37
+seed 85756: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 134.8 sim_time_s 20.3
+seed 85757: OK  bottle_tilt_deg 0.0 bottle_off_mm 7.1 bottle_z_mm -0.0 cube_off_mm 148.7 sim_time_s 21.43
+seed 85758: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.7 bottle_z_mm -0.0 cube_off_mm 143.7 sim_time_s 21.51
+seed 85760: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.6 bottle_z_mm -0.0 cube_off_mm 160.1 sim_time_s 21.54
+seed 85759: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.3 bottle_z_mm -0.0 cube_off_mm 139.1 sim_time_s 21.58
+seed 85761: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.8 bottle_z_mm -0.0 cube_off_mm 92.4 sim_time_s 20.76
+seed 85762: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.2 bottle_z_mm -0.0 cube_off_mm 75.7 sim_time_s 21.1
+seed 85764: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.9 bottle_z_mm -0.0 cube_off_mm 95.1 sim_time_s 20.16
+seed 85763: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.8 bottle_z_mm -0.0 cube_off_mm 126.9 sim_time_s 22.14
+seed 85765: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 118.1 sim_time_s 20.83
+seed 85766: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.1 bottle_z_mm -0.0 cube_off_mm 84.9 sim_time_s 20.53
+seed 85768: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.4 bottle_z_mm -0.0 cube_off_mm 68.6 sim_time_s 20.66
+seed 85767: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.2 bottle_z_mm -0.0 cube_off_mm 146.7 sim_time_s 21.02
+seed 85769: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.9 bottle_z_mm -0.0 cube_off_mm 136.4 sim_time_s 21.95
+seed 85770: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.1 bottle_z_mm -0.0 cube_off_mm 113.8 sim_time_s 21.24
+seed 85772: OK  bottle_tilt_deg 0.0 bottle_off_mm 0.3 bottle_z_mm -0.0 cube_off_mm 89.7 sim_time_s 20.15
+seed 85771: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.1 bottle_z_mm -0.0 cube_off_mm 102.7 sim_time_s 21.33
+seed 85773: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.8 bottle_z_mm -0.0 cube_off_mm 159.1 sim_time_s 20.49
+seed 85774: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.4 bottle_z_mm -0.0 cube_off_mm 136.7 sim_time_s 21.86
+seed 85775: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.6 bottle_z_mm -0.0 cube_off_mm 98.5 sim_time_s 21.66
+seed 85776: OK  bottle_tilt_deg 0.0 bottle_off_mm 6.2 bottle_z_mm -0.0 cube_off_mm 96.5 sim_time_s 20.47
+seed 85777: OK  bottle_tilt_deg 0.0 bottle_off_mm 6.1 bottle_z_mm -0.0 cube_off_mm 129.3 sim_time_s 21.82
+seed 85778: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.0 bottle_z_mm -0.0 cube_off_mm 123.1 sim_time_s 21.53
+seed 85779: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.0 bottle_z_mm -0.0 cube_off_mm 132.9 sim_time_s 20.84
+seed 85780: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.3 bottle_z_mm -0.0 cube_off_mm 86.5 sim_time_s 21.33
+seed 85781: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.5 bottle_z_mm -0.0 cube_off_mm 143.8 sim_time_s 22.04
+seed 85782: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.1 bottle_z_mm -0.0 cube_off_mm 150.4 sim_time_s 21.8
+seed 85783: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.6 bottle_z_mm -0.0 cube_off_mm 148.7 sim_time_s 20.68
+seed 85784: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.2 bottle_z_mm -0.0 cube_off_mm 145.9 sim_time_s 20.83
+seed 85785: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.9 bottle_z_mm -0.0 cube_off_mm 123.0 sim_time_s 21.36
+seed 85786: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.6 bottle_z_mm -0.0 cube_off_mm 140.4 sim_time_s 21.58
+seed 85788: OK  bottle_tilt_deg 0.0 bottle_off_mm 4.1 bottle_z_mm -0.0 cube_off_mm 83.1 sim_time_s 19.61
+seed 85787: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.2 bottle_z_mm -0.0 cube_off_mm 106.4 sim_time_s 21.63
+seed 85789: OK  bottle_tilt_deg 0.0 bottle_off_mm 8.0 bottle_z_mm -0.0 cube_off_mm 150.3 sim_time_s 21.09
+seed 85790: OK  bottle_tilt_deg 0.0 bottle_off_mm 6.1 bottle_z_mm -0.0 cube_off_mm 138.3 sim_time_s 20.35
+seed 85791: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.9 bottle_z_mm -0.0 cube_off_mm 81.5 sim_time_s 21.13
+seed 85792: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.2 bottle_z_mm -0.0 cube_off_mm 129.6 sim_time_s 21.43
+seed 85793: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.4 bottle_z_mm -0.0 cube_off_mm 132.4 sim_time_s 20.81
+seed 85794: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.7 bottle_z_mm -0.0 cube_off_mm 161.6 sim_time_s 21.87
+seed 85795: OK  bottle_tilt_deg 0.0 bottle_off_mm 3.3 bottle_z_mm -0.0 cube_off_mm 156.1 sim_time_s 21.4
+seed 85796: OK  bottle_tilt_deg 0.0 bottle_off_mm 6.1 bottle_z_mm -0.0 cube_off_mm 86.8 sim_time_s 20.54
+seed 85797: OK  bottle_tilt_deg 0.0 bottle_off_mm 5.0 bottle_z_mm -0.0 cube_off_mm 155.6 sim_time_s 20.31
+seed 85798: OK  bottle_tilt_deg 0.0 bottle_off_mm 2.9 bottle_z_mm -0.0 cube_off_mm 132.6 sim_time_s 21.28
+seed 85799: OK  bottle_tilt_deg 0.0 bottle_off_mm 1.7 bottle_z_mm -0.0 cube_off_mm 140.6 sim_time_s 21.6
+{
+ "n": 100,
+ "successes": 100,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.963,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 183.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/bottle.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs_jobs/bottle.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 85700
+ }
+}
