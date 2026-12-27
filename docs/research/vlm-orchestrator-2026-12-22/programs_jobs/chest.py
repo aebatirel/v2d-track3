@@ -42,8 +42,12 @@ def put_cube(w):
     if why:
         return why
     w.put_in = False
-    if not is_open(w):
-        res, why = move_along(w.r, about_hinge(w.sc.get(w.lid) or w.lid, np.radians(70 + 15 * (w.tried % 2)), side='far'))
+    if w.tried and w.sc.find('tray') is None and w.back is not None:      # half open: the chest cannot be seen. Shut it and open it again
+        move_along(w.r, w.back, hold='press')
+        w.back = None
+        w.look()
+    if not is_open(w) or w.sc.find('tray') is None:
+        res, why = move_along(w.r, about_hinge(w.sc.find('lid') or w.lid, np.radians(70 + 15 * (w.tried % 2)), side='far'))
         if res is None:
             return why
         w.back, w.sc = res.back, res.scene

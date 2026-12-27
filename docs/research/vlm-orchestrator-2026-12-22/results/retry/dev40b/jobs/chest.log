@@ -1,0 +1,65 @@
+library: v71/lib7/__init__.py retries: 3 check: None
+seed 84602: OK  block_in True lid_deg -0.4 sim_time_s 29.58
+seed 84601: OK  block_in True lid_deg -0.3 sim_time_s 30.48
+seed 84603: OK  block_in True lid_deg -0.3 sim_time_s 29.58
+seed 84600: OK  block_in True lid_deg -0.3 sim_time_s 30.39
+seed 84604: OK  block_in True lid_deg -0.3 sim_time_s 28.88
+seed 84605: OK  block_in True lid_deg -0.3 sim_time_s 29.04
+seed 84607: OK  block_in True lid_deg -0.4 sim_time_s 29.55
+seed 84606: OK  block_in True lid_deg -0.3 sim_time_s 29.88
+seed 84610: OK  block_in True lid_deg -0.3 sim_time_s 29.33
+seed 84609: OK  block_in True lid_deg -0.3 sim_time_s 28.47
+seed 84608: OK  block_in True lid_deg -0.3 sim_time_s 30.51
+seed 84611: OK  block_in True lid_deg -0.3 sim_time_s 29.78
+seed 84612: OK  block_in True lid_deg -0.3 sim_time_s 30.08
+seed 84614: OK  block_in True lid_deg -0.4 sim_time_s 30.2
+seed 84615: OK  block_in True lid_deg -0.4 sim_time_s 29.17
+seed 84613: OK  block_in True lid_deg -0.4 sim_time_s 29.78
+seed 84616: OK  block_in True lid_deg -0.3 sim_time_s 30.05
+seed 84617: OK  block_in True lid_deg -0.3 sim_time_s 31.13
+seed 84618: OK  block_in True lid_deg -0.3 sim_time_s 30.51
+seed 84619: OK  block_in True lid_deg -0.3 sim_time_s 30.48
+seed 84620: OK  block_in True lid_deg -0.3 sim_time_s 28.61
+seed 84622: OK  block_in True lid_deg -0.3 sim_time_s 30.68
+seed 84621: OK  block_in True lid_deg -0.4 sim_time_s 30.13
+seed 84623: OK  block_in True lid_deg -0.3 sim_time_s 35.02
+seed 84626: OK  block_in True lid_deg -0.3 sim_time_s 30.25
+seed 84625: OK  block_in True lid_deg -0.3 sim_time_s 30.36
+seed 84624: OK  block_in True lid_deg -0.3 sim_time_s 30.29
+seed 84627: OK  block_in True lid_deg -0.4 sim_time_s 28.54
+seed 84629: OK  block_in True lid_deg -0.4 sim_time_s 28.1
+seed 84630: OK  block_in True lid_deg -0.3 sim_time_s 28.97
+seed 84628: OK  block_in True lid_deg -0.3 sim_time_s 31.54
+seed 84631: OK  block_in True lid_deg -0.3 sim_time_s 30.36
+seed 84632: OK  block_in True lid_deg -0.3 sim_time_s 29.07
+seed 84634: OK  block_in True lid_deg -0.3 sim_time_s 29.64
+seed 84633: OK  block_in True lid_deg -0.3 sim_time_s 29.34
+seed 84635: OK  block_in True lid_deg -0.3 sim_time_s 27.94
+seed 84637: crash  block_in None lid_deg None sim_time_s None
+seed 84636: OK  block_in True lid_deg -0.3 sim_time_s 30.83
+seed 84638: OK  block_in True lid_deg -0.3 sim_time_s 31.03
+seed 84639: OK  block_in True lid_deg -0.3 sim_time_s 29.85
+{
+ "n": 40,
+ "successes": 39,
+ "success_rate": 0.975,
+ "wilson95": [
+  0.8712,
+  0.9956
+ ],
+ "failures": {
+  "crash": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 117.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs_jobs/chest.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 84600
+ }
+}
