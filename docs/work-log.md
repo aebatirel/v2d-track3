@@ -6727,3 +6727,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Frozen: `results/retry/freeze.sha256` (`bash freeze10.sh check`). `judge10.py` holds the rules for H32-H34 and was written and committed before any fresh scene was run. "Failures removed" is net: a scene that
   is lost counts against the option.
 - Started, once: `WORK=<scratch> SAVE=1 bash retry10.sh results/retry/fresh 700 "v71:0 v71:3 jobs v7:0 v7:3"`: scenes +700..799, 100 per program, 2700 in all, this container, nothing rented.
+
+## 2026-12-27 09:35 UTC — Report from the session on other arms: contact reflex with sensor noise (not checked here)
+- Branch `claude/embodiments-ur5e` at 3d05d5b, its `results/README.md`, last section; simulation. Franka, 14 tasks x 20 fresh scenes: 274 of 280 with realistic joint torque error, 274 of 280 without, each task at
+  18 of 20 or better, hardest push 53 N (50 ms average). The margin is thin: at twice the noise 245 of 280 with the rack at 0 of 20, at four times 164 of 280. It needed two changes in the robot layer (a touch
+  is a sudden change of force; slower for 0.6 s after a touch); libraries and programs unchanged.
+- Nothing changes here: v7.1 is frozen and its fresh scenes are running.
