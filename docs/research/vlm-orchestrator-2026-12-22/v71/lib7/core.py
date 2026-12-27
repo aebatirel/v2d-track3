@@ -1516,6 +1516,13 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
     - disc (v4): a flat round part (top under 3 cm, 6-17 cm across, a round outline), e.g. a plate or a saucer.
     v4: the robot's own points are dropped first (when the arm is folded at home). Things that do not reach down
     to the table are skipped. Scene.P_all keeps every point seen (above z_cut too), without the robot's."""
+    st = _state(r)                                       # v7.1: nothing has moved since the last look (no time has passed): the same scene
+    if st is not None and st.get('scene') is not None and abs(float(r.t) - st['t']) < 1e-6 and st['scene'][0] == (tuple(roi), z_cut):
+        r.log('see', n=len(st['scene'][1].parts), same_as_before=True)
+        old = st['scene'][1]
+        sc = Scene(list(old.parts), old.P, old.rgb)
+        sc.P_all = old.P_all
+        return sc
     rgb, P = r.look(roi)
     P, n_robot = drop_robot(r, P)
     P_all = P
@@ -1590,6 +1597,8 @@ def see(r, roi=VIEW, z_cut=Z_CUT, show=True):
         r.show(rgb, polys=polys, texts=texts)
     sc = Scene(parts, P, rgb)
     sc.P_all = P_all
+    if _state(r) is not None:
+        _state(r)['scene'] = ((tuple(roi), z_cut), sc)
     return sc
 
 
@@ -1669,7 +1678,8 @@ def _match_ids(r, parts):
     mv = st.pop('moved', None)
     if mv is not None:                     # the part put() set down last: the highest part at its target now
         pid, xy = mv
-        near = [i for i, p in enumerate(parts) if np.linalg.norm(np.asarray(p.center) - xy) < 0.03]
+        near = [i for i, p in enumerate(parts) if np.linalg.norm(np.asarray(p.center) - xy) < 0.03 and p.open is None
+                and not (p.kind == 'tray' and any(q.open is not None for q in parts))]      # v7.1: not the open lid over it, nor its box
         if near:
             i = max(near, key=lambda i: parts[i].top)
             parts[i].id = pid

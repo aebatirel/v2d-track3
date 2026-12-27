@@ -9,7 +9,7 @@
 4. if that does not get any further, the next try starts from nothing: no record, the scene as it is now.
 It ends when the program ends without a failure and `check` agrees, or after `tries` runs; then the last failure is returned.
 
-check(r, sc, first) -> None (done) or a short label: the goal as the camera sees it; r is the robot, sc a new look, first the look at the start.
+check(r, sc, first) -> None (done), a short label, or (label, part) if one part is out of place: the goal as the camera sees it; r is the robot, sc a new look, first the look at the start.
 Without it only failures that the program reports, and actions that came undone, are noticed.
 
 **work(r, jobs, tries, ...)** is the same idea for new programs: jobs with a `done` test each, done in order until all of them hold.
@@ -26,7 +26,7 @@ COMMITS = ('put', 'move_along', 'push', 'turn', 'slide', 'pour_into', 'let_go') 
 QUIET = ('log', 'report', 'show', 'checkpoint')
 PUT_OFF, PUT_TOP = 0.009, 0.010          # m: a part this far from where it was put (or from the height it should have there) has come away from it
 TRACK_OFF = 0.004                        # m: ... on its track, from where it was left
-SAME = 0.015                             # m: matched by its place, if its id is new
+NEAR = 0.03                              # m: matched by its place, if its id is new
 
 
 class _Differs(Exception):
@@ -61,6 +61,12 @@ def _ok(name, out):
     if isinstance(out, tuple) and len(out) == 2:
         return out[0] is not None
     return out is not False
+
+
+def fold_if_out(r):
+    """Fold the arm, if it is not folded already (then nothing moves, and the last look still holds)."""
+    if np.abs(np.asarray(r.q, float)[:5] - np.asarray(C.ARM_HOME, float)[:5]).max() > 0.05:
+        C.fold(r)
 
 
 class Keeper:
@@ -110,8 +116,8 @@ class Keeper:
         return None
 
     # ------------------------------------------------------------------ which actions still hold
-    def judge(self, sc):
-        """Mark the recorded calls to be answered from the record: those up to a completed action that still holds. Returns the names of the
+    def judge(self, sc, wrong=None):
+        """wrong: a Part that the goal check found out of place: the action that put it there does not hold. Mark the recorded calls to be answered from the record: those up to a completed action that still holds. Returns the names of the
         completed actions that came undone."""
         undone, last, start = [], {}, 0
         for k, e in enumerate(self.rec):
@@ -124,6 +130,8 @@ class Keeper:
             off = None
             if e.get('holds') and last[e['holds'][0]] == k:
                 off = self.away(sc, e['holds'])
+                if wrong is not None and e['holds'][1] == 'at' and (wrong.id == e['holds'][0] or np.linalg.norm(np.asarray(wrong.center, float)[:2] - e['holds'][2][:2]) < NEAR):
+                    off = off or 'not where the goal wants it'
             for x in self.rec[start:k + 1]:
                 x['skip'] = off is None
             if off is not None:
@@ -136,6 +144,9 @@ class Keeper:
         """In words how far the thing is from where that action left it, or None (it is there, or it cannot be seen)."""
         pid, what, x = holds
         p = sc.get(pid)
+        if p is None and what == 'at':                           # by another name: something as tall, near where it was put
+            near = [q for q in sc.parts if abs(q.top - x[2]) < 0.008 and np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]) < NEAR and q.width < 0.06]
+            p = min(near, key=lambda q: np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]), default=None)
         if p is None:
             return None
         if what == 'at':
@@ -233,7 +244,7 @@ class Keeper:
             r.log('retry_put_down', part=None if part is None else part.id, why=str(why) if why else None)
             if why:
                 C.let_go(r, held, home=False)
-        C.fold(r)
+        fold_if_out(r)
 
     def begin(self, scratch):
         """Get ready for another run: from the record, or (scratch) from nothing."""
@@ -284,7 +295,8 @@ def resume(prog, r, sk, tries=1, check=None, **kw):
             sc = k.sc = C.see(r, show=False)
             k.first = k.first or next((e['out'] for e in k.rec if isinstance(e['out'], Scene)), sc)
             goal = None if out or check is None else check(r, sc, k.first)
-            undone = k.judge(sc)
+            goal, wrong = goal if isinstance(goal, tuple) else (goal, None)
+            undone = k.judge(sc, wrong)
             label = str(out) if out else str(goal) if goal else 'undone' if undone else None
             done = sum(e['commit'] for e in k.rec)
             r.log('retry', run=n, label=label, reported=bool(out), actions_done=done, undone=undone, error=None if err is None else f'{type(err).__name__}: {err}'[:200],
