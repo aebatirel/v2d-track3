@@ -27,8 +27,11 @@ def knob_now(w):
 
 def out_by(w):
     """How far the lid is open (m), as seen now; None if its knob is not seen."""
-    k = knob_now(w)
-    return None if k is None else float((xy(k) - w.home) @ w.u)
+    k, b = knob_now(w), w.sc.get(w.box)
+    if k is None:
+        return None
+    same = b is not None and abs(b.length - w.box.length) < 0.004 and abs(b.width - w.box.width) < 0.004        # shut: has the box itself moved?
+    return float((xy(k) - w.home - (xy(b) - xy(w.box) if same else 0.0)) @ w.u)
 
 
 def on_pedestal(w):
@@ -41,7 +44,7 @@ def on_pedestal(w):
 
 def shut(w):
     s = out_by(w)
-    return s is not None and s < 0.004
+    return s is not None and s < 0.0045
 
 
 def slide_lid(w, by):

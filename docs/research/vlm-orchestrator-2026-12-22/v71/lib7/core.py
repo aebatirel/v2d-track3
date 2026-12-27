@@ -2391,6 +2391,30 @@ def _neighbour_cost(turn, down, here, there, more=None):
     return check
 
 
+SLIP_COST = 3.0            # v7.1: for a grasp like one that slipped (more than any wrist roll costs, less than out of reach)
+
+
+def _slipped(r, held):
+    """v7.1: remember the grasp that let a part slip: the next grasp of the same part near here comes from another side."""
+    st, plan = _state(r), getattr(held, 'plan', None)
+    if st is not None and plan is not None and plan.info.get('part') is not None:
+        st.setdefault('slips', []).append((np.asarray(plan.info['part'].center, float)[:2].copy(), float(plan.az)))
+
+
+def _slip_cost(r, p, check):
+    """v7.1: plan_grasp check: the given one, and a grasp within 25 deg of one that slipped here (within 4 cm) costs more."""
+    st = _state(r)
+    bad = [az for xy, az in (st or {}).get('slips', ()) if np.linalg.norm(xy - np.asarray(p.center, float)[:2]) < 0.04]
+    if not bad:
+        return check
+
+    def with_slips(plan):
+        ok, cost, info = check(plan)
+        n = sum(abs(np.angle(np.exp(1j * (plan.az - a)))) < np.radians(25) for a in bad)
+        return ok, cost + SLIP_COST * n, dict(info, like_slipped=n)
+    return with_slips
+
+
 JAW_WIDEST = 0.074         # m: the widest part the jaws close on with room to come down beside it
 FINGER_UNDER = 0.016       # m: the free height a finger needs to get under a rim (its thickness and the arm's sag)
 
@@ -2560,7 +2584,7 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
                 clear_, extra = float(np.clip(room[0] / 2, 0.003, 0.010)), float(np.clip(room[1] / 2, 0.003, 0.010))
                 short = max(0.0, 0.003 - min(room))
                 plan = plan_grasp(r, c, w, max(top, float(p.on.top)), z=z_, floor=floor, ref=ref, az=a, later=later, clear=clear_, open_extra=extra,
-                                  check=_neighbour_cost(turn, _as_pose(later[-1]), [], there, _face_cost(p) if square else None))
+                                  check=_slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), [], there, _face_cost(p) if square else None)))
                 plan.cost += 200 * short + 20 * max(0.0, 0.010 - min(room)) + (0.2 if attempt % 2 == 1 and j < len(cands) // 2 else 0.0)
                 plan.info['room_mm'] = [round(x * 1000, 1) for x in room]
                 if best is None or plan.cost < best.cost:
@@ -2585,8 +2609,8 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
                 for turn in turns:
                     later = place.poses(p, turn)
                     plan = plan_grasp(r, c, w, top, z=z, floor=floor, ref=ref, az=az_, later=later, flip=attempt % 2 == 1,
-                                      first_ok=False, check=_neighbour_cost(turn, _as_pose(later[-1]), here, there,
-                                                                                  _face_cost(p) if square else None),
+                                      first_ok=False, check=_slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), here, there,
+                                                                                             _face_cost(p) if square else None)),
                                       open_extra=extra)
                     plan._later = [_as_pose(x) for x in later]
                     plan.info = dict(plan.info, turn=turn)
@@ -2704,7 +2728,10 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     For a SlotPlace: carry above the slot turned across, look again, the insertion descent, release, check the
     crossing (and straighten it). Returns None or 'dropped'."""
     if hasattr(place, 'insert'):                         # a slot, a gap, a part stood on its end: the place does it
-        return place.insert(r, held)
+        why = place.insert(r, held)
+        if why == 'dropped':
+            _slipped(r, held)
+        return why
     if isinstance(place, (tuple, list, np.ndarray)) and np.size(place) in (2, 3):      # v7: a bare point
         place = place_at(np.asarray(place, float).ravel()[:2], z=0.0 if np.size(place) == 2 else float(np.ravel(place)[2]))
     if isinstance(place, PourPlan):
@@ -2719,6 +2746,7 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
         place = _replace(place, descent_speed=_num(descent_speed, 'descent_speed', 0.002, 0.2, 'm/s', '0.01-0.05'))
     travel(r, held, np.r_[xy, place.hover], turn=turn, clear=list(place.clear) + _on_the_way(r, held))
     if not check_holding(r, held)['ok']:
+        _slipped(r, held)
         r.log('refusal', what='put', label='dropped', detail='the part was no longer in the jaw after the carry')
         return Why('dropped', 'the part was no longer in the jaw after the carry (it slipped while moving)')
     if place.look:
