@@ -6667,3 +6667,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `drive_m9.py` ended 01:41:18 UTC: 18 sessions counted, 0 aborted; repo a696bdc0 at the start, library d4d47376, `bash freeze9.sh check` and the milestone 8 hashes unchanged at the end.
 - 100 final scenes each (+400..499): text_v7 slidebox 89, 80, 86; chest 88, 80, 70; bottle 99, 99, 99. text_v7x: 0 in all nine. 4.07M tokens in, 0.97M out (price unconfirmed; estimate had been 6-7M in total).
 - H28 holds (87.8), H29 falsified, H30 holds (87.8 points), H31 neither (28 of 201 programs, 14 %). Report: `results/README.md`, "Milestone 9".
+
+## 2026-12-27 08:10 UTC — Retry option: what the development scenes showed (simulation, this container, nothing rented)
+- Baseline, option off, library v7, Gemma's unchanged milestone 9 programs, scenes 89600..89699: slidebox 88, 77, 86 of 100 (`run_trials9.py`, `results/retry/dev_off/`); the chest sets are running.
+- First version (run the program again, skip what is already done): cured missed looks, but not closing the lid (refused the same way each time) and not a block set down off centre (nobody noticed).
+- Closing the lid was a library fault, not bad luck: the point above the knob was 3 to 12 mm out of reach with the hand upright. v7.1 lets the hand lean there: 6 of 7 such scenes solved with the option off.
+- v7.1 tells chest and open lid apart in every look: 48 of 48 looks right (v7: the names changed from look to look in most of 24 scenes).
+- The retry now repairs by itself an action that came undone (picks the block again and sets it down again): 5 of 5 scenes with a block off centre (89610, 89643, 89663, 89664, 89671).
+- Faults of the retry found and corrected on the way: a program started again from nothing on a scene unlike the start tried to grip the box itself (now it stops and says why); the shut lid was
+  taken for the hidden cube (now a thing of another size is not the part); my bottle test called three good scenes bad (the camera sees one side; now measured on the neck, within 2 mm of the truth in 14 scenes).
+- Not curable by a retry: 89620, where the program had pushed the whole box 18 cm away.

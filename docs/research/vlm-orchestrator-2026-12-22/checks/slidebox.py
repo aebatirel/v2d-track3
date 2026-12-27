@@ -11,7 +11,7 @@ def check(r, sc, first):
     ped = max((p for p in first.all('block', exclude=[box, knob0])), key=lambda p: p.n, default=None)
     if ped is not None:
         P = sc.P_all[np.linalg.norm(sc.P_all[:, :2] - xy(ped), axis=1) < 0.045]
-        up, low = P[P[:, 2] > ped.top + 0.022], P[(P[:, 2] > ped.top - 0.006) & (P[:, 2] < ped.top + 0.006)]
+        up = P[P[:, 2] > ped.top + 0.022]
         if len(up) < 40:
             return 'block_not_on_pedestal'
         mid = lambda X: (np.percentile(X[:, :2], 3, axis=0) + np.percentile(X[:, :2], 97, axis=0)) / 2
@@ -21,6 +21,10 @@ def check(r, sc, first):
             b = min(sc.parts, key=lambda p: np.linalg.norm(xy(p) - mid(up)) + abs(p.top - up[:, 2].max()))
             return 'block_off_centre', b
     knob = None if knob0 is None else sc.find('knob', near=knob0, within=0.10) or sc.find('lid', near=knob0, within=0.05)
-    if knob is None:
+    now = sc.get(box)
+    if knob is None or box.box is None:
         return None
-    return 'lid_open' if np.linalg.norm(xy(knob) - xy(knob0)) > 0.0045 else None
+    same = now is not None and now.box is not None and abs(now.length - box.length) < 0.004 and abs(now.width - box.width) < 0.004
+    moved = xy(now) - xy(box) if same else 0.0                    # the box itself may have been moved a little
+    left = abs(float((xy(knob) - xy(knob0) - moved) @ np.asarray(box.box.u, float)[:2]))
+    return 'lid_open' if left > 0.0045 else None

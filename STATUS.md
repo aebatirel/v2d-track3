@@ -1,6 +1,14 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-27 08:10 UTC: retry option being built (owner's request, 2026-12-27)
+- Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, last section (H32-H34).
+- Built, off by default: `keep_going.py` (`--retry N` in `run_trials10.py`: an unchanged program is taken up where it stopped, and an action that came undone is done again by itself),
+  `jobs.py` + `programs_jobs/` (new programs as a list of jobs, each with a camera test "is it done"), `checks/` (goal tests by camera, written by me).
+- Library **v7.1** in `v71/lib7/` (not frozen yet): second look after opening a lid (the fault found in milestone 9), a leaning hand at the edge of the reach, one scene while nothing moves. v7 is untouched.
+- [M] development scenes only so far. Next: whole development set (+600..699), gates on the 15 known tasks, freeze, then once on fresh scenes (+700..799).
+- Milestone 10 (below) still waits for the owner's go-ahead.
+
 ## 2026-12-27 01:50 UTC: milestone 9 done; the next one waits for the owner's go-ahead
 - [M] Simulation, 100 new scenes per session, Gemma 4 31B, 18 sessions, no aborts. **With library v7's general step** (say the path, the library finds the motion): slidebox 89, 80, 86; chest 88, 80, 70;
   bottle 99, 99, 99. **With worked examples alone: 0 in all nine sessions.** Milestone 8: 0 in all 18 on these tasks.

@@ -93,3 +93,35 @@ seed 89690: OK  lid_open_mm -1.2 block_where pedestal block_off_mm 1.7 block_til
 seed 89692: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 1.2 block_tilt_deg 0.0 box_shift_mm 0.4 sim_time_s 26.79
 seed 89693: unreachable  lid_open_mm 78.8 block_where pedestal block_off_mm 3.9 block_tilt_deg 0.0 box_shift_mm 2.4 sim_time_s 17.8
 seed 89694: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 1.1 block_tilt_deg 0.0 box_shift_mm 0.9 sim_time_s 24.86
+seed 89695: OK  lid_open_mm -1.1 block_where pedestal block_off_mm 2.7 block_tilt_deg 0.0 box_shift_mm 3.4 sim_time_s 26.51
+seed 89696: OK  lid_open_mm -0.6 block_where pedestal block_off_mm 1.6 block_tilt_deg 0.0 box_shift_mm 1.5 sim_time_s 25.88
+seed 89698: OK  lid_open_mm -0.9 block_where pedestal block_off_mm 3.7 block_tilt_deg 0.0 box_shift_mm 1.8 sim_time_s 25.37
+seed 89697: OK  lid_open_mm -0.8 block_where pedestal block_off_mm 5.0 block_tilt_deg 0.0 box_shift_mm 1.5 sim_time_s 24.91
+seed 89699: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 2.6 block_tilt_deg 0.0 box_shift_mm 2.0 sim_time_s 25.19
+{
+ "n": 100,
+ "successes": 86,
+ "success_rate": 0.86,
+ "wilson95": [
+  0.7786,
+  0.9147
+ ],
+ "failures": {
+  "unreachable": 9
+ },
+ "other_failures": [
+  "stuck",
+  "too_wide"
+ ],
+ "wall_s_total": 580.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep3/program_8.py",
+  "api": "v2",
+  "time_limit": 60,
+  "wall_limit": 180,
+  "oracle": false,
+  "seed0": 89600
+ }
+}

@@ -21,14 +21,19 @@ def over_coaster(w, z0, z1):
 
 
 def cleared(w):
-    return not setup(w) and (len(over_coaster(w, 0.016, 0.045)) < 40 or stands(w))
+    """No small block on the coaster (the bottle standing there does not count)."""
+    return not setup(w) and (len(over_coaster(w, 0.075, 0.13)) > 30 or len(over_coaster(w, 0.016, 0.045)) < 40)
 
 
 def stands(w):
     if setup(w):
         return False
-    B = over_coaster(w, 0.03, 0.07)
-    return len(over_coaster(w, 0.075, 0.13)) > 30 and np.linalg.norm((B[:, :2].min(0) + B[:, :2].max(0)) / 2 - w.at) < 0.011
+    neck = over_coaster(w, 0.078, 0.13)[:, :2]                      # the camera sees one side only: on the thin neck that shifts the middle least
+    if len(neck) <= 30:
+        return False
+    off = float(np.linalg.norm((np.percentile(neck, 2, axis=0) + np.percentile(neck, 98, axis=0)) / 2 - w.at))
+    w.r.log('stands', off_mm=round(1000 * off, 1))
+    return off < 0.013
 
 
 def lying(w):

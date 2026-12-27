@@ -4,9 +4,12 @@
 1. every call to the library and to the robot is recorded with its answer;
 2. after a failure (the program returns a label, raises an error, or `check` finds the job not done) the arm puts down what it holds, folds
    away and looks;
-3. the program runs again from its first line. An action that was completed and still holds, as far as the camera can tell, is answered from the
+3. an action that came undone (a part put down is not where it was put, a lid not back at its stop) is done again by itself: the same part, the same
+   goal, the library's own choice of grasp;
+4. if the program had stopped, it runs again from its first line. An action that was completed and still holds, as far as the camera can tell, is answered from the
    record and not done a second time. Everything else is live, and the parts the program holds have been brought up to date with the new look;
-4. if that does not get any further, the next try starts from nothing: no record, the scene as it is now.
+5. if that does not get any further and the scene looks like the one at the start (the lid is shut again, the cube lies on the table again), the next
+   run starts from nothing. If it does not, a program written for the start has no business there: it stops and says why.
 It ends when the program ends without a failure and `check` agrees, or after `tries` runs; then the last failure is returned.
 
 check(r, sc, first) -> None (done), a short label, or (label, part) if one part is out of place: the goal as the camera sees it; r is the robot, sc a new look, first the look at the start.
@@ -16,11 +19,12 @@ Without it only failures that the program reports, and actions that came undone,
 
 Only the camera and the arm's own sensors are used. tries=1 is the program as it always ran."""
 import inspect
+from dataclasses import replace
 
 import numpy as np
 from lib7 import core as C
 from lib7 import paths as W
-from lib7.core import Held, Part, Rec, Scene, Why
+from lib7.core import Held, Part, Scene
 
 COMMITS = ('put', 'move_along', 'push', 'turn', 'slide', 'pour_into', 'let_go')      # they change the scene for good; a grasp does not: the part is put down again
 QUIET = ('log', 'report', 'show', 'checkpoint')
@@ -69,6 +73,24 @@ def fold_if_out(r):
         C.fold(r)
 
 
+def size_of(part):
+    """The longest side of a part (m), however it stands."""
+    return float(max(part.length, part.width, part.top - (part.base or 0.0)))
+
+
+def like_start(first, sc):
+    """Does the scene hold the same things as at the start, wherever they are (as many parts, of the same kinds and sizes)?"""
+    a, b = list(first.parts), list(sc.parts)
+    if len(a) != len(b):
+        return False
+    for p in a:
+        q = next((q for q in b if q.kind == p.kind and abs(q.top - p.top) < 0.006 and abs(q.length - p.length) < 0.010 and (q.open is None) == (p.open is None)), None)
+        if q is None:
+            return False
+        b.remove(q)
+    return True
+
+
 class Keeper:
     def __init__(self, r):
         self.r, self.rec, self.old, self.i, self.live, self.keep, self.first = r, [], [], 0, True, {}, None
@@ -108,7 +130,7 @@ class Keeper:
         if name == 'put' and hasattr(a[2], 'xy') and not hasattr(a[2], 'insert'):
             info = a[1].plan.info
             if info.get('part') is not None and info.get('height') is not None:
-                return info['part'].id, 'at', np.r_[np.asarray(info.get('target', a[2].xy), float)[:2], a[2].z + info['height']]
+                return info['part'].id, 'at', np.r_[np.asarray(info.get('target', a[2].xy), float)[:2], a[2].z + info['height'], size_of(info['part'])]
         if name == 'move_along' and out[0].path.kind == 'track' and out[0].path.feature is None:
             return a[1].part.id, 'track', out[0].path
         if name == 'move_along':
@@ -123,6 +145,7 @@ class Keeper:
         for k, e in enumerate(self.rec):
             if e['commit'] and e.get('holds'):
                 last[e['holds'][0]] = k                          # a later action on the same part takes the place of an earlier one
+        self.broken = []
         for k, e in enumerate(self.rec):
             e['skip'] = False
             if not e['commit']:
@@ -136,17 +159,69 @@ class Keeper:
                 x['skip'] = off is None
             if off is not None:
                 undone.append(f"{e['name']}: {off}")
+                self.broken.append(e)
             start = k + 1
         return undone
+
+    @staticmethod
+    def now(sc, holds):
+        """The part an action moved, in this look: by its id, else (one that was put down) something as tall, near where it was put."""
+        pid, what, x = holds
+        p = sc.get(pid)
+        if p is not None and what == 'at' and max(p.length, p.width) > x[3] + 0.010:      # another, larger thing got its number: the part itself is out of sight
+            return None
+        if p is None and what == 'at':
+            near = [q for q in sc.parts if abs(q.top - x[2]) < 0.008 and np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]) < NEAR and q.width < 0.06]
+            p = min(near, key=lambda q: np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]), default=None)
+        return p
+
+    def repair(self, sc):
+        """Do the actions that came undone again, each by itself. Returns how many were done; the others are left to the program."""
+        r, n = self.r, 0
+        for e in self.broken:
+            pid, what, x = e['holds']
+            p, why = self.now(sc, e['holds']), None
+            if p is None:
+                continue
+            if what == 'at':
+                place = e['a'][2]
+                under = [q for q in sc.parts if q.id != p.id and abs(q.top - place.z) < 0.006 and place.z > 0.01 and np.linalg.norm(np.asarray(q.center, float)[:2] - place.xy) < 0.02]
+                xy = np.asarray(place.xy, float)[:2] if not under else np.asarray(under[0].center, float)[:2]      # what it stands on may have moved a little
+                place = replace(place, xy=xy)
+                held, why = C.pick_for(r, p, place)
+                why = C.put(r, held, place) if held is not None else why
+                if not why:
+                    e['holds'] = (p.id, 'at', np.r_[np.asarray(held.plan.info.get('target', xy), float)[:2], place.z + held.plan.info['height'], x[3]])
+                elif held is not None and C.check_holding(r, held)['ok']:
+                    self.put_down(held)
+            elif what == 'track' and x.stop:
+                way = x.moved(0.0)
+                way.s0 = float((np.asarray(p.center, float)[:2] - x.at(0.0)[:2]) @ x.d[:2])
+                way.amount = -way.s0
+                res, why = W.move_along(r, way)
+                if res is not None:
+                    e['holds'] = (pid, 'track', res.path)
+            else:
+                continue
+            fold_if_out(r)
+            r.log('repair', action=e['name'], part=p.id, failed=str(why) if why else None, detail=getattr(why, 'detail', None))
+            n += not why
+            sc = self.sc = C.see(r, show=False)
+        return n
+
+    def put_down(self, held):
+        r, part = self.r, held.plan.info.get('part')
+        place = None if part is None else C.place_aside(r, part)
+        why = 'no place' if place is None else C.put(r, held, place)
+        r.log('retry_put_down', part=None if part is None else part.id, why=str(why) if why else None)
+        if why:
+            C.let_go(r, held, home=False)
 
     @staticmethod
     def away(sc, holds):
         """In words how far the thing is from where that action left it, or None (it is there, or it cannot be seen)."""
         pid, what, x = holds
-        p = sc.get(pid)
-        if p is None and what == 'at':                           # by another name: something as tall, near where it was put
-            near = [q for q in sc.parts if abs(q.top - x[2]) < 0.008 and np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]) < NEAR and q.width < 0.06]
-            p = min(near, key=lambda q: np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]), default=None)
+        p = Keeper.now(sc, holds)
         if p is None:
             return None
         if what == 'at':
@@ -238,13 +313,13 @@ class Keeper:
                 held = e['out'][0]
                 break
         if held is not None and C.check_holding(r, held)['ok']:
-            part = held.plan.info.get('part')
-            place = None if part is None else C.place_aside(r, part)
-            why = 'no place' if place is None else C.put(r, held, C.place_at(place.xy, z=place.z))
-            r.log('retry_put_down', part=None if part is None else part.id, why=str(why) if why else None)
-            if why:
-                C.let_go(r, held, home=False)
+            self.put_down(held)
         fold_if_out(r)
+
+    def close(self):
+        """The run is over. If it stopped while it did a middle action again, what came after that one was done before and stays in the record."""
+        if self.live and self.i < len(self.old):
+            self.rec = list(self.old)
 
     def begin(self, scratch):
         """Get ready for another run: from the record, or (scratch) from nothing."""
@@ -292,6 +367,7 @@ def resume(prog, r, sk, tries=1, check=None, **kw):
             except Exception as e:                               # a program error: another look may give it what it stumbled over
                 out, err = 'crash', e
             k.tidy()
+            k.close()
             sc = k.sc = C.see(r, show=False)
             k.first = k.first or next((e['out'] for e in k.rec if isinstance(e['out'], Scene)), sc)
             goal = None if out or check is None else check(r, sc, k.first)
@@ -308,8 +384,25 @@ def resume(prog, r, sk, tries=1, check=None, **kw):
                 if err is not None and not isinstance(err, _Differs):
                     raise err
                 return out if out else label
+            if undone:
+                fixed = k.repair(sc)
+                if fixed == len(undone) and not out:            # the program had come to its end: is the job done now?
+                    goal = None if check is None else check(r, k.sc, k.first)
+                    goal, wrong = goal if isinstance(goal, tuple) else (goal, None)
+                    undone = k.judge(k.sc, wrong)
+                    if not goal and not undone:
+                        r.log('retry', run=n, label=None, how='repaired')
+                        return None
+                else:
+                    undone = k.judge(k.sc)
             now = (label, done)
-            scratch = now in history or label == 'differs' or (not out and not undone)
+            stuck = now in history or label == 'differs' or (not out and not undone)
+            scratch = stuck and like_start(k.first, k.sc)
+            if stuck and not scratch and (not out or label in ('unreachable', 'too_wide', 'differs')):      # it would only fail the same way again
+                r.log('retry', run=n, label=label, how='gave up: the same again, and the scene is not like the start')
+                if err is not None and not isinstance(err, _Differs):
+                    raise err
+                return out if out else label
             history = [] if scratch else history + [now]
             r.log('retry_from', how='nothing' if scratch else 'the record', kept=0 if scratch else sum(e['commit'] and e['skip'] for e in k.rec))
             k.begin(scratch)
