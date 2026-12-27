@@ -1,0 +1,13 @@
+seed 89101: perception  lid_open_mm -0.9 block_where box block_off_mm 109.9 block_tilt_deg 0.0 box_shift_mm 2.9 sim_time_s 6.99
+seed 89103: perception  lid_open_mm -0.5 block_where box block_off_mm 238.2 block_tilt_deg 0.0 box_shift_mm 7.1 sim_time_s 6.71
+seed 89100: perception  lid_open_mm -0.7 block_where box block_off_mm 129.1 block_tilt_deg 0.0 box_shift_mm 6.1 sim_time_s 7.38
+seed 89104: perception  lid_open_mm -0.6 block_where box block_off_mm 126.1 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 6.98
+seed 89106: perception  lid_open_mm -0.8 block_where box block_off_mm 146.1 block_tilt_deg 0.0 box_shift_mm 5.3 sim_time_s 7.1
+seed 89108: perception  lid_open_mm -0.6 block_where box block_off_mm 124.6 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 7.13
+seed 89102: box_moved  lid_open_mm 82.5 block_where pedestal block_off_mm 9.6 block_tilt_deg 0.0 box_shift_mm 10.4 sim_time_s 26.78
+seed 89105: box_moved  lid_open_mm 58.4 block_where pedestal block_off_mm 13.2 block_tilt_deg 0.0 box_shift_mm 19.6 sim_time_s 20.76
+seed 89107: box_moved  lid_open_mm 51.8 block_where pedestal block_off_mm 5.8 block_tilt_deg 0.0 box_shift_mm 15.1 sim_time_s 22.36
+seed 89111: perception  lid_open_mm -0.5 block_where box block_off_mm 154.3 block_tilt_deg 0.0 box_shift_mm 3.7 sim_time_s 7.33
+seed 89109: box_moved  lid_open_mm 72.9 block_where pedestal block_off_mm 2.6 block_tilt_deg 0.0 box_shift_mm 10.0 sim_time_s 20.74
+seed 89113: box_moved  lid_open_mm 65.7 block_where pedestal block_off_mm 3.4 block_tilt_deg 0.0 box_shift_mm 18.7 sim_time_s 21.33
+seed 89110: box_moved  lid_open_mm 77.5 block_where pedestal block_off_mm 5.9 block_tilt_deg 0.0 box_shift_mm 9.8 sim_time_s 27.6

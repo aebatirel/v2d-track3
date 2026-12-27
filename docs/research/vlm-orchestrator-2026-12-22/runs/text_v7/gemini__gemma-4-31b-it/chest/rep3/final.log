@@ -1,0 +1,5 @@
+seed 84401: unreachable  block_in False lid_deg 93.4 sim_time_s 12.75
+seed 84400: OK  block_in True lid_deg -0.3 sim_time_s 32.4
+seed 84402: OK  block_in True lid_deg -0.3 sim_time_s 32.37
+seed 84403: dropped  block_in False lid_deg -0.3 sim_time_s 34.38
+seed 84404: unreachable  block_in False lid_deg 95.7 sim_time_s 13.45
