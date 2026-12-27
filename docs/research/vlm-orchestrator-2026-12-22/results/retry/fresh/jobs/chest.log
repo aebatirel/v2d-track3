@@ -1,0 +1,125 @@
+library: v71/lib7/__init__.py retries: 3 check: None
+seed 84703: OK  block_in True lid_deg -0.4 sim_time_s 29.37
+seed 84701: OK  block_in True lid_deg -0.3 sim_time_s 29.94
+seed 84700: OK  block_in True lid_deg -0.3 sim_time_s 30.91
+seed 84702: OK  block_in True lid_deg -0.4 sim_time_s 29.64
+seed 84704: OK  block_in True lid_deg -0.3 sim_time_s 29.71
+seed 84705: OK  block_in True lid_deg -0.3 sim_time_s 29.82
+seed 84706: OK  block_in True lid_deg -0.3 sim_time_s 29.36
+seed 84707: OK  block_in True lid_deg -0.3 sim_time_s 29.87
+seed 84708: OK  block_in True lid_deg -0.3 sim_time_s 29.49
+seed 84709: OK  block_in True lid_deg -0.3 sim_time_s 30.23
+seed 84711: OK  block_in True lid_deg -0.4 sim_time_s 29.02
+seed 84710: OK  block_in True lid_deg -0.3 sim_time_s 30.07
+seed 84712: OK  block_in True lid_deg -0.3 sim_time_s 29.96
+seed 84713: OK  block_in True lid_deg -0.3 sim_time_s 30.01
+seed 84714: OK  block_in True lid_deg -0.3 sim_time_s 28.22
+seed 84715: OK  block_in True lid_deg -0.3 sim_time_s 29.52
+seed 84716: OK  block_in True lid_deg -0.4 sim_time_s 28.73
+seed 84717: OK  block_in True lid_deg -0.3 sim_time_s 29.69
+seed 84718: OK  block_in True lid_deg -0.3 sim_time_s 29.98
+seed 84719: OK  block_in True lid_deg -0.3 sim_time_s 31.24
+seed 84720: OK  block_in True lid_deg -0.3 sim_time_s 28.32
+seed 84722: OK  block_in True lid_deg -0.4 sim_time_s 28.92
+seed 84721: OK  block_in True lid_deg -0.3 sim_time_s 30.61
+seed 84723: OK  block_in True lid_deg -0.4 sim_time_s 30.16
+seed 84724: OK  block_in True lid_deg -0.3 sim_time_s 29.44
+seed 84725: OK  block_in True lid_deg -0.3 sim_time_s 30.15
+seed 84726: OK  block_in True lid_deg -0.4 sim_time_s 29.71
+seed 84727: OK  block_in True lid_deg -0.3 sim_time_s 34.89
+seed 84728: OK  block_in True lid_deg -0.3 sim_time_s 29.28
+seed 84729: OK  block_in True lid_deg -0.3 sim_time_s 28.67
+seed 84730: OK  block_in True lid_deg -0.4 sim_time_s 28.04
+seed 84731: OK  block_in True lid_deg -0.4 sim_time_s 28.86
+seed 84732: OK  block_in True lid_deg -0.3 sim_time_s 30.17
+seed 84733: OK  block_in True lid_deg -0.4 sim_time_s 30.56
+seed 84734: OK  block_in True lid_deg -0.3 sim_time_s 30.22
+seed 84735: OK  block_in True lid_deg -0.3 sim_time_s 28.9
+seed 84736: OK  block_in True lid_deg -0.4 sim_time_s 29.51
+seed 84737: OK  block_in True lid_deg -0.3 sim_time_s 28.51
+seed 84738: OK  block_in True lid_deg -0.3 sim_time_s 30.0
+seed 84739: OK  block_in True lid_deg -0.4 sim_time_s 28.49
+seed 84740: OK  block_in True lid_deg -0.3 sim_time_s 30.09
+seed 84742: OK  block_in True lid_deg -0.3 sim_time_s 28.23
+seed 84741: OK  block_in True lid_deg -0.4 sim_time_s 29.92
+seed 84744: OK  block_in True lid_deg -0.4 sim_time_s 29.83
+seed 84746: OK  block_in True lid_deg -0.3 sim_time_s 29.94
+seed 84745: OK  block_in True lid_deg -0.3 sim_time_s 30.17
+seed 84743: perception  block_in False lid_deg 85.9 sim_time_s 65.58
+seed 84747: OK  block_in True lid_deg -0.3 sim_time_s 29.9
+seed 84748: OK  block_in True lid_deg -0.3 sim_time_s 28.91
+seed 84749: OK  block_in True lid_deg -0.3 sim_time_s 30.56
+seed 84750: OK  block_in True lid_deg -0.3 sim_time_s 30.66
+seed 84751: OK  block_in True lid_deg -0.3 sim_time_s 30.4
+seed 84752: OK  block_in True lid_deg -0.4 sim_time_s 30.08
+seed 84753: OK  block_in True lid_deg -0.3 sim_time_s 29.02
+seed 84754: OK  block_in True lid_deg -0.4 sim_time_s 29.57
+seed 84755: OK  block_in True lid_deg -0.3 sim_time_s 28.7
+seed 84756: OK  block_in True lid_deg -0.4 sim_time_s 29.47
+seed 84757: OK  block_in True lid_deg -0.7 sim_time_s 42.66
+seed 84758: OK  block_in True lid_deg -0.3 sim_time_s 30.49
+seed 84759: OK  block_in True lid_deg -0.3 sim_time_s 30.66
+seed 84760: OK  block_in True lid_deg -0.3 sim_time_s 27.99
+seed 84761: OK  block_in True lid_deg -0.3 sim_time_s 30.3
+seed 84762: OK  block_in True lid_deg -0.7 sim_time_s 29.94
+seed 84763: OK  block_in True lid_deg -0.3 sim_time_s 30.12
+seed 84764: OK  block_in True lid_deg -0.4 sim_time_s 29.11
+seed 84765: OK  block_in True lid_deg -0.3 sim_time_s 29.54
+seed 84766: OK  block_in True lid_deg -0.3 sim_time_s 28.96
+seed 84767: OK  block_in True lid_deg -0.3 sim_time_s 29.97
+seed 84768: OK  block_in True lid_deg -0.3 sim_time_s 30.0
+seed 84769: OK  block_in True lid_deg -0.3 sim_time_s 28.84
+seed 84770: OK  block_in True lid_deg -0.3 sim_time_s 29.02
+seed 84771: OK  block_in True lid_deg -0.3 sim_time_s 30.68
+seed 84772: OK  block_in True lid_deg -0.3 sim_time_s 30.51
+seed 84773: OK  block_in True lid_deg -0.3 sim_time_s 29.6
+seed 84774: OK  block_in True lid_deg -0.3 sim_time_s 29.95
+seed 84775: OK  block_in True lid_deg -0.4 sim_time_s 29.23
+seed 84776: OK  block_in True lid_deg -0.3 sim_time_s 28.9
+seed 84777: OK  block_in True lid_deg -0.3 sim_time_s 29.48
+seed 84778: OK  block_in True lid_deg 0.9 sim_time_s 28.57
+seed 84780: OK  block_in True lid_deg -0.3 sim_time_s 29.59
+seed 84779: OK  block_in True lid_deg -0.3 sim_time_s 30.85
+seed 84781: perception  block_in False lid_deg 63.8 sim_time_s 11.73
+seed 84782: OK  block_in True lid_deg -0.4 sim_time_s 29.16
+seed 84784: OK  block_in True lid_deg -0.4 sim_time_s 29.25
+seed 84783: OK  block_in True lid_deg -0.3 sim_time_s 29.98
+seed 84785: OK  block_in True lid_deg -0.3 sim_time_s 30.87
+seed 84786: OK  block_in True lid_deg -0.4 sim_time_s 29.38
+seed 84787: OK  block_in True lid_deg -0.3 sim_time_s 29.85
+seed 84788: OK  block_in True lid_deg -0.3 sim_time_s 30.31
+seed 84789: OK  block_in True lid_deg -0.3 sim_time_s 29.8
+seed 84790: OK  block_in True lid_deg -0.3 sim_time_s 29.67
+seed 84791: OK  block_in True lid_deg -0.3 sim_time_s 29.96
+seed 84792: OK  block_in True lid_deg -0.3 sim_time_s 35.87
+seed 84793: OK  block_in True lid_deg -0.3 sim_time_s 30.7
+seed 84794: OK  block_in True lid_deg -0.4 sim_time_s 28.98
+seed 84795: OK  block_in True lid_deg -0.4 sim_time_s 27.62
+seed 84796: OK  block_in True lid_deg -0.3 sim_time_s 29.1
+seed 84797: OK  block_in True lid_deg -0.3 sim_time_s 29.88
+seed 84798: OK  block_in True lid_deg -0.4 sim_time_s 28.68
+seed 84799: OK  block_in True lid_deg -0.3 sim_time_s 29.52
+{
+ "n": 100,
+ "successes": 98,
+ "success_rate": 0.98,
+ "wilson95": [
+  0.93,
+  0.9945
+ ],
+ "failures": {
+  "perception": 2
+ },
+ "other_failures": [],
+ "wall_s_total": 294.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/programs_jobs/chest.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 84700
+ }
+}
