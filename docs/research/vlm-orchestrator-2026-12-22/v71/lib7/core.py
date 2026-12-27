@@ -2541,6 +2541,8 @@ def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_ab
     def find(attempt):
         p = state['part']
         if attempt > 0:
+            if state['plan'] is not None and _state(r) is not None:      # v7.1: the grasp that just missed or slipped: now from another side
+                _state(r).setdefault('slips', []).append((np.asarray(p.center, float)[:2].copy(), float(state['plan'].az)))
             sc = see(r, roi=roi, show=False)
             p = sc.find(part.kind, near=p.center, within=0.04)
             if p is None:

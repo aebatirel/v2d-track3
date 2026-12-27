@@ -6709,3 +6709,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Branch `claude/embodiments-ur5e`, commit e24eaca, its `results/README.md`: a contact reflex under every Franka move, in the robot layer (`twofinger.py`), simulation. Over 280 fresh scenes (14 tasks x 20) the
   hardest push fell from 254 N to 54 N (50 ms average), success unchanged (276 with, 277 without, same scenes); each of the 14 tasks at 19 of 20 or better. Not tested: noisy force signals, a real arm.
 - Relevant here: `blocked` in v7.1 notices a stopped hand only at the moment of letting go; a contact reflex would notice it on the way. Not adopted now: v7.1 is about to be frozen.
+
+## 2026-12-27 09:00 UTC — Practice set with the retry on finished; seventh fault fixed; gates started
+- `results/retry/dev40b/` (40 scenes each, v7.1 + `--retry 3` + goal check): slidebox gemma3 40, chest 39, 39, 37; my jobs programs 40, 39, 40. With slidebox gemma1 39 and gemma2 40 from `dev40a/` (a slightly
+  older v7.1): 234 of 240 for Gemma's six unchanged programs. No scene that v7 solved with the option off was lost, where v7 was run (200 scenes). **Practice scenes: the option was built on them, no proof.**
+- Two of the six failures (84602, 84612) had one cause: after a miss the library chose the same grasp again, up to nine times, although its document promises another side. Missed grasps are now remembered like
+  slipped ones: both scenes solved, the second grasp held at once.
+- Left: 84637 (a lid that opens only half; fails with every program), 89620 (the program pushes the box away).
+- With `--retry 0` and library v7 the new runner gives records identical to `run_trials9.py` (12 scenes, all events and numbers).
+- Running sets now write outside the repository; a finished set is copied in, committed and pushed (`save10.sh`).
+- Gates started (option off, v7.1, 15 tasks x 20 scenes, +100..119): `bash gates10.sh retry/gate 100 "<tasks>"`, four lanes.
