@@ -11,6 +11,7 @@
 - Report: `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, "Milestone 9". 4.07M tokens in, 0.97M out, price unconfirmed. Nothing is running, nothing is rented.
 - **Proposed milestone 10** [not started, needs the go-ahead]: fix the second-look fault (v7.1, checked on the 15 known tasks), freeze, then new sealed tasks built by a separate agent that never saw the library, some
   of them needing a motion the library has no step for. Question: does v7 help on tasks nobody had in mind?
+  4 tasks x with / without the step x 3 sessions = 24 sessions, about 5-9M tokens (estimate from milestone 9: 0.04 to 0.38M per session), price unconfirmed, no rental.
 
 ## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 approved 2026-12-26
 - [M] Simulation, final scenes (100 each), four new sealed tasks. **Gemma 4 31B** (24 sessions, 3 per cell, no aborts): jar 99, 98, 99 with library v6.1 and 98, 98, 99 with v5;

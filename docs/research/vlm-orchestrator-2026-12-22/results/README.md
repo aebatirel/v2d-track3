@@ -799,7 +799,7 @@ Driver `drive_m9.py`, 2026-12-26 20:00:39 to 2026-12-27 01:41:18 UTC, repo a696b
 - **Later submissions are often worse.** slidebox session 1: 16, 16, 16, 0, 0; chest session 1: 15, 5, 0, 17, 0. Keeping the best submission matters.
 - Reading [not a test]: the model picks a step and states the path; the search over grasps, leans and reach is what it does not get right by hand, even with a pattern to copy.
 
-Clip: `results/m9/gemma_step_vs_examples.mp4` (`probes/film10.py`): Gemma's programs with the step (session 1) and with examples alone (session 3) in the same three final scenes, each the first
+Clip (sent to the owner; videos are not kept in git, `probes/film10.py` makes it again): Gemma's programs with the step (session 1) and with examples alone (session 3) in the same three final scenes, each the first
 one that the program with the step solved.
 
 ### Faults of v7 found in these runs (to fix in the next version)
