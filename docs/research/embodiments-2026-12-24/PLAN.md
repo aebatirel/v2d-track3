@@ -205,3 +205,16 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
 - **H22.** On 20 fresh rack scenes (74840-74859), once: success >= 18/20, and the robot's push on the rack or the standing plates (`plate_force.py`, raw 10 ms peak) <= 40 N in at least 19 of 20 and never over 100 N.
 - **Frozen before the gate.** Only rack code differs from `lib_changed4/`. Also changed: the gap is chosen together with the grip's angle, the hand may be up to 30 deg more upright than the plate, the way in is felt to its end (5 N, 2 cm/s) and is taken back at once by the last 0.09 s.
   Development 53/54 (74720-737, 74800-817, 74820-837); one of these scenes over 40 N on the rack (69 N). `bash embodiments/gate_contact.sh results/contact`.
+
+**Contact gate (583e058): H22 holds.** Rack 19/20, hardest push 22 N.
+
+## Amendment 11 (2026-12-27): stop on contact in every task (owner: "Add it to all tasks")
+- **Measured first** (`push_force.py`: net contact force on the robot and what it holds; spent scenes, 6 per task, `lib_changed5/`): bottle, bridge, lid, mug, pour, rack, ring_stacker, sorter, tower stay under 28 N. Worst peaks: driverstand 690 N (wrist, link 6, on the
+  table), slot 219 N (fingertip on the table after letting go), drawer 86, toolcaddy 74, hob 55 N.
+- **Method: a reflex in the robot layer**, under every move, no program or library change: the external joint torques (a Franka measures them; here the simulator's, noise-free) give the force at the hand; above YIELD_N the arm's command gives way in the joints until it is back at the limit, and
+  returns when the contact ends. It is a yield, not an abort: programs go on. Franka only.
+- **H23.** Once, on fresh scenes, all 14 tasks x 20 (rack 74860-, the other kit tasks 7T860-, the six 70960-; driverstand too): (a) no task loses its bar: the 13 at >= 18/20 stay there; (b) the 50 ms average push stays <= 40 N in at least 95 % of the scenes and never exceeds 100 N.
+- **Frozen before the gate.** YIELD_N 15 N; while the fingers squeeze something, 1.5 times the grip's force if that is more (with a flat 15 N the arm gave way to its own grip on the stove's knob: hob 1/6). The arm gives way in the joints and, with nothing held, the path waits meanwhile.
+  Falsified on the way: a cap on how fast it gives way (bounces longer: 143 -> 420 N) and a slower return (no effect). `push_force.py` now counts only the robot's own body, not the weight of what it holds.
+  Development: 192/196 before the last change, then 31/32 on the scenes it touches; worst 50 ms push 70 N (driverstand: the wrist on the table; was 686).
+- `bash embodiments/gate_yield.sh results/yield 15` (this decides H23), then the same scenes without the reflex: `... results/yield_off 0`.

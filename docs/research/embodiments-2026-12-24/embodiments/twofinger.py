@@ -18,6 +18,10 @@ from sim.pick_place import CAM_NOMINAL
 
 C = SimpleNamespace()
 F_GUARD, F_DEAD, ADMIT, ADMIT_MAX = 6.0, 0.8, 1.0e-4, 0.004      # N, N, m per N per tick, m: descend_compliant
+YIELD_GRIP = 1.5
+YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
+BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
+YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
 SPIRAL_PITCH, SPIRAL_V = 0.001, 0.015                            # m per turn, m/s
 BLEND_FREE, BLEND_HELD, BLEND_NEAR = 0.015, 0.008, 0.003         # m
 SETTLE_MAX, HOVER, STILL_TICKS, READ, DOWN = 0.5, 0.2, 3, 10, 0.002
@@ -55,6 +59,9 @@ class Arm:
         self.a_des = data.qpos[:C.N].copy()
         self.jaw_des = float(np.mean(data.qpos[self.jq]))
         self.t, self.hooks = 0.0, []
+        self._pushing = False
+        self._tau, self._off, self._kp, self.gave_way = np.zeros(C.N), np.zeros(C.N), model.actuator_gainprm[:C.N, 0].copy(), [0.0, 0.0]
+        self._site = model.site('attachment_site').id
 
     def flange(self, a):
         self.dk.qpos[:C.N] = a
@@ -147,8 +154,18 @@ class Arm:
         return -R @ self.d.sensordata[self.fs:self.fs + 3]
 
     def tick(self, a, jaw):
+        """One step of the path. While the arm pushes too hard the path waits here (up to YIELD_WAIT ticks) and the reflex takes the push away."""
+        self._one(a, jaw)
+        for _ in range(YIELD_WAIT):
+            if not self._pushing:
+                break
+            self._one(self.a_des, jaw)
+
+    def _one(self, a, jaw):
         vel = (a - self.a_des) / self.ctrl_dt
-        self.d.ctrl[:C.N] = a + C.KD_KP * vel
+        was = self._off
+        off = self._yield()
+        self.d.ctrl[:C.N] = a + off + C.KD_KP * (vel + (self._off - was) / self.ctrl_dt)
         self.d.ctrl[self.act] = jaw * C.CTRL_PER_JAW
         self.a_des, self.jaw_des = np.array(a, float), float(jaw)
         for _ in range(self.n_sub):
@@ -156,6 +173,31 @@ class Arm:
         self.t += self.ctrl_dt
         for h in self.hooks:
             h(self)
+
+    def _yield(self):
+        """The reflex under every move (C.YIELD_N, None: off): while the arm pushes on something with more than that, its command
+        (gripping: YIELD_GRIP times the grip's force, if that is more) gives way by the joint torques it feels from outside; without contact it comes back to the path."""
+        if getattr(C, 'YIELD_N', None) is None:
+            return 0.0
+        m, d = self.m, self.d
+        self._tau = d.qfrc_constraint[:C.N].copy()
+        jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
+        mujoco.mj_jacSite(m, d, jp, jr, self._site)
+        J = np.r_[jp, jr][:, :C.N]
+        F = np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), J @ self._tau)[:3]     # the force at the hand that would explain them
+        f, lim = float(np.linalg.norm(F)), C.YIELD_N
+        squeeze = (self.gap_of(self.jaw_now()) - self.gap_of(self.jaw_des)) > 0.001
+        if squeeze:                                  # its own grip on something that stands fast must not make it give way
+            lim = max(lim, YIELD_GRIP * m.actuator_forcerange[self.act, 1] / C.ACT_PER_N)
+        self._pushing = f > lim and not squeeze
+        if f > lim:
+            step = YIELD_GAIN * (1 - lim / f) * self._tau / self._kp
+            self._off = np.clip(self._off + step, -YIELD_MAX, YIELD_MAX)
+            self.gave_way = [self.gave_way[0] + self.ctrl_dt, max(self.gave_way[1], float(np.abs(self._off).max()))]
+        elif f < 0.5 * lim:
+            back = self._off * (1 - YIELD_BACK)
+            self._off = self._off - back * min(1.0, BACK_MAX * self.ctrl_dt / max(np.abs(back).max(), 1e-12))
+        return self._off
 
     def hold(self, T, jaw=None):                      # used by the scoring code (STAND_S)
         for _ in range(int(round(T / self.ctrl_dt))):
