@@ -1,0 +1,31 @@
+{
+ "n": 100,
+ "successes": 83,
+ "success_rate": 0.83,
+ "wilson95": [
+  0.7445,
+  0.8911
+ ],
+ "failures": {
+  "perception": 2,
+  "unreachable": 2,
+  "grasp_miss": 1,
+  "dropped": 2,
+  "not_inside": 1
+ },
+ "other_failures": [
+  "cube_outside",
+  "lid_open"
+ ],
+ "wall_s_total": 532.9,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep1/program_9.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 84700
+ }
+}
