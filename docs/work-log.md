@@ -6704,3 +6704,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   - 84628: a lid slipped from the same grasp three times: slipped grasps are now remembered for paths too. The scene itself is lost (the lid was pressed 7.6 degrees past shut).
 - Not curable: 84637 (the cube was pushed out of reach), 89620 (the program pushed the box 18 cm away).
 - 89614, 89638, 84632 and 84635 are solved in the first run with these fixes. Remaining practice sets: `bash retry10.sh results/retry/dev40b 600 "jobs v71:3" 40`.
+
+## 2026-12-27 08:52 UTC — Report from the session on other arms (not checked here; candidate for a later version)
+- Branch `claude/embodiments-ur5e`, commit e24eaca, its `results/README.md`: a contact reflex under every Franka move, in the robot layer (`twofinger.py`), simulation. Over 280 fresh scenes (14 tasks x 20) the
+  hardest push fell from 254 N to 54 N (50 ms average), success unchanged (276 with, 277 without, same scenes); each of the 14 tasks at 19 of 20 or better. Not tested: noisy force signals, a real arm.
+- Relevant here: `blocked` in v7.1 notices a stopped hand only at the moment of letting go; a contact reflex would notice it on the way. Not adopted now: v7.1 is about to be frozen.
