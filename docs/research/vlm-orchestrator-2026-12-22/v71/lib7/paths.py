@@ -319,7 +319,10 @@ class _LeanIn:
 
     def reach(self, p, R, q0, loose=False):
         ok, q = self._r.reach(p, R, q0, loose=loose)
-        return (ok, q) if ok or loose or p[2] < self._z + 0.010 else self._r.reach(p, R, q0, loose=True)
+        if ok or loose or p[2] < self._z + 0.010:
+            return ok, q
+        q, ep, er = self._r.ik(p, R, q0, w_rot=0.03)
+        return ep < 0.004 and er < 0.35, q
 
 
 def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
