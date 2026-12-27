@@ -38,3 +38,28 @@ seed 84635: OK  block_in True lid_deg -0.3 sim_time_s 33.57
 seed 84636: OK  block_in True lid_deg -0.3 sim_time_s 35.8
 seed 84638: OK  block_in True lid_deg -0.3 sim_time_s 36.08
 seed 84639: OK  block_in True lid_deg -0.3 sim_time_s 35.58
+seed 84637: unreachable  block_in False lid_deg 73.5 sim_time_s 32.08
+{
+ "n": 40,
+ "successes": 39,
+ "success_rate": 0.975,
+ "wilson95": [
+  0.8712,
+  0.9956
+ ],
+ "failures": {
+  "unreachable": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 180.5,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 84600
+ }
+}
