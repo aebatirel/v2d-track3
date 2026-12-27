@@ -6654,3 +6654,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   scenes (32 of 100 in each session, first look a tray, second look none). Gemma's three programs look again, mine uses `res.scene`. Success with the chest lost in the second look: 63 of 96 scenes; with it
   kept: 164 of 192. 33 of the 62 chest failures lie in scenes with this loss; association, not yet a test of cause. The opening angle (100 deg against my 70) is not the cause: my program with 100 to 140 deg
   passed all scenes tried on 2026-12-26. Nothing is changed now: v7 is frozen. To fix in the version after it.
+
+## 2026-12-27 01:04 UTC — M9: how far slidebox with examples alone got (session 3, diagnosis after its final)
+- Final 0 of 100, but the block stood on the pedestal in 47 scenes (36 box_moved, 8 unreachable, 3 not_closed); 53 stopped at 'perception'. In development 2 of 3 practice scenes of one test succeeded,
+  the first successes on this task without the step (sessions 1 and 2: none).
+- My hypothesis that a wrong sign in its closing move is the cause: **falsified**. With the sign corrected, development scenes 89100..89119: 0 of 20, as the original (`results/m9/diag/slidebox_x3_*`; a
+  diagnostic, not a Gemma result).
+- Traced scene 89112: its own sliding loop stops at once (its 8 mm limit trips; it reports 0 mm moved), it opens the jaw, and the hand sweeps the lid open on its way home. In that scene the lid opens by
+  accident; in the 10 development scenes where the block came out, the program believed it had moved the lid 5 mm or less while the lid stood 52 to 86 mm open at the end.
