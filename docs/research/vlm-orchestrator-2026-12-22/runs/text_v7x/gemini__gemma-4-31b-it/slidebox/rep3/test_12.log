@@ -1,0 +1,28 @@
+seed 89000: perception  lid_open_mm 53.7 block_where pedestal block_off_mm 2.4 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 14.38
+seed 89002: not_closed  lid_open_mm 82.2 block_where pedestal block_off_mm 2.7 block_tilt_deg 0.0 box_shift_mm 3.2 sim_time_s 20.2
+seed 89001: perception  lid_open_mm 80.2 block_where box block_off_mm 106.7 block_tilt_deg 69.5 box_shift_mm 284.1 sim_time_s 19.86
+{
+ "n": 3,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.5615
+ ],
+ "failures": {
+  "perception": 2,
+  "not_closed": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 8.9,
+ "workers": 3,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7x/gemini__gemma-4-31b-it/slidebox/rep3/program_12.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89000
+ }
+}

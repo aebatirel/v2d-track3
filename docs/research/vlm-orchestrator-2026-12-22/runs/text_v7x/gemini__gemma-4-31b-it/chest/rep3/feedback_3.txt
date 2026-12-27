@@ -1,0 +1,92 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure crash; scorer: {"error":"ValueError('Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 83, in find_knob_grasp
+    plan = plan_grasp(r, lid.knob.center, lid.knob.radius * 2, lid.knob.top,
+                      z=z, az=[phi + np.pi/2, phi - np.pi/2], check=whole_way)
+  File "actions2/skills.py", line 207, in plan_grasp
+    res = check(plan)
+  File "program.py", line 78, in whole_way
+    p, R = at_fn(u)
+           ~~~~~^^^
+  File "program.py", line 57, in at
+    pos = get_arc_pos(theta)
+  File "program.py", line 49, in get_arc_pos
+    return hinge_pos + r_vec * np.cos(theta) + np.cross(axis, r_vec) * np.sin(theta)
+                                               ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 4962, in _cross
+    return _np_cross(a, b, *x, **k)
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/numeric.py", line 1680, in cross
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 2: failure crash; scorer: {"error":"ValueError('Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 83, in find_knob_grasp
+    plan = plan_grasp(r, lid.knob.center, lid.knob.radius * 2, lid.knob.top,
+                      z=z, az=[phi + np.pi/2, phi - np.pi/2], check=whole_way)
+  File "actions2/skills.py", line 207, in plan_grasp
+    res = check(plan)
+  File "program.py", line 78, in whole_way
+    p, R = at_fn(u)
+           ~~~~~^^^
+  File "program.py", line 57, in at
+    pos = get_arc_pos(theta)
+  File "program.py", line 49, in get_arc_pos
+    return hinge_pos + r_vec * np.cos(theta) + np.cross(axis, r_vec) * np.sin(theta)
+                                               ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 4962, in _cross
+    return _np_cross(a, b, *x, **k)
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/numeric.py", line 1680, in cross
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.
+```
+Trace of your run (0 logged events):
+```
+
+```
+
+Practice scene 3: failure crash; scorer: {"error":"ValueError('Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.')"}
+Traceback:
+```
+Traceback (most recent call last):
+  File "program.py", line 83, in find_knob_grasp
+    plan = plan_grasp(r, lid.knob.center, lid.knob.radius * 2, lid.knob.top,
+                      z=z, az=[phi + np.pi/2, phi - np.pi/2], check=whole_way)
+  File "actions2/skills.py", line 207, in plan_grasp
+    res = check(plan)
+  File "program.py", line 78, in whole_way
+    p, R = at_fn(u)
+           ~~~~~^^^
+  File "program.py", line 57, in at
+    pos = get_arc_pos(theta)
+  File "program.py", line 49, in get_arc_pos
+    return hinge_pos + r_vec * np.cos(theta) + np.cross(axis, r_vec) * np.sin(theta)
+                                               ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 4962, in _cross
+    return _np_cross(a, b, *x, **k)
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/numeric.py", line 1680, in cross
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 3 dimensional instead.
+```
+Trace of your run (0 logged events):
+```
+
+```
+Budget left: 7 tests, 5 submissions, 12 replies.
