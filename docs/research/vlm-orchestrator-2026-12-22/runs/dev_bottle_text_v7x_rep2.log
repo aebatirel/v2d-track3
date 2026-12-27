@@ -35,3 +35,6 @@
   reply 11: SUBMIT 0/20  tokens in 21682 out 4271
 [gemini/gemma-4-31b-it bottle text_v7x rep2] reply 12: calling the model
   request 12 was above 63000 characters: trace lines 25 -> 10, cut 0
+  reply 12: SUBMIT 0/20  tokens in 21192 out 4898
+[gemini/gemma-4-31b-it bottle text_v7x rep2] reply 13: calling the model
+  request 13 was above 63000 characters: trace lines 25 -> 10, cut 0
