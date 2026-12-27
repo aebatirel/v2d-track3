@@ -1,0 +1,4 @@
+seed 89403: OK  lid_open_mm -0.7 block_where pedestal block_off_mm 0.8 block_tilt_deg 0.0 box_shift_mm 0.2 sim_time_s 24.79
+seed 89402: OK  lid_open_mm 2.3 block_where pedestal block_off_mm 5.2 block_tilt_deg 0.0 box_shift_mm 0.8 sim_time_s 25.86
+seed 89400: OK  lid_open_mm -1.0 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 2.4 sim_time_s 26.95
+seed 89401: OK  lid_open_mm -1.2 block_where pedestal block_off_mm 2.3 block_tilt_deg 0.0 box_shift_mm 3.3 sim_time_s 25.02
