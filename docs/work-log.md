@@ -6687,7 +6687,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - A block that fell off its place is now looked for nearby (89647).
 - The development set (6 Gemma programs with the option on, 3 of mine as jobs) started at 08:14 UTC: `bash retry10.sh results/retry/dev 600 "v71:3 jobs"`.
 
-## 2026-12-27 08:30 UTC — Third library fault found and fixed in v7.1: the open box read as a dish rack
+## 2026-12-27 08:22 UTC — Third library fault found and fixed in v7.1: the open box read as a dish rack
 - The set started at 08:14 was stopped after 86 scenes of the first program (82 solved; kept in `results/retry/dev_racklook/`). Two scenes that v7 solves with the option off were lost: 89647 and 89650.
 - 89650, 89665, 89626 and 89683 have one cause: after the lid is slid open, one photo in some reads the open box as a rack. The block inside is then not listed, the program takes the lid (8 cm) for the block and
   drags the box away. No retry can undo that. v7.1 now remembers that a lid was slid off the thing: it is a box in every look. Check: 12 looks each in 16 scenes, 192 of 192 right; the four scenes solved in the

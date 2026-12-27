@@ -1,0 +1,22 @@
+{
+ "n": 40,
+ "successes": 40,
+ "success_rate": 1.0,
+ "wilson95": [
+  0.9124,
+  1.0
+ ],
+ "failures": {},
+ "other_failures": [],
+ "wall_s_total": 144.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/slidebox/rep2/program_12.py",
+  "api": "v2",
+  "time_limit": 180.0,
+  "wall_limit": 900.0,
+  "oracle": false,
+  "seed0": 89600
+ }
+}
