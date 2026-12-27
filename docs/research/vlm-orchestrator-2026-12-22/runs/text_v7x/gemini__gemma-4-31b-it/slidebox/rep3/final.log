@@ -1,2 +1,10 @@
 seed 89402: perception  lid_open_mm -0.5 block_where box block_off_mm 136.5 block_tilt_deg 0.0 box_shift_mm 15.6 sim_time_s 7.38
 seed 89401: perception  lid_open_mm 34.7 block_where box block_off_mm 132.8 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 6.36
+seed 89403: box_moved  lid_open_mm 51.8 block_where pedestal block_off_mm 9.1 block_tilt_deg 0.0 box_shift_mm 5.5 sim_time_s 20.52
+seed 89406: perception  lid_open_mm 38.7 block_where box block_off_mm 147.4 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 6.24
+seed 89404: box_moved  lid_open_mm 52.9 block_where pedestal block_off_mm 7.5 block_tilt_deg 0.0 box_shift_mm 14.6 sim_time_s 20.89
+seed 89400: box_moved  lid_open_mm 78.6 block_where pedestal block_off_mm 4.2 block_tilt_deg 0.0 box_shift_mm 13.4 sim_time_s 27.08
+seed 89407: perception  lid_open_mm -0.4 block_where box block_off_mm 134.9 block_tilt_deg 0.0 box_shift_mm 1.8 sim_time_s 7.27
+seed 89408: perception  lid_open_mm -0.5 block_where box block_off_mm 162.1 block_tilt_deg 0.0 box_shift_mm 7.6 sim_time_s 7.29
+seed 89405: box_moved  lid_open_mm 80.9 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 8.0 sim_time_s 26.31
+seed 89412: perception  lid_open_mm -0.5 block_where box block_off_mm 113.6 block_tilt_deg 0.0 box_shift_mm 7.3 sim_time_s 6.88
