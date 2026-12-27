@@ -1,0 +1,44 @@
+seed 84100: grasp_miss  block_in False lid_deg 55.6 sim_time_s 21.2
+seed 84101: grasp_miss  block_in False lid_deg 45.3 sim_time_s 20.63
+seed 84103: grasp_miss  block_in False lid_deg -9.9 sim_time_s 23.62
+seed 84102: grasp_miss  block_in False lid_deg 109.2 sim_time_s 23.28
+seed 84104: grasp_miss  block_in False lid_deg 84.4 sim_time_s 21.61
+seed 84106: grasp_miss  block_in False lid_deg 110.8 sim_time_s 23.03
+seed 84105: grasp_miss  block_in False lid_deg 0.2 sim_time_s 23.04
+seed 84107: grasp_miss  block_in False lid_deg 97.9 sim_time_s 22.02
+seed 84108: grasp_miss  block_in False lid_deg 91.3 sim_time_s 21.73
+seed 84109: grasp_miss  block_in False lid_deg 88.9 sim_time_s 21.44
+seed 84111: grasp_miss  block_in False lid_deg -0.7 sim_time_s 21.43
+seed 84110: grasp_miss  block_in False lid_deg 95.7 sim_time_s 22.68
+seed 84112: grasp_miss  block_in False lid_deg 103.5 sim_time_s 22.95
+seed 84113: grasp_miss  block_in False lid_deg 14.4 sim_time_s 23.77
+seed 84115: grasp_miss  block_in False lid_deg 83.5 sim_time_s 21.55
+seed 84114: grasp_miss  block_in False lid_deg 76.4 sim_time_s 21.07
+seed 84116: grasp_miss  block_in False lid_deg 110.9 sim_time_s 23.25
+seed 84118: grasp_miss  block_in False lid_deg 7.0 sim_time_s 22.82
+seed 84117: grasp_miss  block_in False lid_deg 93.7 sim_time_s 21.12
+seed 84119: grasp_miss  block_in False lid_deg 103.4 sim_time_s 22.76
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "grasp_miss": 20
+ },
+ "other_failures": [],
+ "wall_s_total": 28.4,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7x/gemini__gemma-4-31b-it/chest/rep3/program_13.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}
