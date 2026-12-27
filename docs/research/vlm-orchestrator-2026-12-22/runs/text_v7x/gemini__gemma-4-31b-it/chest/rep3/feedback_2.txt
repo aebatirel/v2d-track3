@@ -1,0 +1,41 @@
+TEST on the 3 practice scenes: 0/3 succeeded.
+
+Practice scene 1: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.83,"block_in":false,"lid_deg":-1.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1303, -0.0343], 'top': 0.0612, 'length': 0.0925, 'width': 0.059, 'n': 4686, 'knob_r': 0.0083, 'plate_top': 0.0431, 'plate_r': 0.0628, 'shape': 'rect', 'face_deg': 69.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'pink', 'center': [0.1052, -0.1531], 'top': 0.0208, 'length': 0.022, 'width': 0.0209, 'n': 426, 'shape': 'square', 'face_deg': 33.5, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15655}
+t=0.4 step "perception" done {'dt': 0.08, 'hinge_pos': [0.1578, -0.0449, 0.0612], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.8 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0164, 'width_from_gap_mm': 17.2, 'planned_width_mm': 16.6, 'track_err_mm': 5.7}
+t=3.8 own_grasp {'part': 'the brown lid (id 1) at (0.130, -0.034)', 'height_mm': 2.2}
+t=3.8 reorient {'ok': False, 'angle_deg': -100.0, 'worst_ik_mm': 136.2, 'worst_rot_deg': 114.6, 'why': "the arm cannot follow the turn of -100 deg here: it misses the path by 136 mm / 115 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.8 step "open_lid" FAILED: unreachable {'dt': 3.45, 'detail': "the arm cannot follow the turn of -100 deg here: it misses the path by 136 mm / 115 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less", 'tcp': [0.1167, -0.0308, 0.0779], 'track_mm': 5.7, 'gap_mm': 16.4}
+```
+
+Practice scene 2: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.39,"block_in":false,"lid_deg":13.0}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'blue', 'center': [0.1234, -0.04], 'top': 0.0461, 'length': 0.092, 'width': 0.0629, 'n': 4895, 'knob_r': 0.0075, 'plate_top': 0.0415, 'plate_r': 0.0659, 'shape': 'rect', 'face_deg': 68.5, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'blue', 'center': [0.1427, 0.1098], 'top': 0.0232, 'length': 0.0273, 'width': 0.0246, 'n': 391, 'shape': 'square', 'face_deg': 22.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15606}
+t=0.4 step "perception" done {'dt': 0.08, 'hinge_pos': [0.1527, -0.0515, 0.0461], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.0156, 'width_from_gap_mm': 16.3, 'planned_width_mm': 15.0, 'track_err_mm': 5.9}
+t=3.4 own_grasp {'part': 'the blue lid (id 1) at (0.123, -0.040)', 'height_mm': 12.7}
+t=3.4 reorient {'ok': False, 'angle_deg': -100.0, 'worst_ik_mm': 130.1, 'worst_rot_deg': 109.0, 'why': "the arm cannot follow the turn of -100 deg here: it misses the path by 130 mm / 109 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.4 step "open_lid" FAILED: unreachable {'dt': 3.01, 'detail': "the arm cannot follow the turn of -100 deg here: it misses the path by 130 mm / 109 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less", 'tcp': [0.1172, -0.038, 0.0715], 'track_mm': 2.5, 'gap_mm': 15.6}
+```
+
+Practice scene 3: failure unreachable; scorer: {"attempts_pick":1,"sim_time_s":3.42,"block_in":false,"lid_deg":16.1}
+Trace of your run (8 logged events):
+```
+t=0.3 step "perception" begins
+t=0.4 see {'n': 2, 'parts': [{'id': 1, 'kind': 'lid', 'color': 'brown', 'center': [0.1277, -0.0469], 'top': 0.056, 'length': 0.0931, 'width': 0.0594, 'n': 4933, 'knob_r': 0.0073, 'plate_top': 0.0449, 'plate_r': 0.0636, 'shape': 'rect', 'face_deg': 68.0, 'sym_deg': 180}, {'id': 2, 'kind': 'block', 'color': 'white', 'center': [0.1176, 0.0571], 'top': 0.024, 'length': 0.0264, 'width': 0.0237, 'n': 412, 'shape': 'square', 'face_deg': 20.0, 'sym_deg': 90}], 'skipped_hanging': 0, 'robot_points_dropped': 15605}
+t=0.4 step "perception" done {'dt': 0.08, 'hinge_pos': [0.1553, -0.0581, 0.056], 'tcp': [-0.0392, 0.1152, 0.1442], 'track_mm': 1.8, 'gap_mm': 16.9}
+t=0.4 step "open_lid" begins
+t=3.4 pick {'attempt': 0, 'held': True, 'closed': True, 'gap': 0.016, 'width_from_gap_mm': 16.7, 'planned_width_mm': 14.7, 'track_err_mm': 4.3}
+t=3.4 own_grasp {'part': 'the brown lid (id 1) at (0.128, -0.047)', 'height_mm': 7.4}
+t=3.4 reorient {'ok': False, 'angle_deg': -100.0, 'worst_ik_mm': 130.4, 'worst_rot_deg': 111.9, 'why': "the arm cannot follow the turn of -100 deg here: it misses the path by 130 mm / 112 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less"}
+t=3.4 step "open_lid" FAILED: unreachable {'dt': 3.04, 'detail': "the arm cannot follow the turn of -100 deg here: it misses the path by 130 mm / 112 deg at worst (limits 4 mm / 3.4 deg); turn the part nearer the arm's base (`to`), higher, or by less", 'tcp': [0.1217, -0.0449, 0.0768], 'track_mm': 1.8, 'gap_mm': 16.0}
+```
+Budget left: 8 tests, 5 submissions, 13 replies.

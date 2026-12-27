@@ -1,0 +1,44 @@
+seed 84102: perception  block_in False lid_deg 91.5 sim_time_s 13.11
+seed 84100: perception  block_in False lid_deg 94.8 sim_time_s 13.54
+seed 84101: perception  block_in False lid_deg 91.2 sim_time_s 13.2
+seed 84104: perception  block_in False lid_deg 87.0 sim_time_s 13.6
+seed 84103: OK  block_in True lid_deg -0.3 sim_time_s 33.51
+seed 84106: perception  block_in False lid_deg 95.4 sim_time_s 13.55
+seed 84105: OK  block_in True lid_deg -0.3 sim_time_s 34.14
+seed 84108: OK  block_in True lid_deg -0.4 sim_time_s 33.49
+seed 84109: OK  block_in True lid_deg -0.3 sim_time_s 31.48
+seed 84107: OK  block_in True lid_deg -0.3 sim_time_s 34.87
+seed 84110: OK  block_in True lid_deg -0.3 sim_time_s 32.76
+seed 84113: perception  block_in False lid_deg 87.4 sim_time_s 12.92
+seed 84112: OK  block_in True lid_deg -0.3 sim_time_s 32.53
+seed 84115: perception  block_in False lid_deg 91.6 sim_time_s 12.81
+seed 84114: perception  block_in False lid_deg 86.1 sim_time_s 13.18
+seed 84111: OK  block_in True lid_deg -0.3 sim_time_s 33.52
+seed 84116: perception  block_in False lid_deg 87.8 sim_time_s 13.27
+seed 84117: perception  block_in False lid_deg 88.1 sim_time_s 12.93
+seed 84119: perception  block_in False lid_deg 93.2 sim_time_s 12.73
+seed 84118: OK  block_in True lid_deg -0.4 sim_time_s 33.26
+{
+ "n": 20,
+ "successes": 9,
+ "success_rate": 0.45,
+ "wilson95": [
+  0.2582,
+  0.6579
+ ],
+ "failures": {
+  "perception": 11
+ },
+ "other_failures": [],
+ "wall_s_total": 91.7,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep3/program_4.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84100
+ }
+}

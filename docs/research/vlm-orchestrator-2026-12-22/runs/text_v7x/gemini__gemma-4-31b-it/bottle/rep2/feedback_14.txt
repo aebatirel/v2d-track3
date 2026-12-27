@@ -1,0 +1,15 @@
+SUBMIT on the 20 development scenes: 0/20 succeeded.
+Failures: 20 x crash
+
+Traceback (one of the crashes):
+```
+Traceback (most recent call last):
+  File "program.py", line 71, in run
+    p_neck = np.array(bottle.end_b)
+                      ^^^^^^^^^^^^
+  File "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/lib7/core.py", line 162, in __getattr__
+    raise AttributeError(f"a Part has no attribute '{k}'. Every Part has: {', '.join(PART_FIELDS)} "
+                         f"(None where it does not apply)")
+AttributeError: a Part has no attribute 'end_b'. Every Part has: kind, color, center, top, length, width, axis, az, normal, radius, n, P, rim, handle, knob, board, inside, disc, rack, slot, gap, box, on, pointer, grip, rod, base, open, id, xyz (None where it does not apply)
+```
+Budget left: 0 tests, 1 submissions, 1 replies.
