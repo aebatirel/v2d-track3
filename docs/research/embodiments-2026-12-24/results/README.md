@@ -417,3 +417,34 @@ Library `lib_changed4/` (change 9), programs unchanged. `pick_for` tells the han
 - Slower: 34.5 s of simulated time (30.9 before). Controls: SO-101 10/10, UR5e 9/10; both have no such call and use their old grip.
 - The forces come from a second run of the same scenes with the same code: a wrong range in the gate script had skipped them. The success numbers are from the gate run.
 - **Only this one approach stops on contact.** Other moves, other tasks and the arm above the wrist do not. The wrist force is noise-free here; a real one needs a higher threshold or filtering, not tested.
+
+# Stop on contact in every task (2026-12-27, simulation, CPU, $0; PLAN amendment 11)
+
+**The Franka's hardest push fell from 254 N to 54 N (50 ms average) over all 14 tasks, with success unchanged: 276/280 with the reflex, 277/280 without it, on the same fresh scenes.** [M] H23 holds at the first gate (e24eaca, `results/yield`, seeds 7T860-879 and 70960-979).
+All 14 tasks are at >= 19/20 in this gate. **That is not the reflex's doing**: without it they are too. The driverstand, 17/20 at gate 3, got 19/20 both ways; its code is the same, so part of that is the luck of the scenes.
+
+| task | without: success | worst push (N) | scenes over 40 N | with the reflex: success | worst push (N) | scenes over 40 N |
+|---|---|---|---|---|---|---|
+| bottle | 19/20 | 27 | 0 | 19/20 | 27 | 0 |
+| bridge | 20/20 | 3 | 0 | 20/20 | 3 | 0 |
+| drawer | 20/20 | 244 | 12 | 19/20 | 42 | 2 |
+| driverstand | 19/20 | 84 | 3 | 19/20 | 16 | 0 |
+| hob | 20/20 | 49 | 6 | 20/20 | 54 | 2 |
+| lid | 20/20 | 16 | 0 | 20/20 | 16 | 0 |
+| mug | 19/20 | 2 | 0 | 20/20 | 2 | 0 |
+| pour | 20/20 | 9 | 0 | 20/20 | 9 | 0 |
+| rack | 20/20 | 15 | 0 | 20/20 | 11 | 0 |
+| ring_stacker | 20/20 | 5 | 0 | 20/20 | 5 | 0 |
+| slot | 20/20 | 14 | 0 | 20/20 | 14 | 0 |
+| sorter | 20/20 | 33 | 0 | 20/20 | 31 | 0 |
+| toolcaddy | 20/20 | 254 | 2 | 19/20 | 50 | 1 |
+| tower | 20/20 | 12 | 0 | 20/20 | 12 | 0 |
+| **all** | **277/280** | **254** | **23** | **276/280** | **54** | **5** |
+
+Push = net contact force on the robot's moving body, averaged over 50 ms (`push_force.py`). The highest single 10 ms value: 259 N without, 79 N with.
+
+- **How:** one reflex in the robot layer, under every move; no program or library was changed (`lib_changed5/`). Above 15 N at the hand (or 1.5 times the grip's force while squeezing, so 30 N with the firm grip) the arm gives way in its joints, and with nothing held the path waits meanwhile; then it goes on. It is a yield, not an abort.
+- **What it costs:** two scenes that had succeeded by force now fail (drawer 76868, 244 N before; toolcaddy 70976, 254 N before); one failure now succeeds (mug 73868). Too few to call a difference.
+- Pushes on the stove's knob stay highest (54 N): the hand holds it firmly there, so the limit is higher.
+- On practice scenes the worst case, the wrist lying on the table (driverstand), fell from 686 to 54-70 N; it did not occur in this gate.
+- **Limits:** Franka only. It relies on the outside torque at each joint, which the simulator gives without noise or delay; a real Franka estimates it. Untested with noise. It limits how hard the robot pushes, not whether it touches.

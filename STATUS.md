@@ -41,7 +41,9 @@
   robots 9-10 of 10. `lib_changed4/` change 9, new robot calls `grip_limit`, `push_until`. Breakage is still not simulated.
 - For library v6: a force per part; stop on contact when setting down or approaching; look after a slip before giving up.
 - [M] **Stop on contact** (owner's request; 583e058): Franka rack **19/20**, hardest push on the rack **22 N** (384 before). `lib_changed5/` change 10, first gate. Only the rack's second grip has it; other moves do not. SO-101 10/10, UR5e 9/10.
-- Next (owner's call): the same stop for every move that goes down or in; the driverstand's last misses; or hand the changes to library v6.
+- [M] **Stop on contact in every task** (owner: "Add it to all tasks"; e24eaca): a reflex under every Franka move (gives way above 15 N, 30 N while gripping firmly). 280 fresh scenes, same scenes with and without: hardest push **54 N instead of 254** (50 ms average), success 276 against
+  277 of 280. All 14 Franka tasks >= 19/20 in this gate, with and without the reflex. Not tested: noisy force signals, a real arm.
+- Next (owner's call): test the reflex with realistic sensor noise; hand changes 4-10 to library v6; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

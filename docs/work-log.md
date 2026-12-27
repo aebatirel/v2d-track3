@@ -6182,3 +6182,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   wall without force sensing put about 100 N on the plate; replaced. Seeds: 74800-839, 70800-819, 73800-819, 71/72/75/76/77800-809, 70930-939.
 
 - **Stop on contact** (PLAN amendment 10). `lib_changed5/` change 10. Development 53/54, gate 583e058: Franka rack 19/20, hardest push 22 N; H22 holds. Mistake: the gate script's scene range for the force run was empty; run again afterwards on the same scenes, code unchanged. Seeds 74840-859.
+
+## 2026-12-27 (embodiments session): stop on contact in every task
+- Owner: "Add it to all tasks". PLAN amendment 11. Container had restarted; everything was pushed. `push_force.py` (measure), reflex in `twofinger.py` (`_yield`, `tick`), `gate_yield.sh`, `push_table.py`. Gate e24eaca: 276/280, worst 50 ms push 54 N; without the reflex 277/280, 254 N. H23 holds.
+  Falsified: a flat 15 N limit (hob 1/6), a cap on the yielding speed, a slower return. Seeds: 7T860-879, 70960-979.

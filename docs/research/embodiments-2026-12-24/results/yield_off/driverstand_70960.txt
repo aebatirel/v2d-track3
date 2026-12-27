@@ -1,0 +1,10 @@
+{"task": "driverstand", "seed": 70960, "ok": true, "failure": null, "error": null, "peak": 23.2, "peak50": 10.5, "over20_s": 0.04, "top": [[9.91, 23, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70961, "ok": true, "failure": null, "error": null, "peak": 1.5, "peak50": 1.2, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70962, "ok": true, "failure": null, "error": null, "peak": 85.6, "peak50": 83.6, "over20_s": 0.96, "top": [[1.78, 85, "stand-hand", "step:pick"], [2.46, 57, "stand-hand", "step:pick"]]}
+{"task": "driverstand", "seed": 70963, "ok": true, "failure": null, "error": null, "peak": 24.3, "peak50": 23.8, "over20_s": 0.08, "top": [[1.93, 24, "stand-hand", "step:pick"]]}
+{"task": "driverstand", "seed": 70964, "ok": true, "failure": null, "error": null, "peak": 11.5, "peak50": 8.0, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70965, "ok": true, "failure": null, "error": null, "peak": 10.8, "peak50": 7.3, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70966, "ok": true, "failure": null, "error": null, "peak": 20.3, "peak50": 10.7, "over20_s": 0.01, "top": [[12.0, 20, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70967, "ok": false, "failure": "not_in_hole", "error": null, "peak": 28.8, "peak50": 13.9, "over20_s": 0.19, "top": [[10.84, 28, "right_finger-driver", "step:let it down"], [8.05, 28, "right_finger-driver", "step:let it down"], [9.55, 28, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70968, "ok": true, "failure": null, "error": null, "peak": 14.4, "peak50": 14.2, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70969, "ok": true, "failure": null, "error": null, "peak": 16.9, "peak50": 9.4, "over20_s": 0.0, "top": []}
