@@ -30,3 +30,8 @@
   reply 13: SUBMIT 0/20  tokens in 17916 out 5276
 [gemini/gemma-4-31b-it chest text_v7x rep3] reply 14: calling the model
   request 14 was above 63000 characters: trace lines 25 -> 10, cut 0
+  reply 14: SUBMIT 0/20  tokens in 20707 out 5062
+[gemini/gemma-4-31b-it chest text_v7x rep3] reply 15: calling the model
+  request 15 was above 63000 characters: trace lines 25 -> 15, cut 0
+  reply 15: SUBMIT 0/20  tokens in 21711 out 4838
+done: 10 tests, 5 submissions, best reply 15
