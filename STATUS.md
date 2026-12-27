@@ -1,12 +1,15 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-27 08:10 UTC: retry option being built (owner's request, 2026-12-27)
-- Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". Plan: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, last section (H32-H34).
-- Built, off by default: `keep_going.py` (`--retry N` in `run_trials10.py`: an unchanged program is taken up where it stopped, and an action that came undone is done again by itself),
-  `jobs.py` + `programs_jobs/` (new programs as a list of jobs, each with a camera test "is it done"), `checks/` (goal tests by camera, written by me).
-- Library **v7.1** in `v71/lib7/` (not frozen yet): second look after opening a lid (the fault found in milestone 9), a leaning hand at the edge of the reach, one scene while nothing moves. v7 is untouched.
-- [M] development scenes only so far. Next: whole development set (+600..699), gates on the 15 known tasks, freeze, then once on fresh scenes (+700..799).
+## 2026-12-27 08:50 UTC: retry option built, being measured (owner's request, 2026-12-27)
+- Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". How to use it: `docs/research/vlm-orchestrator-2026-12-22/RETRY.md`; plan and hypotheses H32-H34:
+  `PLAN.md`, last section. **Off by default**; with it off the runs are identical to the old runner (12 scenes, every logged number).
+- Built: `keep_going.py` (`--retry N`: an unchanged program goes on where it stopped, an action that came undone is done again by itself), `jobs.py` + `programs_jobs/` (new programs as a list of jobs),
+  `checks/` (goal tests by camera, written by me), library **v7.1** in `v71/` (six faults fixed, `v71/CHANGES.md`; v7 untouched).
+- [M] Practice scenes (the ones it was built on, so **no proof**): Gemma's unchanged programs, 171 scenes so far: 141 solved with v7 and no retry, 169 with v7.1 and retry, none lost. In only 10 of them did the
+  retry do anything: most of the gain comes from the library fixes. My programs as jobs: 40, 39, 40 of 40.
+- Running: rest of the practice set, then the gates (15 known tasks, `results/retry/gate/`). Next: `bash freeze10.sh write`, then once on fresh scenes: `bash retry10.sh results/retry/fresh 700
+  "v71:0 v71:3 jobs v7:0 v7:3"` (2700 scenes, about 3 h on this container, nothing rented).
 - Milestone 10 (below) still waits for the owner's go-ahead.
 
 ## 2026-12-27 01:50 UTC: milestone 9 done; the next one waits for the owner's go-ahead
