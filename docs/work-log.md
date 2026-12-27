@@ -6721,3 +6721,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Gates started (option off, v7.1, 15 tasks x 20 scenes, +100..119): `bash gates10.sh retry/gate 100 "<tasks>"`, four lanes.
 - 08:54 first start of the gates failed at once, no scene ran: `gates10.sh` passed `--robot smooth`, which `run_trials10.py` does not know (it always uses the smooth robot). Option removed, one scene tried,
   started again at 08:56 UTC.
+
+## 2026-12-27 09:07 UTC — Gates 300 of 300; retry option and v7.1 frozen; fresh scenes started
+- Gates (`results/retry/gate/`, v7.1, option off, my 15 programs, scenes +100..119): 20 of 20 on every task.
+- Frozen: `results/retry/freeze.sha256` (`bash freeze10.sh check`). `judge10.py` holds the rules for H32-H34 and was written and committed before any fresh scene was run. "Failures removed" is net: a scene that
+  is lost counts against the option.
+- Started, once: `WORK=<scratch> SAVE=1 bash retry10.sh results/retry/fresh 700 "v71:0 v71:3 jobs v7:0 v7:3"`: scenes +700..799, 100 per program, 2700 in all, this container, nothing rented.

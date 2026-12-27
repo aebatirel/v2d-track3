@@ -8,8 +8,10 @@
   `checks/` (goal tests by camera, written by me), library **v7.1** in `v71/` (six faults fixed, `v71/CHANGES.md`; v7 untouched).
 - [M] Practice scenes (the ones it was built on, so **no proof**): Gemma's unchanged programs, 171 scenes so far: 141 solved with v7 and no retry, 169 with v7.1 and retry, none lost. In only 10 of them did the
   retry do anything: most of the gain comes from the library fixes. My programs as jobs: 40, 39, 40 of 40.
-- Running: rest of the practice set, then the gates (15 known tasks, `results/retry/gate/`). Next: `bash freeze10.sh write`, then once on fresh scenes: `bash retry10.sh results/retry/fresh 700
-  "v71:0 v71:3 jobs v7:0 v7:3"` (2700 scenes, about 3 h on this container, nothing rented).
+- Practice set finished: Gemma's six unchanged programs 234 of 240 with v7.1 and retry. Gates 300 of 300 (15 known tasks, option off). **Frozen 09:07 UTC** (`results/retry/freeze.sha256`, `bash freeze10.sh check`):
+  do not edit `v71/lib7/`, `keep_going.py`, `jobs.py`, `checks/`, `programs_jobs/`, the runners or `judge10.py`.
+- Running, once: `bash retry10.sh results/retry/fresh 700 "v71:0 v71:3 jobs v7:0 v7:3"` (2700 scenes; every finished set commits itself; if it stops, start the same command again, finished sets are skipped).
+  Then `python3 judge10.py results/retry/fresh`, report in `results/README.md`, clip with `probes/film11.py`.
 - Milestone 10 (below) still waits for the owner's go-ahead.
 
 ## 2026-12-27 01:50 UTC: milestone 9 done; the next one waits for the owner's go-ahead
