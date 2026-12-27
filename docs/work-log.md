@@ -6733,3 +6733,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   18 of 20 or better, hardest push 53 N (50 ms average). The margin is thin: at twice the noise 245 of 280 with the rack at 0 of 20, at four times 164 of 280. It needed two changes in the robot layer (a touch
   is a sudden change of force; slower for 0.6 s after a touch); libraries and programs unchanged.
 - Nothing changes here: v7.1 is frozen and its fresh scenes are running.
+
+## 2026-12-27 11:22 UTC — Fresh scenes: v7.1 arms finished, v7 with retry still running
+- `python3 judge10.py results/retry/fresh`. Gemma's six unchanged programs, 600 fresh scenes: v7 off **445**, v7.1 off **562**, v7.1 with `--retry 3` **578**.
+- H32 (at least half of the failures removed): **42 % net, not reached**, not falsified either (limit 25 %). 17 cured, 1 lost. 13 of the 17 come from one program (slidebox gemma2, puts the block 10 to 14 mm off
+  centre); without it the other five go from 478 to 481 of 500.
+- H33 (no harm): **holds**, 1 of 562 lost (0.2 %). 89727: block 9.4 mm off centre, counted as solved by the scorer (limit 10 mm), called off centre by my camera check (9 mm); the repair knocked it over.
+- H34 (my programs as jobs, at least 97 each): **holds**, 99, 98, 100 of 100.
+- The 22 failures left come from 11 scenes, the same ones for several programs: a box or block pushed away (89720, 89795), a block the camera does not find (89743, 89728, 89764), a lid that jams (84743), a lid
+  5.9 to 6.3 mm open that my check calls shut (89747), and two crashes: the program hands `None` to the library and `keep_going.py` does not start again after a crash.
+- Nothing is changed on these scenes: they are used up. A next version needs new ones.
+- The watcher of the run was stopped at its two hour limit; the run itself went on. Clip being drawn (`probes/film11.py`, scenes 89770, 89750, 84728).
