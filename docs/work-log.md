@@ -6647,3 +6647,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 ## 2026-12-26 23:19 UTC — M9: 10 of 18 sessions scored
 - With the step: slidebox 89, 80; chest 88, 80; bottle 99, 99. Examples alone: slidebox 0, 0; chest 0; bottle 0. No aborts.
+
+## 2026-12-27 00:58 UTC — M9: 14 of 18 sessions scored; a fault of v7 found in the chest finals
+- With the step: slidebox 89, 80, 86; chest 88, 80, 70; bottle 99, 99. Examples alone: slidebox 0, 0; chest 0, 0; bottle 0, 0.
+- Fault of v7 [M]: after the lid was opened, the look inside `move_along` tells chest and lid apart (`_split_known`); a second `see(r)` right after it merges them into one tall block in about a third of the
+  scenes (32 of 100 in each session, first look a tray, second look none). Gemma's three programs look again, mine uses `res.scene`. Success with the chest lost in the second look: 63 of 96 scenes; with it
+  kept: 164 of 192. 33 of the 62 chest failures lie in scenes with this loss; association, not yet a test of cause. The opening angle (100 deg against my 70) is not the cause: my program with 100 to 140 deg
+  passed all scenes tried on 2026-12-26. Nothing is changed now: v7 is frozen. To fix in the version after it.

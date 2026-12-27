@@ -8,3 +8,16 @@ seed 89407: perception  lid_open_mm -0.4 block_where box block_off_mm 134.9 bloc
 seed 89408: perception  lid_open_mm -0.5 block_where box block_off_mm 162.1 block_tilt_deg 0.0 box_shift_mm 7.6 sim_time_s 7.29
 seed 89405: box_moved  lid_open_mm 80.9 block_where pedestal block_off_mm 1.0 block_tilt_deg 0.0 box_shift_mm 8.0 sim_time_s 26.31
 seed 89412: perception  lid_open_mm -0.5 block_where box block_off_mm 113.6 block_tilt_deg 0.0 box_shift_mm 7.3 sim_time_s 6.88
+seed 89413: perception  lid_open_mm -0.5 block_where box block_off_mm 93.1 block_tilt_deg 0.0 box_shift_mm 6.5 sim_time_s 7.33
+seed 89411: box_moved  lid_open_mm 56.1 block_where pedestal block_off_mm 4.6 block_tilt_deg 0.0 box_shift_mm 19.6 sim_time_s 21.35
+seed 89410: box_moved  lid_open_mm 62.1 block_where pedestal block_off_mm 1.3 block_tilt_deg 0.0 box_shift_mm 4.4 sim_time_s 20.74
+seed 89409: unreachable  lid_open_mm 79.6 block_where pedestal block_off_mm 7.4 block_tilt_deg 0.0 box_shift_mm 0.3 sim_time_s 21.72
+seed 89415: perception  lid_open_mm 42.3 block_where box block_off_mm 98.9 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 6.64
+seed 89414: perception  lid_open_mm -1.2 block_where box block_off_mm 201.0 block_tilt_deg 0.0 box_shift_mm 8.5 sim_time_s 6.67
+seed 89417: perception  lid_open_mm -0.6 block_where box block_off_mm 164.3 block_tilt_deg 0.0 box_shift_mm 2.3 sim_time_s 7.19
+seed 89416: unreachable  lid_open_mm 82.9 block_where pedestal block_off_mm 7.7 block_tilt_deg 0.0 box_shift_mm 0.3 sim_time_s 21.18
+seed 89418: box_moved  lid_open_mm 46.9 block_where pedestal block_off_mm 5.3 block_tilt_deg 0.0 box_shift_mm 3.9 sim_time_s 21.26
+seed 89419: box_moved  lid_open_mm 60.0 block_where pedestal block_off_mm 9.4 block_tilt_deg 0.0 box_shift_mm 16.4 sim_time_s 22.59
+seed 89420: box_moved  lid_open_mm 55.3 block_where pedestal block_off_mm 6.4 block_tilt_deg 0.0 box_shift_mm 18.1 sim_time_s 20.99
+seed 89421: perception  lid_open_mm 39.5 block_where box block_off_mm 106.7 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 6.67
+seed 89424: perception  lid_open_mm -0.5 block_where box block_off_mm 135.5 block_tilt_deg 0.0 box_shift_mm 3.7 sim_time_s 7.17
