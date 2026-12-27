@@ -21,3 +21,7 @@
   reply 9: TEST 0/3  tokens in 21604 out 4236
 [gemini/gemma-4-31b-it chest text_v7x rep3] reply 10: calling the model
   request 10 was above 63000 characters: trace lines 30 -> 15, cut 0
+  reply 10: SUBMIT 0/20  tokens in 21276 out 4117
+[gemini/gemma-4-31b-it chest text_v7x rep3] reply 11: calling the model
+  reply 11: TEST 0/3  tokens in 18426 out 5407
+[gemini/gemma-4-31b-it chest text_v7x rep3] reply 12: calling the model
