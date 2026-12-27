@@ -1,0 +1,48 @@
+{
+ "model": "gemini/gemma-4-31b-it",
+ "task": "bottle",
+ "cond": "text_v7x",
+ "rep": 3,
+ "protocol": "v3 (v2b loop)",
+ "seeds": {
+  "practice": 85000,
+  "dev": 85100,
+  "final": 85400,
+  "n_practice": 3,
+  "n_dev": 20
+ },
+ "frames": null,
+ "library": "lib7x",
+ "robot": "smooth",
+ "replies": [
+  {
+   "reply": 1,
+   "usage": {
+    "prompt_tokens": 14610,
+    "completion_tokens": 6780,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5230
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 187.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [
+    "line 124: r.insert(...): missing a required argument: 'h_fn'. The signature: r.insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)"
+   ],
+   "action": "TEST",
+   "note": "pre-run check failed"
+  }
+ ],
+ "started": "2026-12-27 00:47:52",
+ "code_version": {
+  "repo": "355a5830",
+  "kit": "86b9dcc"
+ },
+ "tests": 0,
+ "submits": 0
+}
