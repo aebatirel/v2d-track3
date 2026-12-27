@@ -1862,6 +1862,12 @@ def travel(r, held, p, turn=None, clear=()):
     X = np.vstack([P[P[:, 2] > z - 0.006] for _, P in _now(r, part)] or [np.zeros((0, 3))])
     own = 0.012 + (0.02 if part is None else float(np.max(np.linalg.norm(_foot(part)[0], axis=1))))
     way = _round(r, held, X[:, :2], p0[:2], p1[:2], z, own) if len(X) else line
+    for more in (0.012, 0.024) if way is None else ():                  # v7.1: a little higher the arm may reach round
+        X2 = X[X[:, 2] > z + more - 0.006]
+        way = _round(r, held, X2[:, :2], p0[:2], p1[:2], z + more, own) if len(X2) else line
+        if way is not None:
+            X, z = X2, z + more
+            break
     if way is None:
         r.log('travel', ok=False, note='no way round found: straight over, as high as asked')
         return carry(r, held, p, turn=turn, clear=clear)
@@ -1881,6 +1887,9 @@ def travel(r, held, p, turn=None, clear=()):
     return z
 
 
+ROUND_TRIES = 25           # v7.1: (v7: 6) ways looked at, each without the points that turned out to be out of reach
+
+
 def _round(r, held, X, a, b, z, own):
     """The cheapest way (xy points) from a to b round the points X, `own` m away from them where there is room, within the arm's reach."""
     import heapq
@@ -1891,7 +1900,7 @@ def _round(r, held, X, a, b, z, own):
     na, nr = A.shape
     bad = np.zeros(len(N), bool)
     ids = lambda p_: int(np.argmin(np.linalg.norm(N - p_, axis=1) + 1.0 * bad))
-    for _ in range(6):
+    for _ in range(ROUND_TRIES):
         price = 1.0 + 60.0 * np.clip(own - d, 0, own) / own
         i0, i1 = ids(a), ids(b)
         D, prev, heap = {i0: 0.0}, {}, [(0.0, i0)]
@@ -2753,6 +2762,12 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     r.log('put', place=place.name, xy=np.round(xy, 4), seated=out.get('seated'))
     if wait:
         r.hold(wait)
+    off = float(np.linalg.norm((r.tcp_measured() - held.tcp_for(np.r_[xy, place.z], held.turn)[0])[:2]))
+    if off > BLOCKED:                                    # v7.1: something is in the hand's way: do not let go here
+        r.log('refusal', what='put', label='blocked', off_mm=round(1000 * off), detail='')
+        r.move_line(r.tcp_measured() + [0, 0, max(0.0, z_in - float(r.tcp_measured()[2])) + 0.01], held.R(), 1.0)
+        return Why('blocked', f'put: something stopped the hand {off * 100:.0f} cm short of the place (an open lid, a neighbour): the part is still in the jaw. Put it down elsewhere '
+                              f'(place_aside), clear the way or choose another place, and look again')
     h = held.plan.info.get('height')
     tcp = r.tcp()
     # leave as high as the hand came in (clear of the place's walls and obstacles), and above the part's top
@@ -2768,6 +2783,9 @@ def put(r, held, place, wait=0.3, relax=False, compliant=False, search_axis=None
     fold(r)
     _moved(r, held.plan.info.get('part'), xy, turn, held.plan.ref, place.z)
     return None
+
+
+BLOCKED = 0.02            # m: the hand this far from where it lets go: something is in its way
 
 
 def check_in(r, kind, place, within=0.03, roi=VIEW):

@@ -6694,3 +6694,13 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   first run.
 - 89647 stays open: the pedestal stands at the edge of the view next to the base, the camera sees it 4 to 9 mm off, and a repair took the pedestal along with the block.
 - Practice set restarted with 40 scenes per program: `bash retry10.sh results/retry/dev 600 "v71:3 jobs" 40`.
+
+## 2026-12-27 08:37 UTC — Three more library faults fixed in v7.1 (from the failures that were left with the retry on)
+- Practice set, 40 scenes each, v7.1 + retry (`results/retry/dev40a/`): slidebox 39, 40, 38; chest gemma1 37. Every failure that was left was traced:
+  - 89614, 89638: "stuck" although the lid was open: at its end stop the lid pulls the box along by about 1 cm, and the test for a dragged box took that for dragging. Now the box must be gone from the whole
+    first part of the way.
+  - 84635: the cube was carried behind the open lid (no way round found within 6 tries, so straight over at a height out of reach); the lid stopped the hand and `put` let go 6 cm from the place without noticing.
+    Now 25 tries and up to 24 mm higher; and `put` measures where the hand is: over 2 cm off, it keeps the part and returns `blocked`.
+  - 84628: a lid slipped from the same grasp three times: slipped grasps are now remembered for paths too. The scene itself is lost (the lid was pressed 7.6 degrees past shut).
+- Not curable: 84637 (the cube was pushed out of reach), 89620 (the program pushed the box 18 cm away).
+- 89614, 89638, 84632 and 84635 are solved in the first run with these fixes. Remaining practice sets: `bash retry10.sh results/retry/dev40b 600 "jobs v71:3" 40`.

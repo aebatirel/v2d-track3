@@ -337,6 +337,7 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
     best = None
     sizes = ((0.010, 0.018), (0.008, 0.012)) if small else ((C.CLEAR if hasattr(C, 'CLEAR') else 0.012, C.OPEN_EXTRA), (0.006, 0.008))
     offs = {round(float(wrap(a)), 6): c for a, c in _az_list(path, k, amount)}
+    slips = [az for xy, az in (C._state(r) or {}).get('slips', ()) if np.linalg.norm(xy - x[:2]) < 0.04]      # v7.1: it slipped out of such a grasp here
 
     def check(plan):
         got = None
@@ -350,6 +351,7 @@ def _grip_plan(r, path, k, amount, wrist, attempt, again, tree):
                 jaw = r.jaw(plan.gap_open)
                 near = min(float(tree.query(r.hand_points(np.r_[q[:5], jaw])[::2])[0].min()) for q in Q[::2])
             cost = 0.02 * i + 150 * max(0.0, HAND_NEAR - near) + offs.get(round(float(wrap(plan.az)), 6), 0.0)
+            cost += C.SLIP_COST * sum(abs(wrap(plan.az - a)) < np.radians(25) for a in slips)
             if got is None or cost < got[0]:
                 got = (cost, dict(way=way, near_mm=round(near * 1000, 1), tilt_deg=round(float(np.degrees(tilt)), 1)))
             if near > HAND_NEAR:
@@ -514,10 +516,13 @@ def _dragged(path, moved, sc):
         return False
     a0, b0 = P0[:, :2] @ d, P0[:, :2] @ side
     a, (b1, b2) = np.percentile(a0, 1), np.percentile(b0, [5, 95])
-    cells = lambda P: {(int(x // 0.004), int(y // 0.004)) for x, y in zip(P[:, :2] @ d - a, P[:, :2] @ side)
-                       if -0.004 < x < 0.012 and b1 < y < b2}
-    was, now = cells(P0), cells(sc.P[sc.P[:, 2] > 0.015])
-    return len(was) >= 8 and len(was & now) < 0.35 * len(was)
+    cells = lambda P, by=0.0: {(int(x // 0.004), int(y // 0.004)) for x, y in zip(P[:, :2] @ d - a - by, P[:, :2] @ side)
+                               if -0.004 < x < 0.012 and b1 < y < b2}
+    was, P1 = cells(P0), sc.P[sc.P[:, 2] > 0.015]
+    if len(was) < 8:
+        return False
+    # v7.1: at its end stop a lid pulls the box along by a centimetre: that is no dragging. Dragged: its end is nowhere on the first part of the way
+    return all(len(was & cells(P1, by)) < 0.35 * len(was) for by in np.arange(0.0, min(0.025, 0.4 * abs(moved)), 0.004))
 
 
 def _still_open(r, after):
@@ -604,6 +609,7 @@ def _by_grip(r, path, wrist, enough, retries):
             box['detail'] = _too_far(r, path, k, full, wrist, tree, best)
         else:
             box['way'], box['share'] = best.info['way'], f
+            box['from'] = path.at(path.s0)[:2].copy()
             C._via_above(r, best, path.part, own_top=True)
             r.move_joints(best.q_pre, 1.4, jaw=r.jaw(best.gap_open))
             box['effort'] = r.servo_effort()                            # what the servos need here in free air (for the letting go)
@@ -631,6 +637,8 @@ def _by_grip(r, path, wrist, enough, retries):
         moved = float(S[int(np.argmin([np.linalg.norm(path.at(s) - x) for s in S]))] - path.s0)
         moved = way.amount if lag < LAG_STOP else moved
     lost = held.grasp.gap - r.gap() > LOST
+    if lost and C._state(r) is not None:
+        C._state(r).setdefault('slips', []).append((box['from'], float(way.az)))
     r.log('path_done', lag_mm=np.round(off * 1000, 1), gap_mm=round(r.gap() * 1000, 1), **({'lost': True} if lost else {}))
     # off: a part on a track or a hinge gives way in one direction only: in the others the servos' integral term winds up against it, and the hand
     # jumps 3-4 mm when the jaw opens (it took a light lid along by up to 8 mm). So: stop pushing, let the squeeze out slowly, then only the moving

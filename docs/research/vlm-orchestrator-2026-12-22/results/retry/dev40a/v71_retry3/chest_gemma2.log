@@ -1,0 +1,20 @@
+library: v71/lib7/__init__.py retries: 3 check: checks/chest.py
+seed 84601: OK  block_in True lid_deg -0.3 sim_time_s 36.22
+seed 84602: OK  block_in True lid_deg -0.3 sim_time_s 34.25
+seed 84603: OK  block_in True lid_deg -0.4 sim_time_s 35.16
+seed 84600: OK  block_in True lid_deg -0.4 sim_time_s 34.34
+seed 84604: OK  block_in True lid_deg -0.3 sim_time_s 34.32
+seed 84605: OK  block_in True lid_deg -0.3 sim_time_s 34.67
+seed 84606: OK  block_in True lid_deg -0.3 sim_time_s 35.55
+seed 84607: OK  block_in True lid_deg -0.4 sim_time_s 35.34
+seed 84608: OK  block_in True lid_deg -0.3 sim_time_s 35.42
+seed 84609: OK  block_in True lid_deg -0.4 sim_time_s 34.16
+seed 84611: OK  block_in True lid_deg -0.3 sim_time_s 34.86
+seed 84610: OK  block_in True lid_deg -0.3 sim_time_s 33.36
+seed 84612: OK  block_in True lid_deg -0.3 sim_time_s 36.24
+seed 84613: OK  block_in True lid_deg -0.3 sim_time_s 34.55
+seed 84614: OK  block_in True lid_deg -0.3 sim_time_s 35.66
+seed 84615: OK  block_in True lid_deg -0.3 sim_time_s 34.46
+seed 84616: OK  block_in True lid_deg -0.3 sim_time_s 36.16
+seed 84617: OK  block_in True lid_deg -0.3 sim_time_s 36.69
+seed 84619: OK  block_in True lid_deg -0.3 sim_time_s 33.44
