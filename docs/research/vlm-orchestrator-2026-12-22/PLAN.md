@@ -545,7 +545,7 @@ Practice +0..2 and development +100..119 as in milestone 8; **finals +400..499, 
 **Asked for:** "when failed we need a retry mechanism like a continous work we need to make this as an option". Until now a program stops at the first failure and the scene is lost.
 
 **Evidence [M], milestone 9, Gemma's programs with the step, 900 final scenes, 110 failures:**
-- 63 reported by the robot itself (mostly `unreachable`: 26 x placing the cube, 11 x closing the box); 45 silent (the program ends, the job is not done: 25 x cube beside the chest, 10 x lid not quite shut,
+- 62 reported by the robot itself (mostly `unreachable`: 26 x placing the cube, 11 x closing the box); 46 silent (the program ends, the job is not done: 25 x cube beside the chest, 10 x lid not quite shut,
   8 x block off centre); 2 program errors. A retry that only listens to error reports would miss 4 in 10.
 - Time is there: the median failure ends after 9-18 s of the 60 s.
 
