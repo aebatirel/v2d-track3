@@ -708,7 +708,8 @@ Simulation only, one model, three sessions per cell, one text prompt without pic
 
 ## Milestone 9: a step for bound parts, and worked examples (2026-12-26)
 
-**In progress: the Gemma sessions are still running; this section has no result yet.**
+**With the new step, Gemma 4 31B solves all three tasks it could not solve before: 85, 79 and 99 of 100 on average (slidebox, chest, bottle; milestone 8: 0). With worked examples alone it
+stays at 0 in all nine sessions.** The model did not learn to build motions; the library took over the part it cannot do.
 
 Everything here is simulation, in this container (CPU, nothing rented). [M] = measured. Plan and hypotheses: PLAN.md, "Milestone 9", fixed before the code (c50cdb1f). Library v7
 frozen at d4d47376 (`results/m9/freeze.sha256`, `bash freeze9.sh check`). slidebox, chest and bottle are **no longer unseen tasks**: I knew them, and why Gemma failed on them, when I
@@ -743,3 +744,71 @@ wrote v7. The final scenes (+400..499) are new. Whether v7 helps on tasks that n
 
 Development scenes: v7 was tuned on them. Fresh scenes (+360..379 for the 12 older tasks, +500..519 for the other three): run once after the freeze, 291 of 300.
 Every program passes the bar of 18 of 20 fixed in PLAN.md; chest is exactly on it. Examples in the documents, 20 development scenes each: 20, 18 and 19 of 20.
+
+### Final scores, 100 new scenes each [M]
+| task | with the step, `text_v7` (3 sessions) | mean | examples alone, `text_v7x` (3 sessions) | milestone 8, v6.1 and v5r (6 sessions) | my program, v7, fresh scenes |
+|---|---|---|---|---|---|
+| slidebox | 89, 80, 86 | 85.0 | 0, 0, 0 | 0 | 19 of 20 |
+| chest | 88, 80, 70 | 79.3 | 0, 0, 0 | 0 | 18 of 20 |
+| bottle | 99, 99, 99 | 99.0 | 0, 0, 0 | 0 | 19 of 20 |
+
+Milestone 8 used other final scenes (+300..399) of the same tasks.
+
+### Against the hypotheses
+| | asked | measured | verdict |
+|---|---|---|---|
+| H28 with the step | mean over the three tasks >= 30; falsified if all nine sessions 0 | 87.8 | **holds** |
+| H29 examples alone | at least one session >= 20; falsified if all nine 0 | all 0 | **falsified** |
+| H30 step against examples alone | >= 20 points; falsified < 5 | 87.8 | **holds** |
+| H31 programs with an error of their own, both conditions | <= 10 %; falsified >= 20 % | 28 of 201, 14 % (step 7 of 70, examples alone 21 of 131; milestone 8: 23 %) | **neither** |
+
+### Every session
+Driver `drive_m9.py`, 2026-12-26 20:00:39 to 2026-12-27 01:41:18 UTC, repo a696bdc0, library frozen at d4d47376, no aborts. 4.07M tokens in, 0.97M out; **the price is unconfirmed**. `?` = that SUBMIT was refused before it ran.
+
+| task | condition | session | replies | tests | dev scores of the SUBMITs | final /100 (95 %) | failures in the final | tokens in + out, k |
+|---|---|---|---|---|---|---|---|---|
+| slidebox | text_v7 | rep1 | 8 | 3 | 16, 16, 16, 0, 0 | 89 (81-94) | 4 unreachable, 2 perception, 2 crash, 2 not_closed, 1 dropped | 155 + 32 |
+| slidebox | text_v7 | rep2 | 15 | 10 | 14, 15, ?, 7, 10 | 80 (71-87) | 8 not_closed, 8 off_centre, 1 grasp_miss, 1 box_moved, 1 perception, 1 unreachable | 288 + 64 |
+| slidebox | text_v7 | rep3 | 9 | 4 | 17, 0, 0, 17, 15 | 86 (78-91) | 9 unreachable, 3 perception, 1 dropped, 1 too_wide | 177 + 37 |
+| slidebox | text_v7x | rep1 | 15 | 10 | 0, 0, 0, ?, 0 | 0 (0-4) | 100 crash | 305 + 68 |
+| slidebox | text_v7x | rep2 | 15 | 10 | 0, 0, 0, 0 | 0 (0-4) | 100 crash | 298 + 76 |
+| slidebox | text_v7x | rep3 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 53 perception, 36 box_moved, 8 unreachable, 3 not_closed | 308 + 72 |
+| chest | text_v7 | rep1 | 10 | 5 | 15, 5, 0, 17, 0 | 88 (80-93) | 6 dropped, 3 unreachable, 2 perception, 1 grasp_miss | 197 + 46 |
+| chest | text_v7 | rep2 | 15 | 10 | 8, 14, 8, 11, 13 | 80 (71-87) | 9 unreachable, 7 dropped, 2 occupied, 2 perception: chest not found | 300 + 64 |
+| chest | text_v7 | rep3 | 8 | 3 | 9, 14, 7, 14, 14 | 70 (60-78) | 15 dropped, 14 unreachable, 1 not_closed | 162 + 29 |
+| chest | text_v7x | rep1 | 15 | 10 | 0, 0, 0, ?, 0 | 0 (0-4) | 50 occupied, 50 grasp_miss | 296 + 73 |
+| chest | text_v7x | rep2 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 99 occupied, 1 unreachable | 300 + 74 |
+| chest | text_v7x | rep3 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 96 occupied, 3 unreachable, 1 dropped | 287 + 77 |
+| bottle | text_v7 | rep1 | 2 | 1 | 20 | 99 (95-100) | 1 perception | 37 + 6 |
+| bottle | text_v7 | rep2 | 2 | 1 | 20 | 99 (95-100) | 1 perception | 37 + 6 |
+| bottle | text_v7 | rep3 | 2 | 1 | 20 | 99 (95-100) | 1 perception | 37 + 5 |
+| bottle | text_v7x | rep1 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 99 crash, 1 perception | 285 + 79 |
+| bottle | text_v7x | rep2 | 15 | 10 | 0, 0, 0, 0, 0 | 0 (0-4) | 94 unreachable, 5 occupied, 1 perception | 300 + 78 |
+| bottle | text_v7x | rep3 | 15 | 10 | 0, 0, 0, 0 | 0 (0-4) | 98 unreachable, 2 perception | 300 + 82 |
+
+### What made the difference [M]
+- **The model uses the step at once.** 65 of 71 programs with it call `move_along`, 6 call `place_upright`. All three bottle sessions took two replies: one test, one submission, 20 of 20.
+- **The examples changed how Gemma programs, not the outcome.** With examples alone 84 of 135 programs search a grasp of their own with `plan_grasp` and 62 give it a check of the way, as the examples do; 18 use
+  `r.follow`. In milestone 8: 5, 0 and 0 of 270. Still no final scene solved, and 2 of 1,090 practice and development scenes.
+- **Where examples alone fail.** chest: the lid is left half open (median 18 to 30 deg in the finals), and the cube's place is then refused as taken. bottle: the 90 deg turn is asked for where
+  the bottle was picked up, out of the arm's reach; the refusal says to turn it nearer the base or higher, and in sessions 2 and 3 the final program still fails there (94 and 98 scenes); session 1 ends in
+  a program error. slidebox: two sessions end in a program error in every scene.
+- **The nearest miss with examples alone:** slidebox, session 3. It solved 2 of 3 practice scenes in one test, and in its final the block stood on the pedestal in 47 of 100 scenes, but no scene was finished.
+  In the scene I traced (89112) its own sliding loop stops at the first step, and the hand sweeps the lid open by accident on the way home. My idea that one wrong sign in the closing move was to
+  blame is falsified: with the sign corrected 0 of 20, like the original (`results/m9/diag/`).
+- **Later submissions are often worse.** slidebox session 1: 16, 16, 16, 0, 0; chest session 1: 15, 5, 0, 17, 0. Keeping the best submission matters.
+- Reading [not a test]: the model picks a step and states the path; the search over grasps, leans and reach is what it does not get right by hand, even with a pattern to copy.
+
+### Faults of v7 found in these runs (to fix in the next version)
+- **A second look loses the chest.** Right after `move_along` opened the lid, chest and lid are told apart; one more `see(r)` merges them into one tall block in 32 of 100 scenes (each session).
+  Gemma's programs look again, mine does not. Solved with the chest still seen: 164 of 192; with the chest lost: 63 of 96. 33 of the 62 chest failures lie in the second group. An association, not yet a test.
+- bottle: all three sessions fail on the same single scene, 85493 (perception).
+- Candidates from the session on other arms (its reports, not checked here): turn the elbow first or in place, keep the palm off a cup's mouth, a grip force per part, a stop on contact.
+
+### Limits
+- **Not a test on unseen tasks.** I wrote the step knowing these three tasks. It is general in form (track, hinge, stand up), but only new sealed tasks can show whether it helps beyond them.
+- Simulation only; one model; three sessions per cell. The interval in the table covers the scenes, not the spread between sessions (chest: 70 to 88).
+- Requests above the size limit get their traces shortened: 51 requests over 71 replies with the step, 49 over 135 with examples alone. It hit the better condition harder, so it does not explain
+  the gap.
+- The two conditions differ in the step and in the one example that shows it. They are tested as a package.
+

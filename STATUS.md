@@ -1,15 +1,16 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-26 20:06 UTC: milestone 9 running (owner's go-ahead 2026-12-26)
-- Plan fixed before code: `docs/research/vlm-orchestrator-2026-12-22/PLAN.md`, "Milestone 9" (review, H28-H31).
-- Library v7 is written (`lib7/` core + general step, `lib7x/` without the step, `robot9.py`, `precheck7.py`, documents `API_v7.md`, `API_v7x.md`, runner `run_vlm9.py`, driver `drive_m9.py`).
-- [M] On development scenes (+100..119, tuned on them): slidebox, chest, bottle 20/20 each with the step; the 12 older programs 240/240 (commit 369720f2). Worked examples: cup tilted by hand 20/20,
-  drawer by hand 18/20, drawer with the step 19/20.
-- [M] Frozen at d4d47376 (`results/m9/freeze.sha256`). Final code: development scenes 300/300; fresh scenes, once: the 12 older 235/240, slidebox 19, chest 18, bottle 19 of 20 (bar: 18).
-- [M] 10 of 18 sessions at 23:19 UTC, 100 final scenes each: with the step slidebox 89, 80; chest 88, 80; bottle 99, 99 (milestone 8: 0). Examples alone: slidebox 0, 0; chest 0; bottle 0.
-- **Running since 20:00:39 UTC: the 18 Gemma sessions** (`drive_m9.py`, log `runs/m9_driver.log`, 4 at a time, resumable; `save_m9_runs.sh` pushes `runs/` every 10 min). After a restart:
-  `bash freeze9.sh check`, then start both again (commands in their heads). At the end: `m9_report.py sessions` and `errors text_v7` / `errors text_v7x`, H28-H31, `results/README.md`. No rental.
+## 2026-12-27 01:50 UTC: milestone 9 done; the next one waits for the owner's go-ahead
+- [M] Simulation, 100 new scenes per session, Gemma 4 31B, 18 sessions, no aborts. **With library v7's general step** (say the path, the library finds the motion): slidebox 89, 80, 86; chest 88, 80, 70;
+  bottle 99, 99, 99. **With worked examples alone: 0 in all nine sessions.** Milestone 8: 0 in all 18 on these tasks.
+- H28 (step, mean >= 30; measured 87.8) and H30 (gap >= 20) hold; H29 (examples alone, one session >= 20) falsified; H31 (program errors <= 10 %) neither: 14 %.
+- The three tasks were known when v7 was written, so this is **no test on unseen tasks**.
+- My programs on frozen v7 (d4d47376), fresh scenes, once: 291 of 300 over 15 tasks, each >= 18 of 20.
+- Faults of v7: a second look after opening a lid merges chest and lid in about a third of the scenes (33 of the 62 chest failures lie there). Reported ideas from the session on other arms: work log, 2026-12-26.
+- Report: `docs/research/vlm-orchestrator-2026-12-22/results/README.md`, "Milestone 9". 4.07M tokens in, 0.97M out, price unconfirmed. Nothing is running, nothing is rented.
+- **Proposed milestone 10** [not started, needs the go-ahead]: fix the second-look fault (v7.1, checked on the 15 known tasks), freeze, then new sealed tasks built by a separate agent that never saw the library, some
+  of them needing a motion the library has no step for. Question: does v7 help on tasks nobody had in mind?
 
 ## 2026-12-25 19:11 UTC: milestone 8 done; milestone 9 approved 2026-12-26
 - [M] Simulation, final scenes (100 each), four new sealed tasks. **Gemma 4 31B** (24 sessions, 3 per cell, no aborts): jar 99, 98, 99 with library v6.1 and 98, 98, 99 with v5;

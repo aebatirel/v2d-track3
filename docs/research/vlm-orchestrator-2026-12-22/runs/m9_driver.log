@@ -68,3 +68,13 @@
 2026-12-27T01:15:25Z dev chest text_v7x rep3: done, 10 tests, 5 submits, best reply 15
 2026-12-27T01:15:25Z final chest text_v7x rep3: start
 2026-12-27T01:17:30Z final chest text_v7x rep3: 0/100 {'dropped': 1, 'occupied': 96, 'unreachable': 3}
+2026-12-27T01:39:38Z dev bottle text_v7x rep3: done, 10 tests, 4 submits, best reply 15
+2026-12-27T01:39:38Z final bottle text_v7x rep3: start
+2026-12-27T01:41:18Z final bottle text_v7x rep3: 0/100 {'perception': 2, 'unreachable': 98}
+2026-12-27T01:41:18Z cell slidebox text_v7: 3 counted, 0 aborted
+2026-12-27T01:41:18Z cell slidebox text_v7x: 3 counted, 0 aborted
+2026-12-27T01:41:18Z cell chest text_v7: 3 counted, 0 aborted
+2026-12-27T01:41:18Z cell chest text_v7x: 3 counted, 0 aborted
+2026-12-27T01:41:18Z cell bottle text_v7: 3 counted, 0 aborted
+2026-12-27T01:41:18Z cell bottle text_v7x: 3 counted, 0 aborted
+2026-12-27T01:41:18Z all done

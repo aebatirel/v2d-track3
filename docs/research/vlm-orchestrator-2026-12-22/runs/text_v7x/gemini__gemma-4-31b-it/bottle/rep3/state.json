@@ -336,6 +336,81 @@
    "failures": {
     "unreachable": 20
    }
+  },
+  {
+   "reply": 13,
+   "usage": {
+    "prompt_tokens": 21418,
+    "completion_tokens": 4728,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3486
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 129.8,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 20
+   }
+  },
+  {
+   "reply": 14,
+   "usage": {
+    "prompt_tokens": 21665,
+    "completion_tokens": 4819,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3449
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 133.3,
+   "provider": "google-gemini-api",
+   "action_asked": "SUBMIT",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 20
+   }
+  },
+  {
+   "reply": 15,
+   "usage": {
+    "prompt_tokens": 21548,
+    "completion_tokens": 4753,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3475
+    },
+    "cost": 0.0,
+    "cost_note": "Gemini API free tier"
+   },
+   "finish": "stop",
+   "wall_s": 131.6,
+   "provider": "google-gemini-api",
+   "action_asked": "TEST",
+   "violations": [],
+   "precheck": [],
+   "action": "SUBMIT",
+   "success": 0,
+   "n": 20,
+   "returncode": 0,
+   "failures": {
+    "unreachable": 20
+   }
   }
  ],
  "started": "2026-12-27 00:47:52",
@@ -344,5 +419,20 @@
   "kit": "86b9dcc"
  },
  "tests": 10,
- "submits": 1
+ "submits": 4,
+ "best_reply": 15,
+ "finished": "2026-12-27 01:39:38",
+ "tokens_in": 300040,
+ "tokens_out": 82449,
+ "model_wall_s": 2328.0,
+ "final": {
+  "success": 0,
+  "n": 100,
+  "returncode": 0,
+  "program": "program_15.py",
+  "failures": {
+   "perception": 2,
+   "unreachable": 98
+  }
+ }
 }

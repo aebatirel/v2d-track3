@@ -6662,3 +6662,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   diagnostic, not a Gemma result).
 - Traced scene 89112: its own sliding loop stops at once (its 8 mm limit trips; it reports 0 mm moved), it opens the jaw, and the hand sweeps the lid open on its way home. In that scene the lid opens by
   accident; in the 10 development scenes where the block came out, the program believed it had moved the lid 5 mm or less while the lid stood 52 to 86 mm open at the end.
+
+## 2026-12-27 01:50 UTC — M9 done
+- `drive_m9.py` ended 01:41:18 UTC: 18 sessions counted, 0 aborted; repo a696bdc0 at the start, library d4d47376, `bash freeze9.sh check` and the milestone 8 hashes unchanged at the end.
+- 100 final scenes each (+400..499): text_v7 slidebox 89, 80, 86; chest 88, 80, 70; bottle 99, 99, 99. text_v7x: 0 in all nine. 4.07M tokens in, 0.97M out (price unconfirmed; estimate had been 6-7M in total).
+- H28 holds (87.8), H29 falsified, H30 holds (87.8 points), H31 neither (28 of 201 programs, 14 %). Report: `results/README.md`, "Milestone 9".
