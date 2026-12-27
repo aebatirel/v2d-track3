@@ -537,3 +537,31 @@ Practice +0..2 and development +100..119 as in milestone 8; **finals +400..499, 
 - **What this cannot show:** v7 is built from my own solutions of these three tasks. A success here says the model can use such a step when it fits, not that it will get further on a task nobody tuned
   for. That needs new sealed tasks (a later milestone). A failure here is informative as it stands.
 - Cost: about 6-7M tokens (milestone 8: 0.35M per unsolved session), price unconfirmed; no rental. The owner knows this and said go.
+
+---
+
+## Retry option: keep working until the job is done (2026-12-27, asked for by the owner; written before the code)
+
+**Asked for:** "when failed we need a retry mechanism like a continous work we need to make this as an option". Until now a program stops at the first failure and the scene is lost.
+
+**Evidence [M], milestone 9, Gemma's programs with the step, 900 final scenes, 110 failures:**
+- 63 reported by the robot itself (mostly `unreachable`: 26 x placing the cube, 11 x closing the box); 45 silent (the program ends, the job is not done: 25 x cube beside the chest, 10 x lid not quite shut,
+  8 x block off centre); 2 program errors. A retry that only listens to error reports would miss 4 in 10.
+- Time is there: the median failure ends after 9-18 s of the 60 s.
+
+**Literature (abstracts read; not the full papers):** RoboRepair (arXiv 2410.18893): recover from the current state of the world and avoid repeating steps that were done; behaviour trees (Colledanchise and Ögren,
+arXiv 1709.00084) and the unified framework of 2503.15202: check an action's condition, act only if it does not hold, check again; DoReMi (2307.00329): watch for execution drifting from the plan and recover at once.
+
+**Design.** Off by default: `tries=1` is today's behaviour, to the bit. Everything it knows comes from the camera and the arm's own sensors.
+1. **Jobs** (`work(r, jobs, tries=...)`), for new programs: each job says how it looks when it is done and what to do. The robot looks, does the first job that is not done, looks again, and goes on until all are done,
+   the tries are used up or the time is over. A job that comes undone is done again.
+2. **Resume** (`--retry N` of the runner), for programs as they are, Gemma's included: after a failure the arm puts down what it holds, folds away and looks. The program runs again, but every action that was
+   completed is answered from the record instead of done a second time; from the point of failure on it is live. A goal check (camera) at the end catches the silent failures.
+3. A second try must differ from the first (new look, another grasp), or it fails the same way.
+4. It gives up honestly: the label of the last failure and how many tries were made.
+
+**Hypotheses.** Development scenes +600..699, fresh scenes +700..799 once at the end (slidebox 89000, chest 84000, bottle 85000). Same scenes with the option off and on. Time limit 180 s of simulated time when on.
+- **H32:** on Gemma's six programs for slidebox and chest (milestone 9, unchanged), resume at `--retry 3` removes at least half of the failures (600 fresh scenes). Falsified: less than a quarter.
+- **H33, no harm:** at most 1 % of the scenes solved with the option off are lost with it on. Falsified: 3 % or more.
+- **H34:** my three programs written as jobs, tries 4: at least 97 of 100 each. Falsified: any below 93.
+- The goal checks for the resume test are written by me from the task text. That Gemma can write them, or jobs, is **not** tested here; it needs model runs and the owner's go-ahead.
