@@ -565,3 +565,10 @@ arXiv 1709.00084) and the unified framework of 2503.15202: check an action's con
 - **H33, no harm:** at most 1 % of the scenes solved with the option off are lost with it on. Falsified: 3 % or more.
 - **H34:** my three programs written as jobs, tries 4: at least 97 of 100 each. Falsified: any below 93.
 - The goal checks for the resume test are written by me from the task text. That Gemma can write them, or jobs, is **not** tested here; it needs model runs and the owner's go-ahead.
+
+**Note, 2026-12-27 08:55 UTC, before any fresh scene was run.** The development scenes showed that part of the failures are library faults that no retry can cure (closing the lid at the edge of the reach,
+chest and lid mixed up in a second look, the same slipping grasp chosen again). They are corrected in library **v7.1** (`v71/lib7`); v7 stays frozen. So the measurement on the fresh scenes (+700..799,
+once) has four arms for Gemma's six programs: v7 off, v7 with `--retry 3`, v7.1 off, v7.1 with `--retry 3`. H32 and H33 are judged **within the same library**, on v7.1 (the version the option ships with);
+v7 is reported beside it, so that what the retry does and what the library fixes do are not mixed up. H34 (my programs as jobs) on v7.1.
+Gates before the freeze: my 15 programs with the option off on v7.1, scenes +100..119, each at least 18 of 20.
+The v7 baseline on the development scenes was stopped after four of the six sets (slidebox 88, 77, 86; chest gemma1 79; chest gemma2 32 of the first 43) to free the machine; the fresh scenes run all arms in full.

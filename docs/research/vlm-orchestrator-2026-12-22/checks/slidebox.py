@@ -27,4 +27,4 @@ def check(r, sc, first):
     same = now is not None and now.box is not None and abs(now.length - box.length) < 0.004 and abs(now.width - box.width) < 0.004
     moved = xy(now) - xy(box) if same else 0.0                    # the box itself may have been moved a little
     left = abs(float((xy(knob) - xy(knob0) - moved) @ np.asarray(box.box.u, float)[:2]))
-    return 'lid_open' if left > 0.0045 else None
+    return ('lid_open', knob) if left > 0.0045 else None

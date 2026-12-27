@@ -6677,3 +6677,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Faults of the retry found and corrected on the way: a program started again from nothing on a scene unlike the start tried to grip the box itself (now it stops and says why); the shut lid was
   taken for the hidden cube (now a thing of another size is not the part); my bottle test called three good scenes bad (the camera sees one side; now measured on the neck, within 2 mm of the truth in 14 scenes).
 - Not curable by a retry: 89620, where the program had pushed the whole box 18 cm away.
+
+## 2026-12-27 09:25 UTC — Retry option: two mistakes of mine found by comparing scene by scene (development scenes)
+- `compare_retry.py` (off against on, per scene) showed a solved scene lost with the option on (89626). Cause: I had `see()` in v7.1 return the same picture while nothing moves. A look that misreads the
+  scene was then repeated exactly, so every retry failed the same way. Taken out: a new photo has new noise. The first run with it is kept in `results/retry/dev_same_look/` (58 scenes, 57 solved).
+- 8 needless "repairs" of a lid that was shut: opening had pulled the whole box about 5 mm along, and the test measured against the table. Now measured against the box; a repair slides the knob from
+  where it is seen now.
+- A grasp that let a part slip was chosen again four times (84623: the camera sees the cube 3 mm off, a fingertip lands on it). v7.1 now remembers slipped grasps; the next one comes from another side: solved.
+- A block that fell off its place is now looked for nearby (89647).
+- The development set (6 Gemma programs with the option on, 3 of mine as jobs) started at 09:25 UTC: `bash retry10.sh results/retry/dev 600 "v71:3 jobs"`.

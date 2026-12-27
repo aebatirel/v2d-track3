@@ -30,6 +30,7 @@ COMMITS = ('put', 'move_along', 'push', 'turn', 'slide', 'pour_into', 'let_go') 
 QUIET = ('log', 'report', 'show', 'checkpoint')
 PUT_OFF, PUT_TOP = 0.009, 0.010          # m: a part this far from where it was put (or from the height it should have there) has come away from it
 TRACK_OFF = 0.004                        # m: ... on its track, from where it was left
+FELL = 0.08                              # m: a part that fell off its place lies no further away
 NEAR = 0.03                              # m: matched by its place, if its id is new
 
 
@@ -130,7 +131,7 @@ class Keeper:
         if name == 'put' and hasattr(a[2], 'xy') and not hasattr(a[2], 'insert'):
             info = a[1].plan.info
             if info.get('part') is not None and info.get('height') is not None:
-                return info['part'].id, 'at', np.r_[np.asarray(info.get('target', a[2].xy), float)[:2], a[2].z + info['height'], size_of(info['part'])]
+                return info['part'].id, 'at', np.r_[np.asarray(info.get('target', a[2].xy), float)[:2], a[2].z + info['height'], size_of(info['part']), info['part'].length, info['part'].width]
         if name == 'move_along' and out[0].path.kind == 'track' and out[0].path.feature is None:
             return a[1].part.id, 'track', out[0].path
         if name == 'move_along':
@@ -153,6 +154,8 @@ class Keeper:
             off = None
             if e.get('holds') and last[e['holds'][0]] == k:
                 off = self.away(sc, e['holds'])
+                if wrong is not None and e['holds'][1] == 'track' and wrong.id == e['holds'][0]:
+                    off = off or 'not where the goal wants it'
                 if wrong is not None and e['holds'][1] == 'at' and (wrong.id == e['holds'][0] or np.linalg.norm(np.asarray(wrong.center, float)[:2] - e['holds'][2][:2]) < NEAR):
                     off = off or 'not where the goal wants it'
             for x in self.rec[start:k + 1]:
@@ -163,16 +166,20 @@ class Keeper:
             start = k + 1
         return undone
 
-    @staticmethod
-    def now(sc, holds):
+    def now(self, sc, holds):
         """The part an action moved, in this look: by its id, else (one that was put down) something as tall, near where it was put."""
         pid, what, x = holds
+        known = {q.id for q in self.first.parts}
         p = sc.get(pid)
         if p is not None and what == 'at' and max(p.length, p.width) > x[3] + 0.010:      # another, larger thing got its number: the part itself is out of sight
             return None
         if p is None and what == 'at':
             near = [q for q in sc.parts if abs(q.top - x[2]) < 0.008 and np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]) < NEAR and q.width < 0.06]
             p = min(near, key=lambda q: np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]), default=None)
+            if p is None and len(x) > 4:                                                  # ... or it fell off: something of its size that was not there before, nearby
+                new = [q for q in sc.parts if q.id not in known and abs(q.length - x[4]) < 0.010 and abs(q.width - x[5]) < 0.006 and
+                       np.linalg.norm(np.asarray(q.center, float)[:2] - x[:2]) < FELL]
+                p = new[0] if len(new) == 1 else None
         return p
 
     def repair(self, sc):
@@ -191,16 +198,17 @@ class Keeper:
                 held, why = C.pick_for(r, p, place)
                 why = C.put(r, held, place) if held is not None else why
                 if not why:
-                    e['holds'] = (p.id, 'at', np.r_[np.asarray(held.plan.info.get('target', xy), float)[:2], place.z + held.plan.info['height'], x[3]])
+                    e['holds'] = (p.id, 'at', np.r_[np.asarray(held.plan.info.get('target', xy), float)[:2], place.z + held.plan.info['height'], x[3:]])
                 elif held is not None and C.check_holding(r, held)['ok']:
                     self.put_down(held)
             elif what == 'track' and x.stop:
-                way = x.moved(0.0)
-                way.s0 = float((np.asarray(p.center, float)[:2] - x.at(0.0)[:2]) @ x.d[:2])
-                way.amount = -way.s0
+                s, shut = self.along(sc, pid, p, x), float(np.sign(x.amount) or -1.0)     # shut: the sign of the way back to its stop
+                if s is None:
+                    continue
+                way = W.along_track(p, x.d * shut, max(0.0, -s * shut) + 0.004)              # from the knob as it is seen now, a little past the stop
                 res, why = W.move_along(r, way)
                 if res is not None:
-                    e['holds'] = (pid, 'track', res.path)
+                    e['holds'] = (pid, 'track', x)
             else:
                 continue
             fold_if_out(r)
@@ -217,19 +225,35 @@ class Keeper:
         if why:
             C.let_go(r, held, home=False)
 
-    @staticmethod
-    def away(sc, holds):
+    def shifted(self, sc, pid):
+        """How far the thing that a moved part belongs to (the box under a knob) has itself moved since the start (m, xy); zeros if that cannot be seen."""
+        p0 = self.first.get(pid)
+        base0 = None if p0 is None or p0.on is None else self.first.get(p0.on)
+        base = None if base0 is None else sc.get(base0)
+        if base is None or abs(base.length - base0.length) > 0.004 or abs(base.width - base0.width) > 0.004:
+            return np.zeros(2)
+        return np.asarray(base.center, float)[:2] - np.asarray(base0.center, float)[:2]
+
+    def along(self, sc, pid, p, x):
+        """How far a part stands along its track (m) from where it was at the start, seen from the box it runs on; None if it was not seen then."""
+        p0 = self.first.get(pid)
+        return None if p0 is None else float((np.asarray(p.center, float)[:2] - self.shifted(sc, pid) - np.asarray(p0.center, float)[:2]) @ x.d[:2])
+
+    def away(self, sc, holds):
         """In words how far the thing is from where that action left it, or None (it is there, or it cannot be seen)."""
         pid, what, x = holds
-        p = Keeper.now(sc, holds)
+        p = self.now(sc, holds)
         if p is None:
             return None
         if what == 'at':
             d, dz = float(np.linalg.norm(np.asarray(p.center, float)[:2] - x[:2])), float(p.top - x[2])
             return f'{d * 1000:.0f} mm off its place, {dz * 1000:+.0f} mm in height' if d > PUT_OFF or abs(dz) > PUT_TOP else None
         if what == 'track' and p.kind in ('lid', 'knob', 'block'):
-            left = float((np.asarray(p.center, float)[:2] - x.at(0.0 if x.stop else x.s0)[:2]) @ x.d[:2])
-            return f'{left * 1000:+.0f} mm from where it was left' if abs(left) > TRACK_OFF else None
+            left = self.along(sc, pid, p, x)
+            left = None if left is None else left - (0.0 if x.stop else x.s0)
+            if left is not None and x.stop and left * x.amount > 0:                          # past the stop: it is shut, and the thing has moved a little
+                return None
+            return f'{left * 1000:+.0f} mm from where it was left' if left is not None and abs(left) > TRACK_OFF else None
         return None
 
     # ------------------------------------------------------------------ the parts the program holds
