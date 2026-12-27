@@ -3,3 +3,124 @@ seed 84400: OK  block_in True lid_deg -0.3 sim_time_s 32.4
 seed 84402: OK  block_in True lid_deg -0.3 sim_time_s 32.37
 seed 84403: dropped  block_in False lid_deg -0.3 sim_time_s 34.38
 seed 84404: unreachable  block_in False lid_deg 95.7 sim_time_s 13.45
+seed 84406: unreachable  block_in False lid_deg 96.6 sim_time_s 13.04
+seed 84405: dropped  block_in False lid_deg -0.3 sim_time_s 34.45
+seed 84407: dropped  block_in False lid_deg -0.3 sim_time_s 32.85
+seed 84408: OK  block_in True lid_deg -0.3 sim_time_s 32.91
+seed 84410: unreachable  block_in False lid_deg 89.7 sim_time_s 13.02
+seed 84409: OK  block_in True lid_deg -0.3 sim_time_s 33.3
+seed 84411: OK  block_in True lid_deg -0.3 sim_time_s 33.83
+seed 84412: dropped  block_in False lid_deg -0.3 sim_time_s 32.63
+seed 84413: dropped  block_in False lid_deg -0.4 sim_time_s 31.77
+seed 84414: OK  block_in True lid_deg -0.3 sim_time_s 34.8
+seed 84415: OK  block_in True lid_deg -0.4 sim_time_s 34.76
+seed 84416: dropped  block_in False lid_deg -0.3 sim_time_s 31.07
+seed 84418: unreachable  block_in False lid_deg 93.2 sim_time_s 13.53
+seed 84417: OK  block_in True lid_deg -0.3 sim_time_s 35.33
+seed 84419: OK  block_in True lid_deg -0.3 sim_time_s 32.52
+seed 84420: unreachable  block_in False lid_deg 78.4 sim_time_s 18.64
+seed 84421: unreachable  block_in False lid_deg 93.4 sim_time_s 13.22
+seed 84422: OK  block_in True lid_deg -0.3 sim_time_s 34.01
+seed 84425: unreachable  block_in False lid_deg 95.7 sim_time_s 12.98
+seed 84423: OK  block_in True lid_deg -0.3 sim_time_s 31.71
+seed 84424: OK  block_in True lid_deg -0.4 sim_time_s 32.58
+seed 84426: OK  block_in True lid_deg -0.3 sim_time_s 31.62
+seed 84427: OK  block_in True lid_deg -0.4 sim_time_s 33.31
+seed 84429: OK  block_in True lid_deg -0.3 sim_time_s 33.09
+seed 84428: OK  block_in True lid_deg -0.3 sim_time_s 34.2
+seed 84430: OK  block_in True lid_deg -0.4 sim_time_s 33.77
+seed 84431: unreachable  block_in False lid_deg 90.8 sim_time_s 12.97
+seed 84432: OK  block_in True lid_deg -0.3 sim_time_s 31.99
+seed 84433: OK  block_in True lid_deg -0.4 sim_time_s 32.85
+seed 84434: OK  block_in True lid_deg -0.3 sim_time_s 34.03
+seed 84435: OK  block_in True lid_deg -0.3 sim_time_s 32.91
+seed 84436: OK  block_in True lid_deg -0.3 sim_time_s 31.74
+seed 84437: OK  block_in True lid_deg -0.4 sim_time_s 32.44
+seed 84440: unreachable  block_in False lid_deg 94.5 sim_time_s 13.13
+seed 84438: dropped  block_in False lid_deg -0.3 sim_time_s 32.17
+seed 84439: OK  block_in True lid_deg -0.3 sim_time_s 32.4
+seed 84442: OK  block_in True lid_deg -0.3 sim_time_s 32.5
+seed 84441: dropped  block_in False lid_deg -0.4 sim_time_s 33.78
+seed 84443: OK  block_in True lid_deg -0.3 sim_time_s 32.12
+seed 84444: OK  block_in True lid_deg -0.4 sim_time_s 33.91
+seed 84445: dropped  block_in False lid_deg -0.4 sim_time_s 32.29
+seed 84447: OK  block_in True lid_deg -0.3 sim_time_s 32.73
+seed 84446: not_closed  block_in True lid_deg 94.2 sim_time_s 39.78
+seed 84448: OK  block_in True lid_deg -0.3 sim_time_s 34.85
+seed 84449: OK  block_in True lid_deg -0.3 sim_time_s 32.15
+seed 84451: OK  block_in True lid_deg -0.3 sim_time_s 31.67
+seed 84450: OK  block_in True lid_deg -0.3 sim_time_s 34.73
+seed 84452: OK  block_in True lid_deg -0.3 sim_time_s 34.58
+seed 84453: dropped  block_in False lid_deg -0.3 sim_time_s 33.49
+seed 84454: OK  block_in True lid_deg -0.3 sim_time_s 32.09
+seed 84455: OK  block_in True lid_deg -0.3 sim_time_s 33.52
+seed 84456: OK  block_in True lid_deg -0.3 sim_time_s 33.19
+seed 84458: dropped  block_in False lid_deg -0.3 sim_time_s 32.49
+seed 84457: OK  block_in True lid_deg -0.4 sim_time_s 34.48
+seed 84459: OK  block_in True lid_deg -0.3 sim_time_s 33.94
+seed 84460: OK  block_in True lid_deg -0.3 sim_time_s 33.07
+seed 84461: unreachable  block_in False lid_deg 93.6 sim_time_s 13.13
+seed 84462: OK  block_in True lid_deg -0.4 sim_time_s 32.42
+seed 84463: OK  block_in True lid_deg -0.3 sim_time_s 32.41
+seed 84464: dropped  block_in False lid_deg -0.4 sim_time_s 34.13
+seed 84465: OK  block_in True lid_deg -0.3 sim_time_s 32.52
+seed 84466: OK  block_in True lid_deg -0.3 sim_time_s 33.45
+seed 84467: dropped  block_in False lid_deg -0.3 sim_time_s 35.09
+seed 84468: OK  block_in True lid_deg -0.3 sim_time_s 33.4
+seed 84469: OK  block_in True lid_deg -0.6 sim_time_s 40.68
+seed 84470: OK  block_in True lid_deg -0.3 sim_time_s 33.58
+seed 84471: OK  block_in True lid_deg -0.3 sim_time_s 34.22
+seed 84474: dropped  block_in False lid_deg 93.6 sim_time_s 18.17
+seed 84472: OK  block_in True lid_deg -0.3 sim_time_s 34.01
+seed 84473: OK  block_in True lid_deg -0.3 sim_time_s 33.13
+seed 84475: OK  block_in True lid_deg -0.4 sim_time_s 32.87
+seed 84478: unreachable  block_in False lid_deg 89.3 sim_time_s 13.21
+seed 84477: OK  block_in True lid_deg -0.3 sim_time_s 33.03
+seed 84476: OK  block_in True lid_deg -0.3 sim_time_s 38.88
+seed 84480: OK  block_in True lid_deg -0.3 sim_time_s 32.37
+seed 84479: OK  block_in True lid_deg -0.3 sim_time_s 32.7
+seed 84482: unreachable  block_in False lid_deg 92.1 sim_time_s 12.78
+seed 84481: OK  block_in True lid_deg -0.3 sim_time_s 33.18
+seed 84483: OK  block_in True lid_deg -0.3 sim_time_s 30.32
+seed 84484: OK  block_in True lid_deg -0.3 sim_time_s 32.49
+seed 84485: OK  block_in True lid_deg -0.3 sim_time_s 31.77
+seed 84486: OK  block_in True lid_deg -0.3 sim_time_s 31.98
+seed 84487: OK  block_in True lid_deg -0.7 sim_time_s 34.45
+seed 84488: OK  block_in True lid_deg -0.3 sim_time_s 34.25
+seed 84489: OK  block_in True lid_deg -0.3 sim_time_s 35.41
+seed 84490: OK  block_in True lid_deg -0.3 sim_time_s 39.26
+seed 84491: OK  block_in True lid_deg -0.3 sim_time_s 33.95
+seed 84492: OK  block_in True lid_deg -0.3 sim_time_s 31.91
+seed 84493: OK  block_in True lid_deg -0.3 sim_time_s 33.4
+seed 84494: dropped  block_in False lid_deg -0.3 sim_time_s 33.64
+seed 84495: OK  block_in True lid_deg -0.4 sim_time_s 32.93
+seed 84496: OK  block_in True lid_deg -0.3 sim_time_s 34.93
+seed 84497: OK  block_in True lid_deg -0.3 sim_time_s 33.51
+seed 84498: OK  block_in True lid_deg -0.3 sim_time_s 33.21
+seed 84499: unreachable  block_in False lid_deg 90.8 sim_time_s 13.33
+{
+ "n": 100,
+ "successes": 70,
+ "success_rate": 0.7,
+ "wilson95": [
+  0.6041,
+  0.7811
+ ],
+ "failures": {
+  "unreachable": 14,
+  "dropped": 15,
+  "not_closed": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 424.3,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/chest.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7/gemini__gemma-4-31b-it/chest/rep3/program_8.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 84400
+ }
+}

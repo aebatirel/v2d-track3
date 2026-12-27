@@ -11,3 +11,37 @@ seed 89111: perception  lid_open_mm -0.5 block_where box block_off_mm 154.3 bloc
 seed 89109: box_moved  lid_open_mm 72.9 block_where pedestal block_off_mm 2.6 block_tilt_deg 0.0 box_shift_mm 10.0 sim_time_s 20.74
 seed 89113: box_moved  lid_open_mm 65.7 block_where pedestal block_off_mm 3.4 block_tilt_deg 0.0 box_shift_mm 18.7 sim_time_s 21.33
 seed 89110: box_moved  lid_open_mm 77.5 block_where pedestal block_off_mm 5.9 block_tilt_deg 0.0 box_shift_mm 9.8 sim_time_s 27.6
+seed 89115: perception  lid_open_mm -0.6 block_where box block_off_mm 169.5 block_tilt_deg 0.0 box_shift_mm 4.4 sim_time_s 7.32
+seed 89112: unreachable  lid_open_mm 86.0 block_where pedestal block_off_mm 7.3 block_tilt_deg 0.0 box_shift_mm 0.1 sim_time_s 21.15
+seed 89116: perception  lid_open_mm 40.8 block_where box block_off_mm 131.5 block_tilt_deg 0.0 box_shift_mm 0.0 sim_time_s 6.36
+seed 89117: perception  lid_open_mm -0.7 block_where box block_off_mm 164.9 block_tilt_deg 0.0 box_shift_mm 1.7 sim_time_s 7.21
+seed 89114: box_moved  lid_open_mm 67.8 block_where pedestal block_off_mm 5.8 block_tilt_deg 0.0 box_shift_mm 20.6 sim_time_s 26.46
+seed 89119: box_moved  lid_open_mm 57.6 block_where pedestal block_off_mm 3.3 block_tilt_deg 0.0 box_shift_mm 17.7 sim_time_s 21.88
+seed 89118: not_closed  lid_open_mm 81.6 block_where pedestal block_off_mm 8.3 block_tilt_deg 0.0 box_shift_mm 4.1 sim_time_s 27.06
+{
+ "n": 20,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.1611
+ ],
+ "failures": {
+  "perception": 10,
+  "unreachable": 1,
+  "box_moved": 8,
+  "not_closed": 1
+ },
+ "other_failures": [],
+ "wall_s_total": 80.1,
+ "workers": 4,
+ "config": {
+  "task": "/home/user/v2d-track3/sealed/m8_tasks/slidebox.py",
+  "program": "/home/user/v2d-track3/docs/research/vlm-orchestrator-2026-12-22/runs/text_v7x/gemini__gemma-4-31b-it/slidebox/rep3/program_15.py",
+  "api": "v2",
+  "time_limit": 60.0,
+  "wall_limit": 180.0,
+  "oracle": false,
+  "seed0": 89100
+ }
+}
