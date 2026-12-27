@@ -1,0 +1,10 @@
+{"task": "ring_stacker", "seed": 70990, "ok": true, "failure": null, "error": null, "peak": 24.8, "peak50": 22.6, "over20_s": 0.04, "top": [[6.26, 24, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70991, "ok": true, "failure": null, "error": null, "peak": 12.9, "peak50": 7.0, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70992, "ok": false, "failure": "grasp_miss", "error": null, "peak": 33.4, "peak50": 30.4, "over20_s": 0.63, "top": [[10.56, 33, "right_finger-big", "pick_for:True"], [11.08, 26, "right_finger-big", "pick_for:True"], [11.83, 25, "right_finger-big", "pick_for:True"]]}
+{"task": "ring_stacker", "seed": 70993, "ok": true, "failure": null, "error": null, "peak": 19.4, "peak50": 18.7, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70994, "ok": true, "failure": null, "error": null, "peak": 31.2, "peak50": 25.3, "over20_s": 0.2, "top": [[10.23, 31, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70995, "ok": true, "failure": null, "error": null, "peak": 4.4, "peak50": 1.9, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70996, "ok": true, "failure": null, "error": null, "peak": 37.0, "peak50": 35.1, "over20_s": 2.96, "top": [[13.0, 36, "right_finger-big", "held_look:"], [14.77, 35, "right_finger-big", "held_look:"], [15.45, 34, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70997, "ok": true, "failure": null, "error": null, "peak": 14.5, "peak50": 3.5, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70998, "ok": true, "failure": null, "error": null, "peak": 16.1, "peak50": 15.2, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70999, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.3 s)')", "peak": 28.4, "peak50": 25.9, "over20_s": 0.05, "top": [[11.06, 28, "right_finger-big", "pick_back_off:"]]}

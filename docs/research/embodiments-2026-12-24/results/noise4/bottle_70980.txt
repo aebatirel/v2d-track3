@@ -1,0 +1,10 @@
+{"task": "bottle", "seed": 70980, "ok": true, "failure": null, "error": null, "peak": 6.7, "peak50": 1.8, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70981, "ok": true, "failure": null, "error": null, "peak": 4.0, "peak50": 3.1, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70982, "ok": false, "failure": "grasp_miss", "error": null, "peak": 28.3, "peak50": 28.1, "over20_s": 0.15, "top": [[17.4, 28, "bottle-right_finger", "pick_back_off:"], [17.98, 20, "bottle-right_finger", "pick_back_off:"]]}
+{"task": "bottle", "seed": 70983, "ok": true, "failure": null, "error": null, "peak": 2.1, "peak50": 1.0, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70984, "ok": true, "failure": null, "error": null, "peak": 1.4, "peak50": 0.9, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70985, "ok": true, "failure": null, "error": null, "peak": 5.5, "peak50": 1.8, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70986, "ok": true, "failure": null, "error": null, "peak": 47.3, "peak50": 37.8, "over20_s": 0.32, "top": [[12.28, 47, "bottle-right_finger", "pick_back_off:"], [25.07, 23, "bottle-right_finger", "pick_back_off:"]]}
+{"task": "bottle", "seed": 70987, "ok": true, "failure": null, "error": null, "peak": 12.7, "peak50": 11.9, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 70988, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.4 s)')", "peak": 259.8, "peak50": 72.8, "over20_s": 2.32, "top": [[10.8, 259, "world-right_finger", "plan:True"], [35.21, 148, "world-right_finger", "plan:True"], [35.87, 89, "world-right_finger", "plan:True"]]}
+{"task": "bottle", "seed": 70989, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.4 s)')", "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "top": []}

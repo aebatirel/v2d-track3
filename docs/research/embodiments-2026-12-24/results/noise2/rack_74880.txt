@@ -1,0 +1,10 @@
+{"task": "rack", "seed": 74880, "ok": false, "failure": "grasp_miss", "error": null, "peak": 12.1, "peak50": 11.3, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74881, "ok": false, "failure": "grasp_miss", "error": null, "peak": 11.2, "peak50": 8.8, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74882, "ok": false, "failure": "grasp_miss", "error": null, "peak": 13.1, "peak50": 9.9, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74883, "ok": false, "failure": "grasp_miss", "error": null, "peak": 13.1, "peak50": 11.1, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74884, "ok": false, "failure": "grasp_miss", "error": null, "peak": 13.1, "peak50": 12.2, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74885, "ok": false, "failure": "grasp_miss", "error": null, "peak": 5.5, "peak50": 5.1, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74886, "ok": false, "failure": "grasp_miss", "error": null, "peak": 5.9, "peak50": 5.6, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74887, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.8 s reached (t=60.8 s)')", "peak": 5.4, "peak50": 5.3, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74888, "ok": false, "failure": "grasp_miss", "error": null, "peak": 4.9, "peak50": 3.0, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74889, "ok": false, "failure": "grasp_miss", "error": null, "peak": 5.2, "peak50": 2.0, "over20_s": 0.0, "top": []}

@@ -1,0 +1,10 @@
+{"task": "bridge", "seed": 70990, "ok": false, "failure": "not_covering", "error": null, "peak": 4.3, "peak50": 3.0, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70991, "ok": true, "failure": null, "error": null, "peak": 2.0, "peak50": 0.9, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70992, "ok": true, "failure": null, "error": null, "peak": 3.3, "peak50": 2.8, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70993, "ok": true, "failure": null, "error": null, "peak": 4.1, "peak50": 2.0, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70994, "ok": false, "failure": "grasp_miss", "error": null, "peak": 80.5, "peak50": 62.7, "over20_s": 3.04, "top": [[5.73, 80, "right_finger-pillar0", "pick_for:True"], [6.26, 65, "right_finger-pillar0", "pick_for:True"], [6.78, 38, "right_finger-pillar0", "pick_for:True"]]}
+{"task": "bridge", "seed": 70995, "ok": true, "failure": null, "error": null, "peak": 3.9, "peak50": 1.0, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70996, "ok": true, "failure": null, "error": null, "peak": 7.1, "peak50": 6.9, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70997, "ok": true, "failure": null, "error": null, "peak": 1.7, "peak50": 1.3, "over20_s": 0.0, "top": []}
+{"task": "bridge", "seed": 70998, "ok": false, "failure": "grasp_miss", "error": null, "peak": 57.1, "peak50": 29.6, "over20_s": 0.33, "top": [[47.34, 57, "world-left_finger", "pick_for:True"], [46.82, 49, "world-left_finger", "pick_for:True"], [48.11, 29, "world-left_finger", "pick_for:True"]]}
+{"task": "bridge", "seed": 70999, "ok": true, "failure": null, "error": null, "peak": 4.8, "peak50": 1.3, "over20_s": 0.0, "top": []}

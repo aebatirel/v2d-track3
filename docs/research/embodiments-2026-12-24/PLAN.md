@@ -232,3 +232,4 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
   2. After the reflex has fired, the path runs 4 times slower for 0.6 s, because the delayed signal lets each renewed touch hit harder. Worst 50 ms push hob 150 -> 35 N, driverstand 193 -> 154 N; longer and slower (1.0 s, 7 times) was worse.
   3. Falsified: a lower reflex gain (0.2, 0.4 instead of 0.8) is no better.
 - After the changes, level 1: 110/112 (14 tasks x 8), worst 50 ms push 104 N (driverstand; one 10 ms peak of 488 N, the wrist on the table, a seen weak spot); level 0: 55/56, worst 33 N. So (b)'s "never over 100 N" is at risk and stays as written.
+- **Gate (12598d8): H24 holds.** Level 1: 274/280, 14 of 14 tasks >= 18/20; push <= 40 N in 96.8 %, worst 53 N. Level 0: 274/280. Level 2: 245/280, rack 0/20. Level 4: 164/280.

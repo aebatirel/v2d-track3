@@ -1,0 +1,10 @@
+{"task": "tower", "seed": 75890, "ok": true, "failure": null, "error": null, "peak": 3.7, "peak50": 3.2, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75891, "ok": true, "failure": null, "error": null, "peak": 15.9, "peak50": 15.6, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75892, "ok": true, "failure": null, "error": null, "peak": 10.2, "peak50": 10.0, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75893, "ok": true, "failure": null, "error": null, "peak": 4.5, "peak50": 1.8, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75894, "ok": true, "failure": null, "error": null, "peak": 4.8, "peak50": 4.7, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75895, "ok": true, "failure": null, "error": null, "peak": 25.7, "peak50": 13.0, "over20_s": 0.01, "top": [[16.89, 25, "world-right_finger", "pick_for:True"]]}
+{"task": "tower", "seed": 75896, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.4 s)')", "peak": 396.6, "peak50": 214.2, "over20_s": 11.55, "top": [[54.97, 396, "world-right_finger", "pick_for:True"], [16.55, 130, "world-right_finger", "pick_for:True"], [56.46, 106, "world-right_finger", "pick_for:True"]]}
+{"task": "tower", "seed": 75897, "ok": true, "failure": null, "error": null, "peak": 20.3, "peak50": 20.1, "over20_s": 0.04, "top": [[9.94, 20, "right_finger-block2", "check_holding:True"]]}
+{"task": "tower", "seed": 75898, "ok": true, "failure": null, "error": null, "peak": 9.4, "peak50": 9.2, "over20_s": 0.0, "top": []}
+{"task": "tower", "seed": 75899, "ok": false, "failure": "off_centre", "error": null, "peak": 32.0, "peak50": 27.2, "over20_s": 1.2, "top": [[15.84, 31, "right_finger-block2", "pick:"], [16.4, 28, "right_finger-block2", "check_holding:True"], [16.9, 21, "right_finger-block2", "put:"]]}

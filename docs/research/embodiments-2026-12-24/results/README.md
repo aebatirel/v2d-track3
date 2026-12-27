@@ -448,3 +448,36 @@ Push = net contact force on the robot's moving body, averaged over 50 ms (`push_
 - Pushes on the stove's knob stay highest (54 N): the hand holds it firmly there, so the limit is higher.
 - On practice scenes the worst case, the wrist lying on the table (driverstand), fell from 686 to 54-70 N; it did not occur in this gate.
 - **Limits:** Franka only. It relies on the outside torque at each joint, which the simulator gives without noise or delay; a real Franka estimates it. Untested with noise. It limits how hard the robot pushes, not whether it touches.
+
+# Realistic force noise (2026-12-27, simulation, CPU, $0; PLAN amendment 12)
+
+**With the force errors of a real Franka in the model, the 14 tasks still succeed as often as without: 274/280 both ways, on the same fresh scenes. The hardest push stays at 53 N.** [M] H24 holds at the first gate (12598d8, `results/noise1`, seeds 7T880-899 and 70980-999): all 14 tasks >= 18/20; 50 ms push <= 40 N in 271 of 280 (96.8 %), worst 53 N.
+**The margin is thin: with errors twice as large the rack fails completely (0/20)**, and at four times most tasks do. Levels 0, 2 and 4 are the same scenes and code (`gate_noise.sh <out> <level>`); nothing was tuned on them.
+
+| task | no noise: success | worst push (N) | realistic: success | worst push (N) | 2x: success | worst push (N) | 4x: success | worst push (N) |
+|---|---|---|---|---|---|---|---|---|
+| bottle | 20/20 | 30 | 20/20 | 32 | 20/20 | 40 | 15/20 | 73 |
+| bridge | 20/20 | 4 | 20/20 | 4 | 19/20 | 4 | 16/20 | 63 |
+| drawer | 20/20 | 32 | 20/20 | 44 | 20/20 | 43 | 16/20 | 198 |
+| driverstand | 19/20 | 15 | 19/20 | 24 | 17/20 | 26 | 13/20 | 62 |
+| hob | 18/20 | 61 | 20/20 | 43 | 19/20 | 46 | 4/20 | 50 |
+| lid | 20/20 | 23 | 20/20 | 23 | 20/20 | 23 | 14/20 | 90 |
+| mug | 20/20 | 2 | 20/20 | 3 | 20/20 | 16 | 11/20 | 45 |
+| pour | 20/20 | 9 | 20/20 | 11 | 15/20 | 23 | 2/20 | 80 |
+| rack | 19/20 | 14 | 18/20 | 26 | 0/20 | 12 | 0/20 | 41 |
+| ring_stacker | 19/20 | 11 | 19/20 | 18 | 19/20 | 28 | 14/20 | 35 |
+| slot | 20/20 | 14 | 19/20 | 32 | 20/20 | 44 | 11/20 | 133 |
+| sorter | 20/20 | 12 | 20/20 | 25 | 17/20 | 35 | 12/20 | 35 |
+| toolcaddy | 19/20 | 33 | 19/20 | 53 | 19/20 | 55 | 18/20 | 55 |
+| tower | 20/20 | 13 | 20/20 | 13 | 20/20 | 13 | 18/20 | 214 |
+| **all** | **274/280** | **61** | **274/280** | **53** | **245/280** | **55** | **164/280** | **214** |
+| tasks >= 18/20 | 14 | | 14 | | 10 | | 2 | |
+| scenes over 40 N | 4 | | 9 | | 11 | | 32 | |
+
+Push = net contact force on the robot's moving body, 50 ms average. Highest single 10 ms value at the realistic level: 75 N.
+
+- **The noise:** outside torque wrong by 0.53 Nm RMS per joint, the size measured on a Franka (0.54 Nm, LETS, arXiv 2610.14889, Table II). In free motion that is a felt force of 3.7 N (median) to 8.3 N (highest) where there is none.
+- **It did not work unchanged.** On practice scenes the rack fell to 1/6: its 5 N touch limit fired on the error. Two changes in the robot layer (`twofinger.py`): a touch is now a sudden *change* of force; and after a touch the arm goes on slowly for 0.6 s. Libraries (`lib_changed5/`) and programs are unchanged.
+- **Where it breaks at 2x:** rack 0/20 (19 `grasp_miss`), pour 15/20, driverstand 17/20, sorter 17/20. The rack uses the lowest force limit (5 N), so false touches are the likely cause; not traced. The reflex itself still holds the pushes at 2x (55 N) but not at 4x. At 4x, 49 scenes ran out of time.
+- One weak spot seen in practice, not in this gate: driverstand, the wrist on the table, 104 N (50 ms), 488 N for one 10 ms step.
+- **Limits:** how the 0.54 Nm splits into constant, slow and motion-dependent error, the 20 ms filter and the 10 ms delay are assumptions. The error is the same size for every joint and does not grow with load. Simulation only; nothing here breaks when it is pushed or dropped. The effect of the two changes without noise was not compared on the same scenes; 274/280 against 276/280 at the previous gate is within the luck of the scenes.

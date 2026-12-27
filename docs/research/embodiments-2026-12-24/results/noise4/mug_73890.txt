@@ -1,0 +1,10 @@
+{"task": "mug", "seed": 73890, "ok": false, "failure": "grasp_miss", "error": null, "peak": 2.8, "peak50": 1.1, "over20_s": 0.0, "top": []}
+{"task": "mug", "seed": 73891, "ok": false, "failure": "grasp_miss", "error": null, "peak": 8.9, "peak50": 7.2, "over20_s": 0.0, "top": []}
+{"task": "mug", "seed": 73892, "ok": false, "failure": "outside_basket", "error": null, "peak": 9.5, "peak50": 4.7, "over20_s": 0.0, "top": []}
+{"task": "mug", "seed": 73893, "ok": true, "failure": null, "error": null, "peak": 22.1, "peak50": 13.8, "over20_s": 0.01, "top": [[15.41, 22, "cup-right_finger", "check_holding:True"]]}
+{"task": "mug", "seed": 73894, "ok": true, "failure": null, "error": null, "peak": 10.9, "peak50": 9.9, "over20_s": 0.0, "top": []}
+{"task": "mug", "seed": 73895, "ok": false, "failure": "grasp_miss", "error": null, "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "top": []}
+{"task": "mug", "seed": 73896, "ok": true, "failure": null, "error": null, "peak": 34.7, "peak50": 11.8, "over20_s": 0.04, "top": [[22.13, 34, "cup-right_finger", "check_holding:True"]]}
+{"task": "mug", "seed": 73897, "ok": true, "failure": null, "error": null, "peak": 50.7, "peak50": 17.6, "over20_s": 0.02, "top": [[16.76, 50, "cup-left_finger", "check_holding:True"]]}
+{"task": "mug", "seed": 73898, "ok": true, "failure": null, "error": null, "peak": 23.1, "peak50": 11.6, "over20_s": 0.01, "top": [[31.6, 23, "cup-right_finger", "check_holding:True"]]}
+{"task": "mug", "seed": 73899, "ok": true, "failure": null, "error": null, "peak": 2.2, "peak50": 1.8, "over20_s": 0.0, "top": []}

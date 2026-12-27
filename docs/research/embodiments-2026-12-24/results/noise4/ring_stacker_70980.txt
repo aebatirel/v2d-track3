@@ -1,0 +1,10 @@
+{"task": "ring_stacker", "seed": 70980, "ok": true, "failure": null, "error": null, "peak": 2.8, "peak50": 0.8, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70981, "ok": true, "failure": null, "error": null, "peak": 27.1, "peak50": 26.6, "over20_s": 0.15, "top": [[7.38, 27, "right_finger-big", "held_look:"], [6.86, 24, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70982, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.3 s)')", "peak": 50.9, "peak50": 22.8, "over20_s": 0.07, "top": [[51.19, 50, "left_finger-small", "pick_for:True"], [37.18, 49, "left_finger-small", "pick_for:True"]]}
+{"task": "ring_stacker", "seed": 70983, "ok": true, "failure": null, "error": null, "peak": 5.9, "peak50": 1.5, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70984, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=60.3 s)')", "peak": 21.5, "peak50": 19.9, "over20_s": 0.02, "top": [[9.0, 21, "right_finger-big", "pick_back_off:"]]}
+{"task": "ring_stacker", "seed": 70985, "ok": false, "failure": "perception", "error": null, "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70986, "ok": true, "failure": null, "error": null, "peak": 29.4, "peak50": 23.4, "over20_s": 0.07, "top": [[7.47, 29, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70987, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.3 s reached (t=59.2 s, next move T=1.5)')", "peak": 61.9, "peak50": 34.6, "over20_s": 0.81, "top": [[38.97, 61, "small-right_finger", "pick_for:True"], [39.57, 40, "small-right_finger", "pick_for:True"], [11.35, 25, "right_finger-big", "held_look:"]]}
+{"task": "ring_stacker", "seed": 70988, "ok": true, "failure": null, "error": null, "peak": 5.7, "peak50": 2.1, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70989, "ok": true, "failure": null, "error": null, "peak": 7.6, "peak50": 4.6, "over20_s": 0.0, "top": []}

@@ -6188,3 +6188,4 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   Falsified: a flat 15 N limit (hob 1/6), a cap on the yielding speed, a slower return. Seeds: 7T860-879, 70960-979.
 
 - **Sensor noise** (owner: "Test with sensor noise"; PLAN amendment 12). Noise model and three robot-layer changes in `twofinger.py`; development on spent scenes 110/112 at level 1. Frozen here; gate on 7T880-899, 70980-999 (`gate_noise.sh`).
+  Gate at 12598d8 (`bash embodiments/gate_noise.sh results/noise<l> <l>`, l = 1, 0, 2, 4, this container, 4 cores): 274, 274, 245, 164 of 280. H24 holds. At 2x the rack is 0/20. Seeds: 7T880-899, 70980-999. Slip: the run's log went to a wrong path (unset variable) and I waited on it longer than needed; the data are complete (280 records each).

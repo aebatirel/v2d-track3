@@ -1,0 +1,10 @@
+{"task": "pour", "seed": 70880, "ok": true, "failure": null, "error": null, "peak": 9.5, "peak50": 9.0, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70881, "ok": true, "failure": null, "error": null, "peak": 13.4, "peak50": 13.0, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70882, "ok": false, "failure": "time_limit", "error": "TimeoutError('simulated time limit 60.6 s reached (t=60.9 s, next move T=0.1)')", "peak": 15.4, "peak50": 10.8, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70883, "ok": true, "failure": null, "error": null, "peak": 8.7, "peak50": 8.6, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70884, "ok": true, "failure": null, "error": null, "peak": 24.1, "peak50": 12.1, "over20_s": 0.01, "top": [[26.38, 24, "left_finger-vessel", "check_holding:True"]]}
+{"task": "pour", "seed": 70885, "ok": true, "failure": null, "error": null, "peak": 20.1, "peak50": 10.2, "over20_s": 0.01, "top": [[5.78, 20, "left_finger-vessel", "pick_for:True"]]}
+{"task": "pour", "seed": 70886, "ok": true, "failure": null, "error": null, "peak": 8.6, "peak50": 8.6, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70887, "ok": true, "failure": null, "error": null, "peak": 6.0, "peak50": 6.0, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70888, "ok": false, "failure": "not_poured", "error": null, "peak": 14.2, "peak50": 14.1, "over20_s": 0.0, "top": []}
+{"task": "pour", "seed": 70889, "ok": true, "failure": null, "error": null, "peak": 68.6, "peak50": 21.6, "over20_s": 0.11, "top": [[24.91, 68, "right_finger-vessel", "check_holding:True"], [25.43, 33, "right_finger-vessel", "check_holding:True"]]}
