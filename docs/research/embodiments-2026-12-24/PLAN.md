@@ -218,3 +218,17 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
   Falsified on the way: a cap on how fast it gives way (bounces longer: 143 -> 420 N) and a slower return (no effect). `push_force.py` now counts only the robot's own body, not the weight of what it holds.
   Development: 192/196 before the last change, then 31/32 on the scenes it touches; worst 50 ms push 70 N (driverstand: the wrist on the table; was 686).
 - `bash embodiments/gate_yield.sh results/yield 15` (this decides H23), then the same scenes without the reflex: `... results/yield_off 0`.
+
+**Reflex gate (e24eaca): H23 holds.** 276/280, worst 50 ms push 54 N; without the reflex 277/280 and 254 N.
+
+## Amendment 12 (2026-12-27): realistic force noise (owner: "Test with sensor noise")
+- **Sources.** Franka's own external-torque estimate against an independent sensor: RMSE 0.54 Nm per joint in free motion, 0.57 Nm in contact (LETS, arXiv 2610.14889, Table II; 0.71 Nm on another set). Data sheet (Panda): torque noise < 0.055 Nm RMS, relative torque accuracy 0.15 Nm,
+  force accuracy 0.8 N. The estimate is low-pass filtered (arXiv 2211.11076 models it as first order); its time constant was not found.
+- **Model, level 1**, on the external torque of every joint: a constant error per scene (0.35 Nm), a slow wander (0.35 Nm, 0.5 s), 0.2 Nm against the direction of motion, white noise 0.055 Nm: 0.53 Nm RMS together. **Assumed, not sourced:** how the 0.54 Nm splits up; filter 20 ms; delay 10 ms. Level 2 and 4: all errors times 2 and 4.
+  **Everything that uses force gets it** (the reflex, the compliant descent, the felt moves), all computed from these joint torques instead of the exact wrist signal. Camera noise is as in all earlier runs.
+- **H24.** Level 1, once, fresh scenes (7T880-899, 70980-999; all 14 tasks x 20): (a) at least 13 of 14 tasks at >= 18/20; (b) 50 ms push <= 40 N in >= 95 % of the scenes, never over 100 N. Levels 2 and 4 are run on the same scenes to see where it breaks; no prediction, and nothing is tuned on them.
+- **Development (spent scenes only), before the freeze.** The unchanged reflex layer at level 1: 78/84, but rack 1/6: its 5 N stop fired on the error itself. Changes, all in the robot layer (`twofinger.py`), libraries and programs untouched:
+  1. `push_until` stops on a *change* of more than its limit against about 0.3 s earlier, or on 4 times the limit in all. Rack 74720-739: 17/20 with noise, 20/20 without.
+  2. After the reflex has fired, the path runs 4 times slower for 0.6 s, because the delayed signal lets each renewed touch hit harder. Worst 50 ms push hob 150 -> 35 N, driverstand 193 -> 154 N; longer and slower (1.0 s, 7 times) was worse.
+  3. Falsified: a lower reflex gain (0.2, 0.4 instead of 0.8) is no better.
+- After the changes, level 1: 110/112 (14 tasks x 8), worst 50 ms push 104 N (driverstand; one 10 ms peak of 488 N, the wrist on the table, a seen weak spot); level 0: 55/56, worst 33 N. So (b)'s "never over 100 N" is at risk and stays as written.

@@ -6186,3 +6186,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-27 (embodiments session): stop on contact in every task
 - Owner: "Add it to all tasks". PLAN amendment 11. Container had restarted; everything was pushed. `push_force.py` (measure), reflex in `twofinger.py` (`_yield`, `tick`), `gate_yield.sh`, `push_table.py`. Gate e24eaca: 276/280, worst 50 ms push 54 N; without the reflex 277/280, 254 N. H23 holds.
   Falsified: a flat 15 N limit (hob 1/6), a cap on the yielding speed, a slower return. Seeds: 7T860-879, 70960-979.
+
+- **Sensor noise** (owner: "Test with sensor noise"; PLAN amendment 12). Noise model and three robot-layer changes in `twofinger.py`; development on spent scenes 110/112 at level 1. Frozen here; gate on 7T880-899, 70980-999 (`gate_noise.sh`).

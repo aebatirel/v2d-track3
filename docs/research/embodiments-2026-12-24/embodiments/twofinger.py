@@ -19,6 +19,8 @@ from sim.pick_place import CAM_NOMINAL
 C = SimpleNamespace()
 F_GUARD, F_DEAD, ADMIT, ADMIT_MAX = 6.0, 0.8, 1.0e-4, 0.004      # N, N, m per N per tick, m: descend_compliant
 YIELD_GRIP = 1.5
+AFTER_T, AFTER_SLOW = 0.6, 3                                   # s; extra ticks per step of the path
+FELT_ALL = 4.0                                                 # push_until: this many times the limit stops it however slowly it came
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -59,7 +61,9 @@ class Arm:
         self.a_des = data.qpos[:C.N].copy()
         self.jaw_des = float(np.mean(data.qpos[self.jq]))
         self.t, self.hooks = 0.0, []
-        self._pushing = False
+        self._noise, self._bias, self._felt, self._late = float(getattr(C, 'FORCE_NOISE', None) or 0), None, np.zeros(C.N), np.zeros(C.N)
+        self._ngen = np.random.default_rng(int(1e6 * np.abs(data.qpos).sum()) % (2 ** 32))      # its own numbers: the camera's stay the same
+        self._pushing, self._touched = False, -9.0
         self._tau, self._off, self._kp, self.gave_way = np.zeros(C.N), np.zeros(C.N), model.actuator_gainprm[:C.N, 0].copy(), [0.0, 0.0]
         self._site = model.site('attachment_site').id
 
@@ -150,6 +154,8 @@ class Arm:
 
     def force(self):
         """Force the world applies to the hand (world frame, N), from the wrist sensor (offset not removed)."""
+        if self._noise:
+            return self._hand_force(self._felt)
         R = self.d.site_xmat[self.m.site('attachment_site').id].reshape(3, 3)
         return -R @ self.d.sensordata[self.fs:self.fs + 3]
 
@@ -160,6 +166,9 @@ class Arm:
             if not self._pushing:
                 break
             self._one(self.a_des, jaw)
+        if self.t - self._touched < AFTER_T:              # after a touch it goes on slowly for a while: it may touch again
+            for _ in range(AFTER_SLOW):
+                self._one(self.a_des, jaw)
 
     def _one(self, a, jaw):
         vel = (a - self.a_des) / self.ctrl_dt
@@ -171,8 +180,29 @@ class Arm:
         for _ in range(self.n_sub):
             mujoco.mj_step(self.m, self.d)
         self.t += self.ctrl_dt
+        if self._noise:
+            self._feel()
         for h in self.hooks:
             h(self)
+
+    def _hand_force(self, tau):
+        """The force at the hand (world frame, N) that would explain the outside torques tau."""
+        jp, jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
+        mujoco.mj_jacSite(self.m, self.d, jp, jr, self._site)
+        J = np.r_[jp, jr][:, :C.N]
+        return np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), J @ tau)[:3]
+
+    def _feel(self):
+        """The outside torques as a Franka would report them (PLAN amendment 12): wrong by a constant, a slow wander, a part against
+        the motion and noise, times self._noise; one tick late and low-pass filtered."""
+        k, dt, g = self._noise, self.ctrl_dt, self._ngen
+        if self._bias is None:
+            self._bias, self._wander = 0.35 * g.standard_normal(C.N), 0.35 * g.standard_normal(C.N)
+        self._wander = self._wander + (-self._wander * dt / 0.5 + 0.35 * np.sqrt(2 * dt / 0.5) * g.standard_normal(C.N))
+        v = self.d.qvel[:C.N]
+        raw = self.d.qfrc_constraint[:C.N] + k * (self._bias + self._wander - 0.2 * np.tanh(v / 0.02) + 0.055 * g.standard_normal(C.N))
+        self._felt = self._felt + (dt / (dt + 0.02)) * (self._late - self._felt)
+        self._late = raw
 
     def _yield(self):
         """The reflex under every move (C.YIELD_N, None: off): while the arm pushes on something with more than that, its command
@@ -180,17 +210,15 @@ class Arm:
         if getattr(C, 'YIELD_N', None) is None:
             return 0.0
         m, d = self.m, self.d
-        self._tau = d.qfrc_constraint[:C.N].copy()
-        jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
-        mujoco.mj_jacSite(m, d, jp, jr, self._site)
-        J = np.r_[jp, jr][:, :C.N]
-        F = np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), J @ self._tau)[:3]     # the force at the hand that would explain them
+        self._tau = self._felt.copy() if self._noise else d.qfrc_constraint[:C.N].copy()
+        F = self._hand_force(self._tau)
         f, lim = float(np.linalg.norm(F)), C.YIELD_N
         squeeze = (self.gap_of(self.jaw_now()) - self.gap_of(self.jaw_des)) > 0.001
         if squeeze:                                  # its own grip on something that stands fast must not make it give way
             lim = max(lim, YIELD_GRIP * m.actuator_forcerange[self.act, 1] / C.ACT_PER_N)
         self._pushing = f > lim and not squeeze
         if f > lim:
+            self._touched = self.t
             step = YIELD_GAIN * (1 - lim / f) * self._tau / self._kp
             self._off = np.clip(self._off + step, -YIELD_MAX, YIELD_MAX)
             self.gave_way = [self.gave_way[0] + self.ctrl_dt, max(self.gave_way[1], float(np.abs(self._off).max()))]
@@ -589,7 +617,7 @@ class SmoothTwoFinger(TwoFinger):
             return False, 0.0
         n, a, F0, F, x = way / L, arm.a_des.copy(), arm.force(), np.zeros(3), 0.0
         self._budget(L / speed + 0.3)
-        i, w, past = 0, 0.6 if anywhere else 0.3, [a.copy()]
+        i, w, past, old = 0, 0.6 if anywhere else 0.3, [a.copy()], []
         while x < L:
             i += 1
             x = min(L, x + speed * arm.ctrl_dt * min(1.0, i / 20))
@@ -597,7 +625,11 @@ class SmoothTwoFinger(TwoFinger):
             arm.tick(a, arm.jaw_des)
             past = (past + [a.copy()])[-9:]
             F = (1 - w) * F + w * (arm.force() - F0)
-            if (np.linalg.norm(F) if anywhere else -F @ n) > newton:
+            # a touch comes at once, what the arm feels wrongly comes slowly: the change against about 0.3 s ago counts, or much more in all
+            old.append(F.copy())
+            dF = F - (np.mean(old[-36:-24], axis=0) if len(old) >= 30 else np.mean(old[:6], axis=0) if len(old) > 6 else F)
+            size = lambda f: np.linalg.norm(f) if anywhere else -f @ n
+            if size(dF) > newton or size(F) > FELT_ALL * newton:
                 for b in past[::-1] if anywhere else ():      # at once back to where it was free
                     arm.tick(b, arm.jaw_des)
                 break

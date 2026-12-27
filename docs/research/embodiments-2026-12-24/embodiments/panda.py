@@ -64,7 +64,7 @@ def configure(place):
         JAW_POSE=[('finger_joint1', 1), ('finger_joint2', 1)], CTRL_PER_JAW=255 / 0.04,
         TABLE=np.c_[q, 2 * q, np.full(9, PAD_DEPTH)], PAD_HALF_H=PAD_HALF_H, PAD_HALF_W=0.0085, GAP_MAX=0.08, GAP_MIN=0.0,
         SQUEEZE=0.008, RISE_Z=0.26, DQ_MAX=V, DQ_PATH=0.89 * V, DQ_SUM=0.95 * V, DQ_FREE=np.r_[0.6 * V, FINGER_V], STILL=0.02,
-        POSTURE=0.05, SELF_OUT=True, GRIP_N=GRIP_N, YIELD_N=YIELD_N, GRIP_RANGE=(3.0, 70.0), ACT_PER_N=2.0, DDQ_MAX=DDQ))
+        POSTURE=0.05, SELF_OUT=True, GRIP_N=GRIP_N, YIELD_N=YIELD_N, FORCE_NOISE=float(os.environ.get('FORCE_NOISE', 0)), GRIP_RANGE=(3.0, 70.0), ACT_PER_N=2.0, DDQ_MAX=DDQ))
 
 
 NEUTRAL = dict(base=[-0.3, 0.0, 0.0], roll0=0.0, seed=[0, -0.3, 0, -2.2, 0, 1.9, 0.785], home=[0, -0.3, 0, -2.2, 0, 1.9, 0.785])
