@@ -815,3 +815,59 @@ one that the program with the step solved.
   the gap.
 - The two conditions differ in the step and in the one example that shows it. They are tested as a package.
 
+## Retry option: keep working until the job is done (2026-12-27)
+
+**It works, but it did less than I had predicted: with library v7.1 it cures 17 of 38 failures and loses one solved scene, 42 % of the failures net (asked: half). Far more came from the faults that
+building it uncovered: v7.1 without any retry solves 562 of 600 fresh scenes, v7 445.** Programs written as a list of jobs solve 297 of 300.
+
+Owner's request: "when failed we need a retry mechanism like a continous work we need to make this as an option". How to use it: `RETRY.md`. **Off by default**; with it off, 12 scenes gave records identical to the
+old runner. Everything is simulation in this container, nothing rented, no model was called: Gemma's programs are the unchanged ones of milestone 9. [M] = measured. Plan and hypotheses: PLAN.md, "Retry
+option". Frozen at e4cc8f71 (`bash freeze10.sh check`); the judging script was committed before any fresh scene was run.
+
+### What was built
+- `keep_going.py` (`--retry N`): an unchanged program goes on where it stopped. Steps that still hold are kept, an action that came undone is done again by itself, and it gives up with a reason when the same
+  failure repeats.
+- `jobs.py`: a new program as a list of jobs, each with a test for "done". `programs_jobs/`: slidebox, chest and bottle written that way.
+- `checks/`: goal tests from the camera, **written by hand** from the task text.
+- Library v7.1 (`v71/`): seven faults of v7 fixed, listed in `v71/CHANGES.md`. Gates: 300 of 300 (15 known tasks, option off).
+
+### Gemma's six unchanged programs, 100 fresh scenes each (+700..799, run once) [M]
+| program | v7, off | v7, retry | v7.1, off | v7.1, retry |
+|---|---|---|---|---|
+| slidebox gemma1 | 82 | 81 | 93 | 92 |
+| slidebox gemma2 | 69 | 82 | 84 | 97 |
+| slidebox gemma3 | 79 | 79 | 95 | 95 |
+| chest gemma1 | 77 | 83 | 97 | 98 |
+| chest gemma2 | 72 | 93 | 97 | 98 |
+| chest gemma3 | 66 | 83 | 96 | 98 |
+| **all, of 600** | **445** | **501** | **562** | **578** |
+
+Net failures removed by the retry: v7.1 **42 %** (17 cured, 1 lost), v7 36 % (61 cured, 5 lost). Simulated time per scene on v7.1: 30.1 s off, 31.0 s on; the retry did something in 43 of 600 scenes.
+
+### My three programs as jobs, v7.1, up to 3 retries [M]
+slidebox 99, chest 98, bottle 100 of 100. A retry was at work in 11 of the 300 scenes and 8 of these were solved. There is no arm without retry, so this does not show what the retry adds.
+
+### Against the hypotheses
+| | asked | measured | verdict |
+|---|---|---|---|
+| H32 cures | at least 50 % of the failures removed on v7.1; falsified below 25 % | 42 % net | **not reached, not falsified** |
+| H33 no harm | at most 1 % of the solved scenes lost; falsified from 3 % | 1 of 562 (0.2 %, 95 % interval 0.0 to 1.0 %) | **holds** |
+| H34 jobs | at least 97 of 100 each; falsified below 93 | 99, 98, 100 | **holds** |
+
+### What to make of it
+- **One program carries the result.** 13 of the 17 cured scenes belong to slidebox gemma2, which puts the block 10 to 14 mm off the middle (allowed: 10); the repair sets it straight. The other five programs go from
+  478 to 481 of 500.
+- **The poorer the library, the more a retry is worth.** On v7 it cures 61 scenes, 47 of them with the three chest programs, but it does not reach v7.1 without any retry (501 against 562), and it loses 5 of 445
+  solved scenes (1.1 %, just above the 1 % asked for on v7.1). Fixing the cause beat trying again; both together are best (578).
+- **A retry cures bad luck, not a wrong request.** A cube that slips or a block that lands askew is cured. The 22 failures left come from 11 scenes, and the same scene defeats several programs: the box or the block
+  was pushed away (89720, 89795), the camera does not find the block (89728, 89743, 89764), a lid jams (84743).
+- **The practice scenes promised too much:** 93 % of the failures removed there, counted against v7 and on scenes I had tuned on.
+- **The goal test decides what the robot can notice.** Mine called a lid shut that was 6 mm open (89747, all three programs), and called a block off centre that was 9.4 mm off and counted as solved; repairing it knocked
+  it over (89727, the one scene lost).
+- **A crash is not retried.** Two scenes end because the program hands an empty search result to the library. To the robot that is a missed look and it could be repeated. That is the clearest gap in `keep_going.py`.
+
+### Limits
+- slidebox, chest and bottle are known tasks. The goal tests are mine; whether Gemma can write them, or programs as jobs, is not tested and needs model runs.
+- The option allows 180 s per scene, off 60 s. No v7.1 failure with the option off ended at the 60 s limit, so the longer time alone explains none of the cured scenes.
+- The fresh scenes +700..799 are used up. The gaps above are not fixed; a next version needs new scenes.
+- The clip shows three scenes picked because the retry worked (89770, 89750, 84728).

@@ -1,18 +1,13 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-27 08:50 UTC: retry option built, being measured (owner's request, 2026-12-27)
-- Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". How to use it: `docs/research/vlm-orchestrator-2026-12-22/RETRY.md`; plan and hypotheses H32-H34:
-  `PLAN.md`, last section. **Off by default**; with it off the runs are identical to the old runner (12 scenes, every logged number).
-- Built: `keep_going.py` (`--retry N`: an unchanged program goes on where it stopped, an action that came undone is done again by itself), `jobs.py` + `programs_jobs/` (new programs as a list of jobs),
-  `checks/` (goal tests by camera, written by me), library **v7.1** in `v71/` (six faults fixed, `v71/CHANGES.md`; v7 untouched).
-- [M] Practice scenes (the ones it was built on, so **no proof**): Gemma's unchanged programs, 171 scenes so far: 141 solved with v7 and no retry, 169 with v7.1 and retry, none lost. In only 10 of them did the
-  retry do anything: most of the gain comes from the library fixes. My programs as jobs: 40, 39, 40 of 40.
-- Practice set finished: Gemma's six unchanged programs 234 of 240 with v7.1 and retry. Gates 300 of 300 (15 known tasks, option off). **Frozen 09:07 UTC** (`results/retry/freeze.sha256`, `bash freeze10.sh check`):
-  do not edit `v71/lib7/`, `keep_going.py`, `jobs.py`, `checks/`, `programs_jobs/`, the runners or `judge10.py`.
-- Running, once: `bash retry10.sh results/retry/fresh 700 "v71:0 v71:3 jobs v7:0 v7:3"` (2700 scenes; every finished set commits itself; if it stops, start the same command again, finished sets are skipped).
-  Then `python3 judge10.py results/retry/fresh`, report in `results/README.md`, clip with `probes/film11.py`.
-- Milestone 10 (below) still waits for the owner's go-ahead.
+## 2026-12-27 12:03 UTC: retry option done and measured (owner's request, 2026-12-27)
+- Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". **Off by default**, how to use it: `docs/research/vlm-orchestrator-2026-12-22/RETRY.md`; report:
+  `results/README.md` there, last section.
+- [M] Gemma's six unchanged programs, 600 fresh scenes, simulation: library v7 445, v7 with retry 501, v7.1 562, **v7.1 with retry 578**. My three programs as job lists 297 of 300. Known tasks on v7.1, option off: 300 of 300.
+- H32 (half of the failures removed) **not reached**: 42 %, and 13 of the 17 cured scenes belong to one program. H33 (no harm) and H34 (jobs) hold. Most of the gain is the seven library faults fixed in v7.1 (`v71/CHANGES.md`).
+- Frozen at e4cc8f71 (`bash freeze10.sh check`). Known gaps: a crash of the program is not retried; goal tests are written by hand, not by a model.
+- **Waiting for the owner:** go-ahead for milestone 10 (below): Gemma on four new sealed tasks, now with v7.1 and the retry option.
 
 ## 2026-12-27 01:50 UTC: milestone 9 done; the next one waits for the owner's go-ahead
 - [M] Simulation, 100 new scenes per session, Gemma 4 31B, 18 sessions, no aborts. **With library v7's general step** (say the path, the library finds the motion): slidebox 89, 80, 86; chest 88, 80, 70;

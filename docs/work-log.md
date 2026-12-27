@@ -6744,3 +6744,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   5.9 to 6.3 mm open that my check calls shut (89747), and two crashes: the program hands `None` to the library and `keep_going.py` does not start again after a crash.
 - Nothing is changed on these scenes: they are used up. A next version needs new ones.
 - The watcher of the run was stopped at its two hour limit; the run itself went on. Clip being drawn (`probes/film11.py`, scenes 89770, 89750, 84728).
+
+## 2026-12-27 12:03 UTC — Retry option measured: all 2,700 fresh scenes done
+- `bash retry10.sh results/retry/fresh 700 "v71:0 v71:3 jobs v7:0 v7:3"`, 09:07 to 12:00 UTC, this container, nothing rented, no model calls. Code frozen at e4cc8f71, hashes unchanged after the run.
+- Of 600: v7 off 445, v7 retry 501, v7.1 off 562, v7.1 retry 578. H32 not reached (42 % net, asked 50, falsified below 25). H33 holds (1 of 562 lost). H34 holds (99, 98, 100). Report: `results/README.md`, last section.
+- On v7 the retry removes 36 % net (61 cured, 5 lost).
+- Slip of mine: the clip was drawn without `LP_NUM_THREADS=1` while the last arm ran, which made that arm slower by the clock (up to 12 min per set instead of 6). Results are in simulated time; one scene of the 27
+  sets ended at its time limit, in the v7 off arm, before the drawing.
+- Clip: `probes/film11.py`, scenes 89770, 89750 (slidebox gemma2), 84728 (chest gemma1), sent to the owner, not in git.
+- Gaps for a next version (not fixed, would need new scenes): go on after a program crash; the camera check of the lid (6 mm open read as shut); a repair of a block that is only just off centre can knock it over.

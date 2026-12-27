@@ -26,3 +26,12 @@ python3 run_trials10.py --lib v71 --retry 3 --check checks/chest.py --task <task
 - Repair a request that cannot work: asked again, it fails again. Those need a better program or a better library.
 - Undo damage: a box pushed out of reach stays there. It then stops and reports it.
 - Know the goal by itself: somebody has to write the check. The checks here were written by hand from the task text. Whether a model can write them is not tested.
+- Go on after a crash of the program (an empty search result handed to the library, for instance): not built yet.
+
+## Measured (600 fresh scenes, Gemma's six unchanged programs, simulation; `results/README.md`, last section)
+| library | off | `--retry 3` |
+|---|---|---|
+| v7 | 445 | 501 |
+| v7.1 | 562 | 578 |
+
+On v7.1: 17 failures cured, 1 solved scene lost, about 1 s more per scene on average. My three programs as jobs: 297 of 300.
