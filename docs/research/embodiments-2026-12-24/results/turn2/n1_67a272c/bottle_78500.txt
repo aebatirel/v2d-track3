@@ -1,0 +1,10 @@
+{"task": "bottle", "seed": 78500, "ok": true, "failure": null, "error": null, "peak": 7.5, "peak50": 2.2, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78501, "ok": true, "failure": null, "error": null, "peak": 17.2, "peak50": 16.5, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78502, "ok": true, "failure": null, "error": null, "peak": 2.7, "peak50": 1.0, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78503, "ok": true, "failure": null, "error": null, "peak": 21.8, "peak50": 21.7, "over20_s": 0.55, "top": [[10.78, 21, "bottle-left_finger", "step:into the coaster"]]}
+{"task": "bottle", "seed": 78504, "ok": true, "failure": null, "error": null, "peak": 24.4, "peak50": 23.0, "over20_s": 0.35, "top": [[10.96, 24, "bottle-right_finger", "step:into the coaster"]]}
+{"task": "bottle", "seed": 78505, "ok": true, "failure": null, "error": null, "peak": 15.5, "peak50": 15.2, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78506, "ok": true, "failure": null, "error": null, "peak": 18.4, "peak50": 17.1, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78507, "ok": true, "failure": null, "error": null, "peak": 3.1, "peak50": 2.9, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78508, "ok": true, "failure": null, "error": null, "peak": 1.5, "peak50": 1.5, "over20_s": 0.0, "top": []}
+{"task": "bottle", "seed": 78509, "ok": false, "failure": "not_upright", "error": null, "peak": 13.7, "peak50": 13.7, "over20_s": 0.0, "top": []}

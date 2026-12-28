@@ -1,0 +1,23 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "changed8",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-24/bridge.py",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 19.99,
+ "wall_s_total": 45.7,
+ "seed0": 78520,
+ "program": "../unseen-tasks-2026-12-24/bridge_prog.py",
+ "sha256_16": {
+  "program": "88fc9abaf8c98756",
+  "lib5": "e8066b7a0cd54966",
+  "layer": "bec60a54af7de470",
+  "twofinger": "9dc1c8b8b01bb926"
+ },
+ "noslip": "kit"
+}

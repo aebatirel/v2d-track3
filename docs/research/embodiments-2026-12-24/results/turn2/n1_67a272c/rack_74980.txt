@@ -1,1 +1,10 @@
 {"task": "rack", "seed": 74980, "ok": true, "failure": null, "error": null, "peak": 14.8, "peak50": 12.1, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74981, "ok": true, "failure": null, "error": null, "peak": 59.9, "peak50": 26.1, "over20_s": 0.02, "top": [[20.42, 59, "left_finger-rack", "leaning:"]]}
+{"task": "rack", "seed": 74982, "ok": true, "failure": null, "error": null, "peak": 6.8, "peak50": 6.5, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74983, "ok": true, "failure": null, "error": null, "peak": 41.1, "peak50": 16.1, "over20_s": 0.02, "top": [[23.33, 41, "left_finger-rack", "leaning:"]]}
+{"task": "rack", "seed": 74984, "ok": true, "failure": null, "error": null, "peak": 52.3, "peak50": 19.2, "over20_s": 0.04, "top": [[42.13, 52, "right_finger-plate", "lean:brim"], [42.75, 20, "left_finger-plate", "lean:brim"]]}
+{"task": "rack", "seed": 74985, "ok": true, "failure": null, "error": null, "peak": 8.4, "peak50": 8.0, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74986, "ok": true, "failure": null, "error": null, "peak": 34.7, "peak50": 17.1, "over20_s": 0.01, "top": [[27.17, 34, "left_finger-rack", "push_until:"]]}
+{"task": "rack", "seed": 74987, "ok": true, "failure": null, "error": null, "peak": 63.4, "peak50": 18.4, "over20_s": 0.03, "top": [[25.46, 63, "left_finger-rack", "leaning:"]]}
+{"task": "rack", "seed": 74988, "ok": true, "failure": null, "error": null, "peak": 13.1, "peak50": 12.2, "over20_s": 0.0, "top": []}
+{"task": "rack", "seed": 74989, "ok": true, "failure": null, "error": null, "peak": 79.3, "peak50": 30.7, "over20_s": 0.18, "top": [[28.61, 79, "left_finger-plate", "lean:brim"], [29.73, 63, "left_finger-plate", "lean:brim"], [29.13, 52, "left_finger-plate", "lean:brim"]]}

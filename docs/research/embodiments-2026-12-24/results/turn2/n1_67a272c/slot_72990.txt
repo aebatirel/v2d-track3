@@ -1,0 +1,10 @@
+{"task": "slot", "seed": 72990, "ok": true, "failure": null, "error": null, "peak": 15.6, "peak50": 10.3, "over20_s": 0.0, "top": []}
+{"task": "slot", "seed": 72991, "ok": true, "failure": null, "error": null, "peak": 18.2, "peak50": 15.2, "over20_s": 0.0, "top": []}
+{"task": "slot", "seed": 72992, "ok": false, "failure": "not_seated", "error": null, "peak": 86.1, "peak50": 33.8, "over20_s": 1.49, "top": [[12.86, 86, "right_finger-board_b", "aligned:"], [19.42, 29, "left_finger-board_b", "aligned:"], [15.23, 27, "right_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 72993, "ok": true, "failure": null, "error": null, "peak": 26.8, "peak50": 21.6, "over20_s": 0.3, "top": [[12.46, 26, "right_finger-board_b", "aligned:"], [11.73, 25, "right_finger-board_b", "aligned:"], [10.15, 24, "right_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 72994, "ok": true, "failure": null, "error": null, "peak": 24.8, "peak50": 18.7, "over20_s": 0.09, "top": [[12.59, 24, "left_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 72995, "ok": true, "failure": null, "error": null, "peak": 56.6, "peak50": 29.7, "over20_s": 0.67, "top": [[10.58, 56, "right_finger-board_b", "aligned:"], [10.07, 39, "left_finger-board_b", "aligned:"], [11.14, 26, "right_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 72996, "ok": true, "failure": null, "error": null, "peak": 13.2, "peak50": 10.8, "over20_s": 0.0, "top": []}
+{"task": "slot", "seed": 72997, "ok": true, "failure": null, "error": null, "peak": 11.0, "peak50": 8.8, "over20_s": 0.0, "top": []}
+{"task": "slot", "seed": 72998, "ok": true, "failure": null, "error": null, "peak": 10.8, "peak50": 8.8, "over20_s": 0.0, "top": []}
+{"task": "slot", "seed": 72999, "ok": true, "failure": null, "error": null, "peak": 23.9, "peak50": 18.7, "over20_s": 0.08, "top": [[12.84, 23, "right_finger-board_b", "aligned:"]]}

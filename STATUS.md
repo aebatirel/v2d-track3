@@ -49,7 +49,9 @@
   Robot layer only: checked touches, force zeroed in free air, limits that follow the noise in each posture. The rack's own touch stop turned out not to be needed (39/40 without it).
 - [M] **Lid and toolcaddy fixed** (owner: "Fix lid and toolcaddy"; 9bb0bdd): gate 40/40 each at realistic noise; toolcaddy 99/100 on more fresh scenes (previous code 91), lid 37/38 where the camera error is large (33). All 14 tasks 313/320; 13 of 14 >= 19/20.
   The robot now corrects the camera from its own body in the picture (table error 1.1 mm median); grasps keep the whole hand clear (`lib_changed6`, change 11); cleaner letting go. **Driverstand still fails its bar** (16/20; wrist on the table, up to 142 N; previous code the same).
-- Next (owner's call): fix the driverstand; hand changes 4-11 and the robot layer to library v6; or stop.
+- [M] **Driverstand fixed** (owner: "Fix the driverstand"; 7d4ff45, second gate): **40/40**, hardest push 25 N. **All 14 Franka tasks 319/320 at realistic noise and at twice that** (code of two requests ago: 303/320, 153 N), every task >= 19/20, worst push 53 N.
+  Turns are planned backwards from an end with the wrist high (`lib_changed8`, changes 12, 13); no sideways drift on noise. Also repaired: change 11 had made the bridge worse (55/60; now 60/60).
+- Next (owner's call): hand changes 4-13 and the robot layer to library v6; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

@@ -278,3 +278,4 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
   And the search after a jam only went one way; now also square to it, if the first fails (`SEARCH_2D`, Franka).
 - Development: driverstand 79/79 valid scenes, bridge 60/60, slot 39/40 at 1x (37 before), 35/40 at 2x (35); all 14 180/182.
 - **H28**, once, fresh scenes (7T980-999; the six unseen tasks 78500-519; driverstand and bridge 78500-539), noise 1x: (a) driverstand and bridge >= 38/40 each; (b) all 14 >= 18/20; (c) as H27 (c). A scene the task's own generator refuses is left out and named. For comparison all 14 with the code of 67a272c (before the last two requests), and at 2x.
+- **Gate 2 (7d4ff45): H28 holds in full.** 319/320; driverstand 40/40, bridge 40/40, all tasks >= 19/20; worst push 53 N, <= 40 N in 99 %. At 2x 319/320, 54 N. Code of 67a272c on the same scenes 303/320, driverstand 33/40, 153 N. Controls 38/40, the UR5e's two misses the same without the changes.
