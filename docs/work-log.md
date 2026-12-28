@@ -6753,3 +6753,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   sets ended at its time limit, in the v7 off arm, before the drawing.
 - Clip: `probes/film11.py`, scenes 89770, 89750 (slidebox gemma2), 84728 (chest gemma1), sent to the owner, not in git.
 - Gaps for a next version (not fixed, would need new scenes): go on after a program crash; the camera check of the lid (6 mm open read as shut); a repair of a block that is only just off centre can knock it over.
+
+## 2026-12-28 10:50 UTC — Owner's request: film of a mobile UR arm that finds and solders seams by itself (simulation)
+- Request: "can you create a simulation video where a universal robotics arm is mobile and it solders something larger with different path and the movement object like the cart the arm is on is with in a different
+  controller although programmed to move in the ideal speed the arms finds the place to solder itself and solders it".
+- `docs/research/mobile-solder-2026-12-28/`: `scene.py` (UR5e from MuJoCo Menagerie 0b8773a on a cart with four driven wheels, 4.2 m panel, four seams: zigzag, wave, steps, arches), `cart.py` (own controller: speed
+  programme, wheel encoders, gyro), `arm.py` (own controller: wrist camera, encoders, spring of the iron), `sim.py` (runs both, passes nothing between them), `film.py`.
+- First test (layout 1, 14 s): the arm finds the first seam by itself and follows it, 0.27 mm median error. Four full runs (layouts 1-4) under way in the scratchpad.
