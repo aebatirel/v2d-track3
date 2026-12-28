@@ -6874,3 +6874,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   panels 17-20, once. **Prediction, written now: 16 of 16 seams, at least 99 % soldered.** The film will be of panel 17, whatever comes out.
 - Message from the other session (embodiments, branch claude/embodiments-ur5e, 9bb0bdd), not checked here: lid 40/40, toolcaddy 40/40, all 14 tasks 313/320, driverstand 16/20.
 
+## 2026-12-28 19:51 UTC — Fix for the hidden start (arm3_next.py, will replace arm3.py after the test)
+- Where the arm begins, first 10 s, panels 1-4 with 28 other lamp positions (`--light_seed 201-212, 220-235`): frozen code 3 of 28 late (67, 146, 62 mm); with the camera going round the hidden end, run on the cases 205, 206, 220-235 and on panel 13: one still 16 mm late (227), all others exact. With the ring
+  looking behind the tip after touching down (slides back along the open groove): that case, 228 and 203 exact.
+- Next: whole panels 1-4 and 13 with it, then panels 17-20 once.
+
