@@ -74,7 +74,7 @@ class Eye:
         self.grey, self.gn = np.zeros(self.n1, np.float32), np.zeros(self.n1, np.float32)
         self.seam, self.sn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)
         self.plane = None                                                                        # z = c + a x + b y in B
-        self.fits = []
+        self.gain = .15                                                                          # how much one picture may move that plane
 
     def _warp(self, im, H33, size, near=False):
         return cv2.warpPerspective(im, H33, size, flags=(cv2.INTER_NEAREST if near else cv2.INTER_LINEAR) | cv2.WARP_INVERSE_MAP, borderValue=0)
@@ -105,7 +105,7 @@ class Eye:
         for _ in range(3):
             c = np.linalg.lstsq(A * w[:, None], P[:, 2] * w, rcond=None)[0]
             w = 1.0 * (np.abs(A @ c - P[:, 2]) < .006)
-        self.plane = c if self.plane is None else self.plane + .15 * (c - self.plane)
+        self.plane = c if self.plane is None else self.plane + self.gain * (c - self.plane)
         # only what lies on the metal counts: its edge, with the dark frame under it, looks like a seam too
         uu, vv = np.meshgrid((np.arange(0, W, 4) - (W - 1) / 2) / F, -(np.arange(0, H, 4) - (H - 1) / 2) / F)
         zz = cv2.blur(depth.astype(np.float32), (5, 5))[::4, ::4]
@@ -201,6 +201,8 @@ class Eye:
 
 
 class ArmController:
+    KH = 3.0                                                       # 1/s: how fast the height follows the push
+
     def __init__(self, v_tip=0.020):
         self.own = Own()
         self.eye = Eye(self.own)
@@ -296,7 +298,7 @@ class ArmController:
     def step(self, t, q, spring):
         """125 Hz. q: encoders, spring: compression of the iron's spring (m). Returns the six joint commands."""
         self.t, dt = t, 1 / HZ
-        self.pose = self.pose + self.vel * dt
+        self._predict(dt)
         while self.shots and t - self.shots[0][0] >= .06:
             self._see()
         x, y, th = self.pose
@@ -333,7 +335,7 @@ class ArmController:
                 self._to('touch')
         elif st == 'touch':                                                                         # down until the spring gives, then heat for a moment
             self._go(self.path[0], np.zeros(2))
-            self.h += np.clip(3.0 * (self.push - PUSH), -.02, .02) * dt
+            self.h += np.clip(self.KH * (self.push - PUSH), -.02, .02) * dt
             if age > 1.0 and abs(self.push - PUSH) < .0012 and len(self.path) > 3:
                 self._to('solder')
             elif self.h < -.015 or age > 4.0:                                                        # nothing there, or no line that goes on: not a seam
@@ -347,7 +349,7 @@ class ArmController:
                 self.t_wait = t
             goal, total = self._along(self.s)
             self.pv, self.p = (goal - self.p) / dt, goal
-            self.h += np.clip(3.0 * (self.push - PUSH), -.03, .03) * dt
+            self.h += np.clip(self.KH * (self.push - PUSH), -.03, .03) * dt
             if self.end and self.s >= total - 1e-6 and t - self.t_wait > .3 or t - self.t_wait > 4.0:
                 self.done.append(np.array(self.path))
                 self.pv = np.zeros(2)
@@ -359,6 +361,14 @@ class ArmController:
         elif st == 'finished':
             self._go(look, for_v)
             self._height(UP + .08)
+        return self._command(q, dt, st)
+
+    def _predict(self, dt):
+        self.pose = self.pose + self.vel * dt
+
+    def _command(self, q, dt, st):
+        """Planned tip (p in M, height h over the metal) -> joint commands."""
+        Rm, base = rot(self.pose[2]), self.pose[:2]
         b = Rm.T @ (self.p - base)
         c, ax, by = self.eye.plane
         goal = np.array([b[0], b[1], c + ax * b[0] + by * b[1] + self.h])

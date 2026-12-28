@@ -12,6 +12,7 @@ TOP = 0.70                                      # m, height of the panel
 X0, X1, Y0, Y1 = -0.45, 3.75, -0.30, 0.34       # the panel in the world
 PX = 0.0005                                     # m per texture pixel
 WIDTH = 0.003                                   # m, open seam
+R0 = 0.09                                       # m, wheel radius
 TIP = 0.27                                      # m, flange to iron tip, spring at rest
 CART = dict(x=-0.62, y=-0.66, wheel=0.09, wx=0.33, wy=0.27)
 ARM_ON_CART = (0.10, 0.12, 0.60)                # arm base: ahead, towards the panel, height above the floor
@@ -76,7 +77,11 @@ def panel_picture(S, seed=0):
     return im
 
 
-def build(layout=1, bumps=True):
+TYRE = dict(k=110000.0, c=600.0, load=375.0)        # per wheel, N/m, N s/m, N: solid rubber wheels, 3-4 mm of sag under load; the cart rocks at about 5 Hz and calms down within a second
+
+
+def build(layout=1, bumps=True, shake=False):
+    """shake: the rough cart (soft tyres, cables and higher strips on the floor, a lamp on a springy mast, a motion sensor in the foot of the arm). False: the cart of the first film, unchanged."""
     S = seams(layout)
     spec = mujoco.MjSpec()
     spec.option.timestep = 0.002
@@ -137,8 +142,11 @@ def build(layout=1, bumps=True):
             w.add_geom(type=G.mjGEOM_BOX, size=[.025, .025, (TOP - .048) / 2], pos=[x, y, (TOP - .048) / 2], material='frame', **ghost)
         w.add_geom(type=G.mjGEOM_BOX, size=[.02, hy - .09, .02], pos=[x, cy, .16], material='frame', **ghost)
     if bumps:                                                              # an uneven floor: three flat strips (cable covers) across the lane
-        for x, h in ((.35, .0012), (1.35, .0010), (2.35, .0014)):
+        for x, h in ((.35, .0012), (1.35, .0010), (2.35, .0014)) if not shake else ((.42, .0030), (1.55, .0025), (2.62, .0035)):
             w.add_geom(type=G.mjGEOM_BOX, size=[.05, .40, h / 2], pos=[x, CART['y'], h / 2], material='dark', friction=[.9, .005, .0001], **solid)
+        for x, a, r in ((-.35, .35, .0025), (.98, -.30, .0030), (2.08, .45, .0030)) if shake else ():        # cables lying askew: one wheel after the other goes over them
+            e = np.array([np.sin(a), np.cos(a)]) * .42
+            w.add_geom(type=G.mjGEOM_CAPSULE, fromto=[x - e[0], CART['y'] - e[1], r * .9, x + e[0], CART['y'] + e[1], r * .9], size=[r, 0, 0], material='tyre', friction=[.9, .005, .0001], **solid)
     # ---- the cart
     c = w.add_body(name='cart', pos=[CART['x'], CART['y'], 0])
     c.add_freejoint(name='cart')
@@ -148,11 +156,18 @@ def build(layout=1, bumps=True):
     c.add_geom(type=G.mjGEOM_BOX, size=[.11, .11, .098], pos=[ARM_ON_CART[0], ARM_ON_CART[1], .502], material='frame', mass=6, **ghost)
     c.add_geom(type=G.mjGEOM_BOX, size=[.13, .16, .09], pos=[-.27, -.08, .494], material='frame', mass=8, **ghost)      # the arm's own controller box
     c.add_geom(type=G.mjGEOM_BOX, size=[.10, .002, .05], pos=[-.27, -.242, .50], material='blue', mass=.01, **ghost)
-    c.add_geom(type=G.mjGEOM_CYLINDER, size=[.012, .16, 0], pos=[-.38, .20, .56], material='steel', mass=.2, **ghost)
-    c.add_geom(name='lamp', type=G.mjGEOM_CYLINDER, size=[.028, .04, 0], pos=[-.38, .20, .76], material='lamp', mass=.1, **ghost)
+    mast, up = c, np.zeros(3)
+    if shake:
+        mast, up = c.add_body(name='mast', pos=[-.38, .20, .404]), np.array([-.38, .20, .404])
+        for n, ax in (('mastx', [1, 0, 0]), ('masty', [0, 1, 0])):
+            mast.add_joint(name=n, type=mujoco.mjtJoint.mjJNT_HINGE, axis=ax, stiffness=9.5, damping=.035, armature=.0005)
+    mast.add_geom(type=G.mjGEOM_CYLINDER, size=[.012 if not shake else .006, .16, 0], pos=np.array([-.38, .20, .56]) - up, material='steel', mass=.2 if not shake else .08, **ghost)
+    mast.add_geom(name='lamp', type=G.mjGEOM_CYLINDER, size=[.028, .04, 0], pos=np.array([-.38, .20, .76]) - up, material='lamp', mass=.1 if not shake else .25, **ghost)
     c.add_site(name='gyro', pos=[0, 0, .25])
     for i, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
         b = c.add_body(name=f'wheel{i}', pos=[sx * CART['wx'], sy * CART['wy'], CART['wheel']])
+        if shake:                                                           # the tyre gives: a stiff spring with little damping, set so that the cart stands level under its load
+            b.add_joint(name=f'tyre{i}', type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], stiffness=TYRE['k'], damping=TYRE['c'], springref=-TYRE['load'] / TYRE['k'])
         b.add_joint(name=f'wheel{i}', type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 1, 0], armature=.02, damping=.05)
         r = CART['wheel'] * (1.004 if sy > 0 else 0.998)                    # worn wheels: the cart's controller does not know this
         b.add_geom(type=G.mjGEOM_CYLINDER, size=[r, .025, 0], quat=[.70711, .70711, 0, 0], material='tyre', mass=1.6, friction=[.9, .005, .0001], condim=3, **solid)
@@ -173,6 +188,10 @@ def build(layout=1, bumps=True):
                 q.contype = q.conaffinity = 0
                 q.group = 4
     c.add_frame(name='armbase', pos=ARM_ON_CART).attach_body(ur.body('base'), '', '')
+    if shake:                                                               # the arm's own motion sensor (accelerometer and gyro) in its foot
+        c.add_site(name='foot', pos=ARM_ON_CART, group=5)
+        for n, k in (('foot_acc', mujoco.mjtSensor.mjSENS_ACCELEROMETER), ('foot_gyro', mujoco.mjtSensor.mjSENS_GYRO), ('foot_vel', mujoco.mjtSensor.mjSENS_FRAMELINVEL)):
+            spec.add_sensor(name=n, type=k, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='foot')
     f = spec.body('wrist_3_link')
     s0 = spec.site('attachment_site')
     t = f.add_body(name='tool', pos=s0.pos, quat=s0.quat)                   # z of this body: out of the flange, down to the panel when at work

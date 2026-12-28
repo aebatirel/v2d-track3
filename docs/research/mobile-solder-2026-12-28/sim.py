@@ -1,5 +1,5 @@
 """Runs cart and arm together. This is the only place where both meet, and it passes nothing between them: the cart gets its wheels and gyro, the arm its encoders, camera and spring.
-python3 sim.py <layout> <out dir> [--until s] [--save_views]      truth (where the seams and the tip really are) is used only for the score, after or beside the run."""
+python3 sim.py <layout> <out dir> [--until s] [--save_views] [--shake 1 --arm 2]      truth (where the seams and the tip really are) is used only for the score, after or beside the run."""
 import argparse
 import json
 import os
@@ -46,14 +46,27 @@ def main():
     ap.add_argument('--until', type=float, default=1e9)
     ap.add_argument('--fps', type=float, default=10.0, help='camera pictures per second')
     ap.add_argument('--save_views', action='store_true')
+    ap.add_argument('--shake', type=float, default=0.0, help='0: the smooth cart of the first film. 1: the rough cart (shake.py); other numbers scale it')
+    ap.add_argument('--arm', type=int, default=1, help='1: arm.py, camera only. 2: arm2.py, camera and motion sensor')
+    ap.add_argument('--delay', type=int, default=12, help='rough cart only: steps of 2 ms from a joint command to the servo (UR users report 24-30 ms)')
     A = ap.parse_args()
     os.makedirs(A.out, exist_ok=True)
     plan = ideal_speed(scene.seams(None), V_TIP)
-    spec, S = scene.build(A.layout)
+    spec, S = scene.build(A.layout, shake=A.shake > 0)
     spec.body('cart').pos[0] = plan['start'] - scene.ARM_ON_CART[0]
     m = spec.compile()
     d = mujoco.MjData(m)
-    cart, arm = CartController(plan['speed'], plan['distance']), ArmController(V_TIP)
+    cart = CartController(plan['speed'], plan['distance'])
+    if A.arm == 1:
+        arm = ArmController(V_TIP)
+    else:
+        from arm2 import ArmController2
+        arm = ArmController2(V_TIP)
+    rough = None
+    if A.shake:
+        from shake import Imu, Shake
+        rough = Shake(m, A.layout, size=A.shake)
+        wait, imu = [], Imu(m, A.layout)
     g = np.random.default_rng(50 + A.layout)
     qa, va = [m.joint(n).qposadr[0] for n in scene.JOINTS], [m.joint(n).dofadr[0] for n in scene.JOINTS]
     wa, wact = [m.joint(f'wheel{i}').qposadr[0] for i in range(4)], [m.actuator(f'wheel{i}').id for i in range(4)]
@@ -80,7 +93,8 @@ def main():
     while d.time < limit:
         t = d.time
         if k % n_cart == 0:
-            d.ctrl[wact] = cart.step(t, d.qpos[wa], d.sensordata[gyro + 2] + 2e-4 + g.normal(0, 1e-3))
+            cmd = cart.step(t, d.qpos[wa], d.sensordata[gyro + 2] + 2e-4 + g.normal(0, 1e-3))
+            d.ctrl[wact] = cmd if rough is None else rough.drive(t, cmd, d.qpos[wa])
         if k % n_cam == 0:
             c0 = time.time()
             cam.update_scene(d, 'wrist', opt)
@@ -98,7 +112,12 @@ def main():
             cost['render'] += time.time() - c0
         if k % n_arm == 0:
             c0 = time.time()
-            d.ctrl[aact] = arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))
+            if rough is None:
+                d.ctrl[aact] = arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))
+            else:
+                if A.arm == 2:
+                    arm.motion(imu.read())
+                wait.append((k + A.delay, arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))))
             cost['arm'] += time.time() - c0
             if arm.state != last_state:
                 print(f'{t:7.2f} s  {last_state} -> {arm.state}  seams done {len(arm.done)}', flush=True)
@@ -117,7 +136,13 @@ def main():
             if arm.state == 'finished' and t - arm.since > 3:
                 break
         c0 = time.time()
+        if rough is not None:
+            while wait and wait[0][0] <= k:
+                d.ctrl[aact] = wait.pop(0)[1]
+            rough.push(t, d)
         mujoco.mj_step(m, d)
+        if rough is not None:
+            imu.step(d)
         cost['phys'] += time.time() - c0
         k += 1
     # ---- score, with the truth

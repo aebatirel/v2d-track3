@@ -1,0 +1,54 @@
+{
+ "layout": 1,
+ "sim_s": 50.0,
+ "wall_s": 98.4,
+ "cost": {
+  "render": 62.0,
+  "arm": 33.7,
+  "phys": 2.1
+ },
+ "plan": {
+  "start": -0.0127,
+  "speed": 0.0149,
+  "offset": 0.073,
+  "time": 197.7847,
+  "distance": 2.9976
+ },
+ "seams_m": [
+  0.827,
+  0.958,
+  0.989,
+  0.719
+ ],
+ "soldered_share": [
+  0.9625,
+  0.0193,
+  0.0,
+  0.0
+ ],
+ "runs": 1,
+ "error_mm": {
+  "median": 0.51,
+  "p95": 1.84,
+  "max": 6.73
+ },
+ "tip_speed_mm_s": {
+  "median": 20.5,
+  "p5": 13.1,
+  "p95": 42.0
+ },
+ "force_N": {
+  "median": 2.0,
+  "min": 0.44,
+  "max": 4.5
+ },
+ "cart": {
+  "sideways_mm": 10.6,
+  "turn_deg": 0.81,
+  "travelled_m": 0.696
+ },
+ "reach_x_mm": [
+  -24,
+  94
+ ]
+}

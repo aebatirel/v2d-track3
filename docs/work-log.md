@@ -6772,3 +6772,15 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-28 11:25 UTC — Mobile soldering: film sent
 - 40.7 s, 1920x1080, from run `ms/fresh/5`. First rendering in four parts was slow at the end (one capsule per 20 ms of solder) and would have passed the renderer's limit of 9,000 shapes in the last seconds; cooled solder
   is now drawn in 2 mm pieces. The first three quarters come from the first version of `film.py`, the last one from the new version; the scores are not affected.
+
+## 2026-12-28 11:49 UTC — Owner's request: the cart should bump, shake and be noisy, like a real one
+- Request: "can we make the cart bump and with noise like not perfect shake here and there abit like a real cart".
+- `docs/research/mobile-solder-2026-12-28/`: `shake.py` (rough floor through sprung tyres, wandering and sticking wheels, knocks), `scene.py` option `shake`, `sim.py --shake 1`; the smooth version still gives the same tip path to
+  the last digit (0.0 mm over 16 s).
+- Baseline, arm of the first film on the first rough cart (soft tyres 46 kN/m, panels 1-2, 50 s): error median 0.44-0.51 mm, 95 % 1.5-1.8, largest 6.8; the first seam 96-99 % soldered (`results/rough/arm1_first50s_*`).
+- Review: feedforward from the base's motion is the published way (arXiv 2604.08292 tracked robots; US 11518027 and US 12654313 with an IMU); UR users report 24-30 ms from command to motion (UR forum 15916, ROS list),
+  so the simulated arm now gets 24 ms. HYPOTHESIS: a motion sensor in the arm's own foot halves the 95 % error; falsified if it does not on new panels.
+- `arm2.py`: observer from accelerometer, gyro and the late pictures. Failures on the way: (1) MuJoCo's accelerometer reports M^-1 f before the implicit integrator damps it, belief off by 3-20 mm; now the change of real speed
+  (`shake.Imu`). (2) A forecast of the full acceleration makes arm and cart rock each other up at 4 Hz (`bench.py`, `ident.py`: an arm wiggle moves the cart by up to 90 % of itself). (3) The tyres I had guessed sagged 8 mm; now
+  110 kN/m, 3-4 mm, more damping. Settings from `design.py`: slow shaking is cancelled, shaking above some 5 Hz let through.
+- First 24 s of panels 1-2 with real pictures, both arms on the same cart: motion sensor 0.26 / 0.81 mm (median / 95 %), camera only 0.54 / 1.59 mm. Knocks raised to 10-24 N s afterwards.
