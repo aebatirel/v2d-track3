@@ -62,11 +62,30 @@ These numbers are my estimates of a rough shop floor, not measurements of a real
 says where the metal is, exactly but late; the motion sensor says how the foot has moved since. The cart still sends nothing.
 
 ### Result, four new panels, run once with each arm
-RESULT_TABLE
+The same shake for both. Measured in simulation and scored with the true positions after the run. "Soldered" as above: the pressed tip passed within 1.5 mm.
+
+| Panels 9-12, 14.0 m of seam | Arm 1: camera only | Arm 2: camera + motion sensor |
+|---|---|---|
+| Seams found and finished | 16 of 16 | 16 of 16 |
+| Seam length soldered (worst seam) | 95.3 % (85.4 %) | **99.7 %** (99.2 %) |
+| Left unsoldered, all four panels | 657 mm | 43 mm |
+| Tip to seam: median / 95 % / 99 % / largest | 0.43 / 1.72 / 3.54 / 12.9 mm | **0.29 / 1.09 / 2.29 / 5.0 mm** |
+| Time within 1 mm of the seam | 83.7 % | 94.2 % |
+| After a knock (60 while soldering): typical / worst error | 3.6 / 7.0 mm | 2.4 / 5.0 mm |
+| Push on the iron (wanted 2 N) | 0-5.3 N | 0.1-5.1 N |
+| Tip off the metal | 1.1 s of all runs | 1.5 s of all runs |
+
+The shake itself, i.e. where the tip would go if the arm held still: 0.9-1.0 mm rms, up to 7.9 mm sideways or ahead and 6.1 mm up or down. On the smooth cart of the first film the figures were 0.25 / 0.53 / 3.33 mm (median / 95 % / largest)
+on other panels.
+
+- **My prediction failed as stated.** It said the motion sensor halves the 95 % error on new panels; it takes off 37 %. What it does cut strongly is the unsoldered length.
+- **Hard knocks are not mastered.** They still throw the tip up to 5 mm off, and 24 of 60 lift it from the metal for up to 0.1 s. In 9 of 10 cases it is back within 1 mm after 2.2 s (median 0.8 s).
+- Files: `results/rough/fresh_arm1/`, `fresh_arm2/` (`stats.txt` from `stats.py` and `after_knock.py`). Code b143aa8f, each run about 7 minutes, four at a time on 4 CPUs.
+
 
 ### What was learnt on the way
 - **The arm shakes the cart.** With 20 kg of arm on 125 kg of cart, a sideways wiggle of the arm at the cart's own rocking frequency (4.8 Hz) moves the cart by 70 % of that wiggle (`ident.py`). An arm that corrects every quick
-  movement therefore rocks itself up until it trembles. So arm 2 cancels slow shaking (bumps, uneven drive, sticking wheels) and lets rocking above some 5 Hz through (`design.py`). After a knock the tip wobbles for about a second.
+  movement therefore rocks itself up until it trembles. So arm 2 cancels slow shaking (bumps, uneven drive, sticking wheels) and lets rocking above some 5 Hz through (`design.py`). That is why the tip wobbles for a second or two after a knock.
 - **MuJoCo's accelerometer misleads here.** It reports the acceleration before the implicit integrator damps it; with this arm's stiff servos the belief of the place was off by 3-20 mm. `shake.Imu` uses the change of the real speed
   instead: 0.1-0.2 mm.
 - **At the panel's edge the floor looked like metal.** In the first full runs all four seams were soldered, but then the plane fit jumped to the floor and the controller failed (`results/rough/dev_crashed/`). Now only points near the
@@ -84,7 +103,7 @@ bash film.sh <out dir>/5 5 film.mp4                # the film of panel 5
 python3 blind.py <out dir>/5                       # the arm that does not look
 bash runs.sh <out dir> "9 10 11 12" --shake 1 --arm 2 --save_views      # the rough cart (--arm 1: the arm of the first film)
 FILM=film2.py bash film.sh <out dir>/9 9 film.mp4
-python3 stats.py <out dir>/9                       # shake beside error
+python3 stats.py <out dir>/9                       # shake beside error; after_knock.py: what a knock does
 python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
 python3 check_map.py                               # is the drawn seam where the scoring thinks it is
 ```

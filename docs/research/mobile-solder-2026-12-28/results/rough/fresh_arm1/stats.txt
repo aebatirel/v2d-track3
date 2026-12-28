@@ -1,0 +1,6 @@
+scratchpad/sh/fresh1/9: shake rms 0.85 largest 7.1 up-down 4.9 | error median 0.42 p95 1.54 p99 2.48 max 6.11 within 1 mm 84.7 % | push -0.0-4.9 N, off the metal 0.1 % | soldered [0.9925, 0.9618, 0.9591, 0.9462] runs 4
+cratchpad/sh/fresh1/10: shake rms 0.96 largest 7.3 up-down 5.0 | error median 0.43 p95 2.42 p99 4.91 max 12.93 within 1 mm 82.1 % | push -0.0-5.3 N, off the metal 0.2 % | soldered [0.9056, 0.9855, 0.8542, 0.9566] runs 4
+cratchpad/sh/fresh1/11: shake rms 0.87 largest 6.5 up-down 5.1 | error median 0.42 p95 1.62 p99 2.78 max 7.01 within 1 mm 83.3 % | push 0.2-5.3 N, off the metal 0.1 % | soldered [0.9982, 0.9244, 0.9469, 0.9695] runs 4
+cratchpad/sh/fresh1/12: shake rms 0.89 largest 6.5 up-down 4.8 | error median 0.43 p95 1.54 p99 3.29 max 7.39 within 1 mm 84.7 % | push 0.1-4.7 N, off the metal 0.2 % | soldered [0.9735, 0.9598, 0.9779, 0.9762] runs 4
+                   all: error median 0.43 p95 1.72 p99 3.54 max 12.93 within 1 mm 83.7 %
+60 knocks while soldering: largest error after one median 3.6, worst 7.0 mm; last time over 1 mm: median 1.8, 90 % 3.0, longest 3.0 s after it; tip lifted off the metal by 21 of them, longest 0.08 s. Whole runs: off the metal 1.1 s in all, largest error with those moments 12.9 mm

@@ -6790,3 +6790,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   panel's edge the plane fit jumped to the floor. Fixed: only points near the known metal count, one picture may move the belief by 4 mm at most, and `sim.py` keeps what it recorded when a controller fails.
 - Last seam and ending again on panels 1-4 (`sim.py <n> --shake 1 --arm 2 --skip 2.3`): all end properly, error median 0.27-0.33 mm, 95 % 0.89-1.11, largest 3.5 (`results/rough/dev_end/`). Smooth version still identical (0.0 mm).
 - Next, once: panels 9-12, both arms, same cart. Film from panel 9, chosen beforehand.
+
+## 2026-12-28 12:21 UTC — Rough cart: result on four new panels, both arms
+- `bash runs.sh <scratch>/sh/fresh2 "9 10 11 12" --shake 1 --arm 2 --save_views` and `... fresh1 ... --shake 1 --arm 1` (code b143aa8f, this container's CPU, about 7 min each set of four, $0). Panels not used before, run once.
+- Arm with camera and own motion sensor: 16 of 16 seams, 99.7 % of 14.0 m soldered (43 mm missing), error median 0.29, 95 % 1.09, largest 5.0 mm. Arm of the first film on the same cart: 16 of 16 finished, 95.3 % (657 mm missing;
+  worst seam 85.4 %), 0.43 / 1.72 / 12.9 mm.
+- The hypothesis "the motion sensor halves the 95 % error on new panels" is **falsified as stated**: 37 % less. Hard knocks still throw the tip up to 5 mm off and lift it from the metal for up to 0.1 s (24 of 60).
+- Mistakes caught in my own evaluation: `after_knock.py` first left out exactly the hardest knocks (the tip was off the metal for a moment); `stats.py` called a standard deviation "rms"; the film's graph counted up-and-down shake,
+  the table did not. All three fixed before reporting.
+- Film: `FILM=film2.py bash film.sh <scratch>/sh/fresh2/9 9 rough_cart_solder.mp4` (panel 9, chosen before the runs).

@@ -1,6 +1,13 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-28 12:21 UTC: the soldering arm on a rough, shaking cart (owner's request, simulation film)
+- Request: "can we make the cart bump and with noise like not perfect shake here and there abit like a real cart". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "The rough cart". `sim.py --shake 1`; without it nothing changed.
+- [M] New panels 9-12, run once with each arm. **With one more sensor in the arm's own foot (motion): 16 of 16 seams, 99.7 % of the length, error median 0.29 mm, 95 % 1.09, largest 5.0.** The first film's arm on the same
+  cart: 95.3 %, 0.43 / 1.72 / 12.9 mm.
+- Predicted halving of the 95 % error not reached (37 % less). Hard knocks still throw the tip up to 5 mm off for a second or two. **The shake is my estimate, not measured on a real cart.**
+- Nothing is running, nothing is rented. Milestone 10 still waits for the owner's go-ahead.
+
 ## 2026-12-28 11:10 UTC: mobile UR arm that finds and solders seams (owner's request, simulation film)
 - `docs/research/mobile-solder-2026-12-28/README.md`: a UR5e on a driving cart, two controllers that exchange nothing. The cart only follows its programmed ideal speed (14.9 mm/s, worked out from the drawing); the arm finds
   the seams with its own wrist camera, follows them and makes up for the cart's motion.
