@@ -104,7 +104,7 @@ def main():
     allp, which = np.vstack(truth), np.concatenate([[i] * len(P) for i, P in enumerate(truth)])
     from scipy.spatial import cKDTree
     tree = cKDTree(allp)
-    views, last_state, T0 = [], '', time.time()
+    views, film, last_state, T0 = [], None, '', time.time()
     limit = min(A.until, plan['time'] + 40)
     fault = None
     try:
@@ -130,7 +130,10 @@ def main():
                     rgb, depth = light.picture(t, rgb, depth, cp, cR, F, np.array([-F * v[0] / v[2] + (W - 1) / 2, F * v[1] / v[2] + (H - 1) / 2]), arm.state == 'solder')
                 arm.picture(t, rgb, depth, d.qpos[qa])
                 if A.save_views:
-                    views.append((t, rgb))
+                    if film is None:                                                            # written as it goes: a long run would not fit into the memory
+                        film = cv2.VideoWriter(f'{A.out}/eye.avi', cv2.VideoWriter_fourcc(*'MJPG'), A.fps, (W, H))
+                    film.write(rgb[..., ::-1])
+                    views.append(t)
                 cost['render'] += time.time() - c0
             if k % n_arm == 0:
                 c0 = time.time()
@@ -204,12 +207,10 @@ def main():
                         turn=np.array([r['turn'] for r in rec]), trust=np.array([r['trust'] for r in rec]), usable=np.array([r['usable'] for r in rec]), share=np.array([r['share'] for r in rec]), off=np.array([r['off'] for r in rec]), jolt=np.array([r['jolt'] for r in rec]), arc=np.array([r['arc'] for r in rec]),
                         pauses=np.array([[p[0], p[2], p[3], p[4] or np.nan] for p in getattr(arm, 'pauses', [])]).reshape(-1, 4), whys=np.array([p[1] for p in getattr(arm, 'pauses', [])]), est=np.array([r['est'] for r in rec]), estv=np.array([r['estv'] for r in rec]), beads=np.array(beads) if beads else np.zeros((0, 3)),
                         found=np.vstack([np.c_[P, np.full(len(P), i)] for i, P in enumerate(arm.done)]) if arm.done else np.zeros((0, 3)))
+    if film is not None:
+        film.release()
     if views and arm.film:
-        w = cv2.VideoWriter(f'{A.out}/eye.avi', cv2.VideoWriter_fourcc(*'MJPG'), A.fps, (W, H))
-        for _, im in views:
-            w.write(im[..., ::-1])
-        w.release()
-        np.savez_compressed(f'{A.out}/eye.npz', t=np.array([t for t, _ in views]), ft=np.array([f[0] for f in arm.film]), H=np.array([f[1] for f in arm.film]),
+        np.savez_compressed(f'{A.out}/eye.npz', t=np.array(views), ft=np.array([f[0] for f in arm.film]), H=np.array([f[1] for f in arm.film]),
                             path=np.vstack([np.c_[np.full(len(f[2]), i), f[2]] for i, f in enumerate(arm.film)]), state=np.array([f[3] for f in arm.film]))
     np.savez_compressed(f'{A.out}/map.npz', seam=(255 * np.clip(arm.eye.seam, 0, 1)).astype(np.uint8), seen=arm.eye.sn.astype(np.uint8))
     print(json.dumps(out, indent=1))

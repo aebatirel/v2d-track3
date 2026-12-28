@@ -21,10 +21,12 @@ class Eye3(Eye):
         self.usable, self.level, self.refused, self.t, self.t_ok, self.n_ok, self.found = 0.0, None, 0, 0.0, 0.0, 0, 0
         self.check = lambda d: True
         self.camoff = np.zeros(2)                                                                # camera beside the laser, in B
+        self.clear, self.pics, self.asked, self.answer = np.zeros(self.n2, np.float32), 0, None, []
         self.patience, self.near0, self.new, self.lost_px = False, None, 0, None
         self.fits, self.taken = deque(maxlen=40), True                                           # how well the last good pictures matched the map (grey levels)
 
     def look(self, rgb, depth, q, pose):
+        self.pics += 1
         g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         hot = (rgb.min(-1) >= 245) | ((rgb.max(-1) >= 235) & (cv2.morphologyEx(g, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (19, 19))) > 60))      # white, or a small, very bright streak: glare, flash, spark (bright metal in a sharp corner of the seam is none)
         bad = cv2.dilate(hot.astype(np.uint8), np.ones((19, 19), np.uint8)) > 0
@@ -125,12 +127,20 @@ class Eye3(Eye):
 
     def starts(self, done, x_from):
         """As before; what is left over beside an earlier run starts right at the end of that run, so that no gap stays between them."""
+        if self.asked == (self.pics, len(done), self.patience):                                   # nothing new to be seen since the last time
+            return self.answer
+        j = max(int((x_from - OX) / C2), 0)
+        w = np.s_[:, j:j + 2400]
+        self.clear[w] = self._clear(self.seam[w])
+        keep, self.seam = self.seam, self.clear
         S, out = super().starts(done, x_from), []
+        self.seam = keep
         if not S and self.patience:                                                              # nothing for a while: then begin where the seam comes out of the glare or into view; what is hidden comes later
             S = sorted(self.half, key=lambda p: p[0])
         for p in S:
             q = [np.asarray(Q)[-1] for Q in done if len(Q) > 3 and np.linalg.norm(np.asarray(Q)[-1] - p) < .016]
             out.append(q[0] if q else p)
+        self.asked, self.answer = (self.pics, len(done), self.patience), out
         return out
 
     def ring(self, X, groove):
@@ -142,12 +152,22 @@ class Eye3(Eye):
                 self.las[ii, jj] += .4 * (groove - self.las[ii, jj])
                 self.lasn[ii, jj] = np.minimum(self.lasn[ii, jj] + 1, 8)
 
+    @staticmethod
+    def _clear(A):
+        """The seam as strong as it is against its surroundings (12 mm): smoke and glare make it fainter, but not less of a line. Plain metal stays below 0.25."""
+        return .6 * A / np.maximum(cv2.dilate(A, np.ones((25, 25), np.uint8)), .25)
+
     def at(self, P):
-        e, n = super().at(P)
+        """Seam evidence from both senses: the camera's map says where, but a groove counts if either has seen it."""
         P = np.atleast_2d(P)
-        i, j = np.clip(((P[:, 1] - OY) / C2).astype(int), 0, self.n2[0] - 1), np.clip(((P[:, 0] - OX) / C2).astype(int), 0, self.n2[1] - 1)
-        l, k = self.las[i, j], self.lasn[i, j]
-        return np.where(k < 3, e, np.where(n < 2, l, .4 * e + .6 * l)), np.maximum(n, np.where(k >= 3, k, 0))
+        u, v = ((P[:, 0] - OX) / C2).astype(np.float32)[None], ((P[:, 1] - OY) / C2).astype(np.float32)[None]
+        u0, v0 = int(np.clip(u.min() - 15, 0, self.n2[1] - 40)), int(np.clip(v.min() - 15, 0, self.n2[0] - 40))
+        w = np.s_[v0:max(int(v.max()) + 16, v0 + 32), u0:max(int(u.max()) + 16, u0 + 32)]
+        e, n = cv2.remap(self._clear(self.seam[w]), u - u0, v - v0, cv2.INTER_LINEAR)[0], cv2.remap(self.sn[w], u - u0, v - v0, cv2.INTER_NEAREST)[0]
+        l, k = cv2.remap(self.las[w], u - u0, v - v0, cv2.INTER_LINEAR)[0], cv2.remap(self.lasn[w], u - u0, v - v0, cv2.INTER_NEAREST)[0]
+        k = np.where(k >= 3, k, 0)
+        e = np.where((k > 0) & (n < 2), .6 * l, np.where((k > 0) & (l > .5), np.maximum(e, .5 * l), e))
+        return e, np.maximum(n, k)
 
 
 class ArmController3(ArmController2):
@@ -327,7 +347,7 @@ class ArmController3(ArmController2):
             cross.append(run)
         cross = [X[i].mean(0) for i in cross if 2 <= len(i) <= 14]
         if len(self.path) > 2 and self.state in ('solder', 'hold', 'back', 'touch') and cross:
-            i0 = max(0, int(self.s / .003) - 8)
+            i0 = max(0, self._at(self.s) - 8)
             L = np.array(self.path[i0:i0 + 26])
             if len(L) > 1:
                 D = np.diff(L, axis=0)
@@ -351,15 +371,21 @@ class ArmController3(ArmController2):
                             if self.imu_ok:
                                 self.oa[:2] -= K[2] * e * (rot(self.pose[2]).T @ n)
                         self.t_cross, self.n_vec = self.t, fix[0][0]
-        if use.any():
+        sure = self.t - self.eye.t_ok < .3 or (self.t - self.t_cross < .02 and self.t - self.eye.t_ok < 2.0)
+        if use.any() and sure and self.shake < self.JOLT:                  # drawn only while the arm is sure of its place
             self.eye.ring(X[use], deep[use].astype(np.float32))
 
     # ---- how well it goes
+    def _at(self, s):
+        """Number of the plan's point at the length s."""
+        P = np.array(self.path)
+        return int(np.searchsorted(np.cumsum(np.hypot(*np.diff(P, axis=0).T)), s)) if len(P) > 1 else 0
+
     def _beside(self, x):
         """How far a point is beside the planned line (m)."""
         if len(self.path) < 2:
             return float(np.linalg.norm(x - self.pf[:2]))
-        i = max(0, int(self.s / .003) - 6)
+        i = max(0, self._at(self.wayB if self.state in ('hold', 'back') else self.s) - 6)
         L = np.array(self.path[i:i + 13])
         if len(L) < 2:
             L = np.array(self.path[-2:])
@@ -372,7 +398,7 @@ class ArmController3(ArmController2):
 
     def _corner(self):
         """Slower where the seam turns sharply within the next few millimetres, as one would by hand: 1 straight on, .35 at a square corner."""
-        i = int(self.s / .003)
+        i = self._at(self.s)
         L = np.array(self.path[max(0, i - 1):i + 4])
         if len(L) < 3:
             return 1.0
@@ -430,6 +456,7 @@ class ArmController3(ArmController2):
             far = self._go(goal, np.zeros(2), .10)
             self._height((self.h_work or 0.0) + self.HOVER, .25)
             calm = self.off < self.QUIET and self.shake < self.CALM and self.sight_any() < .15 and far < .0008
+            calm |= age > 4.0 and self.shake < self.CALM and self.sight_any() < .3 and far < .002      # quiet, in sight and at its place, only not as exact as wished: no pause goes on for ever
             self.rest = self.rest + dt if calm else 0.0
             if self.rest > self.REST:
                 self._to('back')

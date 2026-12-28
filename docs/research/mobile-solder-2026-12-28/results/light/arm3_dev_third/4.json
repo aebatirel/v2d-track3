@@ -1,0 +1,73 @@
+{
+ "layout": 4,
+ "reserve": 0.72,
+ "shake": 1.0,
+ "light": 1.0,
+ "blind": [],
+ "arm": 3,
+ "fault": "IndexError('index 3020 is out of bounds for axis 0 with size 3020')",
+ "sim_s": 302.0,
+ "wall_s": 1002.9,
+ "cost": {
+  "render": 581.6,
+  "arm": 395.3,
+  "phys": 20.0
+ },
+ "plan": {
+  "start": 0.0177,
+  "speed": 0.011,
+  "offset": 0.081,
+  "time": 264.8815,
+  "distance": 2.9645
+ },
+ "seams_m": [
+  0.86,
+  0.947,
+  1.079,
+  0.719
+ ],
+ "soldered_share": [
+  1.0,
+  0.9974,
+  0.9991,
+  0.975
+ ],
+ "runs": 3,
+ "error_mm": {
+  "median": 0.25,
+  "p95": 1.46,
+  "max": 12.44
+ },
+ "tip_speed_mm_s": {
+  "median": 21.5,
+  "p5": 4.0,
+  "p95": 31.8
+ },
+ "force_N": {
+  "median": 2.0,
+  "min": 0.4,
+  "max": 4.03
+ },
+ "cart": {
+  "sideways_mm": 86.4,
+  "turn_deg": 4.66,
+  "travelled_m": 2.844
+ },
+ "reach_x_mm": [
+  -249,
+  235
+ ],
+ "pauses": {
+  "n": 45,
+  "why": {
+   "knock": 27,
+   "off the line": 18
+  },
+  "seconds": 68.5,
+  "pictures_refused": 283,
+  "bridged": 0,
+  "found_again": 44,
+  "new_maps": 0,
+  "off": ""
+ }
+}

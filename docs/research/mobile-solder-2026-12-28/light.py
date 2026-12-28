@@ -56,7 +56,7 @@ class Light:
         # smoke
         k = int(t * 10)
         o = int(t * 60) % 750
-        a = self.dens[k] * self.puff[o // 3:o // 3 + H, o:o + W] * np.exp(-((self.xx - tip_px[0]) ** 2 + (self.yy - tip_px[1]) ** 2) / (2 * 230.0 ** 2)) * 1.6
+        a = self.dens[min(k, len(self.dens) - 1)] * self.puff[o // 3:o // 3 + H, o:o + W] * np.exp(-((self.xx - tip_px[0]) ** 2 + (self.yy - tip_px[1]) ** 2) / (2 * 230.0 ** 2)) * 1.6
         a = np.clip(a, 0, .75)[..., None]
         im = im * (1 - a) + 205 * a
         # lamps mirrored in the metal: seen at the mirror image of the lamp below the panel
@@ -95,6 +95,6 @@ class Light:
 
     def laser(self, t):
         """Share of ring readings lost, share that hit a spark, factor on the noise."""
-        s, d = self.size, self.dens[int(t * 10)] if self.size > 0 else 0.0
+        s, d = self.size, self.dens[min(int(t * 10), len(self.dens) - 1)] if self.size > 0 else 0.0
         a = self.arc(t)
         return min(.9, .03 + .45 * d + (.35 * s if a else 0)), .004 + (.02 * s if s > 0 else 0) + (.08 * s if a else 0), 2.0 if a else 1.0

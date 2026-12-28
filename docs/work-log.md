@@ -6833,3 +6833,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Cause 2: the pauses (34-38 per run, 45-49 s, about a quarter of the time) leave the arm behind the cart: 586 mm on panel 1, out of its reach. 1.25 times the speed did not make up for it. Now the cart's programme is worked out for an arm 28 % slower (`--reserve 0.72`,
   beforehand, from the drawing; still no word between the two), the arm works at 0.55-1.3 times its speed depending on where the tip is in its reach, and more than 25 cm behind it does not pause unless it cannot see. Price: the panel takes about 40 % longer.
 
+## 2026-12-28 18:16 UTC — Arm 3, third full runs on panels 1-4: two panels complete
+- `bash runs.sh <scratch>/li/full3 "1 2 3 4" --arm 3 --shake 1 --light 1 --save_views`, the commit before this entry. Panel 2: 4/4 seams, 100.0 % soldered, 99.5 % within 1 mm, error 0.23 / 0.90 (95 %) / 3.45 mm, 41 pauses, 58 s. Panel 4: 4/4, 99.4 %, 0.25 / 1.46 /
+  12.4 mm, 45 pauses, 68 s, up to 249 mm behind. Panel 1: 62 %, stuck in a pause at 183 s, then an error (`results/light/arm3_dev_third/`). Panel 3: killed at 252 s because the memory ran out (the camera pictures of four runs were kept in memory; now written as they come); no score.
+- Causes and changes: the plan's points were looked up as if exactly 3 mm apart (wrong after half a metre: the arm thought it was beside the line and waited for ever); no pause lasts for ever now. The laser drew into the map while the arm was unsure of its place: only when sure now, and the camera's map counts
+  first where it has seen enough. That alone ended panel 1 too early at 15 s (smoke makes the seam fainter for the camera while the laser saw it well), so: the seam is judged against its surroundings, and a groove counts if either sense has seen it.
+- After that, first 34 s of panels 1-4: error median 0.19-0.22, 95 % 0.50-0.70, max 1.8 mm; beside the seam 0.7-1.8 % of the time.
+
