@@ -233,3 +233,10 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
   3. Falsified: a lower reflex gain (0.2, 0.4 instead of 0.8) is no better.
 - After the changes, level 1: 110/112 (14 tasks x 8), worst 50 ms push 104 N (driverstand; one 10 ms peak of 488 N, the wrist on the table, a seen weak spot); level 0: 55/56, worst 33 N. So (b)'s "never over 100 N" is at risk and stays as written.
 - **Gate (12598d8): H24 holds.** Level 1: 274/280, 14 of 14 tasks >= 18/20; push <= 40 N in 96.8 %, worst 53 N. Level 0: 274/280. Level 2: 245/280, rack 0/20. Level 4: 164/280.
+
+## Amendment 13 (2026-12-28): the rack at twice the noise (owner: "Toughen the rack")
+- **Cause, measured on spent scenes.** With no noise the hand goes the 52 mm in freely; at 2x it "feels" a touch after 0.3-16 mm at every one of its four tries, touching nothing. With the stop off, 18 of 20 succeed at 2x, but a real touch then goes unnoticed (true peaks 15, 60, 75 N in 3 of 20).
+  Free motion at 2x: change of the felt force over 0.3 s, highest per approach 7 N (median), up to 27; over 80 ms 4.5 N, up to 17. A real touch rises by about 6 N per mm. The limit is 5 N, so no single limit separates them everywhere.
+- **Sources.** Limits that adapt to the model error are the usual answer (survey: Haddadin, De Luca, Albu-Schaeffer 2017); the Lund work uses the fast part of the signal (10-100 Hz). No source was found for confirming a touch by backing off and pressing again: **hypothesis**.
+- **Change (robot layer only, `push_until`):** (1) the change is taken over 80 ms; (2) a suspected touch is checked: back 3 mm, average, forward to 1 mm past the spot, average, again and again until the mean difference is clearly small (free: go on) or clearly large (touch). Libraries and programs unchanged. Only the rack calls it.
+- **H25**, once, fresh scenes 74900-919, same scenes at every level: rack >= 18/20 at noise 0, 1 and 2; worst 50 ms push <= 40 N at each. Also at 2x with the stop off, to see whether the stop earns its place. Falsified if the rack is below 18/20 at 2x.

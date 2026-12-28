@@ -21,6 +21,13 @@ F_GUARD, F_DEAD, ADMIT, ADMIT_MAX = 6.0, 0.8, 1.0e-4, 0.004      # N, N, m per N
 YIELD_GRIP = 1.5
 AFTER_T, AFTER_SLOW = 0.6, 3                                   # s; extra ticks per step of the path
 FELT_ALL = 4.0                                                 # push_until: this many times the limit stops it however slowly it came
+LAG = 8                                                        # ticks: push_until in any direction feels the change over this time
+CHECK_BACK, CHECK_IN = 0.003, 0.001                            # m behind and past the spot of a suspected touch
+CHECK_MOVE, CHECK_WAIT, CHECK_MEAN, CHECK_MOST = 20, 4, 6, 5   # ticks to move, to settle, to average; rounds
+KNOCK, FALSE_UP, LIM_MOST = 2.0, 1.2, 3.0                      # times the limit: a jump within 2 ticks that needs no check; how a false touch raises the limit, at most to
+CHECK_REAL, CHECK_FREE = 1.4, 0.7                              # times the limit: surely a touch; surely none
+AIR = 0.2, 2.0                                                # s: free air, to zero the feeling and to learn how wrong it is
+SURE, SURE_MOST = 3.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -63,7 +70,8 @@ class Arm:
         self.t, self.hooks = 0.0, []
         self._noise, self._bias, self._felt, self._late = float(getattr(C, 'FORCE_NOISE', None) or 0), None, np.zeros(C.N), np.zeros(C.N)
         self._ngen = np.random.default_rng(int(1e6 * np.abs(data.qpos).sum()) % (2 ** 32))      # its own numbers: the camera's stay the same
-        self._pushing, self._touched = False, -9.0
+        self._air, self._tare, self._sig = [], np.zeros(C.N), np.zeros(C.N)      # what it feels in free air at the start: zero, and what is left of it
+        self._pushing, self._touched, self.careful = False, -9.0, False      # careful: the move on top is slow and feels its way already
         self._tau, self._off, self._kp, self.gave_way = np.zeros(C.N), np.zeros(C.N), model.actuator_gainprm[:C.N, 0].copy(), [0.0, 0.0]
         self._site = model.site('attachment_site').id
 
@@ -155,7 +163,7 @@ class Arm:
     def force(self):
         """Force the world applies to the hand (world frame, N), from the wrist sensor (offset not removed)."""
         if self._noise:
-            return self._hand_force(self._felt)
+            return self._hand_force(self._felt - self._tare)
         R = self.d.site_xmat[self.m.site('attachment_site').id].reshape(3, 3)
         return -R @ self.d.sensordata[self.fs:self.fs + 3]
 
@@ -166,7 +174,7 @@ class Arm:
             if not self._pushing:
                 break
             self._one(self.a_des, jaw)
-        if self.t - self._touched < AFTER_T:              # after a touch it goes on slowly for a while: it may touch again
+        if self.t - self._touched < AFTER_T and not self.careful:              # after a touch it goes on slowly for a while: it may touch again
             for _ in range(AFTER_SLOW):
                 self._one(self.a_des, jaw)
 
@@ -203,6 +211,22 @@ class Arm:
         raw = self.d.qfrc_constraint[:C.N] + k * (self._bias + self._wander - 0.2 * np.tanh(v / 0.02) + 0.055 * g.standard_normal(C.N))
         self._felt = self._felt + (dt / (dt + 0.02)) * (self._late - self._felt)
         self._late = raw
+        if self._air is not None:                    # the first seconds: nothing is touched yet
+            if self.t > AIR[0]:
+                self._air.append(self._felt.copy())
+            if self.t >= AIR[1]:
+                A = np.array(self._air)
+                self._tare, self._sig, self._air = A.mean(0), A.std(0), None
+
+    def doubt(self):
+        """N: how wrong the force at the hand typically is in this posture, from what each joint felt in free air."""
+        if not self._sig.any():
+            return 0.0
+        jp, jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
+        mujoco.mj_jacSite(self.m, self.d, jp, jr, self._site)
+        J = np.r_[jp, jr][:, :C.N]
+        M = np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), J)[:3]
+        return float(np.sqrt((M ** 2 @ self._sig ** 2).sum()))
 
     def _yield(self):
         """The reflex under every move (C.YIELD_N, None: off): while the arm pushes on something with more than that, its command
@@ -210,9 +234,9 @@ class Arm:
         if getattr(C, 'YIELD_N', None) is None:
             return 0.0
         m, d = self.m, self.d
-        self._tau = self._felt.copy() if self._noise else d.qfrc_constraint[:C.N].copy()
+        self._tau = self._felt - self._tare if self._noise else d.qfrc_constraint[:C.N].copy()
         F = self._hand_force(self._tau)
-        f, lim = float(np.linalg.norm(F)), C.YIELD_N
+        f, lim = float(np.linalg.norm(F)), min(max(C.YIELD_N, SURE * self.doubt()), SURE_MOST)
         squeeze = (self.gap_of(self.jaw_now()) - self.gap_of(self.jaw_des)) > 0.001
         if squeeze:                                  # its own grip on something that stands fast must not make it give way
             lim = max(lim, YIELD_GRIP * m.actuator_forcerange[self.act, 1] / C.ACT_PER_N)
@@ -605,6 +629,44 @@ class SmoothTwoFinger(TwoFinger):
         self.log('grip_limit', newton=n)
         return n
 
+    def _touch_is_real(self, p, n, R, a, tool, newton):
+        """A suspected touch at p, moving along n: back and forth over the spot. What stands there is felt in front and not behind; a wrong feeling does not follow the hand."""
+        arm, D = self._arm, []
+        A = {s: self._ik(p + s * n, R, a, tool, drift=0.0)[0] for s in (-CHECK_BACK, CHECK_IN)}
+
+        def at(s):
+            b, k, g = arm.a_des.copy(), CHECK_MOVE, []
+            for j in range(1, k + 1):
+                arm.tick(b + min_jerk(j / k) * (A[s] - b), arm.jaw_des)
+                g.append(arm.force())
+                if s > 0 and j > 2 and np.linalg.norm(g[-1] - g[-3]) > KNOCK * newton:
+                    return None                                 # a knock on the way in
+            f = []
+            for _ in range(CHECK_WAIT + CHECK_MEAN):
+                arm.tick(A[s], arm.jaw_des)
+                f.append(arm.force())
+            return np.mean(f[CHECK_WAIT:], axis=0)
+        real, out = True, at(-CHECK_BACK)
+        for c in range(CHECK_MOST):
+            in_ = at(CHECK_IN)
+            if in_ is None:
+                at(-CHECK_BACK)
+                f = KNOCK * newton
+                break
+            back = at(-CHECK_BACK)
+            D.append(in_ - (out + back) / 2)                    # against before and after: a steady drift falls out
+            out = back
+            f = float(np.linalg.norm(np.mean(D, axis=0)))
+            if f > newton * CHECK_REAL:
+                break
+            if f < newton * CHECK_FREE:
+                real = False
+                break
+        else:
+            real = f > newton
+        self.log('touch_check', real=real, newton=round(f, 1), rounds=c + 1)
+        return real
+
     def push_until(self, p, R, newton=4.0, speed=0.025, anywhere=False):
         """Slowly in a straight line towards p, stopping where the wrist feels `newton` against the motion (anywhere: in any direction). Returns (stopped, m moved)."""
         self.flush()
@@ -617,23 +679,38 @@ class SmoothTwoFinger(TwoFinger):
             return False, 0.0
         n, a, F0, F, x = way / L, arm.a_des.copy(), arm.force(), np.zeros(3), 0.0
         self._budget(L / speed + 0.3)
-        i, w, past, old = 0, 0.6 if anywhere else 0.3, [a.copy()], []
+        i, w, past, old, false, lim, raw = 0, 0.6 if anywhere else 0.3, [a.copy()], [], 0, newton, [F0] * 3
+        if anywhere:
+            lim = float(np.clip(arm.doubt(), newton, LIM_MOST * newton))
+        arm.careful = anywhere
+        lag = LAG if anywhere else 30
         while x < L:
             i += 1
             x = min(L, x + speed * arm.ctrl_dt * min(1.0, i / 20))
             a, _, _ = self._ik(p0 + x * n, R, a, tool, drift=0.0)
             arm.tick(a, arm.jaw_des)
             past = (past + [a.copy()])[-9:]
-            F = (1 - w) * F + w * (arm.force() - F0)
-            # a touch comes at once, what the arm feels wrongly comes slowly: the change against about 0.3 s ago counts, or much more in all
+            raw = raw[1:] + [arm.force()]
+            F = (1 - w) * F + w * (raw[-1] - F0)
+            knock = anywhere and i > 2 and np.linalg.norm(raw[2] - raw[0]) > KNOCK * newton      # nothing it feels wrongly jumps like that
+            # a touch comes at once, what the arm feels wrongly comes slowly: the change against a moment ago counts, or much more in all
             old.append(F.copy())
-            dF = F - (np.mean(old[-36:-24], axis=0) if len(old) >= 30 else np.mean(old[:6], axis=0) if len(old) > 6 else F)
+            dF = F - (np.mean(old[-lag - 6:-lag + 6], axis=0) if not anywhere and len(old) >= 30 else np.mean(old[-lag - 3:-lag + 2], axis=0) if anywhere and len(old) >= lag + 3
+                      else np.mean(old[:6], axis=0) if len(old) > 6 else F)
             size = lambda f: np.linalg.norm(f) if anywhere else -f @ n
-            if size(dF) > newton or size(F) > FELT_ALL * newton:
+            if knock or size(dF) > lim or size(F) > FELT_ALL * newton:
+                if anywhere and not knock and not self._touch_is_real(p0 + x * n, n, R, a, tool, newton):
+                    false += 1                                 # nothing there: on from here, feeling afresh
+                    lim = float(np.clip(FALSE_UP * size(dF), lim, LIM_MOST * newton))      # it feels this much here with nothing there
+                    F0, F, i, old, past = arm.force(), np.zeros(3), 0, [], [arm.a_des.copy()]
+                    raw = [F0] * 3
+                    a = arm.a_des.copy()
+                    continue
                 for b in past[::-1] if anywhere else ():      # at once back to where it was free
                     arm.tick(b, arm.jaw_des)
                 break
-        self.log('push_until', stopped=bool(x < L), moved_mm=round(x * 1000, 1), newton=round(float(np.linalg.norm(F) if anywhere else -F @ n), 1))
+        arm.careful = False
+        self.log('push_until', stopped=bool(x < L), false_touches=false, knock=bool(anywhere and knock), limit=round(lim, 1), moved_mm=round(x * 1000, 1), newton=round(float(np.linalg.norm(F) if anywhere else -F @ n), 1))
         return x < L, x
 
     def room(self, q):
