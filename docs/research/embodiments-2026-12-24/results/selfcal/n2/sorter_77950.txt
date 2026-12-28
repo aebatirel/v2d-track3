@@ -1,0 +1,10 @@
+{"task": "sorter", "seed": 77950, "ok": true, "failure": null, "error": null, "peak": 14.8, "peak50": 7.8, "over20_s": 0.0, "top": []}
+{"task": "sorter", "seed": 77951, "ok": true, "failure": null, "error": null, "peak": 25.0, "peak50": 22.4, "over20_s": 0.15, "top": [[13.99, 24, "cyl-right_finger", "held_look:True"], [5.93, 21, "right_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77952, "ok": true, "failure": null, "error": null, "peak": 24.9, "peak50": 19.6, "over20_s": 0.14, "top": [[16.52, 24, "cyl-left_finger", "held_look:"], [6.74, 23, "left_finger-cube", "held_look:"], [14.9, 23, "cyl-left_finger", "held_look:"]]}
+{"task": "sorter", "seed": 77953, "ok": true, "failure": null, "error": null, "peak": 24.2, "peak50": 20.6, "over20_s": 0.12, "top": [[8.29, 24, "cyl-right_finger", "held_look:True"]]}
+{"task": "sorter", "seed": 77954, "ok": true, "failure": null, "error": null, "peak": 22.6, "peak50": 17.0, "over20_s": 0.04, "top": [[14.54, 22, "cyl-left_finger", "held_look:True"]]}
+{"task": "sorter", "seed": 77955, "ok": true, "failure": null, "error": null, "peak": 29.8, "peak50": 25.4, "over20_s": 0.1, "top": [[14.61, 29, "cyl-right_finger", "held_look:"], [6.55, 25, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77956, "ok": false, "failure": "perception", "error": null, "peak": 30.0, "peak50": 24.3, "over20_s": 0.34, "top": [[7.31, 29, "right_finger-cube", "put:"], [6.79, 27, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77957, "ok": true, "failure": null, "error": null, "peak": 27.9, "peak50": 25.1, "over20_s": 0.53, "top": [[14.89, 27, "right_finger-cube", "held_look:True"], [16.59, 26, "right_finger-cube", "held_look:True"], [15.69, 25, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77958, "ok": true, "failure": null, "error": null, "peak": 14.0, "peak50": 5.8, "over20_s": 0.0, "top": []}
+{"task": "sorter", "seed": 77959, "ok": true, "failure": null, "error": null, "peak": 29.6, "peak50": 25.2, "over20_s": 0.04, "top": [[14.88, 29, "right_finger-cube", "held_look:True"]]}

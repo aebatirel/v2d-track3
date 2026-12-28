@@ -1,0 +1,10 @@
+{"task": "toolcaddy", "seed": 70640, "ok": true, "failure": null, "error": null, "peak": 27.1, "peak50": 27.0, "over20_s": 0.38, "top": [[7.92, 27, "right_finger-tin", "check_holding:True"], [7.12, 21, "right_finger-tin", "check_holding:True"]]}
+{"task": "toolcaddy", "seed": 70641, "ok": false, "failure": "overhang", "error": null, "peak": 9.2, "peak50": 3.6, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70642, "ok": true, "failure": null, "error": null, "peak": 10.9, "peak50": 4.1, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70643, "ok": true, "failure": null, "error": null, "peak": 12.1, "peak50": 5.5, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70644, "ok": true, "failure": null, "error": null, "peak": 10.1, "peak50": 9.8, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70645, "ok": true, "failure": null, "error": null, "peak": 8.6, "peak50": 2.6, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70646, "ok": true, "failure": null, "error": null, "peak": 4.5, "peak50": 1.8, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70647, "ok": true, "failure": null, "error": null, "peak": 5.9, "peak50": 4.5, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70648, "ok": true, "failure": null, "error": null, "peak": 14.8, "peak50": 4.6, "over20_s": 0.0, "top": []}
+{"task": "toolcaddy", "seed": 70649, "ok": true, "failure": null, "error": null, "peak": 75.0, "peak50": 46.4, "over20_s": 3.04, "top": [[3.42, 74, "caddy-hand", "pick_for:True"], [3.97, 40, "caddy-hand", "pick_for:True"], [10.19, 36, "right_finger-tin", "check_holding:True"]]}

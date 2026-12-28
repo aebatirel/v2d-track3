@@ -1,0 +1,10 @@
+{"task": "ring_stacker", "seed": 70630, "ok": true, "failure": null, "error": null, "peak": 25.5, "peak50": 8.5, "over20_s": 0.01, "top": [[9.59, 25, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70631, "ok": true, "failure": null, "error": null, "peak": 27.9, "peak50": 10.3, "over20_s": 0.01, "top": [[8.2, 27, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70632, "ok": true, "failure": null, "error": null, "peak": 27.2, "peak50": 14.9, "over20_s": 0.02, "top": [[9.45, 27, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70633, "ok": true, "failure": null, "error": null, "peak": 28.5, "peak50": 15.7, "over20_s": 0.02, "top": [[8.79, 28, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70634, "ok": true, "failure": null, "error": null, "peak": 27.9, "peak50": 8.5, "over20_s": 0.01, "top": [[9.53, 27, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70635, "ok": true, "failure": null, "error": null, "peak": 16.5, "peak50": 10.1, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70636, "ok": true, "failure": null, "error": null, "peak": 28.3, "peak50": 7.8, "over20_s": 0.01, "top": [[8.21, 28, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70637, "ok": true, "failure": null, "error": null, "peak": 28.4, "peak50": 11.0, "over20_s": 0.01, "top": [[8.21, 28, "right_finger-big", "put:"]]}
+{"task": "ring_stacker", "seed": 70638, "ok": false, "failure": "perception", "error": null, "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "top": []}
+{"task": "ring_stacker", "seed": 70639, "ok": true, "failure": null, "error": null, "peak": 15.0, "peak50": 8.2, "over20_s": 0.0, "top": []}
