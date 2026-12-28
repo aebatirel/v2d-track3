@@ -6803,3 +6803,14 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-28 12:34 UTC — Rough cart: film finished and sent
 - The first version of the film showed the shake with only 2-5 pixels (measured), so it was stopped. Now a cut at the eight hardest jolts: real speed, a camera standing still in the room 0.6 m from the cart; the lamp swings 10-20 pixels.
 - `FILM=film2.py bash film.sh <scratch>/sh/fresh2/9 9 <scratch>/rough_cart_solder.mp4`: 48.7 s, 1461 frames, 22.6 MB, about 11 min on 4 CPUs. Sent to the owner; mp4 not in git, can be made again with `sim.py` and `film.sh`.
+
+## 2026-12-28 17:10 UTC — Owner's request: pause after a knock and go back; harsh light; several sensors
+- Request: "add the pause after a knock and go back and maybe for the visual we need to keep in mind the extre light sparks etc and think of utilizing othersensors as well and not rely on one".
+- Review: seam trackers near an arc use a laser with a matched narrow colour filter (SPIE 10.1117/12.676489; TWI job knowledge 138; US 4933541, US 4806732); spatter still costs readings (PMC9657757). Sensors that turn a laser
+  spot in a circle around the torch exist and are meant for sharp corners (US 4501950, US 5465037, Springer s00170-007-0939-6). Eddy-current arrays track closed seams without light (US 5463201; 0.23 mm mean error reported for
+  titanium T-joints), not used here. Cameras that go blind: bridge with the motion sensor, which drifts (arXiv 2211.04517); reject implausible pictures by their deviation (arXiv 2012.15170).
+- `light.py` (arc flashes, sparks, mirrored lamps, smoke, late exposure), `laser.py` (ring of 12 mm around the tip), `arm3.py` (trust per reading, pause, go back), `sim.py --light 1 --arm 3 --off laser,imu,pause --blind t T`.
+- Baseline, arm 2 in harsh light, panels 1-3, 45 s (`results/light/arm2_dev/`): panel 3 lost at the first flash (9 s), then touched down on four places without a seam and ended with an error; first seam 27 % soldered. Panels 1, 2: 93 and 97 %.
+- **Predictions, written before arm 3 is tuned, for four new panels (13-16), run once:** P1: arm 2 in harsh light finishes fewer than 14 of 16 seams or solders less than 95 %. P2: arm 3 in harsh light finishes 16 of 16 and solders at least
+  99 %. P3: with pauses, the time the pressed iron is more than 1 mm off the seam is at most half of what the same arm has without pauses. P4: with any one of camera (white for 10 s), laser or motion sensor out, all
+  seams of a panel are still finished.

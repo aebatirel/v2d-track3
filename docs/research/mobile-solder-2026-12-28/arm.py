@@ -75,6 +75,7 @@ class Eye:
         self.seam, self.sn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)
         self.plane = None                                                                        # z = c + a x + b y in B
         self.known = False
+        self.bad = None                                                                         # (arm3) pixels not to be trusted in this picture
         self.gain = .15                                                                          # how much one picture may move that plane
 
     def _warp(self, im, H33, size, near=False):
@@ -96,7 +97,7 @@ class Eye:
     def look(self, rgb, depth, q, pose):
         """pose: predicted (x, y, turn) of B in M at the time of the picture. Returns the corrected pose and the fit error in grey levels."""
         _, _, cp, cR = self.own.fk(q)
-        free = self.own.free
+        free = self.own.free if self.bad is None else self.own.free & ~self.bad
         v, u = np.mgrid[8:H:24, 8:W:24]
         ok = free[v, u] & (depth[v, u] < 1.0)
         z = depth[v, u][ok]
@@ -153,6 +154,8 @@ class Eye:
             fit = float(s)
             if np.abs(d[:2]).max() < 3e-5:
                 break
+        if not self.accept(pose, fit):
+            return pose, None
         # add this picture to the maps
         Hm = self._to_pixel(pose, cp, cR, C1, i0, j0)
         cur = self._warp(cv2.GaussianBlur(g, (0, 0), 1.0), Hm, (nx, ny))
@@ -171,6 +174,9 @@ class Eye:
         self.seam[s2] = np.where(see, (self.seam[s2] * n + e) / (n + 1), self.seam[s2])
         self.sn[s2] = np.where(see, np.minimum(n + 1, 8), n)
         return pose, fit
+
+    def accept(self, pose, fit):
+        return True                                                                              # arm3 looks twice
 
     def at(self, P):
         """Seam evidence (0..1) and how often seen, at points in M."""
@@ -206,11 +212,12 @@ class Eye:
 
 
 class ArmController:
+    EYE = Eye
     KH = 3.0                                                       # 1/s: how fast the height follows the push
 
     def __init__(self, v_tip=0.020):
         self.own = Own()
-        self.eye = Eye(self.own)
+        self.eye = self.EYE(self.own)
         self.v = v_tip
         self.pose, self.vel = np.zeros(3), np.zeros(3)            # B in M, and its speed: the arm's own estimate of what the cart does
         self.state, self.since, self.t = 'start', 0.0, 0.0
@@ -317,7 +324,9 @@ class ArmController:
         look = base + Rm @ self.home                                                              # a place that goes along with the arm
         for_v = self.vel[:2]
         st, age = self.state, t - self.since
-        if st == 'start':
+        if self._extra(st, age, dt):                                                              # arm3: pause and go back
+            pass
+        elif st == 'start':
             self._go(look, for_v)
             if age > 1.0:
                 self._to('search')
@@ -367,6 +376,9 @@ class ArmController:
             self._go(look, for_v)
             self._height(UP + .08)
         return self._command(q, dt, st)
+
+    def _extra(self, st, age, dt):
+        return False
 
     def _predict(self, dt):
         self.pose = self.pose + self.vel * dt

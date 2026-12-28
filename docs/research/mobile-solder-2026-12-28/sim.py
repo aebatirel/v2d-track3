@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 
 import scene
-from arm import ArmController, H, HZ, W
+from arm import ArmController, F, H, HZ, W
 from cart import CartController, ideal_speed
 
 warnings.simplefilter('ignore')
@@ -47,8 +47,11 @@ def main():
     ap.add_argument('--fps', type=float, default=10.0, help='camera pictures per second')
     ap.add_argument('--save_views', action='store_true')
     ap.add_argument('--shake', type=float, default=0.0, help='0: the smooth cart of the first film. 1: the rough cart (shake.py); other numbers scale it')
-    ap.add_argument('--arm', type=int, default=1, help='1: arm.py, camera only. 2: arm2.py, camera and motion sensor')
+    ap.add_argument('--arm', type=int, default=1, help='1: arm.py, camera only. 2: arm2.py, camera and motion sensor. 3: arm3.py, also a laser ring, pause and go back')
+    ap.add_argument('--off', default='', help='test, arm 3: laser, imu, pause or several with commas: switched off for the whole run')
     ap.add_argument('--delay', type=int, default=12, help='rough cart only: steps of 2 ms from a joint command to the servo (UR users report 24-30 ms)')
+    ap.add_argument('--light', type=float, default=0.0, help='harsh light (light.py): arc flashes, sparks, glare, smoke; 1 as described there, other numbers scale it')
+    ap.add_argument('--blind', type=float, nargs='*', default=[], help='test: camera completely white from t for T seconds: t T t T ...')
     ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
     A = ap.parse_args()
     os.makedirs(A.out, exist_ok=True)
@@ -60,15 +63,25 @@ def main():
     cart = CartController(plan['speed'], plan['distance'] - A.skip)
     if A.arm == 1:
         arm = ArmController(V_TIP)
-    else:
+    elif A.arm == 2:
         from arm2 import ArmController2
         arm = ArmController2(V_TIP)
+    else:
+        from arm3 import ArmController3
+        from laser import RISE, LaserRing
+        arm, ring = ArmController3(V_TIP), LaserRing(S, A.layout, 'laser' in A.off)
+        arm.PAUSE = 'pause' not in A.off
     rough = None
     if A.shake:
         from shake import Imu, Shake
         rough = Shake(m, A.layout, size=A.shake)
         wait, imu = [], Imu(m, A.layout)
+    light = None
+    if A.light or A.blind:
+        from light import Light
+        light = Light(A.layout, size=A.light, blind=list(zip(A.blind[::2], A.blind[1::2])))
     g = np.random.default_rng(50 + A.layout)
+    tool, q_ring = m.body('tool').id, None
     qa, va = [m.joint(n).qposadr[0] for n in scene.JOINTS], [m.joint(n).dofadr[0] for n in scene.JOINTS]
     wa, wact = [m.joint(f'wheel{i}').qposadr[0] for i in range(4)], [m.actuator(f'wheel{i}').id for i in range(4)]
     aact = [m.actuator(n).id for n in ('shoulder_pan', 'shoulder_lift', 'elbow', 'wrist_1', 'wrist_2', 'wrist_3')]
@@ -82,7 +95,7 @@ def main():
     cam = mujoco.Renderer(m, H, W, max_geom=3000)
     opt = mujoco.MjvOption()
     opt.geomgroup[2] = 0                                                                             # the arm's own links are behind the camera: not drawn, three times faster
-    gyro = m.sensor('gyro').adr[0]
+    gyro, wrist = m.sensor('gyro').adr[0], m.camera('wrist').id
     n_arm, n_cart, n_cam = round(500 / HZ), round(500 / CartController.HZ), round(500 / A.fps)
     beads, rec, run, k, cost = [], [], 0, 0, dict(render=0., arm=0., phys=0.)
     truth = [dense(P) for P in S]
@@ -109,6 +122,10 @@ def main():
                 cam.disable_depth_rendering()
                 rgb = np.clip(rgb + g.normal(0, 2.5, rgb.shape[:2])[..., None], 0, 255).astype(np.uint8)      # sensor noise: 2.5 grey levels, 1 mm depth
                 depth = depth + g.normal(0, .001, depth.shape)
+                if light is not None:
+                    cp, cR = d.cam_xpos[wrist], d.cam_xmat[wrist].reshape(3, 3)
+                    v = cR.T @ (d.site_xpos[tip] - cp)
+                    rgb, depth = light.picture(t, rgb, depth, cp, cR, F, np.array([-F * v[0] / v[2] + (W - 1) / 2, F * v[1] / v[2] + (H - 1) / 2]), arm.state == 'solder')
                 arm.picture(t, rgb, depth, d.qpos[qa])
                 if A.save_views:
                     views.append((t, rgb))
@@ -118,8 +135,12 @@ def main():
                 if rough is None:
                     d.ctrl[aact] = arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))
                 else:
-                    if A.arm == 2:
-                        arm.motion(imu.read())
+                    if A.arm > 1:
+                        arm.motion(imu.read() if 'imu' not in A.off else None)
+                    if A.arm == 3:
+                        Rt = d.xmat[tool].reshape(3, 3)
+                        arm.rings(ring.read(d.xpos[tool] + Rt[:, 2] * (scene.TIP - RISE), Rt, *(light.laser(t) if light is not None else ())), q_ring)
+                        q_ring = d.qpos[qa].copy()
                     wait.append((k + A.delay, arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))))
                 cost['arm'] += time.time() - c0
                 if arm.state != last_state:
@@ -127,15 +148,18 @@ def main():
                     last_state = arm.state
             if k % 10 == 0:                                                                                # 50 Hz record
                 p = d.site_xpos[tip]
-                work = arm.state == 'solder' and d.qpos[sp] > .0008
+                work = arm.state in ('solder', 'hold', 'back') and d.qpos[sp] > .0008
                 if work:
+                    if A.arm == 3:
+                        ring.solder(p[:2])
                     if not beads or np.hypot(p[0] - beads[-1][0], p[1] - beads[-1][1]) > .002:
-                        beads.append((p[0], p[1], 1.0 if not beads or run != len(arm.done) else 0.0))
+                        beads.append((p[0], p[1], 1.0 if not beads or run != len(arm.done) or np.hypot(p[0] - beads[-1][0], p[1] - beads[-1][1]) > .008 else 0.0))
                         run = len(arm.done)
                 dist, i = tree.query(p[:2])
                 Rb = d.xmat[m.body('cart').id].reshape(3, 3)
                 rec.append(dict(t=t, q=d.qpos.astype(np.float32).copy(), state=arm.state, tip=p.copy(), err=dist, on=int(i), work=work, nb=len(beads), force=500 * float(d.qpos[sp]),
-                                base=d.xpos[base].copy(), turn=float(np.arctan2(Rb[1, 0], Rb[0, 0])), est=arm.pose.copy(), estv=arm.vel.copy(), miss=getattr(arm, 'miss', 0.)))
+                                base=d.xpos[base].copy(), turn=float(np.arctan2(Rb[1, 0], Rb[0, 0])), est=arm.pose.copy(), estv=arm.vel.copy(), miss=getattr(arm, 'miss', 0.),
+                                trust=(t - arm.eye.t_ok < .25, t - arm.t_laser < .05, arm.imu_ok) if A.arm == 3 else (True, False, A.arm == 2), usable=getattr(arm.eye, 'usable', 1.0), share=getattr(arm, 'share', 0.0), off=getattr(arm, 'off', 0.0), jolt=getattr(arm, 'shake', 0.0), arc=light is not None and (light.arc(t) or light.blinded(t))))
                 if arm.state == 'finished' and t - arm.since > 3:
                     break
             c0 = time.time()
@@ -162,19 +186,23 @@ def main():
     b = np.array([r['base'] for r in rec])
     rt = np.array([r['t'] for r in rec])
     mv = rt > 5
-    out = dict(layout=A.layout, shake=A.shake, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
+    out = dict(layout=A.layout, shake=A.shake, light=A.light, blind=A.blind, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
                seams_m=[round(scene.length(P), 3) for P in S], soldered_share=[round(c, 4) for c in cov], runs=len(arm.done),
                error_mm=dict(median=round(float(np.median(e)), 2), p95=round(float(np.percentile(e, 95)), 2), max=round(float(e.max()), 2)),
                tip_speed_mm_s=dict(median=round(float(np.median(dv)), 1), p5=round(float(np.percentile(dv, 5)), 1), p95=round(float(np.percentile(dv, 95)), 1)),
                force_N=dict(median=round(float(np.median([r['force'] for r in wk])), 2) if wk else None, min=round(min([r['force'] for r in wk], default=0), 2), max=round(max([r['force'] for r in wk], default=0), 2)),
                cart=dict(sideways_mm=round(1000 * float(np.ptp(b[:, 1])), 1), turn_deg=round(float(np.degrees(np.ptp([r['turn'] for r in rec]))), 2), travelled_m=round(float(b[-1, 0] - b[0, 0]), 3)),
                reach_x_mm=[round(1000 * float(v)) for v in (min([r['tip'][0] - r['base'][0] for r in wk], default=0), max([r['tip'][0] - r['base'][0] for r in wk], default=0))])
+    if A.arm == 3:
+        P = [p for p in arm.pauses if p[4]]
+        out['pauses'] = dict(n=len(arm.pauses), why={w: sum(p[1] == w for p in arm.pauses) for w in sorted({p[1] for p in arm.pauses})}, seconds=round(sum(p[4] - p[0] for p in P), 1), pictures_refused=arm.eye.refused, off=A.off)
     json.dump(out, open(f'{A.out}/score.json', 'w'), indent=1)
     np.savez_compressed(f'{A.out}/run.npz', t=rt, q=np.array([r['q'] for r in rec]), state=np.array([r['state'] for r in rec]), tip=np.array([r['tip'] for r in rec]), err=np.array([r['err'] for r in rec]),
                         on=np.array([r['on'] for r in rec]), work=np.array([r['work'] for r in rec]), nb=np.array([r['nb'] for r in rec]), force=np.array([r['force'] for r in rec]), base=b,
-                        turn=np.array([r['turn'] for r in rec]), est=np.array([r['est'] for r in rec]), estv=np.array([r['estv'] for r in rec]), beads=np.array(beads) if beads else np.zeros((0, 3)),
+                        turn=np.array([r['turn'] for r in rec]), trust=np.array([r['trust'] for r in rec]), usable=np.array([r['usable'] for r in rec]), share=np.array([r['share'] for r in rec]), off=np.array([r['off'] for r in rec]), jolt=np.array([r['jolt'] for r in rec]), arc=np.array([r['arc'] for r in rec]),
+                        pauses=np.array([[p[0], p[2], p[3], p[4] or np.nan] for p in getattr(arm, 'pauses', [])]).reshape(-1, 4), whys=np.array([p[1] for p in getattr(arm, 'pauses', [])]), est=np.array([r['est'] for r in rec]), estv=np.array([r['estv'] for r in rec]), beads=np.array(beads) if beads else np.zeros((0, 3)),
                         found=np.vstack([np.c_[P, np.full(len(P), i)] for i, P in enumerate(arm.done)]) if arm.done else np.zeros((0, 3)))
-    if views:
+    if views and arm.film:
         w = cv2.VideoWriter(f'{A.out}/eye.avi', cv2.VideoWriter_fourcc(*'MJPG'), A.fps, (W, H))
         for _, im in views:
             w.write(im[..., ::-1])
