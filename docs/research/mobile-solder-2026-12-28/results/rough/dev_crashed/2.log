@@ -1,0 +1,23 @@
+   0.00 s   -> start  seams done 0
+   1.00 s  start -> search  seams done 0
+   1.26 s  search -> approach  seams done 0
+   2.55 s  approach -> touch  seams done 0
+   3.56 s  touch -> solder  seams done 0
+  45.15 s  solder -> lift  seams done 1
+  45.69 s  lift -> search  seams done 1
+  45.94 s  search -> approach  seams done 1
+  47.76 s  approach -> touch  seams done 1
+  48.76 s  touch -> solder  seams done 1
+  96.29 s  solder -> lift  seams done 2
+  96.82 s  lift -> search  seams done 2
+  97.08 s  search -> approach  seams done 2
+  98.90 s  approach -> touch  seams done 2
+  99.90 s  touch -> solder  seams done 2
+ 153.14 s  solder -> lift  seams done 3
+ 153.67 s  lift -> search  seams done 3
+ 153.93 s  search -> approach  seams done 3
+ 155.62 s  approach -> touch  seams done 3
+ 156.62 s  touch -> solder  seams done 3
+ 192.24 s  solder -> lift  seams done 4
+ 192.78 s  lift -> search  seams done 4
+ValueError: operands could not be broadcast together with shapes (480,640) (0,400) 

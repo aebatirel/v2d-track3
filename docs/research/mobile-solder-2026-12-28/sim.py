@@ -49,14 +49,15 @@ def main():
     ap.add_argument('--shake', type=float, default=0.0, help='0: the smooth cart of the first film. 1: the rough cart (shake.py); other numbers scale it')
     ap.add_argument('--arm', type=int, default=1, help='1: arm.py, camera only. 2: arm2.py, camera and motion sensor')
     ap.add_argument('--delay', type=int, default=12, help='rough cart only: steps of 2 ms from a joint command to the servo (UR users report 24-30 ms)')
+    ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
     A = ap.parse_args()
     os.makedirs(A.out, exist_ok=True)
     plan = ideal_speed(scene.seams(None), V_TIP)
     spec, S = scene.build(A.layout, shake=A.shake > 0)
-    spec.body('cart').pos[0] = plan['start'] - scene.ARM_ON_CART[0]
+    spec.body('cart').pos[0] = plan['start'] - scene.ARM_ON_CART[0] + A.skip
     m = spec.compile()
     d = mujoco.MjData(m)
-    cart = CartController(plan['speed'], plan['distance'])
+    cart = CartController(plan['speed'], plan['distance'] - A.skip)
     if A.arm == 1:
         arm = ArmController(V_TIP)
     else:
@@ -90,61 +91,67 @@ def main():
     tree = cKDTree(allp)
     views, last_state, T0 = [], '', time.time()
     limit = min(A.until, plan['time'] + 40)
-    while d.time < limit:
-        t = d.time
-        if k % n_cart == 0:
-            cmd = cart.step(t, d.qpos[wa], d.sensordata[gyro + 2] + 2e-4 + g.normal(0, 1e-3))
-            d.ctrl[wact] = cmd if rough is None else rough.drive(t, cmd, d.qpos[wa])
-        if k % n_cam == 0:
+    fault = None
+    try:
+        while d.time < limit:
+            t = d.time
+            if k % n_cart == 0:
+                cmd = cart.step(t, d.qpos[wa], d.sensordata[gyro + 2] + 2e-4 + g.normal(0, 1e-3))
+                d.ctrl[wact] = cmd if rough is None else rough.drive(t, cmd, d.qpos[wa])
+            if k % n_cam == 0:
+                c0 = time.time()
+                cam.update_scene(d, 'wrist', opt)
+                cam.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = cam.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
+                add_beads(cam.scene, np.array(beads) if beads else np.zeros((0, 3)), 160)
+                rgb = cam.render().copy()
+                cam.enable_depth_rendering()
+                depth = cam.render().copy()
+                cam.disable_depth_rendering()
+                rgb = np.clip(rgb + g.normal(0, 2.5, rgb.shape[:2])[..., None], 0, 255).astype(np.uint8)      # sensor noise: 2.5 grey levels, 1 mm depth
+                depth = depth + g.normal(0, .001, depth.shape)
+                arm.picture(t, rgb, depth, d.qpos[qa])
+                if A.save_views:
+                    views.append((t, rgb))
+                cost['render'] += time.time() - c0
+            if k % n_arm == 0:
+                c0 = time.time()
+                if rough is None:
+                    d.ctrl[aact] = arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))
+                else:
+                    if A.arm == 2:
+                        arm.motion(imu.read())
+                    wait.append((k + A.delay, arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))))
+                cost['arm'] += time.time() - c0
+                if arm.state != last_state:
+                    print(f'{t:7.2f} s  {last_state} -> {arm.state}  seams done {len(arm.done)}', flush=True)
+                    last_state = arm.state
+            if k % 10 == 0:                                                                                # 50 Hz record
+                p = d.site_xpos[tip]
+                work = arm.state == 'solder' and d.qpos[sp] > .0008
+                if work:
+                    if not beads or np.hypot(p[0] - beads[-1][0], p[1] - beads[-1][1]) > .002:
+                        beads.append((p[0], p[1], 1.0 if not beads or run != len(arm.done) else 0.0))
+                        run = len(arm.done)
+                dist, i = tree.query(p[:2])
+                Rb = d.xmat[m.body('cart').id].reshape(3, 3)
+                rec.append(dict(t=t, q=d.qpos.astype(np.float32).copy(), state=arm.state, tip=p.copy(), err=dist, on=int(i), work=work, nb=len(beads), force=500 * float(d.qpos[sp]),
+                                base=d.xpos[base].copy(), turn=float(np.arctan2(Rb[1, 0], Rb[0, 0])), est=arm.pose.copy(), estv=arm.vel.copy(), miss=getattr(arm, 'miss', 0.)))
+                if arm.state == 'finished' and t - arm.since > 3:
+                    break
             c0 = time.time()
-            cam.update_scene(d, 'wrist', opt)
-            cam.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = cam.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
-            add_beads(cam.scene, np.array(beads) if beads else np.zeros((0, 3)), 160)
-            rgb = cam.render().copy()
-            cam.enable_depth_rendering()
-            depth = cam.render().copy()
-            cam.disable_depth_rendering()
-            rgb = np.clip(rgb + g.normal(0, 2.5, rgb.shape[:2])[..., None], 0, 255).astype(np.uint8)      # sensor noise: 2.5 grey levels, 1 mm depth
-            depth = depth + g.normal(0, .001, depth.shape)
-            arm.picture(t, rgb, depth, d.qpos[qa])
-            if A.save_views:
-                views.append((t, rgb))
-            cost['render'] += time.time() - c0
-        if k % n_arm == 0:
-            c0 = time.time()
-            if rough is None:
-                d.ctrl[aact] = arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))
-            else:
-                if A.arm == 2:
-                    arm.motion(imu.read())
-                wait.append((k + A.delay, arm.step(t, d.qpos[qa].copy(), float(d.qpos[sp]))))
-            cost['arm'] += time.time() - c0
-            if arm.state != last_state:
-                print(f'{t:7.2f} s  {last_state} -> {arm.state}  seams done {len(arm.done)}', flush=True)
-                last_state = arm.state
-        if k % 10 == 0:                                                                                # 50 Hz record
-            p = d.site_xpos[tip]
-            work = arm.state == 'solder' and d.qpos[sp] > .0008
-            if work:
-                if not beads or np.hypot(p[0] - beads[-1][0], p[1] - beads[-1][1]) > .002:
-                    beads.append((p[0], p[1], 1.0 if not beads or run != len(arm.done) else 0.0))
-                    run = len(arm.done)
-            dist, i = tree.query(p[:2])
-            Rb = d.xmat[m.body('cart').id].reshape(3, 3)
-            rec.append(dict(t=t, q=d.qpos.astype(np.float32).copy(), state=arm.state, tip=p.copy(), err=dist, on=int(i), work=work, nb=len(beads), force=500 * float(d.qpos[sp]),
-                            base=d.xpos[base].copy(), turn=float(np.arctan2(Rb[1, 0], Rb[0, 0])), est=arm.pose.copy(), estv=arm.vel.copy(), miss=getattr(arm, 'miss', 0.)))
-            if arm.state == 'finished' and t - arm.since > 3:
-                break
-        c0 = time.time()
-        if rough is not None:
-            while wait and wait[0][0] <= k:
-                d.ctrl[aact] = wait.pop(0)[1]
-            rough.push(t, d)
-        mujoco.mj_step(m, d)
-        if rough is not None:
-            imu.step(d)
-        cost['phys'] += time.time() - c0
-        k += 1
+            if rough is not None:
+                while wait and wait[0][0] <= k:
+                    d.ctrl[aact] = wait.pop(0)[1]
+                rough.push(t, d)
+            mujoco.mj_step(m, d)
+            if rough is not None:
+                imu.step(d)
+            cost['phys'] += time.time() - c0
+            k += 1
+    except Exception as e:                                                                             # a fault of the arm's controller ends the run, but what was recorded is kept and says so
+        import traceback
+        traceback.print_exc()
+        fault = repr(e)
     # ---- score, with the truth
     wk = [r for r in rec if r['work']]
     e = np.array([r['err'] for r in wk]) * 1000 if wk else np.array([np.nan])
@@ -155,7 +162,7 @@ def main():
     b = np.array([r['base'] for r in rec])
     rt = np.array([r['t'] for r in rec])
     mv = rt > 5
-    out = dict(layout=A.layout, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
+    out = dict(layout=A.layout, shake=A.shake, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
                seams_m=[round(scene.length(P), 3) for P in S], soldered_share=[round(c, 4) for c in cov], runs=len(arm.done),
                error_mm=dict(median=round(float(np.median(e)), 2), p95=round(float(np.percentile(e, 95)), 2), max=round(float(e.max()), 2)),
                tip_speed_mm_s=dict(median=round(float(np.median(dv)), 1), p5=round(float(np.percentile(dv, 5)), 1), p95=round(float(np.percentile(dv, 95)), 1)),

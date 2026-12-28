@@ -74,6 +74,7 @@ class Eye:
         self.grey, self.gn = np.zeros(self.n1, np.float32), np.zeros(self.n1, np.float32)
         self.seam, self.sn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)
         self.plane = None                                                                        # z = c + a x + b y in B
+        self.known = False
         self.gain = .15                                                                          # how much one picture may move that plane
 
     def _warp(self, im, H33, size, near=False):
@@ -102,9 +103,13 @@ class Eye:
         P = cp + np.c_[(u[ok] - (W - 1) / 2) / F * z, -(v[ok] - (H - 1) / 2) / F * z, -z] @ cR.T
         A = np.c_[np.ones(len(P)), P[:, :2]]
         w = np.ones(len(P))
-        for _ in range(3):
+        if self.known and self.plane is not None:                                                   # (arm2) only points near the metal as it is known: at the panel's edge the floor may fill half the picture
+            w = 1.0 * (np.abs(A @ self.plane - P[:, 2]) < .015)
+        for _ in range(3 if w.sum() > 60 else 0):
             c = np.linalg.lstsq(A * w[:, None], P[:, 2] * w, rcond=None)[0]
             w = 1.0 * (np.abs(A @ c - P[:, 2]) < .006)
+        if w.sum() <= 60:                                                                          # too little metal in sight
+            c = self.plane
         self.plane = c if self.plane is None else self.plane + self.gain * (c - self.plane)
         # only what lies on the metal counts: its edge, with the dark frame under it, looks like a seam too
         uu, vv = np.meshgrid((np.arange(0, W, 4) - (W - 1) / 2) / F, -(np.arange(0, H, 4) - (H - 1) / 2) / F)

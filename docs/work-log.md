@@ -6784,3 +6784,9 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   (`shake.Imu`). (2) A forecast of the full acceleration makes arm and cart rock each other up at 4 Hz (`bench.py`, `ident.py`: an arm wiggle moves the cart by up to 90 % of itself). (3) The tyres I had guessed sagged 8 mm; now
   110 kN/m, 3-4 mm, more damping. Settings from `design.py`: slow shaking is cancelled, shaking above some 5 Hz let through.
 - First 24 s of panels 1-2 with real pictures, both arms on the same cart: motion sensor 0.26 / 0.81 mm (median / 95 %), camera only 0.54 / 1.59 mm. Knocks raised to 10-24 N s afterwards.
+
+## 2026-12-28 12:04 UTC — Rough cart: dev runs, a crash fixed, code frozen for the test
+- `bash runs.sh <scratch>/sh/dev "1 2 3 4" --shake 1 --arm 2`: all four seams soldered on panels 1-4, then a crash on all four while looking for a fifth seam (scores lost with it; `results/rough/dev_crashed/`). Cause: past the
+  panel's edge the plane fit jumped to the floor. Fixed: only points near the known metal count, one picture may move the belief by 4 mm at most, and `sim.py` keeps what it recorded when a controller fails.
+- Last seam and ending again on panels 1-4 (`sim.py <n> --shake 1 --arm 2 --skip 2.3`): all end properly, error median 0.27-0.33 mm, 95 % 0.89-1.11, largest 3.5 (`results/rough/dev_end/`). Smooth version still identical (0.0 mm).
+- Next, once: panels 9-12, both arms, same cart. Film from panel 9, chosen beforehand.

@@ -11,6 +11,7 @@ from scipy.signal import place_poles
 from arm import HZ, OX, OY, ArmController, rot
 
 G0 = 9.81
+LIMIT = np.array([.004, .02, .02]), np.array([.004, .004, .02])     # no single picture may move the belief further (m, slopes, rad)
 
 
 def gains(n, T, poles):
@@ -30,7 +31,7 @@ class ArmController2(ArmController):
 
     def __init__(self, v_tip=0.020):
         super().__init__(v_tip)
-        self.eye.gain = .6
+        self.eye.gain, self.eye.known = .6, True
         self.vb, self.vz = np.zeros(2), 0.0                          # speed of the foot over the metal, and upwards
         self.oa, self.ow = np.zeros(3), np.zeros(3)                  # offsets of accelerometer and gyro, learnt
         self.w, self.a = np.zeros(3), np.zeros(3)                    # latest turning rate and acceleration of the foot, corrected
@@ -83,13 +84,13 @@ class ArmController2(ArmController):
         if first:
             self.pl = self.eye.plane.copy()
         else:
-            e = (self.eye.plane - then[2]) / self.eye.gain              # the plane as this picture alone shows it
+            e = np.clip((self.eye.plane - then[2]) / self.eye.gain, -LIMIT[0], LIMIT[0])      # against the plane as this picture alone shows it
             u = np.array([self.L3[0] * e[0], self.L2[0] * e[1], self.L2[0] * e[2]])
             self.pl, self.jpl = self.pl + u, self.jpl - u
             self.vz -= self.L3[1] * e[0]
             self.oa[2] += self.L3[2] * e[0]
             self.ow -= self.L2[1] * np.array([-e[2], e[1], 0])
-        d = pose - then[1]
+        d = np.clip(pose - then[1], -LIMIT[1], LIMIT[1])
         if fit is not None:
             u = np.array([self.L3[0] * d[0], self.L3[0] * d[1], self.L2[0] * d[2]])
             self.pose, self.jump = self.pose + u, self.jump - u
