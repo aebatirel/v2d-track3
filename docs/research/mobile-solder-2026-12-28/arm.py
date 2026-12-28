@@ -309,7 +309,7 @@ class ArmController:
 
     def step(self, t, q, spring):
         """125 Hz. q: encoders, spring: compression of the iron's spring (m). Returns the six joint commands."""
-        self.t, dt = t, 1 / HZ
+        self.t, dt, self.q_now = t, 1 / HZ, q
         self._predict(dt)
         while self.shots and t - self.shots[0][0] >= .06:
             self._see()
