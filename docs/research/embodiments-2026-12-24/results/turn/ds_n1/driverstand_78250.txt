@@ -1,0 +1,10 @@
+{"task": "driverstand", "seed": 78250, "ok": true, "failure": null, "error": null, "peak": 27.3, "peak50": 20.0, "over20_s": 0.02, "top": [[13.87, 27, "left_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78251, "ok": true, "failure": null, "error": null, "peak": 27.5, "peak50": 19.8, "over20_s": 0.06, "top": [[9.87, 27, "right_finger-driver", "step:let it down"], [11.72, 26, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78252, "ok": true, "failure": null, "error": null, "peak": 28.6, "peak50": 22.2, "over20_s": 0.13, "top": [[12.25, 28, "left_finger-driver", "step:back out"], [10.73, 28, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 78253, "ok": true, "failure": null, "error": null, "peak": 27.9, "peak50": 19.5, "over20_s": 0.02, "top": [[12.81, 27, "left_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78254, "ok": true, "failure": null, "error": null, "peak": 27.2, "peak50": 22.4, "over20_s": 0.03, "top": [[10.67, 27, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78255, "ok": true, "failure": null, "error": null, "peak": 24.9, "peak50": 16.8, "over20_s": 0.04, "top": [[12.24, 24, "left_finger-driver", "step:back out"], [11.71, 21, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 78256, "ok": true, "failure": null, "error": null, "peak": 25.5, "peak50": 18.5, "over20_s": 0.02, "top": [[12.93, 25, "left_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78257, "ok": true, "failure": null, "error": null, "peak": 27.8, "peak50": 21.3, "over20_s": 0.02, "top": [[14.14, 27, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78258, "ok": true, "failure": null, "error": null, "peak": 28.2, "peak50": 21.2, "over20_s": 0.02, "top": [[11.66, 28, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 78259, "ok": true, "failure": null, "error": null, "peak": 49.2, "peak50": 32.6, "over20_s": 0.46, "top": [[1.85, 49, "stand-hand", "step:pick"], [2.46, 35, "stand-hand", "step:pick"], [11.6, 28, "right_finger-driver", "step:back out"]]}

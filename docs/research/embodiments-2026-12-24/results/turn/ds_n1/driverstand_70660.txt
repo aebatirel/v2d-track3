@@ -1,0 +1,10 @@
+{"task": "driverstand", "seed": 70660, "ok": true, "failure": null, "error": null, "peak": 27.2, "peak50": 19.5, "over20_s": 0.03, "top": [[12.42, 27, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70661, "ok": false, "failure": "crash", "error": "AssertionError()", "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70662, "ok": true, "failure": null, "error": null, "peak": 28.3, "peak50": 22.7, "over20_s": 0.05, "top": [[11.56, 28, "left_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70663, "ok": true, "failure": null, "error": null, "peak": 27.1, "peak50": 19.2, "over20_s": 0.02, "top": [[11.28, 27, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70664, "ok": true, "failure": null, "error": null, "peak": 28.4, "peak50": 20.8, "over20_s": 0.02, "top": [[11.28, 28, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70665, "ok": true, "failure": null, "error": null, "peak": 28.5, "peak50": 23.8, "over20_s": 0.04, "top": [[10.62, 28, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70666, "ok": true, "failure": null, "error": null, "peak": 26.6, "peak50": 17.5, "over20_s": 0.01, "top": [[10.52, 26, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70667, "ok": true, "failure": null, "error": null, "peak": 27.8, "peak50": 21.2, "over20_s": 0.02, "top": [[14.63, 27, "left_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70668, "ok": true, "failure": null, "error": null, "peak": 28.3, "peak50": 20.3, "over20_s": 0.03, "top": [[10.45, 28, "right_finger-driver", "step:back out"]]}
+{"task": "driverstand", "seed": 70669, "ok": true, "failure": null, "error": null, "peak": 28.7, "peak50": 21.1, "over20_s": 0.02, "top": [[14.65, 28, "left_finger-driver", "step:back out"]]}
