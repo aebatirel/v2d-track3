@@ -30,6 +30,7 @@ CHECK_MOVE, CHECK_WAIT, CHECK_MEAN, CHECK_MOST = 20, 4, 6, 5   # ticks to move, 
 KNOCK, FALSE_UP, LIM_MOST = 2.0, 1.2, 3.0                      # times the limit: a jump within 2 ticks that needs no check; how a false touch raises the limit, at most to
 CHECK_REAL, CHECK_FREE = 1.4, 0.7                              # times the limit: surely a touch; surely none
 AIR = 0.2, 2.0                                                # s: free air, to zero the feeling and to learn how wrong it is
+DEAD_SURE = 1.5                                                # descend_compliant: the same for giving way sideways (F_DEAD)
 GUARD_SURE, GUARD_MOST = 2.5, 15.0                             # descend_compliant: the same for its limit F_GUARD
 SURE, SURE_MOST = 4.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
 SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest points on the robot; how far off the calibration may be (deg, m; 1 sigma)
@@ -583,8 +584,9 @@ class TwoFinger(Robot):
             F = 0.7 * F + 0.3 * (arm.force() - F0)
             worst = max(worst, self.tracking_error())
             f = np.linalg.norm(F[:2])
-            if admittance and f > F_DEAD and th == 0:
-                off = off + ADMIT * F[:2] * (1 - F_DEAD / f)
+            dead = max(F_DEAD, DEAD_SURE * arm.doubt())      # it must not drift with what it only thinks it feels
+            if admittance and f > dead and th == 0:
+                off = off + ADMIT * F[:2] * (1 - dead / f)
                 if np.linalg.norm(off) > ADMIT_MAX:
                     off = off * ADMIT_MAX / np.linalg.norm(off)
         return True, p, off + spiral, worst
@@ -1283,6 +1285,28 @@ class SmoothTwoFinger(TwoFinger):
         self.flush()
         super().relax(*a, **kw)
         self.flush()
+
+    def insert(self, xy, z_from, z_to, T, R, h_fn, search_axis, **kw):
+        """As the contract; if the search along search_axis ends without a seat, the same square to it (C.SEARCH_2D)."""
+        res = super().insert(xy, z_from, z_to, T, R, h_fn, search_axis, **kw)
+        if res[0] or not getattr(C, 'SEARCH_2D', False):
+            return res
+        ax, tries = np.asarray(search_axis, float)[:2], list(res[3])
+        up = self.tcp()
+        self.move_line(np.r_[up[:2], min(z_from, up[2] + 0.010)], R, 0.5)
+        other, worst = np.array([-ax[1], ax[0]]), res[2]
+        for dx in (0.0025, -0.0025, 0.005, -0.005):
+            z = float(self.tcp()[2])
+            self.move_line(np.r_[np.asarray(xy, float)[:2] + dx * other, z], R, 0.4)
+            seated, off, w, _ = super().insert(np.asarray(xy, float)[:2] + dx * other, z, z_to, 1.5, R, h_fn, search_axis, **{**kw, 'steps': ()})
+            worst = max(worst, w)
+            tries.append(dict(square_mm=dx * 1000, seated=bool(seated)))
+            if seated:
+                break
+            up = self.tcp()
+            self.move_line(np.r_[up[:2], up[2] + 0.006], R, 0.4)
+        self.log('search_square', seated=bool(seated), tries=len(tries) - len(res[3]))
+        return seated, off + dx * other, worst, tries
 
     def descend_compliant(self, *a, **kw):
         self.flush()
