@@ -1,0 +1,1 @@
+{"task": "lid", "seed": 79226, "ok": false, "failure": "not_seated", "error": null, "peak": 41.7, "peak50": 35.6, "over20_s": 1.25, "top": [[13.77, 41, "lid-right_finger", "check_holding:True"], [15.02, 28, "lid-left_finger", "put:"], [14.29, 26, "lid-right_finger", "check_holding:True"]]}

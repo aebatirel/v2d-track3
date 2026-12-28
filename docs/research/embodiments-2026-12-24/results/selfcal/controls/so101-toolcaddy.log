@@ -1,0 +1,11 @@
+seed 70640: OK  attempts_pick 1 sim_time_s 31.79 tin_in True on_shelf True overhang_mm -11.4 level_mm 0.0 turned_deg -0.4 caddy_tilt_deg 0.0 
+seed 70641: OK  attempts_pick 1 sim_time_s 31.71 tin_in True on_shelf True overhang_mm -9.6 level_mm 0.0 turned_deg 1.4 caddy_tilt_deg 0.0 
+seed 70642: OK  attempts_pick 1 sim_time_s 29.46 tin_in True on_shelf True overhang_mm -9.4 level_mm 0.0 turned_deg 0.5 caddy_tilt_deg 0.0 
+seed 70643: OK  attempts_pick 1 sim_time_s 32.56 tin_in True on_shelf True overhang_mm -9.6 level_mm 0.0 turned_deg 0.2 caddy_tilt_deg 0.0 
+seed 70644: OK  attempts_pick 1 sim_time_s 30.96 tin_in True on_shelf True overhang_mm -13.4 level_mm 0.0 turned_deg 0.2 caddy_tilt_deg 0.0 
+seed 70645: OK  attempts_pick 1 sim_time_s 30.96 tin_in True on_shelf True overhang_mm -5.8 level_mm 0.0 turned_deg -1.9 caddy_tilt_deg 0.0 
+seed 70646: OK  attempts_pick 1 sim_time_s 33.31 tin_in True on_shelf True overhang_mm -8.4 level_mm 0.0 turned_deg 0.6 caddy_tilt_deg 0.0 
+seed 70647: OK  attempts_pick 1 sim_time_s 30.5 tin_in True on_shelf True overhang_mm -12.3 level_mm 0.0 turned_deg -0.7 caddy_tilt_deg 0.0 
+seed 70648: OK  attempts_pick 1 sim_time_s 30.79 tin_in True on_shelf True overhang_mm -9.5 level_mm 0.0 turned_deg -0.0 caddy_tilt_deg 0.0 
+seed 70649: OK  attempts_pick 1 sim_time_s 32.18 tin_in True on_shelf True overhang_mm -13.5 level_mm 0.0 turned_deg -0.1 caddy_tilt_deg 0.0 
+{"robot": "so101", "lib": "changed6", "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/toolcaddy.py", "n": 10, "successes": 10, "wilson95": [0.7225, 1.0], "failures": {}, "sim_time_s_median": 31.71, "wall_s_total": 63.6, "seed0": 70640, "program": "../unseen-tasks-2026-12-25-b/toolcaddy_prog.py", "sha256_16": {"program": "8379c038a8566b5d", "lib5": "c69a79a56b3828e8"}, "noslip": "kit"}

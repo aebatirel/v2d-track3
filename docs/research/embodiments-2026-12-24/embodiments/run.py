@@ -102,7 +102,7 @@ def main():
     ap.add_argument('--robot', required=True)
     ap.add_argument('--task', required=True)
     ap.add_argument('--program')
-    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3', 'changed4', 'changed5'), default='stock')
+    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3', 'changed4', 'changed5', 'changed6'), default='stock')
     ap.add_argument('--n', type=int, default=20)
     ap.add_argument('--seed0', type=int, required=True)
     ap.add_argument('--workers', type=int, default=4)

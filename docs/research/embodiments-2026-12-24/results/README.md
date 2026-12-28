@@ -522,3 +522,46 @@ Push = net contact force on the robot's moving body, 50 ms average. The previous
 - **The rack's own touch stop did not earn its place here:** with it off, 39/40 and 22 N at 2x. The reflex under every move already limits the push. It is kept because on practice scenes real touches without it reached 60-75 N for 10 ms, before these changes.
 - The hob is worse without noise (17/20, `hob_moved`; 18/20 at the previous gate) than with it (20/20). Not explained.
 - **Limits:** zeroing removes the constant part of the error, and how large that part is on a real Franka is assumed (about 43 % of the variance here). 4x was not rerun. The check by pressing again is our own idea; no source found. Nothing breaks in this simulation.
+
+# Lid and toolcaddy (2026-12-28, simulation, CPU, $0; PLAN amendment 14)
+
+**Both now work: at the gate lid 40/40 and toolcaddy 40/40 fresh scenes with realistic force noise.** [M] Frozen at 9bb0bdd, `results/selfcal`. H26 (a) holds. **(b) and (c) fail, both on the driverstand:** 16/20 (bar 18), where the wrist comes to lie on the table and pushes up to 142 N (bar 60); the previous code does the same there (17/20, 154 N). Pushes <= 40 N in 310 of 320 scenes (96.9 %).
+
+How much is the fix worth? Fresh scenes, realistic noise, both versions on the same scenes:
+
+| | previous code (67a272c) | new |
+|---|---|---|
+| toolcaddy, gate (70620-659) | 38/40 | 40/40 |
+| toolcaddy, addition (78000-099) | 91/100 | **99/100** |
+| lid, gate (71940-979) | 40/40 | 40/40 |
+| lid, addition (78000-099) | 100/100 | 100/100 |
+| lid, stress test: the 38 of 600 scenes with a camera error >= 6 mm (79000-599) | 33/38 | **37/38** |
+
+The two additions were decided after seeing the gate. The lid's old failure is rare (it needs a large camera error, about 6 % of scenes, and then 1 in 8 failed), so ordinary scenes show no difference, and 33 against 37 is suggestive, not proof (6 scenes differ or fail in all). Three lid failures close together (71916-918) had been bad luck.
+
+All 14 tasks at the gate, success and worst push (N, 50 ms average):
+
+| task | realistic, previous code | | realistic | | 2x noise | |
+|---|---|---|---|---|---|---|
+| bottle | 20/20 | 31 | 20/20 | 24 | 20/20 | 24 |
+| bridge | 19/20 | 2 | 19/20 | 19 | 19/20 | 19 |
+| drawer | 19/20 | 43 | 20/20 | 50 | 20/20 | 50 |
+| driverstand | 17/20 | 154 | 16/20 | 142 | 16/20 | 150 |
+| hob | 20/20 | 42 | 20/20 | 30 | 20/20 | 30 |
+| lid | 40/40 | 31 | 40/40 | 31 | 40/40 | 32 |
+| mug | 20/20 | 13 | 19/20 | 32 | 18/20 | 43 |
+| pour | 20/20 | 9 | 20/20 | 12 | 19/20 | 17 |
+| rack | 19/20 | 42 | 20/20 | 29 | 20/20 | 36 |
+| ring_stacker | 19/20 | 39 | 19/20 | 23 | 19/20 | 28 |
+| slot | 20/20 | 23 | 20/20 | 35 | 20/20 | 33 |
+| sorter | 18/20 | 29 | 20/20 | 26 | 18/20 | 30 |
+| toolcaddy | 38/40 | 80 | 40/40 | 46 | 40/40 | 50 |
+| tower | 20/20 | 37 | 20/20 | 23 | 20/20 | 23 |
+| **all** | **309/320** | **154** | **313/320** | **142** | **309/320** | **150** |
+
+- **Lid, cause:** the simulated camera is slightly miscalibrated, differently in each scene; in the failing ones by 6-9 mm. The fingers centre the lid in the hand, but the pot is aimed at where the camera sees it.
+  **Fix:** at the first look the robot compares its own body in the depth picture with its known shape and corrects the camera. Error on the table over 80 practice pictures: median 1.1 mm, worst 2.8 mm (before: 2-3.5 and up to 10.4). Known methods: arXiv 2311.01335 (robot base), 2504.20584 (Hydra).
+- **Toolcaddy, three causes:** the wide palm landed on the caddy while gripping the tin beside it (now the planner keeps the whole hand clear: library change 11, `lib_changed6/`); the handle bar hung on a fingertip's edge when let go (now the hand sinks up to 4 mm while opening); the opening fingers wedged between the caddy's walls (now they ease back).
+- Everything but change 11 is in the robot layer (`twofinger.py`); programs unchanged. Controls with `lib_changed6`: SO-101 lid 9/10, toolcaddy 10/10; UR5e 10/10, 10/10 (they use neither change).
+- Settled from last time: the hob's failures without noise come from an instant, unfiltered force signal, which no real sensor gives; with the sensor's filter and almost no noise 20/20.
+- **Limits:** the camera correction is easier here than in reality: the robot's shape and joint angles are exact, and the picture has only random noise. It needs the robot's base in view (it is, in every picture here). Open: driverstand; slot at 2x noise (35/40 on practice scenes, the same without these changes).

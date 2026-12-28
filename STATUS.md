@@ -47,7 +47,9 @@
   Thin margin: at 2x the noise 245/280 and the rack 0/20; at 4x 164/280. The noise's split, filter and delay are assumed.
 - [M] **Rack at twice the noise** (owner: "Toughen the rack"; 109d823): **38/40** fresh scenes (previous code 0/40, same scenes), worst push 18 N; 38/40 at realistic noise, 39/40 without. All 14 tasks at 2x: 266/280. At realistic noise 12 of 14 tasks >= 18/20 (lid, toolcaddy 17; same failing scenes with the previous code).
   Robot layer only: checked touches, force zeroed in free air, limits that follow the noise in each posture. The rack's own touch stop turned out not to be needed (39/40 without it).
-- Next (owner's call): hand changes 4-10 and the robot layer to library v6; look at lid and toolcaddy; or stop.
+- [M] **Lid and toolcaddy fixed** (owner: "Fix lid and toolcaddy"; 9bb0bdd): gate 40/40 each at realistic noise; toolcaddy 99/100 on more fresh scenes (previous code 91), lid 37/38 where the camera error is large (33). All 14 tasks 313/320; 13 of 14 >= 19/20.
+  The robot now corrects the camera from its own body in the picture (table error 1.1 mm median); grasps keep the whole hand clear (`lib_changed6`, change 11); cleaner letting go. **Driverstand still fails its bar** (16/20; wrist on the table, up to 142 N; previous code the same).
+- Next (owner's call): fix the driverstand; hand changes 4-11 and the robot layer to library v6; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

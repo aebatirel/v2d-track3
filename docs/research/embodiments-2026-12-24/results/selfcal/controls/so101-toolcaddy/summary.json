@@ -1,0 +1,21 @@
+{
+ "robot": "so101",
+ "lib": "changed6",
+ "task": "/home/user/v2d-track3/docs/research/unseen-tasks-2026-12-25-b/toolcaddy.py",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 31.71,
+ "wall_s_total": 63.6,
+ "seed0": 70640,
+ "program": "../unseen-tasks-2026-12-25-b/toolcaddy_prog.py",
+ "sha256_16": {
+  "program": "8379c038a8566b5d",
+  "lib5": "c69a79a56b3828e8"
+ },
+ "noslip": "kit"
+}

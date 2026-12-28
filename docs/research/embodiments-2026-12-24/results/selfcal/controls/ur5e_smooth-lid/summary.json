@@ -1,0 +1,23 @@
+{
+ "robot": "ur5e_smooth",
+ "lib": "changed6",
+ "task": "lid",
+ "n": 10,
+ "successes": 10,
+ "wilson95": [
+  0.7225,
+  1.0
+ ],
+ "failures": {},
+ "sim_time_s_median": 18.52,
+ "wall_s_total": 59.0,
+ "seed0": 71960,
+ "program": "programs5/lid.py",
+ "sha256_16": {
+  "program": "e12a36f620fd8a4b",
+  "lib5": "c69a79a56b3828e8",
+  "layer": "bec60a54af7de470",
+  "twofinger": "5212ac24a6693071"
+ },
+ "noslip": "kit"
+}

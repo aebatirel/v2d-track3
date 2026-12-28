@@ -1,0 +1,23 @@
+{
+ "robot": "so101",
+ "lib": "changed6",
+ "task": "lid",
+ "n": 10,
+ "successes": 9,
+ "wilson95": [
+  0.5958,
+  0.9821
+ ],
+ "failures": {
+  "grasp_miss": 1
+ },
+ "sim_time_s_median": 26.29,
+ "wall_s_total": 77.2,
+ "seed0": 71960,
+ "program": "programs5/lid.py",
+ "sha256_16": {
+  "program": "e12a36f620fd8a4b",
+  "lib5": "c69a79a56b3828e8"
+ },
+ "noslip": "kit"
+}
