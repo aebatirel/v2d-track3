@@ -1,5 +1,6 @@
 """The film of one run. python3 film.py <run dir> <layout> <part> <parts> <out dir>; then the parts are joined with ffmpeg.
 Big picture: the workshop. Right: the pictures the arm's controller really used, with what it found; the iron from close up. Bottom: the panel from above."""
+import json
 import subprocess
 import sys
 import warnings
@@ -16,7 +17,9 @@ t, Q, B, NB = Z['t'], Z['q'], Z['beads'], Z['nb']
 spec, S = scene.build(layout)
 m = spec.compile()
 d = mujoco.MjData(m)
+m.stat.extent, m.vis.map.znear, m.vis.map.zfar = 2.0, .01 / 2, 40 / 2                                     # finer shadows around the cart
 FPS = 30
+PROG = 1000 * json.load(open(f'{run}/score.json'))['plan']['speed']
 MW, MH, SW, SH, BH = 1390, 860, 530, 397, 220
 END = float(t[-1])
 first = float(t[np.nonzero(Z['work'])[0][0]])
@@ -42,7 +45,7 @@ def beads(sc, now):
             continue
         g = sc.geoms[sc.ngeom]
         h = np.exp(-(now - tb) / 1.2)                                                            # drawn: it glows, then turns silver
-        c = (1 - h) * np.array([.86, .88, .90]) + h * np.array([1., .50, .15])
+        c = (1 - h) * np.array([.72, .74, .77]) + h * np.array([1., .50, .15])
         mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3), np.zeros(3), np.eye(3).ravel(), np.array([*c, 1], np.float32))
         mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, .0024, np.array([a[0], a[1], scene.TOP - .0006]), np.array([b[0], b[1], scene.TOP - .0006]))
         g.specular, g.shininess, g.emission = .8, .7, .7 * h
@@ -80,7 +83,7 @@ def ease(u):
     return u * u * (3 - 2 * u)
 
 
-KEY = [(0.0, 3.3, -132, -24), (.10, 2.7, -118, -30), (.32, 2.1, -72, -34), (.55, 2.3, -108, -38), (.78, 2.1, -58, -30), (.93, 3.6, -118, -30), (1.0, 4.6, -112, -32)]     # share of the film, distance, azimuth, elevation
+KEY = [(0.0, 3.0, 142, -24), (.12, 2.25, 134, -31), (.34, 2.1, 112, -36), (.56, 2.0, 68, -35), (.76, 2.2, 122, -33), (.90, 2.6, 118, -34), (1.0, 3.9, 92, -46)]     # share of the film, distance, azimuth, elevation
 KX = np.array([k[0] for k in KEY])
 SAY = {'start': 'waiting', 'search': 'looking for an open seam', 'approach': 'seam found: going to its start', 'touch': 'touching down, heating', 'solder': 'soldering along the seam', 'lift': 'seam finished: lifting',
        'finished': 'no open seam left'}
@@ -106,8 +109,9 @@ for f in frames:
     k = np.clip(np.searchsorted(KX, s, 'right') - 1, 0, len(KEY) - 2)
     u = ease((s - KX[k]) / (KX[k + 1] - KX[k]))
     dist, az, el = [(1 - u) * a + u * b for a, b in zip(KEY[k][1:], KEY[k + 1][1:])]
-    w = ease((s - .86) / .12)
-    look = (1 - w) * np.array([base[0] + .10, -.22, .72]) + w * np.array([1.7, -.1, .55])
+    w = ease((s - .87) / .11)
+    look = (1 - w) * np.array([base[0] + .12, -.24, .62]) + w * np.array([1.65, -.05, .62])
+    m.stat.center[:] = [look[0], -.3, .4]
     rm.update_scene(d, camera(look, dist, az, el))
     beads(rm.scene, now)
     smoke(rm.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4)
@@ -131,7 +135,7 @@ for f in frames:
     x0 = MW
     pic[0:SH, x0:] = cv2.resize(eye_im, (SW, SH), interpolation=cv2.INTER_AREA)
     # the iron from close up
-    rs.update_scene(d, camera(tip + [.012, 0, .012], .30, -70 + 14 * np.sin(now / 9), -30))
+    rs.update_scene(d, camera(tip + [.012, 0, .012], .27, 112 + 14 * np.sin(now / 9), -32))
     beads(rs.scene, now)
     smoke(rs.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4)
     pic[SH + 33:2 * SH + 33, x0:] = rs.render()[..., ::-1]
@@ -151,7 +155,7 @@ for f in frames:
     ov = pic[y:MH, :MW - 3].astype(np.float32) * .35
     pic[y:MH, :MW - 3] = ov.astype(np.uint8)
     put(pic, 'CART (own controller)', (16, y + 28), .56, (120, 215, 255))
-    put(pic, f'keeps its programmed speed: {vc:4.1f} mm/s', (16, y + 58), .60)
+    put(pic, f'programmed {PROG:.1f} mm/s, now {vc:.1f} mm/s', (16, y + 58), .60)
     put(pic, 'ARM (own controller, not told about cart or seams)', (560, y + 28), .56, (90, 255, 120))
     put(pic, f"{SAY[state]}" + (f'   tip {vt:4.1f} mm/s   push {Z["force"][i]:.1f} N' if state == 'solder' else ''), (560, y + 58), .60)
     # the panel from above

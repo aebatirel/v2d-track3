@@ -106,6 +106,13 @@ class Eye:
             c = np.linalg.lstsq(A * w[:, None], P[:, 2] * w, rcond=None)[0]
             w = 1.0 * (np.abs(A @ c - P[:, 2]) < .006)
         self.plane = c if self.plane is None else self.plane + .15 * (c - self.plane)
+        # only what lies on the metal counts: its edge, with the dark frame under it, looks like a seam too
+        uu, vv = np.meshgrid((np.arange(0, W, 4) - (W - 1) / 2) / F, -(np.arange(0, H, 4) - (H - 1) / 2) / F)
+        zz = cv2.blur(depth.astype(np.float32), (5, 5))[::4, ::4]
+        P = cp + (np.stack([uu * zz, vv * zz, -zz], -1) @ cR.T)
+        off = np.abs(self.plane[0] + self.plane[1] * P[..., 0] + self.plane[2] * P[..., 1] - P[..., 2]) > .008
+        off &= free[::4, ::4]
+        metal = cv2.resize(cv2.dilate(off.astype(np.uint8), np.ones((13, 13), np.uint8)), (W, H), interpolation=cv2.INTER_NEAREST) == 0
         g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
         # window of the map under the camera
         c = np.array(pose[:2]) + rot(pose[2]) @ cp[:2]
@@ -153,7 +160,7 @@ class Eye:
         Hm = self._to_pixel(pose, cp, cR, C2, i2, j2)
         full = cv2.morphologyEx(g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
         dark = (full - g) / (full + 5)                                                            # a dark line narrower than ~9 mm; wide shadows give 0
-        e, see = self._warp(dark, Hm, n2), self._warp(free.astype(np.uint8), Hm, n2, True) > 0
+        e, see = self._warp(dark, Hm, n2), self._warp((free & metal).astype(np.uint8), Hm, n2, True) > 0
         see = cv2.erode(see.astype(np.uint8), np.ones((9, 9), np.uint8), borderValue=0) > 0
         n = self.sn[s2]
         self.seam[s2] = np.where(see, (self.seam[s2] * n + e) / (n + 1), self.seam[s2])
@@ -329,6 +336,10 @@ class ArmController:
             self.h += np.clip(3.0 * (self.push - PUSH), -.02, .02) * dt
             if age > 1.0 and abs(self.push - PUSH) < .0012 and len(self.path) > 3:
                 self._to('solder')
+            elif self.h < -.015 or age > 4.0:                                                        # nothing there, or no line that goes on: not a seam
+                self.done.append(np.array([self.path[0], self.path[0] + [.02, 0]]))
+                self.pv = np.zeros(2)
+                self._to('lift')
         elif st == 'solder':
             _, total = self._along(0)
             if self.s < total - 1e-6:
