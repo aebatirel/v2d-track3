@@ -28,7 +28,7 @@ MW, MH, SW, SH, BH = 1390, 860, 530, 397, 220
 END = float(t[-1])
 first = float(t[np.nonzero(Z['work'])[0][0]])
 rough = Shake(m, layout)                                                                               # for the film only: when and where something hit the cart
-RIDE = np.linalg.norm(ride(Z), axis=1)
+RIDE = np.linalg.norm(ride(Z)[:, :2], axis=1)                                                        # sideways and ahead, as the tip's error
 RIDE[t < 2] = 0
 # the hardest jolts, at least 14 s apart: shown at real speed
 JOLT = []
@@ -207,7 +207,7 @@ for f in frames:
     pic[y:MH, :MW - 3] = ov.astype(np.uint8)
     put(pic, 'CART (own controller)', (16, y + 28), .56, (120, 215, 255))
     put(pic, f'programmed {PROG:.1f} mm/s, now {vc:.1f} mm/s', (16, y + 58), .60)
-    put(pic, 'ARM (own controller, not told about cart, shake or seams)', (520, y + 28), .56, (90, 255, 120))
+    put(pic, 'ARM (own controller, own camera and motion sensor, hears nothing from the cart)', (520, y + 28), .56, (90, 255, 120))
     put(pic, f"{SAY[state]}" + (f'   tip {vt:4.1f} mm/s   push {Z["force"][i]:.1f} N' if state == 'solder' else ''), (520, y + 58), .60)
     # the panel from above
     mp = mapim.copy()
@@ -242,7 +242,7 @@ for f in frames:
         for r0 in np.split(np.arange(b0 - a0), np.nonzero(np.diff(on[a0:b0].astype(int)))[0] + 1):
             if len(r0) > 1 and on[a0:b0][r0[0]]:
                 cv2.polylines(pic, [E_[r0]], False, (90, 255, 120), 2, cv2.LINE_AA, 4)
-    put(pic, "Cart's shake at the iron, mm", (x0 + 12, MH + 22), .5, (120, 215, 255))
+    put(pic, 'Shake of the cart, mm', (x0 + 12, MH + 22), .5, (120, 215, 255))
     put(pic, 'Tip off the seam, mm', (x0 + 12, MH + 46), .5, (90, 255, 120))
     put(pic, f'{RIDE[max(0, i - 15):i + 1].max():.1f}', (x0 + 300, MH + 22), .5, (120, 215, 255))
     put(pic, f'{er[max(0, i - 15):i + 1].max():.1f}' if on[i] else '-', (x0 + 300, MH + 46), .5, (90, 255, 120))

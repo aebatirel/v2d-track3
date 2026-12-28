@@ -24,7 +24,7 @@ if __name__ == '__main__':
         so = Z['state'] == 'solder'
         e_ = e[w]
         E.append(e_)
-        print(f"{f[-22:]:>22}: shake rms {np.hypot(*r[w][:, :2].T).std():.2f} largest {np.hypot(*r[w][:, :2].T).max():.1f} up-down {np.abs(r[w][:, 2]).max():.1f} | error median {np.median(e_):.2f} p95 {np.percentile(e_, 95):.2f} p99 {np.percentile(e_, 99):.2f} max {e_.max():.2f}"
+        print(f"{f[-22:]:>22}: shake rms {np.sqrt((r[w][:, :2] ** 2).sum(1).mean()):.2f} largest {np.hypot(*r[w][:, :2].T).max():.1f} up-down {np.abs(r[w][:, 2]).max():.1f} | error median {np.median(e_):.2f} p95 {np.percentile(e_, 95):.2f} p99 {np.percentile(e_, 99):.2f} max {e_.max():.2f}"
               f" within 1 mm {100 * (e_ < 1).mean():.1f} % | push {Z['force'][so].min():.1f}-{Z['force'][so].max():.1f} N, off the metal {100 * (Z['force'][so] < .4).mean():.1f} % | soldered {s['soldered_share']} runs {s['runs']}")
     e = np.concatenate(E)
     print(f"{'all':>22}: error median {np.median(e):.2f} p95 {np.percentile(e, 95):.2f} p99 {np.percentile(e, 99):.2f} max {e.max():.2f} within 1 mm {100 * (e < 1).mean():.1f} %")
