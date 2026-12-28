@@ -35,6 +35,7 @@ SURE, SURE_MOST = 4.0, 30.0                                   # the reflex start
 SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest points on the robot; how far off the calibration may be (deg, m; 1 sigma)
 SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
 SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
+TURN_STARTS, TURN_STEP = 40, 0.15                             # plan_turn: arm positions tried for the last pose; rad between neighbours of the path
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -838,6 +839,58 @@ class SmoothTwoFinger(TwoFinger):
             a = np.array([np.interp(u, x, W[:, k]) for k in range(C.N)])
             S.append(np.r_[self._ik(p, R, a, tool, drift=0.0)[0], e[C.N]])
         self._add(np.array(S))
+
+    def plan_turn(self, P, Rs, q0, free):
+        """A joint path for the hand poses (P[i], Rs[i]) that ends with the hand and wrist at least `free` above the table, for an arm whose elbow decides that.
+        Planned backwards: good arm positions for the last pose first, then each traced back to the first pose without the pull to the usual posture
+        (with it, every elbow falls back into the same path). Returns (way, Q, height at the end): `way` moves only the elbow, for take_posture; Q for
+        play_turn. None if there is none."""
+        if C.N <= 6:
+            return None
+        tool, a0, arm = self._tool(q0[5]), self._arm_of(q0), self._arm
+        low = lambda a: float(self.hand_points(self._pack(a, q0[5]))[:, 2].min())
+        rng, ends = np.random.default_rng(0), []
+        starts = [a0, self._arm_of(self.seed(P[-1]))] + list(rng.uniform(arm.lo, arm.hi, (TURN_STARTS, C.N)))
+        for b in starts:
+            a, ep, er = self._ik(P[-1], Rs[-1], b, tool, 150)
+            if ep > 0.002 or er > 0.02 or any(np.abs(a - e[2]).max() < 0.05 for e in ends):
+                continue
+            h = low(a)
+            if h >= free and np.minimum(a - arm.lo, arm.hi - a).min() > 0.05:
+                ends.append((float(np.abs(a - a0).max()), h, a))
+        for _, h, a in sorted(ends, key=lambda e: e[0]):                 # the least change of the arm first
+            Q, ok = [a], True
+            for p, R in zip(P[-2::-1], Rs[-2::-1]):
+                b, ep, er = self._ik(p, R, Q[-1], tool, drift=0.0)
+                if ep > 0.002 or er > 0.02 or np.abs(b - Q[-1]).max() > TURN_STEP or np.minimum(b - arm.lo, arm.hi - b).min() < 0.02:
+                    ok = False
+                    break
+                Q.append(b)
+            if not ok:
+                continue
+            Q = np.array(Q[::-1])
+            if min(low(b) for b in Q[::6]) < 0.01:
+                continue
+            way = [a0]                                                   # only the elbow moves, from here to where the path begins
+            for u in np.linspace(0, 1, 41)[1:]:
+                b, ep, er = self._ik(P[0], Rs[0], (1 - u) * a0 + u * Q[0], tool, drift=0.0)
+                if ep > 0.002 or er > 0.02 or np.abs(b - way[-1]).max() > TURN_STEP:
+                    ok = False
+                    break
+                way.append(b)
+            if ok and np.abs(way[-1] - Q[0]).max() < 0.05:
+                return np.array(way), Q, h
+        return None
+
+    def play_turn(self, t, Q):
+        """Drive the arm joints Q at times t (s from now), at rest at both ends; slower where a joint would be too fast."""
+        t, k = np.unique(np.asarray(t, float), return_index=True)
+        Q, e = np.asarray(Q)[k], self._end()
+        n = self._n(t[-1])
+        self._budget(n * self._arm.ctrl_dt)
+        A = CubicSpline(t, Q)(np.linspace(0, t[-1], n + 1)[1:])
+        A = A + (e[:C.N] - Q[0]) * (1 - min_jerk(np.linspace(0, 1, n + 1)[1:]))[:, None]
+        self._add(np.c_[A, np.full(n, e[C.N])])
 
     def reach(self, p, R, q0, loose=False):
         """As the contract; if the search from q0 gets stuck at a joint's end, it also starts with the elbow elsewhere."""

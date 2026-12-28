@@ -38,6 +38,8 @@ def _noslip():
 
 
 def use_robot(name, lib='stock'):
+    if lib == 'changed7':                              # lib_changed7/lib5: change 12 (PLAN amendment 15)
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed7'))
     if lib == 'changed6':                              # lib_changed6/lib5: change 11 (PLAN amendment 14)
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed6'))
     if lib == 'changed5':                              # lib_changed5/lib5: change 10 (PLAN amendment 10)
@@ -74,7 +76,7 @@ def use_robot(name, lib='stock'):
             raise ValueError(f'{name} must be a joint vector of {getattr(mod, 'NQ', 7)} numbers; got {np.shape(q)}')
         return a
     r2.joints = joints
-    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room', 'grip_limit', 'push_until'}   # more calls in the contract (arms with a spare joint)
+    h1.API_NAMES = h1.API_NAMES | {'postures', 'take_posture', 'room', 'grip_limit', 'push_until', 'plan_turn', 'play_turn'}   # more calls in the contract (arms with a spare joint)
     for h in (h1, h4):
         h.start_sim, h.Robot, h.HOME = mod.start_sim, mod.ROBOT, mod.home_vector()
 
@@ -102,7 +104,7 @@ def main():
     ap.add_argument('--robot', required=True)
     ap.add_argument('--task', required=True)
     ap.add_argument('--program')
-    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3', 'changed4', 'changed5', 'changed6'), default='stock')
+    ap.add_argument('--lib', choices=('stock', 'changed', 'changed2', 'changed3', 'changed4', 'changed5', 'changed6', 'changed7'), default='stock')
     ap.add_argument('--n', type=int, default=20)
     ap.add_argument('--seed0', type=int, required=True)
     ap.add_argument('--workers', type=int, default=4)
