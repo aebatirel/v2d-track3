@@ -46,11 +46,46 @@ Measured in simulation, scored with the true positions after the run. "Soldered"
 In the first set all seams were soldered, but the arm then took the dark front edge of the panel for a fifth seam and went there (panel 2 even pressed the iron down beside it). Two changes: only lines that lie on
 the metal count, checked with the depth picture, and a touch-down that meets nothing is given up. `results/dev2/` is the same four panels again; panels 5-8 were run only after that.
 
+## The rough cart (same day, second request)
+Owner's request: "can we make the cart bump and with noise like not perfect shake here and there abit like a real cart".
+
+**What shakes it** (`shake.py`, and `shake=True` in `scene.py`; drawn from the panel's number, neither controller is told):
+- *Wheels and floor:* solid rubber wheels that give 3-4 mm under the load, a rough floor (0.6 mm rms, with chips of 1-2.5 mm), strips 2.5-3.5 mm high and three cables lying askew across the lane.
+- *Drive:* the wheel speed wanders by 16 %, ripples by 12 % with the motor, and every nine seconds or so one or both sides stick for 0.2-0.45 s and then jump.
+- *Knocks:* every twelve seconds or so something bumps into the cart, 10-24 N s, about what a person walking into it gives.
+- *Lamp:* it now stands on a springy mast, so the shake can be seen.
+- *Arm:* a joint command now takes effect 24 ms late, as users of real UR arms report (24-30 ms). The first film had no such delay.
+
+These numbers are my estimates of a rough shop floor, not measurements of a real cart.
+
+**Two arms on the same cart.** Arm 1 is the arm of the first film, unchanged: camera only, ten pictures a second, each 60 ms old. Arm 2 (`arm2.py`) has one more sensor of its own, an accelerometer and gyro in its foot. The camera
+says where the metal is, exactly but late; the motion sensor says how the foot has moved since. The cart still sends nothing.
+
+### Result, four new panels, run once with each arm
+RESULT_TABLE
+
+### What was learnt on the way
+- **The arm shakes the cart.** With 20 kg of arm on 125 kg of cart, a sideways wiggle of the arm at the cart's own rocking frequency (4.8 Hz) moves the cart by 70 % of that wiggle (`ident.py`). An arm that corrects every quick
+  movement therefore rocks itself up until it trembles. So arm 2 cancels slow shaking (bumps, uneven drive, sticking wheels) and lets rocking above some 5 Hz through (`design.py`). After a knock the tip wobbles for about a second.
+- **MuJoCo's accelerometer misleads here.** It reports the acceleration before the implicit integrator damps it; with this arm's stiff servos the belief of the place was off by 3-20 mm. `shake.Imu` uses the change of the real speed
+  instead: 0.1-0.2 mm.
+- **At the panel's edge the floor looked like metal.** In the first full runs all four seams were soldered, but then the plane fit jumped to the floor and the controller failed (`results/rough/dev_crashed/`). Now only points near the
+  known metal count, and one picture may move the belief by 4 mm at most.
+- My first tyres (46 kN/m) sagged 8 mm, like flat bicycle tyres, and were replaced by 110 kN/m before the final design. The very first comparison (`results/rough/arm1_first50s_*`) still used them.
+- Feedforward from the base's motion is the published way: [tracked rescue robots](https://arxiv.org/abs/2604.08292), [IMU on a boom lift](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12654313). Command delay:
+  [UR forum](https://forum.universal-robots.com/t/reduce-delay-time-of-servoj-command-lookahead-time/15916), [ROS list](https://groups.google.com/g/swri-ros-pkg-dev/c/Zyi0FfBVSLA).
+
+**Not covered:** pictures are never blurred by the shake; the arm's own joints and the panel do not flex; the cart never slips away sideways or stops.
+
 ## Run it
 ```bash
 bash runs.sh <out dir> "5 6 7 8" --save_views      # four panels side by side, about 7 minutes
 bash film.sh <out dir>/5 5 film.mp4                # the film of panel 5
 python3 blind.py <out dir>/5                       # the arm that does not look
+bash runs.sh <out dir> "9 10 11 12" --shake 1 --arm 2 --save_views      # the rough cart (--arm 1: the arm of the first film)
+FILM=film2.py bash film.sh <out dir>/9 9 film.mp4
+python3 stats.py <out dir>/9                       # shake beside error
+python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
 python3 check_map.py                               # is the drawn seam where the scoring thinks it is
 ```
 Needs MuJoCo, OpenCV, SciPy, ffmpeg and MuJoCo Menagerie (commit 0b8773a) at `/home/user/google-deepmind/mujoco_menagerie`. Measured with the code of commit 23f777de; mp4 files are not in git.
