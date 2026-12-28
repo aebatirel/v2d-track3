@@ -30,7 +30,7 @@ while x < END:
     T.append(x)
     sp.append(v)
     x += v / FPS
-T, sp = np.r_[T, np.full(45, END)], np.r_[sp, np.full(45, 0.0)]
+T, sp = np.r_[T, np.full(75, END)], np.r_[sp, np.full(75, 0.0)]
 bt = np.array([t[np.searchsorted(NB, i + 1)] if i < NB[-1] else END for i in range(len(B))])              # when each bead was laid
 frames = np.array_split(np.arange(len(T)), parts)[part]
 rm, rs = mujoco.Renderer(m, MH, MW, max_geom=9000), mujoco.Renderer(m, SH, SW, max_geom=9000)
@@ -38,7 +38,7 @@ eye = cv2.VideoCapture(f'{run}/eye.avi')
 eye_i, eye_im = -1, None
 
 
-def beads(sc, now):
+def beads(sc, now, r=.0024):
     n = int(np.searchsorted(bt, now, 'right'))
     for a, b, tb in zip(B[:n - 1], B[1:n], bt[1:n]):
         if b[2] or sc.ngeom >= sc.maxgeom:
@@ -47,7 +47,7 @@ def beads(sc, now):
         h = np.exp(-(now - tb) / 1.2)                                                            # drawn: it glows, then turns silver
         c = (1 - h) * np.array([.72, .74, .77]) + h * np.array([1., .50, .15])
         mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3), np.zeros(3), np.eye(3).ravel(), np.array([*c, 1], np.float32))
-        mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, .0024, np.array([a[0], a[1], scene.TOP - .0006]), np.array([b[0], b[1], scene.TOP - .0006]))
+        mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, r, np.array([a[0], a[1], scene.TOP - .0006]), np.array([b[0], b[1], scene.TOP - .0006]))
         g.specular, g.shininess, g.emission = .8, .7, .7 * h
         sc.ngeom += 1
 
@@ -83,7 +83,7 @@ def ease(u):
     return u * u * (3 - 2 * u)
 
 
-KEY = [(0.0, 3.0, 142, -24), (.12, 2.25, 134, -31), (.34, 2.1, 112, -36), (.56, 2.0, 68, -35), (.76, 2.2, 122, -33), (.90, 2.6, 118, -34), (1.0, 3.9, 92, -46)]     # share of the film, distance, azimuth, elevation
+KEY = [(0.0, 3.0, 142, -24), (.12, 2.25, 134, -31), (.34, 2.1, 112, -36), (.56, 2.0, 68, -35), (.76, 2.2, 122, -33), (.90, 2.6, 118, -34), (.965, 3.5, 92, -50), (1.0, 3.5, 92, -50)]     # share of the film, distance, azimuth, elevation
 KX = np.array([k[0] for k in KEY])
 SAY = {'start': 'waiting', 'search': 'looking for an open seam', 'approach': 'seam found: going to its start', 'touch': 'touching down, heating', 'solder': 'soldering along the seam', 'lift': 'seam finished: lifting',
        'finished': 'no open seam left'}
@@ -109,11 +109,11 @@ for f in frames:
     k = np.clip(np.searchsorted(KX, s, 'right') - 1, 0, len(KEY) - 2)
     u = ease((s - KX[k]) / (KX[k + 1] - KX[k]))
     dist, az, el = [(1 - u) * a + u * b for a, b in zip(KEY[k][1:], KEY[k + 1][1:])]
-    w = ease((s - .87) / .11)
+    w = ease((s - .87) / .09)
     look = (1 - w) * np.array([base[0] + .12, -.24, .62]) + w * np.array([1.65, -.05, .62])
     m.stat.center[:] = [look[0], -.3, .4]
     rm.update_scene(d, camera(look, dist, az, el))
-    beads(rm.scene, now)
+    beads(rm.scene, now, .0036)
     smoke(rm.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4)
     pic[:MH, :MW] = rm.render()[..., ::-1]
     # what the arm sees

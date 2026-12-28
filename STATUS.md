@@ -1,6 +1,12 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-28 11:10 UTC: mobile UR arm that finds and solders seams (owner's request, simulation film)
+- `docs/research/mobile-solder-2026-12-28/README.md`: a UR5e on a driving cart, two controllers that exchange nothing. The cart only follows its programmed ideal speed (14.9 mm/s, worked out from the drawing); the arm finds
+  the seams with its own wrist camera, follows them and makes up for the cart's motion.
+- [M] New panels 5-8, run once: 16 of 16 seams finished, 99.85-100 % of the length, tip error median 0.25 mm, 95 % 0.53 mm, largest 3.33 mm at a corner. Without looking the arm would be 55-71 mm off at the end (computed).
+- **Not simulated: heat, solder flow, joint quality** (the solder in the film is drawn). Film made with `film.sh`; mp4 not in git.
+
 ## 2026-12-27 12:03 UTC: retry option done and measured (owner's request, 2026-12-27)
 - Request: "when failed we need a retry mechanism like a continous work we need to make this as an option". **Off by default**, how to use it: `docs/research/vlm-orchestrator-2026-12-22/RETRY.md`; report:
   `results/README.md` there, last section.

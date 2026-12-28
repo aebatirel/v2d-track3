@@ -101,7 +101,7 @@ def build(layout=1, bumps=True):
             m.textures[T] = texture
         if rep:
             m.texrepeat = rep
-    tex('panel', panel_picture(S, layout or 0))                            # MuJoCo: first row of the data = high y (checked: tests.py)
+    tex('panel', panel_picture(S, layout or 0))                            # MuJoCo: first row of the data = high y (checked: check_map.py)
     mat('panel', texture='panel', spec_=.12, shin=.2)
     g = np.random.default_rng(7)
     fl = np.clip(118 + 5 * cv2.resize(g.standard_normal((64, 64)).astype(np.float32), (512, 512)) + 2.5 * g.standard_normal((512, 512)), 0, 255)

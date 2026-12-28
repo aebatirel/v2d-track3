@@ -6760,3 +6760,11 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `docs/research/mobile-solder-2026-12-28/`: `scene.py` (UR5e from MuJoCo Menagerie 0b8773a on a cart with four driven wheels, 4.2 m panel, four seams: zigzag, wave, steps, arches), `cart.py` (own controller: speed
   programme, wheel encoders, gyro), `arm.py` (own controller: wrist camera, encoders, spring of the iron), `sim.py` (runs both, passes nothing between them), `film.py`.
 - First test (layout 1, 14 s): the arm finds the first seam by itself and follows it, 0.27 mm median error. Four full runs (layouts 1-4) under way in the scratchpad.
+
+## 2026-12-28 11:08 UTC — Mobile soldering: measured, film rendering
+- Commands: `bash runs.sh <scratch>/ms/dev "1 2 3 4"` (first set), the same into `ms/dev2` after the fix, `ms/fresh "5 6 7 8" --save_views` once. Machine: this cloud container, 4 CPUs, no GPU, no cost. Code: 23f777de for
+  dev2 and fresh (the first set ran on the uncommitted state before the fix). Scores in `docs/research/mobile-solder-2026-12-28/results/`.
+- Fault in the first set: after the fourth seam the arm took the dark front edge of the panel for a seam (all 4 panels). Fixed: only lines on the metal count (depth picture), a touch-down that meets nothing is given up.
+- Result, new panels 5-8, run once: 16 of 16 seams found and finished, 99.85-100 % of the length soldered (tip within 1.5 mm), error median 0.25 mm, 95 % 0.53, largest 3.33 at a corner; the cart drifts 56-68 mm sideways
+  meanwhile. An arm that trusted the cart's programme without looking would be 16-22 mm off typically, 55-71 mm at the end (computed).
+- Not simulated: heat, solder flow, joint quality. Film from panel 5 (new), rendered with `film.sh`; mp4 not in git.

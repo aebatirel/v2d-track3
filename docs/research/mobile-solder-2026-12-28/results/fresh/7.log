@@ -1,0 +1,23 @@
+   0.00 s   -> start  seams done 0
+   1.00 s  start -> search  seams done 0
+   1.26 s  search -> approach  seams done 0
+   2.58 s  approach -> touch  seams done 0
+   3.58 s  touch -> solder  seams done 0
+  48.02 s  solder -> lift  seams done 1
+  48.56 s  lift -> search  seams done 1
+  48.82 s  search -> approach  seams done 1
+  50.50 s  approach -> touch  seams done 1
+  51.50 s  touch -> solder  seams done 1
+  99.50 s  solder -> lift  seams done 2
+ 100.03 s  lift -> search  seams done 2
+ 100.29 s  search -> approach  seams done 2
+ 101.82 s  approach -> touch  seams done 2
+ 102.83 s  touch -> solder  seams done 2
+ 153.22 s  solder -> lift  seams done 3
+ 153.75 s  lift -> search  seams done 3
+ 154.01 s  search -> approach  seams done 3
+ 155.38 s  approach -> touch  seams done 3
+ 156.38 s  touch -> solder  seams done 3
+ 190.66 s  solder -> lift  seams done 4
+ 191.20 s  lift -> search  seams done 4
+ 200.20 s  search -> finished  seams done 4
