@@ -6909,3 +6909,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - `FILM=film3.py bash film.sh <scratch>/li/test2/17 17 harsh_light.mp4`: 72 s, 1920x1080, 34.6 MB, about 15 minutes to draw; not in git, can be made again from a run with `--save_views`. Looked through: flash, knocks, pauses, laser ring, end of the panel.
 - Nothing is running, nothing is rented.
 
+## 2026-12-28 21:24 UTC — Message from the other session (branch claude/embodiments-ur5e, 7d4ff45), reported by it, not checked here
+- Driverstand fixed at the second gate (the first failed): Franka 40/40 fresh scenes, worst push 25 N; all 14 tasks 319/320. For library v6 it advises `lib_changed8` instead of `lib_changed6` (its change 11 alone made the bridge worse, change 13 corrects that). Nothing taken over into the libraries here.
+
