@@ -6840,3 +6840,18 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   first where it has seen enough. That alone ended panel 1 too early at 15 s (smoke makes the seam fainter for the camera while the laser saw it well), so: the seam is judged against its surroundings, and a groove counts if either sense has seen it.
 - After that, first 34 s of panels 1-4: error median 0.19-0.22, 95 % 0.50-0.70, max 1.8 mm; beside the seam 0.7-1.8 % of the time.
 
+## 2026-12-28 18:51 UTC — Arm 3: panels 1-4 complete with all senses; then the cases with senses missing
+- Full runs (`bash runs.sh <scratch>/li/full5 "1 2 3 4" --arm 3 --shake 1 --light 1`, code of the commit "a groove counts if either sense sees it"; `results/light/arm3_dev_fifth/`): 16/16 seams, 99.76 % of 14.0 m soldered, 99.33 % within 1 mm, error 0.22 / 0.87 (95 %) / 2.06 (99 %) mm, max 40 mm (panel 1,
+  after a flash of 6 s), beside the seam 33 of 868 s, 157 pauses, 243 s.
+- Run 4 of panels 1-4 was stopped by me after 45 s (panel 1 ended its seam too early); no score.
+- With senses missing it failed at first (dev panels, `--off laser`, `--off imu`, `--blind 14 10`, and lights with a flash of 4-5 s near the start: `--light_seed 125, 140, 153`): after the blackout the arm swung by up to 30 mm, or ran away by metres without the laser. Causes, found by keeping the pictures and
+  repeating the comparison offline:
+  1. the jump back to the right place was taken for a speed;
+  2. the grey-level difference refused right places after a flash (other light, smoke, new solder is bright). Likeness separates them: 0.65-0.94 at right places, 0.14-0.30 at wrong ones; accepted from 0.62 if no other place comes within 87 %;
+  3. three half-dazzled pictures a few mm out of place spoilt the map: such pictures now tell the place but are not drawn;
+  4. speed and turning error kept for the blackout came from its last, disturbed moment: now the middle slope of the last 50 good pictures;
+  5. without laser and depth picture the believed height over the metal drifted, which shifts everything the camera sees by a centimetre: now height and tilt fall back to their usual values. This was the main one.
+  6. after a new map the old plan was still soldered, 21 mm beside the seam: now up and search again.
+- After that: flash of 5 s with all senses: belief within about 2 mm during it, tip within 0.5 mm of the seam. Camera white for 10 s: the laser alone holds the tip within 0.4 mm. Camera and motion sensor off for 10 s, laser on: back on the seam. Camera AND laser off for 10 s: lost by 138 mm, new map, goes on by itself.
+- Arms 1 and 2 after all hooks in `arm.py`: identical to commit 7dcc0b0c (largest difference of the tip 0.000000 mm over 800 and 900 records).
+
