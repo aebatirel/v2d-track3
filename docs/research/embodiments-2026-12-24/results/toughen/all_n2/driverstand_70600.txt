@@ -1,0 +1,10 @@
+{"task": "driverstand", "seed": 70600, "ok": true, "failure": null, "error": null, "peak": 28.9, "peak50": 15.8, "over20_s": 0.03, "top": [[9.78, 28, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70601, "ok": true, "failure": null, "error": null, "peak": 29.4, "peak50": 19.5, "over20_s": 0.08, "top": [[9.85, 29, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70602, "ok": true, "failure": null, "error": null, "peak": 8.2, "peak50": 2.1, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70603, "ok": true, "failure": null, "error": null, "peak": 27.7, "peak50": 22.5, "over20_s": 0.06, "top": [[9.6, 27, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70604, "ok": true, "failure": null, "error": null, "peak": 28.9, "peak50": 23.4, "over20_s": 0.13, "top": [[13.68, 28, "right_finger-driver", "step:let it down"], [11.82, 28, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70605, "ok": true, "failure": null, "error": null, "peak": 27.9, "peak50": 24.3, "over20_s": 0.44, "top": [[14.03, 27, "left_finger-driver", "step:let it down"], [15.98, 27, "left_finger-driver", "step:let it down"], [17.72, 25, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70606, "ok": true, "failure": null, "error": null, "peak": 26.7, "peak50": 21.9, "over20_s": 0.12, "top": [[13.17, 26, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70607, "ok": true, "failure": null, "error": null, "peak": 61.9, "peak50": 32.2, "over20_s": 0.41, "top": [[2.02, 61, "stand-hand", "step:pick"], [3.48, 34, "stand-hand", "step:pick"], [4.27, 31, "stand-hand", "step:pick"]]}
+{"task": "driverstand", "seed": 70608, "ok": true, "failure": null, "error": null, "peak": 28.5, "peak50": 20.6, "over20_s": 0.09, "top": [[9.79, 28, "left_finger-driver", "step:let it down"], [11.39, 23, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70609, "ok": true, "failure": null, "error": null, "peak": 19.9, "peak50": 13.6, "over20_s": 0.0, "top": []}

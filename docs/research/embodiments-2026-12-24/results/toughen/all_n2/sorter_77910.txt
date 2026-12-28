@@ -1,0 +1,10 @@
+{"task": "sorter", "seed": 77910, "ok": true, "failure": null, "error": null, "peak": 32.2, "peak50": 29.9, "over20_s": 0.16, "top": [[7.52, 32, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77911, "ok": true, "failure": null, "error": null, "peak": 30.2, "peak50": 21.3, "over20_s": 0.04, "top": [[6.34, 30, "right_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77912, "ok": true, "failure": null, "error": null, "peak": 36.9, "peak50": 29.2, "over20_s": 0.32, "top": [[6.93, 36, "right_finger-cube", "held_look:True"], [15.12, 25, "cyl-right_finger", "held_look:True"]]}
+{"task": "sorter", "seed": 77913, "ok": true, "failure": null, "error": null, "peak": 30.3, "peak50": 19.1, "over20_s": 0.13, "top": [[15.73, 30, "right_finger-cube", "held_look:True"], [7.64, 21, "cyl-right_finger", "held_look:True"]]}
+{"task": "sorter", "seed": 77914, "ok": true, "failure": null, "error": null, "peak": 37.0, "peak50": 26.2, "over20_s": 0.13, "top": [[15.38, 37, "right_finger-cube", "held_look:True"], [5.9, 20, "cyl-left_finger", "held_look:True"]]}
+{"task": "sorter", "seed": 77915, "ok": true, "failure": null, "error": null, "peak": 24.2, "peak50": 18.7, "over20_s": 0.07, "top": [[16.0, 24, "left_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77916, "ok": true, "failure": null, "error": null, "peak": 24.5, "peak50": 12.8, "over20_s": 0.02, "top": [[7.08, 24, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77917, "ok": true, "failure": null, "error": null, "peak": 21.5, "peak50": 17.6, "over20_s": 0.02, "top": [[6.48, 21, "right_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77918, "ok": false, "failure": "perception", "error": null, "peak": 26.4, "peak50": 22.6, "over20_s": 0.3, "top": [[7.26, 26, "right_finger-cube", "held_look:True"], [7.84, 22, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77919, "ok": true, "failure": null, "error": null, "peak": 26.5, "peak50": 21.3, "over20_s": 0.09, "top": [[13.44, 26, "left_finger-cube", "held_look:"]]}

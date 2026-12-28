@@ -1,0 +1,10 @@
+{"task": "driverstand", "seed": 70600, "ok": true, "failure": null, "error": null, "peak": 29.3, "peak50": 19.3, "over20_s": 0.03, "top": [[9.66, 29, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70601, "ok": true, "failure": null, "error": null, "peak": 28.8, "peak50": 19.6, "over20_s": 0.1, "top": [[9.82, 28, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70602, "ok": true, "failure": null, "error": null, "peak": 1.9, "peak50": 1.5, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70603, "ok": true, "failure": null, "error": null, "peak": 18.3, "peak50": 13.6, "over20_s": 0.0, "top": []}
+{"task": "driverstand", "seed": 70604, "ok": true, "failure": null, "error": null, "peak": 26.2, "peak50": 20.8, "over20_s": 0.11, "top": [[14.14, 26, "right_finger-driver", "step:let it down"], [10.6, 24, "right_finger-driver", "step:let it down"], [17.6, 23, "right_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70605, "ok": true, "failure": null, "error": null, "peak": 23.8, "peak50": 17.8, "over20_s": 0.06, "top": [[13.12, 23, "left_finger-driver", "step:let it down"], [19.72, 23, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70606, "ok": true, "failure": null, "error": null, "peak": 22.4, "peak50": 16.0, "over20_s": 0.01, "top": [[13.06, 22, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70607, "ok": true, "failure": null, "error": null, "peak": 59.1, "peak50": 31.4, "over20_s": 0.41, "top": [[2.02, 59, "stand-hand", "step:pick"], [4.26, 32, "stand-hand", "step:pick"], [3.65, 30, "stand-hand", "step:pick"]]}
+{"task": "driverstand", "seed": 70608, "ok": true, "failure": null, "error": null, "peak": 20.2, "peak50": 14.7, "over20_s": 0.01, "top": [[11.31, 20, "left_finger-driver", "step:let it down"]]}
+{"task": "driverstand", "seed": 70609, "ok": true, "failure": null, "error": null, "peak": 20.7, "peak50": 11.0, "over20_s": 0.01, "top": [[8.46, 20, "left_finger-driver", "step:let it down"]]}

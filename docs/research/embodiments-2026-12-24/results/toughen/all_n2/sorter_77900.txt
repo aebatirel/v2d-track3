@@ -1,0 +1,10 @@
+{"task": "sorter", "seed": 77900, "ok": true, "failure": null, "error": null, "peak": 11.2, "peak50": 7.0, "over20_s": 0.0, "top": []}
+{"task": "sorter", "seed": 77901, "ok": true, "failure": null, "error": null, "peak": 28.3, "peak50": 23.2, "over20_s": 0.11, "top": [[16.45, 28, "cyl-right_finger", "held_look:True"], [8.32, 27, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77902, "ok": true, "failure": null, "error": null, "peak": 33.3, "peak50": 21.9, "over20_s": 0.22, "top": [[13.76, 33, "cyl-right_finger", "held_look:"], [14.56, 31, "cyl-right_finger", "held_look:"], [5.92, 29, "right_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77903, "ok": true, "failure": null, "error": null, "peak": 23.3, "peak50": 9.1, "over20_s": 0.02, "top": [[13.21, 23, "left_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77904, "ok": true, "failure": null, "error": null, "peak": 24.9, "peak50": 22.0, "over20_s": 0.04, "top": [[15.06, 24, "left_finger-cube", "held_look:True"]]}
+{"task": "sorter", "seed": 77905, "ok": false, "failure": "perception", "error": null, "peak": 31.4, "peak50": 31.0, "over20_s": 0.52, "top": [[8.47, 31, "cyl-right_finger", "held_look:"], [6.59, 26, "cyl-left_finger", "held_look:"], [7.66, 26, "cyl-right_finger", "held_look:"]]}
+{"task": "sorter", "seed": 77906, "ok": true, "failure": null, "error": null, "peak": 40.5, "peak50": 27.4, "over20_s": 0.11, "top": [[14.37, 40, "right_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77907, "ok": true, "failure": null, "error": null, "peak": 27.1, "peak50": 22.5, "over20_s": 0.3, "top": [[7.59, 27, "cyl-right_finger", "held_look:"], [6.42, 25, "cyl-right_finger", "held_look:"], [7.04, 24, "cyl-right_finger", "held_look:"]]}
+{"task": "sorter", "seed": 77908, "ok": true, "failure": null, "error": null, "peak": 25.6, "peak50": 22.6, "over20_s": 0.09, "top": [[6.0, 25, "left_finger-cube", "held_look:"]]}
+{"task": "sorter", "seed": 77909, "ok": true, "failure": null, "error": null, "peak": 27.0, "peak50": 21.5, "over20_s": 0.08, "top": [[6.89, 26, "right_finger-cube", "held_look:"]]}
