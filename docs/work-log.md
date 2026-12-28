@@ -6826,3 +6826,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   4. A seam half hidden by glare was begun in the middle and later soldered over twice. Now: the end of a seam is decided only within 10 mm of it (laser), gaps up to 26 mm are bridged, runs end at solder already laid.
 - After the fixes, first 32 s of panels 1-4: error median 0.19-0.23, 95 % 0.5-1.0 mm; 18 pauses, 17 of them at a knock or a jump of the wheels, 1.1-2.2 s each (one 3.6 s during a flash).
 
+## 2026-12-28 17:56 UTC — Arm 3, second full runs on panels 1-4: failed again, two more causes
+- `bash runs.sh <scratch>/li/full2 "1 2 3 4" --arm 3 --shake 1 --light 1 --save_views`, commit d829c87c. Panels 1, 2: two of four seams each, 64 and 67 % soldered, ended with an error after 197 s (`results/light/arm3_dev_second/`). Panels 3, 4: lost for good after flashes of 2.3
+  and 2.6 s (stopped by me, no score).
+- Cause 1: after a long flash the place found from the picture was more than 12 mm away, outside the search; the arm stayed blind for ever. Now `Eye3.where` compares the whole picture with the map, every shift up to 6 cm at once; likeness 0.70-0.91 at the right place in the three cases tried (panel 3).
+- Cause 2: the pauses (34-38 per run, 45-49 s, about a quarter of the time) leave the arm behind the cart: 586 mm on panel 1, out of its reach. 1.25 times the speed did not make up for it. Now the cart's programme is worked out for an arm 28 % slower (`--reserve 0.72`,
+  beforehand, from the drawing; still no word between the two), the arm works at 0.55-1.3 times its speed depending on where the tip is in its reach, and more than 25 cm behind it does not pause unless it cannot see. Price: the panel takes about 40 % longer.
+

@@ -48,14 +48,16 @@ def main():
     ap.add_argument('--save_views', action='store_true')
     ap.add_argument('--shake', type=float, default=0.0, help='0: the smooth cart of the first film. 1: the rough cart (shake.py); other numbers scale it')
     ap.add_argument('--arm', type=int, default=1, help='1: arm.py, camera only. 2: arm2.py, camera and motion sensor. 3: arm3.py, also a laser ring, pause and go back')
+    ap.add_argument('--reserve', type=float, default=None, help='the cart is programmed for an arm this much slower than it is, so that there is time for pauses (default: 1, for arm 3: 0.72)')
     ap.add_argument('--off', default='', help='test, arm 3: laser, imu, pause or several with commas: switched off for the whole run')
     ap.add_argument('--delay', type=int, default=12, help='rough cart only: steps of 2 ms from a joint command to the servo (UR users report 24-30 ms)')
     ap.add_argument('--light', type=float, default=0.0, help='harsh light (light.py): arc flashes, sparks, glare, smoke; 1 as described there, other numbers scale it')
     ap.add_argument('--blind', type=float, nargs='*', default=[], help='test: camera completely white from t for T seconds: t T t T ...')
     ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
     A = ap.parse_args()
+    A.reserve = A.reserve or (.72 if A.arm == 3 else 1.0)
     os.makedirs(A.out, exist_ok=True)
-    plan = ideal_speed(scene.seams(None), V_TIP)
+    plan = ideal_speed(scene.seams(None), V_TIP * A.reserve)
     spec, S = scene.build(A.layout, shake=A.shake > 0)
     spec.body('cart').pos[0] = plan['start'] - scene.ARM_ON_CART[0] + A.skip
     m = spec.compile()
@@ -186,7 +188,7 @@ def main():
     b = np.array([r['base'] for r in rec])
     rt = np.array([r['t'] for r in rec])
     mv = rt > 5
-    out = dict(layout=A.layout, shake=A.shake, light=A.light, blind=A.blind, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
+    out = dict(layout=A.layout, reserve=A.reserve, shake=A.shake, light=A.light, blind=A.blind, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
                seams_m=[round(scene.length(P), 3) for P in S], soldered_share=[round(c, 4) for c in cov], runs=len(arm.done),
                error_mm=dict(median=round(float(np.median(e)), 2), p95=round(float(np.percentile(e, 95)), 2), max=round(float(e.max()), 2)),
                tip_speed_mm_s=dict(median=round(float(np.median(dv)), 1), p5=round(float(np.percentile(dv, 5)), 1), p95=round(float(np.percentile(dv, 95)), 1)),
@@ -195,7 +197,7 @@ def main():
                reach_x_mm=[round(1000 * float(v)) for v in (min([r['tip'][0] - r['base'][0] for r in wk], default=0), max([r['tip'][0] - r['base'][0] for r in wk], default=0))])
     if A.arm == 3:
         P = [p for p in arm.pauses if p[4]]
-        out['pauses'] = dict(n=len(arm.pauses), why={w: sum(p[1] == w for p in arm.pauses) for w in sorted({p[1] for p in arm.pauses})}, seconds=round(sum(p[4] - p[0] for p in P), 1), pictures_refused=arm.eye.refused, bridged=arm.bridged, found_again=arm.eye.found, off=A.off)
+        out['pauses'] = dict(n=len(arm.pauses), why={w: sum(p[1] == w for p in arm.pauses) for w in sorted({p[1] for p in arm.pauses})}, seconds=round(sum(p[4] - p[0] for p in P), 1), pictures_refused=arm.eye.refused, bridged=arm.bridged, found_again=arm.eye.found, new_maps=arm.eye.new, off=A.off)
     json.dump(out, open(f'{A.out}/score.json', 'w'), indent=1)
     np.savez_compressed(f'{A.out}/run.npz', t=rt, q=np.array([r['q'] for r in rec]), state=np.array([r['state'] for r in rec]), tip=np.array([r['tip'] for r in rec]), err=np.array([r['err'] for r in rec]),
                         on=np.array([r['on'] for r in rec]), work=np.array([r['work'] for r in rec]), nb=np.array([r['nb'] for r in rec]), force=np.array([r['force'] for r in rec]), base=b,

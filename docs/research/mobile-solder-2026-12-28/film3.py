@@ -34,7 +34,7 @@ RIDE = np.linalg.norm(ride(Z)[:, :2], axis=1)                                   
 RIDE[t < 2] = 0
 # the pauses to be shown at real speed: the hardest ones, at least 14 s apart
 LI = Light(layout, size=float(json.load(open(f'{run}/score.json'))['light']))
-PA = [p for p in Z['pauses'] if np.isfinite(p[3]) and 6 < p[0] < END - 6]
+PA = [p for p in Z['pauses'] if np.isfinite(p[3]) and 6 < p[0] < END - 3]
 JOLT = []
 for p in sorted(PA, key=lambda p: -RIDE[(t > p[0] - .5) & (t < p[0] + .5)].max()):
     if all(abs(p[0] - q[0]) > 14 for q in JOLT) and p[3] - p[0] < 4 and len(JOLT) < 7:
@@ -205,8 +205,8 @@ for f in frames:
     arc = LI.arc(now)
     fl = np.random.default_rng(f).uniform(.35, 1.0) if arc else 0.0
     rm.update_scene(d, camera(look, dist, az, el))
-    beads(rm.scene, now, .0036)
-    smoke(rm.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4)
+    beads(rm.scene, now, .0036 if cl <= .5 else .0022)
+    smoke(rm.scene, now, tip, cl <= .5 and state in ('solder', 'touch') and Z['force'][i] > .4)
     if state not in ('start', 'finished') and tip[2] < scene.TOP + .03:
         ring(rm.scene, tip)
     if state in ('solder', 'touch') and Z['force'][i] > .4:
@@ -226,9 +226,9 @@ for f in frames:
             arrow(rm.scene, p, e)
         if t0 - .1 <= now < t0 + 1.2:
             say = 'KNOCK'
-    for t0, side in rough.hitches:
+    for t0, wheels in rough.hitches:
         if t0 <= now < t0 + 1.0 and not say:
-            say = 'WHEELS STICK, THEN JUMP' if len(side) == 2 else 'ONE SIDE STICKS, THEN JUMPS'
+            say = 'WHEELS STICK, THEN JUMP' if len(wheels) == 2 else 'ONE SIDE STICKS, THEN JUMPS'
     big = rm.render()[..., ::-1]
     if arc:                                                                                    # the flash: everything brighter and bluish, and a glow around the arc itself
         big = big.astype(np.float32) * (1 + .55 * fl) + np.array([70, 55, 45]) * fl

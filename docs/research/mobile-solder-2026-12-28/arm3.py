@@ -9,7 +9,7 @@ from collections import deque
 import cv2
 import numpy as np
 
-from arm import C2, LX, LY, OX, OY, PUSH, Eye, rot
+from arm import C1, C2, LX, LY, OX, OY, PUSH, Eye, rot
 from arm2 import G0, ArmController2, gains
 from laser import GROOVE, N, RISE, SEEN, aim
 
@@ -21,7 +21,7 @@ class Eye3(Eye):
         self.usable, self.level, self.refused, self.t, self.t_ok, self.n_ok, self.found = 0.0, None, 0, 0.0, 0.0, 0, 0
         self.check = lambda d: True
         self.camoff = np.zeros(2)                                                                # camera beside the laser, in B
-        self.patience = False
+        self.patience, self.near0, self.new, self.lost_px = False, None, 0, None
         self.fits, self.taken = deque(maxlen=40), True                                           # how well the last good pictures matched the map (grey levels)
 
     def look(self, rgb, depth, q, pose):
@@ -47,18 +47,22 @@ class Eye3(Eye):
         self.tries = [None]
         out = super().look(im, depth, q, self.pose0)
         if not self.taken and self.fit > 1.6 * self.usual() and self.t - self.t_ok > .25:          # lost its place while it was blind: look around, nearest places first
-            for r, k in ((.004, 6), (.008, 8), (.012, 10)):
-                for a in 2 * np.pi * np.arange(k) / k:
-                    if plane is not None:
-                        self.plane = plane.copy()
-                    out = super().look(im, depth, q, self.pose0 + np.array([r * np.cos(a), r * np.sin(a), 0]))
-                    if self.taken:
-                        break
-                if self.taken:
-                    self.found += 1
-                    break
+            self.plane = plane.copy()
+            x, peak = self.where(im, q, self.pose0, ok)
+            self.lost_px = (self.t, peak, *(1000 * (x - self.pose0[:2])))
+            if peak > .25:
+                self.near0 = np.r_[x, self.pose0[2]]
+                out = super().look(im, depth, q, self.near0)
+                self.near0 = None
+            if self.taken:
+                self.found += 1
             else:
                 self.refused += 1
+                if self.t - self.t_ok > 5.0 and self.usable > .6 and self.clean:                  # nothing fits for seconds although the picture is good: begin a new map where the arm believes to be
+                    for A in (self.grey, self.gn, self.seam, self.sn, self.las, self.lasn):
+                        A[:] = 0
+                    self.t_ok, self.n_ok, self.new = self.t, 0, self.new + 1
+                    self.fits.clear()
         elif not self.taken:
             self.refused += 1
         out = (out[0] if self.taken else self.pose0) - o, out[1]
@@ -66,6 +70,35 @@ class Eye3(Eye):
         if not self.taken:
             self.plane = plane
         return out
+
+    def where(self, im, q, pose, ok, far=.06):
+        """Lost: the whole picture against the map, every shift up to 6 cm at once (correlation of the parts both have seen). Returns the best place and how alike they are there (1: the same)."""
+        _, _, cp, cR = self.own.fk(q)
+        c = np.array(pose[:2]) + rot(pose[2]) @ cp[:2]
+        m = int(far / C1)
+        ny, nx = 320, 400
+        i0, j0 = max(int((c[1] - .16 - OY) / C1), m), max(int((c[0] - .20 - OX) / C1), m)
+        Hm = self._to_pixel(pose, cp, cR, C1, i0, j0)
+        g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32), (0, 0), 1.0)
+        a, ma = self._warp(g, Hm, (nx, ny)), self._warp(ok.astype(np.uint8), Hm, (nx, ny), True) > 0
+        sl = np.s_[i0 - m:i0 + ny + m, j0 - m:j0 + nx + m]
+        b, mb = self.grey[sl], self.gn[sl] >= 1
+
+        def flat(x, k):                                                                          # only the pattern, not the brightness; nothing where nothing was seen
+            f = k.astype(np.float32)
+            y = np.where(k, x, 0) - cv2.GaussianBlur(np.where(k, x, 0).astype(np.float32), (0, 0), 9) / np.maximum(cv2.GaussianBlur(f, (0, 0), 9), 1e-3)
+            k = cv2.erode(k.astype(np.uint8), np.ones((9, 9), np.uint8), borderValue=0)
+            return np.clip(y, -40, 40) * k, k.astype(np.float32)
+        a, ma = flat(a, ma)
+        b, mb = flat(b, mb)
+        S = (cv2.getOptimalDFTSize(b.shape[0]), cv2.getOptimalDFTSize(b.shape[1]))
+        A, MA, A2 = (np.conj(np.fft.rfft2(x, S)) for x in (a, ma, a * a))
+        B, MB, B2 = (np.fft.rfft2(x, S) for x in (b, mb, b * b))
+        cut = np.s_[:b.shape[0] - ny + 1, :b.shape[1] - nx + 1]
+        ab, aa, bb, n = (np.fft.irfft2(x, S)[cut] for x in (A * B, A2 * MB, MA * B2, MA * MB))
+        r = np.where(n > 15000, ab / np.sqrt(np.maximum(aa * bb, 1.0)), 0)
+        i, j = np.unravel_index(int(np.argmax(r)), r.shape)
+        return np.array([pose[0] + (j - m) * C1, pose[1] + (i - m) * C1]), float(r[i, j])
 
     def usual(self):
         return float(np.median(self.fits)) if len(self.fits) >= 20 else 99.0
@@ -77,7 +110,7 @@ class Eye3(Eye):
         if fit is None:                                                                          # nothing to compare with yet
             self.taken = self.n_ok < 5
             return self.taken
-        d, u = pose - self.pose0, self.usual()
+        d, u = pose - (self.pose0 if self.near0 is None else self.near0), self.usual()
         young = max(0.0, 1 - self.n_ok / 25)                                                     # at first the arm knows its place less well
         lim = .0025 + .008 * young + .004 * min(1.0, self.t - self.t_ok)
         near = bool(np.abs(d[:2]).max() < lim and abs(d[2]) < 4 * lim)
@@ -122,7 +155,8 @@ class ArmController3(ArmController2):
     JOLT, OFF, BLIND = 1.6, .0010, .5                                # when to pause: m/s2 of the foot, m off the line, s without any sight of the seam
     CALM, QUIET, REST = .5, .0005, .20                               # when to go on: m/s2, m, s
     BACK, HOVER = .006, .007                                          # m: how far before the spot to start again, how high the iron waits
-    MID, SPAN = .13, .35                                              # m: where the arm likes to work; behind it a little faster, ahead of it a little slower
+    MID, SPAN, SLOW, FAST = .13, .35, .55, 1.30                       # m: where the arm likes to work; behind it faster, ahead of it slower: so it makes up for its pauses without a word to the cart
+    LATE = -.25                                                       # m: this far behind, there is no time for pauses any more
     PAUSE = True
 
     def __init__(self, v_tip=0.020):
@@ -381,14 +415,14 @@ class ArmController3(ArmController2):
             self.careful, self.met = -1.0, False
             self.way.clear()
         if st == 'solder':
-            self.v = self.v0 * float(np.clip(1 + (self.MID - self.tipB[0]) / self.SPAN, .85, 1.25)) * self._corner() * (.6 if self.s < self.careful else 1.0)
+            self.v = self.v0 * float(np.clip(1 + (self.MID - self.tipB[0]) / self.SPAN, self.SLOW, self.FAST)) * self._corner() * (.6 if self.s < self.careful else 1.0)
             if self.off < .0006:
                 self.way.append((t, self.s))
             if abs(self.push - PUSH) < .001:
                 self.h_work = self.h if self.h_work is None else self.h_work + .02 * (self.h - self.h_work)
             if self.PAUSE and age > .25:
                 why = 'knock' if self.shake > self.JOLT else 'off the line' if self.off > self.OFF else 'cannot see' if self.sight() > self.BLIND else ''
-                if why:
+                if why and (self.tipB[0] > self.LATE or why == 'cannot see'):
                     self._pause(why)
                     st, age = 'hold', 0.0
         if st == 'hold':
