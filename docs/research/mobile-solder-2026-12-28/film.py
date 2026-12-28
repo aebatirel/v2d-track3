@@ -32,6 +32,8 @@ while x < END:
     x += v / FPS
 T, sp = np.r_[T, np.full(75, END)], np.r_[sp, np.full(75, 0.0)]
 bt = np.array([t[np.searchsorted(NB, i + 1)] if i < NB[-1] else END for i in range(len(B))])              # when each bead was laid
+JOIN, BREAKS = 5, np.nonzero(B[:, 2])[0]
+BREAKS = BREAKS[BREAKS > 0]
 frames = np.array_split(np.arange(len(T)), parts)[part]
 rm, rs = mujoco.Renderer(m, MH, MW, max_geom=9000), mujoco.Renderer(m, SH, SW, max_geom=9000)
 eye = cv2.VideoCapture(f'{run}/eye.avi')
@@ -39,9 +41,11 @@ eye_i, eye_im = -1, None
 
 
 def beads(sc, now, r=.0024):
-    n = int(np.searchsorted(bt, now, 'right'))
-    for a, b, tb in zip(B[:n - 1], B[1:n], bt[1:n]):
-        if b[2] or sc.ngeom >= sc.maxgeom:
+    n, old = int(np.searchsorted(bt, now, 'right')), int(np.searchsorted(bt, now - 8, 'right')) // JOIN * JOIN
+    P = np.r_[np.arange(0, old, JOIN), np.arange(old, n)]                                        # cold solder in longer pieces (about 2 mm): far fewer to draw
+    P = np.unique(np.r_[P, BREAKS[BREAKS < n], BREAKS[BREAKS < n] - 1])
+    for a, b, tb in zip(B[P[:-1]], B[P[1:]], bt[P[1:]]):
+        if b[2]:
             continue
         g = sc.geoms[sc.ngeom]
         h = np.exp(-(now - tb) / 1.2)                                                            # drawn: it glows, then turns silver

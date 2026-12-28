@@ -6768,3 +6768,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Result, new panels 5-8, run once: 16 of 16 seams found and finished, 99.85-100 % of the length soldered (tip within 1.5 mm), error median 0.25 mm, 95 % 0.53, largest 3.33 at a corner; the cart drifts 56-68 mm sideways
   meanwhile. An arm that trusted the cart's programme without looking would be 16-22 mm off typically, 55-71 mm at the end (computed).
 - Not simulated: heat, solder flow, joint quality. Film from panel 5 (new), rendered with `film.sh`; mp4 not in git.
+
+## 2026-12-28 11:25 UTC — Mobile soldering: film sent
+- 40.7 s, 1920x1080, from run `ms/fresh/5`. First rendering in four parts was slow at the end (one capsule per 20 ms of solder) and would have passed the renderer's limit of 9,000 shapes in the last seconds; cooled solder
+  is now drawn in 2 mm pieces. The first three quarters come from the first version of `film.py`, the last one from the new version; the scores are not affected.
