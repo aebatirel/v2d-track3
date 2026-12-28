@@ -1,0 +1,8 @@
+full7/13: 4/4 seams, soldered 99.9 % (3 mm missing), within 1 mm 99.4 % | error median 0.23 p95 0.84 max 3.75 | beside the seam 7.5 s, 139 mm | 42 pauses, 57 s, longest 3.1 | camera out 23.2 s | reach [-30, 243] | 302 s 
+full7/1: 4/4 seams, soldered 99.8 % (8 mm missing), within 1 mm 99.4 % | error median 0.23 p95 1.01 max 9.50 | beside the seam 10.6 s, 188 mm | 46 pauses, 65 s, longest 2.7 | camera out 22.0 s | reach [-220, 226] | 288 s 
+full7/2: 4/4 seams, soldered 99.9 % (4 mm missing), within 1 mm 99.5 % | error median 0.22 p95 0.80 max 4.69 | beside the seam 7.0 s, 142 mm | 39 pauses, 54 s, longest 2.9 | camera out 15.5 s | reach [-52, 251] | 291 s 
+full7/3: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.9 % | error median 0.23 p95 0.79 max 3.70 | beside the seam 7.1 s, 142 mm | 42 pauses, 64 s, longest 2.6 | camera out 22.8 s | reach [-67, 215] | 286 s 
+full7/4: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.9 % | error median 0.23 p95 0.72 max 4.35 | beside the seam 5.3 s, 134 mm | 36 pauses, 54 s, longest 2.7 | camera out 19.6 s | reach [-23, 255] | 305 s 
+                     all: 20/20 seams over 95 %, soldered 99.91 % of 17.6 m (15 mm missing), within 1 mm 99.63 % | error median 0.23 p95 0.84 p99 1.58 max 9.50 | beside 37.5 of 1098 s, 745 mm | 205 pauses, 294 s
+
+[exited with code 0]

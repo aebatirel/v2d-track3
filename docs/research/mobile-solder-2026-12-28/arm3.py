@@ -9,7 +9,7 @@ from collections import deque
 import cv2
 import numpy as np
 
-from arm import C1, C2, LX, LY, OX, OY, PUSH, Eye, rot
+from arm import C1, C2, LX, LY, OX, OY, PUSH, UP, Eye, rot
 from arm2 import G0, LIMIT, ArmController2, gains
 from laser import GROOVE, N, RISE, SEEN, aim
 
@@ -25,6 +25,7 @@ class Eye3(Eye):
         self.t_depth = 0.0
         self.camoff = np.zeros(2)                                                                # camera beside the laser, in B
         self.clear, self.pics, self.asked, self.answer = np.zeros(self.n2, np.float32), 0, None, []
+        self.hidden = None
         self.patience, self.near0, self.new, self.lost_px = False, None, 0, None
         self.fits, self.taken = deque(maxlen=40), True                                           # how well the last good pictures matched the map (grey levels)
         self.fits2, self.lost = deque(maxlen=20), False                                          # the same of all pictures used
@@ -162,7 +163,14 @@ class Eye3(Eye):
         keep, self.seam = self.seam, self.clear
         S, out = super().starts(done, x_from), []
         self.seam = keep
-        if not S and self.patience:                                                              # nothing for a while: then begin where the seam comes out of the glare or into view; what is hidden comes later
+        # an end that is hidden (glare, or not yet in view) farther back than the first clear one: not to be passed over. The arm looks at it from other sides; what helps against a mirrored lamp is to move the camera
+        H = [p for p in sorted(self.half, key=lambda p: p[0]) if x_from + .30 < p[0] and (not S or p[0] < S[0][0] - .015) and all(np.linalg.norm(np.asarray(Q) - p, axis=1).min() > .016 for Q in done if len(Q) > 3)]
+        self.hidden = H[0] if H else None
+        if S and H and not self.patience:
+            S = []
+        elif H and self.patience:                                                                # nothing clear for a while: then begin where the seam comes out of the glare or into view
+            S = sorted(S + H, key=lambda p: p[0])
+        elif not S and self.patience:
             S = sorted(self.half, key=lambda p: p[0])
         for p in S:
             q = [np.asarray(Q)[-1] for Q in done if len(Q) > 3 and np.linalg.norm(np.asarray(Q)[-1] - p) < .016]
@@ -219,6 +227,7 @@ class ArmController3(ArmController2):
         self.eye.check = self._agrees
         self.imu_ok = False
         self.load, self.bridged, self.usualv, self.met = 0.0, 0, None, False
+        self.backs = 0                                                 # how often the start of this run was moved back
         self.usualpl = None                                            # height and tilt as they usually are
         self.last = None                                               # usual speed and turning error of the last time
         self.trail, self.gyro, self.usualw = deque(maxlen=60), 0.0, None   # where good pictures were taken: time, place, turn, turning measured so far
@@ -287,6 +296,22 @@ class ArmController3(ArmController2):
                 super()._trace()
                 self._meets()
                 return
+
+    def _behind(self):
+        """Touched down: does the open groove also go on behind the tip? Then the seam begins farther back than it looked from above. Returns the points up to there, the farthest first."""
+        P, d0, out = np.array(self.path), None, []
+        p, d0 = P[0], np.arctan2(*(P[0] - P[min(4, len(P) - 1)])[::-1])
+        for _ in range(12):
+            a = d0 + np.radians(np.arange(-60, 61, 5))
+            X = p + .003 * np.c_[np.cos(a), np.sin(a)]
+            e, n = self.eye.at(X)
+            e = np.where((n >= 2) & (self._laid(X) > .004), e, 0) - .10 * np.abs(a - d0)
+            k = int(np.argmax(e))
+            if e[k] < .35:
+                break
+            p, d0 = X[k], a[k]
+            out.append(p)
+        return out[::-1]
 
     def _laid(self, X):
         """How far points are from solder this arm has laid in earlier runs (m)."""
@@ -512,7 +537,23 @@ class ArmController3(ArmController2):
         if st in ('search', 'touch') and blind and (st == 'search' or len(self.path) <= 3):
             self.since += dt                                             # nothing to be seen just now: that does not count as "nothing there"
         self.eye.patience = st == 'search' and age > 4.0
+        if st == 'search' and age > .25 and self.eye.hidden is not None and not self.eye.patience:
+            k, R = 1.6 * age, rot(self.pose[2])
+            b = R.T @ (self.eye.hidden - self.pose[:2]) + np.array([-.10, 0]) + .08 * np.array([np.cos(k), np.sin(k)])      # the camera looks some 10 cm ahead of the tip
+            self._go(self.pose[:2] + R @ np.clip(b, self.home - [.22, .12], self.home + [.16, .12]), self.vel[:2])
+            self._height(UP + .05)
+            S = [p for p in self.eye.starts(self.done, self.pose[0] - .45) if (R.T @ (p - self.pose[:2]))[0] < .33]
+            if S:
+                self.path, self.s, self.end = [S[0]], 0.0, False
+                self._to('approach')
+            return True
+        if st == 'touch' and age > .6 and self.backs < 3 and len(self.path) > 4:
+            B = self._behind()
+            self.backs = 3 if len(B) < 2 else self.backs + 1
+            if len(B) >= 2:                                              # slide back along it and heat there
+                self.path, self.since = B + self.path, self.t
         if st == 'approach':
+            self.backs = 0
             self.careful, self.met = -1.0, False
             self.way.clear()
         if st == 'solder':

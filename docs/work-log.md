@@ -6895,3 +6895,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Every missed seam of arm 3 is the first seam of panel 13, where a mirrored lamp lay over the beginning (see the entry "Test on panels 13-16, first part"). Without that seam: 99.92 % of 13.3 m with pauses, 99.76 % without.
 - Running: the fixed code on panels 13 and 1-4; then panels 17-20 once.
 
+## 2026-12-28 20:51 UTC — Repaired arm 3: practice panels fine, frozen, new panels 17-20 start
+- `runs.sh <scratch>/li/full7 "13 1 2 3 4" --arm 3 --shake 1 --light 1` with the repaired code: 20 of 20 seams, 99.91 % of 17.6 m, error 0.23 / 0.84 / 9.5 mm, 205 pauses, 294 s. `results/light/arm3_dev_seventh/`. Panel 13 is an after-the-fact check (its fault was known), no test.
+- `arm3_next.py` is now `arm3.py`; the version tested on 13-16 is in commit c3212556. This commit is the frozen code for the run on 17-20: `runs.sh <scratch>/li/test2 "17 18 19 20" --shake 1 --arm 3 --light 1 --save_views`, once. Prediction (written before the practice runs, entry "Test on panels 13-16, first part"): 16 of 16 seams, at least 99 %.
+
