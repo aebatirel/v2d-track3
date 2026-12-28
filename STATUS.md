@@ -45,7 +45,9 @@
   277 of 280. All 14 Franka tasks >= 19/20 in this gate, with and without the reflex. Not tested: a real arm.
 - [M] **Realistic force noise** (owner: "Test with sensor noise"; 12598d8): Franka **274/280 with noise, 274/280 without**, same 280 fresh scenes; 14 of 14 tasks >= 18/20; worst push 53 N. Needed two robot-layer changes (touch = sudden change; slower after a touch).
   Thin margin: at 2x the noise 245/280 and the rack 0/20; at 4x 164/280. The noise's split, filter and delay are assumed.
-- Next (owner's call): make the rack hold at 2x noise; hand changes 4-10 to library v6; or stop.
+- [M] **Rack at twice the noise** (owner: "Toughen the rack"; 109d823): **38/40** fresh scenes (previous code 0/40, same scenes), worst push 18 N; 38/40 at realistic noise, 39/40 without. All 14 tasks at 2x: 266/280. At realistic noise 12 of 14 tasks >= 18/20 (lid, toolcaddy 17; same failing scenes with the previous code).
+  Robot layer only: checked touches, force zeroed in free air, limits that follow the noise in each posture. The rack's own touch stop turned out not to be needed (39/40 without it).
+- Next (owner's call): hand changes 4-10 and the robot layer to library v6; look at lid and toolcaddy; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

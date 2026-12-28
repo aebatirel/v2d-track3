@@ -6189,3 +6189,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **Sensor noise** (owner: "Test with sensor noise"; PLAN amendment 12). Noise model and three robot-layer changes in `twofinger.py`; development on spent scenes 110/112 at level 1. Frozen here; gate on 7T880-899, 70980-999 (`gate_noise.sh`).
   Gate at 12598d8 (`bash embodiments/gate_noise.sh results/noise<l> <l>`, l = 1, 0, 2, 4, this container, 4 cores): 274, 274, 245, 164 of 280. H24 holds. At 2x the rack is 0/20. Seeds: 7T880-899, 70980-999. Slip: the run's log went to a wrong path (unset variable) and I waited on it longer than needed; the data are complete (280 records each).
+
+## 2026-12-28 (embodiments session): the rack at twice the force noise
+- Owner: "Toughen the rack". PLAN amendment 13. `twofinger.py`, `gate_noise2.sh`. Development on 74720-739, 74840-859 (36/40 at 2x), frozen 109d823. Gate (`bash embodiments/gate_noise2.sh results/toughen/<name> <level> <rack|all>`, this container): rack 39, 38, 38 of 40 at 0, 1, 2; all tasks 269, 269, 266 of 280.
+  Controls: previous code at 2x 0/40, at 1x 267/280; stop off at 2x 39/40. H25 (a), (b) hold, (c) fails. Falsified: a check without a jump rule (dismissed short real knocks), measuring the noise while standing still. Seeds: 74900-939, 7T900-919, 70600-619 (six unseen tasks).

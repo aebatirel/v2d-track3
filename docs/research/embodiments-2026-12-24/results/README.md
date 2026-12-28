@@ -481,3 +481,44 @@ Push = net contact force on the robot's moving body, 50 ms average. Highest sing
 - **Where it breaks at 2x:** rack 0/20 (19 `grasp_miss`), pour 15/20, driverstand 17/20, sorter 17/20. The rack uses the lowest force limit (5 N), so false touches are the likely cause; not traced. The reflex itself still holds the pushes at 2x (55 N) but not at 4x. At 4x, 49 scenes ran out of time.
 - One weak spot seen in practice, not in this gate: driverstand, the wrist on the table, 104 N (50 ms), 488 N for one 10 ms step.
 - **Limits:** how the 0.54 Nm splits into constant, slow and motion-dependent error, the 20 ms filter and the 10 ms delay are assumptions. The error is the same size for every joint and does not grow with load. Simulation only; nothing here breaks when it is pushed or dropped. The effect of the two changes without noise was not compared on the same scenes; 274/280 against 276/280 at the previous gate is within the luck of the scenes.
+
+# The rack at twice the noise (2026-12-28, simulation, CPU, $0; PLAN amendment 13)
+
+**With force errors twice a real Franka's, the rack now succeeds in 38 of 40 fresh scenes; the previous code gets 0 of 40 on the same scenes. Hardest push 18 N.** [M] Frozen at 109d823, `results/toughen`, rack seeds 74900-939.
+**H25 holds for the rack (a, b) and fails for the full set (c):** 12 of 14 tasks at >= 18/20 at realistic noise, 13 were predicted (lid and toolcaddy 17/20). The previous code gives the same 12 of 14 with the same six failing scenes, so the scenes are harder, not the code worse.
+
+| rack, 40 fresh scenes | success | worst push (N) |
+|---|---|---|
+| no noise | 39/40 | 17 |
+| realistic noise | 38/40 | 24 |
+| **2x noise** | **38/40** | **18** |
+| 2x, previous code (3d05d5b) | 0/40 | 17 |
+| 2x, new code, the rack's touch stop off | 39/40 | 22 |
+
+All 14 tasks, 20 fresh scenes each (7T900-919, 70600-619), success and worst push (N):
+
+| task | no noise | | realistic, previous code | | realistic | | 2x | |
+|---|---|---|---|---|---|---|---|---|
+| bottle | 20/20 | 23 | 20/20 | 23 | 20/20 | 23 | 20/20 | 23 |
+| bridge | 18/20 | 2 | 18/20 | 2 | 18/20 | 2 | 18/20 | 2 |
+| drawer | 20/20 | 33 | 19/20 | 47 | 20/20 | 45 | 20/20 | 48 |
+| driverstand | 20/20 | 20 | 20/20 | 52 | 20/20 | 52 | 20/20 | 52 |
+| hob | 17/20 | 62 | 20/20 | 42 | 20/20 | 42 | 20/20 | 44 |
+| lid | 17/20 | 26 | 17/20 | 35 | 17/20 | 35 | 17/20 | 35 |
+| mug | 20/20 | 3 | 20/20 | 6 | 20/20 | 18 | 20/20 | 5 |
+| pour | 20/20 | 9 | 20/20 | 9 | 20/20 | 9 | 20/20 | 11 |
+| rack | 19/20 | 14 | 18/20 | 17 | 19/20 | 24 | 19/20 | 16 |
+| ring_stacker | 20/20 | 6 | 20/20 | 13 | 20/20 | 12 | 19/20 | 27 |
+| slot | 20/20 | 14 | 18/20 | 39 | 18/20 | 54 | 19/20 | 58 |
+| sorter | 20/20 | 14 | 20/20 | 25 | 20/20 | 24 | 18/20 | 31 |
+| toolcaddy | 18/20 | 29 | 17/20 | 42 | 17/20 | 42 | 16/20 | 50 |
+| tower | 20/20 | 6 | 20/20 | 6 | 20/20 | 6 | 20/20 | 6 |
+| **all** | **269/280** | **62** | **267/280** | **52** | **269/280** | **54** | **266/280** | **58** |
+
+Push = net contact force on the robot's moving body, 50 ms average. The previous code at 2x scored 245/280 on the earlier gate's scenes (not these).
+
+- **Cause, measured:** without noise the hand goes in freely; at 2x it "felt" a touch after 0.3-16 mm on every one of its four tries. And the general reflex fired on noise in some arm postures: slow retreats, missed grips, once a plate shaken loose by the sudden stop.
+- **Changes (robot layer only):** a suspected touch is checked by backing off 3 mm and pressing again, a sudden jump counts at once; the felt force is zeroed in free air at the start of each scene; no force limit may lie below what the arm cannot tell from noise in its posture (reflex 15 to at most 30 N, standing 6 to at most 15 N). Libraries and programs unchanged.
+- **The rack's own touch stop did not earn its place here:** with it off, 39/40 and 22 N at 2x. The reflex under every move already limits the push. It is kept because on practice scenes real touches without it reached 60-75 N for 10 ms, before these changes.
+- The hob is worse without noise (17/20, `hob_moved`; 18/20 at the previous gate) than with it (20/20). Not explained.
+- **Limits:** zeroing removes the constant part of the error, and how large that part is on a real Franka is assumed (about 45 % of the variance here). 4x was not rerun. The check by pressing again is our own idea; no source found. Nothing breaks in this simulation.
