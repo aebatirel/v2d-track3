@@ -6799,3 +6799,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Mistakes caught in my own evaluation: `after_knock.py` first left out exactly the hardest knocks (the tip was off the metal for a moment); `stats.py` called a standard deviation "rms"; the film's graph counted up-and-down shake,
   the table did not. All three fixed before reporting.
 - Film: `FILM=film2.py bash film.sh <scratch>/sh/fresh2/9 9 rough_cart_solder.mp4` (panel 9, chosen before the runs).
+
+## 2026-12-28 12:34 UTC — Rough cart: film finished and sent
+- The first version of the film showed the shake with only 2-5 pixels (measured), so it was stopped. Now a cut at the eight hardest jolts: real speed, a camera standing still in the room 0.6 m from the cart; the lamp swings 10-20 pixels.
+- `FILM=film2.py bash film.sh <scratch>/sh/fresh2/9 9 <scratch>/rough_cart_solder.mp4`: 48.7 s, 1461 frames, 22.6 MB, about 11 min on 4 CPUs. Sent to the owner; mp4 not in git, can be made again with `sim.py` and `film.sh`.
