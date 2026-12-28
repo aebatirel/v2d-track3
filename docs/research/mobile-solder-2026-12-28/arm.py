@@ -75,7 +75,7 @@ class Eye:
         self.seam, self.sn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)
         self.plane = None                                                                        # z = c + a x + b y in B
         self.known = False
-        self.clean, self.cap, self.half = True, None, []
+        self.clean, self.cap, self.half, self.rounds = True, None, [], 4
         self.bad = None                                                                         # (arm3) pixels not to be trusted in this picture
         self.gain = .15                                                                          # how much one picture may move that plane
 
@@ -130,7 +130,7 @@ class Eye:
         sl = np.s_[i0:i0 + ny, j0:j0 + nx]
         hp = lambda im: im - cv2.GaussianBlur(im, (0, 0), 9)
         fit = None
-        for k in range(4):
+        for k in range(self.rounds):
             Hm = self._to_pixel(pose, cp, cR, C1, i0, j0)
             cur = self._warp(cv2.GaussianBlur(g, (0, 0), 1.0), Hm, (nx, ny))
             see = self._warp(free.astype(np.uint8), Hm, (nx, ny), True) > 0

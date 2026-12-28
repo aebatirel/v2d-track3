@@ -52,6 +52,7 @@ def main():
     ap.add_argument('--off', default='', help='test, arm 3: laser, imu, pause or several with commas: switched off for the whole run')
     ap.add_argument('--delay', type=int, default=12, help='rough cart only: steps of 2 ms from a joint command to the servo (UR users report 24-30 ms)')
     ap.add_argument('--light', type=float, default=0.0, help='harsh light (light.py): arc flashes, sparks, glare, smoke; 1 as described there, other numbers scale it')
+    ap.add_argument('--light_seed', type=int, default=None, help='for development: the light of another number, e.g. one with a long flash early on (125, 140, 153)')
     ap.add_argument('--blind', type=float, nargs='*', default=[], help='test: camera completely white from t for T seconds: t T t T ...')
     ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
     A = ap.parse_args()
@@ -81,7 +82,7 @@ def main():
     light = None
     if A.light or A.blind:
         from light import Light
-        light = Light(A.layout, size=A.light, blind=list(zip(A.blind[::2], A.blind[1::2])))
+        light = Light(A.light_seed or A.layout, size=A.light, blind=list(zip(A.blind[::2], A.blind[1::2])))
     g = np.random.default_rng(50 + A.layout)
     tool, q_ring = m.body('tool').id, None
     qa, va = [m.joint(n).qposadr[0] for n in scene.JOINTS], [m.joint(n).dofadr[0] for n in scene.JOINTS]

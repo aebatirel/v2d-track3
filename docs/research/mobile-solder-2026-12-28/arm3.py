@@ -10,20 +10,24 @@ import cv2
 import numpy as np
 
 from arm import C1, C2, LX, LY, OX, OY, PUSH, Eye, rot
-from arm2 import G0, ArmController2, gains
+from arm2 import G0, LIMIT, ArmController2, gains
 from laser import GROOVE, N, RISE, SEEN, aim
 
 
 class Eye3(Eye):
+    LIKE = .62                                                       # from here on two pictures show the same place
+
     def __init__(self, own):
         super().__init__(own)
         self.las, self.lasn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)      # what the ring has seen of the metal: groove or not, how often
         self.usable, self.level, self.refused, self.t, self.t_ok, self.n_ok, self.found = 0.0, None, 0, 0.0, 0.0, 0, 0
         self.check = lambda d: True
+        self.t_depth = 0.0
         self.camoff = np.zeros(2)                                                                # camera beside the laser, in B
         self.clear, self.pics, self.asked, self.answer = np.zeros(self.n2, np.float32), 0, None, []
         self.patience, self.near0, self.new, self.lost_px = False, None, 0, None
         self.fits, self.taken = deque(maxlen=40), True                                           # how well the last good pictures matched the map (grey levels)
+        self.fits2, self.lost = deque(maxlen=20), False                                          # the same of all pictures used
 
     def look(self, rgb, depth, q, pose):
         self.pics += 1
@@ -38,26 +42,37 @@ class Eye3(Eye):
         if self.usable < .30 or level > 235 or level < 12:                                       # blind: this picture is not used at all
             self.refused += 1
             return pose, None
+        if ((depth < 1.0) & ok)[8::24, 8::24].sum() > 80:
+            self.t_depth = self.t                                                                # this picture also tells how high and how level the arm stands over the metal
         self.level = level if self.level is None else self.level
         self.clean = .6 < level / self.level < 1.6 or self.n_ok < 5                              # washed-out pictures would wipe the seam from the map
         self.cap = 1.15 * self.level                                                             # glare adds light: the seam stays as much darker than the metal as before, though not in proportion
         gain = np.clip(self.level / level, .2, 6)                                                # same brightness as the pictures before
         self.level += .1 * (level * gain - self.level) if .5 < gain < 2 else 0
         o = np.r_[rot(pose[2]) @ self.camoff, 0]
+        c = np.array(pose[:2]) + rot(pose[2]) @ self.own.fk(q)[2][:2]
+        if not (OX + .05 < c[0] < OX + LX - .25 and OY + .02 < c[1] < OY + LY - .02):             # would lie beside the map: cannot be
+            self.refused += 1
+            return pose, None
         self.bad, self.pose0 = bad, np.array(pose) + o
         im = np.clip(rgb * gain, 0, 255).astype(np.uint8)
         self.tries = [None]
         out = super().look(im, depth, q, self.pose0)
-        if not self.taken and self.fit > 1.6 * self.usual() and self.t - self.t_ok > .25:          # lost its place while it was blind: look around, nearest places first
+        d = out[0] - self.pose0
+        if not self.taken and self.clean and self._near(d) and self.check(d) and self.where(im, q, out[0], ok, .012)[2] > self.LIKE:
+            out = out[0], self.fit
+            self._take(self.fit)                                                                 # smoke, glare or fresh solder: other grey levels than in the map, but the same place
+        if not self.taken and self.fit > 1.6 * self.usual() and self.t - self.t_ok > .25:          # lost its place while it was blind: look around, 6 cm and farther the longer it lasts
             self.plane = plane.copy()
-            x, peak = self.where(im, q, self.pose0, ok)
+            x, peak, _, second = self.where(im, q, self.pose0, ok, min(.06 + .02 * (self.t - self.t_ok), .15))
             self.lost_px = (self.t, peak, *(1000 * (x - self.pose0[:2])))
-            if peak > .25:
-                self.near0 = np.r_[x, self.pose0[2]]
+            if peak > self.LIKE and second < .87 * peak and self.clean:                          # and no other place looks nearly the same
+                self.near0, self.lost, self.rounds = np.r_[x, self.pose0[2]], True, 12
                 out = super().look(im, depth, q, self.near0)
-                self.near0 = None
+                self.near0, self.lost, self.rounds = None, False, 4
             if self.taken:
                 self.found += 1
+                self.moved = out[0] - self.pose0
             else:
                 self.refused += 1
                 if self.t - self.t_ok > 5.0 and self.usable > .6 and self.clean:                  # nothing fits for seconds although the picture is good: begin a new map where the arm believes to be
@@ -74,7 +89,7 @@ class Eye3(Eye):
         return out
 
     def where(self, im, q, pose, ok, far=.06):
-        """Lost: the whole picture against the map, every shift up to 6 cm at once (correlation of the parts both have seen). Returns the best place and how alike they are there (1: the same)."""
+        """Lost: the whole picture against the map, every shift up to 6 cm at once (correlation of the parts both have seen). Returns the best place, how alike they are there (1: the same), how alike at the place asked about, and at the best other place."""
         _, _, cp, cR = self.own.fk(q)
         c = np.array(pose[:2]) + rot(pose[2]) @ cp[:2]
         m = int(far / C1)
@@ -100,29 +115,41 @@ class Eye3(Eye):
         ab, aa, bb, n = (np.fft.irfft2(x, S)[cut] for x in (A * B, A2 * MB, MA * B2, MA * MB))
         r = np.where(n > 15000, ab / np.sqrt(np.maximum(aa * bb, 1.0)), 0)
         i, j = np.unravel_index(int(np.argmax(r)), r.shape)
-        return np.array([pose[0] + (j - m) * C1, pose[1] + (i - m) * C1]), float(r[i, j])
+        yy, xx = np.ogrid[:r.shape[0], :r.shape[1]]
+        return np.array([pose[0] + (j - m) * C1, pose[1] + (i - m) * C1]), float(r[i, j]), float(r[m, m]), float((r * (np.hypot(yy - i, xx - j) > 12)).max())
 
     def usual(self):
         return float(np.median(self.fits)) if len(self.fits) >= 20 else 99.0
 
+    def _near(self, d):
+        young = max(0.0, 1 - self.n_ok / 25)                                                     # at first the arm knows its place less well
+        lim = .0025 + .008 * young + .004 * min(1.0, self.t - self.t_ok)
+        return bool(np.abs(d[:2]).max() < lim and abs(d[2]) < 4 * lim)
+
+    def _take(self, fit):
+        self.taken, self.t_ok, self.n_ok = True, self.t, self.n_ok + 1
+        u2 = float(np.median(self.fits2)) if len(self.fits2) >= 20 else self.usual()
+        if fit > 1.5 * u2:
+            self.clean = False                                                                   # good enough to tell the place, not to be drawn into the map: a few pictures 3 mm off would spoil it
+        self.fits2.append(fit)
+        if fit < 2 * self.usual():
+            self.fits.append(fit)
+
     def accept(self, pose, fit):
         """Is the place found from this picture right? What tells is how well the picture then matches the map: a right match leaves the usual rest, a wrong one two to four times as much (measured on panel 3).
-        A match in between counts only near the place expected and if the laser agrees."""
+        A match in between counts only near the place expected and if the laser agrees. After a blackout the light is another one and there is new solder: then likeness decides instead (0.65-0.94 at the right place, 0.14-0.30 at wrong ones)."""
         self.fit = 0.0 if fit is None else fit
         if fit is None:                                                                          # nothing to compare with yet
             self.taken = self.n_ok < 5
             return self.taken
         d, u = pose - (self.pose0 if self.near0 is None else self.near0), self.usual()
-        young = max(0.0, 1 - self.n_ok / 25)                                                     # at first the arm knows its place less well
-        lim = .0025 + .008 * young + .004 * min(1.0, self.t - self.t_ok)
-        near = bool(np.abs(d[:2]).max() < lim and abs(d[2]) < 4 * lim)
-        ok = self.check(d)
-        self.taken = (fit < 1.6 * u and (near or young == 0 and np.abs(d[:2]).max() < .012)) or (fit < 2.2 * u and near and ok)
+        if self.lost:
+            self.taken = bool(np.abs(d[:2]).max() < .0035 and abs(d[2]) < .02)
+        else:
+            near, ok = self._near(d), self.check(d)
+            self.taken = (fit < 1.6 * u and (near or self.n_ok >= 25 and np.abs(d[:2]).max() < .012)) or (fit < 2.2 * u and near and ok)
         if self.taken:
-            self.t_ok = self.t
-            self.n_ok += 1
-            if fit < 2 * u:
-                self.fits.append(fit)
+            self._take(fit)
         return self.taken
 
     def starts(self, done, x_from):
@@ -192,6 +219,9 @@ class ArmController3(ArmController2):
         self.eye.check = self._agrees
         self.imu_ok = False
         self.load, self.bridged, self.usualv, self.met = 0.0, 0, None, False
+        self.usualpl = None                                            # height and tilt as they usually are
+        self.last = None                                               # usual speed and turning error of the last time
+        self.trail, self.gyro, self.usualw = deque(maxlen=60), 0.0, None   # where good pictures were taken: time, place, turn, turning measured so far
         self.trim = np.zeros(2)                                        # tip beside its commanded place, in B: the arm gives a little when it presses
 
     def rings(self, turn, q):
@@ -203,6 +233,28 @@ class ArmController3(ArmController2):
         self.load += (np.clip(self.push / PUSH, 0, 1) - self.load) / 12       # an iron in the air bends nothing
         x[:2] += self.trim * self.load
         return x
+
+    def _see(self):
+        n, t, vb, oa, ow, new = self.eye.found, self.eye.t_ok, self.vb.copy(), self.oa.copy(), self.ow.copy(), self.eye.new
+        super()._see()
+        if self.eye.new > new:                                         # a new map: the old plan and the places soldered so far mean nothing in it. Up, and look for an open seam again; what is soldered is bright, not dark
+            self.done = [Q[:1] for Q in self.done]
+            if self.state in ('approach', 'touch', 'solder', 'hold', 'back'):
+                if self.state in ('solder', 'hold', 'back'):
+                    self.done.append(np.array(self.path[:1]))
+                if self.pauses and self.pauses[-1][4] is None:
+                    self.pauses[-1][4] = self.t
+                self.pv = np.zeros(2)
+                self._to('lift')
+        if self.eye.t_ok > t:
+            if self.eye.clean:
+                self.trail.append((self.t, *self.pose, self.gyro))
+            else:                                                      # a doubtful picture tells the place, not the speed
+                self.vb, self.oa, self.ow = (vb + self.vb) / 2, oa, ow
+        if self.eye.found > n:                                         # found again after it was lost: go there at once, and do not take the jump for a speed
+            d = self.eye.moved
+            self._shift(d - np.array([self.L3[0], self.L3[0], self.L2[0]]) * np.clip(d, -LIMIT[1], LIMIT[1]))
+            self.vb, self.oa, self.ow = self.usualv.copy() if self.usualv is not None else vb, oa, ow
 
     def _trace(self):
         """The plan along the seam. The far part is made anew all the time, since the map gets better; whether the seam ends is decided only right before the end, where the laser sees it too."""
@@ -281,12 +333,22 @@ class ArmController3(ArmController2):
         super()._predict(dt)
         self.eye.t = self.t
         blind = self.t - self.eye.t_ok
-        if self.usualv is None:
-            self.usualv = self.vb.copy()
+        if self.reading is not None:
+            self.gyro += self.reading[5] * dt
         if blind < .15:
-            self.usualv = self.usualv + (self.vb - self.usualv) * dt / 2.5
-        elif self.eye.n_ok > 25:                                       # without the camera the motion sensor would drift away along the seam: its slow part gives way to the cart's usual speed
+            self.usualv = None
+        elif self.eye.n_ok > 25:                                       # without the camera the motion sensor would drift away along the seam: its slow part gives way to the cart's usual speed, and to the sensor's usual error in turning
+            if self.usualv is None:
+                self._usual()
             self.vb = self.vb + (self.usualv - self.vb) * dt / .30
+            self.ow[2] += (self.usualw - self.ow[2]) * dt / .30
+        if self.pl is not None:                                        # height and tilt: known from the laser or the depth picture; without both the arm stands as it usually does, since the cart has its wheels on the floor
+            self.usualpl = self.pl.copy() if self.usualpl is None else self.usualpl
+            if self.t - max(self.eye.t_depth, self.t_laser) < .12:
+                self.usualpl = self.usualpl + (self.pl - self.usualpl) * dt / 3.0
+            else:
+                self.pl = self.pl + (self.usualpl - self.pl) * dt / .40
+                self.vz -= self.vz * dt / .15
         if not self.imu_ok:
             self.reading = None
         self.k += 1
@@ -298,6 +360,19 @@ class ArmController3(ArmController2):
             self.shake = max(a, self.shake * np.exp(-dt / .08))
         if self.k % 12 == 0 and self.path and self.state in ('solder', 'touch', 'hold', 'back'):
             self._trace()
+
+    def _usual(self):
+        """Speed over the metal and error of the motion sensor in turning, from the last 50 good pictures (5 s, unless there were blackouts): the middle one of all slopes between two of them, so that a knock or a wrong picture does not count."""
+        A = np.array([x for x in self.trail if x[0] > self.t - 20.0][-50:]).reshape(-1, 5)
+        i, j = np.triu_indices(len(A), 1)
+        k = A[j, 0] - A[i, 0] > 1.0 if len(A) else []
+        if np.sum(k) < 20:
+            self.usualv, self.usualw = (np.clip(self.vb, -.02, .02), self.ow[2]) if self.last is None else self.last
+            return
+        D = (A[j] - A[i])[k]
+        S = D[:, 1:] / D[:, :1]
+        self.usualv, self.usualw = np.median(S[:, :2], axis=0), float(np.median(S[:, 3] - S[:, 2]))
+        self.last = self.usualv.copy(), self.usualw
 
     def _laser(self, r, q):
         phase, r = r
