@@ -97,6 +97,66 @@ on other panels.
 
 **Not covered:** pictures are never blurred by the shake; the arm's own joints and the panel do not flex; the cart never slips away sideways or stops.
 
+## Harsh light, several senses, pause and go back (same day, third request)
+Owner's request: "add the pause after a knock and go back and maybe for the visual we need to keep in mind the extre light sparks etc and think of utilizing othersensors as well and not rely on one".
+
+**What the light does** (`light.py`; drawn from the panel's number, neither controller is told). It acts on the simulated readings:
+- *Welding near by:* every twelve seconds or so a burst of 0.3-6 s in which the picture flickers between very bright and white. Afterwards the camera's exposure needs three pictures to recover.
+- *Sparks:* bright streaks, a few all the time, many during a burst. *Lamps* mirrored in the metal wander through the picture as white blots. *Smoke* drifts around the iron and makes the seam fainter.
+- The depth picture gives nothing where the picture is white or a spark flies.
+
+Soldering itself makes few sparks; the flashes come from the welder in the same hall. All sizes are my assumptions.
+
+**The senses.** The cart still sends nothing. The arm (`arm3.py`) has five of its own:
+
+| Sense | Good for | Fails when |
+|---|---|---|
+| Camera on the wrist, 10 pictures/s | finding seams, seeing ahead, recognising the place | flash, glare, smoke |
+| **New: laser ring around the iron** (`laser.py`), 125 turns/s, 12 mm radius | the groove right at the tip, height and tilt over the metal; a colour filter keeps other light out | it cannot see farther than 12 mm; sparks and smoke cost it readings |
+| Motion sensor in the foot | shaking between two pictures | drifts within a second or two |
+| Spring of the iron | touching or not, 2 N | |
+| Joint angles | where the tip is, seen from the foot | |
+
+**No single sense decides.** Every reading is checked first. White, spark-ridden or washed-out parts of a picture are left out. A picture that does not match the map is not believed; one that matches only roughly may tell the place
+but is not drawn into the map. A groove counts if camera or laser has seen it. What nobody can see just now (speed, turning, height) falls back to its usual value, taken from the last 50 good pictures.
+
+**Pause and go back.** Three reasons: a knock, the tip more than 1 mm off its line, or half a second without any sight of the seam. The iron lifts 7 mm and waits above the spot until the shaking is over and the place is certain again. Then it goes
+back 6 mm before the spot, touches down and solders it again; at a spot that fails twice it goes slower. After a long blackout it first looks for its place on the map, and if nothing fits for five seconds it starts a new map and
+looks for the open seam again.
+
+**The cart does not wait**, because it is not told. So its programme is worked out beforehand for an arm that needs 28 % more time (`--reserve 0.72`, from the drawing), and the arm works at 0.55-1.3 times its speed, depending on
+whether the tip is ahead or behind in its reach. A panel takes about 290 s instead of 200 s.
+
+**The test, once, on new panels 13-16** (code of commit c3212556, 18 runs, `bash test_light.sh <out dir>`; three conditions on panels 13 and 14 only; `results/light/test_*`):
+
+| Arm | Seams finished (over 95 %) | Length soldered | Tip error median / 95 % / largest | Pressed iron more than 1 mm beside the seam |
+|---|---|---|---|---|
+| **Arm 3, all senses, with pauses** | 15 of 16 | 97.0 % | 0.23 / 0.82 / 4.1 mm | 29 s, 532 mm |
+| Arm 3 without pauses | 15 of 16 | 96.8 % | 0.22 / 0.86 / 6.2 mm | 40 s, 939 mm |
+| Arm 2 (the rough cart's, camera and motion sensor) | 2 of 16 | 21.9 % | 0.31 / 60 / 632 mm; loses its way on all four, three runs ended with a program error | - |
+| Arm 3, laser off | 7 of 8 | 97.8 % | 0.30 / 0.90 / 14.4 mm | 17 s, 376 mm |
+| Arm 3, motion sensor off | 7 of 8 | 94.2 % | 0.24 / 1.15 / 7.5 mm | 30 s, 818 mm |
+| Arm 3, camera white for 10 s on top of the flashes | 7 of 8 | 97.7 % | 0.23 / 0.92 / 7.6 mm | 20 s, 365 mm |
+
+Predictions, written down before tuning:
+- P1, arm 2 fails in this light: **held.**
+- P2, arm 3 finishes 16 of 16 and solders at least 99 %: **failed.** On panel 13 the first 34 cm of the first seam stayed open. A mirrored lamp lay over its beginning, the arm took the next clear piece for the start and never went back. The other 15 seams: 99.92 % of 13.3 m.
+- P3, pauses halve the time beside the seam: **failed.** 26 % less time, 43 % less length. Soldering beside the seam within a second of a jolt almost disappears (15.7 s to 0.9 s over the four panels). But 5.6 s come while the iron is just being lifted, and 6.7 s in the first 0.6 s after coming back: touching down again is not exact.
+- P4, every seam is finished with any one sense missing: **failed** on panel 13 (the same seam), held on panel 14.
+
+**After the test: the hidden start.** Repaired once the runs above were done, so nothing in the table comes from it (`arm3.py` as tested is in commit c3212556). A seam end that is hidden farther back than the first clear one is no longer passed over: the camera goes round it, because a mirrored
+lamp moves in the picture when the camera moves. After touching down the arm also checks whether the groove goes on behind the tip, and slides back along it. In short runs of the first ten seconds with other lamp positions on panels 1-4, the arm as tested began late in 3 of 28 (62, 67, 146 mm);
+with the repair all of the 20 repeated cases begin within 1 mm, except that one was 16 mm late before the check behind the tip was added, and is exact with it.
+
+*(New panels 17-20 with the repaired arm: running, result follows. Prediction, written before: 16 of 16 seams, at least 99 % soldered.)*
+
+**What stays open**
+- Light, sparks, smoke, laser readings and the shake of the cart are my assumptions, not measured in a workshop. A real test would start with recording a camera and a laser sensor next to a welder.
+- Heat, solder flow and the quality of the joint are not simulated. A pause cools the joint; whether 6 mm of going back is enough to melt it again must be tried on real metal.
+- The camera is the only sense that sees farther than 12 mm. The laser carries the arm through a flash, not through a whole panel.
+- After a pause the iron lands 1-1.5 mm beside the seam about one time in five (practice panels).
+- It costs time: about 290 s a panel instead of 200 s, of which 45-60 s are pauses.
+
 ## Run it
 ```bash
 bash runs.sh <out dir> "5 6 7 8" --save_views      # four panels side by side, about 7 minutes
@@ -104,6 +164,9 @@ bash film.sh <out dir>/5 5 film.mp4                # the film of panel 5
 python3 blind.py <out dir>/5                       # the arm that does not look
 bash runs.sh <out dir> "9 10 11 12" --shake 1 --arm 2 --save_views      # the rough cart (--arm 1: the arm of the first film)
 FILM=film2.py bash film.sh <out dir>/9 9 film.mp4
+bash runs.sh <out dir> "17 18 19 20" --shake 1 --arm 3 --light 1 --save_views      # harsh light; --off laser,imu,pause and --blind 40 10 take senses away
+bash test_light.sh <out dir>                       # all 18 runs on panels 13-16, about 72 minutes
+FILM=film3.py bash film.sh <out dir>/17 17 film.mp4
 python3 stats.py <out dir>/9                       # shake beside error; after_knock.py: what a knock does
 python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
 python3 check_map.py                               # is the drawn seam where the scoring thinks it is
