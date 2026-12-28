@@ -1096,8 +1096,35 @@ class SmoothTwoFinger(TwoFinger):
 
     def open(self, gap, T=0.3):
         self.flush()
-        super().open(gap, T)
+        sink, was = float(getattr(C, 'SINK', 0.0)), self._arm.gap_of(self._arm.jaw_now())
+        eases = bool(sink)
+        tool = self._tool(self._arm.jaw_des)
+        p, R = self._fk(self._arm.a_des, tool)
+        sink = min(sink, p[2] - C.PAD_HALF_H - 0.003)                 # as far as there is room under the fingertips
+        if self._holding and sink > 0.0005:
+            self._let_go(min(gap, C.GAP_MAX), max(T, 0.3), sink, p, R, tool)
+        else:
+            super().open(gap, T)
+        if eases:                                                     # the fingers press outwards on something: a little back, or it comes along
+            now = self._arm.gap_of(self._arm.jaw_now())
+            if min(gap, C.GAP_MAX) - now > 0.002 and now > was + 0.003:
+                self.log('open_blocked', gap_mm=round(1000 * now, 1), wanted_mm=round(1000 * gap, 1))
+                super().open(max(now - 0.003, was + 0.002), 0.1)
         self._holding, self._opened = False, True
+
+    def _let_go(self, gap, T, sink, p, R, tool):
+        """Open and sink a little meanwhile, then up again: what rested on a ledge of a fingertip must not go with it."""
+        self._budget(T)
+        arm = self._arm
+        j0, j1 = arm.jaw_des, arm.jaw_of(gap)
+        if self._h is not None:
+            self._play = max(0.0, gap / 2 - self._h)
+        n, a, a0 = max(1, int(round(T / arm.ctrl_dt))), arm.a_des.copy(), arm.a_des.copy()
+        for i in range(1, n + 1):
+            u = i / n
+            z = min_jerk(min(1.0, u / 0.4)) - min_jerk(np.clip((u - 0.7) / 0.3, 0.0, 1.0))
+            a = a0 if i == n else self._ik(p - np.r_[0, 0, sink * z], R, a, tool, drift=0.0)[0]
+            arm.tick(a, j0 + min_jerk(u) * (j1 - j0))
 
     def home(self, T=1.5, settle=0.4):
         self._holding = False

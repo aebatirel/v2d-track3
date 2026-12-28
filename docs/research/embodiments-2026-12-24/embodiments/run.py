@@ -38,6 +38,8 @@ def _noslip():
 
 
 def use_robot(name, lib='stock'):
+    if lib == 'changed6':                              # lib_changed6/lib5: change 11 (PLAN amendment 14)
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed6'))
     if lib == 'changed5':                              # lib_changed5/lib5: change 10 (PLAN amendment 10)
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib_changed5'))
     if lib == 'changed4':                              # lib_changed4/lib5: change 9 (PLAN amendment 9)
