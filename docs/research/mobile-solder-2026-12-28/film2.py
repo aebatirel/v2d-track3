@@ -1,4 +1,4 @@
-"""The film of a run on the rough cart. As film.py, plus: real speed and a closer view at the hardest jolts, what hits the cart, and a trace of the shake beside the tip's error.
+"""The film of a run on the rough cart. As film.py, plus: at the hardest jolts real speed and a cut to a still camera close to the cart, what hits the cart, and a trace of the shake beside the tip's error.
 python3 film2.py <run dir> <layout> <part> <parts> <out dir>; then the parts are joined with ffmpeg (film.sh with FILM=film2.py).
 Big picture: the workshop. Right: the pictures the arm's controller really used, with what it found; the iron from close up. Bottom: the panel from above."""
 import json
@@ -57,7 +57,6 @@ while x < END:
     x += v / FPS
 T, sp, CL = np.r_[T, np.full(75, END)], np.r_[sp, np.full(75, 0.0)], np.r_[CL, np.zeros(75)]
 BASE = uniform_filter1d(Z['base'], 100, axis=0)                                                       # the camera goes along smoothly, so that the shake can be seen
-CLS = uniform_filter1d(CL, 15)
 bt = np.array([t[np.searchsorted(NB, i + 1)] if i < NB[-1] else END for i in range(len(B))])              # when each bead was laid
 JOIN, BREAKS = 5, np.nonzero(B[:, 2])[0]
 BREAKS = BREAKS[BREAKS > 0]
@@ -143,8 +142,11 @@ for f in frames:
     dist, az, el = [(1 - u) * a + u * b for a, b in zip(KEY[k][1:], KEY[k + 1][1:])]
     w = ease((s - .87) / .09)
     look = (1 - w) * np.array([base[0] + .12, -.24, .62]) + w * np.array([1.65, -.05, .62])
-    cl = CLS[f]
-    dist, az, el, look = dist * (1 - cl) + 1.75 * cl, az * (1 - cl) + 141 * cl, el * (1 - cl) - 27 * cl, look * (1 - cl) + np.array([base[0] + .10, -.36, .66]) * cl
+    cl = CL[f]
+    if cl > .5:                                                                                   # a cut to a camera that stands still in the room, close to the cart
+        q = min(JOLT, key=lambda a: abs(a - now))
+        b0 = BASE[int(np.searchsorted(t, q))]
+        look, dist, az, el = np.array([b0[0] - .10, b0[1] - .05, .74]), .62, 118, -12
     m.stat.center[:] = [look[0], -.3, .4]
     rm.update_scene(d, camera(look, dist, az, el))
     beads(rm.scene, now, .0036)
@@ -197,7 +199,7 @@ for f in frames:
     cv2.rectangle(pic, (0, 0), (MW - 3, 44), (26, 26, 26), -1)
     put(pic, 'UR5e on a rough, shaking cart finds and solders four seams   (simulation, solder drawn)', (16, 29), .66)
     put(pic, ('real speed' if sp[f] < 1.05 else f'{sp[f]:.0f}x speed') if sp[f] else '', (MW - 128, 29), .62, (120, 215, 255))
-    if say and cl > .3:
+    if say and cl > .5:
         put(pic, say, (18, 84), .95, (80, 110, 255), 2)
     n = max(1, i - 25)
     vc = np.linalg.norm(Z['base'][i][:2] - Z['base'][n][:2]) / max(t[i] - t[n], 1e-6) * 1000
