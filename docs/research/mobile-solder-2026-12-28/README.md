@@ -81,7 +81,8 @@ on other panels.
 - **My prediction failed as stated.** It said the motion sensor halves the 95 % error on new panels; it takes off 37 %. What it does cut strongly is the unsoldered length.
 - **Hard knocks are not mastered.** They still throw the tip up to 5 mm off, and 24 of 60 lift it from the metal for up to 0.1 s. In 9 of 10 cases it is back within 1 mm after 2.2 s (median 0.8 s).
 - Files: `results/rough/fresh_arm1/`, `fresh_arm2/` (`stats.txt` from `stats.py` and `after_knock.py`). Code b143aa8f, each run about 7 minutes, four at a time on 4 CPUs.
-
+- The film (panel 9, chosen before the runs) runs at up to 8x speed. At the eight hardest jolts it cuts to real speed and to a still camera close to the cart; from farther away the shake is only a few pixels.
+  The graph shows both on the same scale: the cart's shake and the tip's distance from the seam. Nothing is enlarged.
 
 ### What was learnt on the way
 - **The arm shakes the cart.** With 20 kg of arm on 125 kg of cart, a sideways wiggle of the arm at the cart's own rocking frequency (4.8 Hz) moves the cart by 70 % of that wiggle (`ident.py`). An arm that corrects every quick
