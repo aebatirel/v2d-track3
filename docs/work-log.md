@@ -6905,3 +6905,7 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   keep the last place instead of taking the first match; falsified if repeated knocks inside flashes on panels 1-4 give the same errors.
 - Film of panel 17 (`FILM=film3.py bash film.sh`) in the making.
 
+## 2026-12-28 21:21 UTC — Film of panel 17 sent to the owner; harsh-light work finished
+- `FILM=film3.py bash film.sh <scratch>/li/test2/17 17 harsh_light.mp4`: 72 s, 1920x1080, 34.6 MB, about 15 minutes to draw; not in git, can be made again from a run with `--save_views`. Looked through: flash, knocks, pauses, laser ring, end of the panel.
+- Nothing is running, nothing is rented.
+
