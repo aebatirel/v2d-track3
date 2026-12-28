@@ -1,6 +1,11 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-28 19:07 UTC: soldering arm in harsh light, several senses, pause and go back (owner's request, IN PROGRESS)
+- Request: pause after a knock and go back; keep extra light and sparks in mind; use other sensors as well. Code: `arm3.py`, `laser.py`, `light.py`, `sim.py --arm 3 --light 1` in `docs/research/mobile-solder-2026-12-28/`.
+- [M] Panels 1-4 (used while building): 16 of 16 seams, 99.91 % soldered, error 0.23 mm median, 0.84 (95 %), 9.5 largest. The arm of the rough cart loses its way in the same light.
+- Next: whole development panels with one sense missing, freeze, then `test_light.sh` ONCE on panels 13-16 (predictions P1-P4 are in the work log), film with `film3.py`, README section.
+
 ## 2026-12-28 12:21 UTC: the soldering arm on a rough, shaking cart (owner's request, simulation film)
 - Request: "can we make the cart bump and with noise like not perfect shake here and there abit like a real cart". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "The rough cart". `sim.py --shake 1`; without it nothing changed.
 - [M] New panels 9-12, run once with each arm. **With one more sensor in the arm's own foot (motion): 16 of 16 seams, 99.7 % of the length, error median 0.29 mm, 95 % 1.09, largest 5.0.** The first film's arm on the same
