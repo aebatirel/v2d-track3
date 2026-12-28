@@ -6855,3 +6855,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - After that: flash of 5 s with all senses: belief within about 2 mm during it, tip within 0.5 mm of the seam. Camera white for 10 s: the laser alone holds the tip within 0.4 mm. Camera and motion sensor off for 10 s, laser on: back on the seam. Camera AND laser off for 10 s: lost by 138 mm, new map, goes on by itself.
 - Arms 1 and 2 after all hooks in `arm.py`: identical to commit 7dcc0b0c (largest difference of the tip 0.000000 mm over 800 and 900 records).
 
+## 2026-12-28 19:06 UTC — Arm 3, sixth full runs on panels 1-4: 16 of 16 seams, 99.91 % soldered
+- `bash runs.sh <scratch>/li/full6 "1 2 3 4" --arm 3 --shake 1 --light 1`, commit cb110d3d, about 13 minutes, 4 CPUs of the cloud container, no cost. `results/light/arm3_dev_sixth/`.
+- 12 mm of 14.0 m missing, 99.59 % within 1 mm, error 0.23 / 0.84 (95 %) / 1.57 (99 %) / 9.5 mm; beside the seam 30 of 870 s; 165 pauses, 238 s; camera out 80 s in all.
+- Running now, still on panels 1-4: whole panels without laser (3), without motion sensor (4), camera white from 40 to 50 s (2), without pauses (1). Then the code is frozen and `test_light.sh` runs once on panels 13-16.
+
