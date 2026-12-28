@@ -15,7 +15,9 @@ from types import SimpleNamespace
 
 from actions.robot import GRASP_MARGIN, JAM_T, TRACK_MAX, Grasp, Robot
 from sim.control import min_jerk, rot_err
+from sim.perception import table_heights
 from sim.pick_place import CAM_NOMINAL
+from sim.tasks_common import RCAL
 
 C = SimpleNamespace()
 F_GUARD, F_DEAD, ADMIT, ADMIT_MAX = 6.0, 0.8, 1.0e-4, 0.004      # N, N, m per N per tick, m: descend_compliant
@@ -30,6 +32,8 @@ CHECK_REAL, CHECK_FREE = 1.4, 0.7                              # times the limit
 AIR = 0.2, 2.0                                                # s: free air, to zero the feeling and to learn how wrong it is
 GUARD_SURE, GUARD_MOST = 2.5, 15.0                             # descend_compliant: the same for its limit F_GUARD
 SURE, SURE_MOST = 4.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
+SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest points on the robot; how far off the calibration may be (deg, m; 1 sigma)
+SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -613,12 +617,81 @@ class Skin:
         return P[far], int((~far).sum())
 
 
+class SelfCal:
+    """The camera's calibration error, from the robot's own body in the picture (PLAN amendment 14): its surface is known from the encoders and
+    the meshes, the table is the plane z = 0 it stands on. Small rotation w and shift t that bring the seen points onto both, robustly."""
+
+    def __init__(self, robot, spacing=0.004):
+        m, rng = robot._arm.m, np.random.default_rng(1)
+        self.robot, self.d, self.geoms, self.x, self.info = robot, mujoco.MjData(m), [], np.zeros(6), {}
+        root = m.body(C.ROOT).id
+        for g in range(m.ngeom):
+            if m.body_rootid[m.geom_bodyid[g]] != root or m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or m.geom_group[g] != 2:
+                continue
+            k = m.geom_dataid[g]
+            V = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+            F = m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]
+            a, u, v = V[F[:, 0]], V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]
+            N = np.cross(u, v)
+            area = np.linalg.norm(N, axis=1) / 2
+            if not area.sum():
+                continue
+            i, (s, t) = rng.choice(len(F), max(20, int(area.sum() / spacing ** 2)), p=area / area.sum()), rng.random((2, max(20, int(area.sum() / spacing ** 2))))
+            over = s + t > 1
+            s[over], t[over] = 1 - s[over], 1 - t[over]
+            self.geoms.append((g, a[i] + s[:, None] * u[i] + t[:, None] * v[i], N[i] / np.maximum(2 * area[i], 1e-12)[:, None]))
+
+    PIVOT = np.array([0.15, 0.0, 0.0])
+
+    def apply(self, P):
+        w, t = self.x[:3], self.x[3:]
+        q = P - self.PIVOT
+        return P + np.cross(w, q) + t
+
+    def fit(self, P, q):
+        """P: every seen point (nominal camera pose, z not yet levelled); q: the measured joint vector."""
+        self.robot._pose_model(self.d, q)
+        S = np.vstack([self.d.geom_xpos[g] + X @ self.d.geom_xmat[g].reshape(3, 3).T for g, X, _ in self.geoms])
+        N = np.vstack([n @ self.d.geom_xmat[g].reshape(3, 3).T for g, _, n in self.geoms])
+        front = ((np.asarray(CAM_NOMINAL['pos']) - S) * N).sum(1) > 0       # surfaces turned to the camera
+        S, N = S[front], N[front]
+        tree = cKDTree(S)
+        lo, hi = S.min(0) - 0.03, S.max(0) + 0.03
+        B = P[((P > lo) & (P < hi)).all(1)]
+        B = B[(B[:, 2] > 0.012)]
+        T_ = P[(np.abs(P[:, 2]) < 0.01) & (P[:, 0] > 0.0) & (P[:, 0] < 0.4) & (np.abs(P[:, 1]) < 0.3)][::40]
+        if len(B) < SELF_MIN:
+            self.info = dict(robot_points=len(B))
+            return False
+        x = np.zeros(6)
+        W0 = np.diag(1 / np.r_[np.full(3, np.radians(SELF_ROT)), np.full(3, SELF_SHIFT)] ** 2)
+        for near in (0.02, 0.012, 0.008, 0.006, 0.006, 0.006, 0.006, 0.006):
+            self.x = x
+            b, tt = self.apply(B), self.apply(T_)
+            dist, i = tree.query(b, distance_upper_bound=near)
+            ok = np.isfinite(dist)
+            if ok.sum() < SELF_MIN:
+                self.x = np.zeros(6)
+                return False
+            n, e = N[i[ok]], ((b[ok] - S[i[ok]]) * N[i[ok]]).sum(1)
+            J = np.c_[np.cross(B[ok] - self.PIVOT, n), n]                 # d e / d (w, t)
+            k = 1 / (1 + (e / SELF_NOISE) ** 2) / SELF_NOISE ** 2 / SELF_SHARE
+            z = np.zeros((len(tt), 3)); z[:, 2] = 1
+            Jt, et = np.c_[np.cross(T_ - self.PIVOT, z), z], tt[:, 2]
+            kt = 1 / (1 + (et / SELF_NOISE) ** 2) / SELF_NOISE ** 2 / SELF_SHARE
+            A = J.T @ (J * k[:, None]) + Jt.T @ (Jt * kt[:, None]) + W0
+            x = x - np.linalg.solve(A, J.T @ (k * e) + Jt.T @ (kt * et) + W0 @ x)
+        self.x = x
+        self.info = dict(robot_points=int(ok.sum()), turn_deg=np.round(np.degrees(x[:3]), 2).tolist(), shift_mm=np.round(1000 * x[3:], 1).tolist(), left_mm=round(1000 * float(np.median(np.abs(e))), 2))
+        return True
+
+
 class SmoothTwoFinger(TwoFinger):
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self._P = np.empty((0, C.N + 1))                           # commands still to be sent: arm joints, jaw
         self._going_home = self._holding = self._down = self._up = self._opened = self._step_off = False
-        self._skin = self._see_home = None
+        self._skin = self._see_home = self._cal = None
         self.stats = dict(blends=0, overlap_s=0.0, looks_moving=0, looks_home=0, jumps=0, stretched=0, rechecks=0)
 
     # ---------------------------------------------------------------- a spare joint: other postures for the same hand pose
@@ -1036,11 +1109,27 @@ class SmoothTwoFinger(TwoFinger):
     def _measured(self):
         return self._pack(self._d.qpos[:C.N].copy(), self._arm.jaw_now())
 
+    def _picture(self, roi=None):
+        """The kit's look with the camera's error taken out first, as found from the robot's own body (first picture; the camera stands still)."""
+        if not getattr(C, 'SELF_CAL', False):
+            return super().look(*(() if roi is None else (roi,)))
+        rgb, depth = self._cam.render(self._d, rng=self.rng)
+        P = self._cam.backproject(depth, CAM_NOMINAL['pos'], RCAL)
+        if self._cal is None:
+            self._cal = SelfCal(self)
+            ok = self._cal.fit(P, self._measured())
+            self.log('self_calibration', ok=ok, **self._cal.info)
+        P = self._cal.apply(P)
+        x0, x1, y0, y1 = VIEW if roi is None else roi
+        P = P[(P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1)].copy()
+        P[:, 2] = table_heights(P, self.rng)
+        return rgb, P[(P[:, 2] > 0.006) & (P[:, 2] < 0.3)]
+
     def look(self, *a):
         if not (self._going_home and len(self._P)):
             self.flush()
             self.hold(SETTLE_MAX)
-            rgb, P = super().look(*a)
+            rgb, P = self._picture(*a)
             if getattr(C, 'SELF_OUT', False):                # a wide hand reaches into the picture of what it holds
                 self._skin = self._skin or Skin(self)
                 P, n = self._skin.drop(P, self._measured())
@@ -1054,7 +1143,7 @@ class SmoothTwoFinger(TwoFinger):
         while len(self._P) and self.camera_sees(self._measured(), G) < self._see_home:
             self._run(8)
         self.stats['looks_moving' if len(self._P) else 'looks_home'] += 1
-        rgb, P = super().look(*a)
+        rgb, P = self._picture(*a)
         if self._skin is None:
             self._skin = Skin(self)
         P, n = self._skin.drop(P, self._measured())
