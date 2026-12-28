@@ -95,16 +95,16 @@ def beads(sc, now, r=.0024):
         sc.ngeom += 1
 
 
-def smoke(sc, now, tip, on):
+def smoke(sc, now, tip, on, n=9, big=1.0, thick=.16):
     g0 = np.random.default_rng(3)
     if not on:
         return
-    for k in range(9):
-        a = (now * .9 + k / 9) % 1.0
+    for k in range(n):
+        a = (now * .9 + k / n) % 1.0
         w = g0.uniform(-1, 1, 2)
         p = tip + [.02 * a * np.sin(5 * a + w[0] * 3) - .03 * a, .02 * a * w[1], .004 + .13 * a]
         g = sc.geoms[sc.ngeom]
-        mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_SPHERE, np.array([.003 + .012 * a] * 3), p, np.eye(3).ravel(), np.array([.95, .95, .97, .16 * (1 - a)], np.float32))
+        mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_SPHERE, np.array([(.003 + .012 * a) * big] * 3), p, np.eye(3).ravel(), np.array([.95, .95, .97, thick * (1 - a)], np.float32))
         sc.ngeom += 1
 
 
@@ -268,7 +268,7 @@ for f in frames:
     beads(rs.scene, now)
     if state not in ('start', 'finished') and tip[2] < scene.TOP + .03:
         ring(rs.scene, tip)
-    smoke(rs.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4)
+    smoke(rs.scene, now, tip, state in ('solder', 'touch') and Z['force'][i] > .4, 70, .55, .035)                              # close up: many small, thin puffs instead of balls
     pic[SH + 33:2 * SH + 33, x0:] = rs.render()[..., ::-1]
     cv2.rectangle(pic, (x0, 0), (1920, 30), (26, 26, 26), -1)
     put(pic, "Arm's own camera, as it gets it. Green: seam found", (x0 + 10, 21), .55)
