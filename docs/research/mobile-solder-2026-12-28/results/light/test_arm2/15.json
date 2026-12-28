@@ -1,0 +1,60 @@
+{
+ "layout": 15,
+ "reserve": 1.0,
+ "shake": 1.0,
+ "light": 1.0,
+ "blind": [],
+ "arm": 2,
+ "fault": "ValueError('operands could not be broadcast together with shapes (480,640) (0,400) ')",
+ "sim_s": 136.7,
+ "wall_s": 293.3,
+ "cost": {
+  "render": 195.2,
+  "arm": 91.3,
+  "phys": 5.2
+ },
+ "plan": {
+  "start": -0.0127,
+  "speed": 0.0149,
+  "offset": 0.073,
+  "time": 197.7847,
+  "distance": 2.9976
+ },
+ "seams_m": [
+  0.829,
+  0.901,
+  1.125,
+  0.738
+ ],
+ "soldered_share": [
+  0.9795,
+  0.9468,
+  0.2482,
+  0.0
+ ],
+ "runs": 8,
+ "error_mm": {
+  "median": 0.3,
+  "p95": 1.76,
+  "max": 527.86
+ },
+ "tip_speed_mm_s": {
+  "median": 20.5,
+  "p5": 13.4,
+  "p95": 53.4
+ },
+ "force_N": {
+  "median": 2.0,
+  "min": 0.41,
+  "max": 11.96
+ },
+ "cart": {
+  "sideways_mm": 170.8,
+  "turn_deg": 3.24,
+  "travelled_m": 1.915
+ },
+ "reach_x_mm": [
+  -193,
+  46
+ ]
+}

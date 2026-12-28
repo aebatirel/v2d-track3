@@ -1,0 +1,33 @@
+18
+== arm3
+test/arm3/13: 3/4 seams, soldered 88.4 % (421 mm missing), within 1 mm 88.0 % | error median 0.23 p95 0.90 max 4.10 | beside the seam 9.3 s, 151 mm | 42 pauses, 56 s, longest 3.0 | camera out 23.3 s | reach [-32, 289] | 301 s 
+test/arm3/14: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.8 % | error median 0.23 p95 0.80 max 3.66 | beside the seam 6.6 s, 134 mm | 41 pauses, 55 s, longest 2.0 | camera out 22.2 s | reach [-34, 235] | 298 s 
+test/arm3/15: 4/4 seams, soldered 99.9 % (5 mm missing), within 1 mm 99.5 % | error median 0.22 p95 0.79 max 3.57 | beside the seam 6.9 s, 138 mm | 41 pauses, 59 s, longest 3.2 | camera out 10.0 s | reach [-41, 224] | 296 s 
+test/arm3/16: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.7 % | error median 0.23 p95 0.76 max 3.55 | beside the seam 6.5 s, 109 mm | 34 pauses, 44 s, longest 2.3 | camera out 15.9 s | reach [-44, 262] | 289 s 
+                     all: 15/16 seams over 95 %, soldered 96.99 % of 14.2 m (427 mm missing), within 1 mm 96.68 % | error median 0.23 p95 0.82 p99 1.58 max 4.10 | beside 29.3 of 904 s, 532 mm | 158 pauses, 214 s
+== nopause
+test/nopause/13: 3/4 seams, soldered 88.5 % (421 mm missing), within 1 mm 87.8 % | error median 0.23 p95 0.83 max 4.96 | beside the seam 9.0 s, 220 mm | 0 pauses, 0 s, longest 0.0 | camera out 22.4 s | reach [181, 326] | 297 s 
+test/nopause/14: 4/4 seams, soldered 99.8 % (7 mm missing), within 1 mm 99.3 % | error median 0.23 p95 0.89 max 4.72 | beside the seam 10.7 s, 263 mm | 0 pauses, 0 s, longest 0.0 | camera out 21.9 s | reach [-34, 337] | 291 s 
+test/nopause/15: 4/4 seams, soldered 99.4 % (21 mm missing), within 1 mm 98.6 % | error median 0.23 p95 0.96 max 6.18 | beside the seam 12.1 s, 290 mm | 0 pauses, 0 s, longest 0.0 | camera out 10.8 s | reach [-37, 323] | 289 s 
+test/nopause/16: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.4 % | error median 0.22 p95 0.79 max 3.73 | beside the seam 7.9 s, 166 mm | 0 pauses, 0 s, longest 0.0 | camera out 13.9 s | reach [-44, 338] | 282 s 
+                     all: 15/16 seams over 95 %, soldered 96.84 % of 14.2 m (449 mm missing), within 1 mm 96.20 % | error median 0.22 p95 0.86 p99 1.76 max 6.18 | beside 39.7 of 1021 s, 939 mm | 0 pauses, 0 s
+== arm2
+test/arm2/13: 0/4 seams, soldered 0.0 % (3645 mm missing), within 1 mm 0.0 % | error median nan p95 nan max nan | beside the seam 0.0 s, 0 mm | 0 pauses, 0 s, longest 0.0 | camera out 0.0 s | reach [0, 0] | 13 s 
+test/arm2/14: 0/4 seams, soldered 12.2 % (3128 mm missing), within 1 mm 11.7 % | error median 0.49 p95 181.97 max 267.89 | beside the seam 13.1 s, 1049 mm | 0 pauses, 0 s, longest 0.0 | camera out 0.0 s | reach [-95, 624] | 52 s ValueError('operands could not be broadcast together with shapes (480,640) (320,0) ')
+test/arm2/15: 1/4 seams, soldered 54.1 % (1649 mm missing), within 1 mm 53.2 % | error median 0.30 p95 1.76 max 527.86 | beside the seam 8.1 s, 831 mm | 0 pauses, 0 s, longest 0.0 | camera out 0.0 s | reach [-193, 46] | 137 s ValueError('operands could not be broadcast together with shapes (480,640) (0,400) ')
+test/arm2/16: 1/4 seams, soldered 21.3 % (2675 mm missing), within 1 mm 20.7 % | error median 0.30 p95 2.82 max 632.22 | beside the seam 4.1 s, 328 mm | 0 pauses, 0 s, longest 0.0 | camera out 0.0 s | reach [-231, 31] | 54 s ValueError('operands could not be broadcast together with shapes (480,640) (320,0) ')
+                     all: 2/16 seams over 95 %, soldered 21.86 % of 14.2 m (11098 mm missing), within 1 mm 21.34 % | error median 0.31 p95 59.62 p99 241.61 max 632.22 | beside 25.3 of 175 s, 2208 mm | 0 pauses, 0 s
+== nolaser
+test/nolaser/13: 3/4 seams, soldered 95.6 % (161 mm missing), within 1 mm 95.0 % | error median 0.30 p95 0.91 max 14.37 | beside the seam 8.4 s, 199 mm | 45 pauses, 79 s, longest 6.7 | camera out 23.3 s | reach [-488, 287] | 305 s 
+test/nolaser/14: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.6 % | error median 0.30 p95 0.89 max 11.20 | beside the seam 8.3 s, 177 mm | 47 pauses, 78 s, longest 4.2 | camera out 23.9 s | reach [-134, 211] | 305 s 
+                     all: 7/8 seams over 95 %, soldered 97.77 % of 7.2 m (161 mm missing), within 1 mm 97.30 % | error median 0.30 p95 0.90 p99 1.79 max 14.37 | beside 16.7 of 424 s, 376 mm | 92 pauses, 157 s
+== noimu
+test/noimu/13: 3/4 seams, soldered 88.6 % (416 mm missing), within 1 mm 87.6 % | error median 0.24 p95 1.07 max 5.75 | beside the seam 13.5 s, 386 mm | 35 pauses, 40 s, longest 1.7 | camera out 21.5 s | reach [54, 290] | 303 s 
+test/noimu/14: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.6 % | error median 0.25 p95 1.25 max 7.46 | beside the seam 16.5 s, 432 mm | 33 pauses, 38 s, longest 1.9 | camera out 21.3 s | reach [-34, 291] | 298 s 
+                     all: 7/8 seams over 95 %, soldered 94.23 % of 7.2 m (416 mm missing), within 1 mm 93.55 % | error median 0.24 p95 1.15 p99 2.87 max 7.46 | beside 30.0 of 484 s, 818 mm | 68 pauses, 78 s
+== nocamera
+test/nocamera/13: 3/4 seams, soldered 95.5 % (163 mm missing), within 1 mm 94.8 % | error median 0.23 p95 1.02 max 7.64 | beside the seam 11.9 s, 200 mm | 39 pauses, 53 s, longest 3.0 | camera out 30.9 s | reach [-495, 289] | 305 s 
+test/nocamera/14: 4/4 seams, soldered 99.9 % (4 mm missing), within 1 mm 99.3 % | error median 0.23 p95 0.83 max 5.26 | beside the seam 7.9 s, 165 mm | 39 pauses, 54 s, longest 2.8 | camera out 29.0 s | reach [-34, 238] | 296 s 
+                     all: 7/8 seams over 95 %, soldered 97.68 % of 7.2 m (167 mm missing), within 1 mm 97.05 % | error median 0.23 p95 0.92 p99 1.97 max 7.64 | beside 19.8 of 454 s, 365 mm | 78 pauses, 106 s
+
+[exited with code 0]

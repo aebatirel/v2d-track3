@@ -1,0 +1,74 @@
+{
+ "layout": 13,
+ "reserve": 0.72,
+ "shake": 1.0,
+ "light": 1.0,
+ "blind": [],
+ "arm": 3,
+ "fault": null,
+ "sim_s": 304.9,
+ "wall_s": 845.6,
+ "cost": {
+  "render": 504.1,
+  "arm": 321.9,
+  "phys": 14.8
+ },
+ "plan": {
+  "start": 0.0177,
+  "speed": 0.011,
+  "offset": 0.081,
+  "time": 264.8815,
+  "distance": 2.9645
+ },
+ "seams_m": [
+  0.879,
+  1.024,
+  1.067,
+  0.675
+ ],
+ "soldered_share": [
+  0.8192,
+  0.999,
+  0.9991,
+  1.0
+ ],
+ "runs": 5,
+ "error_mm": {
+  "median": 0.3,
+  "p95": 0.91,
+  "max": 14.37
+ },
+ "tip_speed_mm_s": {
+  "median": 22.3,
+  "p5": 5.0,
+  "p95": 29.9
+ },
+ "force_N": {
+  "median": 1.99,
+  "min": 0.4,
+  "max": 4.29
+ },
+ "cart": {
+  "sideways_mm": 75.8,
+  "turn_deg": 3.9,
+  "travelled_m": 2.854
+ },
+ "reach_x_mm": [
+  -488,
+  287
+ ],
+ "pauses": {
+  "n": 45,
+  "why": {
+   "cannot see": 13,
+   "knock": 21,
+   "off the line": 11
+  },
+  "seconds": 78.9,
+  "pictures_refused": 296,
+  "bridged": 0,
+  "found_again": 10,
+  "new_maps": 0,
+  "off": "laser"
+ }
+}

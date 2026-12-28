@@ -6879,3 +6879,19 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   looking behind the tip after touching down (slides back along the open groove): that case, 228 and 203 exact.
 - Next: whole panels 1-4 and 13 with it, then panels 17-20 once.
 
+## 2026-12-28 20:26 UTC — Test on panels 13-16 complete (18 runs, frozen code c3212556, once): one prediction of four held
+- `bash test_light.sh <scratch>/li/test`, 4 CPUs of the cloud container, 72 minutes, no cost. `results/light/test_*/`, `test_quality.txt`, `test_beside.txt`.
+
+| Panels 13-16 (13, 14 for the last three) | Seams over 95 % | Soldered | Error median / 95 % / largest | Beside the seam > 1 mm |
+|---|---|---|---|---|
+| arm 3, all senses | 15 of 16 | 97.0 % | 0.23 / 0.82 / 4.1 mm | 29 of 904 s, 532 mm |
+| arm 3 without pauses | 15 of 16 | 96.8 % | 0.22 / 0.86 / 6.2 mm | 40 of 1021 s, 939 mm |
+| arm 2 (rough cart's arm) | 2 of 16 | 21.9 % | 0.31 / 59.6 / 632 mm, lost on all four | - |
+| arm 3, laser off | 7 of 8 | 97.8 % | 0.30 / 0.90 / 14.4 mm | 17 of 424 s |
+| arm 3, motion sensor off | 7 of 8 | 94.2 % | 0.24 / 1.15 / 7.5 mm | 30 of 484 s |
+| arm 3, camera white 40-50 s | 7 of 8 | 97.7 % | 0.23 / 0.92 / 7.6 mm | 20 of 454 s |
+
+- P1 (arm 2 fails in this light) **held**. P2 (16 of 16, 99 %) **failed**: 15 of 16, 97.0 %. P3 (pauses halve the time beside the seam) **failed**: 26 % less time, 43 % less length. P4 (all seams with any one sense out) **failed** on panel 13, held on panel 14.
+- Every missed seam of arm 3 is the first seam of panel 13, where a mirrored lamp lay over the beginning (see the entry "Test on panels 13-16, first part"). Without that seam: 99.92 % of 13.3 m with pauses, 99.76 % without.
+- Running: the fixed code on panels 13 and 1-4; then panels 17-20 once.
+
