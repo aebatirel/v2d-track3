@@ -6860,3 +6860,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - 12 mm of 14.0 m missing, 99.59 % within 1 mm, error 0.23 / 0.84 (95 %) / 1.57 (99 %) / 9.5 mm; beside the seam 30 of 870 s; 165 pauses, 238 s; camera out 80 s in all.
 - Running now, still on panels 1-4: whole panels without laser (3), without motion sensor (4), camera white from 40 to 50 s (2), without pauses (1). Then the code is frozen and `test_light.sh` runs once on panels 13-16.
 
+## 2026-12-28 19:21 UTC — Whole development panels with a sense missing; code frozen; the one test starts
+- `python3 sim.py <panel> <scratch>/li/ae/... --shake 1 --arm 3 --light 1` plus: `--off laser` (panel 3): 4/4 seams, 99.99 % soldered, error 0.31 / 0.77 / 6.7 mm. `--off imu` (4): 4/4, 100 %, 0.23 / 1.09 / 7.7. `--blind 40 10` (2): 4/4, 99.99 %, 0.22 / 0.84 / 6.7. `--off pause` (1): 4/4, 99.66 %, 0.23 / 0.87 / 3.9.
+  Code cb110d3d. `results/light/arm3_dev_missing/`.
+- **Pauses help less than I predicted, at least on panel 1:** beside the seam 10.6 s with, 8.5 s without; unsoldered 8 mm with, 12 mm without. `beside.py`: errors within 1 s after a jolt fall from 4.4 s to 0.3 s, but the first 0.6 s after touching down again adds 3.3 s (one landing in five is
+  1-1.5 mm off, in no fixed direction). So P3 will probably fail. Not tuned further.
+- Frozen with this commit. `bash test_light.sh <scratch>/li/test` starts now, once: panels 13-16, 18 runs.
+
