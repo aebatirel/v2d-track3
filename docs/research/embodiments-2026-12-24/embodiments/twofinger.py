@@ -6,6 +6,7 @@ C holds: N arm joints; API, REST (which arm joints fill slots 0-4 and 6... of th
 BASE_XY; arm_spec(), base_spec(center); ROOT, HAND_ROOT, HAND_VERTS; F2C; KD_KP; JAW_ACT, JAW_JOINTS, JAW_POSE, CTRL_PER_JAW, TABLE (jaw
 value, gap, pad depth); PAD_HALF_H, PAD_HALF_W, GAP_MAX, GAP_MIN, SQUEEZE, RISE_Z; DQ_MAX, DQ_PATH, DQ_SUM (per joint, rad/s), DQ_FREE (per joint and jaw),
 STILL; POSTURE (pull of a spare joint towards A_SEED)."""
+import os
 import mujoco
 import numpy as np
 from scipy.interpolate import CubicSpline
@@ -27,7 +28,8 @@ CHECK_MOVE, CHECK_WAIT, CHECK_MEAN, CHECK_MOST = 20, 4, 6, 5   # ticks to move, 
 KNOCK, FALSE_UP, LIM_MOST = 2.0, 1.2, 3.0                      # times the limit: a jump within 2 ticks that needs no check; how a false touch raises the limit, at most to
 CHECK_REAL, CHECK_FREE = 1.4, 0.7                              # times the limit: surely a touch; surely none
 AIR = 0.2, 2.0                                                # s: free air, to zero the feeling and to learn how wrong it is
-SURE, SURE_MOST = 3.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
+GUARD_SURE, GUARD_MOST = 2.5, 15.0                             # descend_compliant: the same for its limit F_GUARD
+SURE, SURE_MOST = 4.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -553,7 +555,7 @@ class TwoFinger(Robot):
         a = arm.a_des.copy()
         p, th, spiral = np.r_[xy, z_from], 0.0, np.zeros(2)
         while i < n:
-            if F[2] > F_GUARD:
+            if F[2] > min(max(F_GUARD, GUARD_SURE * arm.doubt()), GUARD_MOST):      # not on what it only thinks it feels
                 wait += 1
                 if wait * arm.ctrl_dt > JAM_T:
                     if p[2] <= z_to + 0.003:
@@ -683,6 +685,8 @@ class SmoothTwoFinger(TwoFinger):
         if anywhere:
             lim = float(np.clip(arm.doubt(), newton, LIM_MOST * newton))
         arm.careful = anywhere
+        if anywhere and os.environ.get('LIMIT_OFF'):              # comparison only (PLAN amendment 13)
+            newton = lim = 1e9
         lag = LAG if anywhere else 30
         while x < L:
             i += 1
