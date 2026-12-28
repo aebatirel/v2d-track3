@@ -6867,3 +6867,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   1-1.5 mm off, in no fixed direction). So P3 will probably fail. Not tuned further.
 - Frozen with this commit. `bash test_light.sh <scratch>/li/test` starts now, once: panels 13-16, 18 runs.
 
+## 2026-12-28 19:41 UTC — Test on panels 13-16, first part (arm 3, all senses): prediction P2 failed
+- Frozen code c3212556. Panels 14-16: 12/12 seams, 99.9-100 % soldered. **Panel 13: 3 of 4 seams; the first seam only 53 % soldered.** All four: 15/16, 96.99 % of 14.2 m, error 0.23 / 0.82 / 4.1 mm. Predicted: 16/16 and at least 99 %. `results/light/test_arm3/`. The other 14 runs go on with the frozen code.
+- Cause (from the arm's own pictures): a lamp mirrored in the metal lay over the first centimetres of the seam; the arm took the next clear piece for the beginning, 34 cm on, and never went back. With 12 other lamp positions on panels 1-4 it happens once (67 mm skipped).
+- Fix, in a copy outside the frozen folder until the test is over: a hidden end farther back is not passed over; the camera goes round it, since mirror images shift with the viewpoint. Both known cases then start at the true end. Panels 13-16 are used up; the fixed arm gets panels 1-4 again and then new
+  panels 17-20, once. **Prediction, written now: 16 of 16 seams, at least 99 % soldered.** The film will be of panel 17, whatever comes out.
+- Message from the other session (embodiments, branch claude/embodiments-ur5e, 9bb0bdd), not checked here: lid 40/40, toolcaddy 40/40, all 14 tasks 313/320, driverstand 16/20.
+
