@@ -1,0 +1,12 @@
+== scratchpad/li/test2/17 pressed 207 s, beside 8.4 s {'back': 0.4, 'hold': 1.4, 'solder': 6.5}
+   while soldering: arm knows it (belief >0.6 mm off) 0.7, does not know 5.8 | in or right after a flash 3.4 | jolt within 1 s 0.5 | none of them 2.6 | within .6 s after coming back 2.2
+   1-1.5 mm 4.7 s, 1.5-2.5 2.6 s, >2.5 1.1 s
+== scratchpad/li/test2/18 pressed 215 s, beside 12.1 s {'back': 1.0, 'hold': 1.8, 'solder': 9.4}
+   while soldering: arm knows it (belief >0.6 mm off) 0.6, does not know 8.8 | in or right after a flash 2.3 | jolt within 1 s 0.1 | none of them 6.9 | within .6 s after coming back 3.2
+   1-1.5 mm 7.7 s, 1.5-2.5 2.8 s, >2.5 1.6 s
+== scratchpad/li/test2/19 pressed 218 s, beside 12.5 s {'back': 1.3, 'hold': 1.6, 'solder': 9.6}
+   while soldering: arm knows it (belief >0.6 mm off) 0.9, does not know 8.7 | in or right after a flash 5.9 | jolt within 1 s 0.2 | none of them 3.5 | within .6 s after coming back 3.9
+   1-1.5 mm 6.8 s, 1.5-2.5 1.9 s, >2.5 3.8 s
+== scratchpad/li/test2/20 pressed 220 s, beside 5.7 s {'back': 0.4, 'hold': 1.4, 'solder': 3.8}
+   while soldering: arm knows it (belief >0.6 mm off) 0.3, does not know 3.6 | in or right after a flash 1.0 | jolt within 1 s 0.2 | none of them 2.6 | within .6 s after coming back 1.2
+   1-1.5 mm 4.1 s, 1.5-2.5 1.2 s, >2.5 0.4 s

@@ -148,12 +148,15 @@ Predictions, written down before tuning:
 lamp moves in the picture when the camera moves. After touching down the arm also checks whether the groove goes on behind the tip, and slides back along it. In short runs of the first ten seconds with other lamp positions on panels 1-4, the arm as tested began late in 3 of 28 (62, 67, 146 mm);
 with the repair all of the 20 repeated cases begin within 1 mm, except that one was 16 mm late before the check behind the tip was added, and is exact with it.
 
-*(New panels 17-20 with the repaired arm: running, result follows. Prediction, written before: 16 of 16 seams, at least 99 % soldered.)*
+**The repaired arm, once, on new panels 17-20** (code of commit d45c7180, `results/light/test2_arm3/`). Prediction, written before: 16 of 16 seams, at least 99 % soldered. **Held: 16 of 16, 99.88 % of 13.7 m**, error 0.23 / 0.94 / 19.3 mm, 169 pauses (240 s in four panels). The pressed iron is more than
+1 mm beside the seam for 39 of 860 s, more than 5 mm for 2.7 s. The largest error, 19 mm on panel 19, comes from a hard knock in the middle of a flash: the arm stops, but with the camera blind and everything shaking it believes itself up to 23 mm away for some two seconds and drags the iron over the metal for a moment.
+Then it recognises its place, goes back and solders the spot. On the practice panels and panel 13 the repaired arm finished 20 of 20 seams (99.91 %); those were known, so that is no test. The runs without one sense were not repeated with the repaired arm.
 
 **What stays open**
 - Light, sparks, smoke, laser readings and the shake of the cart are my assumptions, not measured in a workshop. A real test would start with recording a camera and a laser sensor next to a welder.
 - Heat, solder flow and the quality of the joint are not simulated. A pause cools the joint; whether 6 mm of going back is enough to melt it again must be tried on real metal.
 - The camera is the only sense that sees farther than 12 mm. The laser carries the arm through a flash, not through a whole panel.
+- A hard knock during a flash still throws the arm off its place for a few seconds (above). Solder that ends up beside the seam is not wiped away.
 - After a pause the iron lands 1-1.5 mm beside the seam about one time in five (practice panels).
 - It costs time: about 290 s a panel instead of 200 s, of which 45-60 s are pauses.
 

@@ -1,10 +1,13 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
-## 2026-12-28 19:07 UTC: soldering arm in harsh light, several senses, pause and go back (owner's request, IN PROGRESS)
-- Request: pause after a knock and go back; keep extra light and sparks in mind; use other sensors as well. Code: `arm3.py`, `laser.py`, `light.py`, `sim.py --arm 3 --light 1` in `docs/research/mobile-solder-2026-12-28/`.
-- [M] Panels 1-4 (used while building): 16 of 16 seams, 99.91 % soldered, error 0.23 mm median, 0.84 (95 %), 9.5 largest. The arm of the rough cart loses its way in the same light.
-- Next: whole development panels with one sense missing, freeze, then `test_light.sh` ONCE on panels 13-16 (predictions P1-P4 are in the work log), film with `film3.py`, README section.
+## 2026-12-28 21:06 UTC: soldering arm in harsh light, several senses, pause and go back (owner's request, simulation film)
+- Request: "add the pause after a knock and go back and maybe for the visual we need to keep in mind the extre light sparks etc and think of utilizing othersensors as well and not rely on one". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "Harsh light, several senses". `sim.py --arm 3 --light 1 --shake 1`, film `film3.py`.
+- [M] First test, new panels 13-16, once: 15 of 16 seams, 97.0 % (**prediction of 16 of 16 failed**: a lamp's mirror image hid the beginning of one seam). The rough cart's arm in the same light: 2 of 16, 21.9 %. With laser, motion sensor or (10 s) camera out: 7 of 8 each, the same seam missing.
+- [M] After repairing that, new panels 17-20, once: **16 of 16 seams, 99.88 %**, error median 0.23 mm, 95 % 0.94, largest 19.3 (a knock during a flash).
+- Pauses help less than predicted: 26 % less time beside the seam, not 50 %. A panel takes about 290 s instead of 200 s.
+- **Light, sparks, laser and shake are my assumptions, not measured. Heat and solder flow are not simulated.**
+- Nothing is rented. Milestone 10 still waits for the owner's go-ahead.
 
 ## 2026-12-28 12:21 UTC: the soldering arm on a rough, shaking cart (owner's request, simulation film)
 - Request: "can we make the cart bump and with noise like not perfect shake here and there abit like a real cart". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "The rough cart". `sim.py --shake 1`; without it nothing changed.
