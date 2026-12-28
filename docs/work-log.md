@@ -6814,3 +6814,15 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - **Predictions, written before arm 3 is tuned, for four new panels (13-16), run once:** P1: arm 2 in harsh light finishes fewer than 14 of 16 seams or solders less than 95 %. P2: arm 3 in harsh light finishes 16 of 16 and solders at least
   99 %. P3: with pauses, the time the pressed iron is more than 1 mm off the seam is at most half of what the same arm has without pauses. P4: with any one of camera (white for 10 s), laser or motion sensor out, all
   seams of a panel are still finished.
+
+## 2026-12-28 17:42 UTC — Arm 3 (several senses, pause, go back): first full runs failed, four causes found
+- `bash runs.sh <scratch>/li/full1 "1 2 3 4" --arm 3 --shake 1 --light 1`, commit 643fe0d2, cloud container, 4 CPUs. Panels 2, 3, 4 ended with an error after 202, 58, 129 s with 76, 8 and 38 % soldered (`results/light/arm3_dev_first/`);
+  panel 1 stopped by me after it ended its first seam far too early.
+- Causes, each found by comparing the arm's belief with the truth picture by picture (diagnosis only):
+  1. Corners of the seam looked like sparks (bright metal inside a sharp corner): a hole stayed in the camera's map. With the laser on this was hidden; the run with the laser off showed it.
+  2. After a flash the picture was matched 13 mm away. What tells right from wrong is how well the picture then fits the map: right 1.1-1.9 grey levels, wrong 3-5. My first check (how far it moved) refused two right ones and took the wrong ones. Now: fit decides, up to 24
+     starting places are tried after a blind spell, and without the camera the slow part of the motion sensor gives way to the cart's usual speed. Error during a 1.6 s flash: from 14 mm to about 1 mm.
+  3. Pictures taken in a flash or at the fringe of a glare made the seam in the map fainter. Now washed-out pictures are not drawn into the map, and the seam is measured by how much darker it is, not by the ratio.
+  4. A seam half hidden by glare was begun in the middle and later soldered over twice. Now: the end of a seam is decided only within 10 mm of it (laser), gaps up to 26 mm are bridged, runs end at solder already laid.
+- After the fixes, first 32 s of panels 1-4: error median 0.19-0.23, 95 % 0.5-1.0 mm; 18 pauses, 17 of them at a knock or a jump of the wheels, 1.1-2.2 s each (one 3.6 s during a flash).
+

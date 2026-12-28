@@ -195,7 +195,7 @@ def main():
                reach_x_mm=[round(1000 * float(v)) for v in (min([r['tip'][0] - r['base'][0] for r in wk], default=0), max([r['tip'][0] - r['base'][0] for r in wk], default=0))])
     if A.arm == 3:
         P = [p for p in arm.pauses if p[4]]
-        out['pauses'] = dict(n=len(arm.pauses), why={w: sum(p[1] == w for p in arm.pauses) for w in sorted({p[1] for p in arm.pauses})}, seconds=round(sum(p[4] - p[0] for p in P), 1), pictures_refused=arm.eye.refused, bridged=arm.bridged, off=A.off)
+        out['pauses'] = dict(n=len(arm.pauses), why={w: sum(p[1] == w for p in arm.pauses) for w in sorted({p[1] for p in arm.pauses})}, seconds=round(sum(p[4] - p[0] for p in P), 1), pictures_refused=arm.eye.refused, bridged=arm.bridged, found_again=arm.eye.found, off=A.off)
     json.dump(out, open(f'{A.out}/score.json', 'w'), indent=1)
     np.savez_compressed(f'{A.out}/run.npz', t=rt, q=np.array([r['q'] for r in rec]), state=np.array([r['state'] for r in rec]), tip=np.array([r['tip'] for r in rec]), err=np.array([r['err'] for r in rec]),
                         on=np.array([r['on'] for r in rec]), work=np.array([r['work'] for r in rec]), nb=np.array([r['nb'] for r in rec]), force=np.array([r['force'] for r in rec]), base=b,

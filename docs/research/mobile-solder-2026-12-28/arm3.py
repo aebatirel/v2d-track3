@@ -18,14 +18,17 @@ class Eye3(Eye):
     def __init__(self, own):
         super().__init__(own)
         self.las, self.lasn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)      # what the ring has seen of the metal: groove or not, how often
-        self.usable, self.level, self.refused, self.t, self.t_ok, self.n_ok, self.odd = 0.0, None, 0, 0.0, 0.0, 0, []
+        self.usable, self.level, self.refused, self.t, self.t_ok, self.n_ok, self.found = 0.0, None, 0, 0.0, 0.0, 0, 0
         self.check = lambda d: True
         self.camoff = np.zeros(2)                                                                # camera beside the laser, in B
+        self.patience = False
+        self.fits, self.taken = deque(maxlen=40), True                                           # how well the last good pictures matched the map (grey levels)
 
     def look(self, rgb, depth, q, pose):
         g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         hot = (rgb.min(-1) >= 245) | ((rgb.max(-1) >= 235) & (cv2.morphologyEx(g, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (19, 19))) > 60))      # white, or a small, very bright streak: glare, flash, spark (bright metal in a sharp corner of the seam is none)
         bad = cv2.dilate(hot.astype(np.uint8), np.ones((19, 19), np.uint8)) > 0
+        bad |= cv2.morphologyEx(g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (17, 17))) > 238      # copper too: a glare is not white there
         ok = self.own.free & ~bad
         self.usable = float(ok.sum() / self.own.free.sum())
         level = float(np.median(g[ok])) if self.usable > .05 else 255.0
@@ -34,35 +37,68 @@ class Eye3(Eye):
             self.refused += 1
             return pose, None
         self.level = level if self.level is None else self.level
+        self.clean = .6 < level / self.level < 1.6 or self.n_ok < 5                              # washed-out pictures would wipe the seam from the map
+        self.cap = 1.15 * self.level                                                             # glare adds light: the seam stays as much darker than the metal as before, though not in proportion
         gain = np.clip(self.level / level, .2, 6)                                                # same brightness as the pictures before
         self.level += .1 * (level * gain - self.level) if .5 < gain < 2 else 0
         o = np.r_[rot(pose[2]) @ self.camoff, 0]
         self.bad, self.pose0 = bad, np.array(pose) + o
-        out = super().look(np.clip(rgb * gain, 0, 255).astype(np.uint8), depth, q, self.pose0)
-        out = out[0] - o, out[1]
+        im = np.clip(rgb * gain, 0, 255).astype(np.uint8)
+        self.tries = [None]
+        out = super().look(im, depth, q, self.pose0)
+        if not self.taken and self.fit > 1.6 * self.usual() and self.t - self.t_ok > .25:          # lost its place while it was blind: look around, nearest places first
+            for r, k in ((.004, 6), (.008, 8), (.012, 10)):
+                for a in 2 * np.pi * np.arange(k) / k:
+                    if plane is not None:
+                        self.plane = plane.copy()
+                    out = super().look(im, depth, q, self.pose0 + np.array([r * np.cos(a), r * np.sin(a), 0]))
+                    if self.taken:
+                        break
+                if self.taken:
+                    self.found += 1
+                    break
+            else:
+                self.refused += 1
+        elif not self.taken:
+            self.refused += 1
+        out = (out[0] if self.taken else self.pose0) - o, out[1]
         self.bad = None
-        if out[1] is None and self.taken is False:
+        if not self.taken:
             self.plane = plane
         return out
 
+    def usual(self):
+        return float(np.median(self.fits)) if len(self.fits) >= 20 else 99.0
+
     def accept(self, pose, fit):
-        """Is the place found from this picture plausible?"""
-        d = pose - self.pose0
-        young = max(0.0, 1 - self.n_ok / 25)                                                     # at first, and after some time without a picture, the arm knows its place less well
-        lim = .0025 + .008 * young + .015 * max(0.0, self.t - self.t_ok - .2)
-        self.taken = fit is None or bool(np.abs(d[:2]).max() < lim and abs(d[2]) < 4 * lim and self.check(d))
-        if not self.taken:
-            self.odd.append(d)
-            if len(self.odd) >= 4 and np.linalg.norm(np.std(self.odd[-4:], axis=0)[:2]) < .0006:      # four pictures in a row say the same: then the arm is wrong, not the pictures
-                self.taken = True
-            else:
-                self.refused += 1
+        """Is the place found from this picture right? What tells is how well the picture then matches the map: a right match leaves the usual rest, a wrong one two to four times as much (measured on panel 3).
+        A match in between counts only near the place expected and if the laser agrees."""
+        self.fit = 0.0 if fit is None else fit
+        if fit is None:                                                                          # nothing to compare with yet
+            self.taken = self.n_ok < 5
+            return self.taken
+        d, u = pose - self.pose0, self.usual()
+        young = max(0.0, 1 - self.n_ok / 25)                                                     # at first the arm knows its place less well
+        lim = .0025 + .008 * young + .004 * min(1.0, self.t - self.t_ok)
+        near = bool(np.abs(d[:2]).max() < lim and abs(d[2]) < 4 * lim)
+        ok = self.check(d)
+        self.taken = (fit < 1.6 * u and (near or young == 0 and np.abs(d[:2]).max() < .012)) or (fit < 2.2 * u and near and ok)
         if self.taken:
-            self.odd = []
-            if fit is not None:
-                self.t_ok = self.t
-                self.n_ok += 1
+            self.t_ok = self.t
+            self.n_ok += 1
+            if fit < 2 * u:
+                self.fits.append(fit)
         return self.taken
+
+    def starts(self, done, x_from):
+        """As before; what is left over beside an earlier run starts right at the end of that run, so that no gap stays between them."""
+        S, out = super().starts(done, x_from), []
+        if not S and self.patience:                                                              # nothing for a while: then begin where the seam comes out of the glare or into view; what is hidden comes later
+            S = sorted(self.half, key=lambda p: p[0])
+        for p in S:
+            q = [np.asarray(Q)[-1] for Q in done if len(Q) > 3 and np.linalg.norm(np.asarray(Q)[-1] - p) < .016]
+            out.append(q[0] if q else p)
+        return out
 
     def ring(self, X, groove):
         """Enter one turn of the ring: points on the metal (in M), groove or not."""
@@ -101,7 +137,7 @@ class ArmController3(ArmController2):
         self.n_vec, self.k, self.careful = None, 0, -1.0
         self.eye.check = self._agrees
         self.imu_ok = False
-        self.load, self.bridged = 0.0, 0
+        self.load, self.bridged, self.usualv, self.met = 0.0, 0, None, False
         self.trim = np.zeros(2)                                        # tip beside its commanded place, in B: the arm gives a little when it presses
 
     def rings(self, turn, q):
@@ -115,23 +151,54 @@ class ArmController3(ArmController2):
         return x
 
     def _trace(self):
+        """The plan along the seam. The far part is made anew all the time, since the map gets better; whether the seam ends is decided only right before the end, where the laser sees it too."""
+        n = len(self.path)
+        if n > 8 and self.state == 'solder' and not self.met:
+            c = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(self.path), axis=0), axis=1))]
+            k = int(np.searchsorted(c, self.s + .018)) + 1
+            if k < n:
+                self.path, self.end = self.path[:max(k, 4)], False
         super()._trace()
-        if self.end or self.state != 'solder' or len(self.path) < 4:
+        self._meets()
+        if self.met or self.state != 'solder' or len(self.path) < 4:
             return
         P = np.array(self.path)
         if np.linalg.norm(np.diff(P, axis=0), axis=1).sum() - self.s > .010:
+            self.end = False
             return
-        # the plan ends right ahead of the tip and nobody has seen how it goes on (a spot always hidden or dazzled): look where the seam comes out on the far side, and bridge
+        # the plan ends right ahead of the tip: does the seam come out again on the far side of a spot that is hidden, dazzled or was read wrong? Then bridge
         d0 = np.arctan2(*(P[-1] - P[-4])[::-1])
         a = d0 + np.radians(np.arange(-70, 71, 4))
         for r in np.arange(.006, .0261, .002):
-            e, n = self.eye.at(P[-1] + r * np.c_[np.cos(a), np.sin(a)])
-            e = np.where(n >= 2, e, 0) - .10 * np.abs(a - d0)
+            X = P[-1] + r * np.c_[np.cos(a), np.sin(a)]
+            e, n = self.eye.at(X)
+            e = np.where((n >= 2) & (self._laid(X) > .004), e, 0) - .10 * np.abs(a - d0)
             k = int(np.argmax(e))
             if e[k] > .45:
                 self.path += [P[-1] + x * np.array([np.cos(a[k]), np.sin(a[k])]) for x in np.arange(.003, r + .001, .003)]
                 self.bridged += 1
-                return super()._trace()
+                self.end = False
+                super()._trace()
+                self._meets()
+                return
+
+    def _laid(self, X):
+        """How far points are from solder this arm has laid in earlier runs (m)."""
+        X, d = np.atleast_2d(X), np.full(len(np.atleast_2d(X)), 9.0)
+        for Q in self.done:
+            if len(Q) > 3:                                                 # shorter: a place where there was no seam
+                d = np.minimum(d, np.linalg.norm(X[:, None] - np.asarray(Q)[None], axis=2).min(1))
+        return d
+
+    def _meets(self):
+        """The plan runs into solder of an earlier run: 5 mm overlap, then this run is done."""
+        if self.met or len(self.path) < 6 or not self.done:
+            return
+        P = np.array(self.path)
+        c = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        i = np.nonzero((self._laid(P) < .0025) & (c > .012) & (c > self.s - .001))[0]
+        if len(i):
+            self.path, self.met, self.end = self.path[:i[0] + 2], True, True
 
     def _agrees(self, d):
         """Camera against laser: across the seam a picture may not contradict a laser that has just seen it."""
@@ -159,6 +226,13 @@ class ArmController3(ArmController2):
             self.vz *= .97
         super()._predict(dt)
         self.eye.t = self.t
+        blind = self.t - self.eye.t_ok
+        if self.usualv is None:
+            self.usualv = self.vb.copy()
+        if blind < .15:
+            self.usualv = self.usualv + (self.vb - self.usualv) * dt / 2.5
+        elif self.eye.n_ok > 25:                                       # without the camera the motion sensor would drift away along the seam: its slow part gives way to the cart's usual speed
+            self.vb = self.vb + (self.usualv - self.vb) * dt / .30
         if not self.imu_ok:
             self.reading = None
         self.k += 1
@@ -256,7 +330,10 @@ class ArmController3(ArmController2):
         if len(L) < 2:
             L = np.array(self.path[-2:])
         D = np.diff(L, axis=0)
-        w = np.clip(((x - L[:-1]) * D).sum(1) / (D ** 2).sum(1), 0, 1)
+        top = np.ones(len(D))
+        if i + 13 >= len(self.path):
+            top[-1] = 2.0                                                  # a little past the end of the plan is not beside it
+        w = np.clip(((x - L[:-1]) * D).sum(1) / (D ** 2).sum(1), 0, top)
         return float(np.linalg.norm(L[:-1] + w[:, None] * D - x, axis=1).min())
 
     def _corner(self):
@@ -299,8 +376,9 @@ class ArmController3(ArmController2):
         blind = t - self.eye.t_ok > .35
         if st in ('search', 'touch') and blind and (st == 'search' or len(self.path) <= 3):
             self.since += dt                                             # nothing to be seen just now: that does not count as "nothing there"
+        self.eye.patience = st == 'search' and age > 4.0
         if st == 'approach':
-            self.careful = -1.0
+            self.careful, self.met = -1.0, False
             self.way.clear()
         if st == 'solder':
             self.v = self.v0 * float(np.clip(1 + (self.MID - self.tipB[0]) / self.SPAN, .85, 1.25)) * self._corner() * (.6 if self.s < self.careful else 1.0)

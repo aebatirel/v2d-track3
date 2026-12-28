@@ -75,6 +75,7 @@ class Eye:
         self.seam, self.sn = np.zeros(self.n2, np.float32), np.zeros(self.n2, np.float32)
         self.plane = None                                                                        # z = c + a x + b y in B
         self.known = False
+        self.clean, self.cap, self.half = True, None, []
         self.bad = None                                                                         # (arm3) pixels not to be trusted in this picture
         self.gain = .15                                                                          # how much one picture may move that plane
 
@@ -156,6 +157,8 @@ class Eye:
                 break
         if not self.accept(pose, fit):
             return pose, None
+        if not self.clean:                                                                       # (arm3) good enough to tell the place, too poor to draw with
+            return pose, fit
         # add this picture to the maps
         Hm = self._to_pixel(pose, cp, cR, C1, i0, j0)
         cur = self._warp(cv2.GaussianBlur(g, (0, 0), 1.0), Hm, (nx, ny))
@@ -167,7 +170,7 @@ class Eye:
         s2 = np.s_[i2:i2 + 2 * ny, j2:j2 + 2 * nx]
         Hm = self._to_pixel(pose, cp, cR, C2, i2, j2)
         full = cv2.morphologyEx(g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
-        dark = (full - g) / (full + 5)                                                            # a dark line narrower than ~9 mm; wide shadows give 0
+        dark = (full - g) / ((full if self.cap is None else np.minimum(full, self.cap)) + 5)                                                            # a dark line narrower than ~9 mm; wide shadows give 0
         e, see = self._warp(dark, Hm, n2), self._warp((free & metal).astype(np.uint8), Hm, n2, True) > 0
         see = cv2.erode(see.astype(np.uint8), np.ones((9, 9), np.uint8), borderValue=0) > 0
         n = self.sn[s2]
@@ -198,7 +201,7 @@ class Eye:
             if len(P) > 1:
                 cv2.polylines(on, [np.round((np.array(P) - [OX, OY]) / C2 - [j, 0]).astype(np.int32)], False, 0, 28)
         n, lab, st, _ = cv2.connectedComponentsWithStats(on, connectivity=8)
-        out = []
+        out, self.half = [], []
         for k in range(1, n):
             if st[k, 4] < 180 or max(st[k, 2], st[k, 3]) * C2 < .015:                                # shorter than 15 mm: not a seam
                 continue
@@ -206,8 +209,7 @@ class Eye:
             ys = np.nonzero((lab[:, a:a + 4] == k).any(1))[0]
             p = np.array([OX + (a + j + 2) * C2, OY + ys.mean() * C2])
             ring = p + .012 * np.c_[np.cos(np.linspace(1.6, 4.7, 9)), np.sin(np.linspace(1.6, 4.7, 9))]
-            if (self.at(ring)[1] >= 2).all():
-                out.append(p)
+            (out if (self.at(ring)[1] >= 2).all() else self.half).append(p)
         return sorted(out, key=lambda p: p[0])
 
 
