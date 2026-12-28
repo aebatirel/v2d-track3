@@ -34,6 +34,7 @@ GUARD_SURE, GUARD_MOST = 2.5, 15.0                             # descend_complia
 SURE, SURE_MOST = 4.0, 30.0                                   # the reflex starts at least at this many times the doubt, N at most
 SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest points on the robot; how far off the calibration may be (deg, m; 1 sigma)
 SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
+SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -539,6 +540,8 @@ class TwoFinger(Robot):
         """Command the measured horizontal position at the commanded height: the sideways force goes to zero."""
         a, _, _ = self._ik(np.r_[self.tcp_measured()[:2], self.tcp()[2]], R, self._arm.a_des,
                            self._tool(self._arm.jaw_des), drift=0.0)
+        # the measured place holds what the reflex gave way already: from here it is part of the command, not added to it once more
+        self._arm.a_des, self._arm._off = self._arm.a_des + self._arm._off, np.zeros(C.N)
         self.move_joints(self._pack(a, 0.0), T)
 
     def insert(self, *a, **kw):
@@ -1120,9 +1123,13 @@ class SmoothTwoFinger(TwoFinger):
         if self._h is not None:
             self._play = max(0.0, gap / 2 - self._h)
         n, a, a0 = max(1, int(round(T / arm.ctrl_dt))), arm.a_des.copy(), arm.a_des.copy()
+        F0, F, low, stop = arm.force(), np.zeros(3), 0.0, False
         for i in range(1, n + 1):
             u = i / n
-            z = min_jerk(min(1.0, u / 0.4)) - min_jerk(np.clip((u - 0.7) / 0.3, 0.0, 1.0))
+            F = 0.5 * F + 0.5 * (arm.force() - F0)
+            stop = stop or np.linalg.norm(F) > max(SINK_N, 2.0 * arm.doubt())      # it stands already
+            low = low if stop else min_jerk(min(1.0, u / 0.4))
+            z = low * (1 - min_jerk(np.clip((u - 0.7) / 0.3, 0.0, 1.0)))
             a = a0 if i == n else self._ik(p - np.r_[0, 0, sink * z], R, a, tool, drift=0.0)[0]
             arm.tick(a, j0 + min_jerk(u) * (j1 - j0))
 
