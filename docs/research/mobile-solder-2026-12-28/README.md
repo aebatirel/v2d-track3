@@ -209,6 +209,8 @@ bash test_light.sh <out dir>                       # all 18 runs on panels 13-16
 FILM=film3.py bash film.sh <out dir>/17 17 film.mp4
 bash test_knock.sh <folder with the old arm> <out dir>       # old and new arm, panels 21-24, 16 runs, about 55 minutes
 bash film4.sh <out dir>/old_f <out dir>/new_f film.mp4 "23:187.3 23:244.4"      # both arms side by side at these knocks
+bash test_drift.sh <folder with the old arm> <out dir>       # drift in the air: old and new arm, panels 25-28, 24 runs, about 80 minutes; scores: drift.py, quality.py
+bash film5.sh <out dir>/old_long <out dir>/new_long film.mp4 "25:115"      # both arms side by side, from these times on
 python3 stats.py <out dir>/9                       # shake beside error; after_knock.py: what a knock does
 python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
 python3 check_map.py                               # is the drawn seam where the scoring thinks it is

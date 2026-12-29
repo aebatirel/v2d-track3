@@ -3,6 +3,7 @@
   trust           every reading is checked before it counts. Camera: white, spark-ridden or implausible parts and pictures are left out. Laser: turns with too few readings, single wild ones. Where both
                   have looked at the same spot of metal they are weighed together; where only one could see, that one counts
   pause           after a knock, when the tip is off its line, or when no sensor has seen the seam for half a second: lift the iron, wait until it is calm, go back to before the spot, touch down, solder it again
+  dead reckoning  while the camera is blind a second, calm observer says where the arm is (reckon.py); the lifted iron makes up for a wrong place slowly (_ease), and nothing touches down before the place is known (_extra)
 Five senses, all the arm's own: camera, laser ring, motion sensor, spring of the iron, joint angles. The cart still sends nothing and does not wait, so the arm makes up for lost time by itself."""
 from collections import deque
 
@@ -11,6 +12,7 @@ import numpy as np
 
 from arm import C1, C2, LX, LY, OX, OY, PUSH, UP, Eye, rot
 from arm2 import G0, LIMIT, ArmController2, gains
+from reckon import Reckoner
 from laser import GROOVE, N, RISE, SEEN, aim
 
 
@@ -83,6 +85,8 @@ class Eye3(Eye):
                     self.fits.clear()
         elif not self.taken:
             self.refused += 1
+        else:
+            self.moved = out[0] - self.pose0
         out = (out[0] if self.taken else self.pose0) - o, out[1]
         self.bad = None
         if not self.taken:
@@ -242,6 +246,7 @@ class ArmController3(ArmController2):
     MID, SPAN, SLOW, FAST = .13, .35, .55, 1.30                       # m: where the arm likes to work; behind it faster, ahead of it slower: so it makes up for its pauses without a word to the cart
     LATE = -.25                                                       # m: this far behind, there is no time for pauses any more
     PAUSE = True
+    RECKON, BEND, LEVEL, WARY, LEASH, HURRY = True, True, True, True, .040, .08                 # drift in the air (2026-12-29): see reckon.py, _bend, _laser, _extra, _ease; m; m/s
 
     def __init__(self, v_tip=0.020):
         super().__init__(v_tip)
@@ -257,8 +262,10 @@ class ArmController3(ArmController2):
         self.eye.check = self._agrees
         self.imu_ok = False
         self.load, self.bridged, self.usualv, self.met = 0.0, 0, None, False
+        self.vj, self.vjo, self.tie = np.zeros(3), np.zeros(2), None   # how fast corrections are being made up; where the cart's usual speed would have taken the foot since the last picture
         self.backs = 0                                                 # how often the start of this run was moved back
         self.usualpl = None                                            # height and tilt as they usually are
+        self.reck, self.seen = None, None                              # dead reckoning for blind stretches; what the last picture alone said
         self.last = None                                               # usual speed and turning error of the last time
         self.trail, self.gyro, self.usualw = deque(maxlen=60), 0.0, None   # where good pictures were taken: time, place, turn, turning measured so far
         self.trim = np.zeros(2)                                        # tip beside its commanded place, in B: the arm gives a little when it presses
@@ -275,7 +282,13 @@ class ArmController3(ArmController2):
 
     def _see(self):
         n, t, vb, oa, ow, new, p0 = self.eye.found, self.eye.t_ok, self.vb.copy(), self.oa.copy(), self.ow.copy(), self.eye.new, self.pose.copy()
+        td = self.eye.t_depth
         super()._see()
+        if self.eye.new > new:
+            self.reck = None
+        if self.reck is not None:
+            t0, place, plane = self.seen
+            self.reck.picture(t0, place[:2] if self.eye.t_ok > t else None, plane[1:] if self.eye.t_depth > td and plane is not None else None, self.eye.clean)
         if self.eye.new > new:                                         # a new map: the old plan and the places soldered so far mean nothing in it. Up, and look for an open seam again; what is soldered is bright, not dark
             self.done = [Q[:1] for Q in self.done]
             if self.state in ('approach', 'touch', 'solder', 'hold', 'back'):
@@ -290,18 +303,22 @@ class ArmController3(ArmController2):
             for i in (0, 1):
                 self.know.learn(np.eye(6)[i], r)
             K = P[2:4, :2] @ np.linalg.inv(P[:2, :2] + r * np.eye(2))      # after a blackout or a knock the speed is less sure than usual and a picture tells more about it
-            if self.eye.found == n and self.eye.clean and np.trace(K) / 2 > self.L3[1]:
+            late = self.reck is not None and self.t - t > .15
+            if self.eye.found == n and not late and self.eye.clean and np.trace(K) / 2 > self.L3[1]:
                 self.vb = self.vb + (K - self.L3[1] * np.eye(2)) @ (self.pose - p0)[:2] / self.L3[0]
             if self.eye.clean:
                 self.trail.append((self.t, *self.pose, self.gyro))
             else:                                                      # a doubtful picture tells the place, not the speed
                 self.vb, self.oa, self.ow = (vb + self.vb) / 2, oa, ow
-        if self.eye.found > n:                                         # found again after it was lost: go there at once, and do not take the jump for a speed
+        if self.eye.found > n or self.eye.t_ok > t and late:            # found again after it was lost, or the first picture after a blind stretch: go there at once, and do not take the jump for a speed. (The usual gains are made for ten pictures a second: after one blind second they changed the speed four times too much, by 17 mm/s.)
             d = self.eye.moved
             self._shift(d - np.array([self.L3[0], self.L3[0], self.L2[0]]) * np.clip(d, -LIMIT[1], LIMIT[1]))
             self.vb, self.oa, self.ow = vb, oa, ow                      # the speed stays as the motion sensor has it: after a knock the foot swings at up to 70 mm/s, and setting it to the usual driving speed here made the belief run away (measured)
             u = P[2:, :2] @ np.linalg.solve(P[:2, :2] + r * np.eye(2), d[:2])       # but the way it has drifted meanwhile tells how wrong the speed was
-            self._mend(np.r_[0, 0, np.clip(u[:2], -.05, .05), np.clip(u[2:], -.01, .01)])
+            if self.reck is None:
+                self._mend(np.r_[0, 0, np.clip(u[:2], -.05, .05), np.clip(u[2:], -.01, .01)])
+            else:
+                self._take()
 
     def _trace(self):
         """The plan along the seam. The far part is made anew all the time, since the map gets better; whether the seam ends is decided only right before the end, where the laser sees it too."""
@@ -401,9 +418,17 @@ class ArmController3(ArmController2):
             self.reading = np.r_[g + self.oa * [0, 0, 1], .97 * self.w + self.ow]
             self.oa[:2] = 0
             self.vz *= .97
+        j = self.jump.copy()
+        if not self.imu_ok or not self.RECKON:
+            self.reck = None
+        elif self.reck is None and self.pl is not None and self.eye.n_ok > 25 and self.t - self.eye.t_ok < .15:
+            self.reck = Reckoner(self.pose[:2], self.vb, self.oa[:2], self.pl[1:], self.ow[:2])
+        if self.reck is not None:
+            self.reck.step(self.t, dt, self.reading, self.pose[2], self.pl[0], self.shake)
         super()._predict(dt)
         self.eye.t = self.t
         blind = self.t - self.eye.t_ok
+        self._ease(j, dt, blind)
         self.know.grow(dt, self.shake, self.imu_ok)
         if self.reading is not None:
             self.gyro += self.reading[5] * dt
@@ -413,7 +438,7 @@ class ArmController3(ArmController2):
             if self.usualv is None:
                 self._usual()
             e = np.clip(self.usualv - self.vb, -.02, .02)
-            for i in (0, 1):
+            for i in (0, 1) if self.reck is None else ():
                 self._mend(self.know.learn(np.eye(6)[2 + i], self.know.USUAL / dt) * e[i])
             self.ow[2] += (self.usualw - self.ow[2]) * dt / .30
         if self.pl is not None:                                        # height and tilt: known from the laser or the depth picture; without both the arm stands as it usually does, since the cart has its wheels on the floor
@@ -432,11 +457,54 @@ class ArmController3(ArmController2):
         if self.pl is not None and self.turn is not None:
             self._laser(self.turn, self.q_ring)
         self.turn = None
+        if self.reck is not None and blind > .15:
+            self._take()
         if self.pl is not None and hasattr(self, 'ah'):
             a = float(np.linalg.norm(self.ah)) if self.imu_ok else 0.0
             self.shake = max(a, self.shake * np.exp(-dt / .08))
         if self.k % 12 == 0 and self.path and self.state in ('solder', 'touch', 'hold', 'back'):
             self._trace()
+
+    def _take(self):
+        """Blind, or just seeing again: place, speed, tilt and offsets as dead reckoning has them. The turn stays, and the height at the tip."""
+        x, u = self.reck.x, self.reck.x[6:8] - self.pl[1:]
+        self._shift(np.r_[x[:2] - self.pose[:2], 0])
+        self.vb, self.oa[:2], self.ow[:2] = x[2:4].copy(), x[4:6], x[8:10]
+        u = np.r_[-u @ self.tipB[:2], u]
+        self.pl, self.jpl = self.pl + u, self.jpl - u
+        self.old = deque(((t, o, l + u) for t, o, l in self.old), maxlen=40)
+        T = np.eye(6)
+        T[4:, 4:] = -rot(self.pose[2])                                 # Trust has the offset in the map, the other way round
+        self.know.P = T @ self.reck.P[:6, :6] @ T.T
+
+    def _ease(self, j, dt, blind):
+        """The iron is in the air and the arm is wrong about its place: there is no hurry. j: corrections not yet passed on to the joints, before this step.
+        Found again after a long flash, the arm used to make up for 8 cm within 40 ms and kicked the cart (0.8 m/s at the iron, 16 m/s2 at the foot). Now it goes back at HURRY at most.
+        And while nothing is seen it follows its belief only LEASH far from where the cart's usual speed would have taken it, whatever makes the belief run away."""
+        self.vj = self.jump / .04
+        if not (self.state in ('hold', 'search', 'lift') or self.state == 'approach' and self.h > .010):
+            self.tie = None
+            return
+        j = j[:2]
+        if self.HURRY:
+            n = float(np.linalg.norm(j))
+            want = j / max(n, 1e-9) * min(n / .04, self.HURRY, np.sqrt(2 * 1.0 * n))
+            v = self.vjo + np.clip(want - self.vjo, -1.5 * dt, 1.5 * dt) if n > .001 else j / .04
+            self.jump = np.r_[j - v * dt, self.jump[2]]
+        if self.LEASH:
+            if blind < .15 or self.tie is None or self.usualv is None:
+                self.tie = self.pose[:2] + (0 if blind < .15 else self.jump[:2])
+            else:
+                self.tie = self.tie + self.usualv * dt
+                d = self.pose[:2] + self.jump[:2] - self.tie
+                n = float(np.linalg.norm(d))
+                if n > self.LEASH:
+                    self.jump[:2] -= d * (1 - self.LEASH / n)
+        self.vj = np.r_[(j - self.jump[:2]) / dt, self.vj[2]]
+        self.vjo = self.vj[:2] if self.HURRY else self.vjo
+
+    def _catch(self):
+        return np.r_[self.vj, self.jpl / .04]
 
     def _usual(self):
         """Speed over the metal and error of the motion sensor in turning, from the last 50 good pictures (5 s, unless there were blackouts): the middle one of all slopes between two of them, so that a knock or a wrong picture does not count."""
@@ -468,12 +536,20 @@ class ArmController3(ArmController2):
         # which the motion sensor then takes for 9 cm/s2. The arm knows where it has soldered: readings along the seam do not count here.
         seam = self._seam_near(self.pose[:2] + P[:, :2] @ rot(self.pose[2]).T)
         plain = near & ~seam if (near & ~seam).sum() >= 15 else near
-        flat = plain & (np.abs(z - np.median(z[plain])) < .0003)
+        if self.LEVEL:                                                  # the metal is the height at which most readings lie: solder, 0.4 mm higher, never covers more than a quarter of the ring. That holds wherever the arm believes the seam to be
+            h = np.sort(z[plain])
+            k = np.searchsorted(h, h + .0003, side='right') - np.arange(len(h))
+            j = int(np.argmax(k))
+            flat = plain & (np.abs(z - np.median(h[j:j + k[j]])) < .00022)
+        else:
+            flat = plain & (np.abs(z - np.median(z[plain])) < .0003)
         if flat.sum() < 15:
             return
         A = np.c_[np.ones(flat.sum()), P[flat, :2] - p[:2]]
         e = np.linalg.lstsq(A, z[flat], rcond=None)[0]                  # height and two slopes against the belief, at the tip
         e = np.clip(e, [-.003, -.02, -.02], [.003, .02, .02])
+        if self.reck is not None:
+            self.reck.ring(self.pl[1:] + e[1:], flat.sum())
         ks = self.Ks * (.5 if flat.sum() > 45 else .15)
         u = np.array([0, ks[0] * e[1], ks[0] * e[2]])
         u[0] = self.Kh[0] * e[0] - u[1] * p[0] - u[2] * p[1]
@@ -516,12 +592,17 @@ class ArmController3(ArmController2):
                     k = int(np.argmin(g))
                     if g[k] < .0028 and not (k == len(D) - 1 and w[k] > 1) and not (k == 0 and w[k] < 0):
                         n = np.array([-D[k, 1], D[k, 0]]) / np.sqrt(l2[k])
-                        fix.append((n, float((f[k] - x) @ n)))
+                        fix.append((n, float((f[k] - x) @ n), self._bend(L, f[k], n) if self.BEND else 0.0))
                 if fix:
-                    self.big = self.big + 1 if max(abs(e) for _, e in fix) > .0012 else 0
+                    self.big = self.big + 1 if max(abs(e) for _, e, _ in fix) > .0012 else 0
                     if self.big == 0 or self.big > 4:                  # a large step must be seen several times
-                        for n, e in fix:
-                            u = self.know.learn(np.r_[n, 0, 0, 0, 0], .0008 ** 2) * e       # 0.8 mm for one of 125 turns a second: their errors go together
+                        x0 = self.pose[:2].copy()
+                        for n, e, b in fix:
+                            if self.reck is not None:
+                                self.reck.crossing(n, n @ x0 + e, .0008 ** 2 + b ** 2)
+                                if self.t - self.eye.t_ok > .15:
+                                    continue
+                            u = self.know.learn(np.r_[n, 0, 0, 0, 0], .0008 ** 2 + b ** 2) * e       # 0.8 mm for one of 125 turns a second: their errors go together
                             if self.t - self.eye.t_ok > .15:
                                 self._mend(u)
                                 continue
@@ -534,6 +615,14 @@ class ArmController3(ArmController2):
         sure = self.know.worst() < .0010
         if use.any() and sure and self.shake < self.JOLT:                  # drawn only while the arm is sure of its place
             self.eye.ring(X[use], deep[use].astype(np.float32))
+
+    def _bend(self, L, f, n):
+        """How wrong (m) it may be to take the plan for a straight line at f, square to n: the ring says how far the arm is ACROSS the seam, and which piece of the seam it sees is known only as well as the place along it. The more unsure
+        the arm is along the seam, the more of the plan has to be looked at; where that turns, the crossing says little. Without this a crossing was read as if its direction were exact, and with 5 mm of doubt along the seam every tenth
+        of a millimetre across it pushed the belief along it (measured: 34 mm/s in 2 s, the arm followed for 8 cm)."""
+        a = self.know.along(np.array([n[1], -n[0]]))
+        g = L[np.linalg.norm(L - f, axis=1) < 2 * a + .0015] - f
+        return max(float(np.abs(g @ n).max()) if len(g) else 0.0, .02 * a)
 
     def _seam_near(self, X, r=.0045):
         """Which points lie on the seam being worked on, soldered or not."""
@@ -634,6 +723,13 @@ class ArmController3(ArmController2):
             self.backs = 0
             self.careful, self.met = -1.0, False
             self.way.clear()
+        if self.WARY and st in ('approach', 'touch') and self.eye.n_ok > 25 and self.know.worst() > (.0012 if st == 'approach' else self.BLIND[1]):       # nor does it touch down for a new seam without knowing where it is: wait above it
+            if st == 'touch':
+                self._to('approach')
+            self.since += dt
+            self._go(self.path[0], np.zeros(2))
+            self._height(self.HOVER, .12)
+            return True
         if st == 'solder':
             self.v = self.v0 * float(np.clip(1 + (self.MID - self.tipB[0]) / self.SPAN, self.SLOW, self.FAST)) * self._corner() * (.6 if self.s < self.careful else 1.0)
             if self.off < .0006:

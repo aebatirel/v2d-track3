@@ -81,6 +81,7 @@ class ArmController2(ArmController):
         if not first:
             self.eye.plane = then[2].copy()
         pose, fit = self.eye.look(rgb, depth, q, then[1])
+        self.seen = t0, pose, None if first else then[2] + (self.eye.plane - then[2]) / self.eye.gain       # what this picture alone says
         if first:
             self.pl = self.eye.plane.copy()
         else:
@@ -115,12 +116,16 @@ class ArmController2(ArmController):
         self.pf = self.pf + self.pfv * dt
         # where foot and metal will be when this command acts, and how fast they pass there: the servos lag by kd/kp = 0.2 s and need the speed to make up for it
         y = np.r_[self.pose + self.jump, self.pl + self.jpl] + self.LEAD * self.steady + .5 * self.TA ** 2 * self.fd
-        yd = self.rate - np.r_[self.jump, self.jpl] / .04 + self.LEAD * self.steadyd + .5 * self.TA ** 2 * self.fdd
+        yd = self.rate - self._catch() + self.LEAD * self.steadyd + .5 * self.TA ** 2 * self.fdd
         T = self.LEAD
         q1, self.miss = self.own.ik(self._aim(y, self.pf + self.pfv * T), self.q, 2)
         q2, _ = self.own.ik(self._aim(y + yd * dt, self.pf + self.pfv * (T + dt)), q1, 1)
         self.q = q1
         return q1 + .2 * (q2 - q1) / dt
+
+    def _catch(self):
+        """How fast the corrections not yet passed on are being made up."""
+        return np.r_[self.jump, self.jpl] / .04
 
     def _aim(self, y, P):
         """The planned tip P (on the metal, and height) in the foot's frame, for a foot at y = (place, turn; metal's height and slopes)."""

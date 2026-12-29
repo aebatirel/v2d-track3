@@ -1,8 +1,10 @@
 """Runs cart and arm together. This is the only place where both meet, and it passes nothing between them: the cart gets its wheels and gyro, the arm its encoders, camera and spring.
 python3 sim.py <layout> <out dir> [--until s] [--save_views] [--shake 1 --arm 2]      truth (where the seams and the tip really are) is used only for the score, after or beside the run."""
 import argparse
+import gzip
 import json
 import os
+import pickle
 import time
 import warnings
 
@@ -54,8 +56,12 @@ def main():
     ap.add_argument('--light', type=float, default=0.0, help='harsh light (light.py): arc flashes, sparks, glare, smoke; 1 as described there, other numbers scale it')
     ap.add_argument('--light_seed', type=int, default=None, help='for development: the light of another number, e.g. one with a long flash early on (125, 140, 153)')
     ap.add_argument('--blind', type=float, nargs='*', default=[], help='test: camera completely white from t for T seconds: t T t T ...')
+    ap.add_argument('--arcs', type=float, nargs='*', default=[], help='test: additional flashes from t for T seconds: t T t T ... (camera and laser suffer, as in the usual ones)')
     ap.add_argument('--flash_knocks', type=float, default=0.0, help='test: a flash around every knock (0.2-2.5 s before to 0.1-1.5 s after it, times this number), on top of the usual ones')
     ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
+    ap.add_argument('--set', nargs='*', default=[], help='for development: arm settings, NAME=number')
+    ap.add_argument('--save_at', type=float, nargs='*', default=[], help='for development: write the whole state to <out dir>/at_<t>.pkl at these times')
+    ap.add_argument('--resume', default=None, help='for development: go on from such a file, with the arm controller as it is in the code now')
     A = ap.parse_args()
     A.reserve = A.reserve or (.72 if A.arm == 3 else 1.0)
     os.makedirs(A.out, exist_ok=True)
@@ -84,6 +90,8 @@ def main():
     if A.light or A.blind:
         from light import Light
         light = Light(A.light_seed or A.layout, size=A.light, blind=list(zip(A.blind[::2], A.blind[1::2])))
+    if A.arcs:
+        light.arcs += list(zip(A.arcs[::2], A.arcs[1::2]))
     if A.flash_knocks:
         gf = np.random.default_rng(60 + A.layout)
         for k0 in rough.knocks:
@@ -113,10 +121,45 @@ def main():
     tree = cKDTree(allp)
     views, film, last_state, T0 = [], None, '', time.time()
     limit = min(A.until, plan['time'] + 40)
+    marks = sorted(A.save_at)
+    if A.resume:
+        with gzip.open(A.resume, 'rb') as f:
+            K = pickle.load(f)
+        own, tyre, fresh = arm.own, rough.tyre, arm
+        state, cart, arm, ring, rough, imu, light, wait, beads, run, k, g, q_ring, last_state = (K[n] for n in ('state', 'cart', 'arm', 'ring', 'rough', 'imu', 'light', 'wait', 'beads', 'run', 'k', 'g', 'q_ring', 'last_state'))
+        for n, v in state.items():
+            getattr(d, n)[:] = v
+        d.time = K['time']
+        rough.m, rough.tyre, arm.own, arm.eye.own = m, tyre, own, own
+        own.d.qpos[:] = K['ownq']
+        light.blind += list(zip(A.blind[::2], A.blind[1::2]))
+        light.arcs += list(zip(A.arcs[::2], A.arcs[1::2]))
+        for n, v in vars(fresh).items():                                                         # what newer code has added
+            if not hasattr(arm, n):
+                setattr(arm, n, v)
+        for n, v in vars(fresh.know).items():
+            if not hasattr(arm.know, n):
+                setattr(arm.know, n, v)
+        mujoco.mj_setState(m, d, K['full'], mujoco.mjtState.mjSTATE_INTEGRATION)
+        for n, v in K['sens'].items():
+            getattr(d, n)[:] = v
     fault = None
+    for x in A.set:
+        setattr(arm, x.split('=')[0], float(x.split('=')[1]))
     try:
         while d.time < limit:
             t = d.time
+            if marks and t >= marks[0]:
+                full = np.zeros(mujoco.mj_stateSize(m, mujoco.mjtState.mjSTATE_INTEGRATION))
+                mujoco.mj_getState(m, d, full, mujoco.mjtState.mjSTATE_INTEGRATION)
+                keep = rough.tyre, arm.own, arm.film
+                rough.m = rough.tyre = arm.own = arm.eye.own = None
+                arm.film = []
+                with gzip.open(f'{A.out}/at_{marks.pop(0):g}.pkl', 'wb', compresslevel=1) as f:
+                    pickle.dump(dict(time=t, full=full, ownq=keep[1].d.qpos.copy(), state={}, sens={n: getattr(d, n).copy() for n in ('sensordata', 'xpos', 'xmat', 'xquat', 'site_xpos', 'site_xmat', 'cam_xpos', 'cam_xmat', 'geom_xpos', 'geom_xmat', 'xipos', 'ximat', 'light_xpos', 'light_xdir', 'xanchor', 'xaxis')},
+                                     cart=cart, arm=arm, ring=ring, rough=rough, imu=imu, light=light, wait=wait, beads=beads, run=run, k=k, g=g, q_ring=q_ring, last_state=last_state), f)
+                rough.m, rough.tyre, arm.own, arm.film = m, *keep
+                arm.eye.own = arm.own
             if k % n_cart == 0:
                 cmd = cart.step(t, d.qpos[wa], d.sensordata[gyro + 2] + 2e-4 + g.normal(0, 1e-3))
                 d.ctrl[wact] = cmd if rough is None else rough.drive(t, cmd, d.qpos[wa])
