@@ -1,0 +1,6 @@
+arm3/13 {"layout": 13, "soldered_share": [0.5264, 1.0, 1.0, 0.9926], "before": [0.5264, 1.0, 1.0, 0.9926], "length": [0.879, 1.024, 1.067, 0.675], "error_mm": {"median": 0.23, "p95": 0.89, "max": 3.78}, "error_before": {"median": 0.23, "p95": 0.9, "max": 4.1}, "pressed_s": 227.0, "air_s": 0.68}
+arm3/14 {"layout": 14, "soldered_share": [1.0, 1.0, 1.0, 1.0], "before": [1.0, 1.0, 1.0, 1.0], "length": [0.817, 0.971, 1.065, 0.712], "error_mm": {"median": 0.23, "p95": 0.78, "max": 3.66}, "error_before": {"median": 0.23, "p95": 0.8, "max": 3.66}, "pressed_s": 226.2, "air_s": 0.76}
+arm3/15 {"layout": 15, "soldered_share": [1.0, 1.0, 0.9956, 1.0], "before": [1.0, 1.0, 0.9956, 1.0], "length": [0.829, 0.901, 1.125, 0.738], "error_mm": {"median": 0.22, "p95": 0.77, "max": 2.78}, "error_before": {"median": 0.22, "p95": 0.79, "max": 3.57}, "pressed_s": 220.6, "air_s": 0.88}
+arm3/16 {"layout": 16, "soldered_share": [1.0, 1.0, 1.0, 0.9993], "before": [1.0, 1.0, 1.0, 0.9993], "length": [0.762, 0.901, 1.03, 0.707], "error_mm": {"median": 0.23, "p95": 0.75, "max": 3.55}, "error_before": {"median": 0.23, "p95": 0.76, "max": 3.55}, "pressed_s": 226.8, "air_s": 0.7}
+before length soldered 97.00 % seams at 99 % or more: 15 of 16
+soldered_share length soldered 97.00 % seams at 99 % or more: 15 of 16

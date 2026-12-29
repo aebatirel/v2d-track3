@@ -6921,3 +6921,16 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - Repairs under test: keep the motion sensor's speed when the place is found again; hover 12 mm above working height (8 mm true).
 - Literature, search summaries only: after a hit steady the vehicle on inertial data first and take vision back only when several looks agree ([REFLEX](https://arxiv.org/pdf/2610.15867), [NIF-VIO](https://arxiv.org/pdf/2611.13662)); go back to the last good state when a wrong match has spoilt the motion sensor's offsets ([DynaVINS++](https://arxiv.org/html/2410.15373v1)).
 
+
+## 2026-12-29 (2) - Knock in a flash: the arm now knows how unsure it is; a fault in my scoring found
+
+- Machine: cloud container (4 CPUs), no rental, no model tokens. Code: `arm3.py` (class `Trust`), `sim.py`, `rescore.py`.
+- **Second cause found:** solder already laid stands 0.4 mm out of the metal; in a flash the laser took it for metal and tilted the believed plane by up to 9 mrad, which the motion sensor reads as a push. Fixed: readings
+  along the seam do not count for the plane.
+- **Third cause:** blind, the arm assumed the cart's usual speed after 0.3 s although the cart had just slowed down (4 instead of 11 mm/s). The laser holds the place only across the groove, so the belief slid 7 mm along the seam
+  while "seen". Fix: `Trust`, a covariance of place, speed and sensor error per direction; pause and touching down again are decided by it, not by the time since the last sight.
+- **Failed attempt (kn4):** the first numbers for `Trust` were guesses; the motion sensor's speed error after a knock is ten times larger than assumed (measured: 1.5 mm/s in 0.25 s when quiet, 7 at 1.3 m/s2, 15 at 5 m/s2). The belief ran
+  away by up to 58 mm. With the measured numbers (kn5) it does not.
+- **Fault in my scoring:** the iron counted as pressed whenever its spring was compressed; a knock does that in the air too. Corrected in `sim.py`; all earlier tests scored again with `rescore.py` (`results/light/rescored/`).
+  Soldered lengths are unchanged to 0.02 % (17-20: 99.88 %, 16 of 16). **The worst error on panel 19 was 7.7 mm on the metal, not 19.3 mm** (there the tip was up to 8 mm in the air).
+- Practice, 23 hard knocks each in a flash (`kk.sh`, panels 1-4, 35 s), on the metal: old arm worst 45.2 mm, over 5 mm in 3 knocks; new arm worst 3.6 mm, none over 5 mm. The new arm pauses more (soldering 43 % of the time; with the laser repair alone 48 %).

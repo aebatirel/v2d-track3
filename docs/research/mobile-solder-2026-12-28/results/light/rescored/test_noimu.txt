@@ -1,0 +1,4 @@
+noimu/13 {"layout": 13, "soldered_share": [0.527, 0.9995, 1.0, 1.0], "before": [0.527, 0.9995, 1.0, 1.0], "length": [0.879, 1.024, 1.067, 0.675], "error_mm": {"median": 0.24, "p95": 1.05, "max": 5.75}, "error_before": {"median": 0.24, "p95": 1.07, "max": 5.75}, "pressed_s": 241.9, "air_s": 0.7}
+noimu/14 {"layout": 14, "soldered_share": [1.0, 1.0, 1.0, 1.0], "before": [1.0, 1.0, 1.0, 1.0], "length": [0.817, 0.971, 1.065, 0.712], "error_mm": {"median": 0.25, "p95": 1.22, "max": 7.46}, "error_before": {"median": 0.25, "p95": 1.25, "max": 7.46}, "pressed_s": 240.4, "air_s": 0.64}
+before length soldered 94.23 % seams at 99 % or more: 7 of 8
+soldered_share length soldered 94.23 % seams at 99 % or more: 7 of 8

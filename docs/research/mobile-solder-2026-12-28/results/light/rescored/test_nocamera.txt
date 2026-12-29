@@ -1,0 +1,4 @@
+nocamera/13 {"layout": 13, "soldered_share": [0.8158, 1.0, 0.9991, 1.0], "before": [0.8158, 1.0, 0.9991, 1.0], "length": [0.879, 1.024, 1.067, 0.675], "error_mm": {"median": 0.23, "p95": 1.01, "max": 7.64}, "error_before": {"median": 0.23, "p95": 1.02, "max": 7.64}, "pressed_s": 227.0, "air_s": 0.82}
+nocamera/14 {"layout": 14, "soldered_share": [0.9951, 1.0, 1.0, 1.0], "before": [0.9951, 1.0, 1.0, 1.0], "length": [0.817, 0.971, 1.065, 0.712], "error_mm": {"median": 0.23, "p95": 0.81, "max": 5.26}, "error_before": {"median": 0.23, "p95": 0.83, "max": 5.26}, "pressed_s": 225.5, "air_s": 0.64}
+before length soldered 97.69 % seams at 99 % or more: 7 of 8
+soldered_share length soldered 97.69 % seams at 99 % or more: 7 of 8

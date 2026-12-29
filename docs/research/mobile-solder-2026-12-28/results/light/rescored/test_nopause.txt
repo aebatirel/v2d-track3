@@ -1,0 +1,6 @@
+nopause/13 {"layout": 13, "soldered_share": [0.5264, 1.0, 0.9958, 0.9985], "before": [0.5264, 1.0, 0.9958, 1.0], "length": [0.879, 1.024, 1.067, 0.675], "error_mm": {"median": 0.23, "p95": 0.83, "max": 4.96}, "error_before": {"median": 0.23, "p95": 0.83, "max": 4.96}, "pressed_s": 257.5, "air_s": 0.06}
+nopause/14 {"layout": 14, "soldered_share": [0.9914, 1.0, 0.9991, 1.0], "before": [0.9914, 1.0, 1.0, 1.0], "length": [0.817, 0.971, 1.065, 0.712], "error_mm": {"median": 0.23, "p95": 0.89, "max": 4.72}, "error_before": {"median": 0.23, "p95": 0.89, "max": 4.72}, "pressed_s": 258.5, "air_s": 0.06}
+nopause/15 {"layout": 15, "soldered_share": [1.0, 1.0, 0.9813, 0.9993], "before": [1.0, 1.0, 0.9813, 1.0], "length": [0.829, 0.901, 1.125, 0.738], "error_mm": {"median": 0.23, "p95": 0.96, "max": 6.18}, "error_before": {"median": 0.23, "p95": 0.96, "max": 6.18}, "pressed_s": 254.5, "air_s": 0.06}
+nopause/16 {"layout": 16, "soldered_share": [1.0, 1.0, 1.0, 1.0], "before": [1.0, 1.0, 1.0, 1.0], "length": [0.762, 0.901, 1.03, 0.707], "error_mm": {"median": 0.22, "p95": 0.79, "max": 3.73}, "error_before": {"median": 0.22, "p95": 0.79, "max": 3.73}, "pressed_s": 250.5, "air_s": 0.06}
+before length soldered 96.84 % seams at 99 % or more: 14 of 16
+soldered_share length soldered 96.82 % seams at 99 % or more: 14 of 16

@@ -160,7 +160,7 @@ def main():
                     last_state = arm.state
             if k % 10 == 0:                                                                                # 50 Hz record
                 p = d.site_xpos[tip]
-                work = arm.state in ('solder', 'hold', 'back') and d.qpos[sp] > .0008
+                work = arm.state in ('solder', 'hold', 'back') and d.qpos[sp] > .0008 and p[2] - scene.TOP < .0012          # pressed AND on the metal: a knock compresses the spring in the air as well (until 2026-12-29 that counted, see rescore.py)
                 if work:
                     if A.arm == 3:
                         ring.solder(p[:2])

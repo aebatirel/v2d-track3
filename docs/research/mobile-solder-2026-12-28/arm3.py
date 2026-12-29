@@ -205,10 +205,39 @@ class Eye3(Eye):
         return e, np.maximum(n, k)
 
 
+class Trust:
+    """How unsure the arm is of its place, direction by direction: covariance of place, speed and the motion sensor's error along x and y of the map. Grows while nothing is seen, more when shaken; the laser ring takes it away only
+    across the groove, a picture in both directions. Numbers measured on practice panels: the cart's speed varies by 3.7 mm/s about its usual value and keeps half of a deviation for 1 s; without the camera the place
+    drifts by 1.2 mm in 0.5 s, 2.4 mm in 1 s."""
+    USUAL = .0037 ** 2 * 3.0                                             # m2/s: what the usual speed tells about the speed now
+
+    def __init__(self):
+        self.P = np.diag([.0003, .0003, .0015, .0015, .004, .004]) ** 2
+
+    def grow(self, dt, shake, imu):
+        F = np.eye(6)
+        F[0, 2] = F[1, 3] = F[2, 4] = F[3, 5] = dt
+        q = (.003 + .0075 * min(shake, 6.0)) ** 2 + (0 if imu else .012 ** 2)       # measured: the speed from the motion sensor goes wrong by 1.5 mm/s in 0.25 s when all is quiet, by 7 at a shake of 1.3 m/s2, by 15 at 5
+        self.P = F @ self.P @ F.T + np.diag([0, 0, q, q, .004 ** 2, .004 ** 2]) * dt
+
+    def learn(self, H, r):
+        """Something was measured: H of the state, with variance r. Returns the gains."""
+        K = self.P @ H / (H @ self.P @ H + r)
+        P = self.P - np.outer(K, H @ self.P)
+        self.P = (P + P.T) / 2
+        return K
+
+    def along(self, n):
+        return float(np.sqrt(n @ self.P[:2, :2] @ n))
+
+    def worst(self):
+        return float(np.sqrt(np.linalg.eigvalsh(self.P[:2, :2])[-1]))
+
+
 class ArmController3(ArmController2):
     EYE = Eye3
-    JOLT, OFF, BLIND = 1.6, .0010, .5                                # when to pause: m/s2 of the foot, m off the line, s without any sight of the seam
-    CALM, QUIET, REST = .5, .0005, .20                               # when to go on: m/s2, m, s
+    JOLT, OFF, BLIND = 1.6, .0010, (.0011, .0030)                                # when to pause: m/s2 of the foot, m off the line, m unsure of the place across and along the seam
+    CALM, QUIET, SURE, REST = .5, .0005, .0006, .20                               # when to go on: m/s2, m, m, s
     BACK, HOVER = .006, .012                                          # m: how far before the spot to start again, how high the iron waits (over the height at which it works; 4 mm of that is the travel of its spring)
     MID, SPAN, SLOW, FAST = .13, .35, .55, 1.30                       # m: where the arm likes to work; behind it faster, ahead of it slower: so it makes up for its pauses without a word to the cart
     LATE = -.25                                                       # m: this far behind, there is no time for pauses any more
@@ -219,6 +248,7 @@ class ArmController3(ArmController2):
         self.v0 = v_tip
         self.turn, self.q_ring = None, None
         self.Kh, self.Ks, self.Kp = gains(3, .008, [.80, .88, .95]), gains(2, .008, [.90, .97]), gains(3, .008, [.90, .94, .97])
+        self.know = Trust()
         self.t_laser, self.t_cross, self.share = -9.0, -9.0, 0.0       # last good turn of the ring; last time it crossed the known seam; share of readings that came back
         self.off, self.tipB, self.shake, self.rest = 0.0, np.zeros(3), 0.0, 0.0
         self.way, self.wayB = deque(maxlen=60), 0.0
@@ -244,7 +274,7 @@ class ArmController3(ArmController2):
         return x
 
     def _see(self):
-        n, t, vb, oa, ow, new = self.eye.found, self.eye.t_ok, self.vb.copy(), self.oa.copy(), self.ow.copy(), self.eye.new
+        n, t, vb, oa, ow, new, p0 = self.eye.found, self.eye.t_ok, self.vb.copy(), self.oa.copy(), self.ow.copy(), self.eye.new, self.pose.copy()
         super()._see()
         if self.eye.new > new:                                         # a new map: the old plan and the places soldered so far mean nothing in it. Up, and look for an open seam again; what is soldered is bright, not dark
             self.done = [Q[:1] for Q in self.done]
@@ -256,6 +286,12 @@ class ArmController3(ArmController2):
                 self.pv = np.zeros(2)
                 self._to('lift')
         if self.eye.t_ok > t:
+            P, r = self.know.P.copy(), .0002 ** 2 if self.eye.clean else .0006 ** 2
+            for i in (0, 1):
+                self.know.learn(np.eye(6)[i], r)
+            K = P[2:4, :2] @ np.linalg.inv(P[:2, :2] + r * np.eye(2))      # after a blackout or a knock the speed is less sure than usual and a picture tells more about it
+            if self.eye.found == n and self.eye.clean and np.trace(K) / 2 > self.L3[1]:
+                self.vb = self.vb + (K - self.L3[1] * np.eye(2)) @ (self.pose - p0)[:2] / self.L3[0]
             if self.eye.clean:
                 self.trail.append((self.t, *self.pose, self.gyro))
             else:                                                      # a doubtful picture tells the place, not the speed
@@ -264,6 +300,8 @@ class ArmController3(ArmController2):
             d = self.eye.moved
             self._shift(d - np.array([self.L3[0], self.L3[0], self.L2[0]]) * np.clip(d, -LIMIT[1], LIMIT[1]))
             self.vb, self.oa, self.ow = vb, oa, ow                      # the speed stays as the motion sensor has it: after a knock the foot swings at up to 70 mm/s, and setting it to the usual driving speed here made the belief run away (measured)
+            u = P[2:, :2] @ np.linalg.solve(P[:2, :2] + r * np.eye(2), d[:2])       # but the way it has drifted meanwhile tells how wrong the speed was
+            self._mend(np.r_[0, 0, np.clip(u[:2], -.05, .05), np.clip(u[2:], -.01, .01)])
 
     def _trace(self):
         """The plan along the seam. The far part is made anew all the time, since the map gets better; whether the seam ends is decided only right before the end, where the laser sees it too."""
@@ -342,6 +380,14 @@ class ArmController3(ArmController2):
         self.eye.camoff = np.clip(self.eye.camoff + .08 * e * (rot(self.pose[2]).T @ self.n_vec), -.001, .001)
         return True
 
+    def _mend(self, u):
+        """Correct place, speed and the motion sensor's error, as the state of Trust has them."""
+        if u[0] or u[1]:
+            self._shift(np.r_[u[:2], 0])
+        self.vb = self.vb + u[2:4]
+        if self.imu_ok:
+            self.oa[:2] -= rot(self.pose[2]).T @ u[4:]
+
     def _shift(self, u):
         """Correct the belief of the place, now and in the memory that late pictures are compared with."""
         self.pose = self.pose + u
@@ -358,6 +404,7 @@ class ArmController3(ArmController2):
         super()._predict(dt)
         self.eye.t = self.t
         blind = self.t - self.eye.t_ok
+        self.know.grow(dt, self.shake, self.imu_ok)
         if self.reading is not None:
             self.gyro += self.reading[5] * dt
         if blind < .15:
@@ -365,7 +412,9 @@ class ArmController3(ArmController2):
         elif self.eye.n_ok > 25:                                       # without the camera the motion sensor would drift away along the seam: its slow part gives way to the cart's usual speed, and to the sensor's usual error in turning
             if self.usualv is None:
                 self._usual()
-            self.vb = self.vb + (self.usualv - self.vb) * dt / .30
+            e = np.clip(self.usualv - self.vb, -.02, .02)
+            for i in (0, 1):
+                self._mend(self.know.learn(np.eye(6)[2 + i], self.know.USUAL / dt) * e[i])
             self.ow[2] += (self.usualw - self.ow[2]) * dt / .30
         if self.pl is not None:                                        # height and tilt: known from the laser or the depth picture; without both the arm stands as it usually does, since the cart has its wheels on the floor
             self.usualpl = self.pl.copy() if self.usualpl is None else self.usualpl
@@ -472,13 +521,17 @@ class ArmController3(ArmController2):
                     self.big = self.big + 1 if max(abs(e) for _, e in fix) > .0012 else 0
                     if self.big == 0 or self.big > 4:                  # a large step must be seen several times
                         for n, e in fix:
+                            u = self.know.learn(np.r_[n, 0, 0, 0, 0], .0008 ** 2) * e       # 0.8 mm for one of 125 turns a second: their errors go together
+                            if self.t - self.eye.t_ok > .15:
+                                self._mend(u)
+                                continue
                             K = self.Kp / len(fix)
                             self._shift(np.r_[K[0] * e * n, 0])
                             self.vb = self.vb + K[1] * e * n
                             if self.imu_ok:
                                 self.oa[:2] -= K[2] * e * (rot(self.pose[2]).T @ n)
                         self.t_cross, self.n_vec = self.t, fix[0][0]
-        sure = self.t - self.eye.t_ok < .3 or (self.t - self.t_cross < .02 and self.t - self.eye.t_ok < 2.0)
+        sure = self.know.worst() < .0010
         if use.any() and sure and self.shake < self.JOLT:                  # drawn only while the arm is sure of its place
             self.eye.ring(X[use], deep[use].astype(np.float32))
 
@@ -525,6 +578,16 @@ class ArmController3(ArmController2):
     def sight(self):
         """Seconds since a sensor last saw where the seam is."""
         return self.t - max(self.eye.t_ok + .06, self.t_cross)
+
+    def unsure(self, s):
+        """How far the iron may be beside the line at the length s, and along it (one sigma, m): the laser holds the place only across the groove where the ring crosses it, and that says little where the seam turns."""
+        i = self._at(s)
+        L = np.array(self.path[max(0, i - 1):i + 4])
+        if len(L) < 2:
+            return self.know.worst(), 0.0
+        D = np.diff(L, axis=0)
+        D = D / np.linalg.norm(D, axis=1)[:, None]
+        return max(self.know.along(np.array([-d[1], d[0]])) for d in D), self.know.along(D[min(1, len(D) - 1)])
 
     def _pause(self, why):
         s = self.s
@@ -578,7 +641,7 @@ class ArmController3(ArmController2):
             if abs(self.push - PUSH) < .001:
                 self.h_work = self.h if self.h_work is None else self.h_work + .02 * (self.h - self.h_work)
             if self.PAUSE and age > .25:
-                why = 'knock' if self.shake > self.JOLT else 'off the line' if self.off > self.OFF else 'cannot see' if self.sight() > self.BLIND else ''
+                why = 'knock' if self.shake > self.JOLT else 'off the line' if self.off > self.OFF else 'cannot see' if self._lost(self.s) else ''
                 if why and (self.tipB[0] > self.LATE or why == 'cannot see'):
                     self._pause(why)
                     st, age = 'hold', 0.0
@@ -586,8 +649,9 @@ class ArmController3(ArmController2):
             goal, _ = self._along(self.wayB)
             far = self._go(goal, np.zeros(2), .10)
             self._height((self.h_work or 0.0) + self.HOVER, .25)
-            calm = self.off < self.QUIET and self.shake < self.CALM and self.sight_any() < .15 and far < .0008
-            calm |= age > 4.0 and self.shake < self.CALM and self.sight_any() < .3 and far < .002      # quiet, in sight and at its place, only not as exact as wished: no pause goes on for ever
+            side, _ = self.unsure(self.wayB)
+            calm = self.off < self.QUIET and self.shake < self.CALM and side < self.SURE and far < .0008
+            calm |= age > 4.0 and self.shake < self.CALM and side < 1.5 * self.SURE and far < .002      # quiet, in sight and at its place, only not as exact as wished: no pause goes on for ever
             self.rest = self.rest + dt if calm else 0.0
             if self.rest > self.REST:
                 self._to('back')
@@ -599,7 +663,7 @@ class ArmController3(ArmController2):
                 self._height((self.h_work or 0.0) - .004, .06)
             else:
                 self.h += np.clip(self.KH * (self.push - PUSH), -.03, .03) * dt
-            if self.shake > self.JOLT:
+            if self.shake > self.JOLT or self._lost(self.wayB):
                 self.rest = 0.0
                 self._to('hold')
             elif age > .30 and abs(self.push - PUSH) < .0012:
@@ -610,6 +674,6 @@ class ArmController3(ArmController2):
             return True
         return False
 
-    def sight_any(self):
-        """In a pause the ring may stand over solder already laid and see no groove: then the camera, or for a moment the motion sensor alone, must do."""
-        return 0.0 if self.t - self.t_laser < .05 and self.t - max(self.eye.t_ok, self.t_cross) < 1.0 else self.sight()
+    def _lost(self, s):
+        side, on = self.unsure(s)
+        return side > self.BLIND[0] or on > self.BLIND[1]
