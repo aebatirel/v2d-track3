@@ -18,7 +18,7 @@ times = []
 for a in sys.argv[5:]:
     if a.startswith('--'):
         break
-    times.append(float(a))
+    times.append(float(a))                                                 # when the knock comes; its slow repeat shows the old arm's worst moment
 if part:
     times = times[part[0]:part[0] + 1]
 spec, S = scene.build(layout, shake=True)
@@ -41,6 +41,7 @@ class Run:
         self.t, self.B, NB = Z['t'], Z['beads'], Z['nb']
         k = np.minimum(np.searchsorted(NB, np.arange(1, len(self.B) + 1)), len(self.t) - 1)
         self.bt = self.t[k]
+        self.cut = (self.B[:, 2] > 0) | (np.diff(self.bt, prepend=-9.0) > .25)      # the iron was up in between: no line there
         tip, b, E, tu = Z['tip'][:, :2], Z['base'][:, :2], Z['est'], Z['turn']
         q = E[:, 2] - tu                                                   # the arm's own map against the room
         self.b, self.E, self.q, self.tip = b, E[:, :2], q, tip
@@ -77,8 +78,8 @@ def side(R, now, look, tk, slow):
     m.stat.center[:] = [look[0], -.3, .4]
     view.update_scene(d, c)
     n = int(np.searchsorted(R.bt, now, 'right'))
-    for a, b, tb in zip(R.B[max(0, n - 260):n - 1], R.B[max(0, n - 260) + 1:n], R.bt[max(0, n - 260) + 1:n]):
-        if not b[2]:
+    for a, b, tb, new_ in zip(R.B[max(0, n - 260):n - 1], R.B[max(0, n - 260) + 1:n], R.bt[max(0, n - 260) + 1:n], R.cut[max(0, n - 260) + 1:n]):
+        if not new_:
             h = np.exp(-(now - tb) / 1.2)
             capsule(view.scene, [a[0], a[1], scene.TOP - .0006], [b[0], b[1], scene.TOP - .0006], .0018, [*((1 - h) * np.array([.72, .74, .77]) + h * np.array([1., .5, .15])), 1], .7 * h, .8)
     im = view.render()[..., ::-1]
@@ -88,17 +89,17 @@ def side(R, now, look, tk, slow):
         im = np.clip(im.astype(np.float32) * (1 + .22 * fl) + np.array([50, 38, 30]) * fl, 0, 255)
     im = im.astype(np.uint8).copy()
     # from above
-    K, cx, cy = 15.0, CW / 2, TH / 2                                       # pixels per mm
+    K, cx, cy = 9.5, CW / 2, TH / 2                                       # pixels per mm
     to = lambda P: np.c_[(np.atleast_2d(P)[:, 0] - look[0]) * 1000 * K + cx, cy - (np.atleast_2d(P)[:, 1] - look[1]) * 1000 * K]
     ip = lambda P: [np.round(to(P) * 16).astype(np.int32)]
     mp = np.full((TH, CW, 3), 46, np.uint8)
     for P in S:
-        cv2.polylines(mp, ip(P), False, (30, 30, 30), 17, cv2.LINE_AA, 4)
+        cv2.polylines(mp, ip(P), False, (30, 30, 30), 11, cv2.LINE_AA, 4)
         cv2.polylines(mp, ip(P), False, (150, 150, 150), 1, cv2.LINE_AA, 4)
     if n > 1:
-        for r in np.split(np.arange(n), np.nonzero(R.B[:n, 2])[0]):
+        for r in np.split(np.arange(n), np.nonzero(R.cut[:n])[0]):
             if len(r) > 1:
-                cv2.polylines(mp, ip(R.B[r, :2]), False, (120, 220, 130), 8, cv2.LINE_AA, 4)
+                cv2.polylines(mp, ip(R.B[r, :2]), False, (120, 220, 130), 6, cv2.LINE_AA, 4)
     tip = (1 - u) * Z['tip'][i - 1] + u * Z['tip'][i]
     i0 = int(np.searchsorted(t, tk - 3.0))
     # right before the flash arm and truth agree within a few tenths: that is the reference for "believes"
@@ -112,7 +113,7 @@ def side(R, now, look, tk, slow):
     put(mp, '5 mm', (CW - 20 - int(5 * K), TH - 26), .5)
     err = 1000 * float(Z['err'][i])
     st = str(Z['state'][i])
-    word = {'solder': 'SOLDERS', 'hold': 'IRON UP, WAITS', 'back': 'GOES BACK, TOUCHES DOWN', 'touch': 'TOUCHES DOWN', 'approach': 'GOES TO THE SEAM', 'search': 'LOOKS FOR THE SEAM', 'lift': 'SEAM FINISHED', 'start': '', 'finished': 'FINISHED'}[st]
+    word = 'LIFTS' if st == 'hold' and on else {'solder': 'SOLDERS', 'hold': 'IRON UP, WAITS', 'back': 'GOES BACK, TOUCHES DOWN', 'touch': 'TOUCHES DOWN', 'approach': 'GOES TO THE SEAM', 'search': 'LOOKS FOR THE SEAM', 'lift': 'SEAM FINISHED', 'start': '', 'finished': 'FINISHED'}[st]
     if on and err > 2.0 and st in ('solder', 'hold', 'back'):
         cv2.rectangle(im, (0, 0), (CW - 1, VH - 1), (60, 60, 255), 6)
         put(im, f'ON THE METAL {err:.0f} mm BESIDE THE SEAM', (18, 84), .85, (90, 90, 255), 2)
@@ -122,7 +123,7 @@ def side(R, now, look, tk, slow):
 
 def frame(tk, now, slow, looks):
     pic = np.full((H, W, 3), 26, np.uint8)
-    put(pic, 'The same knock during a flash, two arms   (simulation, two separate runs)', (18, 36), .85)
+    put(pic, 'The same knock during a flash, two arms   (simulation, two runs)', (18, 36), .85)
     put(pic, 'REAL SPEED' if slow == 1 else 'ONCE MORE, 4x SLOWER', (W - 390, 36), .75, (120, 215, 255), 2)
     for k, (R, name) in enumerate(zip(RUN, ('BEFORE: arm of 28 December', 'NOW: knows how unsure it is'))):
         x = k * (W // 2 + 6)
@@ -132,7 +133,7 @@ def frame(tk, now, slow, looks):
         pic[100 + VH + 44:100 + VH + 44 + TH, x:x + CW] = mp
         put(pic, 'From above. White: iron on the metal. Orange: where the arm believes it is', (x + 14, 100 + VH + 29), .55)
     if tk - .05 <= now < tk + 1.0:
-        put(pic, 'KNOCK', (W // 2 - 80, 84), 1.0, (90, 90, 255), 3)
+        put(pic, 'KNOCK', (1080, 38), 1.0, (90, 90, 255), 3)
     if arc:
         put(pic, 'FLASH: camera blind', (W // 2 + 560, 84), .7, (255, 235, 200), 2)
     put(pic, f'Panel {layout}, {now:6.2f} s', (18, H - 14), .55, (170, 170, 170))
@@ -155,7 +156,10 @@ for tk in times:
     L = looks(tk)
     for x in np.arange(tk - 2.5, tk + 5.0, 1 / FPS):
         ff.stdin.write(frame(tk, x, 1, L).tobytes())
-    for x in np.arange(tk - .15, tk + 1.6, .25 / FPS):
+    R = RUN[0]
+    w = R.Z['work'] & (R.t > tk) & (R.t < tk + 4.5)
+    tw = float(R.t[np.argmax(np.where(w, R.Z['err'], 0))])
+    for x in np.arange(tw - .8, tw + .8, .25 / FPS):
         ff.stdin.write(frame(tk, x, 4, L).tobytes())
 ff.stdin.close()
 ff.wait()
