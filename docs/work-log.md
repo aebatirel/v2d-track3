@@ -7017,3 +7017,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - P5, the end of a panel: no program error in the new arm's 12 runs, and after the last seam the iron never faster than 350 mm/s.
 Weakest: P4 (99.85 %, and 3 mm) and P5 (one event in 26 runs before the repair; 12 calm runs do not prove that it is gone).
 
+- 11:56 UTC: **the one test, done.** `bash test_drift.sh <old arm, commit 27136c01> <out dir>`, panels 25-28, 24 runs, 10:26-11:54 UTC, 4 CPUs in the container, arm of commit 846412b8, no crash. `results/light/test4_drift/`: `scores.json`, `verdict.txt`, `drift.txt`, `gaps.txt`, one score per run.
+  **P1 failed in part** (after 2 s 3.3 mm, wanted at most 5: yes; at most half of the old arm's 5.7: no, 58 %). P2 held (4 strays over 1 cm against 18, worst 15 mm against 74; 4 was the limit). P3 held (168 mm/s, 5.6 m/s2; old 796, 13.9). P4 held (48 of 48 seams, at least 99.96 %, largest error 5.4 mm with 5.5 allowed, pauses 61-74 s a panel against 73-95). P5 held (278 mm/s, no program error).
+  Why the ratio of P1 was wrong: I took it from the practice panels, where the old arm was at 11.1 mm. It varies much from panel to panel; the new arm hardly does (2.5 and 3.3 mm).
+  Film: `film5.sh`, moments 27:162.8 (knock), 25:175.1 (long), 28:145.2 (long) = the old arm's two largest strays and the new arm's largest.
+

@@ -1,0 +1,48 @@
+== new_long
+new_long/25: on the metal up to 4.2 mm; strayed over 8 mm: 9 mm at 59 s (76 mm/s)
+new_long/26: on the metal up to 3.0 mm; strayed over 8 mm: 9 mm at 59 s (82 mm/s), 15 mm at 239 s (101 mm/s)
+new_long/27: on the metal up to 5.4 mm; strayed over 8 mm: 10 mm at 69 s (99 mm/s)
+new_long/28: on the metal up to 3.5 mm; strayed over 8 mm: 15 mm at 145 s (98 mm/s)
+belief, rms (worst) mm: after 0.5 s 0.8 (4.0), 240x  after 1 s 1.3 (3.4), 120x  after 2 s 3.3 (7.8), 21x  after 3 s 3.9 (8.1), 6x  after 4 s 12.5 (16.6), 2x  longest blind 4.5 s
+air: 185 pauses, strayed median 2.7, 95 % 5.6, worst 14.6 mm; over 10 mm 2, over 20 mm 0; fastest 154 mm/s, 95 % 124; foot 5.6 m/s2
+metal: up to 5.4 mm
+== new_knock
+new_knock/25: on the metal up to 3.2 mm; strayed over 8 mm: 12 mm at 186 s (98 mm/s)
+new_knock/26: on the metal up to 3.2 mm; strayed over 8 mm: never
+new_knock/27: on the metal up to 3.5 mm; strayed over 8 mm: never
+new_knock/28: on the metal up to 3.7 mm; strayed over 8 mm: 8 mm at 82 s (122 mm/s), 13 mm at 84 s (101 mm/s)
+belief, rms (worst) mm: after 0.5 s 0.7 (2.2), 284x  after 1 s 1.2 (3.7), 117x  after 2 s 3.5 (7.2), 20x  after 3 s 8.5 (12.7), 4x  longest blind 3.6 s
+air: 163 pauses, strayed median 2.8, 95 % 6.2, worst 12.8 mm; over 10 mm 2, over 20 mm 0; fastest 168 mm/s, 95 % 134; foot 4.7 m/s2
+metal: up to 3.7 mm
+== new_usual
+new_usual/25: on the metal up to 3.8 mm; strayed over 8 mm: never
+new_usual/26: on the metal up to 3.5 mm; strayed over 8 mm: never
+new_usual/27: on the metal up to 3.4 mm; strayed over 8 mm: never
+new_usual/28: on the metal up to 3.5 mm; strayed over 8 mm: never
+belief, rms (worst) mm: after 0.5 s 0.7 (2.2), 121x  after 1 s 1.2 (2.2), 44x  after 2 s 2.5 (3.9), 6x  after 3 s 7.4 (7.4), 1x  longest blind 3.2 s
+air: 168 pauses, strayed median 2.4, 95 % 4.6, worst 6.0 mm; over 10 mm 0, over 20 mm 0; fastest 155 mm/s, 95 % 135; foot 4.2 m/s2
+metal: up to 3.8 mm
+== old_long
+old_long/25: on the metal up to 3.8 mm; strayed over 8 mm: 9 mm at 26 s (107 mm/s), 11 mm at 28 s (139 mm/s), 21 mm at 85 s (214 mm/s), 9 mm at 146 s (109 mm/s), 46 mm at 175 s (532 mm/s)
+old_long/26: on the metal up to 4.1 mm; strayed over 8 mm: 9 mm at 26 s (100 mm/s), 9 mm at 59 s (115 mm/s), 9 mm at 147 s (93 mm/s), 10 mm at 238 s (110 mm/s)
+old_long/27: on the metal up to 3.5 mm; strayed over 8 mm: 9 mm at 26 s (106 mm/s), 9 mm at 69 s (108 mm/s), 8 mm at 116 s (84 mm/s), 10 mm at 148 s (129 mm/s), 30 mm at 176 s (332 mm/s), 13 mm at 283 s (175 mm/s), 9 mm at 286 s (122 mm/s)
+old_long/28: on the metal up to 4.0 mm; strayed over 8 mm: 11 mm at 85 s (118 mm/s), 17 mm at 176 s (205 mm/s)
+belief, rms (worst) mm: after 0.5 s 1.7 (8.9), 243x  after 1 s 3.6 (12.5), 114x  after 2 s 5.7 (14.5), 27x  after 3 s 15.7 (26.8), 3x  after 4 s 30.2 (42.5), 2x  longest blind 4.9 s
+air: 188 pauses, strayed median 3.0, 95 % 9.5, worst 45.8 mm; over 10 mm 8, over 20 mm 3; fastest 532 mm/s, 95 % 152; foot 12.6 m/s2
+metal: up to 4.1 mm
+== old_knock
+old_knock/25: on the metal up to 3.1 mm; strayed over 8 mm: 10 mm at 104 s (134 mm/s), 11 mm at 146 s (86 mm/s), 10 mm at 150 s (208 mm/s), 21 mm at 185 s (265 mm/s), 37 mm at 193 s (429 mm/s)
+old_knock/26: on the metal up to 3.4 mm; strayed over 8 mm: 9 mm at 55 s (107 mm/s), 9 mm at 181 s (115 mm/s), 9 mm at 214 s (98 mm/s)
+old_knock/27: on the metal up to 6.5 mm; strayed over 8 mm: 23 mm at 30 s (258 mm/s), 13 mm at 69 s (148 mm/s), 74 mm at 163 s (796 mm/s), 11 mm at 284 s (147 mm/s)
+old_knock/28: on the metal up to 3.3 mm; strayed over 8 mm: 8 mm at 25 s (120 mm/s), 8 mm at 70 s (124 mm/s), 10 mm at 219 s (116 mm/s), 10 mm at 253 s (120 mm/s)
+belief, rms (worst) mm: after 0.5 s 1.4 (9.3), 270x  after 1 s 3.4 (12.5), 138x  after 2 s 7.8 (26.5), 33x  after 3 s 27.6 (65.0), 6x  longest blind 3.4 s
+air: 175 pauses, strayed median 3.3, 95 % 10.1, worst 74.3 mm; over 10 mm 10, over 20 mm 4; fastest 796 mm/s, 95 % 136; foot 13.9 m/s2
+metal: up to 6.5 mm
+== old_usual
+old_usual/25: on the metal up to 4.3 mm; strayed over 8 mm: 13 mm at 199 s (149 mm/s), 14 mm at 229 s (163 mm/s)
+old_usual/26: on the metal up to 4.1 mm; strayed over 8 mm: 21 mm at 192 s (257 mm/s), 8 mm at 213 s (90 mm/s), 9 mm at 250 s (72 mm/s)
+old_usual/27: on the metal up to 3.3 mm; strayed over 8 mm: 13 mm at 282 s (139 mm/s)
+old_usual/28: on the metal up to 3.7 mm; strayed over 8 mm: 9 mm at 97 s (100 mm/s)
+belief, rms (worst) mm: after 0.5 s 1.4 (7.2), 122x  after 1 s 4.1 (16.3), 40x  after 2 s 8.3 (13.5), 4x  longest blind 2.4 s
+air: 177 pauses, strayed median 2.7, 95 % 6.3, worst 20.9 mm; over 10 mm 4, over 20 mm 1; fastest 257 mm/s, 95 % 138; foot 8.5 m/s2
+metal: up to 4.3 mm

@@ -193,9 +193,70 @@ The old arm soldered the whole length too, because it goes back over a spot. Wha
 than 0.02 %, only largest errors shrink. The table of panels 13-16 above still shows the old scoring.
 
 **What stays open**
-- In a flash of some 4 s on panel 24 the believed place ran 8 cm away while the iron was up. The arm followed it through the air, 7-8 mm over the panel, and jumped back when the camera saw again. No solder went astray, but a real arm must not do that. Idea, untested: above about 1 cm of uncertainty stand still over the cart, and come back slowly.
+- In a flash of some 4 s on panel 24 the believed place ran 8 cm away while the iron was up. The arm followed it through the air, 7-8 mm over the panel, and jumped back when the camera saw again. No solder went astray, but a real arm must not do that. *Repaired the same day, see the next section.*
 - The arm sometimes solders up to 1 cm past the end of a seam (panel 18, 28 December).
 - "A flash at every knock" is made up to be hard. How often it happens in a workshop, and how strong knocks are, I do not know.
+
+## Drift in the air (2026-12-29, second request of the day)
+
+**The weakness.** Camera blind for seconds, iron lifted: the believed place runs away, the arm follows it through the air (8 cm on panel 24) and jumps back at 0.8 m/s when the camera sees again. It pushed the cart with 16 m/s2 at the foot.
+
+**A first repair that did not hold.** Two moments, picked because they were bad, showed two faults: crossings of the laser ring read as if the seam's direction were exact, and solder taken for metal. With both repaired the two moments were fine. In a fair check, 28 flashes of 4.5 s at fixed times on practice panels, that arm was no better
+than before (12 of 50 pauses more than 1 cm astray, before 8 of 51). The two moments had been two of many.
+
+**The main cause.** Adding up where the error came from over 45 blind stretches (`dev_drift/budget.py`): the arm starts blind from bad values. Its observer serves soldering and follows every picture within 0.3 s. So its speed, its tilt and the offset it has learnt for its motion sensor carry each picture's noise: the offset scatters by 2-6 mm/s2 around the
+true one, and a tilt wrong by 1 mrad counts as 10 mm/s2. While pictures come ten times a second that does no harm. After two seconds without one it is centimetres.
+
+**What changed**
+1. *Dead reckoning* (`reckon.py`), the main part. A second, calm observer gets the same readings and runs beside the first all the time: a Kalman filter over place, speed, tilt and both sensor offsets, with the sensors' measured noise. The arm takes its word only while the camera is blind, and for the first picture afterwards.
+   On recorded readings with the pictures left out (181 stretches, panels 1, 3, 22, 24) it is 1.4 / 2.8 / 5.5 mm wrong (rms) after 1 / 2 / 4 s, and says 1.4 / 3.0 / 6.7 itself.
+2. *A crossing of the seam counts only as far as the seam is straight* over the stretch where the arm may be (`_bend`).
+3. *Metal is told from solder by height*, wherever the arm believes the seam to be (`_laser`).
+4. *Coming back slowly*: with the iron in the air a wrong place is made up at 8 cm/s at most, gently begun and ended, and the arm never follows its belief more than 4 cm away from where the cart's usual speed would have taken it (`_ease`).
+5. *No touch-down for a new seam while the arm does not know where it is* (`_extra`). The old arm once came down 13 mm beside it.
+6. *The first picture after a blind stretch is matched to the end* (`arm3.py`, `look`). Matching starts from the believed place, which is then millimetres off, and it always stopped after four rounds. It may now take twelve, and a picture counts less the worse it fits. First pictures after more than 1 s blind: 0.82 mm wrong (rms) before, 0.64 after, worst 3.4 and 2.2 mm (eight recordings of 20 s).
+7. *A crossing is read square to the seam's course over a centimetre, not to one piece of the plan* (`_square`). Found on a whole practice panel, after everything above was in: one stray of 43 mm. Just past a corner the planned seam wobbles by up to 9 degrees from one 3 mm piece to the next. The ring crosses it 80 times a second, and the same
+   wrong direction again and again looked like knowledge of the place *along* a straight seam, which no crossing can give. It pushed the belief along at 8 mm/s and kept the arm sure to 1.7 mm while it was 50 mm wrong. From the same saved state: 3.6 mm after 3.2 s.
+8. *Crossings are not independent readings.* One is 0.5 mm off; the mean over a second, some hundred of them, is still 0.27 mm off and not 0.05, because they share the plan's own error and the same edge of the groove (23,444 crossings, `dev_drift/crosserr.py`). Counted as independent they left the arm sure to 3 mm of a place 9 mm away; it soldered on
+   for 4 s without a camera and left 13 mm of seam unsoldered. One reading now counts for 2.5 mm in dead reckoning, where I had written 0.8.
+9. *The end of a panel.* After the last seam the arm looks for another one over bare metal, where no picture matches. Once in 26 whole practice runs of the versions before this, that ended badly: a new map after 5 s, a flash 0.5 s later, the belief ran off by 2 m and the iron moved at 6 m/s. Partly my own doing: I had dropped the calm observer at
+   a new map, and rule 4 held corrections back while the arm was searching, which swung the iron out. Now the calm observer goes on across a new map, in search the iron goes along with the foot whatever is corrected, and the leash of rule 4 follows the belief at 3 cm/s at most, pictures or not. From the same saved state: no jolt, the usual 26 cm/s of the search.
+   I had seen a mild form of this in the morning (belief 27 mm off at the end of panel 1) and passed it over as harmless.
+
+Tried and dropped: lifting the iron earlier while blind, at 0.8 mm of uncertainty across the seam and 1.5 along it, for 1.1 and 3.0. On 28 practice moments with two flashes each the iron then spent 0.56 s more than 3 mm beside the seam, against 0.02 s, and paused 183 s against 136: every pause ends in a new touch-down.
+
+The idea noted this morning, to stand still above 1 cm of uncertainty, was not needed.
+
+Others do the same in parts: registration that corrects only the directions its readings determine ([X-ICP](https://arxiv.org/pdf/2211.16335), [LP-ICP](https://arxiv.org/pdf/2501.02580)), and slowing down when sight is lost until several pictures agree again ([2611.27121](https://arxiv.org/pdf/2611.27121)). Filtering a motion sensor's offset slowly is textbook practice.
+
+**The test, once, on new panels 25-28** (`bash test_drift.sh <old arm> <out dir>`, 24 runs, arm as in commit 846412b8, old arm = commit 27136c01, `results/light/test4_drift/`). Same panels, knocks and flashes, same scoring for both; four panels per row:
+
+| | Belief off after 1 / 2 / 3 s blind (rms) | Lifted iron strayed over 1 cm | Worst stray | Fastest in the air | Hardest push at the foot | Soldered | Largest error on the metal / time over 3 mm | Pauses per panel |
+|---|---|---|---|---|---|---|---|---|
+| **Long flashes**, 4.5 s every 30 s, new arm | 1.3 / 3.3 / 3.9 mm | 2 of 185 | 15 mm | 0.15 m/s | 5.6 m/s2 | 16 of 16 seams, 99.96 % | 5.4 mm / 0.7 s | 74 s |
+| old arm | 3.6 / 5.7 / 15.7 mm | 8 of 188 | 46 mm | 0.53 m/s | 12.6 m/s2 | 16 of 16 seams, 99.97 % | 4.1 mm / 0.7 s | 95 s |
+| **A flash at every knock**, new arm | 1.2 / 3.5 / 8.5 mm | 2 of 163 | 13 mm | 0.17 m/s | 4.7 m/s2 | 16 of 16 seams, 100.00 % | 3.7 mm / 0.5 s | 64 s |
+| old arm | 3.5 / 7.8 / 27.6 mm | 10 of 175 | 74 mm | 0.80 m/s | 13.9 m/s2 | 16 of 16 seams, 99.99 % | 6.5 mm / 0.4 s | 83 s |
+| **Usual harsh light**, new arm | 1.2 / 2.5 / 7.4 mm | 0 of 168 | 6 mm | 0.15 m/s | 4.2 m/s2 | 16 of 16 seams, 100.00 % | 3.8 mm / 0.3 s | 61 s |
+| old arm | 4.1 / 8.3 / - mm | 4 of 177 | 21 mm | 0.26 m/s | 8.5 m/s2 | 16 of 16 seams, 100.00 % | 4.3 mm / 0.7 s | 73 s |
+
+"Strayed": how far the lifted iron went from the place where it touched down again.
+
+Predictions, written before the test (`docs/work-log.md`; judged by `judge_drift.py`, committed before any result):
+- P1 (long flashes, belief after 2 s: at most 5 mm off, and at most half of the old arm's) **failed in its second half**: 3.3 mm, but the old arm was at 5.7 on these panels, so 58 % and not 50. On the practice panels the old arm had been at 11.1. After 3 s it is 3.9 against 15.7 mm (6 and 3 cases only).
+- P2 (long and knock: at most 4 strays over 1 cm, at most a quarter of the old arm's, none over 25 mm) **held, with nothing to spare**: 4 against 18, worst 15 mm.
+- P3 (coming back: never faster than 250 mm/s, foot pushed with at most 9 m/s2) **held**: 168 mm/s and 5.6 m/s2, against 796 and 13.9.
+- P4 (nothing gets worse on the metal) **held, one part narrowly**: 48 of 48 seams, 99.96-100.00 % soldered, 9-21 s less pause a panel. Largest error 5.4 mm, allowed 5.5; that is one moment of 0.06 s as the iron lifts after a jolt. In long flashes the old arm's largest was 4.1. Time over 3 mm in all 12 runs: 1.5 s, old arm 1.7.
+- P5 (the end of a panel: no program error, never faster than 350 mm/s) **held**: 278 mm/s, the usual swing of the search.
+
+`film5.py` shows both arms side by side. The three moments in the film are the old arm's two largest strays in this test and the new arm's largest, not typical ones.
+
+**What stays open**
+- After 3-4 s fully blind the belief is still about 1 cm off (after 4 s 12.5 mm, two cases). The arm says so itself, moves slowly and waits; it does not know better.
+- 3 mm of seam on panel 26 were left open in a long flash (1.7 mm beside it), on practice panel 3 it was 10 mm. The arm accepts 1.1 mm of doubt across the seam and does not go back over such a spot.
+- The violent runaway at the end of a panel was seen once in 26 practice runs. It does not come back from its saved state, nor in the 20 whole runs since. That does not prove it gone.
+- A camera that lies steadily while soldering (made on purpose: 150 mm/s for 3 s) still leads the arm some 4 cm off. Never seen in a run, not repaired.
+- In the simulation the motion sensor's true offset is constant. A real one drifts with temperature; the calm observer allows for some drift, but that is not tested.
 
 ## Run it
 ```bash
@@ -209,7 +270,7 @@ bash test_light.sh <out dir>                       # all 18 runs on panels 13-16
 FILM=film3.py bash film.sh <out dir>/17 17 film.mp4
 bash test_knock.sh <folder with the old arm> <out dir>       # old and new arm, panels 21-24, 16 runs, about 55 minutes
 bash film4.sh <out dir>/old_f <out dir>/new_f film.mp4 "23:187.3 23:244.4"      # both arms side by side at these knocks
-bash test_drift.sh <folder with the old arm> <out dir>       # drift in the air: old and new arm, panels 25-28, 24 runs, about 80 minutes; scores: drift.py, quality.py
+bash test_drift.sh <folder with the old arm> <out dir>       # drift in the air: old and new arm, panels 25-28, 24 runs, about 80 minutes; scores: score_drift.py, judge_drift.py
 bash film5.sh <out dir>/old_long <out dir>/new_long film.mp4 "25:115"      # both arms side by side, from these times on
 python3 stats.py <out dir>/9                       # shake beside error; after_knock.py: what a knock does
 python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
