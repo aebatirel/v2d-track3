@@ -133,6 +133,17 @@ class Arm:
         return min([far] + [mujoco.mj_geomDistance(self.mk, self.dk, int(A[i]), int(B[i]), far, None)
                             for i in np.flatnonzero(np.linalg.norm(self.dk.geom_xpos[A] - self.dk.geom_xpos[B], axis=1) < reach + far)])
 
+    def _apart(self, a, off):
+        """As much of the reflex's way `off` as leaves the arm's own links SELF_OK of their room (all of it if it does not bring them nearer)."""
+        need = min(SELF_OK * self.free, self.self_room(a))
+        if self.self_room(a + off) >= need:
+            return off
+        lo, hi = 0.0, 1.0
+        for _ in range(6):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if self.self_room(a + mid * off) >= need else (lo, mid)
+        return lo * off
+
     def may_go(self, a, b):
         """Straight in the joints from a to b without pressing on its own links (or at least away from them)."""
         if not self.free:
@@ -257,6 +268,8 @@ class Arm:
         vel = (a - self.a_des) / self.ctrl_dt
         was = self._off
         off = self._yield()
+        if self.free and np.any(self._off):                      # nor does it give way into its own links
+            off = self._off = self._apart(a, self._off)
         self.d.ctrl[:C.N] = a + off + C.KD_KP * (vel + (self._off - was) / self.ctrl_dt)
         self.d.ctrl[self.act] = jaw * C.CTRL_PER_JAW
         self.a_des, self.jaw_des = np.array(a, float), float(jaw)

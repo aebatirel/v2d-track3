@@ -288,3 +288,12 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
   Joint-to-joint moves (`move_joints`) are not checked on the way, only measured.
 - Development: mug 20 scenes, no contact; all 14 tasks 167/168 as before, nearest 7.9 mm (mug), 20 mm or more elsewhere.
 - **H29**, once, fresh scenes (7T320-339, the six 78720-739; mug also 73340-379), noise 1x: (a) no contact between own links in any scene, and never nearer than 5 mm; (b) mug >= 57/60; every task >= 18/20; (c) push as H27 (c). For comparison: mug, the 60 scenes, with the code of 6857cec5.
+- **Gate 1 (a4ccaf01): H29 (a) fails** (1 of 60 mug scenes, 418 N; without the rule 17 of 60, 467 N), **(b) holds** (60/60, all tasks >= 19/20), **(c) fails** (hob 78721, 84 N: the pan is misgripped, the same without the rule). I froze although the v7.1 bench had already shown one contact (461 N); I had not read that line first.
+
+## Amendment 18 (2026-12-29): after gate 1
+- **Causes, traced:** (1) with a joint at its end too there are more rules than joints, and the solver gave up the links' room: now joint ends first, then own links, then the hand's place. (2) The solver can jump 1-2 rad between two ticks to another shape of the arm; each end is free, the way between is not, and the slowing-down put a curve through it: now the way is checked and driven step by step.
+  (3) Joint moves were not checked: now they are, and go round by a less folded arm. (4) The reflex, fooled by noise, gave way by up to 0.2 rad into the own links: now only as far as there is room.
+- **Falsified:** planning such a path again from another elbow (found one in 1 of 64); removed.
+- `self_stress.py`: random paths 24-45 cm from the base, no task, commands only. Without the rule 59 of 300 straight paths and 37 of 300 joint moves touch; with it 0 of 600 and 0 of 600, nearest 4.8 mm. The hand misses its line about as often as before (124 of 600 against 54 of 300): most of these paths cannot be driven at all.
+- Development: mug 60/60, 59/60, 58/60 at 1x, 2x, 4x, no contact; all tasks 251/252 (one scene its generator refuses).
+- **H30**, once, fresh scenes (mug 73380-439, the other seven 7T340-359, the six 78740-759): (a) at 1x and, for the mug, at 2x: no contact between own links, never nearer than 3 mm; (b) mug >= 57/60, every task >= 18/20; (c) worst 50 ms push <= 60 N, <= 40 N in >= 95 %. A scene the task's generator refuses is left out and named. For comparison: the mug's 60 scenes with the rule off.
