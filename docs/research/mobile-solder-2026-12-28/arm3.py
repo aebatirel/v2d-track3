@@ -248,7 +248,7 @@ class ArmController3(ArmController2):
     MID, SPAN, SLOW, FAST = .13, .35, .55, 1.30                       # m: where the arm likes to work; behind it faster, ahead of it slower: so it makes up for its pauses without a word to the cart
     LATE = -.25                                                       # m: this far behind, there is no time for pauses any more
     PAUSE = True
-    RECKON, BEND, LEVEL, WARY, LEASH, HURRY = True, True, True, True, .040, .08                 # drift in the air (2026-12-29): see reckon.py, _bend, _laser, _extra, _ease; m; m/s
+    RECKON, BEND, LEVEL, WARY, SQUARE, FOOT, LEASH, HURRY, FOLLOW = True, True, True, True, True, True, .040, .08, .03                 # drift in the air (2026-12-29): see reckon.py, _bend, _laser, _extra, _ease; m; m/s
 
     def __init__(self, v_tip=0.020):
         super().__init__(v_tip)
@@ -264,6 +264,7 @@ class ArmController3(ArmController2):
         self.eye.check = self._agrees
         self.imu_ok = False
         self.load, self.bridged, self.usualv, self.met = 0.0, 0, None, False
+        self.taut = False                                              # the leash holds the iron back: no touch-down
         self.vj, self.vjo, self.tie = np.zeros(3), np.zeros(2), None   # how fast corrections are being made up; where the cart's usual speed would have taken the foot since the last picture
         self.backs = 0                                                 # how often the start of this run was moved back
         self.usualpl = None                                            # height and tilt as they usually are
@@ -286,11 +287,11 @@ class ArmController3(ArmController2):
         n, t, vb, oa, ow, new, p0 = self.eye.found, self.eye.t_ok, self.vb.copy(), self.oa.copy(), self.ow.copy(), self.eye.new, self.pose.copy()
         td = self.eye.t_depth
         super()._see()
-        if self.eye.new > new:
-            self.reck = None
+        if self.eye.new > new and self.reck is not None:
+            self.reck.here(self.pose[:2])                              # a new map begins where the arm believes to be: the place is exact by definition, speed, tilt and offsets are what they were
         if self.reck is not None:
             t0, place, plane = self.seen
-            self.reck.picture(t0, place[:2] if self.eye.t_ok > t else None, plane[1:] if self.eye.t_depth > td and plane is not None else None, self.eye.clean, self.eye.fit / self.eye.usual() if self.eye.t_ok > t else 1.0)
+            self.reck.picture(t0, place[:2] if self.eye.t_ok > t and self.eye.fit > 0 else None, plane[1:] if self.eye.t_depth > td and plane is not None else None, self.eye.clean, self.eye.fit / self.eye.usual() if self.eye.t_ok > t else 1.0)
         if self.eye.new > new:                                         # a new map: the old plan and the places soldered so far mean nothing in it. Up, and look for an open seam again; what is soldered is bright, not dark
             self.done = [Q[:1] for Q in self.done]
             if self.state in ('approach', 'touch', 'solder', 'hold', 'back'):
@@ -482,10 +483,17 @@ class ArmController3(ArmController2):
     def _ease(self, j, dt, blind):
         """The iron is in the air and the arm is wrong about its place: there is no hurry. j: corrections not yet passed on to the joints, before this step.
         Found again after a long flash, the arm used to make up for 8 cm within 40 ms and kicked the cart (0.8 m/s at the iron, 16 m/s2 at the foot). Now it goes back at HURRY at most.
-        And while nothing is seen it follows its belief only LEASH far from where the cart's usual speed would have taken it, whatever makes the belief run away."""
+        And it follows its belief only LEASH far from where the cart's usual speed would have taken it, whatever makes the belief run away. That usual place follows the belief at FOLLOW at most, and only while the camera sees."""
         self.vj = self.jump / .04
+        if self.state in ('start', 'search', 'finished') and self.FOOT:  # nothing on the metal to stay over: the iron goes along with the foot, and a correction of the place does not move it
+            if self.p is not None and self.pf is not None:
+                for x in (self.p, self.pf, self.P0):
+                    x[:2] -= self.jump[:2]
+                self.jump, self.vj = np.r_[0, 0, self.jump[2]], np.r_[0, 0, self.vj[2]]
+            self.tie, self.taut, self.vjo = None, False, np.zeros(2)
+            return
         if not (self.state in ('hold', 'search', 'lift') or self.state == 'approach' and self.h > .010):
-            self.tie = None
+            self.tie, self.taut = None, False
             return
         j = j[:2]
         if self.HURRY:
@@ -494,16 +502,22 @@ class ArmController3(ArmController2):
             v = self.vjo + np.clip(want - self.vjo, -1.5 * dt, 1.5 * dt) if n > .001 else j / .04
             self.jump = np.r_[j - v * dt, self.jump[2]]
         if self.LEASH:
-            if blind < .15 or self.tie is None or self.usualv is None:
-                self.tie = self.pose[:2] + (0 if blind < .15 else self.jump[:2])
-            else:
-                self.tie = self.tie + self.usualv * dt
-                d = self.pose[:2] + self.jump[:2] - self.tie
-                n = float(np.linalg.norm(d))
-                if n > self.LEASH:
-                    self.jump[:2] -= d * (1 - self.LEASH / n)
+            x = self.pose[:2] + self.jump[:2]                          # where the arm acts as if the foot were
+            self.tie = x.copy() if self.tie is None else self.tie + self._usually() * dt
+            d = x - self.tie
+            n = float(np.linalg.norm(d))
+            self.taut = n > self.LEASH
+            if self.taut:
+                self.jump[:2] -= d * (1 - self.LEASH / n)
+            if blind < .15 and n > 1e-6:                               # the camera sees: then the cart does go another way than usual, but slowly. A belief that runs is wrong, whatever the pictures say
+                self.tie = self.tie + d * min(1.0, self.FOLLOW * dt / n)
         self.vj = np.r_[(j - self.jump[:2]) / dt, self.vj[2]]
         self.vjo = self.vj[:2] if self.HURRY else self.vjo
+
+    def _usually(self):
+        """The cart's usual speed, as far as known."""
+        v = self.usualv if self.usualv is not None else self.last[0] if self.last is not None else self.vb
+        return np.clip(v, -.02, .02)
 
     def _catch(self):
         return np.r_[self.vj, self.jpl / .04]
@@ -594,6 +608,8 @@ class ArmController3(ArmController2):
                     k = int(np.argmin(g))
                     if g[k] < .0028 and not (k == len(D) - 1 and w[k] > 1) and not (k == 0 and w[k] < 0):
                         n = np.array([-D[k, 1], D[k, 0]]) / np.sqrt(l2[k])
+                        if self.SQUARE:
+                            n = self._square(L, f[k], n)
                         fix.append((n, float((f[k] - x) @ n), self._bend(L, f[k], n) if self.BEND else 0.0))
                 if fix:
                     self.big = self.big + 1 if max(abs(e) for _, e, _ in fix) > .0012 else 0
@@ -601,7 +617,7 @@ class ArmController3(ArmController2):
                         x0 = self.pose[:2].copy()
                         for n, e, b in fix:
                             if self.reck is not None:
-                                self.reck.crossing(n, n @ x0 + e, .0008 ** 2 + b ** 2)
+                                self.reck.crossing(n, n @ x0 + e, self.reck.LASER ** 2 + b ** 2)
                                 if self.t - self.eye.t_ok > .15:
                                     continue
                             u = self.know.learn(np.r_[n, 0, 0, 0, 0], .0008 ** 2 + b ** 2) * e       # 0.8 mm for one of 125 turns a second: their errors go together
@@ -625,6 +641,23 @@ class ArmController3(ArmController2):
         a = self.know.along(np.array([n[1], -n[0]]))
         g = L[np.linalg.norm(L - f, axis=1) < 2 * a + .0015] - f
         return max(float(np.abs(g @ n).max()) if len(g) else 0.0, .02 * a)
+
+    def _square(self, L, f, n):
+        """Square to the line the seam follows over a centimetre around f, not to one piece of the plan. The pieces are 3 mm long and point up to 9 degrees off after a corner. A straight seam says nothing about the place along it,
+        but 80 crossings a second, each with the same wrong direction, looked like knowledge: they pushed the belief along the seam at 8 mm/s and kept it sure to 1.7 mm (measured: 50 mm wrong after 3.3 s)."""
+        g = L - f
+        d = np.linalg.norm(g, axis=1)
+        g, d = g[(d < .012) & (d > .0015)], d[(d < .012) & (d > .0015)]
+        if len(g) < 3:
+            return n
+        u = g / d[:, None]
+        on = np.abs(u[:, :1] * g[None, :, 1] - u[:, 1:] * g[None, :, 0]) < .0006                     # [line from f through point i, point j]: which points lie on it
+        h = g[on[int(np.argmax(on.sum(1)))]]
+        if len(h) < 3:
+            return n
+        w, V = np.linalg.eigh(h.T @ h)
+        m = V[:, 0]
+        return m if m @ n >= 0 else -m
 
     def _seam_near(self, X, r=.0045):
         """Which points lie on the seam being worked on, soldered or not."""
@@ -774,4 +807,4 @@ class ArmController3(ArmController2):
 
     def _lost(self, s):
         side, on = self.unsure(s)
-        return side > self.BLIND[0] or on > self.BLIND[1]
+        return side > self.BLIND[0] or on > self.BLIND[1] or self.taut

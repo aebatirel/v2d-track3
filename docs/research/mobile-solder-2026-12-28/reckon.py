@@ -16,7 +16,8 @@ class Reckoner:
     SHOOK = .010                                                         # what else goes wrong when the foot is shaken, per m/s2
     PIC, DOUBT = .00025, .0006                                           # m: place from one good picture, from a doubtful one. These and the next four measured against the truth on practice panels
     TILT, RING, FEW = .0007, .0018, .0036                                # rad: slopes from one picture, from one turn of the ring, from one with few readings on plain metal
-    LASER = .0008                                                        # m: one crossing of the known seam
+    LASER = .0025                                                        # m: what one crossing of the known seam counts for. A single one is 0.5 mm off, but a hundred in a second go wrong together (the plan's own error, the same edge
+                                                                         # of the groove): their mean is 0.27 mm off, not 0.05. Counted as independent they made the arm sure of a place 9 mm away from the true one (measured)
 
     def __init__(self, place, speed, off, slopes, goff):
         self.x = np.r_[place, speed, off, slopes, goff].astype(float)
@@ -58,6 +59,13 @@ class Reckoner:
                 if i == 1 and e @ np.linalg.solve(S, e) > 25:             # far more off than it thought possible: then it was wrong about how sure it was
                     self.P[:2, :2] += np.outer(e, e)
                 self._learn(H, r ** 2, e)
+
+    def here(self, place):
+        """The place is this by definition, half a millimetre sure: a new map begins."""
+        self.x[:2] = place
+        self.P[:2], self.P[:, :2] = 0, 0
+        self.P[[0, 1], [0, 1]] = .0005 ** 2
+        self.old.clear()
 
     def ring(self, slopes, n):
         self._learn(HS, (self.RING if n > 45 else self.FEW) ** 2, slopes - self.x[6:8])
