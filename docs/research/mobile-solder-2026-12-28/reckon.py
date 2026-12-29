@@ -14,7 +14,7 @@ class Reckoner:
     ACC, GYR = .010, 8e-4                                                # noise of one reading of the motion sensor (m/s2, rad/s)
     OFF, GOFF = 2e-4, 1e-5                                               # how fast its offsets may wander (m/s2, rad/s, per root second). In the simulation they stay the same during a run
     SHOOK = .010                                                         # what else goes wrong when the foot is shaken, per m/s2
-    PIC, DOUBT = .00025, .0008                                           # m: place from one good picture, from a doubtful one. These and the next four measured against the truth on practice panels
+    PIC, DOUBT = .00025, .0006                                           # m: place from one good picture, from a doubtful one. These and the next four measured against the truth on practice panels
     TILT, RING, FEW = .0007, .0018, .0036                                # rad: slopes from one picture, from one turn of the ring, from one with few readings on plain metal
     LASER = .0008                                                        # m: one crossing of the known seam
 
@@ -49,9 +49,9 @@ class Reckoner:
         self.P = (P + P.T) / 2
         self.old = [(t, p + u[:2], s + u[6:8]) for t, p, s in self.old]
 
-    def picture(self, t0, place, slopes, clean):
-        """What a picture taken at t0 said; None: nothing."""
-        for H, z, r, i in ((HP, place, self.PIC if clean else self.DOUBT, 1), (HS, slopes, self.TILT, 2)):
+    def picture(self, t0, place, slopes, clean, rough):
+        """What a picture taken at t0 said; None: nothing. rough: how badly it fits the map, 1 = as usual. Measured: up to 1.6 the place is right to 0.4 mm, at 2-3 up to 1.6 mm off, above 3 up to 3.4."""
+        for H, z, r, i in ((HP, place, (self.PIC if clean else self.DOUBT) * max(1.0, rough / 1.6) ** 2, 1), (HS, slopes, self.TILT, 2)):
             if z is not None and self.old:
                 e = z - min(self.old, key=lambda o: abs(o[0] - t0))[i]
                 S = H @ self.P @ H.T + r ** 2 * np.eye(2)

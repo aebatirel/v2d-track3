@@ -12,8 +12,8 @@ see=A._see
 def s2(self):
     t0=self.shots[0][0]; ok=self.eye.t_ok; td=self.eye.t_depth; then=min(self.old,key=lambda r:abs(r[0]-t0)); g=self.eye.gain; LK.clear(); see(self)
     if LK:
-        pose,fit,prior,pl0,pl1=LK[0]; PIC.append((self.t,t0,*pose,*(then[2]+(pl1-pl0)/g),self.eye.t_ok>ok,self.eye.t_depth>td,bool(self.eye.clean),np.nan if fit is None else fit))
-A._see=s2; LK=[]; look=arm3.Eye3.look
+        pose,fit,prior,pl0,pl1=LK[0]; PIC.append((self.t,t0,*pose,*(then[2]+(pl1-pl0)/g),self.eye.t_ok>ok,self.eye.t_depth>td,bool(self.eye.clean),np.nan if fit is None else fit,self.eye.usable,self.eye.usual(),self.eye.found,t0-OKT[0],self.eye.sharp if hasattr(self.eye,"sharp") else 0)); OKT[0]=t0 if self.eye.t_ok>ok else OKT[0]
+A._see=s2; OKT=[0.0]; LK=[]; look=arm3.Eye3.look
 def l2(self,rgb,depth,q,prior):
     pl0=self.plane.copy() if self.plane is not None else np.zeros(3); r=look(self,rgb,depth,q,prior); LK.append((np.array(r[0]),r[1],np.array(prior),pl0,self.plane.copy())); return r
 arm3.Eye3.look=l2

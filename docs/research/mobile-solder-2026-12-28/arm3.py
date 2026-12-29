@@ -60,7 +60,9 @@ class Eye3(Eye):
         self.bad, self.pose0 = bad, np.array(pose) + o
         im = np.clip(rgb * gain, 0, 255).astype(np.uint8)
         self.tries = [None]
+        self.rounds = 12 if self.t - self.t_ok > .25 else 4                                      # matching starts from the believed place; after a blind stretch that is millimetres off, and four rounds stopped short of the right one (by up to 3.4 mm, measured)
         out = super().look(im, depth, q, self.pose0)
+        self.rounds = 4
         d = out[0] - self.pose0
         if not self.taken and self.clean and self._near(d) and self.check(d) and self.where(im, q, out[0], ok, .012)[2] > self.LIKE:
             out = out[0], self.fit
@@ -288,7 +290,7 @@ class ArmController3(ArmController2):
             self.reck = None
         if self.reck is not None:
             t0, place, plane = self.seen
-            self.reck.picture(t0, place[:2] if self.eye.t_ok > t else None, plane[1:] if self.eye.t_depth > td and plane is not None else None, self.eye.clean)
+            self.reck.picture(t0, place[:2] if self.eye.t_ok > t else None, plane[1:] if self.eye.t_depth > td and plane is not None else None, self.eye.clean, self.eye.fit / self.eye.usual() if self.eye.t_ok > t else 1.0)
         if self.eye.new > new:                                         # a new map: the old plan and the places soldered so far mean nothing in it. Up, and look for an open seam again; what is soldered is bright, not dark
             self.done = [Q[:1] for Q in self.done]
             if self.state in ('approach', 'touch', 'solder', 'hold', 'back'):
