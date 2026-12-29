@@ -64,4 +64,4 @@ table, `SQUEEZE`, `TRACK_MAX`, reach from the origin (`REACH_R`), `WORKSPACE`, a
 | `plan_turn(P, Rs, q0, free)` | a joint path for these hand poses that ends with hand and wrist at least `free` above the table: (elbow way, joint path, height), or None | 12 |
 | `play_turn(t, Q)` | drive that joint path as it is, at rest at both ends | 12 |
 
-**Missing above, found late:** `reach` and every move must also keep the arm's links off each other. The Franka layer does not check that yet (`handover/HANDOVER.md`, known faults).
+**Missing above, found late:** `reach` and every move must also keep the arm's own links off each other. The Franka layer does since 774e2711 (`SELF_FREE`, 10 mm): where not everything is possible it gives up the hand's place first, and `reach` says no. The UR5e layer does not check it.

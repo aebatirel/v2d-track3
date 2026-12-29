@@ -602,3 +602,22 @@ This was the **second** gate. The first (90b3fe9, `results/turn`) failed: driver
 **`handover/HANDOVER.md`: changes 4-13 as a patch onto the main library's present version, v7.1 (not v6, which is two versions old).** [M] Every run of the SO-101 (140) and the UR5e (70) is the same with and without it, event for event. The Franka gets 76/80 instead of 65/80 on the 8 tasks with v7 programs (rack 10/10 instead of 1/10). Checks on 10 scenes per task, no gate.
 
 **Correction to all earlier "hardest push" numbers: they count contacts with the surroundings only. In the mug task the Franka's arm also presses against itself** (link 1 on link 5): 3 of 10 scenes, up to 630 N (`self_touch.py`, `results/handover/self_touch.jsonl`); none in the other 13 tasks, 10 scenes each. Found because v7.1's `put` answers `blocked` there. Not fixed.
+
+# The arm no longer presses against itself (2026-12-29, simulation, CPU, $0; PLAN amendments 17 and 18)
+
+**In 320 fresh scenes at realistic noise and 60 mug scenes at twice that, no contact between the Franka's own links; never nearer than 5 mm.** With the rule off, the same 60 mug scenes: 18 with such contact, up to 448 N. [M] Second gate, 774e2711, `results/selfroom2`, seeds 7T340-359, 78740-759, mug 73380-439.
+H30 (a) and (b) hold: mug 59/60, all tasks 316/320, each >= 19/20. **(c) fails: one slot scene (72348) pushes 96 N on the table** (bar 60) with a finger after letting go; the same, to the newton, with the rule off and with the code before it. <= 40 N in 315 of 320.
+The first gate (a4ccaf01, `results/selfroom`) failed: 1 of 60 mug scenes still touched, 418 N.
+
+| mug | success | scenes with own links touching | hardest | nearest |
+|---|---|---|---|---|
+| rule off, 1x noise | 60/60 | 18 | 448 N | - |
+| **rule on, 1x** | 59/60 | **0** | 0 | 7.0 mm |
+| **rule on, 2x** | 60/60 | **0** | 0 | 5.0 mm |
+
+- **Not only the mug:** `self_stress.py` drives random hand paths close to the base, commands only. Without the rule 59 of 300 straight paths and 37 of 300 joint moves touch; with it 0 of 600 and 0 of 600 (nearest 4.8 mm). The hand misses its line about as often as before: most of those paths cannot be driven.
+- **How** (robot layer only, no library or program changed): the inverse kinematics keeps the two nearest own links 10 mm apart and slows down from 20 mm on (a velocity damper, see the tutorial arXiv 2207.01794). If not everything is possible, the order is joint ends, own links, then the hand's place.
+  Jumps of the solver and joint moves are checked on the way, and the reflex gives way only as far as there is room. `reach` says no to places without 7 mm.
+- **On library v7.1** (handover bench) the mug is 20/20 without contact; it was 8/10, with two `blocked`.
+- Of the four misses three are the same without the rule (bottle `unreachable`, hob, rack `perception`); one mug (73432, `handle`) succeeds without it.
+- **Limits:** the links' shapes are the simulator's collision shapes. The gripper's fingers against the arm are not in the rule, only measured (no contact seen). When two moves blend into each other the sum is not checked, only measured. A real Franka has its own self-collision guard, which stops the arm; not modelled.

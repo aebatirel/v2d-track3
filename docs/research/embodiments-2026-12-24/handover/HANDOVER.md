@@ -7,7 +7,7 @@ The changes were made on library 5 (`lib_changed*/`). The library has moved on t
 ## In short
 - [M] **Safe for the SO-101 and the UR5e: nothing changes.** With and without the patch, every event of every run is the same: SO-101 140 of 140 runs, UR5e 70 of 70 (14 tasks each).
 - [M] **It is what the Franka needs.** On v7.1, the 8 tasks with v7 programs, 10 scenes each, realistic force noise: 76/80 with the patch, 65/80 without. Most of it is the rack: 10/10 instead of 1/10.
-- [M] **Known fault, not in the patch but in the Franka's robot layer: in the mug task the arm presses against itself** (link 1 on link 5) in 3 of 10 scenes, up to 630 N. Do not run this on a real arm before that is solved. See "Known faults".
+- [M] **The arm pressing against itself in the mug task is fixed** (774e2711, later on 2026-12-29), in the Franka's robot layer; the patch is unchanged. 0 of 320 fresh scenes, before 18 of 60 mug scenes, up to 448 N. See "Known faults", 1.
 - These are checks of the port on 10 scenes per task (5 for the UR5e), not a gate. The gate of the changes themselves was on library 5: 319/320 (`../results/README.md`, last section).
 
 ## What is here
@@ -75,9 +75,10 @@ Realistic force noise for the Franka (the other two have no such model). Scenes 
 **For the library session: v7.1 does not run every program written for library 5.** The last four fail on all three robots, with or without the patch; on library 5 the Franka does them in 100 of 100 fresh scenes. The labels: driverstand `perception` (always), ring_stacker `occupied` (the ring's place is on a peg), hob `perception` or `occupied`, bottle `not_upright`. Not traced further.
 
 ## Known faults
-1. **The Franka's arm presses against itself in the mug task** (`../embodiments/self_touch.py`, library 5 + changes: 3 of 10 scenes, up to 630 N, up to 4.1 s; none in the other 13 tasks, 10 scenes each). The basket stands beside the base and the arm folds too tightly. The task mostly succeeds all the same on library 5 (the cup lands up to 5 cm off its spot); on v7.1 `put` notices the hand is off and answers `blocked`: both of the Franka's mug misses.
-   **All "hardest push" numbers reported before left this out**: they count contacts with the surroundings only.
-2. `CONTRACT.md` asks `reach` for "no link through the table"; it does not ask for "no link through another". It should.
+1. **Fixed: the Franka's arm pressed against itself in the mug task** (link 1 on link 5, up to 630 N). The robot layer now keeps its own links 10 mm apart (`../results/README.md`, last section). On v7.1 the mug is 20/20 (8/10 in the table above, measured before).
+   **All "hardest push" numbers reported before 2026-12-29 left such contacts out.** `push_force.py` now reports them apart (`self_n`, `self_mm`).
+2. The SO-101's and the UR5e's layers have no such rule and were not checked for it.
 3. The camera correction from the robot's own body can go wrong (1 of 38 hard scenes); the robot is not warned.
 4. Drawer on v7.1: `occupied` in 2 of 10 Franka scenes and 1 of 10 SO-101 scenes; the open drawer is seen as a cup or block standing in its own way.
 5. The force noise is modelled after a real Franka in size, but its course over time is assumed. The robot's shape and joint angles are exact. Nothing breaks. No real robot was used.
+6. Slot: in one of 20 scenes (72348) a finger pushes on the table with 96 N (50 ms average) after letting go. Not traced.
