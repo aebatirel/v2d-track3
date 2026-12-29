@@ -1,0 +1,14 @@
+bottle 4 / 10 {'not_upright': 6}
+bridge 10 / 10 {}
+drawer 9 / 10 {}
+driverstand 0 / 10 {'perception': 10}
+hob 6 / 10 {'perception': 4}
+lid 9 / 10 {'not_seated': 1}
+mug 10 / 10 {}
+pour 10 / 10 {}
+rack 10 / 10 {}
+ring_stacker 0 / 10 {}
+slot 9 / 10 {'not_seated': 1}
+sorter 10 / 10 {}
+toolcaddy 10 / 10 {}
+tower 10 / 10 {}

@@ -1,0 +1,760 @@
+--- a/lib7/core.py
++++ b/lib7/core.py
+@@ -2497,7 +2497,56 @@
+         return None
+ 
+ 
+-def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_above=None, **grab_kw):
++def _hand_room(r, part):
++    """embodiments change 11: how deep the whole hand, not only the jaws, would go into what stands next to the part, as far as the last
++    see() showed it. Returns plan -> (cost, info), or None for a hand no wider than what it grips (a robot without `postures`)."""
++    B = _BACKGROUND.get(r)
++    if B is None or getattr(r, 'postures', None) is None:
++        return None
++    B = np.asarray(B, float)
++    near = B[np.linalg.norm(B[:, :2] - part.center, axis=1) < 0.20]
++    own = set(map(tuple, np.floor(part.P[:, :2] / _CELL).astype(int).tolist()))
++    own = {(a + i, b + j) for a, b in own for i in (-1, 0, 1) for j in (-1, 0, 1)}
++    near = near[[c not in own for c in map(tuple, np.floor(near[:, :2] / _CELL).astype(int).tolist())]]
++    H = _heights(near)
++
++    def room(plan):
++        q = np.array(plan.q_at, float)
++        q[5] = r.jaw(plan.gap_open)
++        P = r.hand_points(q)
++        U = _tops_under(H, P)
++        free = float((P[:, 2] - U)[U > 0].min()) if (U > 0).any() else 1.0
++        return ROOM_COST * max(0.0, HAND_FREE - free), dict(hand_room_mm=round(1000 * min(free, 0.1), 1))
++    return room
++
++
++def _with_room(room, check):
++    """embodiments change 11: plan_grasp check: the given one and the hand's room."""
++    if room is None:
++        return check
++
++    def both(plan):
++        ok, cost, info = check(plan)
++        more, seen = room(plan)
++        return ok, cost + more, dict(info, **seen)
++    return both
++
++
++def _squared_up(r, p, plan):
++    """embodiments change 13: gripped askew, a part with flat sides squares up to the jaws: how far it turns by that (rad)."""
++    if getattr(r, 'postures', None) is None or p.box is None or p.box['shape'] not in ('square', 'rect') or p.handle is not None:
++        return 0.0
++    per = np.radians(p.box['sym_deg'])
++    face = p.box['yaw'] + (0.0 if p.box['shape'] == 'square' else np.pi / 2)
++    return float((plan.az - face + per / 2) % per - per / 2)
++
++
++ROOM_COST = 300.0                  # per m the hand would go into something
++GENTLE_N = 6.0                     # embodiments change 9: N per finger for dishes
++DISHES = ('disc', 'cup')
++
++
++def pick_for(r, part, place, at='auto', retries=2, roi=VIEW, ref_z=None, pads_above=None, force=None, **grab_kw):
+     """Grasp `part` so that the whole of `place` is reachable with the same grasp, with retries.
+     at: 'rim'/'top'/'high' (pads near the top, as a person grasping a cup at its rim) or 'mid'/'auto' (mid-height).
+     The library chooses the azimuth (jaws square to a handle; across a long part's short side; else around the
+@@ -2511,8 +2560,12 @@
+     has no feature for.
+     v5: a block with straight sides is grasped square to a pair of faces (part.box); pads_above (m): the pads'
+     bottom this far above the part's bottom (default: what the place needs, e.g. place_in_opening keeps the pads
+-    above the hole's rim). Refusals come as Why labels with a .detail."""
++    above the hole's rim). Refusals come as Why labels with a .detail.
++    force (embodiments change 9): the most each finger may press with (N), on a hand that can be told; default: GENTLE_N for
++    dishes (plates, cups), the hand's usual for the rest."""
+     _part(part, 'part')
++    if getattr(r, 'grip_limit', None) is not None:
++        r.grip_limit(_num(force, 'force', 1, 100, 'N', '4-20') if force is not None else GENTLE_N if part.kind in DISHES else None)
+     if place is None:
+         raise TypeError('pick_for: place is None (place_aside returns None when no free spot fits: check it first)')
+     if not isinstance(place, Place) and not callable(getattr(place, 'plan', None)):
+@@ -2581,6 +2634,8 @@
+ 
+         box_ = p.on if p.on is not None and p.on.kind == 'tray' and p.on.inside is not None and p.on.inside.get('u') is not None else None
+ 
++        room_ = _hand_room(r, p)
++
+         def in_the_box(later, turn):          # v7: the part lies in an open box: each finger halfway between it and the wall
+             best = None
+             z_ = grasp_z(top, floor) if z is None else z
+@@ -2591,7 +2646,7 @@
+                 clear_, extra = float(np.clip(room[0] / 2, 0.003, 0.010)), float(np.clip(room[1] / 2, 0.003, 0.010))
+                 short = max(0.0, 0.003 - min(room))
+                 plan = plan_grasp(r, c, w, max(top, float(p.on.top)), z=z_, floor=floor, ref=ref, az=a, later=later, clear=clear_, open_extra=extra,
+-                                  check=_slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), [], there, _face_cost(p) if square else None)))
++                                  check=_with_room(room_, _slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), [], there, _face_cost(p) if square else None))))
+                 plan.cost += 200 * short + 20 * max(0.0, 0.010 - min(room)) + (0.2 if attempt % 2 == 1 and j < len(cands) // 2 else 0.0)
+                 plan.info['room_mm'] = [round(x * 1000, 1) for x in room]
+                 if best is None or plan.cost < best.cost:
+@@ -2616,8 +2671,8 @@
+                 for turn in turns:
+                     later = place.poses(p, turn)
+                     plan = plan_grasp(r, c, w, top, z=z, floor=floor, ref=ref, az=az_, later=later, flip=attempt % 2 == 1,
+-                                      first_ok=False, check=_slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), here, there,
+-                                                                                             _face_cost(p) if square else None)),
++                                      first_ok=False, check=_with_room(room_, _slip_cost(r, p, _neighbour_cost(turn, _as_pose(later[-1]), here, there,
++                                                                                                               _face_cost(p) if square else None))),
+                                       open_extra=extra)
+                     plan._later = [_as_pose(x) for x in later]
+                     plan.info = dict(plan.info, turn=turn)
+@@ -2648,6 +2703,10 @@
+             else:
+                 place.hover = asked
+         plan, turn = best, best.info['turn']
++        askew = _squared_up(r, p, plan) if square else 0.0
++        if askew:                             # that much of the turn to its place is done already
++            turn = float(wrap(turn - askew))
++            plan.info['turn'] = turn
+         touch = top - (float(plan.at[2]) - PAD_HALF_H)      # how much of the pads' height touches the part
+         if touch < TIP_TOUCH:                 # v6: only the tips hold it: the jaw reads narrower than the part is
+             plan.width = max(0.004, plan.width - TIP_DEEPER)
+@@ -2662,6 +2721,7 @@
+         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason,
+               az_deg=round(float(np.degrees(plan.az)), 1), turn_deg=round(float(np.degrees(turn)), 1),
+               hit_mm=round(1000 * plan.info.get('hit', 0.0), 1), open_mm=_mm(plan.info.get('open_to')), **({} if 'room_mm' not in plan.info else dict(room_mm=plan.info['room_mm'])),
++              **({} if 'hand_room_mm' not in plan.info else dict(hand_room_mm=plan.info['hand_room_mm'])),
+               **({} if detail is None else dict(detail=detail)))
+         return plan
+ 
+@@ -3036,6 +3096,30 @@
+     return out, worst_p, worst_r
+ 
+ 
++MOUTH_CLEAR = 0.022                # embodiments change 6: free height wanted between a pouring cup's rim and the palm
++
++
++def _clear_of_mouth(r, c, Rv, Hv):
++    """TCP height for a cup to be poured: its middle (None: the default), or higher if the palm would cover its mouth."""
++    z = grasp_z(Hv, 0.0)
++    a = float(np.arctan2(c[1], c[0]) + np.pi / 2)
++    at = np.r_[c - Rv * np.array([np.cos(a), np.sin(a)]), z]
++    ok, q = r.reach(at, topdown_R(a), r.seed(at))
++    if not ok:
++        return None
++    q = np.array(q, float)
++    q[5] = r.jaw(2 * Rv)
++    H = r.hand_points(q)
++    X = np.abs((H[:, :2] - c) @ np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]))
++    over = (X[:, 0] < 0.5 * Rv) & (X[:, 1] > 0.5 * Rv) & (X[:, 1] < 1.1 * Rv)       # where it pours out, between the fingers
++    if not over.any():
++        return None
++    need = Hv + MOUTH_CLEAR - float(H[over, 2].min())
++    if need <= 0:
++        return None
++    return float(min(z + need, Hv - PAD_HALF_H - 0.001))
++
++
+ @dataclass
+ class PourPlan:
+     """Pour what a held cup holds into another cup (made by pour_plan)."""
+@@ -3066,6 +3150,7 @@
+         L0 = np.r_[c - Rv * radial(c), Hv + POUR_LIFT]
+         peaks = [self.peak] if self.peak is not None else [np.radians(100 - k) for k in range(0, 9, 2)]
+         best = None
++        z_grip = _clear_of_mouth(r, c, Rv, Hv)
+         for sc in ((1, -1) if attempt % 2 == 0 else (-1, 1)):
+             for pk in peaks:
+                 theta_fn = lambda u, pk=pk: pk * tilt(u)
+@@ -3077,7 +3162,7 @@
+                     _, wp, wr = _plan_pour(r, qh, sc, lip_local, L0, L1, theta_fn, s_grid, Ht, Hv, ct, Rt)
+                     return wp < 0.004 and wr < 0.06, wp * 100 + wr, dict(wp=wp, wr=wr)
+ 
+-                plan = plan_grasp(r, c, 2 * Rv, Hv, az=np.arctan2(c[1], c[0]) + sc * np.pi / 2, check=check,
++                plan = plan_grasp(r, c, 2 * Rv, Hv, z=z_grip, az=np.arctan2(c[1], c[0]) + sc * np.pi / 2, check=check,
+                                   roll_weight=0.0)
+                 plan.info.update(sc=sc, pk=pk, peak=pk, theta_fn=theta_fn, L1=L1, turn=0.0,
+                                  target=np.asarray(c, float), src=src, height=float(Hv))
+@@ -3579,6 +3664,49 @@
+     return bool(h['ok'] or h['margin_mm'] > HOLD_MARGIN_MM)
+ 
+ 
++_move_object = move_object
++TURN_ROOM = 0.10                   # rad: a turn that brings a joint nearer to its end than this is also tried the other way round
++
++
++def move_object(r, held, p, turn=None, T=None, speed=V_CARRY, w_rot=0.25):
++    # embodiments change 5: which way round the wrist has room for depends on the arm: `turn` and `turn` -/+ a full circle end the same
++    if turn is not None and abs(turn - held.turn) > 0.5 and getattr(r, 'room', None) is not None:
++        p0, p1, t0 = held.where(r), point(p), held.turn
++
++        def least_room(t1):
++            q, room = np.array(r.q, float), np.inf
++            for u in np.linspace(0, 1, max(8, int(abs(t1 - t0) / 0.12)))[1:]:
++                pt, R = held.tcp_for(p0 + u * (p1 - p0), t0 + u * (t1 - t0))
++                q, ep, er = r.ik(pt, R, q, iters=60)
++                if ep > 0.004 or er > 0.06:
++                    return -1.0
++                room = min(room, r.room(q))
++            return room
++        here = least_room(float(turn))
++        if here < TURN_ROOM:
++            other = float(turn) - np.sign(turn - t0) * 2 * np.pi
++            there = least_room(other)
++            if there > here:
++                r.log('other_way_round', turn_deg=round(float(np.degrees(other)), 1), room=[round(here, 2), round(there, 2)])
++                turn = other
++    return _move_object(r, held, p, turn=turn, T=T, speed=speed, w_rot=w_rot)
++
++
++move_object.__doc__ = _move_object.__doc__
++WRIST_FREE = 0.07                  # m: free height wanted under the hand and wrist at the end of a turn
++SPIN_T = 5.0                       # s for a full turn in place
++
++
++def _spun(r, tcp, R0, sign):
++    """The arm's joints after turning the hand once round the vertical in place; None if it cannot."""
++    q = np.array(r.q, float)
++    for a in np.linspace(0, 2 * np.pi, 49)[1:]:
++        q, ep, er = r.ik(tcp, rot([0, 0, 1], sign * a) @ R0, q, iters=60)
++        if ep > 0.004 or er > 0.06:
++            return None
++    return q
++
++
+ def reorient(r, held, angle, pivot='grip', to=None, profile=None, T=None, arrive=1.0, keep_above=None, clear=(),
+              tilt0=None):
+     """Turn the held part about a horizontal axis: the gripper pitches by `angle` (rad; > 0: the part's top turns
+@@ -3628,35 +3756,94 @@
+         T = max(1.5, 1.2 * abs(angle - th0) / (np.pi / 4))
+     arrive = float(np.clip(arrive, 1e-3, 1.0))
+     s_grid = np.linspace(0, 1, 121)
+-    q = r.q.copy()
+-    path, worst_p, worst_r = [], 0.0, 0.0
+-    psi = psi0
+-    for u in s_grid:
+-        fu = prof(u) / fmax
+-        th = th0 + (angle - th0) * fu
+-        w = min(1.0, fu / arrive)
+-        at = p0 + w * (p1 - p0)
+-        for _ in range(6):
+-            tcp, R, psi = _tilt_pose(at, th, local, a_rel, psi)
+-            pts = tcp + loc_pts @ R.T
+-            low = float(pts[:, 2].min())
+-            if keep_above is not None and low < keep_above and th > th0 + 1e-3:
+-                th = max(th0, th - 0.03)                       # hold the turn back until the lift allows it
+-                continue
+-            deficit = 0.0
+-            if clear:
+-                q_, _, _ = r.ik(tcp, R, q, iters=60)
+-                B = np.vstack([pts, r.hand_points(q_)])
+-                for oxy, orad, otop in clear:
+-                    over = np.linalg.norm(B[:, :2] - _xy(oxy, 'clear xy'), axis=1) < float(orad) + 0.015
+-                    if over.any():
+-                        deficit = max(deficit, float(otop) + 0.008 - B[over, 2].min())
+-            if deficit <= 1e-4:
+-                break
+-            at = at + [0, 0, deficit + 0.001]
+-        q, ep, er = r.ik(tcp, R, q, iters=120)
+-        worst_p, worst_r = max(worst_p, ep), max(worst_r, er)
+-        path.append((u, tcp, psi, th, w))
++
++    def turn_from(q, s_grid):
++        path, worst_p, worst_r = [], 0.0, 0.0
++        psi = psi0
++        for u in s_grid:
++            fu = prof(u) / fmax
++            th = th0 + (angle - th0) * fu
++            w = min(1.0, fu / arrive)
++            at = p0 + w * (p1 - p0)
++            for _ in range(6):
++                tcp, R, psi = _tilt_pose(at, th, local, a_rel, psi)
++                pts = tcp + loc_pts @ R.T
++                low = float(pts[:, 2].min())
++                if keep_above is not None and low < keep_above and th > th0 + 1e-3:
++                    th = max(th0, th - 0.03)                       # hold the turn back until the lift allows it
++                    continue
++                deficit = 0.0
++                if clear:
++                    q_, _, _ = r.ik(tcp, R, q, iters=60)
++                    B = np.vstack([pts, r.hand_points(q_)])
++                    for oxy, orad, otop in clear:
++                        over = np.linalg.norm(B[:, :2] - _xy(oxy, 'clear xy'), axis=1) < float(orad) + 0.015
++                        if over.any():
++                            deficit = max(deficit, float(otop) + 0.008 - B[over, 2].min())
++                if deficit <= 1e-4:
++                    break
++                at = at + [0, 0, deficit + 0.001]
++            q, ep, er = r.ik(tcp, R, q, iters=120)
++            worst_p, worst_r = max(worst_p, ep), max(worst_r, er)
++            path.append((u, tcp, psi, th, w, q.copy()))
++        return path, worst_p, worst_r
++
++    fine = lambda wp, wr: wp <= 0.004 and wr <= 0.06
++    path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
++    planned = None
++    if getattr(r, 'postures', None) is not None:
++        # embodiments change 4 (an arm with a spare joint): the turn may be possible, or end with more room between the wrist and the table (the
++        # part is mostly lowered next), with the elbow elsewhere: the hand stays, the elbow goes first; or with the wrist wound the other
++        # way: the part is spun once in place, level
++        def low(q):
++            return float(r.hand_points(q)[:, 2].min())
++
++        def elbow(q=None, least=-1.0):
++            """The way to the posture from which the turn works and ends highest; None if none ends above `least`."""
++            best = None
++            for q_, way in r.postures(q):
++                pth, wp, wr = turn_from(q_.copy(), s_grid[::8])
++                if fine(wp, wr) and low(pth[-1][5]) > max(least, -1.0 if best is None else best[0]):
++                    pth, wp, wr = turn_from(q_.copy(), s_grid)
++                    if fine(wp, wr) and low(pth[-1][5]) > least:
++                        best = low(pth[-1][5]), way
++                        if best[0] > WRIST_FREE:
++                            break
++            return best
++        ok = fine(worst_p, worst_r)
++        here = low(path[-1][5]) if ok else -1.0
++        best = None
++        if here < WRIST_FREE and abs(angle) > 1.2 and getattr(r, 'plan_turn', None) is not None and abs(path[-1][3] - (th0 + (angle - th0) * prof(1.0) / fmax)) < 0.05:
++            # embodiments change 12: planned backwards from an end with the wrist high; driven as planned, not solved again on the way
++            planned = r.plan_turn([x[1] for x in path], [_tilt_R(x[2], x[3], a_rel) for x in path], r.q, WRIST_FREE)
++            if planned is not None:
++                r.take_posture(planned[0])
++                r.log('turn_planned', wrist_mm=[round(here * 1000), round(planned[2] * 1000)], elbow_rad=round(float(np.abs(planned[0][-1] - planned[0][0]).max()), 2))
++                worst_p = worst_r = 0.0
++        if planned is None and here < WRIST_FREE and abs(angle) > 1.2:
++            best = elbow(least=here + 0.01 if ok else -1.0)
++        if planned is None and best is None and th0 == 0 and (not ok or (here < WRIST_FREE / 2 and abs(angle) > 1.2)):
++            ways = []
++            for sign in (1, -1):
++                q_ = _spun(r, tcp0, R0, sign)
++                if q_ is None:
++                    continue
++                pth, wp, wr = turn_from(q_.copy(), s_grid[::4])
++                e_ = elbow(q_)
++                ends = ([low(pth[-1][5])] if fine(wp, wr) else []) + ([e_[0]] if e_ is not None else [])
++                if ends and max(ends) > here + 0.02:
++                    ways.append((max(ends), sign))
++            if ways:
++                sign = max(ways)[1]
++                r.follow(lambda u: tcp0, lambda u: rot([0, 0, 1], sign * 2 * np.pi * min_jerk(u)) @ R0, SPIN_T)
++                path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
++                now = low(path[-1][5]) if fine(worst_p, worst_r) else -1.0
++                r.log('spun', sign=sign, wrist_mm=[round(here * 1000), round(max(ways)[0] * 1000)])
++                best = elbow(least=now + 0.01 if now > -1 else -1.0) if now < WRIST_FREE else None
++        if best is not None:
++            r.take_posture(best[1])
++            r.log('elbow_first', steps=len(best[1]), wrist_mm=[round(here * 1000), round(best[0] * 1000)])
++            path, worst_p, worst_r = turn_from(r.q.copy(), s_grid)
+     th_end = th0 + (angle - th0) * prof(1.0) / fmax
+     if abs(path[-1][3] - th_end) > 0.05:
+         d_ = (f'the turn cannot finish at this height: it reaches {np.degrees(path[-1][3]):.0f} of '
+@@ -3672,6 +3859,7 @@
+         r.log('reorient', ok=False, angle_deg=round(np.degrees(angle), 1), worst_ik_mm=round(worst_p * 1000, 1),
+               worst_rot_deg=round(np.degrees(worst_r), 1), why=d_)
+         return Why('unreachable', d_)
++    path = [x[:5] for x in path]
+     S = np.array([u for u, *_ in path])
+     TCP = np.array([p for _, p, *_ in path])
+     PSI = np.array([ps for _, _, ps, _, _ in path])
+@@ -3684,9 +3872,13 @@
+     tau = np.cumsum(dt) / max(dt.sum(), 1e-9)
+     T_all = float(dt.sum())
+     warp = lambda u: np.interp(u, tau, S)
+-    _, worst = r.follow(lambda u: np.array([np.interp(warp(u), S, TCP[:, k]) for k in range(3)]),
+-                        lambda u: _tilt_R(np.interp(warp(u), S, PSI), np.interp(warp(u), S, TH), a_rel), T_all,
+-                        w_rot=0.5)
++    if planned is not None:
++        r.play_turn(tau * T_all, planned[1])
++        worst = 0.0
++    else:
++        _, worst = r.follow(lambda u: np.array([np.interp(warp(u), S, TCP[:, k]) for k in range(3)]),
++                            lambda u: _tilt_R(np.interp(warp(u), S, PSI), np.interp(warp(u), S, TH), a_rel), T_all,
++                            w_rot=0.5)
+     held.plan.info['tilt'] = float(TH[-1])
+     held.plan.info['a_rel'] = a_rel
+     r.log('reorient', ok=True, angle_deg=round(float(np.degrees(TH.max() if angle >= th0 else TH.min())), 1),
+@@ -3763,6 +3955,8 @@
+ 
+ # ---------------------------------------------------------------------- a thin part into a gap between walls
+ HOOK = 0.002                       # edge pinch: the inner pad's bottom this far below the brim's top
++HOOK_SHORT = 0.0035                # embodiments change 7: ... with pads under 2 cm tall, which lose 2 mm at the first slip
++_hook = lambda: HOOK if PAD_HALF_H >= 0.010 else HOOK_SHORT
+ GRIP_DEEPER = 0.006                # the jaw target this far inside the brim's width
+ APPROACH_CLEAR = 0.010
+ TABLE_CLEAR = 0.015                # the part's lowest point at least this high while it is stood up
+@@ -3786,8 +3980,8 @@
+     c, R, top = np.asarray(d['center'], float), float(d['radius']), float(d['top'])
+     rad_ = radial(c) if toward is None else (_xy(toward, 'toward') - c) / max(np.linalg.norm(_xy(toward) - c), 1e-9)
+     az = float(np.arctan2(rad_[1], rad_[0]))
+-    z_tcp = top - HOOK + PAD_HALF_H
+-    rho = _wall_radius_at(d, top - HOOK)
++    z_tcp = top - _hook() + PAD_HALF_H
++    rho = _wall_radius_at(d, top - _hook())
+     width = R - rho - GRIP_DEEPER
+     centre = c + rad_ * (rho + width / 2)
+     offs = (0, 8, -8, 15, -15) if attempt % 2 == 0 else (0, -8, 8, -15, 15)
+@@ -3798,6 +3992,111 @@
+     return plan
+ 
+ 
++# embodiments change 8: a flat part's second grip, for short pads
++LEAN = np.radians(20)              # it is leant this far from upright on the rack's near wall
++BUMP_N = 5.0                       # change 10: N in any direction at which the way in to the second grip stops
++BUMP_TRIES = 4                     # ... and it goes in at another angle, this many times in all
++WALL_N = 3.0                       # change 9: N at which a push towards the rack stops
++CARRY_BACK = 0.022                 # change 9: carried to this far in front of that place, clear of the wall; the last bit is slow
++LEAN_GAP = -0.012                  # ... set down this far in front of touching it (change 9: closer, it gives way against the wall)
++LEAN_SLIP = np.radians(8)          # the rim pinch lets it turn about this much towards upright on the way (12 with 20 N, change 9)
++SET_DEEPER = 0.004                 # embodiments change 9: the set-down looks for the table this far below where it should be
++LEAN_PUSH = 0.010                  # ... then its top is pushed this far towards the rack
++BRIM_T = 0.003                     # a brim is about this thick
++BRIM_EDGE = 0.0025                 # the pads' middle this far inside the edge (their lower 11 mm hold the brim)
++BRIM_OPEN = 0.009                  # each finger this far off the brim before closing
++BRIM_OPEN_IN = 0.003               # ... and when letting go between the parts in the rack
++HAND_FREE = 0.005                  # m between the hand and what stands under it
++_short_pads = lambda: PAD_HALF_H < 0.010
++_CELL = 0.004
++
++
++def _heights(P):
++    """The highest point seen in each 4 mm cell (and its neighbours) of the table: {cell: z}."""
++    H = {}
++    for (a, b), z in zip(np.floor(np.asarray(P)[:, :2] / _CELL).astype(int).tolist(), np.asarray(P)[:, 2].tolist()):
++        if z > H.get((a, b), 0.0):
++            H[(a, b)] = z
++    return H
++
++
++def _tops_under(H, P):
++    return np.array([H.get(c, 0.0) for c in map(tuple, np.floor(P[:, :2] / _CELL).astype(int).tolist())])
++
++
++def _rot_of(w):
++    n = float(np.linalg.norm(w))
++    return np.eye(3) if n < 1e-9 else rot(np.asarray(w) / n, n)
++
++
++def _rotvec_of(R):
++    c = np.clip((np.trace(R) - 1) / 2, -1, 1)
++    a = float(np.arccos(c))
++    v = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
++    return v * 0 if a < 1e-9 else v / max(2 * np.sin(a), 1e-9) * a
++
++
++def _leaning(r, holder, p, roi=VIEW):
++    """The flat part leaning on the holder's near end, from a look: Rec(center (of its brim's plane), normal (out of its well),
++    up (in its plane, upwards), lean, n) or None. Its brim is the plane nearest the base with the most points; its place the circle of its radius."""
++    k = holder.rack
++    c, u, v = np.asarray(k['center'], float), np.asarray(k['u'], float), np.asarray(k['v'], float)
++    P = r.look(roi)[1]
++    qu, qv = (P[:, :2] - c) @ u + k['length'] / 2, (P[:, :2] - c) @ v
++    Q = P[(qu > -0.08) & (qu < 0.05) & (np.abs(qv) < p.radius + 0.05) & (P[:, 2] > 0.01)]
++    Q = _new_points(Q, np.asarray(_BACKGROUND[r], float)) if len(Q) else Q
++    if len(Q) < 150:
++        r.log('leaning', found=False, n=int(len(Q)))
++        return None
++    rng, best = np.random.default_rng(0), None
++    for _ in range(400):
++        A = Q[rng.choice(len(Q), 3, replace=False)]
++        n = np.cross(A[1] - A[0], A[2] - A[0])
++        if np.linalg.norm(n) < 1e-6:
++            continue
++        n = n / np.linalg.norm(n)
++        n = n if n[:2] @ u < 0 else -n
++        if n[:2] @ -u < 0.6 or not -0.2 < n[2] < 0.75:
++            continue
++        d = (Q - A[0]) @ n
++        on = np.abs(d) < 0.0015
++        score = on.sum() - 1.5 * (d > 0.003).sum()               # the brim is the part's front: little lies before it
++        if best is None or score > best[0]:
++            best = score, on
++    if best is None or best[1].sum() < 80:
++        r.log('leaning', found=False, n=int(len(Q)))
++        return None
++    B = Q[best[1]]
++    m = B.mean(0)
++    n = np.linalg.svd(B - m, full_matrices=False)[2][2]
++    n = n if n[:2] @ u < 0 else -n
++    up = np.array([0, 0, 1.0]) - n * n[2]
++    up = up / np.linalg.norm(up)
++    side = np.cross(up, n)
++    X = np.c_[(B - m) @ side, (B - m) @ up]
++    # the circle of the known radius that holds the points and touches the outermost ones
++    o, rad = X.mean(0), float(p.radius)
++    for step in (0.004, 0.001, 0.0003):
++        grid = o + step * np.array([[i, j] for i in range(-8, 9) for j in range(-8, 9)])
++        d = np.linalg.norm(X[None] - grid[:, None], axis=2)
++        bins = ((np.arctan2(X[None, :, 1] - grid[:, None, 1], X[None, :, 0] - grid[:, None, 0]) + np.pi) / (2 * np.pi) * 24).astype(int) % 24
++        cost = []
++        for g in range(len(grid)):
++            far = np.full(24, np.nan)
++            for b in range(24):
++                x = d[g][bins[g] == b]
++                if len(x) > 4:
++                    far[b] = np.sort(x)[-2]
++            e = far[~np.isnan(far)] - rad
++            cost.append(np.mean(np.minimum(np.abs(e), 0.008)) + 2 * np.mean(np.maximum(0, d[g] - rad)))
++        o = grid[int(np.argmin(cost))]
++    centre = m + side * o[0] + up * o[1]
++    out = Rec(center=centre, normal=n, up=up, lean=float(np.arcsin(np.clip(n[2], -1, 1))), n=int(len(B)))
++    r.log('leaning', found=True, n=out.n, center=np.round(centre, 4), lean_deg=round(np.degrees(out.lean), 1),
++          yaw_deg=round(float(np.degrees(np.arccos(np.clip(-(n[:2] @ u) / np.linalg.norm(n[:2]), -1, 1)))), 1))
++    return out
++
++
+ @dataclass
+ class GapPlace:
+     """A thin part into a gap between two walls of a rack (made by place_in_gap)."""
+@@ -3841,6 +4140,15 @@
+                              f'A board goes into a board\'s slot with place_in_slot')
+         order = self._order()
+ 
++        def check_lean(plan):                              # embodiments change 8
++            a_rel = float(wrap(plan.az - np.arctan2(plan.closed_at[1], plan.closed_at[0])))
++            q, ok = plan.q_at, True
++            for at in self._lean_places(p):
++                tcp, R, _ = _tilt_pose(at, np.pi / 2 - LEAN - LEAN_SLIP, plan.ref_local, a_rel)
++                ok_i, q = r.reach(tcp, R, q)
++                ok &= ok_i
++            return ok, 0.0, dict(gap=self._roomy())
++
+         def check(plan):
+             # v6: the farthest free gap the hand can reach *and* where, letting go at the seat, it stays clear of the
+             # rack's walls and fins; if it is clear at none, the one with the most room
+@@ -3861,7 +4169,7 @@
+                         best = dict(gap=i, room=room, room_mm=round(room * 1000, 1))
+             return best is not None, 0.0, dict(gap=None) if best is None else best
+ 
+-        plan = _edge_plan(r, p, attempt, check=check)
++        plan = _edge_plan(r, p, attempt, check=check_lean if _short_pads() else check)
+         plan.info.update(part_P=np.vstack([p.P, np.c_[p.P[:, :2], np.zeros(len(p.P))]]), turn=0.0, height=p.top,
+                          target=self.xy)
+         r.log('pick_for', attempt=attempt, kind=p.kind, ok=plan.ok, reason=plan.reason, place=self.name,
+@@ -3897,11 +4205,233 @@
+                 r.move_joints(q, 1.2)
+                 return
+ 
++    # ------------------------------------------------ embodiments change 8: lean it on the rack, then hold it by its flat brim
++    def _roomy(self):
++        """The free gap with the fewest neighbours standing next to it (a finger goes down on each side), then the farthest."""
++        k = self.holder.rack
++        occ = k['occupied']
++        free = self._order()
++        side = lambda i: sum(bool(occ[j]) for j in (i - 1, i + 1) if 0 <= j < len(occ))
++        return min(free, key=lambda i: (side(i), free.index(i)))
++
++    def _lean_places(self, p):
++        """The part's middle, standing in front of the rack's near end and leaning on it: carried there, and set down."""
++        k = self.holder.rack
++        c, u, v = np.asarray(k['center'], float), np.asarray(k['u'], float), np.asarray(k['v'], float)
++        Rp, h, b = p.radius, p.top, LEAN
++        up = (k['wall_top'] - Rp * np.cos(b) + h * np.sin(b)) / np.cos(b)             # where the wall's edge meets its foot
++        out = h * np.cos(b) + up * np.sin(b) - h / 2 * np.cos(b)                   # its middle, in front of the wall
++        xy = c - u * (k['length'] / 2 + out + LEAN_GAP)
++        z = Rp * np.cos(b) + 0.003
++        return [np.r_[xy - u * CARRY_BACK, z + 0.02], np.r_[xy, z]]
++
++    def _lean_it(self, r, held):
++        k, p, info = self.holder.rack, held.plan.info['part'], held.plan.info
++        u = np.asarray(k['u'], float)
++        th = np.pi / 2 - LEAN - LEAN_SLIP
++        over, down = self._lean_places(p)
++        # 1. stand it up beside where it lay, carry it in front of the rack, set it down leaning
++        here, there = r.tcp()[:2], over[:2]
++        for f_, z in ((0, 0.5), (0, 0.2), (0.4, 0.5), (0, 1.0), (0.4, 1.0), (0.8, 0.5)):      # where the arm can make the turn
++            why = reorient(r, held, th, pivot='grip', to=np.r_[here + f_ * (there - here), over[2] + z * p.radius], T=2.0, keep_above=TABLE_CLEAR)
++            if why != 'unreachable':
++                break
++        if why:
++            return why
++        a_rel = info['a_rel']
++        pa = r.tcp()
++        pb = _tilt_pose(over, th, held.ref_local, a_rel)[0]
++        ra, rb_, ta, tb = np.hypot(*pa[:2]), np.hypot(*pb[:2]), np.arctan2(pa[1], pa[0]), np.arctan2(pb[1], pb[0])
++
++        def p_sw(s_):
++            m = min_jerk(s_)
++            rr, tt = ra + m * (rb_ - ra), ta + m * (tb - ta)
++            return np.r_[rr * np.cos(tt), rr * np.sin(tt), pa[2] + m * (pb[2] - pa[2])]
++        T = max(1.2, np.linalg.norm(pb - pa) / V_CARRY)
++        r.follow(p_sw, lambda s_: _tilt_R(np.arctan2(p_sw(s_)[1], p_sw(s_)[0]), th, a_rel), T, w_rot=0.5)
++        if not _holding(r, held):
++            return 'dropped'
++        tcp, R, _ = _tilt_pose(down, th, held.ref_local, a_rel)
++        if getattr(r, 'grip_limit', None) is not None:        # embodiments change 9: down until it is felt to stand, no push
++            z0 = r.tcp()[2]
++            r.hold(0.1)
++            r.move_line(np.r_[tcp[:2] - 0.014 * u, z0], R, 0.6)
++            r.descend_compliant(tcp[:2] - 0.014 * u, z0, tcp[2] - SET_DEEPER, 1.2, R, lambda s_: 1 - min_jerk(s_), admittance=False)
++            r.push_until(np.r_[tcp[:2], r.tcp()[2] + 0.001], R, WALL_N)      # standing on the table: against the wall, until it is felt
++        else:
++            r.move_line(tcp, R, 0.8)
++            r.move_line(tcp + np.r_[LEAN_PUSH * u, 0.0], R, 0.6)
++        r.hold(0.2)
++        r.open(held.plan.gap_open, 0.4)
++        r.hold(0.2)
++        r.log('lean', name='let go', at=np.round(down, 4))
++        r.move_line(r.tcp() - np.r_[0.03 * u, 0.0] + R[:, 2] * 0.045, R, 1.0)     # both fingers well clear of it before the hand turns
++        r.hold(0.6)
++        r.move_line(r.tcp() + [0, 0, 0.09], R, 1.0, w_rot=0.1)
++        r.hold(0.6)
++        r.home()
++        return None
++
++    def _by_the_brim(self, r, held):
++        k, p, info = self.holder.rack, held.plan.info['part'], held.plan.info
++        u = np.asarray(k['u'], float)
++        for attempt in range(3):
++            why = self._lean_it(r, held)
++            if why == 'dropped':                                # straight up first: the hand is low, next to the rack
++                r.move_line(r.tcp() + [0, 0, 0.12], r.fk(r.q)[1], 1.2, w_rot=0.1)
++                r.hold(0.6)
++                r.home()
++            # also after a drop: it mostly slips out where the rack stops it, and then leans there already
++            f = None if why == 'unreachable' else _leaning(r, self.holder, p)
++            if f is not None or why == 'unreachable' or attempt == 2:
++                break
++            r.home()                                            # it fell: look for it, pick it up and lean it again
++            part = see(r).find('disc')
++            plan = None if part is None else self.plan(r, part, attempt + 1)
++            if plan is None or not plan.ok:
++                break
++            plan.info['part'], plan.info['gap'] = part, info['gap']
++            r.log('lean', name='again', why=why)
++            held = grab(r, plan)
++            if not held.ok:
++                break
++        if f is None:
++            return why or 'dropped'
++        # 2. see how it leans, 3. grip the brim through its thickness from above
++        felt, tried = getattr(r, 'push_until', None) is not None, set()
++        for attempt in range(BUMP_TRIES if felt else 2):
++            f = f if attempt == 0 else _leaning(r, self.holder, p)
++            if f is None:
++                return 'dropped'
++            got, phi = self._grip_brim(r, f, p, info['gap'], tried)
++            if got == 'ok':
++                break
++            if got == 'unreachable' or attempt == (BUMP_TRIES if felt else 2) - 1:
++                return 'grasp_miss' if attempt else got
++            r.home()
++        # 4. up, upright, over the gap
++        i = self._gap
++        R0, p0 = r.fk(r.q)[1], r.tcp()
++        seat, R1 = self._seat(p, i, phi)
++        w = _rotvec_of(R1 @ R0.T)
++        z_up = seat[2] + k['wall_top'] + 0.012 - k['floor']
++        a = np.r_[p0[:2] - 0.01 * u, z_up]
++        r.move_line(a, R0, max(0.8, (z_up - p0[2]) / 0.12))
++        goal = np.r_[seat[:2], z_up]
++        ok, worst = r.follow(lambda s_: a + min_jerk(s_) * (goal - a), lambda s_: _rot_of(min_jerk(s_) * w) @ R0,
++                             max(1.2, np.linalg.norm(goal - a) / V_CARRY))
++        if not ok:
++            r.log('lean', name='over the gap', worst_mm=round(worst * 1000, 1))
++        r.hold(0.3)
++        if r.gap() < BRIM_T / 2:
++            return 'dropped'
++        z_to = seat[2]
++        T_d = max(1.0, (z_up - z_to) / self.descent_speed)
++        seated, dxy, worst, search = r.insert(goal[:2], z_up, z_to, T_d, R1, lambda s_: 1 - min_jerk(s_), search_axis=u)
++        r.log('put', place=self.name, gap=int(i), held_up=not bool(seated), searches=len(search),
++              offset_mm=np.round(np.asarray(dxy) * 1000, 1).tolist())
++        r.hold(self.wait)
++        r.open(BRIM_T + 2 * BRIM_OPEN_IN, 0.4)
++        r.hold(0.2)
++        r.move_line(r.tcp() + [0, 0, 0.06], R1, 1.0)
++        r.home()
++        return None
++
++    def _seat(self, p, i, phi):
++        """(TCP, R) with the part standing in gap i, held at its rim `phi` from the top (towards +v)."""
++        k = self.holder.rack
++        u, v = np.r_[np.asarray(k['u'], float), 0.0], np.r_[np.asarray(k['v'], float), 0.0]
++        e = np.array([0, 0, np.cos(phi)]) + v * np.sin(phi)
++        mid = np.r_[np.asarray(k['slots'][i], float), k['floor'] + 0.001 + p.radius]
++        return mid - u * p.top / 2 + e * (p.radius - BRIM_EDGE), np.c_[u, np.cross(e, u), e]
++
++    def _grip_brim(self, r, f, p, i, tried=()):
++        """A finger on each side of the leaning part's brim, in along its face, close; from the top or from an upper side, wherever the
++        hand is clear of what the camera saw, there and later at the gap. ('ok' | 'unreachable' | 'grasp_miss', angle from the top)."""
++        k = self.holder.rack
++        v = np.r_[np.asarray(k['v'], float), 0.0]
++        side = v - f.normal * (v @ f.normal) - f.up * (v @ f.up)
++        side = side / np.linalg.norm(side)
++        H = _heights(_BACKGROUND[r])
++        best = None
++        tries = [(phi, off) for off in (0, 10, 20, 30) for phi in (0, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75)]
++        for phi, off in [t for t in tries if t not in tried]:      # off: the hand this much more upright than the part, which then gives way
++            n, up = f.normal, f.up
++            c_, s_ = np.cos(np.radians(off)), np.sin(np.radians(off))
++            n, up = n * c_ - up * s_, up * c_ + n * s_
++            if n[2] < 0 and off:
++                continue
++            key, x, phi = (phi, off), -n, np.radians(phi)                    # finger A stands on the well's side (towards the base)
++            e = up * np.cos(phi) + side * np.sin(phi)
++            R = np.c_[x, np.cross(e, x), e]
++            mid = f.center + (f.up * np.cos(phi) + side * np.sin(phi)) * (p.radius - BRIM_EDGE) - f.normal * BRIM_T / 2
++            closed = mid - x * BRIM_T / 2
++            wide = BRIM_OPEN + 0.012 * s_                   # change 9: wider when the hand is not in line with the brim
++            at = closed - x * wide
++            ok1, q1 = r.reach(at + e * 0.05, R, r.seed(at))
++            ok2, q2 = r.reach(at, R, q1)
++            if not (ok1 and ok2):
++                continue
++
++            def room(q, gap):
++                q = np.array(q, float)
++                q[5] = r.jaw(gap)
++                P = r.hand_points(q)
++                return min(float((P[:, 2] - _tops_under(H, P)).min()), float(P[:, 2].min()))
++            there = room(q2, BRIM_T + 2 * wide)
++            if best is not None and min(there, HAND_FREE) + HAND_FREE - 0.0007 * off <= best[0]:
++                continue                                    # no gap can make this one the best
++            seats = []                                      # change 10: which gap, too, depends on where the hand has room
++            for j in self._order():
++                tcp, Rs = self._seat(p, j, phi)
++                ok3, q3 = r.reach(tcp, Rs, q2)
++                if ok3:
++                    seats.append((min(room(q3, BRIM_T + 2 * BRIM_OPEN_IN), HAND_FREE), j == i, j))
++            if not seats:
++                continue
++            free = [there, max(seats)[0]]
++            worth = min(there, HAND_FREE) + free[1] - 0.0007 * off
++            if best is None or worth > best[0]:
++                best = worth, phi, q1, at, closed, R, e, free, off, wide, key, max(seats)[2]
++            if best[0] >= 2 * HAND_FREE:
++                break
++        if best is None:
++            r.log('lean', name='brim out of reach')
++            return 'unreachable', 0.0
++        _, phi, q1, at, closed, R, e, free, off, wide, key, self._gap = best
++        gap = BRIM_T + 2 * wide
++        r.move_joints(q1, 1.6, jaw=r.jaw(gap))
++        r.hold(0.2)
++        if getattr(r, 'push_until', None) is not None:        # embodiments change 10: in until something is felt; then out the same way
++            tried.add(key)
++            high = r.tcp()
++            hit, x_ = r.push_until(at - e * 0.0005, R, BUMP_N, speed=0.02, anywhere=True)
++            if hit:
++                r.log('lean', name='bumped', angle_deg=round(np.degrees(phi)), more_upright_deg=off, in_mm=round(x_ * 1000, 1), free_mm=np.round(np.array(free) * 1000, 1))
++                r.move_line(high, R, 0.8)
++                r.move_line(high + [0, 0, 0.06], R, 0.8, w_rot=0.1)
++                r.hold(0.6)
++                return 'bumped', phi
++        else:
++            r.move_line(at + e * 0.002, R, 1.0)
++        r.hold(0.1)
++        g = r.grasp(r.q, at, closed, R, BRIM_T, gap, close_s=0.6, lift=0.02, lift_s=0.6)
++        r.log('lean', name='brim', held=bool(g.held), closed=bool(g.closed), gap_mm=round(g.gap * 1000, 1), angle_deg=round(np.degrees(phi)), more_upright_deg=off,
++              free_mm=np.round(np.array(free) * 1000, 1))
++        if not g.held and getattr(r, 'push_until', None) is not None:
++            r.open(gap, 0.4)                                # embodiments change 10: out the way it came before folding home
++            r.move_line(r.tcp() + e * 0.06, R, 0.8)
++            r.move_line(r.tcp() + [0, 0, 0.06], R, 0.8, w_rot=0.1)
++            r.hold(0.6)
++        return ('ok' if g.held else 'grasp_miss'), phi
++
+     def insert(self, r, held):
+         k = self.holder.rack
+         i = held.plan.info.get('gap')
+         if i is None:
+             return 'unreachable'
++        if _short_pads():
++            return self._by_the_brim(r, held)
+         P_bg = r.look(VIEW)[1]                            # the rack and the parts in it, with nothing over them
+         try:                                              # v6: ... and what the arm hides now, from the last look
+             P_bg = np.vstack([P_bg, _BACKGROUND.get(r, P_bg[:0])])

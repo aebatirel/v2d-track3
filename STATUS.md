@@ -51,7 +51,9 @@
   The robot now corrects the camera from its own body in the picture (table error 1.1 mm median); grasps keep the whole hand clear (`lib_changed6`, change 11); cleaner letting go. **Driverstand still fails its bar** (16/20; wrist on the table, up to 142 N; previous code the same).
 - [M] **Driverstand fixed** (owner: "Fix the driverstand"; 7d4ff45, second gate): **40/40**, hardest push 25 N. **All 14 Franka tasks 319/320 at realistic noise and at twice that** (code of two requests ago: 303/320, 153 N), every task >= 19/20, worst push 53 N.
   Turns are planned backwards from an end with the wrist high (`lib_changed8`, changes 12, 13); no sideways drift on noise. Also repaired: change 11 had made the bridge worse (55/60; now 60/60).
-- Next (owner's call): hand changes 4-13 and the robot layer to library v6; or stop.
+- [M] **Handover ready** (owner: "Prepare the handover", 2026-12-29): `docs/research/embodiments-2026-12-24/handover/HANDOVER.md`, a patch onto library **v7.1** (the main session is past v6). SO-101 140/140 and UR5e 70/70 runs identical with and without it; Franka 76/80 instead of 65/80 on the tasks with v7 programs. Not merged.
+  **Found on the way: in the mug task the Franka's arm presses against itself, 3 of 10 scenes, up to 630 N.** Earlier push numbers left such contacts out. Not fixed.
+- Next (owner's call): fix the arm touching itself; the library session takes the patch; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

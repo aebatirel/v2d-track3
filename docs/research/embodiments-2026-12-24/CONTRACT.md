@@ -52,3 +52,16 @@ when something blocks it (`slide`'s end-stop test).
 ## Robot constants (a data file per robot)
 `PAD_HALF_H`, `PAD_HALF_W`, `MAX_GRASP_WIDTH`, `HOME`, `ARM_HOME` with the home voxels, the gap -> centre and width
 table, `SQUEEZE`, `TRACK_MAX`, reach from the origin (`REACH_R`), `WORKSPACE`, and `TCP_LOCAL` for a 5-joint arm.
+
+## Optional calls (added 2026-12-29 for the handover; the library asks `getattr(r, name, None)` and does without)
+| call | meaning | used by change |
+|---|---|---|
+| `postures(q)` | for an arm with a spare joint: [(joint vector, way)] that keep the hand where it is and move only the elbow, nearest first; [] if there are none | 4, 11, 13 |
+| `take_posture(way)` | move the elbow along `way`, the hand stays still | 4, 12 |
+| `room(q)` | rad from the nearest joint end | 5 |
+| `grip_limit(newton)` | the most each finger presses with from now on; None: the usual | 9 |
+| `push_until(p, R, newton, speed, anywhere)` | slowly in a straight line towards p, until `newton` are felt (`anywhere`: in any direction, then back at once); returns (stopped, m moved) | 9, 10 |
+| `plan_turn(P, Rs, q0, free)` | a joint path for these hand poses that ends with hand and wrist at least `free` above the table: (elbow way, joint path, height), or None | 12 |
+| `play_turn(t, Q)` | drive that joint path as it is, at rest at both ends | 12 |
+
+**Missing above, found late:** `reach` and every move must also keep the arm's links off each other. The Franka layer does not check that yet (`handover/HANDOVER.md`, known faults).

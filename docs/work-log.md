@@ -6199,3 +6199,8 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **Driverstand** (owner: "Fix the driverstand"; PLAN amendments 15, 16). `lib_changed7/` change 12, `lib_changed8/` change 13, `twofinger.py` (`plan_turn`, `play_turn`, sideways dead band, `SEARCH_2D`), `gate_turn.sh`, `gate_turn2.sh`. Gate 1 (90b3fe9) failed: driverstand 37/40, bridge 17/20. Gate 2 (7d4ff45; `bash embodiments/gate_turn2.sh results/turn2/<n1|n2> <1|2> changed8`): 319/320 both; 67a272c on the same scenes 303/320.
   Mistake: change 11 (last request) had broken the bridge in 5 of 60 scenes and I let the 19/20 pass. Falsified: "the arm leaves the planned path at a fork". Seeds: 7T960-999, 70660-699, 78200-259, 78500-539 (six unseen tasks).
+
+## 2026-12-29 (embodiments session): handover to library v7.1
+- Owner: "Prepare the handover". The main session's library is v7.1 (branch claude/upbeat-cray-58zfyl, 761033cd), read only. Three-way merge, 3 conflicts, all in `pick_for`; a silent clash of two functions `_under`, renamed. `handover/` (patch, merged library, bench, document), optional calls in CONTRACT.md.
+  Runs (this container): SO-101 with the main session's `run_trials10.py --lib v71`, 14 tasks x 10, twice (`handover/same.py`): 140/140 identical. `bash handover/bench/all7.sh <out> <panda|ur5e_smooth> <plain|patched> <1|0> 300 78700 <10|5>`: Franka 93 -> 107 of 140, UR5e 70/70 identical. Seeds 7T300-309, 78700-709.
+  Found: the Franka's links 1 and 5 press on each other in the mug task (`embodiments/self_touch.py`, 7T980-, 78500-); v7.1 fails the library-5 programs of driverstand, ring_stacker, hob, bottle on every robot.
