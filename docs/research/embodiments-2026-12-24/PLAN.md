@@ -279,3 +279,12 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
 - Development: driverstand 79/79 valid scenes, bridge 60/60, slot 39/40 at 1x (37 before), 35/40 at 2x (35); all 14 180/182.
 - **H28**, once, fresh scenes (7T980-999; the six unseen tasks 78500-519; driverstand and bridge 78500-539), noise 1x: (a) driverstand and bridge >= 38/40 each; (b) all 14 >= 18/20; (c) as H27 (c). A scene the task's own generator refuses is left out and named. For comparison all 14 with the code of 67a272c (before the last two requests), and at 2x.
 - **Gate 2 (7d4ff45): H28 holds in full.** 319/320; driverstand 40/40, bridge 40/40, all tasks >= 19/20; worst push 53 N, <= 40 N in 99 %. At 2x 319/320, 54 N. Code of 67a272c on the same scenes 303/320, driverstand 33/40, 153 N. Controls 38/40, the UR5e's two misses the same without the changes.
+
+## Amendment 17 (2026-12-29): the arm presses against itself (owner: "Fix the self-contact")
+- **Measured** (`self_touch.py`, `self_room.py`): only in the mug task, link 1 on link 5, 3 of 10 scenes, up to 630 N. The basket is 27 cm from the arm's base, the elbow is folded to -3.0 of -3.07 rad. 0.05-0.1 rad less leaves 7-19 mm: the spare joint can give that.
+  The arm's inverse kinematics did not know its own links; `reach` called such poses reachable.
+- **Sources:** the usual form is a velocity damper, an inequality on the distance of the nearest pair inside the inverse kinematics (tutorial arXiv 2207.01794; the original, Faverjon and Tournassoud 1987, was not found online).
+- **Change (robot layer, Franka only, `SELF_FREE` 10 mm):** in every step of the inverse kinematics the nearest pair of own links may not come nearer than 10 mm, and slows down from 20 mm on; `reach` answers no if less than 7 mm remain. `push_force.py` now reports contacts between own links and their smallest distance.
+  Joint-to-joint moves (`move_joints`) are not checked on the way, only measured.
+- Development: mug 20 scenes, no contact; all 14 tasks 167/168 as before, nearest 7.9 mm (mug), 20 mm or more elsewhere.
+- **H29**, once, fresh scenes (7T320-339, the six 78720-739; mug also 73340-379), noise 1x: (a) no contact between own links in any scene, and never nearer than 5 mm; (b) mug >= 57/60; every task >= 18/20; (c) push as H27 (c). For comparison: mug, the 60 scenes, with the code of 6857cec5.

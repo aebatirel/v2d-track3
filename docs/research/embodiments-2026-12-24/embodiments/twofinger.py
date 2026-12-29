@@ -37,6 +37,7 @@ SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest
 SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
 SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
 TURN_STARTS, TURN_STEP = 40, 0.15                             # plan_turn: arm positions tried for the last pose; rad between neighbours of the path
+SELF_BAND, SELF_GAIN, SELF_STEP, SELF_OK = 0.010, 0.2, 0.002, 0.7      # m beyond C.SELF_FREE from where own links slow down; share of the rest per step; m per step back out; share of it that still counts as free
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
 YIELD_GAIN, YIELD_MAX, YIELD_BACK = 0.8, 0.25, 0.99          # share of the excess taken back per tick; rad; what is left of it per tick once free
@@ -58,6 +59,16 @@ def _by_gap():
     return t[:, 1], t[:, 0], t[:, 2]
 
 
+def _self_pairs(m):
+    """The pairs of the arm's own collision shapes that are not on the same or on neighbouring links, and the sum of their radii."""
+    G, w, up = [g for g in range(m.ngeom) if m.geom_contype[g] or m.geom_conaffinity[g]], m.body_weldid, m.body_parentid
+    tips = [m.body(int(m.geom_bodyid[g])).name.endswith('finger') for g in range(m.ngeom)]
+    body = lambda g: w[m.geom_bodyid[g]]
+    P = [(a, b) for i, a in enumerate(G) for b in G[i + 1:] if body(a) != body(b) and w[up[body(a)]] != body(b) and w[up[body(b)]] != body(a) and not tips[a] and not tips[b]]
+    A, B = np.array(P).T
+    return A, B, m.geom_rbound[A] + m.geom_rbound[B]
+
+
 class Arm:
     """The simulated arm: kinematics of the flange (on an arm-only model), and tick(): one 10 ms servo command.
     Every motion is a sequence of ticks; none has to start or end at rest."""
@@ -69,6 +80,8 @@ class Arm:
         self.dk = mujoco.MjData(self.mk)
         self.sid = self.mk.site('attachment_site').id
         self.lo, self.hi = self.mk.jnt_range[:C.N, 0], self.mk.jnt_range[:C.N, 1]
+        self.free = float(getattr(C, 'SELF_FREE', 0.0) or 0.0) if C.N > 6 else 0.0      # m the arm keeps between its own links (0: does not look)
+        self.pairs = _self_pairs(self.mk) if self.free else ()
         self.table = C.TABLE
         self.by_gap = _by_gap()
         self.act = model.actuator(C.JAW_ACT).id
@@ -89,6 +102,35 @@ class Arm:
         mujoco.mj_kinematics(self.mk, self.dk)
         return self.dk.site_xpos[self.sid].copy(), self.dk.site_xmat[self.sid].reshape(3, 3).copy()
 
+    def _closest(self, far):
+        """(m, how it changes with the joints) of the two own links nearest to each other at the pose self.dk holds; (far, None) if none is nearer."""
+        m, d, best, ft = self.mk, self.dk, (far, None), np.zeros(6)
+        A, B, reach = self.pairs
+        for i in np.flatnonzero(np.linalg.norm(d.geom_xpos[A] - d.geom_xpos[B], axis=1) < reach + far):
+            r = mujoco.mj_geomDistance(m, d, int(A[i]), int(B[i]), far, ft)
+            if r < best[0]:
+                best = r, (int(A[i]), int(B[i]), ft.copy())
+        if best[1] is None:
+            return best
+        a, b, w = best[1]
+        n = (w[3:] - w[:3]) * (1 if best[0] >= 0 else -1)
+        if np.linalg.norm(n) < 1e-9:
+            return best[0], None
+        n, ja, jb = n / np.linalg.norm(n), np.zeros((3, m.nv)), np.zeros((3, m.nv))
+        mujoco.mj_jac(m, d, ja, None, w[:3], int(m.geom_bodyid[a]))
+        mujoco.mj_jac(m, d, jb, None, w[3:], int(m.geom_bodyid[b]))
+        return best[0], n @ (jb - ja)[:, :C.N]
+
+    def self_room(self, a, far=0.05):
+        """m between the two own links nearest to each other at the arm joints a (at most far)."""
+        if not self.free:
+            return far
+        self.dk.qpos[:C.N] = a[:C.N]
+        mujoco.mj_kinematics(self.mk, self.dk)
+        A, B, reach = self.pairs
+        return min([far] + [mujoco.mj_geomDistance(self.mk, self.dk, int(A[i]), int(B[i]), far, None)
+                            for i in np.flatnonzero(np.linalg.norm(self.dk.geom_xpos[A] - self.dk.geom_xpos[B], axis=1) < reach + far)])
+
     def ik(self, p, R, a0, iters, w_rot, lam=1e-4, drift=None):
         """drift (a spare joint only): None, choosing a pose: pulled to the posture at every step. A number, on a path
         that is being driven: at most that much (rad) towards it, so that the command stays smooth."""
@@ -103,12 +145,17 @@ class Arm:
             mujoco.mj_comPos(self.mk, self.dk)
             e = np.r_[p - self.dk.site_xpos[self.sid], w_rot * rot_err(R, self.dk.site_xmat[self.sid].reshape(3, 3))]
             tight = 0.05 if C.N > 6 and drift is not None else 1.0      # on a path a tick's step is about 1e-4 itself
-            if np.linalg.norm(e[:3]) < 1e-4 * tight and np.linalg.norm(e[3:]) < 1e-3 * w_rot * tight:
+            near = self._closest(self.free + SELF_BAND) if self.free else (1.0, None)
+            if np.linalg.norm(e[:3]) < 1e-4 * tight and np.linalg.norm(e[3:]) < 1e-3 * w_rot * tight and (near[1] is None or near[0] > self.free - 0.0005):
                 break
             mujoco.mj_jacSite(self.mk, self.dk, jp, jr, self.sid)
             J = np.r_[jp, w_rot * jr][:, :C.N]
             if C.N > 6:
                 da = self._step7(a, J, e, lam, drift is None)
+                if near[1] is not None:                         # its own links come no nearer than self.free, and near that slowly (velocity damper)
+                    least = min(SELF_STEP, SELF_GAIN * (self.free - near[0]))
+                    if near[1] @ da < least:
+                        da = self._step7(a, np.vstack([J, near[1]]), np.r_[e, least], lam, drift is None)
             else:
                 da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
             n = np.linalg.norm(da)
@@ -125,11 +172,11 @@ class Arm:
         for _ in range(3):
             K = J[:, free]
             Kw = w[free, None] * K.T
-            A = K @ Kw + lam * np.eye(6)
+            A = K @ Kw + lam * np.eye(len(J))
             left = e - J[:, ~free] @ da[~free]
             da[free] = Kw @ np.linalg.solve(A, left) + post[free] - Kw @ np.linalg.solve(A, K @ post[free])
             out = free & ((a + da > self.hi) | (a + da < self.lo))
-            if not out.any() or free.sum() - out.sum() < 5:
+            if not out.any() or free.sum() - out.sum() < len(J) - 1:
                 break
             da[out] = np.clip(a + da, self.lo, self.hi)[out] - a[out]
             free &= ~out
@@ -858,7 +905,7 @@ class SmoothTwoFinger(TwoFinger):
             if ep > 0.002 or er > 0.02 or any(np.abs(a - e[2]).max() < 0.05 for e in ends):
                 continue
             h = low(a)
-            if h >= free and np.minimum(a - arm.lo, arm.hi - a).min() > 0.05:
+            if h >= free and arm.self_room(a) >= SELF_OK * arm.free and np.minimum(a - arm.lo, arm.hi - a).min() > 0.05:
                 ends.append((float(np.abs(a - a0).max()), h, a))
         for _, h, a in sorted(ends, key=lambda e: e[0]):                 # the least change of the arm first
             Q, ok = [a], True
@@ -899,6 +946,8 @@ class SmoothTwoFinger(TwoFinger):
         ok, q = super().reach(p, R, q0, loose=loose)
         if C.N <= 6:
             return ok, q
+        apart = lambda a: self._arm.self_room(a) >= SELF_OK * self._arm.free
+        ok = ok and apart(self._arm_of(q))
         room = lambda a: float(np.minimum(a - self._arm.lo, self._arm.hi - a).min())
         free = not self._holding                         # an empty hand may take another way round; a held part should not
         if ok and (not free or room(self._arm_of(q)) > ROOM):
@@ -912,7 +961,7 @@ class SmoothTwoFinger(TwoFinger):
                 b[2] += s
                 b[0] -= 0.8 * s
                 b, ep, er = self._ik(p, R, np.clip(b, self._arm.lo, self._arm.hi), tool, 120, 0.08 if loose else 0.25)
-                if ep < 0.003 and er < (0.35 if loose else 0.05):
+                if ep < 0.003 and er < (0.35 if loose else 0.05) and apart(b):
                     cost = 0.1 * np.abs(b - a0).max() + (0 if room(b) > ROOM else 10 * ROOM - room(b))
                     if best is None or cost < best[0]:
                         best = cost, b
