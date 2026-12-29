@@ -1,10 +1,18 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-29 06:55 UTC: soldering arm, a hard knock during a flash repaired (owner's request, simulation)
+- Request: "Fix knock during flash". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "A hard knock during a flash". Arm: `arm3.py` (commit 27136c01). The arm now keeps account of how unsure it is, direction by direction, and lifts the iron or waits accordingly.
+- [M] New panels 21-24, once, old and new arm, same knocks, all four predictions held. **A flash at every knock: iron on the metal more than 5 mm beside the seam after 0 of 90 knocks (old arm 8), largest error 4.7 mm (18.8), 16 of 16 seams, 100.00 % (99.99 %).** Usual harsh light: 100.00 % (99.90 %), largest 3.8 mm (5.8).
+- Price: 89 s of pauses a panel with a flash at every knock (old arm 68), 72 s in the usual light (60).
+- **Correction:** the largest error reported on 2026-12-28 (19.3 mm) was measured with the iron in the air. On the metal it was 11.5 mm (panel 18) and 7.7 mm (panel 19). Soldered lengths stand. `rescore.py`, `results/light/rescored/`.
+- Open: in a 4 s flash the arm once drifted 8 cm through the air with the iron up and jumped back; it sometimes solders up to 1 cm past the end of a seam. Light, laser, knocks are assumptions; heat and solder flow are not simulated.
+- Waiting for the owner: whether to check and take the Franka patch of the other session (branch `claude/embodiments-ur5e`, 6857cec5); go-ahead for milestone 10. Nothing is running, nothing is rented.
+
 ## 2026-12-28 21:06 UTC: soldering arm in harsh light, several senses, pause and go back (owner's request, simulation film)
 - Request: "add the pause after a knock and go back and maybe for the visual we need to keep in mind the extre light sparks etc and think of utilizing othersensors as well and not rely on one". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "Harsh light, several senses". `sim.py --arm 3 --light 1 --shake 1`, film `film3.py`.
 - [M] First test, new panels 13-16, once: 15 of 16 seams, 97.0 % (**prediction of 16 of 16 failed**: a lamp's mirror image hid the beginning of one seam). The rough cart's arm in the same light: 2 of 16, 21.9 %. With laser, motion sensor or (10 s) camera out: 7 of 8 each, the same seam missing.
-- [M] After repairing that, new panels 17-20, once: **16 of 16 seams, 99.88 %**, error median 0.23 mm, 95 % 0.94, largest 19.3 (a knock during a flash).
+- [M] After repairing that, new panels 17-20, once: **16 of 16 seams, 99.88 %**, error median 0.23 mm, 95 % 0.91, largest 11.5 (corrected 2026-12-29; first given as 19.3, with the iron in the air).
 - Pauses help less than predicted: 26 % less time beside the seam, not 50 %. A panel takes about 290 s instead of 200 s.
 - **Light, sparks, laser and shake are my assumptions, not measured. Heat and solder flow are not simulated.**
 - Nothing is rented. Milestone 10 still waits for the owner's go-ahead.

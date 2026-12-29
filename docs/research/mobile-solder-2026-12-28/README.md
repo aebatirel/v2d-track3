@@ -181,9 +181,10 @@ comes down only below 0.6 mm. The numbers in it are measured on the practice pan
 |---|---|---|---|---|---|---|
 | **A flash at every knock** (90 knocks), new arm | 16 of 16 | 100.00 % | 0.23 / 0.85 / 4.7 mm | **0 of 90** | 26 s / 0.6 s | 89 s |
 | old arm | 16 of 16 | 99.99 % | 0.24 / 1.09 / 18.8 mm | **8 of 90** | 48 s / 6.8 s | 68 s |
-| Usual harsh light, both arms | running (06:15 UTC) | | | | | |
+| **Usual harsh light** (the same 90 knocks, 12 in a flash), new arm | 16 of 16 | 100.00 % | 0.22 / 0.78 / 3.8 mm | 0 of 90 | 25 s / 0.4 s | 72 s |
+| old arm | 16 of 16 | 99.90 % | 0.23 / 0.89 / 5.8 mm | 2 of 90 | 35 s / 2.0 s | 60 s |
 
-Predictions, written before the test: P1 (16 of 16, at least 99.5 %) **held**. P2 (over 5 mm at no more than 2 % of the knocks, and a third of the old arm's time over 3 mm) **held**. P3 (usual light no worse) is still running. P4 (no more than 110 s of pauses a panel) **held**: 89 s.
+Predictions, written before the test: P1 (16 of 16, at least 99.5 %) **held**. P2 (over 5 mm at no more than 2 % of the knocks, and a third of the old arm's time over 3 mm) **held**. P3 (usual light: 16 of 16, at least 99.5 %, 95 % error at most 1.0 mm, no worse than the old arm) **held**. P4 (no more than 110 s of pauses a panel) **held**: 89 s.
 The old arm soldered the whole length too, because it goes back over a spot. What the change removes is heat and solder beside the seam.
 
 `film4.py` shows both arms side by side at the same knock, with the place where the arm believes its iron to be; the four knocks in it are the old arm's worst, not typical ones.
