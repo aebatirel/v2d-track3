@@ -6945,3 +6945,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   - P2: the iron is on the metal more than 5 mm beside the seam within 4 s of at most 2 % of the knocks; the time more than 3 mm beside the seam is at most a third of the old arm's.
   - P3: usual light: new arm 16 of 16, at least 99.5 %, 95 % error at most 1.0 mm: no worse than the old arm by more than 0.2 % of the length.
   - P4: the price: the new arm pauses longer, at most 110 s a panel with a flash around every knock.
+- 05:46 UTC: practice panels 1-4 in the usual light, new arm: **16 of 16, 100.00 % of 14.0 m**, 0.22 / 0.78 / 4.6 mm, 172 pauses, 274 s. Old arm on the same panels: 99.91 %, 0.23 / 0.82 / 9.5 mm, 163 pauses, 237 s. Condition met.
+- 05:46 UTC: test on panels 21-24 started, code c5c00d1c (arm3.py of 27136c01), 16 runs, `bash test_knock.sh <old28> <scratch>/li/t21`, 4 CPUs of the cloud container, about an hour, no cost.
