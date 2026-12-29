@@ -306,3 +306,11 @@ Development: 58/60 (74720-74759, 74800-74819); raw peaks over 30 N in 8 of 60. *
 - Development: slot 72348 382 -> 23 N, and the board stays straight (9 s saved); random moves 1 of 600 into the table; all 14 tasks 112/112.
 - **Limit known now:** the rule knows the table, not the things on it; it avoids them only by not going lower than the move's ends.
 - **H31**, once, fresh scenes (7T360-379, the six 78760-779, slot also 72380-419), noise 1x: (a) worst 50 ms push <= 60 N in every task, <= 40 N in >= 95 %; (b) slot >= 57/60, every task >= 18/20; (c) no contact between own links. A scene the task's generator refuses is left out and named. For comparison: the slot's 60 scenes with the rule off.
+- **Addition after the gate:** in the slot's 60 gate scenes the fault did not occur with the rule off either. 300 more fresh scenes (72500-72799) searched with the rule off (`dips.py`): one low swing, 72688. It and 72348 are run both ways.
+- **Gate (d5c998d7): H31 holds in full** (319/320, slot 60/60, worst 41 N, no self-contact), but the slot's 60 scenes with the rule off are as good: the fault did not occur in them.
+
+## Amendment 20 (2026-12-29): a second push in the slot task
+- The search above found 72688: with either code the board is dropped and a finger pushes on the standing board, 449 N for 10 ms, 90 N over 50 ms. **Cause:** over the slot a joint is at its end; the solver returns arm positions up to 45 cm off the line, and they were driven, the board in the jaws.
+- **Change (robot layer, Franka):** a step of a path is not taken if it leaves the hand farther from its line than standing still; if a line cannot be driven to 3 mm, another elbow is tried for all of it first (`path_again`). Also in the compliant descent.
+- Development: 72688 succeeds, 38 N; the 300 searched scenes 300/300, worst 38 N; ten scenes of each of the 14 tasks run exactly as at gate H31 (140 of 140 the same outcome and force).
+- **H32**, once, slot, 300 fresh scenes (79600-79899), noise 1x, against the code before amendment 19 (774e2711) on the same scenes: (a) success >= 294/300 and not lower than before; (b) no scene over 60 N (50 ms), fewer scenes over 40 N than before, or none in both.

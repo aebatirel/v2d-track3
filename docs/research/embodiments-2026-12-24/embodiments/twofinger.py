@@ -38,6 +38,7 @@ SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one
 SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
 TURN_STARTS, TURN_STEP = 40, 0.15                             # plan_turn: arm positions tried for the last pose; rad between neighbours of the path
 DIP = 0.010                                                    # m a joint move may take the hand below the lower of its two ends (matters below C.DIP_LOW)
+PATH_MISS = 0.003                                              # m off its path at which a step is looked at twice, and another elbow is tried
 SELF_JUMP = 0.1                                                # rad between two ticks of a path
 SELF_STOP = 0.5                                                # share of C.SELF_FREE below which a step that brings own links nearer is not taken
 SELF_BAND, SELF_GAIN, SELF_STEP, SELF_OK = 0.010, 0.2, 0.002, 0.7      # m beyond C.SELF_FREE from where own links slow down; share of the rest per step; m per step back out; share of it that still counts as free
@@ -397,6 +398,20 @@ class TwoFinger(Robot):
         R = Rf @ C.F2C
         return pf - R[:, 2] * tool[1] - R[:, 0] * tool[0], R
 
+    def _next(self, p, R, a, tool, w_rot=0.25, drift=0.0):
+        """The arm joints for the next tick of a path: (joints, m off the path, held back). It stands (held back) rather than press on its own links or take the
+        hand farther off the path than standing does: at a joint's end the solver can come back with something far away."""
+        b, ep, er = self._ik(p, R, a, tool, w_rot=w_rot, drift=drift)
+        if not self._arm.free:
+            return b, ep, False
+        off = lambda x: float(np.linalg.norm(np.asarray(p, float) - self._fk(x, tool)[0]))
+        jump = np.abs(b - a).max() > SELF_JUMP
+        if ep > PATH_MISS or jump:
+            stay = off(a)
+            if ep > stay + 0.0005 or jump and max(off(a + (b - a) * u) for u in (0.25, 0.5, 0.75)) > stay + 0.010:
+                return a, stay, True
+        return (b, ep, False) if self._arm.may_go(a, b) else (a, off(a), True)
+
     def _ik(self, p, R, a0, tool, iters=80, w_rot=0.25, drift=None):
         R = np.asarray(R, float)
         pf = np.asarray(p, float) + R[:, 0] * tool[0] + R[:, 2] * tool[1]
@@ -659,7 +674,7 @@ class TwoFinger(Robot):
             else:
                 wait, i = 0, i + 1
             p = np.r_[np.asarray(xy) + off + spiral, z_to + (z_from - z_to) * h_fn(i / n)]
-            a, _, _ = self._ik(p, R, a, tool, drift=0.0)
+            a, _, _ = self._next(p, R, a, tool)
             arm.tick(a, arm.jaw_des)
             F = 0.7 * F + 0.3 * (arm.force() - F0)
             worst = max(worst, self.tracking_error())
@@ -1252,19 +1267,25 @@ class SmoothTwoFinger(TwoFinger):
         a, tool = e[:C.N], self._tool(e[C.N])
         for i in range(1, n + 1):
             s = T * i / n
-            b, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot,
-                                drift=DRIFT * self._arm.ctrl_dt * np.sin(np.pi * i / n) ** 2)
-            if self._arm.may_go(a, b):
+            b, ep, held = self._next(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot, DRIFT * self._arm.ctrl_dt * np.sin(np.pi * i / n) ** 2)
+            held_back += held
+            if not held:
                 far = float(np.abs(b - a).max())
                 if self._arm.free and far > SELF_JUMP:            # the arm folds over to another shape: straight there, step by step (a curve through such a jump swings out)
                     m_ = int(np.ceil(far / 0.02))
                     S += [np.r_[a + min_jerk(k_ / m_) * (b - a), e[C.N]] for k_ in range(1, m_)]
                 a = b
-            else:                                               # it would press on its own links: it stands until the path leads away again
-                held_back += 1
-                ep = float(np.linalg.norm(np.asarray(p_fn(s), float) - self._fk(a, tool if tool_fn is None else tool_fn(s))[0]))
             worst = max(worst, ep)
             S.append(np.r_[a, e[C.N]])
+        if self._arm.free and worst > PATH_MISS and tool_fn is None and n > 4:       # not from this elbow: another one first, if the whole line works from there
+            k = np.unique(np.linspace(0, n, min(n, 60) + 1).round().astype(int))
+            p0, R0 = self._fk(e[:C.N], tool)
+            got = self.plan_turn([p0] + [np.asarray(p_fn(T * i / n), float) for i in k[1:]], [R0] + [np.asarray(R_fn(T * i / n), float) for i in k[1:]], self._pack(e[:C.N], e[C.N]), 0.0)
+            self.log('path_again', worst_mm=round(1000 * worst, 1), found=got is not None, elbow_rad=None if got is None else round(float(np.abs(got[0][-1] - got[0][0]).max()), 2))
+            if got is not None:
+                self.take_posture(got[0])
+                self.play_turn(k * T / n, got[1])
+                return 0.0
         if held_back:
             self.log('held_back', ticks=held_back, worst_mm=round(1000 * worst, 1))
         self._add(np.array(S))
