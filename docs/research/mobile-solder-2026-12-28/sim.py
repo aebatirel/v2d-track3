@@ -54,6 +54,7 @@ def main():
     ap.add_argument('--light', type=float, default=0.0, help='harsh light (light.py): arc flashes, sparks, glare, smoke; 1 as described there, other numbers scale it')
     ap.add_argument('--light_seed', type=int, default=None, help='for development: the light of another number, e.g. one with a long flash early on (125, 140, 153)')
     ap.add_argument('--blind', type=float, nargs='*', default=[], help='test: camera completely white from t for T seconds: t T t T ...')
+    ap.add_argument('--flash_knocks', type=float, default=0.0, help='test: a flash around every knock (0.2-2.5 s before to 0.1-1.5 s after it, times this number), on top of the usual ones')
     ap.add_argument('--skip', type=float, default=0.0, help='for development: the cart starts this many metres further along')
     A = ap.parse_args()
     A.reserve = A.reserve or (.72 if A.arm == 3 else 1.0)
@@ -83,6 +84,11 @@ def main():
     if A.light or A.blind:
         from light import Light
         light = Light(A.light_seed or A.layout, size=A.light, blind=list(zip(A.blind[::2], A.blind[1::2])))
+    if A.flash_knocks:
+        gf = np.random.default_rng(60 + A.layout)
+        for k0 in rough.knocks:
+            lead, after = A.flash_knocks * gf.uniform([.2, .1], [2.5, 1.5])
+            light.arcs.append((round(k0[0] - lead, 2), round(lead + k0[1] + after, 2)))
     g = np.random.default_rng(50 + A.layout)
     tool, q_ring = m.body('tool').id, None
     qa, va = [m.joint(n).qposadr[0] for n in scene.JOINTS], [m.joint(n).dofadr[0] for n in scene.JOINTS]
@@ -192,7 +198,7 @@ def main():
     b = np.array([r['base'] for r in rec])
     rt = np.array([r['t'] for r in rec])
     mv = rt > 5
-    out = dict(layout=A.layout, reserve=A.reserve, shake=A.shake, light=A.light, blind=A.blind, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
+    out = dict(layout=A.layout, reserve=A.reserve, shake=A.shake, light=A.light, blind=A.blind, flash_knocks=A.flash_knocks, arm=A.arm, fault=fault, sim_s=round(rec[-1]['t'], 1), wall_s=round(time.time() - T0, 1), cost={a: round(v, 1) for a, v in cost.items()}, plan={a: round(v, 4) for a, v in plan.items()},
                seams_m=[round(scene.length(P), 3) for P in S], soldered_share=[round(c, 4) for c in cov], runs=len(arm.done),
                error_mm=dict(median=round(float(np.median(e)), 2), p95=round(float(np.percentile(e, 95)), 2), max=round(float(e.max()), 2)),
                tip_speed_mm_s=dict(median=round(float(np.median(dv)), 1), p5=round(float(np.percentile(dv, 5)), 1), p95=round(float(np.percentile(dv, 95)), 1)),

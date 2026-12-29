@@ -6912,3 +6912,12 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 ## 2026-12-28 21:24 UTC — Message from the other session (branch claude/embodiments-ur5e, 7d4ff45), reported by it, not checked here
 - Driverstand fixed at the second gate (the first failed): Franka 40/40 fresh scenes, worst push 25 N; all 14 tasks 319/320. For library v6 it advises `lib_changed8` instead of `lib_changed6` (its change 11 alone made the bridge worse, change 13 corrects that). Nothing taken over into the libraries here.
 
+## 2026-12-29 04:58 UTC — Owner's request: "Fix knock during flash" (soldering arm): cause found
+- New test option `sim.py --flash_knocks 1` puts a flash around every knock. Arm 3 as of d45c7180 on panels 1-4, first 80 s, 28 knocks: pressed iron up to 14.1 mm beside the seam, belief up to 30 mm off, more than 10 mm in 6 of 28. So the fault of panel 19 can be reproduced on practice panels.
+- **Cause (picture by picture, panel 4, 33.6 s): not the blindness.** While blind the belief stays within 2-3 mm, because the motion sensor feels the swinging of the foot (up to 70 mm/s at 5 Hz after a knock). When the first picture fits again, `arm3._see` sets the believed speed to the usual driving speed (11 mm/s, 0).
+  In the middle of a swing that is wrong by up to 70 mm/s; the belief runs away, is found again, is reset again, and so on for seconds. My own repair of 28 December (against taking the jump for a speed) caused this.
+- Second cause: in the pause the iron hovers only about 2.5 mm over the metal, not 7: the 4 mm travel of its spring was not counted. A swinging foot then dips it into the metal.
+- Third, smaller: while blind the slow part of the speed is pulled to the usual one within 0.3 s; when the wheels have just stuck or slipped, that is wrong (panel 3, 11 s: 18 mm along the seam in 2 s; harmless while the iron is up).
+- Repairs under test: keep the motion sensor's speed when the place is found again; hover 12 mm above working height (8 mm true).
+- Literature, search summaries only: after a hit steady the vehicle on inertial data first and take vision back only when several looks agree ([REFLEX](https://arxiv.org/pdf/2610.15867), [NIF-VIO](https://arxiv.org/pdf/2611.13662)); go back to the last good state when a wrong match has spoilt the motion sensor's offsets ([DynaVINS++](https://arxiv.org/html/2410.15373v1)).
+

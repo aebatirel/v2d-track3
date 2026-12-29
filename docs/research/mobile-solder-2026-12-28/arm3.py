@@ -209,7 +209,7 @@ class ArmController3(ArmController2):
     EYE = Eye3
     JOLT, OFF, BLIND = 1.6, .0010, .5                                # when to pause: m/s2 of the foot, m off the line, s without any sight of the seam
     CALM, QUIET, REST = .5, .0005, .20                               # when to go on: m/s2, m, s
-    BACK, HOVER = .006, .007                                          # m: how far before the spot to start again, how high the iron waits
+    BACK, HOVER = .006, .012                                          # m: how far before the spot to start again, how high the iron waits (over the height at which it works; 4 mm of that is the travel of its spring)
     MID, SPAN, SLOW, FAST = .13, .35, .55, 1.30                       # m: where the arm likes to work; behind it faster, ahead of it slower: so it makes up for its pauses without a word to the cart
     LATE = -.25                                                       # m: this far behind, there is no time for pauses any more
     PAUSE = True
@@ -263,7 +263,7 @@ class ArmController3(ArmController2):
         if self.eye.found > n:                                         # found again after it was lost: go there at once, and do not take the jump for a speed
             d = self.eye.moved
             self._shift(d - np.array([self.L3[0], self.L3[0], self.L2[0]]) * np.clip(d, -LIMIT[1], LIMIT[1]))
-            self.vb, self.oa, self.ow = self.usualv.copy() if self.usualv is not None else vb, oa, ow
+            self.vb, self.oa, self.ow = vb, oa, ow                      # the speed stays as the motion sensor has it: after a knock the foot swings at up to 70 mm/s, and setting it to the usual driving speed here made the belief run away (measured)
 
     def _trace(self):
         """The plan along the seam. The far part is made anew all the time, since the map gets better; whether the seam ends is decided only right before the end, where the laser sees it too."""
