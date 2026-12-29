@@ -7047,3 +7047,4 @@ Weakest: P4 (99.85 %, and 3 mm) and P5 (one event in 26 runs before the repair; 
 - 15:33 UTC: UR5e with the repaired version: 70 of 70 runs the same as v7.1 (55 solved by both), `results/v72/ur5e_final.jsonl`. Left: the SO-101 gate.
 - 15:44 UTC: **SO-101 gate with the repaired version: 300 of 300 the same as v7.1.** All wanted values hold: taken as library **v7.2** (`v72/`, hashes `results/v72/freeze.sha256`). Slidebox over all 40 scenes: v7.1 39, patch 33, v7.2 39 (its one failure is the old five-joint error).
   Lesson: my rule named the 8 tasks the patch was made for. The loss was on a task nobody had run on that arm. A rule for taking someone's change should include tasks its author did not test.
+- 15:44 UTC: the other session told of the two faults (information only).
