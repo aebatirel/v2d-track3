@@ -1,0 +1,10 @@
+{"task": "slot", "seed": 79890, "ok": true, "failure": null, "error": null, "peak": 24.2, "peak50": 20.4, "over20_s": 0.03, "self_n": 0, "self_mm": 21.7, "top": [[13.57, 24, "right_finger-board_b", "put:"]]}
+{"task": "slot", "seed": 79891, "ok": true, "failure": null, "error": null, "peak": 689.9, "peak50": 187.4, "over20_s": 0.53, "self_n": 0, "self_mm": 21.4, "top": [[1.37, 689, "right_finger-board_a", "pick_for:True"], [17.97, 213, "world-right_finger", "let_go:"], [13.86, 27, "left_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 79892, "ok": true, "failure": null, "error": null, "peak": 25.3, "peak50": 17.3, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "top": [[14.24, 25, "left_finger-board_b", "put:"]]}
+{"task": "slot", "seed": 79893, "ok": true, "failure": null, "error": null, "peak": 25.4, "peak50": 20.3, "over20_s": 0.03, "self_n": 0, "self_mm": 21.7, "top": [[13.03, 25, "right_finger-board_b", "put:"]]}
+{"task": "slot", "seed": 79894, "ok": true, "failure": null, "error": null, "peak": 24.1, "peak50": 22.6, "over20_s": 0.05, "self_n": 0, "self_mm": 21.6, "top": [[14.56, 24, "left_finger-board_b", "put:"]]}
+{"task": "slot", "seed": 79895, "ok": true, "failure": null, "error": null, "peak": 14.7, "peak50": 12.5, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "top": []}
+{"task": "slot", "seed": 79896, "ok": true, "failure": null, "error": null, "peak": 18.0, "peak50": 14.4, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "top": []}
+{"task": "slot", "seed": 79897, "ok": true, "failure": null, "error": null, "peak": 24.1, "peak50": 18.6, "over20_s": 0.08, "self_n": 0, "self_mm": 21.7, "top": [[13.78, 24, "right_finger-board_b", "aligned:"]]}
+{"task": "slot", "seed": 79898, "ok": true, "failure": null, "error": null, "peak": 24.3, "peak50": 17.7, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "top": [[13.9, 24, "left_finger-board_b", "put:"]]}
+{"task": "slot", "seed": 79899, "ok": true, "failure": null, "error": null, "peak": 22.5, "peak50": 16.1, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[13.12, 22, "right_finger-board_b", "put:"]]}
