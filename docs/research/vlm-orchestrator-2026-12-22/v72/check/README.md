@@ -1,0 +1,5 @@
+How v7.2 was checked on 2026-12-29 (work log of that day, rule written before the runs). Working folder then: `/tmp/franka_patch` (here renamed in the scripts).
+1. `git worktree add --detach /tmp/franka_patch/emb 84bcbe93` (branch `claude/embodiments-ur5e`: robot layers, bench, patch); `cp -r v71 /tmp/franka_patch/v72 && patch -d /tmp/franka_patch/v72 -p1 < .../handover/onto-v7.1.patch`.
+2. SO-101: `python3 jobs.py <lib folder> <name> mine 100 20 10 | xargs -P 4 -L 1 bash lane.sh` (gate; `540` new scenes; `gemma 700 25 5` with the retry), then `python3 same.py <runs a> <runs b>`. `pack.py` makes the fingerprints in `results/v72/*.tsv`.
+3. Franka and UR5e: `bash lane7.sh <panda|ur5e> <plain|patched> <task> <program> <first scene> <n>`; for v7.2 `plain` with `V71=<folder v72>`. Scenes 7x440-459 (sorter 77460-479), the six older programs 78440-444. `python3 franka.py plain patched final`.
+4. Tasks never run on the Franka before: `python3 carry.py <plain|patched|final> <task.py> <program.py> <first scene> <n>`, scenes 78460-469, slidebox also 78470-499. It also prints the finger force of every grip.
