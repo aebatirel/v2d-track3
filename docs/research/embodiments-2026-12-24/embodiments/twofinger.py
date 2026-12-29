@@ -37,6 +37,8 @@ SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest
 SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
 SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
 TURN_STARTS, TURN_STEP = 40, 0.15                             # plan_turn: arm positions tried for the last pose; rad between neighbours of the path
+SELF_JUMP = 0.1                                                # rad between two ticks of a path
+SELF_STOP = 0.5                                                # share of C.SELF_FREE below which a step that brings own links nearer is not taken
 SELF_BAND, SELF_GAIN, SELF_STEP, SELF_OK = 0.010, 0.2, 0.002, 0.7      # m beyond C.SELF_FREE from where own links slow down; share of the rest per step; m per step back out; share of it that still counts as free
 YIELD_WAIT = 8        # ticks the path waits, at each of its steps, for the push to end
 BACK_MAX = 0.08      # rad/s: how fast it comes back to the path
@@ -131,6 +133,14 @@ class Arm:
         return min([far] + [mujoco.mj_geomDistance(self.mk, self.dk, int(A[i]), int(B[i]), far, None)
                             for i in np.flatnonzero(np.linalg.norm(self.dk.geom_xpos[A] - self.dk.geom_xpos[B], axis=1) < reach + far)])
 
+    def may_go(self, a, b):
+        """Straight in the joints from a to b without pressing on its own links (or at least away from them)."""
+        if not self.free:
+            return True
+        n = max(1, int(np.ceil(np.abs(b - a).max() / 0.05)))
+        rooms = [self.self_room(a + (b - a) * i / n) for i in range(1, n + 1)]
+        return min(rooms) >= SELF_STOP * self.free or min(rooms) > self.self_room(a)
+
     def ik(self, p, R, a0, iters, w_rot, lam=1e-4, drift=None):
         """drift (a spare joint only): None, choosing a pose: pulled to the posture at every step. A number, on a path
         that is being driven: at most that much (rad) towards it, so that the command stays smooth."""
@@ -156,6 +166,15 @@ class Arm:
                     least = min(SELF_STEP, SELF_GAIN * (self.free - near[0]))
                     if near[1] @ da < least:
                         da = self._step7(a, np.vstack([J, near[1]]), np.r_[e, least], lam, drift is None)
+                        da *= min(1.0, 0.4 / max(np.linalg.norm(da), 1e-9))
+                        for _ in range(3):                      # joint ends first, then its own links, then the hand: rather off its place than against itself
+                            da = np.clip(a + da, self.lo, self.hi) - a
+                            short = least - near[1] @ da
+                            can = np.where(near[1] > 0, a + da < self.hi - 1e-6, a + da > self.lo + 1e-6)
+                            g = near[1] * can
+                            if short <= 1e-6 or g @ g < 1e-9:
+                                break
+                            da = da + g * short / (g @ g)
             else:
                 da = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(6), e)
             n = np.linalg.norm(da)
@@ -1155,6 +1174,18 @@ class SmoothTwoFinger(TwoFinger):
         if not self._holding:
             T = min(T, max(T_MIN, 1.875 * (np.abs(c1 - e) / C.DQ_FREE).max()))
         T = max(T, 1.875 * (np.abs(c1[:C.N] - e[:C.N]) / C.DQ_PATH).max())       # the skills' times ignore the distance
+        if not self._arm.may_go(e[:C.N], c1[:C.N]):              # its own links are in the way: round by an arm less folded
+            for open_ in (0.2, 0.4, 0.6, 0.8, 1.0):
+                for share in (0.5, 0.25, 0.75):
+                    v = e + share * (c1 - e)
+                    v[1:C.N] += open_ * (C.A_SEED[1:] - v[1:C.N])
+                    if self._arm.may_go(e[:C.N], v[:C.N]) and self._arm.may_go(v[:C.N], c1[:C.N]):
+                        self.log('joints_round', open=open_)
+                        x = np.linspace(0, 1, self._n(1.4 * T) + 1)[1:]
+                        way = CubicSpline([0, share, 1], np.array([e, v, c1]), bc_type='clamped')(np.array([min_jerk(u) for u in x]))
+                        if all(self._arm.self_room(w) >= 0.3 * self._arm.free for w in way[::3]):
+                            return self._add(np.clip(way, np.r_[self._arm.lo, -np.inf], np.r_[self._arm.hi, np.inf]))
+            self.log('joints_touch')
         s = np.array([min_jerk(i / self._n(T)) for i in range(1, self._n(T) + 1)])[:, None]
         self._add(e + s * (c1 - e))
 
@@ -1164,14 +1195,25 @@ class SmoothTwoFinger(TwoFinger):
             self.flush()
             return super().play_tool(p_fn, R_fn, T, jaw_fn, w_rot, tool_fn)
         self._budget(T)
-        e, n, worst, S = self._end(), self._n(T), 0.0, []
+        e, n, worst, S, held_back = self._end(), self._n(T), 0.0, [], 0
         a, tool = e[:C.N], self._tool(e[C.N])
         for i in range(1, n + 1):
             s = T * i / n
-            a, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot,
+            b, ep, _ = self._ik(p_fn(s), R_fn(s), a, tool if tool_fn is None else tool_fn(s), w_rot=w_rot,
                                 drift=DRIFT * self._arm.ctrl_dt * np.sin(np.pi * i / n) ** 2)
+            if self._arm.may_go(a, b):
+                far = float(np.abs(b - a).max())
+                if self._arm.free and far > SELF_JUMP:            # the arm folds over to another shape: straight there, step by step (a curve through such a jump swings out)
+                    m_ = int(np.ceil(far / 0.02))
+                    S += [np.r_[a + min_jerk(k_ / m_) * (b - a), e[C.N]] for k_ in range(1, m_)]
+                a = b
+            else:                                               # it would press on its own links: it stands until the path leads away again
+                held_back += 1
+                ep = float(np.linalg.norm(np.asarray(p_fn(s), float) - self._fk(a, tool if tool_fn is None else tool_fn(s))[0]))
             worst = max(worst, ep)
             S.append(np.r_[a, e[C.N]])
+        if held_back:
+            self.log('held_back', ticks=held_back, worst_mm=round(1000 * worst, 1))
         self._add(np.array(S))
         return worst
 
