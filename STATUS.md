@@ -1,6 +1,11 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-29 07:55 UTC: soldering arm, drift in the air (owner's request "Fix drift in the air", IN PROGRESS)
+- Fault: camera blind for seconds, iron lifted: the believed place runs away (8 cm on panel 24), the arm follows and jumps back at 0.8 m/s. A first fix looked good on two moments I had picked and failed the fair check (28 flashes of 4.5 s at fixed times).
+- Main cause: the observer that serves soldering forgets within 0.3 s; its tilt, speed and sensor offsets are too jittery to start a blind stretch from. New: `reckon.py`, a calm Kalman filter beside it that takes over while the camera is blind (recorded readings: 2.8 mm wrong after 2 s, 5.5 after 4 s; frozen arm 9.8 and 21.0 in its runs).
+- Code so far: a working copy in `docs/research/mobile-solder-2026-12-28/dev_drift/` (the released files beside it are unchanged). Next: whole practice panels, the 28 flashes, then freeze, predictions, ONE test on panels 25-28 against the arm of commit 27136c01. Details: `docs/work-log.md`, "soldering arm: drift in the air".
+
 ## 2026-12-29 06:55 UTC: soldering arm, a hard knock during a flash repaired (owner's request, simulation)
 - Request: "Fix knock during flash". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "A hard knock during a flash". Arm: `arm3.py` (commit 27136c01). The arm now keeps account of how unsure it is, direction by direction, and lifts the iron or waits accordingly.
 - [M] New panels 21-24, once, old and new arm, same knocks, all four predictions held. **A flash at every knock: iron on the metal more than 5 mm beside the seam after 0 of 90 knocks (old arm 8), largest error 4.7 mm (18.8), 16 of 16 seams, 100.00 % (99.99 %).** Usual harsh light: 100.00 % (99.90 %), largest 3.8 mm (5.8).
