@@ -83,3 +83,7 @@ Realistic force noise for the Franka (the other two have no such model). Scenes 
 5. The force noise is modelled after a real Franka in size, but its course over time is assumed. The robot's shape and joint angles are exact. Nothing breaks. No real robot was used.
 6. Slot: the pushes on the table (96 N in 72348) are fixed in the robot layer (a99e63ff, d369f459): 300 scenes, worst 41 N, before 187 N; detours now come from above (79891 solved).
    Open: in pour 75644 (1 of 300) the wrist presses on the table with 134 N while the cup is turned, with and without these fixes.
+
+## Taken up (2026-12-29, reported by the library session, not re-run here)
+The patch is in the main library as **v7.2** (branch claude/upbeat-cray-58zfyl, b51539c3, `v72/CHANGES.md` there) with two corrections. Use v7.2, not this patch. Identical: SO-101 750/750, UR5e 70/70; Franka on 160 new scenes 136 -> 159.
+Two faults of ours, corrected there, **still in `lib_changed8` here**: (1) change 11 inside an open box turns the grip 90 deg and a finger pushes the wall (slidebox 33/40 instead of 39); (2) `grip_limit` stays at 6 N after a dish for slide, turn and move_along.

@@ -6212,3 +6212,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **Detour** (owner: "Fix the detour"; PLAN amendment 21). `twofinger.py` (`OVER`, `_sweep`, `_over`, `_across`), `sweeps.py`, `self_stress.py`, `push_force.py` (detours), `gate_over.sh`. Gate H33 (d369f459, `bash embodiments/gate_over.sh results/over/new`; a99e63ff from a worktree on the 60 scenes with a detour, `results/over/a99e63ff`): slot 296/300, pour 299/300, 14 tasks 140/140. (b) fails: pour 75644, 134 N, old code 113 N.
   Slip: swapped arguments, 264 runs on scenes 705-840, outside the agreed range, none reserved; the tools now refuse them. Falsified: see amendment 21. Seeds: slot and pour 75400-699, 7T380-389, 78780-789, random moves 21-24.
+
+- The library session reports the patch taken up as v7.2 with two corrections (change 11 in open boxes; `grip_limit` left over after a dish). Noted in HANDOVER.md, not re-run here.
