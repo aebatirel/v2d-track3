@@ -148,17 +148,53 @@ Predictions, written down before tuning:
 lamp moves in the picture when the camera moves. After touching down the arm also checks whether the groove goes on behind the tip, and slides back along it. In short runs of the first ten seconds with other lamp positions on panels 1-4, the arm as tested began late in 3 of 28 (62, 67, 146 mm);
 with the repair all of the 20 repeated cases begin within 1 mm, except that one was 16 mm late before the check behind the tip was added, and is exact with it.
 
-**The repaired arm, once, on new panels 17-20** (code of commit d45c7180, `results/light/test2_arm3/`). Prediction, written before: 16 of 16 seams, at least 99 % soldered. **Held: 16 of 16, 99.88 % of 13.7 m**, error 0.23 / 0.94 / 19.3 mm, 169 pauses (240 s in four panels). The pressed iron is more than
+**The repaired arm, once, on new panels 17-20** (code of commit d45c7180, `results/light/test2_arm3/`). Prediction, written before: 16 of 16 seams, at least 99 % soldered. **Held: 16 of 16, 99.88 % of 13.7 m**, error 0.23 / 0.91 / 11.5 mm, 169 pauses (240 s in four panels). The pressed iron is more than
 1 mm beside the seam for 39 of 860 s, more than 5 mm for 2.7 s. The largest error, 19 mm on panel 19, comes from a hard knock in the middle of a flash: the arm stops, but with the camera blind and everything shaking it believes itself up to 23 mm away for some two seconds and drags the iron over the metal for a moment.
 Then it recognises its place, goes back and solders the spot. On the practice panels and panel 13 the repaired arm finished 20 of 20 seams (99.91 %); those were known, so that is no test. The runs without one sense were not repeated with the repaired arm.
 
-**What stays open**
+*Corrected 2026-12-29: the first version of this paragraph said 0.94 and 19.3 mm. The scoring had also counted moments when a knock compressed the iron's spring in the air (next section). The largest error on panel 19 is 7.7 mm; the 11.5 mm belong to panel 18, where the arm soldered past the end of a seam.*
+
+**What stays open** (as of 2026-12-28; the knock in a flash is the next section)
 - Light, sparks, smoke, laser readings and the shake of the cart are my assumptions, not measured in a workshop. A real test would start with recording a camera and a laser sensor next to a welder.
 - Heat, solder flow and the quality of the joint are not simulated. A pause cools the joint; whether 6 mm of going back is enough to melt it again must be tried on real metal.
 - The camera is the only sense that sees farther than 12 mm. The laser carries the arm through a flash, not through a whole panel.
-- A hard knock during a flash still throws the arm off its place for a few seconds (above). Solder that ends up beside the seam is not wiped away.
+- Solder that ends up beside the seam is not wiped away.
 - After a pause the iron lands 1-1.5 mm beside the seam about one time in five (practice panels).
 - It costs time: about 290 s a panel instead of 200 s, of which 45-60 s are pauses.
+
+## A hard knock during a flash (2026-12-29)
+
+**The weakness.** The camera is blind and the foot swings at up to 70 mm/s five times a second. The arm stopped, but touched down again while it was wrong about its place.
+
+**What was wrong**, found on practice panels 1-4 with a knock every five seconds, each inside a flash (`results/light/knock_dev/`):
+1. *Speed.* When the arm found its place again it set its speed to the cart's usual one. The foot was still swinging, so the believed place ran away again, several times in a row. (My own repair of 28 December.) Now the speed stays as the motion sensor has it, corrected by how far the arm had drifted.
+2. *Laser.* Solder already laid stands 0.4 mm out of the metal. In the noise of a flash it passed for metal and tilted the believed panel by up to 9 mrad, which the motion sensor then takes for a push. Now readings along the seam do not count for the plane.
+3. *False certainty.* The laser ring sees where the arm is across the groove, not along it. The arm counted that as "seen", soldered on, and slid up to 7 mm along the seam. On a curve that is beside it.
+4. The iron hovered 2.5 mm over the metal instead of 7, because its spring travel was forgotten. Now it is about 8 mm.
+
+**The main change: the arm keeps account of how unsure it is, direction by direction** (`Trust` in `arm3.py`). The uncertainty grows while nothing is seen, faster when shaken. The laser takes it away only across the groove, a picture in both directions. The iron goes up when it may be more than 1.1 mm (one sigma) beside the line or 3 mm along it, and
+comes down only below 0.6 mm. The numbers in it are measured on the practice panels: predicted drift after 1 s without camera 2.5 mm, measured 2.4. My first numbers were guesses, ten times too small for a knock; the believed place ran away by up to 58 mm.
+
+**The test, once, on new panels 21-24** (`bash test_knock.sh <old arm> <out dir>`, 16 runs, arm as in commit 27136c01, old arm = commit d45c7180, `results/light/test3_knock/`). Same panels, same knocks and flashes, same scoring for both:
+
+| | Seams finished | Length soldered | Tip error median / 95 % / largest | Iron on the metal over 5 mm beside the seam after a knock | Iron on the metal over 1 mm / over 3 mm beside the seam | Pauses per panel |
+|---|---|---|---|---|---|---|
+| **A flash at every knock** (90 knocks), new arm | 16 of 16 | 100.00 % | 0.23 / 0.85 / 4.7 mm | **0 of 90** | 26 s / 0.6 s | 89 s |
+| old arm | 16 of 16 | 99.99 % | 0.24 / 1.09 / 18.8 mm | **8 of 90** | 48 s / 6.8 s | 68 s |
+| Usual harsh light, both arms | running (06:15 UTC) | | | | | |
+
+Predictions, written before the test: P1 (16 of 16, at least 99.5 %) **held**. P2 (over 5 mm at no more than 2 % of the knocks, and a third of the old arm's time over 3 mm) **held**. P3 (usual light no worse) is still running. P4 (no more than 110 s of pauses a panel) **held**: 89 s.
+The old arm soldered the whole length too, because it goes back over a spot. What the change removes is heat and solder beside the seam.
+
+`film4.py` shows both arms side by side at the same knock, with the place where the arm believes its iron to be; the four knocks in it are the old arm's worst, not typical ones.
+
+**A fault in the scoring, found on the way.** Until 2026-12-29 the iron counted as pressed whenever its spring was compressed; a hard knock does that in the air too (about 0.4 % of the time). Now the tip must also be within 1.2 mm of the metal. `rescore.py` scores old runs again (`results/light/rescored/`): no soldered length changes by more
+than 0.02 %, only largest errors shrink. The table of panels 13-16 above still shows the old scoring.
+
+**What stays open**
+- In a flash of some 4 s on panel 24 the believed place ran 8 cm away while the iron was up. The arm followed it through the air, 7-8 mm over the panel, and jumped back when the camera saw again. No solder went astray, but a real arm must not do that. Idea, untested: above about 1 cm of uncertainty stand still over the cart, and come back slowly.
+- The arm sometimes solders up to 1 cm past the end of a seam (panel 18, 28 December).
+- "A flash at every knock" is made up to be hard. How often it happens in a workshop, and how strong knocks are, I do not know.
 
 ## Run it
 ```bash
@@ -170,6 +206,8 @@ FILM=film2.py bash film.sh <out dir>/9 9 film.mp4
 bash runs.sh <out dir> "17 18 19 20" --shake 1 --arm 3 --light 1 --save_views      # harsh light; --off laser,imu,pause and --blind 40 10 take senses away
 bash test_light.sh <out dir>                       # all 18 runs on panels 13-16, about 72 minutes
 FILM=film3.py bash film.sh <out dir>/17 17 film.mp4
+bash test_knock.sh <folder with the old arm> <out dir>       # old and new arm, panels 21-24, 16 runs, about 55 minutes
+bash film4.sh <out dir>/old_f <out dir>/new_f film.mp4 "23:187.3 23:244.4"      # both arms side by side at these knocks
 python3 stats.py <out dir>/9                       # shake beside error; after_knock.py: what a knock does
 python3 bench.py 1 40                              # arm 2 without camera, in seconds: for development only
 python3 check_map.py                               # is the drawn seam where the scoring thinks it is
