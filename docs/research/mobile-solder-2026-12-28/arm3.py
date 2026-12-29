@@ -369,8 +369,11 @@ class ArmController3(ArmController2):
             self.ow[2] += (self.usualw - self.ow[2]) * dt / .30
         if self.pl is not None:                                        # height and tilt: known from the laser or the depth picture; without both the arm stands as it usually does, since the cart has its wheels on the floor
             self.usualpl = self.pl.copy() if self.usualpl is None else self.usualpl
-            if self.t - max(self.eye.t_depth, self.t_laser) < .12:
+            if self.t - self.eye.t_depth < .12:
                 self.usualpl = self.usualpl + (self.pl - self.usualpl) * dt / 3.0
+            elif self.t - self.t_laser < .12:                          # the laser alone holds the height well, the tilt less: that goes back slowly to the usual one, turning about the tip
+                u = (self.usualpl[1:] - self.pl[1:]) * dt / .80
+                self.pl = self.pl + np.r_[-u @ self.tipB[:2], u]
             else:
                 self.pl = self.pl + (self.usualpl - self.pl) * dt / .40
                 self.vz -= self.vz * dt / .15
@@ -412,8 +415,12 @@ class ArmController3(ArmController2):
         near = ok & (np.abs(z) < .006)
         if near.sum() < 25:
             return
-        flat = near & (np.abs(z - np.median(z[near])) < .0003)
-        if flat.sum() < 20:
+        # Flat metal only. Solder already laid stands out by 0.4 mm over a good part of the ring; once the belief leans a little towards it, it passes for metal and pulls the plane further over, up to 9 mrad (measured),
+        # which the motion sensor then takes for 9 cm/s2. The arm knows where it has soldered: readings along the seam do not count here.
+        seam = self._seam_near(self.pose[:2] + P[:, :2] @ rot(self.pose[2]).T)
+        plain = near & ~seam if (near & ~seam).sum() >= 15 else near
+        flat = plain & (np.abs(z - np.median(z[plain])) < .0003)
+        if flat.sum() < 15:
             return
         A = np.c_[np.ones(flat.sum()), P[flat, :2] - p[:2]]
         e = np.linalg.lstsq(A, z[flat], rcond=None)[0]                  # height and two slopes against the belief, at the tip
@@ -474,6 +481,14 @@ class ArmController3(ArmController2):
         sure = self.t - self.eye.t_ok < .3 or (self.t - self.t_cross < .02 and self.t - self.eye.t_ok < 2.0)
         if use.any() and sure and self.shake < self.JOLT:                  # drawn only while the arm is sure of its place
             self.eye.ring(X[use], deep[use].astype(np.float32))
+
+    def _seam_near(self, X, r=.0045):
+        """Which points lie on the seam being worked on, soldered or not."""
+        if len(self.path) < 3:
+            return np.zeros(len(X), bool)
+        i = self._at(self.s)
+        L = np.array(self.path[max(0, i - 16):i + 14])
+        return (np.linalg.norm(X[:, None] - L[None], axis=2).min(1) < r)
 
     # ---- how well it goes
     def _at(self, s):
