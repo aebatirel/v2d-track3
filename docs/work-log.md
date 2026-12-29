@@ -6947,3 +6947,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   - P4: the price: the new arm pauses longer, at most 110 s a panel with a flash around every knock.
 - 05:46 UTC: practice panels 1-4 in the usual light, new arm: **16 of 16, 100.00 % of 14.0 m**, 0.22 / 0.78 / 4.6 mm, 172 pauses, 274 s. Old arm on the same panels: 99.91 %, 0.23 / 0.82 / 9.5 mm, 163 pauses, 237 s. Condition met.
 - 05:46 UTC: test on panels 21-24 started, code c5c00d1c (arm3.py of 27136c01), 16 runs, `bash test_knock.sh <old28> <scratch>/li/t21`, 4 CPUs of the cloud container, about an hour, no cost.
+- 06:00 UTC: test, new arm with a flash around every knock, panels 21-24: **16 of 16 seams, 100.00 % of 14.0 m**, 0.23 / 0.85 / 4.7 mm; 90 knocks, worst 3.4 mm on the metal, none over 5 mm; 165 pauses, 355 s (89 s a panel). P1 holds. The other three groups are running.
+- Seen in the test, not repaired (the arm is frozen): panel 24 at 153-157 s, a flash of some 4 s: with the iron up the believed place ran 80 mm away, the arm followed it through the air 7-8 mm over the panel and jumped back when the camera saw again (16 m/s2 at its foot). No solder went astray, but a real arm should not do that.
+  Idea, untested: above about 1 cm of uncertainty stop following the belief, stand still over the cart, and come back slowly.
