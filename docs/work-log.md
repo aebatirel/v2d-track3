@@ -6938,3 +6938,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
   with the place where the arm believes its iron to be.
 - 05:22 UTC: message from the session on other arms (information only, nothing done with it): Franka library changes are ready as a patch onto v7.1, branch `claude/embodiments-ur5e` at 6857cec5, `docs/research/embodiments-2026-12-24/handover/HANDOVER.md`. By its own account SO-101 140/140 and
   UR5e 70/70 runs unchanged, Franka 76/80 instead of 65/80. It also reports that v7.1 fails some library-5 programs on the SO-101 (driverstand, ring_stacker 0/10; bottle 4/10; hob 6/10). Not checked here. Whether to take the patch is the owner's decision.
+- 05:33 UTC: result, practice panels 1-4 whole, flash around every knock (94 knocks), code of 27136c01: **16 of 16 seams, 99.98 % of 14.0 m**, on the metal 0.23 / 0.85 / 5.3 mm, more than 5 mm at 1 of 94 knocks; 175 pauses, 373 s (93 s a panel; without extra flashes 60 s so far).
+- 05:35 UTC: **test plan and predictions, written before any run on panels 21-24.** `bash test_knock.sh <old> <out>`: arm of 28 December (`arm3.py` of d45c7180) and the new one, same panels, same knocks, same corrected scoring; each with a flash around every knock and in the usual harsh light; 16 runs, once.
+  It starts only if practice panels 1-4 in the usual light are no worse than with the old arm (16 of 16; 99.91 %). `arm3.py` stays as in 27136c01.
+  - P1: new arm, flash around every knock: 16 of 16 seams (over 95 %), at least 99.5 % soldered.
+  - P2: the iron is on the metal more than 5 mm beside the seam within 4 s of at most 2 % of the knocks; the time more than 3 mm beside the seam is at most a third of the old arm's.
+  - P3: usual light: new arm 16 of 16, at least 99.5 %, 95 % error at most 1.0 mm: no worse than the old arm by more than 0.2 % of the length.
+  - P4: the price: the new arm pauses longer, at most 110 s a panel with a flash around every knock.
