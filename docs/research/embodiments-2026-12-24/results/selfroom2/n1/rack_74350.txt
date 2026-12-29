@@ -1,0 +1,10 @@
+{"task": "rack", "seed": 74350, "ok": true, "failure": null, "error": null, "peak": 36.4, "peak50": 15.9, "over20_s": 0.01, "self_n": 0, "self_mm": 21.6, "top": [[30.19, 36, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74351, "ok": true, "failure": null, "error": null, "peak": 26.6, "peak50": 13.8, "over20_s": 0.02, "self_n": 0, "self_mm": 21.6, "top": [[30.48, 26, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74352, "ok": true, "failure": null, "error": null, "peak": 26.6, "peak50": 14.4, "over20_s": 0.01, "self_n": 0, "self_mm": 21.3, "top": [[28.15, 26, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74353, "ok": true, "failure": null, "error": null, "peak": 47.8, "peak50": 21.8, "over20_s": 0.02, "self_n": 0, "self_mm": 21.3, "top": [[32.98, 47, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74354, "ok": true, "failure": null, "error": null, "peak": 38.3, "peak50": 14.3, "over20_s": 0.01, "self_n": 0, "self_mm": 21.3, "top": [[30.15, 38, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74355, "ok": true, "failure": null, "error": null, "peak": 20.3, "peak50": 9.2, "over20_s": 0.01, "self_n": 0, "self_mm": 21.3, "top": [[32.02, 20, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74356, "ok": false, "failure": "perception", "error": null, "peak": 0.0, "peak50": 0.0, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "top": []}
+{"task": "rack", "seed": 74357, "ok": true, "failure": null, "error": null, "peak": 34.0, "peak50": 14.2, "over20_s": 0.02, "self_n": 0, "self_mm": 21.3, "top": [[29.97, 33, "left_finger-plate", "lean:brim"]]}
+{"task": "rack", "seed": 74358, "ok": true, "failure": null, "error": null, "peak": 52.2, "peak50": 15.8, "over20_s": 0.03, "self_n": 0, "self_mm": 21.3, "top": [[22.45, 52, "left_finger-rack", "leaning:"], [37.45, 32, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74359, "ok": true, "failure": null, "error": null, "peak": 53.3, "peak50": 23.9, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "top": [[40.18, 53, "left_finger-plate", "put:"]]}

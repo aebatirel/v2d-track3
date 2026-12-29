@@ -1,0 +1,10 @@
+{"task": "rack", "seed": 74340, "ok": true, "failure": null, "error": null, "peak": 12.5, "peak50": 12.2, "over20_s": 0.0, "self_n": 0, "self_mm": 21.5, "top": []}
+{"task": "rack", "seed": 74341, "ok": true, "failure": null, "error": null, "peak": 28.3, "peak50": 19.3, "over20_s": 0.06, "self_n": 0, "self_mm": 21.3, "top": [[33.64, 28, "right_finger-plate", "lean:brim"], [29.69, 25, "left_finger-rack", "push_until:"]]}
+{"task": "rack", "seed": 74342, "ok": true, "failure": null, "error": null, "peak": 36.7, "peak50": 20.3, "over20_s": 0.07, "self_n": 0, "self_mm": 21.6, "top": [[33.79, 36, "right_finger-plate", "put:"], [26.01, 30, "left_finger-rack", "push_until:"]]}
+{"task": "rack", "seed": 74343, "ok": true, "failure": null, "error": null, "peak": 30.9, "peak50": 15.8, "over20_s": 0.02, "self_n": 0, "self_mm": 21.3, "top": [[31.72, 30, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74344, "ok": true, "failure": null, "error": null, "peak": 25.3, "peak50": 17.2, "over20_s": 0.02, "self_n": 0, "self_mm": 21.6, "top": [[29.86, 25, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74345, "ok": true, "failure": null, "error": null, "peak": 21.9, "peak50": 13.1, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[28.32, 21, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74346, "ok": true, "failure": null, "error": null, "peak": 19.0, "peak50": 12.1, "over20_s": 0.0, "self_n": 0, "self_mm": 21.3, "top": []}
+{"task": "rack", "seed": 74347, "ok": true, "failure": null, "error": null, "peak": 41.7, "peak50": 20.0, "over20_s": 0.01, "self_n": 0, "self_mm": 21.5, "top": [[31.99, 41, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74348, "ok": true, "failure": null, "error": null, "peak": 58.3, "peak50": 21.4, "over20_s": 0.04, "self_n": 0, "self_mm": 21.6, "top": [[22.98, 58, "left_finger-rack", "leaning:"], [38.38, 38, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74349, "ok": true, "failure": null, "error": null, "peak": 75.0, "peak50": 28.0, "over20_s": 0.02, "self_n": 0, "self_mm": 21.6, "top": [[33.53, 74, "right_finger-plate", "put:"]]}
