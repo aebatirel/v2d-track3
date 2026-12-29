@@ -871,3 +871,10 @@ slidebox 99, chest 98, bottle 100 of 100. A retry was at work in 11 of the 300 s
 - The option allows 180 s per scene, off 60 s. No v7.1 failure with the option off ended at the 60 s limit, so the longer time alone explains none of the cured scenes.
 - The fresh scenes +700..799 are used up. The gaps above are not fixed; a next version needs new scenes.
 - The clip shows three scenes picked because the retry worked (89770, 89750, 84728).
+
+## Library v7.2: the Franka patch, checked and taken with two corrections (2026-12-29)
+**v7.2 = v7.1 + the changes of the embodiments session for the Franka + two corrections made here.** On the SO-101 and the UR5e it is the same as v7.1 in every event of every run compared (300 and 70). On the Franka, 160 new scenes of 8 tasks: v7.1 136, **v7.2 159**, none lost; nearly all of it the plate rack (1 to 19 of 20) and pouring (15 to 20).
+- The patch as delivered passed the rule written before the runs, but that rule missed a loss: on the slidebox, a task the other session had never run on the Franka, it solved 33 of 40 where v7.1 solves 39. Its rule for the hand's room outweighed v7's own rule for a part in an open box. Repaired: 39 of 40.
+- Second correction: the gentle grip for dishes stayed on for the next knob, drawer or lid. It changed no result here.
+- Not repaired, older than the patch: `fold` assumes a five-joint arm and ends some box-lid scenes on the Franka with an error; the toybox program does not find its parts there (0 of 10).
+- Table, limits: `v72/CHANGES.md`. How it was run: `v72/check/README.md`. Records: `results/v72/`. The Franka's robot layer is on branch `claude/embodiments-ur5e`; it is not in this folder. Simulation only.

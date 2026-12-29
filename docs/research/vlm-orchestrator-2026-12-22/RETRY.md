@@ -10,6 +10,7 @@ python3 run_trials10.py --lib v71 --retry 3 --check checks/chest.py --task <task
 - `--check file`: the goal as the camera sees it, `check(r, scene, first_scene)` returning None (done), a label, or (label, part). Without it only failures that the program reports itself, and parts that
   are not where they were put, are noticed.
 - `--lib v71`: library v7.1. Leave it out for the frozen v7.
+- `--lib v72`: library v7.2, the newest (`v72/CHANGES.md`). The same as v7.1 on the SO-101 and the UR5e; needed for a Franka.
 
 ## Two ways to use it
 1. **An unchanged program** (`keep_going.py`). After a failure the robot puts down what it holds, folds away and takes a new photo. Steps whose result still holds are kept and not done again. An action that

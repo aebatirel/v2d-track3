@@ -1,7 +1,7 @@
 # Library v7.2: what changed against v7.1 (frozen in v71/)
 
 v7.1 plus the changes the Franka needs, made by the embodiments session (`claude/embodiments-ur5e`, `handover/onto-v7.1.patch`, commit 84bcbe93), plus two corrections made here (rows "here"). Use it with `--lib v72` in `run_trials10.py`.
-**On the SO-101 and the UR5e nothing changes**: every new step first asks whether the robot offers the call it needs. On those two, v7.1 and v7.2 are the same in every event of every run (@@SAME@@).
+**On the SO-101 and the UR5e nothing changes**: every new step first asks whether the robot offers the call it needs. On those two, v7.1 and v7.2 are the same in every event of every run (SO-101 300 of 300 gate runs, UR5e 70 of 70).
 
 | Change | What | Works when the robot offers |
 |---|---|---|
@@ -21,10 +21,10 @@ What each call must do: `CONTRACT.md` on that branch, last section. The Franka's
 ## Measured (simulation, `results/v72/`, how: `v72/check/README.md`)
 | | v7.1 | patch as delivered | v7.2 |
 |---|---|---|---|
-| SO-101, 15 tasks x 20 gate scenes | 300 of 300 | same in every event | @@SO@@ |
+| SO-101, 15 tasks x 20 gate scenes | 300 of 300 | same in every event | **same in every event** |
 | SO-101, 15 tasks x 20 scenes never used before | 292 of 300 | same in every event | not run again |
 | SO-101, Gemma's six programs with the retry on, 150 scenes | 147 | same in every event | not run again |
-| UR5e, 14 tasks x 5 new scenes | 55 of 70 | same in every event | @@UR@@ |
+| UR5e, 14 tasks x 5 new scenes | 55 of 70 | same in every event | **same in every event** |
 | **Franka, 8 tasks x 20 new scenes**, with force noise | **136 of 160** | 159 | **159** |
 | of these: rack / pour | 1 / 15 of 20 | 19 / 20 | 19 / 20 |
 | hardest push in them | 114 N | 67 N | 70 N |

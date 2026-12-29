@@ -1,12 +1,19 @@
 # Status (2026-10-21, evening; times TRT = UTC+3)
 
 
+## 2026-12-29 15:44 UTC: Franka patch checked, taken as library v7.2 with two corrections (owner's request, simulation)
+- Request: "Check Franka patch" (and add it if it passes). `docs/research/vlm-orchestrator-2026-12-22/v72/`, use with `--lib v72`; v7.1 stays frozen. Changes, table, limits: `v72/CHANGES.md`; report: `results/README.md`, last section.
+- [M] SO-101 300 of 300 and UR5e 70 of 70 runs the same as v7.1, event for event. **Franka, 160 new scenes: 136 -> 159, none lost** (rack 1 -> 19 of 20, pour 15 -> 20).
+- **The patch as delivered passed my rule but made the slidebox worse on the Franka (33 of 40, v7.1 39).** Found on tasks the rule did not cover; cause found and repaired (39 of 40).
+- Open: `fold` in the library assumes five arm joints and crashes some box-lid scenes on the Franka (also v7.1); toybox 0 of 10 there; stove 8 of 10 (v7.1 9). SO-101 and UR5e not checked for an arm touching itself.
+- Waiting for the owner: go-ahead for milestone 10. Nothing is running, nothing is rented.
+
 ## 2026-12-29 11:56 UTC: soldering arm, drift in the air repaired (owner's request, simulation)
 - Request: "Fix drift in the air". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "Drift in the air". Arm: `arm3.py` + `reckon.py` (commit 846412b8). A second, calm estimate of the arm's place runs beside the first and takes over while the camera is blind; the arm comes back at 8 cm/s at most.
 - [M] New panels 25-28, once, old and new arm, 24 runs. **Lifted iron more than 1 cm astray: 4 of 516 pauses (old arm 22 of 540), worst 15 mm (74), fastest in the air 0.17 m/s (0.80).** 48 of 48 seams, 99.96-100.00 % soldered, 61-74 s of pauses a panel (73-95).
 - **One of five predictions failed in part:** belief after 2 s blind is 58 % of the old arm's error, not 50 % (3.3 against 5.7 mm). Two others held with nothing to spare (4 strays with 4 allowed; largest error on the metal 5.4 mm with 5.5 allowed, old arm 4.1 in the same condition).
 - Open: about 1 cm off after 3-4 s blind; a spot soldered 1.5-2 mm beside the seam in a flash is not redone; a violent runaway at the end of a panel, seen once in 26 practice runs, repaired and not seen in the 20 runs since. Light, laser, knocks are assumptions; heat and solder flow are not simulated.
-- Waiting for the owner: whether to check and take the Franka patch of the other session (branch `claude/embodiments-ur5e`); go-ahead for milestone 10. Nothing is rented.
+- Waiting for the owner: go-ahead for milestone 10. Nothing is rented.
 
 ## 2026-12-29 06:55 UTC: soldering arm, a hard knock during a flash repaired (owner's request, simulation)
 - Request: "Fix knock during flash". Report: `docs/research/mobile-solder-2026-12-28/README.md`, "A hard knock during a flash". Arm: `arm3.py` (commit 27136c01). The arm now keeps account of how unsure it is, direction by direction, and lifts the iron or waits accordingly.
