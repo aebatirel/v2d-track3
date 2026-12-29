@@ -7022,3 +7022,4 @@ Weakest: P4 (99.85 %, and 3 mm) and P5 (one event in 26 runs before the repair; 
   Why the ratio of P1 was wrong: I took it from the practice panels, where the old arm was at 11.1 mm. It varies much from panel to panel; the new arm hardly does (2.5 and 3.3 mm).
   Film: `film5.sh`, moments 27:162.8 (knock), 25:175.1 (long), 28:145.2 (long) = the old arm's two largest strays and the new arm's largest.
 
+- 12:07 UTC: film `drift_air.mp4` (43 s, `bash film5.sh <old> <new> drift_air.mp4 "27:162.8 25:175.1 28:145.2" 3`, panel 27 from the knock runs, 25 and 28 from the long-flash runs) looked at and sent to the owner; not in git. Request "Fix drift in the air" done. Nothing is running, nothing is rented.
