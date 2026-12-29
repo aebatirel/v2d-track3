@@ -1,0 +1,319 @@
+{
+ "new_long": {
+  "panels": [
+   1,
+   22,
+   24,
+   3
+  ],
+  "seams": "16/16",
+  "faults": [],
+  "soldered": 99.896,
+  "belief_rms_worst_n": {
+   "0.5": [
+    0.77,
+    4.0,
+    235
+   ],
+   "1": [
+    1.34,
+    4.7,
+    119
+   ],
+   "2": [
+    2.46,
+    4.5,
+    35
+   ],
+   "3": [
+    4.92,
+    8.6,
+    10
+   ],
+   "4": [
+    8.02,
+    14.3,
+    4
+   ]
+  },
+  "longest_blind_s": 5.4,
+  "pauses": 186,
+  "stray_median": 2.8,
+  "stray_worst": 9.9,
+  "stray_over_1cm": 0,
+  "stray_over_2cm": 0,
+  "fastest_mm_s": 165,
+  "foot_m_s2": 6.9,
+  "metal_median": 0.24,
+  "metal_p95": 0.89,
+  "metal_worst": 4.3,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   7.8,
+   281.7,
+   0.4
+  ],
+  "beside_s": {
+   "2": 2.6,
+   "3": 0.42,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 73.9
+ },
+ "old_long": {
+  "panels": [
+   1,
+   22,
+   24,
+   3
+  ],
+  "seams": "16/16",
+  "faults": [],
+  "soldered": 99.957,
+  "belief_rms_worst_n": {
+   "0.5": [
+    1.83,
+    9.1,
+    241
+   ],
+   "1": [
+    4.13,
+    18.0,
+    123
+   ],
+   "2": [
+    11.06,
+    43.8,
+    30
+   ],
+   "3": [
+    32.77,
+    91.8,
+    9
+   ],
+   "4": [
+    22.27,
+    31.1,
+    2
+   ]
+  },
+  "longest_blind_s": 4.9,
+  "pauses": 184,
+  "stray_median": 3.0,
+  "stray_worst": 94.0,
+  "stray_over_1cm": 13,
+  "stray_over_2cm": 4,
+  "fastest_mm_s": 716,
+  "foot_m_s2": 13.5,
+  "metal_median": 0.23,
+  "metal_p95": 0.85,
+  "metal_worst": 3.8,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   5.8,
+   273.1,
+   0.5
+  ],
+  "beside_s": {
+   "2": 3.06,
+   "3": 0.56,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 98.5
+ },
+ "new_knock": {
+  "panels": [
+   22,
+   24,
+   3
+  ],
+  "seams": "12/12",
+  "faults": [],
+  "soldered": 99.986,
+  "belief_rms_worst_n": {
+   "0.5": [
+    0.73,
+    2.6,
+    237
+   ],
+   "1": [
+    1.12,
+    2.5,
+    108
+   ],
+   "2": [
+    3.09,
+    7.5,
+    13
+   ],
+   "3": [
+    4.89,
+    9.5,
+    4
+   ]
+  },
+  "longest_blind_s": 3.6,
+  "pauses": 122,
+  "stray_median": 2.8,
+  "stray_worst": 10.8,
+  "stray_over_1cm": 2,
+  "stray_over_2cm": 0,
+  "fastest_mm_s": 167,
+  "foot_m_s2": 6.6,
+  "metal_median": 0.23,
+  "metal_p95": 0.77,
+  "metal_worst": 4.4,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   3.5,
+   282.6,
+   0.3
+  ],
+  "beside_s": {
+   "2": 1.1,
+   "3": 0.1,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 65.4
+ },
+ "old_knock": {
+  "panels": [
+   22,
+   24,
+   3
+  ],
+  "seams": "12/12",
+  "faults": [],
+  "soldered": 100.0,
+  "belief_rms_worst_n": {
+   "0.5": [
+    1.59,
+    12.2,
+    234
+   ],
+   "1": [
+    3.5,
+    18.7,
+    103
+   ],
+   "2": [
+    11.09,
+    43.6,
+    27
+   ],
+   "3": [
+    35.64,
+    74.8,
+    5
+   ]
+  },
+  "longest_blind_s": 3.6,
+  "pauses": 122,
+  "stray_median": 4.3,
+  "stray_worst": 83.5,
+  "stray_over_1cm": 10,
+  "stray_over_2cm": 4,
+  "fastest_mm_s": 838,
+  "foot_m_s2": 16.0,
+  "metal_median": 0.23,
+  "metal_p95": 0.8,
+  "metal_worst": 4.7,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   19.6,
+   281.6,
+   0.4
+  ],
+  "beside_s": {
+   "2": 2.96,
+   "3": 0.5,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 92.7
+ },
+ "new_usual": {
+  "panels": [
+   2
+  ],
+  "seams": "4/4",
+  "faults": [],
+  "soldered": 100.0,
+  "belief_rms_worst_n": {
+   "0.5": [
+    0.63,
+    1.5,
+    23
+   ],
+   "1": [
+    1.36,
+    2.6,
+    11
+   ]
+  },
+  "longest_blind_s": 1.6,
+  "pauses": 37,
+  "stray_median": 2.6,
+  "stray_worst": 4.3,
+  "stray_over_1cm": 0,
+  "stray_over_2cm": 0,
+  "fastest_mm_s": 149,
+  "foot_m_s2": 3.6,
+  "metal_median": 0.22,
+  "metal_p95": 0.69,
+  "metal_worst": 4.3,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   2.8,
+   280.6,
+   0.3
+  ],
+  "beside_s": {
+   "2": 0.76,
+   "3": 0.1,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 52.7
+ },
+ "old_usual": {
+  "panels": [
+   2
+  ],
+  "seams": "4/4",
+  "faults": [],
+  "soldered": 100.0,
+  "belief_rms_worst_n": {
+   "0.5": [
+    1.54,
+    4.7,
+    27
+   ],
+   "1": [
+    1.9,
+    3.5,
+    11
+   ],
+   "2": [
+    5.48,
+    7.7,
+    2
+   ]
+  },
+  "longest_blind_s": 2.5,
+  "pauses": 38,
+  "stray_median": 2.9,
+  "stray_worst": 8.7,
+  "stray_over_1cm": 0,
+  "stray_over_2cm": 0,
+  "fastest_mm_s": 139,
+  "foot_m_s2": 4.7,
+  "metal_median": 0.21,
+  "metal_p95": 0.72,
+  "metal_worst": 3.5,
+  "after_work_belief_mm_iron_mm_s_foot_m_s2": [
+   3.1,
+   276.0,
+   0.4
+  ],
+  "beside_s": {
+   "2": 0.92,
+   "3": 0.14,
+   "5": 0.0
+  },
+  "pause_s_per_panel": 59.6
+ }
+}

@@ -7004,3 +7004,16 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - C left 13 mm of seam unsoldered at one place (panel 3, 119.6 s, long flash, `gaps.py`): 4 s blind, belief 9 mm off along a curved seam while the arm said less than 3. **Crossings of the seam are not independent readings** (`crosserr.py`, 23,444 crossings): single 0.54 mm off, mean over a second (107 crossings) 0.27 mm, not 0.05. One may count for 2-3 mm, I had 0.8.
   In the live loop (`honest.py`, 28 moments), true error over claimed, squared, across the seam: 1.6 with 0.8 mm, 1.1-1.6 with 1.5, 0.9-1.2 with 2.5; the outcome (strays, metal) is the same for all three within chance, pauses 133 / 140 / 149 s. Taken: 2.5, because it is what was measured.
   Version E = D + that, now in the main folder. Running: whole panels (`round4.sh`): long flashes 1, 3, 22, 24, a flash at every knock 3, 22, 24, usual light 2.
+- 10:26 UTC: **version E on 8 whole practice panels, no program error; frozen with this commit.** New / frozen arm (`results/light/drift_dev/practice_E.json`):
+  long flashes (1, 3, 22, 24): 16 of 16 seams both, 99.90 / 99.96 %; belief after 2 s 2.5 / 11.1 mm, after 3 s 4.9 / 32.8; strays over 1 cm 0 of 186 / 13 of 184, worst 9.9 / 94 mm; fastest 165 / 716 mm/s; foot 6.9 / 13.5 m/s2; metal worst 4.3 / 3.8 mm, over 3 mm 0.42 / 0.56 s; pauses 74 / 99 s a panel.
+  a flash at every knock (3, 22, 24): 12 of 12 both, 99.99 / 100.00 %; strays over 1 cm 2 of 122 / 10 of 122, worst 10.8 / 84 mm; 167 / 838 mm/s; metal 4.4 / 4.7 mm; pauses 65 / 93 s. Usual light (2): worst stray 4.3 / 8.7 mm, metal 4.3 / 3.5 mm, pauses 53 / 60 s.
+  Known limit: 10 mm of seam on panel 3 soldered 1.4-1.8 mm beside it during a flash of 2 s; the arm accepts 1.1 mm of doubt and does not go back over such a spot.
+
+**Predictions for the one test, written before it** (arm as committed here; `bash test_drift.sh <old arm> <out dir>`, panels 25-28, never used; long = a 4.5 s flash every 30 s, knock = a flash at every knock, usual = the usual harsh light; old = commit 27136c01; scores: `score_drift.py`)
+- P1, the belief: long flashes, after 2 s without a used picture at most 5 mm off (rms) and at most half of the old arm's.
+- P2, the drift in the air: long and knock together, pauses in which the lifted iron strays more than 1 cm: at most 4, and at most a quarter of the old arm's; the worst stray at most 25 mm.
+- P3, coming back: in no pause is the iron faster than 250 mm/s, and the foot is never pushed with more than 9 m/s2 while the iron is up.
+- P4, nothing gets worse on the metal: 48 of 48 seams; at least 99.85 % soldered in every condition; largest error on the metal at most 5.5 mm; iron more than 3 mm beside the seam at most 0.5 s longer than the old arm in any condition (four panels); no more pause time than the old arm in any condition.
+- P5, the end of a panel: no program error in the new arm's 12 runs, and after the last seam the iron never faster than 350 mm/s.
+Weakest: P4 (99.85 %, and 3 mm) and P5 (one event in 26 runs before the repair; 12 calm runs do not prove that it is gone).
+
