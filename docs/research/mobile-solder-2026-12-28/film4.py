@@ -52,11 +52,21 @@ class Run:
         tip, b, E, tu = Z['tip'][:, :2], Z['base'][:, :2], Z['est'], Z['turn']
         q = E[:, 2] - tu                                                   # the arm's own map against the room
         self.b, self.E, self.q, self.tip = b, E[:, :2], q, tip
+        self.win = {}
 
     def thinks(self, i, i0):
         """Where the arm believes its tip to be (in the room), if it was right at record i0."""
         R = rot(-self.q[i0])
         return self.tip[i] + R @ (self.E[i] - self.E[i0]) - (self.b[i] - self.b[i0])
+
+    def window(self, tk):
+        """Middle and scale of the view from above, so that iron and believed place stay in it all through the scene."""
+        if tk not in self.win:
+            i0 = int(np.searchsorted(self.t, tk - 3.0))
+            P = np.array([p for i in range(int(np.searchsorted(self.t, tk - 2.5)), min(int(np.searchsorted(self.t, tk + 5.0)), len(self.t)), 3) for p in (self.tip[i], self.thinks(i, i0))])
+            lo, hi = P.min(0), P.max(0)
+            self.win[tk] = (lo + hi) / 2, min(9.5, CW / (1000 * (hi - lo)[0] + 12), TH / (1000 * (hi - lo)[1] + 8))
+        return self.win[tk]
 
 
 RUN = [Run(old), Run(new)]
@@ -96,17 +106,18 @@ def side(R, now, look, tk, slow):
         im = np.clip(im.astype(np.float32) * (1 + .22 * fl) + np.array([50, 38, 30]) * fl, 0, 255)
     im = im.astype(np.uint8).copy()
     # from above
-    K, cx, cy = 9.5, CW / 2, TH / 2                                       # pixels per mm
-    to = lambda P: np.c_[(np.atleast_2d(P)[:, 0] - look[0]) * 1000 * K + cx, cy - (np.atleast_2d(P)[:, 1] - look[1]) * 1000 * K]
+    mid, K = R.window(tk)                                                 # pixels per mm
+    cx, cy = CW / 2, TH / 2
+    to = lambda P: np.c_[(np.atleast_2d(P)[:, 0] - mid[0]) * 1000 * K + cx, cy - (np.atleast_2d(P)[:, 1] - mid[1]) * 1000 * K]
     ip = lambda P: [np.round(to(P) * 16).astype(np.int32)]
     mp = np.full((TH, CW, 3), 46, np.uint8)
     for P in S:
-        cv2.polylines(mp, ip(P), False, (30, 30, 30), 11, cv2.LINE_AA, 4)
+        cv2.polylines(mp, ip(P), False, (30, 30, 30), max(3, round(1.15 * K)), cv2.LINE_AA, 4)
         cv2.polylines(mp, ip(P), False, (150, 150, 150), 1, cv2.LINE_AA, 4)
     if n > 1:
         for r in np.split(np.arange(n), np.nonzero(R.cut[:n])[0]):
             if len(r) > 1:
-                cv2.polylines(mp, ip(R.B[r, :2]), False, (120, 220, 130), 6, cv2.LINE_AA, 4)
+                cv2.polylines(mp, ip(R.B[r, :2]), False, (120, 220, 130), max(3, round(.63 * K)), cv2.LINE_AA, 4)
     tip = (1 - u) * Z['tip'][i - 1] + u * Z['tip'][i]
     i0 = int(np.searchsorted(t, tk - 3.0))
     # right before the flash arm and truth agree within a few tenths: that is the reference for "believes"
@@ -116,8 +127,9 @@ def side(R, now, look, tk, slow):
     cv2.line(mp, tuple(int(v * 16) for v in a), tuple(int(v * 16) for v in b), (60, 150, 255), 2, cv2.LINE_AA, 4)
     cv2.circle(mp, tuple(int(v * 16) for v in b), 9 * 16, (60, 150, 255), 2, cv2.LINE_AA, 4)
     cv2.circle(mp, tuple(int(v * 16) for v in a), 7 * 16, (255, 255, 255) if on else (150, 120, 90), -1 if on else 2, cv2.LINE_AA, 4)
-    cv2.line(mp, (CW - 20 - int(5 * K), TH - 18), (CW - 20, TH - 18), (220, 220, 220), 2)
-    put(mp, '5 mm', (CW - 20 - int(5 * K), TH - 26), .5)
+    bar = 5 if K > 5 else 20
+    cv2.line(mp, (CW - 20 - int(bar * K), TH - 18), (CW - 20, TH - 18), (220, 220, 220), 2)
+    put(mp, f'{bar} mm', (CW - 20 - int(bar * K), TH - 26), .5)
     err = 1000 * float(Z['err'][i])
     st = str(Z['state'][i])
     word = 'LIFTS' if st == 'hold' and on else {'solder': 'SOLDERS', 'hold': 'IRON UP, WAITS', 'back': 'GOES BACK, TOUCHES DOWN', 'touch': 'TOUCHES DOWN', 'approach': 'GOES TO THE SEAM', 'search': 'LOOKS FOR THE SEAM', 'lift': 'SEAM FINISHED', 'start': '', 'finished': 'FINISHED'}[st]
