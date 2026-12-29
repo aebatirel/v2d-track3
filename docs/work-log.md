@@ -6934,3 +6934,5 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - **Fault in my scoring:** the iron counted as pressed whenever its spring was compressed; a knock does that in the air too. Corrected in `sim.py`; all earlier tests scored again with `rescore.py` (`results/light/rescored/`).
   Soldered lengths are unchanged to 0.02 % (17-20: 99.88 %, 16 of 16). **The worst error on panel 19 was 7.7 mm on the metal, not 19.3 mm** (there the tip was up to 8 mm in the air).
 - Practice, 23 hard knocks each in a flash (`kk.sh`, panels 1-4, 35 s), on the metal: old arm worst 45.2 mm, over 5 mm in 3 knocks; new arm worst 3.6 mm, none over 5 mm. The new arm pauses more (soldering 43 % of the time; with the laser repair alone 48 %).
+- 05:19 UTC: whole practice panels 1-4 with the frozen candidate (copy of `arm3.py`, `sim.py` of commit 27136c01), `w.sh`: first with `--flash_knocks 1`, then in the usual harsh light; output in the scratchpad (`li/w6`). New film script `film4.py`: old and new arm side by side at the same knock,
+  with the place where the arm believes its iron to be.

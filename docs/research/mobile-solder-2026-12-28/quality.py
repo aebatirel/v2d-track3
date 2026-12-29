@@ -13,7 +13,7 @@ from sim import dense
 def numbers(f):
     Z, l, s = np.load(f'{f}/run.npz'), int(f.rstrip('/').split('/')[-1].split('_')[-1]), json.load(open(f'{f}/score.json'))
     t, e, st = Z['t'], 1000 * Z['err'], Z['state']
-    on = Z['work'] & (Z['force'] > .4)
+    on = Z['work'] & (Z['force'] > .4) & (Z['tip'][:, 2] < .7012)                     # and the tip on the metal: a knock compresses the spring in the air as well
     x = Z['tip'][:, :2]
     step = np.r_[0, np.linalg.norm(np.diff(x, axis=0), axis=1)] * 1000
     T = [dense(P) for P in scene.seams(l)]

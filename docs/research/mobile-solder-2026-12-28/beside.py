@@ -1,7 +1,7 @@
 """Where the pressed iron was more than 1 mm beside the seam, and why: python3 beside.py <run dirs>. Diagnostics after a run; reads the true positions."""
 import numpy as np, sys
 for d in sys.argv[1:]:
-    Z=np.load(d+'/run.npz'); t,e,st=Z['t'],1000*Z['err'],Z['state']; pr=Z['work']&(Z['force']>.4); off=1000*Z['off']; j=Z['jolt']; arc=Z['arc']
+    Z=np.load(d+'/run.npz'); t,e,st=Z['t'],1000*Z['err'],Z['state']; pr=Z['work']&(Z['force']>.4)&(Z['tip'][:,2]<.7012); off=1000*Z['off']; j=Z['jolt']; arc=Z['arc']
     bad=pr&(e>1); P=Z['pauses']
     print('==',d[-22:],'pressed %.0f s, beside %.1f s'%(pr.sum()*.02,bad.sum()*.02),{str(s):round(float((bad&(st==s)).sum()*.02),1) for s in np.unique(st[bad])})
     # solder state: does the arm know (off>.8 mm) or not (belief wrong), in a flash, near a jolt in the last 1 s, just after coming back

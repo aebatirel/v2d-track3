@@ -1,0 +1,5 @@
+ratchpad/li/test/arm3/13: 3/4 seams, soldered 88.4 % (421 mm missing), within 1 mm 88.0 % | error median 0.23 p95 0.89 max 3.78 | beside the seam 8.9 s, 127 mm | 42 pauses, 56 s, longest 3.0 | camera out 23.3 s | reach [-32, 289] | 301 s 
+ratchpad/li/test/arm3/14: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.8 % | error median 0.23 p95 0.78 max 3.66 | beside the seam 6.3 s, 113 mm | 41 pauses, 55 s, longest 2.0 | camera out 22.2 s | reach [-34, 235] | 298 s 
+ratchpad/li/test/arm3/15: 4/4 seams, soldered 99.9 % (5 mm missing), within 1 mm 99.5 % | error median 0.22 p95 0.77 max 2.78 | beside the seam 6.4 s, 105 mm | 41 pauses, 59 s, longest 3.2 | camera out 10.0 s | reach [-41, 224] | 296 s 
+ratchpad/li/test/arm3/16: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.7 % | error median 0.23 p95 0.75 max 3.55 | beside the seam 6.1 s, 82 mm | 34 pauses, 44 s, longest 2.3 | camera out 15.9 s | reach [-44, 262] | 289 s 
+                     all: 15/16 seams over 95 %, soldered 96.99 % of 14.2 m (427 mm missing), within 1 mm 96.68 % | error median 0.23 p95 0.80 p99 1.53 max 3.78 | beside 27.7 of 901 s, 427 mm | 158 pauses, 214 s

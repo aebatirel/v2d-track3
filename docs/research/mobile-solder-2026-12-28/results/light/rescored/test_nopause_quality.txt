@@ -1,0 +1,5 @@
+chpad/li/test/nopause/13: 3/4 seams, soldered 88.4 % (422 mm missing), within 1 mm 87.8 % | error median 0.23 p95 0.83 max 4.96 | beside the seam 9.0 s, 216 mm | 0 pauses, 0 s, longest 0.0 | camera out 22.4 s | reach [181, 326] | 297 s 
+chpad/li/test/nopause/14: 4/4 seams, soldered 99.8 % (8 mm missing), within 1 mm 99.2 % | error median 0.23 p95 0.89 max 4.72 | beside the seam 10.7 s, 263 mm | 0 pauses, 0 s, longest 0.0 | camera out 21.9 s | reach [-34, 337] | 291 s 
+chpad/li/test/nopause/15: 4/4 seams, soldered 99.4 % (21 mm missing), within 1 mm 98.5 % | error median 0.23 p95 0.96 max 6.18 | beside the seam 12.1 s, 290 mm | 0 pauses, 0 s, longest 0.0 | camera out 10.8 s | reach [-37, 323] | 289 s 
+chpad/li/test/nopause/16: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.4 % | error median 0.22 p95 0.79 max 3.73 | beside the seam 7.9 s, 163 mm | 0 pauses, 0 s, longest 0.0 | camera out 13.9 s | reach [-44, 338] | 282 s 
+                     all: 15/16 seams over 95 %, soldered 96.82 % of 14.2 m (451 mm missing), within 1 mm 96.16 % | error median 0.22 p95 0.86 p99 1.76 max 6.18 | beside 39.6 of 1021 s, 931 mm | 0 pauses, 0 s
