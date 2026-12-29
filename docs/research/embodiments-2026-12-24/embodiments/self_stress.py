@@ -63,6 +63,7 @@ while len(Q) < int(sys.argv[2]):
         if ok: q.append(x)
     arm.a_des = r._arm_of(q[0]); r._P = np.empty((0, T.C.N + 1)); r._holding = r._going_home = r._down = r._up = r._opened = r._step_off = False
     n0 = len(r.events); r.move_joints(q[1], 1.0); ev = [e['ev'] for e in r.events[n0:]]
-    Q.append((min(room(a) for a in r._P[::3, :T.C.N]), 'joints_round' in ev, 'joints_touch' in ev, np.abs(r._P[-1][:T.C.N] - r._arm_of(q[1])).max()))
+    Q.append((min(room(a) for a in r._P[::3, :T.C.N]), 'joints_round' in ev, 'no_way_round' in ev, np.abs(r._P[-1][:T.C.N] - r._arm_of(q[1])).max(), min(float(r.hand_points(r._pack(c[:T.C.N], c[T.C.N]))[:, 2].min()) for c in r._P[::4]), 'no_way_round' in ev))
 Q = np.array(Q, float)
 print(f'   joint moves: {len(Q)}; own links touch in {int((Q[:, 0] <= 0).sum())}, nearer than 3 mm in {int((Q[:, 0] < 0.003).sum())}, nearest {1000 * Q[:, 0].min():.1f} mm; went round {int(Q[:, 1].sum())}, no way round {int(Q[:, 2].sum())}; end missed {int((Q[:, 3] > 1e-3).sum())}')
+print(f'   hand into the table on {int((Q[:, 4] < 0).sum())} joint moves, lowest {1000 * Q[:, 4].min():.0f} mm')

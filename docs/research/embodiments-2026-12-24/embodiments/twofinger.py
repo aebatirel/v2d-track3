@@ -37,6 +37,7 @@ SELF_MIN, SELF_ROT, SELF_SHIFT = 300, 0.6, 0.004               # SelfCal: fewest
 SELF_NOISE, SELF_SHARE = 0.003, 10.0                           # m, noise of one point; neighbours are not independent: so many count as one
 SINK_N = 5.0                                                   # N more or less at the hand at which it sinks no further while letting go
 TURN_STARTS, TURN_STEP = 40, 0.15                             # plan_turn: arm positions tried for the last pose; rad between neighbours of the path
+DIP = 0.010                                                    # m a joint move may take the hand below the lower of its two ends (matters below C.DIP_LOW)
 SELF_JUMP = 0.1                                                # rad between two ticks of a path
 SELF_STOP = 0.5                                                # share of C.SELF_FREE below which a step that brings own links nearer is not taken
 SELF_BAND, SELF_GAIN, SELF_STEP, SELF_OK = 0.010, 0.2, 0.002, 0.7      # m beyond C.SELF_FREE from where own links slow down; share of the rest per step; m per step back out; share of it that still counts as free
@@ -1177,6 +1178,54 @@ class SmoothTwoFinger(TwoFinger):
     def _n(self, T):
         return max(1, int(round(T / self._arm.ctrl_dt)))
 
+    def _dip(self, S):
+        """(m the hand goes below the lower of its two ends on the way S, its lowest point)."""
+        z = [float(self.hand_points(self._pack(c[:C.N], c[C.N]))[:, 2].min()) for c in S]
+        return min(z[0], z[-1]) - min(z), min(z)
+
+    def _round(self, e, c1, T):
+        """A move straight in the joints from e to c1 is blind. Would the arm press on its own links, or the hand swing down low on the way: a way round, by the hand
+        straight up first or by an arm less folded. None: straight is fine (or nothing better was found, which is logged)."""
+        deep = getattr(C, 'DIP_LOW', None)
+        line = lambda k: e + np.linspace(0, 1, k)[:, None] * (c1 - e)
+        dip = self._dip(line(25)) if deep and np.abs(c1 - e)[:C.N].max() > 0.05 else (0.0, 1.0)
+        links = self._arm.may_go(e[:C.N], c1[:C.N])
+        if links and (dip[0] <= DIP or dip[1] >= deep):
+            return None
+        p, R, tool, vias = *self._fk(e[:C.N], self._tool(e[C.N])), self._tool(e[C.N]), []
+        ups = {}
+        for up in (0.04, 0.08, 0.12, 0.16):
+            a, ep, er = self._ik(p + [0, 0, up], R, e[:C.N], tool, drift=0.0)
+            if ep < 0.004 and er < 0.1:
+                vias += [([share], [np.r_[a, e[C.N]]], f'up {up}') for share in (0.3, 0.45)]
+                ups[up] = np.r_[a, e[C.N]]
+        p1, R1 = self._fk(c1[:C.N], self._tool(c1[C.N]))
+        for up, v in ups.items():                                       # up, across, down
+            a, ep, er = self._ik(p1 + [0, 0, up], R1, c1[:C.N], self._tool(c1[C.N]), drift=0.0)
+            if ep < 0.004 and er < 0.1:
+                vias.append(([0.25, 0.75], [v, np.r_[a, c1[C.N]]], f'up {up} and down'))
+        for open_ in (0.2, 0.4, 0.6, 0.8, 1.0):
+            for share in (0.5, 0.25, 0.75):
+                v = e + share * (c1 - e)
+                v[1:C.N] += open_ * (C.A_SEED[1:] - v[1:C.N])
+                vias.append(([share], [v], f'open {open_}'))
+        u, best = np.array([min_jerk(x) for x in np.linspace(0, 1, self._n(1.4 * T) + 1)[1:]]), None
+        for share, v, how in vias:
+            way = np.clip(CubicSpline([0, *share, 1], np.array([e, *v, c1]), bc_type='clamped')(u), np.r_[self._arm.lo, -np.inf], np.r_[self._arm.hi, np.inf])
+            if any(self._arm.self_room(w) < SELF_STOP * self._arm.free for w in way[::3]):
+                continue
+            d = self._dip(np.vstack([e, way[::max(1, len(way) // 25)], c1])) if deep else (0.0, 1.0)
+            if best is None or d[0] < best[0] - 0.002:
+                best = d[0], way, how, d[1]
+            if d[0] <= DIP or d[1] >= (deep or 0.0):
+                best = d[0], way, how, d[1]
+                break
+        if best is None or (links and best[0] > dip[0] - 0.005):
+            self.log('no_way_round', links_free=bool(links), dip_mm=round(1000 * dip[0]), lowest_mm=round(1000 * dip[1]))
+            return None
+        self.log('joints_round', by=best[2], links_free=bool(links), dip_mm=[round(1000 * dip[0]), round(1000 * best[0])], lowest_mm=[round(1000 * dip[1]), round(1000 * best[3])])
+        return best[1]
+
     def move_joints(self, q, T, jaw=None):
         self._budget(T)
         e = self._end()
@@ -1187,18 +1236,9 @@ class SmoothTwoFinger(TwoFinger):
         if not self._holding:
             T = min(T, max(T_MIN, 1.875 * (np.abs(c1 - e) / C.DQ_FREE).max()))
         T = max(T, 1.875 * (np.abs(c1[:C.N] - e[:C.N]) / C.DQ_PATH).max())       # the skills' times ignore the distance
-        if not self._arm.may_go(e[:C.N], c1[:C.N]):              # its own links are in the way: round by an arm less folded
-            for open_ in (0.2, 0.4, 0.6, 0.8, 1.0):
-                for share in (0.5, 0.25, 0.75):
-                    v = e + share * (c1 - e)
-                    v[1:C.N] += open_ * (C.A_SEED[1:] - v[1:C.N])
-                    if self._arm.may_go(e[:C.N], v[:C.N]) and self._arm.may_go(v[:C.N], c1[:C.N]):
-                        self.log('joints_round', open=open_)
-                        x = np.linspace(0, 1, self._n(1.4 * T) + 1)[1:]
-                        way = CubicSpline([0, share, 1], np.array([e, v, c1]), bc_type='clamped')(np.array([min_jerk(u) for u in x]))
-                        if all(self._arm.self_room(w) >= 0.3 * self._arm.free for w in way[::3]):
-                            return self._add(np.clip(way, np.r_[self._arm.lo, -np.inf], np.r_[self._arm.hi, np.inf]))
-            self.log('joints_touch')
+        way = self._round(e, c1, T)
+        if way is not None:
+            return self._add(way)
         s = np.array([min_jerk(i / self._n(T)) for i in range(1, self._n(T) + 1)])[:, None]
         self._add(e + s * (c1 - e))
 
