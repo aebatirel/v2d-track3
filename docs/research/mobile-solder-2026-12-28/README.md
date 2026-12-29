@@ -246,7 +246,7 @@ Predictions, written before the test (`docs/work-log.md`; judged by `judge_drift
 - P1 (long flashes, belief after 2 s: at most 5 mm off, and at most half of the old arm's) **failed in its second half**: 3.3 mm, but the old arm was at 5.7 on these panels, so 58 % and not 50. On the practice panels the old arm had been at 11.1. After 3 s it is 3.9 against 15.7 mm (6 and 3 cases only).
 - P2 (long and knock: at most 4 strays over 1 cm, at most a quarter of the old arm's, none over 25 mm) **held, with nothing to spare**: 4 against 18, worst 15 mm.
 - P3 (coming back: never faster than 250 mm/s, foot pushed with at most 9 m/s2) **held**: 168 mm/s and 5.6 m/s2, against 796 and 13.9.
-- P4 (nothing gets worse on the metal) **held, one part narrowly**: 48 of 48 seams, 99.96-100.00 % soldered, 9-21 s less pause a panel. Largest error 5.4 mm, allowed 5.5; that is one moment of 0.06 s as the iron lifts after a jolt. In long flashes the old arm's largest was 4.1. Time over 3 mm in all 12 runs: 1.5 s, old arm 1.7.
+- P4 (nothing gets worse on the metal) **held, one part narrowly**: 48 of 48 seams, 99.96-100.00 % soldered, 11-21 s less pause a panel. Largest error 5.4 mm, allowed 5.5; that is one moment of 0.06 s as the iron lifts after a jolt. In long flashes the old arm's largest was 4.1. Time over 3 mm in all 12 runs: 1.5 s, old arm 1.7.
 - P5 (the end of a panel: no program error, never faster than 350 mm/s) **held**: 278 mm/s, the usual swing of the search.
 
 `film5.py` shows both arms side by side. The three moments in the film are the old arm's two largest strays in this test and the new arm's largest, not typical ones.
@@ -255,7 +255,7 @@ Predictions, written before the test (`docs/work-log.md`; judged by `judge_drift
 - After 3-4 s fully blind the belief is still about 1 cm off (after 4 s 12.5 mm, two cases). The arm says so itself, moves slowly and waits; it does not know better.
 - 3 mm of seam on panel 26 were left open in a long flash (1.7 mm beside it), on practice panel 3 it was 10 mm. The arm accepts 1.1 mm of doubt across the seam and does not go back over such a spot.
 - The violent runaway at the end of a panel was seen once in 26 practice runs. It does not come back from its saved state, nor in the 20 whole runs since. That does not prove it gone.
-- A camera that lies steadily while soldering (made on purpose: 150 mm/s for 3 s) still leads the arm some 4 cm off. Never seen in a run, not repaired.
+- A camera that lies steadily while soldering (made on purpose: 150 mm/s for 3 s) led the last version but one some 4 cm off; the final arm was not tried again. Never seen in a run, not repaired.
 - In the simulation the motion sensor's true offset is constant. A real one drifts with temperature; the calm observer allows for some drift, but that is not tested.
 
 ## Run it
