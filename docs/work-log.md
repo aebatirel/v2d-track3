@@ -6956,3 +6956,10 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 - 06:53 UTC: test finished, 16 runs, no program faults, about 67 minutes. Old arm, usual light: 16 of 16, 99.90 %, 0.23 / 0.89 / 5.8 mm, over 5 mm at 2 of 90 knocks, 164 pauses, 242 s. New arm: 100.00 %, 0.22 / 0.78 / 3.8 mm, 0 of 90, 179 pauses, 287 s. **P3 holds; all four predictions held.**
   Film: `bash film4.sh <t21>/old_f <t21>/new_f <out.mp4> "23:187.3 23:244.4 21:171.9 24:155.7"`, 56 s, 18.6 MB, not in git; sent to the owner.
 - 07:06 UTC: film rendered again (view from above now fitted to where each arm goes; before, the 8 cm drift of the new arm and the old arm's 17 mm were outside the picture). Four parts at once: 11 minutes, 56 s of film.
+
+### 2026-12-29, soldering arm: drift in the air (owner's request "Fix drift in the air")
+- 07:08 UTC: how common it is, measured on the recorded runs (frozen arm 27136c01), distance of the lifted iron from the spot where it goes on after the pause: panels 21-24 with a flash at every knock 165 pauses, median 3.7 mm, 95 % 10.3, worst 83.5 mm, 11 pauses over 1 cm, 4 over 2 cm,
+  fastest 838 mm/s, hardest push at the foot 16 m/s2; usual light 179 pauses, 3 over 1 cm, worst 17.4 mm. Practice panel 3 has a 40 mm case (152 s).
+- On panel 24 the believed sideways speed ran from -10 to -30 mm/s within 1.5 s while the foot stood quiet (push 0.1 m/s2) and the laser ring was reading: so the motion sensor is not the main suspect. Hypothesis: the laser's crossing of the seam, matched to a piece of the plan whose direction is
+  known to a few degrees only, is turned into a push ALONG the seam once the arm is very unsure along it. Falsified if the laser's share of the speed change is small.
+- Tool: sim.py can write its whole state (`--save_at`) and go on from it (`--resume`); a resumed run is identical to the original (difference 0.0). States every 10 s of panels 1-4 and 21-24 (all used up, practice now) are being made in the scratch folder. New test panels will be 25-28.
