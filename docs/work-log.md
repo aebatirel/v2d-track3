@@ -7023,3 +7023,9 @@ Weakest: P4 (99.85 %, and 3 mm) and P5 (one event in 26 runs before the repair; 
   Film: `film5.sh`, moments 27:162.8 (knock), 25:175.1 (long), 28:145.2 (long) = the old arm's two largest strays and the new arm's largest.
 
 - 12:07 UTC: film `drift_air.mp4` (43 s, `bash film5.sh <old> <new> drift_air.mp4 "27:162.8 25:175.1 28:145.2" 3`, panel 27 from the knock runs, 25 and 28 from the long-flash runs) looked at and sent to the owner; not in git. Request "Fix drift in the air" done. Nothing is running, nothing is rented.
+
+## 2026-12-29 13:54 UTC — Franka patch of the other session: check, rule written before the runs
+- Owner: "Check Franka patch", and if it passes, add it to our library. Patch `handover/onto-v7.1.patch`, branch `claude/embodiments-ur5e` at 84bcbe93. Read whole: one file (`lib7/core.py`), base = our frozen v7.1 (sha256 0558118...), patched file = the one they tested.
+- **It passes if:** (1) SO-101, event for event the same as v7.1: my 15 programs on the 300 gate scenes (+100..119), on 300 scenes nobody has used (+540..559), and Gemma's six programs with the retry on, 150 scenes; (2) UR5e the same in 14 tasks x 5 new scenes;
+  (3) Franka, 8 tasks x 20 scenes neither session has used, with force noise: at least 16 of 160 more solved than without it, rack at least 17 of 20, no task more than 2 of 20 lower, no program error. One difference in (1) or (2) and it is not taken as it is.
+- Then it becomes library v7.2 in a folder of its own; v7.1 stays frozen. Watch: change 6 (pouring) asks no robot whether it applies, so "unchanged" has to be measured.
