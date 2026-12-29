@@ -1,0 +1,10 @@
+{"task": "rack", "seed": 74360, "ok": true, "failure": null, "error": null, "peak": 70.1, "peak50": 25.5, "over20_s": 0.04, "self_n": 0, "self_mm": 21.3, "top": [[32.13, 70, "left_finger-plate", "put:"], [14.9, 35, "right_finger-plate", "push_until:"]]}
+{"task": "rack", "seed": 74361, "ok": true, "failure": null, "error": null, "peak": 39.3, "peak50": 21.4, "over20_s": 0.03, "self_n": 0, "self_mm": 21.6, "top": [[31.18, 39, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74362, "ok": true, "failure": null, "error": null, "peak": 20.2, "peak50": 13.4, "over20_s": 0.01, "self_n": 0, "self_mm": 21.6, "top": [[30.35, 20, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74363, "ok": true, "failure": null, "error": null, "peak": 24.5, "peak50": 13.9, "over20_s": 0.01, "self_n": 0, "self_mm": 21.5, "top": [[32.19, 24, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74364, "ok": true, "failure": null, "error": null, "peak": 32.1, "peak50": 16.4, "over20_s": 0.02, "self_n": 0, "self_mm": 21.5, "top": [[29.92, 32, "right_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74365, "ok": true, "failure": null, "error": null, "peak": 34.8, "peak50": 17.7, "over20_s": 0.03, "self_n": 0, "self_mm": 21.6, "top": [[31.91, 34, "left_finger-plate", "put:"]]}
+{"task": "rack", "seed": 74366, "ok": true, "failure": null, "error": null, "peak": 17.6, "peak50": 8.4, "over20_s": 0.0, "self_n": 0, "self_mm": 21.3, "top": []}
+{"task": "rack", "seed": 74367, "ok": true, "failure": null, "error": null, "peak": 28.5, "peak50": 14.7, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[27.89, 28, "right_finger-plate", "lean:brim"]]}
+{"task": "rack", "seed": 74368, "ok": true, "failure": null, "error": null, "peak": 15.7, "peak50": 12.1, "over20_s": 0.0, "self_n": 0, "self_mm": 21.3, "top": []}
+{"task": "rack", "seed": 74369, "ok": true, "failure": null, "error": null, "peak": 42.6, "peak50": 21.1, "over20_s": 0.02, "self_n": 0, "self_mm": 21.6, "top": [[31.6, 42, "right_finger-plate", "put:"]]}

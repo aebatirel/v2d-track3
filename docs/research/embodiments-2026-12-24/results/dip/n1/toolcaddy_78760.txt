@@ -1,0 +1,10 @@
+{"task": "toolcaddy", "seed": 78760, "ok": true, "failure": null, "error": null, "peak": 23.3, "peak50": 12.0, "over20_s": 0.02, "self_n": 0, "self_mm": 21.6, "top": [[8.1, 23, "right_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78761, "ok": true, "failure": null, "error": null, "peak": 25.7, "peak50": 12.1, "over20_s": 0.01, "self_n": 0, "self_mm": 21.6, "top": [[7.68, 25, "right_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78762, "ok": true, "failure": null, "error": null, "peak": 18.7, "peak50": 10.9, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "top": []}
+{"task": "toolcaddy", "seed": 78763, "ok": true, "failure": null, "error": null, "peak": 23.8, "peak50": 14.0, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[7.32, 23, "right_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78764, "ok": true, "failure": null, "error": null, "peak": 24.2, "peak50": 15.8, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "top": [[7.23, 24, "right_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78765, "ok": false, "failure": "overhang", "error": null, "peak": 21.2, "peak50": 9.6, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[7.36, 21, "left_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78766, "ok": true, "failure": null, "error": null, "peak": 21.4, "peak50": 9.7, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[7.39, 21, "left_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78767, "ok": true, "failure": null, "error": null, "peak": 22.0, "peak50": 9.0, "over20_s": 0.01, "self_n": 0, "self_mm": 21.7, "top": [[7.63, 21, "right_finger-tin", "lower:"]]}
+{"task": "toolcaddy", "seed": 78768, "ok": true, "failure": null, "error": null, "peak": 19.3, "peak50": 11.7, "over20_s": 0.0, "self_n": 0, "self_mm": 21.6, "top": []}
+{"task": "toolcaddy", "seed": 78769, "ok": true, "failure": null, "error": null, "peak": 21.3, "peak50": 14.1, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "top": [[8.85, 21, "right_finger-tin", "lower:"]]}
