@@ -1198,10 +1198,92 @@ class SmoothTwoFinger(TwoFinger):
         z = [float(self.hand_points(self._pack(c[:C.N], c[C.N]))[:, 2].min()) for c in S]
         return min(z[0], z[-1]) - min(z), min(z)
 
+    def _sweep(self, S):
+        """The farthest (m) a point of the hand below C.DIP_LOW gets, sideways, from both its places at the two ends of the way S: it may knock what stands there."""
+        P = np.array([self.hand_points(self._pack(c[:C.N], c[C.N])) for c in S])
+        far = np.minimum(np.linalg.norm(P[:, :, :2] - P[0, :, :2], axis=2), np.linalg.norm(P[:, :, :2] - P[-1, :, :2], axis=2))
+        return float(np.where(P[:, :, 2] < C.DIP_LOW, far, 0.0).max())
+
+    def _over(self, e, c1):
+        """Ways from e to c1 in three pieces, a stop between them: straight up until the hand is clear of C.DIP_LOW, across, straight down. Across also by an arm less folded."""
+        ends = []
+        for c in (e, c1):
+            p, R = self._fk(c[:C.N], self._tool(c[C.N])); rows, a = [], c[:C.N]
+            for up in np.arange(0.0, 0.201, 0.01):
+                if up:
+                    a, ep, er = self._ik(p + [0, 0, up], R, a, self._tool(c[C.N]), drift=0.0)
+                    if ep > 0.004 or er > 0.1: break
+                rows.append(np.r_[a, c[C.N]])
+                if self.hand_points(self._pack(a, c[C.N]))[:, 2].min() > C.DIP_LOW + 0.02: break
+            ends.append(np.array(rows))
+        A, B = ends[0], ends[1][::-1]
+        n = lambda d: self._n(max(T_MIN, 1.875 * (np.abs(d) / C.DQ_FREE).max()))
+        ease = lambda k: np.array([min_jerk(i / k) for i in range(1, k + 1)])
+
+        def along(X):                                                   # through the rows X, evenly, starting and ending at rest
+            if len(X) < 2: return np.empty((0, C.N + 1))
+            return CubicSpline(np.linspace(0, 1, len(X)), X)(ease(n(np.abs(np.diff(X, axis=0)).sum(0))))
+        X = self._across(A[-1], B[0])
+        if X is None:
+            return []
+        m = CubicSpline(np.linspace(0, 1, len(X)), X)(ease(n(np.abs(np.diff(X, axis=0)).sum(0)))) if len(X) > 2 else A[-1] + ease(n(B[0] - A[-1]))[:, None] * (B[0] - A[-1])
+        return [(None, np.vstack([along(A), m, along(B)]), 'over' if len(X) == 2 else 'over, searched')]
+
+    def _across(self, a, b, tries=600, step=0.35):
+        """Joint places from a to b with the hand always above C.DIP_LOW and the own links apart: straight, else a search from both ends (RRT-Connect, Kuffner and LaValle 2000), shortened.
+        Always the same for the same ends."""
+        N, rng = C.N, np.random.default_rng(0)
+        x0, x1 = a[:N], b[:N]
+        free = lambda x: self.hand_points(self._pack(x, max(a[N], b[N])))[:, 2].min() > C.DIP_LOW + 0.005 and (not self._arm.free or self._arm.self_room(x) > 0.8 * self._arm.free)
+        def clear(x, y):
+            k = max(2, int(np.ceil(np.abs(y - x).max() / 0.06)) + 1)
+            order = sorted(range(1, k), key=lambda i: -min(i, k - i))   # the middle first: it fails soonest
+            return all(free(x + i / k * (y - x)) for i in order)
+        if not (free(x0) and free(x1)):
+            return None
+        if clear(x0, x1):
+            return np.array([a, b])
+        if self._holding:                                               # a searched way may turn the hand over
+            return None
+        lo, hi = np.maximum(np.minimum(x0, x1) - 1.0, self._arm.lo[:N] + 0.05), np.minimum(np.maximum(x0, x1) + 1.0, self._arm.hi[:N] - 0.05)
+        T, up, path = [[x0], [x1]], [[-1], [-1]], None
+        def grow(t, x, far):
+            while True:
+                D = np.array(T[t]); i = int(np.linalg.norm(D - x, axis=1).argmin()); d = x - D[i]; r = np.linalg.norm(d)
+                y = x if r <= step else D[i] + d * step / r
+                if r < 1e-9 or not clear(D[i], y) or not free(y): return r < 1e-9
+                T[t].append(y); up[t].append(i)
+                if r <= step: return True
+                if not far: return False
+        for i in range(tries):
+            t = i % 2
+            n0 = len(T[t]); grow(t, rng.uniform(lo, hi), False)
+            if len(T[t]) > n0 and grow(1 - t, T[t][-1], True):
+                back = lambda t_, j: [T[t_][j]] + (back(t_, up[t_][j]) if up[t_][j] >= 0 else [])
+                q = T[t][-1]; j = [int(np.linalg.norm(np.array(T[u_]) - q, axis=1).argmin()) for u_ in (0, 1)]
+                path = back(0, j[0])[::-1] + back(1, j[1])[1:]
+                break
+        if path is None:
+            return None
+        P = np.array(path)
+        def fine(P):
+            return np.vstack([P[:1]] + [P[i] + np.linspace(0, 1, max(2, int(np.ceil(np.abs(P[i + 1] - P[i]).max() / 0.08))) + 1)[1:, None] * (P[i + 1] - P[i]) for i in range(len(P) - 1)])
+        P = fine(P)
+        for _ in range(60):                                             # shorten
+            i, j = sorted(rng.integers(0, len(P), 2))
+            if j - i > 2 and clear(P[i], P[j]):
+                P = np.vstack([P[:i], fine(P[[i, j]]), P[j + 1:]])
+        for _ in range(8):                                              # round the corners, as far as the way stays clear
+            Q = P.copy(); Q[1:-1] = 0.25 * P[:-2] + 0.5 * P[1:-1] + 0.25 * P[2:]
+            if not all(free(x) for x in Q): break
+            P = Q
+        s_ = np.linspace(0, 1, len(P))[:, None]
+        return np.hstack([P, a[N] + s_ * (b[N] - a[N])])
+
     def _round(self, e, c1, T):
         """A move straight in the joints from e to c1 is blind. Would the arm press on its own links, or the hand swing down low on the way: a way round, by the hand
         straight up first or by an arm less folded. None: straight is fine (or nothing better was found, which is logged)."""
-        deep = getattr(C, 'DIP_LOW', None)
+        deep, over = getattr(C, 'DIP_LOW', None), getattr(C, 'DIP_LOW', None) and getattr(C, 'OVER', None)
         line = lambda k: e + np.linspace(0, 1, k)[:, None] * (c1 - e)
         dip = self._dip(line(25)) if deep and np.abs(c1 - e)[:C.N].max() > 0.05 else (0.0, 1.0)
         links = self._arm.may_go(e[:C.N], c1[:C.N])
@@ -1224,21 +1306,31 @@ class SmoothTwoFinger(TwoFinger):
                 v = e + share * (c1 - e)
                 v[1:C.N] += open_ * (C.A_SEED[1:] - v[1:C.N])
                 vias.append(([share], [v], f'open {open_}'))
-        u, best = np.array([min_jerk(x) for x in np.linspace(0, 1, self._n(1.4 * T) + 1)[1:]]), None
+        if over:
+            vias = self._over(e, c1) + vias
+        u, best, wide = np.array([min_jerk(x) for x in np.linspace(0, 1, self._n(1.4 * T) + 1)[1:]]), None, 9.0
         for share, v, how in vias:
-            way = np.clip(CubicSpline([0, *share, 1], np.array([e, *v, c1]), bc_type='clamped')(u), np.r_[self._arm.lo, -np.inf], np.r_[self._arm.hi, np.inf])
+            way = np.clip(v if share is None else CubicSpline([0, *share, 1], np.array([e, *v, c1]), bc_type='clamped')(u), np.r_[self._arm.lo, -np.inf], np.r_[self._arm.hi, np.inf])
             if any(self._arm.self_room(w) < SELF_STOP * self._arm.free for w in way[::3]):
                 continue
             d = self._dip(np.vstack([e, way[::max(1, len(way) // 25)], c1])) if deep else (0.0, 1.0)
             if best is None or d[0] < best[0] - 0.002:
                 best = d[0], way, how, d[1]
             if d[0] <= DIP or d[1] >= (deep or 0.0):
-                best = d[0], way, how, d[1]
-                break
+                if not over:
+                    best = d[0], way, how, d[1]
+                    break
+                w = self._sweep(np.vstack([e, way[::max(1, len(way) // 40)], c1]))       # not low: then the one that goes least sideways while low
+                if w < wide - 0.002:
+                    wide, good = w, (d[0], way, how, d[1])
+                if w <= over:
+                    break
+        if wide < 9.0:
+            best = good
         if best is None or (links and best[0] > dip[0] - 0.005):
             self.log('no_way_round', links_free=bool(links), dip_mm=round(1000 * dip[0]), lowest_mm=round(1000 * dip[1]))
             return None
-        self.log('joints_round', by=best[2], links_free=bool(links), dip_mm=[round(1000 * dip[0]), round(1000 * best[0])], lowest_mm=[round(1000 * dip[1]), round(1000 * best[3])])
+        self.log('joints_round', by=best[2], links_free=bool(links), dip_mm=[round(1000 * dip[0]), round(1000 * best[0])], lowest_mm=[round(1000 * dip[1]), round(1000 * best[3])], sweep_mm=round(1000 * wide) if wide < 9 else None)
         return best[1]
 
     def move_joints(self, q, T, jaw=None):

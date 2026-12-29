@@ -4,6 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
 robot, lib, task, seed0, n = sys.argv[1:6]
+assert 70000 <= int(seed0) < 80000, 'seeds 70000-79999 only (PLAN.md)'
 prog = task[:-3] + '_prog.py' if task.endswith('.py') else os.path.join(run.PARENT, 'programs5', task + '.py')
 run.CFG.update(robot=robot, lib=lib, task=os.path.abspath(task) if task.endswith('.py') else task, program=os.path.abspath(prog), time_limit=60)
 run.use_robot(robot, lib); run.use_robot = lambda *a: None

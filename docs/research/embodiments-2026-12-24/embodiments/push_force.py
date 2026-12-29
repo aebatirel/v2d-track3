@@ -1,10 +1,11 @@
 """How hard the robot pushes on the world (diagnosis, reads the simulator): python3 push_force.py <robot> <lib> <task or path.py> <seed0> <n>
 Per 10 ms: the net contact force on the robot's moving body, from everything else, what it holds included (a grip's two sides cancel). One line per scene: result, peak (N), peak of the
-50 ms average, time over 20 N, self_n: the hardest contact between the arm's own links (N; the fingers' own left out), self_mm: how near they came (from 2026-12-29 on), and for the hardest moments: when, what touched what, after which logged event."""
+50 ms average, time over 20 N, self_n: the hardest contact between the arm's own links (N; the fingers' own left out), self_mm: how near they came (from 2026-12-29 on), detour: the joint moves that went round (how, mm sideways while low), and for the hardest moments: when, what touched what, after which logged event."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
 robot, lib, task, seed0, n = sys.argv[1:6]
+assert 70000 <= int(seed0) < 80000, 'seeds 70000-79999 only (PLAN.md)'
 name = os.path.basename(task).replace('.py', '')
 prog = task[:-3] + '_prog.py' if task.endswith('.py') else os.path.join(run.PARENT, 'programs5', task + '.py')
 run.CFG.update(robot=robot, lib=lib, task=os.path.abspath(task) if task.endswith('.py') else task, program=os.path.abspath(prog), time_limit=60)
@@ -55,4 +56,4 @@ for s in range(int(seed0), int(seed0) + int(n)):
     top, B = [], A.copy()
     while len(top) < 3 and B.max() > 20:
         i = int(B.argmax()); t = W[i][0]; top.append((t, int(B[i]), W[i][2], ([x[1] for x in E if x[0] <= t] or [''])[-1])); B[max(0, i - 50):i + 50] = 0
-    print(json.dumps(dict(task=name, seed=s, ok=bool(r['success']), failure=r.get('failure'), error=r.get('error'), peak=round(float(A.max()), 1), peak50=round(float(av.max()), 1), over20_s=round(float((A > 20).sum() * 0.01), 2), self_n=round(OWN['n']), self_mm=round(OWN['mm'], 1), top=top)), flush=True)
+    print(json.dumps(dict(task=name, seed=s, ok=bool(r['success']), failure=r.get('failure'), error=r.get('error'), peak=round(float(A.max()), 1), peak50=round(float(av.max()), 1), over20_s=round(float((A > 20).sum() * 0.01), 2), self_n=round(OWN['n']), self_mm=round(OWN['mm'], 1), detour=[(e['by'], e.get('sweep_mm')) if e['ev'] == 'joints_round' else 'none' for e in r['log'].get('events', []) if e['ev'] in ('joints_round', 'no_way_round')], top=top)), flush=True)
