@@ -1,0 +1,20 @@
+{"task": "pour", "seed": 75560, "ok": true, "failure": null, "error": null, "peak": 21.0, "peak50": 10.4, "over20_s": 0.01, "self_n": 0, "self_mm": 21.1, "detour": [], "top": [[19.58, 21, "left_finger-vessel", "check_holding:True"]]}
+{"task": "pour", "seed": 75561, "ok": true, "failure": null, "error": null, "peak": 10.5, "peak50": 9.2, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75562, "ok": true, "failure": null, "error": null, "peak": 16.0, "peak50": 10.9, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75563, "ok": true, "failure": null, "error": null, "peak": 18.6, "peak50": 7.0, "over20_s": 0.0, "self_n": 0, "self_mm": 20.8, "detour": [], "top": []}
+{"task": "pour", "seed": 75564, "ok": true, "failure": null, "error": null, "peak": 4.9, "peak50": 2.2, "over20_s": 0.0, "self_n": 0, "self_mm": 20.9, "detour": [["over, searched", 0]], "top": []}
+{"task": "pour", "seed": 75565, "ok": true, "failure": null, "error": null, "peak": 20.8, "peak50": 9.6, "over20_s": 0.01, "self_n": 0, "self_mm": 21.1, "detour": [["over, searched", 0]], "top": [[20.37, 20, "left_finger-vessel", "put:"]]}
+{"task": "pour", "seed": 75566, "ok": true, "failure": null, "error": null, "peak": 8.9, "peak50": 4.9, "over20_s": 0.0, "self_n": 0, "self_mm": 20.9, "detour": [], "top": []}
+{"task": "pour", "seed": 75567, "ok": true, "failure": null, "error": null, "peak": 9.6, "peak50": 9.3, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75568, "ok": true, "failure": null, "error": null, "peak": 15.8, "peak50": 10.7, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75569, "ok": true, "failure": null, "error": null, "peak": 19.0, "peak50": 7.3, "over20_s": 0.0, "self_n": 0, "self_mm": 21.1, "detour": [["over, searched", 0]], "top": []}
+{"task": "pour", "seed": 75570, "ok": true, "failure": null, "error": null, "peak": 13.0, "peak50": 8.1, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75571, "ok": true, "failure": null, "error": null, "peak": 23.2, "peak50": 11.3, "over20_s": 0.02, "self_n": 0, "self_mm": 21.7, "detour": [], "top": [[19.26, 23, "right_finger-vessel", "put:"]]}
+{"task": "pour", "seed": 75572, "ok": true, "failure": null, "error": null, "peak": 19.3, "peak50": 8.2, "over20_s": 0.0, "self_n": 0, "self_mm": 20.9, "detour": [["over, searched", 0]], "top": []}
+{"task": "pour", "seed": 75573, "ok": true, "failure": null, "error": null, "peak": 9.6, "peak50": 7.2, "over20_s": 0.0, "self_n": 0, "self_mm": 21.0, "detour": [], "top": []}
+{"task": "pour", "seed": 75574, "ok": true, "failure": null, "error": null, "peak": 8.6, "peak50": 5.6, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75575, "ok": true, "failure": null, "error": null, "peak": 9.3, "peak50": 8.4, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75576, "ok": true, "failure": null, "error": null, "peak": 9.8, "peak50": 4.0, "over20_s": 0.0, "self_n": 0, "self_mm": 21.1, "detour": [], "top": []}
+{"task": "pour", "seed": 75577, "ok": true, "failure": null, "error": null, "peak": 15.0, "peak50": 9.6, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}
+{"task": "pour", "seed": 75578, "ok": true, "failure": null, "error": null, "peak": 7.6, "peak50": 6.4, "over20_s": 0.0, "self_n": 0, "self_mm": 21.1, "detour": [], "top": []}
+{"task": "pour", "seed": 75579, "ok": true, "failure": null, "error": null, "peak": 18.3, "peak50": 10.4, "over20_s": 0.0, "self_n": 0, "self_mm": 21.7, "detour": [], "top": []}

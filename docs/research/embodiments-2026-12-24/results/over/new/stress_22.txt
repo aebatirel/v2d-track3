@@ -1,0 +1,4 @@
+rule 10 mm: 100 paths; own links touch in 0, nearer than 5 mm in 1, nearest 4.7 mm; hand off its line by > 4 mm in 21; stopped short in 13
+   joint moves: 100; own links touch in 0, nearer than 3 mm in 0, nearest 5.7 mm; went round 20, no way round 0; end missed 0
+   hand into the table on 0 joint moves, lowest 11 mm
+   20 detours, sideways while low: median 0 mm, > 20 mm in 0, > 40 mm in 0, worst 5 mm

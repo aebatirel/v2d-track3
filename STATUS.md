@@ -55,7 +55,8 @@
   **Found on the way: in the mug task the Franka's arm presses against itself, 3 of 10 scenes, up to 630 N.** Earlier push numbers left such contacts out. Not fixed.
 - [M] **The arm no longer presses against itself** (owner: "Fix the self-contact"; 774e2711, second gate): 0 of 320 fresh scenes, 0 of 60 mug scenes at twice the noise; with the rule off 18 of 60, up to 448 N. All 14 tasks 316/320. Robot layer only. One push limit missed: a slot scene, 96 N on the table, the same with the old code.
 - [M] **The slot's push on the table** (owner: "Fix the slot push"; a99e63ff): 300 fresh scenes, worst push **41 N instead of 187 N**, success 298/300 instead of 299/300 (the gate's "not lower" missed by one: the new detour knocks a board in 79891). Two causes: blind joint moves home, and solver positions far off the line. All 14 tasks 319/320 with the first of the two fixes.
-- Next (owner's call): let the detour come down from above (79891); the library session takes the patch; or stop.
+- [M] **The detour comes from above** (owner: "Fix the detour"; d369f459): 79891 solved again; slot 296/300, pour 299/300, all 14 tasks 140/140 on fresh scenes; none of 64 detours goes sideways while low. One bar missed: pour 75644, the wrist on the table with 134 N, the same with the code before.
+- Next (owner's call): the wrist on the table in the pour task; the library session takes the patch; or stop.
 
 ## 2026-12-22: VLM orchestrator over our action library, milestone 1 done (CPU + Gemini free tier, $0)
 - [M] Gemma 4 31B on library v3, mug, final 100 fresh scenes: C1 text 97, C2 video+sk 98, C3 video only 98

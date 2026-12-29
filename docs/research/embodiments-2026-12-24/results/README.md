@@ -636,3 +636,18 @@ The first gate (a4ccaf01, `results/selfroom`) failed: 1 of 60 mug scenes still t
 - **All 14 tasks** (gate H31, d5c998d7, 320 fresh scenes, `results/dip`): 319/320, slot 60/60, worst 41 N, no contact between own links; H31 holds in full. That gate says nothing about the fault itself: with the rule off its slot scenes were as good. Cause 2 was fixed after it; since then 140 of 140 runs over all 14 tasks came out exactly as in H31's code, on spent scenes, no gate.
 - **The two misses:** 79672 jams with either code. **79891 is my detour's fault:** it arrives sideways level with the board's upper edge and knocks it askew. The old code succeeded there, pushing 187 N.
 - **Limits:** the rule knows the table, not the things on it. Nothing breaks in the simulator. The noise model is assumed. A 41 N push for 50 ms is still a push.
+
+# The detour comes from above (2026-12-29, simulation, CPU, $0; PLAN amendment 21)
+
+**Where the arm goes round, the hand now goes straight up, across at a safe height and straight down. The scene lost by the last fix (79891) is solved again.** [M] Gate H33, d369f459, `results/over`, seeds 75400-699 (slot, pour), 7T380-389, 78780-789. H33 (a), (c), (d) hold; **(b) fails: one pour scene pushes 134 N.**
+
+| fresh scenes, realistic noise | success | worst push, 50 ms | scenes with a detour | over 20 mm sideways while low |
+|---|---|---|---|---|
+| slot | 296/300 | 53 N | 4 | 0 |
+| pour | 299/300 | 134 N | 56 | 0 |
+| all 14 tasks x 10 | 140/140 | 42 N | 3 | 0 |
+
+- **Against the code before** (a99e63ff) on the 60 slot and pour scenes with a detour: 59 solved by both, the same ones. So in these scenes the change gains nothing and loses nothing; its gain is shown in 79891 (known before) and in the random moves: over 20 mm sideways in 4 of 89 detours, before in 42 of 43 (other random moves).
+- **The 134 N is another fault:** in pour 75644 the wrist lies on the table while the cup is turned; the code before does the same (113 N) and fails too. The planner finds no better elbow (`path_again` found nothing). Not fixed.
+- The four slot misses (75456, 75481, 75482, 75493) had no detour, so the code is the same there. 296 is lower than the 298 and 300 of 300 seen before: other scenes.
+- **Limits:** about 1 in 20 random detours still goes sideways while low (nothing better found). With a part in the hand the way across is not searched. Ordinary joint moves that need no detour also go sideways while low: 18 of 405 by more than 40 mm (`sweeps.py`); no scene known to be lost by it, not changed.

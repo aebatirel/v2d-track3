@@ -6209,3 +6209,6 @@ Command: `bash gates5.sh _try2` on lib5 sha256 d6499876... (commit d8b13d8c), th
 
 - **Slot push** (owner: "Fix the slot push"; PLAN amendments 19, 20). `twofinger.py` (`DIP_LOW`, `_dip`, `_round`, `_next`, `path_again`), `dips.py`, `jumps.py`, `gate_dip.sh`, `gate_slot300.sh`. Gate H31 (d5c998d7, `results/dip`) holds: 319/320. Gate H32 (a99e63ff, `results/slot300`, against a worktree of 774e2711): 298/300, worst 41 N; before 299/300, 187 N. (b) holds, (a) fails by one: 79891, knocked by the new detour.
   Falsified: "the hand swings between two shapes of the arm" (it was the solver's own positions, up to 45 cm off). Seeds: 7T360-379, 78760-779, slot 72380-419, 72500-799 (search), 79600-899.
+
+- **Detour** (owner: "Fix the detour"; PLAN amendment 21). `twofinger.py` (`OVER`, `_sweep`, `_over`, `_across`), `sweeps.py`, `self_stress.py`, `push_force.py` (detours), `gate_over.sh`. Gate H33 (d369f459, `bash embodiments/gate_over.sh results/over/new`; a99e63ff from a worktree on the 60 scenes with a detour, `results/over/a99e63ff`): slot 296/300, pour 299/300, 14 tasks 140/140. (b) fails: pour 75644, 134 N, old code 113 N.
+  Slip: swapped arguments, 264 runs on scenes 705-840, outside the agreed range, none reserved; the tools now refuse them. Falsified: see amendment 21. Seeds: slot and pour 75400-699, 7T380-389, 78780-789, random moves 21-24.

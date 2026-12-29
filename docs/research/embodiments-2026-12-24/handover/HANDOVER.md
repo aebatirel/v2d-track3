@@ -81,4 +81,5 @@ Realistic force noise for the Franka (the other two have no such model). Scenes 
 3. The camera correction from the robot's own body can go wrong (1 of 38 hard scenes); the robot is not warned.
 4. Drawer on v7.1: `occupied` in 2 of 10 Franka scenes and 1 of 10 SO-101 scenes; the open drawer is seen as a cup or block standing in its own way.
 5. The force noise is modelled after a real Franka in size, but its course over time is assumed. The robot's shape and joint angles are exact. Nothing breaks. No real robot was used.
-6. Slot: the pushes on the table (96 N in 72348) are fixed in the robot layer (a99e63ff): 300 fresh scenes, worst 41 N, before 187 N. Left: 298/300 against 299/300; the detour can knock a part it does not know of (79891).
+6. Slot: the pushes on the table (96 N in 72348) are fixed in the robot layer (a99e63ff, d369f459): 300 scenes, worst 41 N, before 187 N; detours now come from above (79891 solved).
+   Open: in pour 75644 (1 of 300) the wrist presses on the table with 134 N while the cup is turned, with and without these fixes.
