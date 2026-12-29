@@ -33,6 +33,13 @@ put = lambda im, s, xy, size=.6, col=(235, 235, 235), w=1: cv2.putText(im, s, xy
 WELD = np.array([1.75, 1.35, .80])
 
 
+def plate(im, s, xy, size, col, w=2):
+    """Words on a dark plate, readable on bright metal."""
+    (a, b), _ = cv2.getTextSize(s, FONT, size, w)
+    cv2.rectangle(im, (xy[0] - 8, xy[1] - b - 9), (xy[0] + a + 8, xy[1] + 10), (26, 26, 26), -1)
+    put(im, s, xy, size, col, w)
+
+
 class Run:
     def __init__(self, path):
         Z = np.load(path + '/run.npz')
@@ -116,8 +123,12 @@ def side(R, now, look, tk, slow):
     word = 'LIFTS' if st == 'hold' and on else {'solder': 'SOLDERS', 'hold': 'IRON UP, WAITS', 'back': 'GOES BACK, TOUCHES DOWN', 'touch': 'TOUCHES DOWN', 'approach': 'GOES TO THE SEAM', 'search': 'LOOKS FOR THE SEAM', 'lift': 'SEAM FINISHED', 'start': '', 'finished': 'FINISHED'}[st]
     if on and err > 2.0 and st in ('solder', 'hold', 'back'):
         cv2.rectangle(im, (0, 0), (CW - 1, VH - 1), (60, 60, 255), 6)
-        put(im, f'ON THE METAL {err:.0f} mm BESIDE THE SEAM', (18, 84), .85, (90, 90, 255), 2)
-    put(im, word, (18, 44), .85, (90, 255, 120) if st == 'solder' else (120, 215, 255), 2)
+        plate(im, f'ON THE METAL {err:.0f} mm BESIDE THE SEAM', (18, 88), .85, (110, 110, 255))
+    if word:
+        plate(im, word, (18, 44), .85, (90, 255, 120) if st == 'solder' else (120, 215, 255))
+    far = 1000 * float(np.linalg.norm(th - Z['tip'][i][:2]))
+    if not on and far > 10 and st in ('hold', 'back'):
+        plate(im, f'WRONG ABOUT ITS PLACE BY {far:.0f} mm, IRON IN THE AIR', (18, 88), .85, (60, 165, 255))
     return im, mp, arc
 
 
