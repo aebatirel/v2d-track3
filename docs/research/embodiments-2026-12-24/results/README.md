@@ -621,3 +621,18 @@ The first gate (a4ccaf01, `results/selfroom`) failed: 1 of 60 mug scenes still t
 - **On library v7.1** (handover bench) the mug is 20/20 without contact; it was 8/10, with two `blocked`.
 - Of the four misses three are the same without the rule (bottle `unreachable`, hob, rack `perception`); one mug (73432, `handle`) succeeds without it.
 - **Limits:** the links' shapes are the simulator's collision shapes. The gripper's fingers against the arm are not in the rule, only measured (no contact seen). When two moves blend into each other the sum is not checked, only measured. A real Franka has its own self-collision guard, which stops the arm; not modelled.
+
+# The slot's push on the table (2026-12-29, simulation, CPU, $0; PLAN amendments 19 and 20)
+
+**The hard pushes are gone; one scene in 300 is lost for it.** 300 fresh slot scenes at realistic noise, the same scenes with the code before (774e2711). [M] Gate H32, a99e63ff, `results/slot300`, seeds 79600-79899. **H32 (b) holds, (a) fails by one scene** ("not lower than before").
+
+| 300 slot scenes | success | worst push, 50 ms | worst, 10 ms | scenes over 40 N |
+|---|---|---|---|---|
+| before | 299/300 | 187 N | 690 N | 5 |
+| **now** | 298/300 | **41 N** | 117 N | 1 (40.9 N, the same before) |
+
+- **Cause 1, the way home** (72348): a move straight in the joints swung the hand 75 mm down, clipped the board and hit the table (382 N for 10 ms). Nobody looked how low such a move goes. Now one that dips low goes round. Random joint moves into the table: 21 of 300 before, 1 of 600 now (`self_stress.py`).
+- **Cause 2, over the slot** (72688, found by searching 300 other scenes): a joint is at its end, the solver returned arm positions up to 45 cm off the line, and they were driven with the board in the jaws (449 N). Now such a step is not taken, and another elbow is tried first.
+- **All 14 tasks** (gate H31, d5c998d7, 320 fresh scenes, `results/dip`): 319/320, slot 60/60, worst 41 N, no contact between own links; H31 holds in full. That gate says nothing about the fault itself: with the rule off its slot scenes were as good. Cause 2 was fixed after it; since then 140 of 140 runs over all 14 tasks came out exactly as in H31's code, on spent scenes, no gate.
+- **The two misses:** 79672 jams with either code. **79891 is my detour's fault:** it arrives sideways level with the board's upper edge and knocks it askew. The old code succeeded there, pushing 187 N.
+- **Limits:** the rule knows the table, not the things on it. Nothing breaks in the simulator. The noise model is assumed. A 41 N push for 50 ms is still a push.
