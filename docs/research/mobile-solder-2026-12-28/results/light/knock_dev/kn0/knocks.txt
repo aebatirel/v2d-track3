@@ -1,0 +1,28 @@
+== kn0/1_4 soldered [0.1427, 0.0, 0.0, 0.0] err {'median': 0.62, 'p95': 7.86, 'max': 45.15} 
+  7.0 s 19 Ns flash 1 solder | pressed iron: worst   9.5 mm, >1 mm 0.80 s, >3 mm 0.40 s | belief worst  11.9 mm
+  12.7 s 22 Ns flash 1 hold   | pressed iron: worst  45.2 mm, >1 mm 0.20 s, >3 mm 0.10 s | belief worst  51.9 mm
+  18.4 s 15 Ns flash 1 hold   | pressed iron: worst   4.1 mm, >1 mm 0.52 s, >3 mm 0.32 s | belief worst   8.3 mm
+  23.9 s 20 Ns flash 1 hold   | pressed iron: worst   1.4 mm, >1 mm 0.16 s, >3 mm 0.00 s | belief worst  11.8 mm
+  29.9 s 13 Ns flash 1 solder | pressed iron: worst   7.3 mm, >1 mm 1.10 s, >3 mm 0.24 s | belief worst  11.5 mm
+== kn0/2_2 soldered [0.421, 0.0, 0.0, 0.0] err {'median': 0.26, 'p95': 0.91, 'max': 30.5} 
+  7.0 s 15 Ns flash 1 solder | pressed iron: worst   2.4 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst   2.0 mm
+  11.8 s 14 Ns flash 1 solder | pressed iron: worst   3.0 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst   4.0 mm
+  17.3 s 19 Ns flash 1 solder | pressed iron: worst   0.8 mm, >1 mm 0.00 s, >3 mm 0.00 s | belief worst   6.2 mm
+  22.3 s 23 Ns flash 1 solder | pressed iron: worst   2.5 mm, >1 mm 0.08 s, >3 mm 0.00 s | belief worst  38.5 mm
+  27.8 s 12 Ns flash 1 hold   | pressed iron: worst   0.6 mm, >1 mm 0.00 s, >3 mm 0.00 s | belief worst   3.8 mm
+  33.3 s 17 Ns flash 1 solder | pressed iron: worst   1.2 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst   1.6 mm
+== kn0/3_3 soldered [0.3501, 0.0, 0.0, 0.0] err {'median': 0.26, 'p95': 1.11, 'max': 3.05} 
+  7.0 s 13 Ns flash 1 solder | pressed iron: worst   1.2 mm, >1 mm 0.06 s, >3 mm 0.00 s | belief worst   5.6 mm
+  12.2 s 21 Ns flash 1 solder | pressed iron: worst   0.9 mm, >1 mm 0.00 s, >3 mm 0.00 s | belief worst   8.7 mm
+  17.6 s 23 Ns flash 1 solder | pressed iron: worst   2.6 mm, >1 mm 0.24 s, >3 mm 0.00 s | belief worst   3.8 mm
+  22.1 s 14 Ns flash 1 solder | pressed iron: worst   1.6 mm, >1 mm 0.36 s, >3 mm 0.00 s | belief worst   7.3 mm
+  27.8 s 22 Ns flash 1 solder | pressed iron: worst   1.9 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst   1.7 mm
+  32.6 s 14 Ns flash 1 solder | pressed iron: worst   1.5 mm, >1 mm 0.30 s, >3 mm 0.00 s | belief worst   5.5 mm
+== kn0/4_1 soldered [0.4924, 0.0, 0.0, 0.0] err {'median': 0.24, 'p95': 0.83, 'max': 2.08} 
+  7.0 s 24 Ns flash 1 hold   | pressed iron: worst   1.9 mm, >1 mm 0.06 s, >3 mm 0.00 s | belief worst  10.3 mm
+  12.7 s 18 Ns flash 1 solder | pressed iron: worst   1.5 mm, >1 mm 0.22 s, >3 mm 0.00 s | belief worst   2.0 mm
+  18.4 s 17 Ns flash 1 solder | pressed iron: worst   2.1 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst   3.0 mm
+  24.0 s 17 Ns flash 1 solder | pressed iron: worst   1.4 mm, >1 mm 0.04 s, >3 mm 0.00 s | belief worst  11.9 mm
+  29.0 s 26 Ns flash 1 solder | pressed iron: worst   0.7 mm, >1 mm 0.00 s, >3 mm 0.00 s | belief worst   1.5 mm
+  34.4 s 11 Ns flash 1 solder | pressed iron: worst   0.6 mm, >1 mm 0.00 s, >3 mm 0.00 s | belief worst   1.9 mm
+flash 23 knocks: worst error median 1.6, max 45.2 mm; >1 mm 0.19 s, >3 mm 0.05 s per knock; more than 5 mm in 3; belief worst median 5.6 max 51.9, >10 mm in 7

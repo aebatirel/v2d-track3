@@ -1,0 +1,75 @@
+{
+ "layout": 1,
+ "reserve": 0.72,
+ "shake": 1.0,
+ "light": 1.0,
+ "blind": [],
+ "flash_knocks": 1.0,
+ "arm": 3,
+ "fault": null,
+ "sim_s": 35.0,
+ "wall_s": 85.6,
+ "cost": {
+  "render": 53.8,
+  "arm": 29.7,
+  "phys": 1.6
+ },
+ "plan": {
+  "start": 0.0177,
+  "speed": 0.011,
+  "offset": 0.081,
+  "time": 264.8815,
+  "distance": 2.9645
+ },
+ "seams_m": [
+  0.827,
+  0.958,
+  0.989,
+  0.719
+ ],
+ "soldered_share": [
+  0.2086,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "runs": 0,
+ "error_mm": {
+  "median": 0.36,
+  "p95": 2.2,
+  "max": 19.71
+ },
+ "tip_speed_mm_s": {
+  "median": 17.1,
+  "p5": 3.4,
+  "p95": 35.6
+ },
+ "force_N": {
+  "median": 1.97,
+  "min": 0.4,
+  "max": 3.37
+ },
+ "cart": {
+  "sideways_mm": 6.8,
+  "turn_deg": 0.41,
+  "travelled_m": 0.354
+ },
+ "reach_x_mm": [
+  -242,
+  -15
+ ],
+ "pauses": {
+  "n": 7,
+  "why": {
+   "cannot see": 3,
+   "knock": 3,
+   "off the line": 1
+  },
+  "seconds": 16.9,
+  "pictures_refused": 153,
+  "bridged": 2,
+  "found_again": 4,
+  "new_maps": 0,
+  "off": ""
+ }
+}

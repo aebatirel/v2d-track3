@@ -1,0 +1,5 @@
+w6/1_1: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.9 % | error median 0.23 p95 0.80 max 4.56 | beside the seam 6.4 s, 108 mm | 47 pauses, 75 s, longest 5.4 | camera out 25.4 s | reach [-247, 226] | 305 s 
+w6/2_2: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.9 % | error median 0.21 p95 0.72 max 3.49 | beside the seam 4.9 s, 85 mm | 38 pauses, 60 s, longest 3.0 | camera out 16.9 s | reach [-52, 247] | 296 s 
+w6/3_3: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.7 % | error median 0.23 p95 0.84 max 3.01 | beside the seam 7.0 s, 115 mm | 47 pauses, 74 s, longest 4.2 | camera out 22.9 s | reach [-128, 188] | 289 s 
+w6/4_4: 4/4 seams, soldered 100.0 % (0 mm missing), within 1 mm 99.8 % | error median 0.22 p95 0.76 max 3.75 | beside the seam 5.9 s, 85 mm | 40 pauses, 66 s, longest 3.3 | camera out 19.3 s | reach [-25, 242] | 305 s 
+                     all: 16/16 seams over 95 %, soldered 100.00 % of 14.0 m (0 mm missing), within 1 mm 99.84 % | error median 0.22 p95 0.78 p99 1.45 max 4.56 | beside 24.1 of 848 s, 393 mm | 172 pauses, 274 s
